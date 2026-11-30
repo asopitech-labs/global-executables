@@ -1282,6 +1282,14 @@ Do not reverse steps 1 and 3: the worker deliberately falls back instead of crea
 missing ledger. To roll back, remove the source from `ledger_sources`; the next run uses
 the legacy path without changing crawler budgets, rate limits, or publication behavior.
 
+A ledger run replaces that source's normal Actions refresh batch, so it also keeps the
+batch's change-feed responsibility. `--rotation-include` limits the catalogue walk and
+rotation to the claimed bucket; it does not limit feed announcements. PyPI and RubyGems
+have no feed adapter, so their behavior is unchanged. Packagist continues polling its
+source-wide change feed and stores its cursor together with the durable pending queue in
+registry state. Local boosters remain separate workers and continue to use `--no-feed`;
+the Actions ledger worker is the feed owner during cutover.
+
 ## Registry crawl state layout
 
 Every registry crawler resumes from one logical document,

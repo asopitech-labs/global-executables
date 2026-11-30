@@ -139,6 +139,7 @@ def test_registry_refresh_merges_the_booster_handover_after_cache_restore():
 
 def test_registry_refresh_ledger_wiring_is_explicitly_opt_in_and_falls_back():
     document = yaml.safe_load(workflow("registry-refresh.yml"))
+    worker = (ROOT / "tools/registry_ledger_worker.sh").read_text()
     ledger_input = document[True]["workflow_dispatch"]["inputs"]["ledger_sources"]
     assert ledger_input["default"] == ""
     steps = document["jobs"]["refresh"]["steps"]
@@ -156,6 +157,8 @@ def test_registry_refresh_ledger_wiring_is_explicitly_opt_in_and_falls_back():
     assert "pypi|rubygems|packagist" in ledger_step["run"]
     assert "grep -Fxq" in ledger_step["run"]
     assert "tools/registry_ledger_worker.sh" in ledger_step["run"]
+    assert "--rotation-include" in worker
+    assert "--no-feed" not in worker
     assert "steps.ledger.outputs.mode != 'ledger'" in steps[legacy]["if"]
     assert "steps.ledger.outputs.mode != 'ledger'" in steps[publish]["if"]
     downstream = steps[names.index("Update derived data after a ledger publication")]
