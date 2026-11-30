@@ -5,7 +5,15 @@ import sys
 from pathlib import Path
 import pytest
 from global_executables.model import shard, valid_command
-from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
+from global_executables.pipeline import (
+    DatasetShrinkError,
+    RebuildPolicy,
+    load_canonical,
+    rebuild,
+    sync_npm_coverage,
+    sync_pypi_coverage,
+)
+from global_executables.registry_state import save_state
 from global_executables.search import Dataset, DatasetIndexError
 
 ROOT=Path(__file__).parents[1]
@@ -98,15 +106,128 @@ def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
         "records": 1,
         "source": str(pypi_input),
         "coverage_kind": "partial",
-        "catalog_packages": 870264,
-        "catalog_snapshot": "2026-10-20",
+        "catalog_packages": 956064,
+        "catalog_snapshot": "2026-11-29",
         "catalog_source": "https://pypi.org/simple/",
         "scope": (
-            "Static snapshot of PyPI's simple index; projects created later are not covered "
-            "until the catalog refresh lands."
+            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
+            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
+            "Unavailable or unreadable projects mean a missing command is not proof the name "
+            "is free."
         ),
     }
     assert metadata["negative_lookup"] == "unknown"
+
+
+def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness():
+    coverage = {
+        "pypi": {
+            "coverage_kind": "exhaustive",
+            "catalog_packages": 870264,
+            "catalog_snapshot": "2026-10-20",
+            "catalog_source": "https://mirror.example/simple/",
+            "scope": (
+                "Static snapshot of PyPI's simple index; projects created later are not covered "
+                "until the catalog refresh lands."
+            ),
+            "records": 448802,
+            "status": "success",
+            "source": "pypi.jsonl",
+        },
+        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
+    }
+    state = {"sources": {"pypi": {
+        "catalog_size": 956064,
+        "catalog_fetched_at": "2026-11-29T20:34:00Z",
+        "cursor": 956064,
+        "catalog_complete": True,
+    }}}
+
+    synchronized = sync_pypi_coverage(coverage, state)
+
+    assert synchronized["pypi"]["catalog_packages"] == 956064
+    assert synchronized["pypi"]["catalog_snapshot"] == "2026-11-29"
+    assert synchronized["pypi"]["catalog_source"] == "https://mirror.example/simple/"
+    assert synchronized["pypi"]["coverage_kind"] == "partial"
+    assert synchronized["pypi"]["records"] == 448802
+    assert synchronized["pypi"]["status"] == "success"
+    assert synchronized["pypi"]["source"] == "pypi.jsonl"
+    assert "until the catalog refresh lands" not in synchronized["pypi"]["scope"]
+    assert "missing command is not proof the name is free" in synchronized["pypi"]["scope"]
+    assert synchronized["npm"] == coverage["npm"]
+
+
+@pytest.mark.parametrize("state", [
+    None,
+    {},
+    {"sources": None},
+    {"sources": {"pypi": None}},
+    {"sources": {"pypi": {"catalog_size": True, "catalog_fetched_at": "not-a-date"}}},
+])
+def test_pypi_catalog_coverage_ignores_missing_or_malformed_state(state):
+    stale_scope = "Static snapshot until the catalog refresh lands."
+    coverage = {"pypi": {
+        "coverage_kind": "exhaustive",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": stale_scope,
+    }}
+
+    synchronized = sync_pypi_coverage(coverage, state)
+
+    assert synchronized["pypi"] == {
+        "coverage_kind": "partial",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": stale_scope,
+    }
+
+
+def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
+    synchronized = sync_pypi_coverage(
+        {"pypi": "partial"},
+        {"sources": {"pypi": {
+            "catalog_size": 956064,
+            "catalog_fetched_at": "2026-11-29T20:34:00+00:00",
+        }}},
+    )
+
+    assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
+
+
+def test_refresh_syncs_pypi_coverage_from_registry_state(tmp_path):
+    coverage_map = tmp_path / "coverage-map.json"
+    coverage_map.write_text(json.dumps({"pypi": {
+        "coverage_kind": "partial",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": "Static snapshot until the catalog refresh lands.",
+    }}))
+    state = tmp_path / "registry-state"
+    save_state(state, {"version": 1, "sources": {"pypi": {
+        "catalog_size": 956064,
+        "catalog_fetched_at": "2026-11-29T20:34:00Z",
+    }}})
+    report = tmp_path / "refresh.json"
+    pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
+    environment = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "tools/refresh.py"), str(pypi_input),
+         "--root", str(tmp_path), "--snapshot", "2026-11-30",
+         "--coverage-map", str(coverage_map), "--registry-state", str(state),
+         "--report", str(report)],
+        capture_output=True, text=True, env=environment,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    descriptor = metadata["coverage"]["pypi"]
+    assert descriptor["catalog_packages"] == 956064
+    assert descriptor["catalog_snapshot"] == "2026-11-29"
+    assert descriptor["coverage_kind"] == "partial"
+    assert descriptor["records"] == 1
+    assert "until the catalog refresh lands" not in descriptor["scope"]
 
 
 def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):

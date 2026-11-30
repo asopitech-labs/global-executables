@@ -5,7 +5,7 @@ import hashlib
 import shutil
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -108,6 +108,49 @@ def sync_npm_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[s
             and not broad.get("failures")
         )
         result["npm-registry"] = registry
+    return result
+
+
+def sync_pypi_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    """Synchronize the published PyPI catalog descriptor without claiming exhaustiveness."""
+    result = dict(coverage)
+    existing_pypi = result.get("pypi", {})
+    descriptor = dict(existing_pypi) if isinstance(existing_pypi, dict) else {}
+    descriptor["coverage_kind"] = "partial"
+
+    sources = state.get("sources", {}) if isinstance(state, dict) else {}
+    pypi = sources.get("pypi", {}) if isinstance(sources, dict) else {}
+    if not isinstance(pypi, dict):
+        pypi = {}
+
+    refreshed = False
+    size = pypi.get("catalog_size")
+    if type(size) is int and size > 0:
+        descriptor["catalog_packages"] = size
+        refreshed = True
+
+    fetched_at = pypi.get("catalog_fetched_at")
+    if isinstance(fetched_at, str):
+        try:
+            parsed = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
+        except ValueError:
+            parsed = None
+        if parsed is not None and parsed.utcoffset() == timedelta(0):
+            descriptor["catalog_snapshot"] = parsed.astimezone(timezone.utc).date().isoformat()
+            refreshed = True
+
+    if refreshed:
+        catalog_source = descriptor.get("catalog_source")
+        if not isinstance(catalog_source, str) or not catalog_source.strip():
+            descriptor["catalog_source"] = "https://pypi.org/simple/"
+        descriptor["scope"] = (
+            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
+            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
+            "Unavailable or unreadable projects mean a missing command is not proof the name "
+            "is free."
+        )
+
+    result["pypi"] = descriptor
     return result
 
 

@@ -183,7 +183,7 @@ catalog cursor has now reached its enumerated name list. The row column is the
 | NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
 | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
 | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
-| PyPI | `partial` | 870,264 / 870,264 (100%) at this snapshot | 388,484 | CI refresh matrix and local booster |
+| PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 388,484 | CI refresh matrix and local booster |
 | npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
 | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
 
