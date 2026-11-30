@@ -18,12 +18,12 @@ def test_scoped_exhaustive_coverage_validates(tmp_path):
     rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")), "2026-08-14", coverage_kind={
         "npm": {
             "coverage_kind": "exhaustive",
-            "scope": "ecosyste.ms critical npm population",
+            "scope": "npm-native high-value population: top 2500 npm search results",
             "catalog_digest": "sha256:" + "a" * 64,
-            "catalog_packages": 2295,
+            "catalog_packages": 2500,
             "catalog_complete": True,
-            "catalog_snapshot": "2026-08-25",
-            "catalog_source": "https://packages.ecosyste.ms/critical?registry=npmjs.org",
+            "catalog_snapshot": "2026-11-30",
+            "catalog_source": "https://registry.npmjs.org/-/v1/search",
         }
     })
     schema = json.loads((ROOT / "schema/metadata.schema.json").read_text())

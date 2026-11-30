@@ -42,7 +42,7 @@ A coverage entry may also carry a finite `scope`, `catalog_source`,
 `catalog_packages`, `catalog_snapshot`, `catalog_digest`, and `catalog_complete`.
 `catalog_complete` means the declared catalog crawl finished; it is not
 registry-wide exhaustiveness and is not permission to adopt a missing name.
-npm keeps `coverage_kind: partial` when its critical catalog completes and sets
+npm keeps `coverage_kind: partial` when its npm-native high-value catalog completes and sets
 `catalog_complete: true` instead.
 `npm-registry` is a separate source and records progress through the full npm
 name-index snapshot; its cursor never inherits the critical subset's 100%.

@@ -104,7 +104,7 @@ func TestExportSourceCompatibilityPreservesOtherSourcesAndPythonKeys(t *testing.
 	}
 	document := StateDocument{
 		"version": json.RawMessage("1"),
-		"sources": json.RawMessage(`{"crates":{"cursor":99},"npm":{"parser_generation":3,"catalog_bytes":123,"catalog_digest":"sha256:abc","catalog_scope":"ecosyste.ms critical npm","catalog_source":"https://packages.ecosyste.ms/critical?registry=npmjs.org","catalog_snapshot":"2026-08-25"}}`),
+		"sources": json.RawMessage(`{"crates":{"cursor":99},"npm":{"parser_generation":3,"catalog_bytes":123,"catalog_digest":"sha256:abc","catalog_scope":"npm-native high-value population: top 2500 results for the broad a* search with popularity-only ranking","catalog_source":"https://registry.npmjs.org/-/v1/search","catalog_snapshot":"2026-11-30"}}`),
 	}
 	snapshot := Snapshot{ImportSnapshot: ImportSnapshot{
 		Cursor: 3, CatalogSize: 3, CatalogComplete: true, RefreshCursor: 2,
@@ -149,8 +149,8 @@ func TestExportSourceCompatibilityPreservesOtherSourcesAndPythonKeys(t *testing.
 	}
 	if report.Sources["npm"]["packages_per_minute"] != float64(180) || report.Sources["npm"]["package_budget"] != float64(3000) ||
 		report.Sources["npm"]["packages_file"] != "data/production/npm-critical-packages.txt" ||
-		report.Sources["npm"]["catalog_scope"] != "ecosyste.ms critical npm" ||
-		report.Sources["npm"]["catalog_snapshot"] != "2026-08-25" ||
+		report.Sources["npm"]["catalog_scope"] != "npm-native high-value population: top 2500 results for the broad a* search with popularity-only ranking" ||
+		report.Sources["npm"]["catalog_snapshot"] != "2026-11-30" ||
 		report.Sources["npm"]["catalog_digest"] != "sha256:abc" {
 		t.Fatalf("report=%s", reportBody)
 	}

@@ -51,5 +51,5 @@ def test_every_fetched_host_is_listed_on_the_data_sources_page():
 
 def test_scan_finds_the_known_collectors():
     found = hosts()
-    for host in ("deb.debian.org", "registry.npmjs.org", "packages.ecosyste.ms", "proxy.golang.org"):
+    for host in ("deb.debian.org", "registry.npmjs.org", "proxy.golang.org"):
         assert host in found

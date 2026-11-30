@@ -18,8 +18,9 @@ than stopping publication; malformed input and unexplained shrinkage still block
   `registry-refresh.yml` CI matrix owns steady-state refreshes every six hours and
   redeploys Pages after publishing progress; it rebuilds the dictionary only when
   normalized observations changed.
-- The 2026-08-25 critical npm sweep finished 2,295 / 2,295 packages in 455 seconds
-  (302 packages/min), with zero failures, retries, `429`, or timeouts.
+- The npm-native high-value seed contains 2,500 packages selected from npm's
+  registry search API. The replacement seed's first crawl is not claimed by this
+  source-only change.
 - The RubyGems/Packagist cutover measured 805 and 2,434 packages/min respectively;
   both first live passes had zero `429`, zero timeouts, and zero circuit opens.
 - npm uses a 200 ms request floor because this runner's egress path hit a two-minute
@@ -36,7 +37,7 @@ dictionary rebuild.
 | Class | Examples | Trigger | Canonical result |
 | --- | --- | --- | --- |
 | Durable environment sample | Windows/macOS PATH, shell built-ins, runner images | Manual, when intentionally adding an environment or release | `artifact-data` observations |
-| Moving registry catalog | CI npm critical population and crates.io dump; ConanCenter recipe walk; local completion boosters; CI refresh matrix for completed catalogs | Daily discovery sweep, temporary local booster, or six-hour CI refresh | `artifact-data` discovery cursor, refresh cursor, and current observations |
+| Moving registry catalog | CI npm high-value population and crates.io dump; ConanCenter recipe walk; local completion boosters; CI refresh matrix for completed catalogs | Daily discovery sweep, temporary local booster, or six-hour CI refresh | `artifact-data` discovery cursor, refresh cursor, and current observations |
 | Recipe repository snapshot | vcpkg ports, xmake-repo packages | Daily single-request snapshot | `artifact-data` observations |
 | Derived rebuild | Dictionary indexes and Pages | Only after canonical publication changes; weekly refresh is a recovery backstop | `dictionary` and Pages |
 | Advisory live monitor | Representative upstream protocol/package probes | Weekly | Smoke artifact only; never canonical data |
@@ -48,8 +49,9 @@ re-samples an installed OS, shell, or immutable fixture.
 
 ### npm primary scope
 
-The critical catalog's 2,295 / 2,295 position measures only that named subset.
-It is not a registry-wide completion percentage. The last recorded broad npm
+The npm-native catalog's 2,500 packages are a finite high-value seed selected by
+the registry search API's broad `a*` query with popularity-only weights. Completing
+that seed is not a registry-wide completion percentage. The last recorded broad npm
 checkpoints were 218,774 packages publicly and 221,774 locally against an
 approximately 4.3-million-name index; neither is a current crawl cursor.
 `npm-registry.yml` acquires a broad package-name snapshot from npm's `_all_docs`
@@ -65,12 +67,13 @@ separate migration so the cursor cannot silently switch to a different order.
 
 | Responsibility | Source | Completion rule |
 | --- | --- | --- |
-| Select the high-value population | ecosyste.ms critical npm list | Every listed package is present in the tracked catalog |
+| Select the high-value population | npm registry `/-/v1/search` (`a*`, popularity-only weights) | The deterministic 2,500-package seed is present in the tracked catalog |
 | Resolve executable facts | npm registry latest release `bin` | Cursor reaches catalog size with no retryable failures |
 | Preserve optional long-tail evidence | Retired full-registry crawl state | Historical rows remain; expansion continues only as separate work |
 
-This split makes the primary denominator finite without treating an aggregator as the
-authority for executable metadata.
+This split makes the primary denominator finite while keeping npm itself authoritative
+for both package selection and executable metadata. The generated seed and dataset are
+distributed under the repository's MIT License.
 
 The current main snapshot includes a measured production OS crawl plus scoped
 language-registry inputs. Homebrew's complete formula
@@ -79,14 +82,16 @@ contains 854,022 unique names, 1,992,672 provider observations, 854,022
 canonical files, and 58,921 derived index files. Debian stable, Ubuntu noble,
 and Arch core are marked `exhaustive` for their declared x86_64 file indexes;
 Homebrew's complete formula catalog is also marked `exhaustive` because its
-official API supplies the executable inventory. npm is `exhaustive` for the declared
-ecosyste.ms critical population; crates.io, RubyGems, Packagist, and NuGet are
+official API supplies the executable inventory. npm is `exhaustive` only for the
+declared 2,500-package high-value population; crates.io, RubyGems, Packagist, and
+NuGet are
 exhaustive for their declared catalogs. PyPI and Go remain `partial`: finishing PyPI's
 current catalog walk does not prove that its moving project population or every
 artifact is exhaustive, while Go stays `partial` until its retry set clears.
 
 The registry artifact crawler is resumable and budgeted. CI regenerates npm's finite
-critical catalog from ecosyste.ms, conditionally refreshes PyPI's Simple JSON catalog
+high-value catalog from the npm registry search API, conditionally refreshes PyPI's
+Simple JSON catalog
 at most daily, reads the crates.io database dump,
 distils Go's module index into a module catalog, enumerates RubyGems' compact-index
 names catalog, and enumerates Packagist's package catalog. For
@@ -110,11 +115,14 @@ artifact, because most of them already publish the answer.
   backfilled — in one request, which is the bulk access route crates.io points
   crawlers to when they hit the API's pagination limit. crates.io reaches
   `exhaustive` in a single run.
-* ecosyste.ms supplies npm's critical population: the packages representing 80% of
-  npm downloads or dependent repositories. The npm registry remains authoritative
-  for each selected package's latest `bin` metadata. CI refreshes this finite catalog
-  and inspects all of it daily. The retired 4.3-million-name `_all_docs` catalog is a
-  separate long-tail expansion, not the denominator of the primary 100% target.
+* The npm registry search API supplies the initial high-value population: up to 2,500
+  unique results from the broad `a*` query with popularity weight 1 and quality and
+  maintenance weights 0. The tool resolves duplicate names by highest popularity score,
+  breaks score ties by name, and writes the selected names alphabetically. The npm
+  registry also remains authoritative for each selected package's latest `bin`
+  metadata. CI refreshes this finite catalog and inspects all of it daily. The retired
+  4.3-million-name `_all_docs` catalog is a separate long-tail expansion tracked by
+  issue #54, not the denominator of the primary 100% target.
 * Packagist already answered from registry metadata (`bin`).
 * PyPI does not expose console scripts in its JSON API, so a wheel still has to be
   read — but a wheel is a ZIP, so the range reader reads the trailing central directory
@@ -184,7 +192,7 @@ catalog cursor has now reached its enumerated name list. The row column is the
 | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
 | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
 | PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 388,484 | CI refresh matrix and local booster |
-| npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+| npm high-value | `exhaustive` for the declared seed | 2,500-package replacement seed; first crawl pending | 50,309 including retained long-tail evidence from the prior crawl | CI daily |
 | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
 
 Go remains `partial` after reaching its cursor: its retry set still holds the
@@ -193,14 +201,15 @@ retry set. PyPI also remains `partial`: a completed cursor covers the published 
 not all projects or all executable declarations. A source cannot be marked exhaustive
 while any cursor, artifact, catalog-freshness gap, or failure remains unresolved.
 
-CI owns crates.io and the bounded npm critical population; both finish comfortably
+CI owns crates.io and the bounded npm high-value population; both finish comfortably
 inside one job. The `registry-refresh.yml` matrix owns the steady-state refresh of every
 completed catalog. The local default excludes npm, and `start` rejects npm unless an
 operator explicitly sets `ALLOW_CI_OWNED_NPM=1`; these guards prevent an accidental
 CI/workstation cursor race. `watch` publishes local progress to `artifact-data` on an
 interval.
 
-The npm critical catalog is regenerated in CI. Go checks its incremental index edge;
+The npm-native high-value catalog is regenerated in CI. Go checks its incremental
+index edge;
 the other transactional catalogs remain cached until their operator refreshes them.
 Go's row count is large against its cursor because a module can contribute one row per
 `package main` directory.
@@ -363,7 +372,7 @@ found in three crawlers separately, each time by reading one of them for another
 
 ## Crawling in a container
 
-Long catalog sweeps are driven locally; the bounded npm critical sweep and crates.io
+Long catalog sweeps are driven locally; the bounded npm high-value sweep and crates.io
 dump run in CI. `Dockerfile.crawl` remains the Python runtime for crates.io and
 NuGet. Go modules, npm, PyPI, RubyGems, and Packagist use
 `Dockerfile.go-crawler`, the dedicated transactional runtime.
@@ -377,7 +386,7 @@ SOURCES="pypi go" PACKAGE_BUDGET=3000 tools/crawl_parallel.sh start
 python3 tools/npm_critical_catalog.py                    # refresh the tracked npm denominator
 ```
 
-`tools/crawl_parallel.sh` runs one local container per registry. CI owns npm critical
+`tools/crawl_parallel.sh` runs one local container per registry. CI owns npm high-value
 and crates.io; the local default excludes npm, and local npm startup requires the
 explicit `ALLOW_CI_OWNED_NPM=1` takeover flag. Each remaining registry
 answers from its own hosts, so crawling them serially spends most of the wall clock

@@ -1,5 +1,7 @@
 import importlib.util
+import json
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 import pytest
 
@@ -10,64 +12,38 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
-def test_parse_page_extracts_unique_packages_and_next_page():
-    names, next_url, last_page = module.parse_page(
-        """
-        <a href="/registries/npmjs.org/packages/foo">foo</a>
-        <a href="/registries/npmjs.org/packages/%40scope%2Ftool">tool</a>
-        <a href="/registries/npmjs.org/packages/foo">foo again</a>
-        <a href="/critical?registry=npmjs.org&amp;per_page=1000&amp;page=2"
-           aria-label="Next">next</a>
-        <a href="/critical?registry=npmjs.org&amp;per_page=1000&amp;page=3">3</a>
-        """,
-        "https://packages.ecosyste.ms/critical?registry=npmjs.org",
-    )
-    assert names == {"foo", "@scope/tool"}
-    assert next_url == (
-        "https://packages.ecosyste.ms/critical?registry=npmjs.org"
-        "&per_page=1000&page=2"
-    )
-    assert last_page == 3
+def test_select_packages_deduplicates_ranks_and_breaks_ties_by_name():
+    selected = module.select_packages([
+        ("zeta", 9),
+        ("alpha", 9),
+        ("beta", 8),
+        ("beta", 10),
+        ("gamma", 10),
+        ("alpha", 7),
+    ], cap=3)
+
+    assert selected == ["alpha", "beta", "gamma"]
 
 
-def packages(start, stop):
-    return "".join(
-        f'<a href="/registries/npmjs.org/packages/package-{number}">package</a>'
-        for number in range(start, stop)
-    )
-
-
-def test_fetch_rejects_a_full_page_without_complete_pagination(monkeypatch):
-    body = packages(0, 1000)
-
-    class Response:
-        url = module.START_URL
-
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *_):
-            return None
-
-        def read(self):
-            return body.encode()
-
-    monkeypatch.setattr(module, "urlopen", lambda *_args, **_kwargs: Response())
-
-    with pytest.raises(RuntimeError, match="pagination is missing"):
-        module.fetch_catalog()
-
-
-def test_fetch_rejects_missing_pagination_after_a_full_later_page(monkeypatch):
-    bodies = iter([
-        packages(0, 1000) + '<a href="?registry=npmjs.org&amp;per_page=1000&amp;page=2" aria-label="Next">next</a>',
-        packages(1000, 2000),
-    ])
+def test_fetch_catalog_pages_with_popularity_only_weights(monkeypatch):
+    calls = []
+    pages = {
+        0: [("foo", 0.8), ("bar", 0.5)],
+        2: [("bar", 0.9), ("baz", 0.9)],
+    }
 
     class Response:
         def __init__(self, request):
-            self.url = request.full_url
-            self.body = next(bodies)
+            query = parse_qs(urlparse(request.full_url).query)
+            calls.append(query)
+            offset = int(query["from"][0])
+            self.body = json.dumps({
+                "total": 4,
+                "objects": [
+                    {"package": {"name": name}, "score": {"detail": {"popularity": score}}}
+                    for name, score in pages[offset]
+                ],
+            }).encode()
 
         def __enter__(self):
             return self
@@ -76,9 +52,55 @@ def test_fetch_rejects_missing_pagination_after_a_full_later_page(monkeypatch):
             return None
 
         def read(self):
-            return self.body.encode()
+            return self.body
 
     monkeypatch.setattr(module, "urlopen", lambda request, **_kwargs: Response(request))
 
-    with pytest.raises(RuntimeError, match="pagination is missing"):
-        module.fetch_catalog()
+    names, page_count = module.fetch_catalog(cap=3, page_size=2)
+
+    assert names == ["bar", "baz", "foo"]
+    assert page_count == 2
+    assert [call["from"] for call in calls] == [["0"], ["2"]]
+    assert all(call["text"] == ["a*"] and call["size"] == ["2"] for call in calls)
+    assert all(call["popularity"] == ["1"] for call in calls)
+    assert all(call["quality"] == ["0"] and call["maintenance"] == ["0"] for call in calls)
+
+
+def test_fetch_catalog_rejects_exhaustion_before_cap(monkeypatch):
+    class Response:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return None
+
+        def read(self):
+            return json.dumps({
+                "total": 2,
+                "objects": [
+                    {"package": {"name": "one"}, "score": {"detail": {"popularity": 1}}},
+                    {"package": {"name": "two"}, "score": {"detail": {"popularity": 0.5}}},
+                ],
+            }).encode()
+
+    monkeypatch.setattr(module, "urlopen", lambda *_args, **_kwargs: Response())
+
+    with pytest.raises(RuntimeError, match="yielded 2 unique packages"):
+        module.fetch_catalog(cap=3, page_size=2)
+
+
+def test_write_catalog_sorts_deduplicates_and_adds_trailing_newline(tmp_path):
+    output = tmp_path / "catalog.txt"
+
+    module.write_catalog(output, ["zeta", "alpha", "zeta", "beta"], minimum=3)
+
+    assert output.read_text() == "alpha\nbeta\nzeta\n"
+
+
+def test_write_catalog_refuses_fewer_than_minimum_names(tmp_path):
+    output = tmp_path / "catalog.txt"
+
+    with pytest.raises(RuntimeError, match="2 < 1000"):
+        module.write_catalog(output, ["one", "two"])
+
+    assert not output.exists()

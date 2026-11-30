@@ -38,10 +38,10 @@ def make_dataset(tmp_path, kind):
     if kind == "partial":
         npm["coverage_kind"] = "partial"
     elif kind == "subset":
-        # Simulate legacy metadata that called a completed critical subset exhaustive.
-        npm.update(scope="ecosyste.ms critical npm population", catalog_packages=2295,
-                   catalog_source="https://packages.ecosyste.ms/critical?registry=npmjs.org",
-                   catalog_snapshot="2026-10-18", catalog_digest="sha256:" + "a" * 64)
+        # Simulate metadata that calls a completed high-value subset exhaustive.
+        npm.update(scope="npm-native high-value population", catalog_packages=2500,
+                   catalog_source="https://registry.npmjs.org/-/v1/search",
+                   catalog_snapshot="2026-11-30", catalog_digest="sha256:" + "a" * 64)
     elif kind == "catalog":
         npm["catalog_complete"] = True
     elif kind == "failed":
@@ -101,7 +101,7 @@ async def test_python_mcp_and_browser_share_query_contract(tmp_path, kind, scope
         assert warning["code"] == "npm_coverage_incomplete"
         assert "not permission to adopt the name" in warning["message"]
         if kind == "subset":
-            assert warning["coverage"]["catalog_packages"] == 2295
+            assert warning["coverage"]["catalog_packages"] == 2500
             assert warning["coverage"]["scope"] == dataset.metadata["coverage"]["npm"]["scope"]
     assert browser_check(dataset, name, scope) == {"result": expected}
     server = create_server(ROOT, dataset_root=tmp_path)
