@@ -139,3 +139,34 @@ def test_new_catalog_generation_reopens_units_without_rewinding_positions():
     assert updated["units"][unit]["status"] == "available"
     assert updated["reservations"] == {}
     assert updated["history"][-1]["catalog"]["digest"] == DIGEST
+
+
+def test_catalog_generation_preserves_append_only_release_audit():
+    document, _ = work_ledger.claim(initialized(), "worker", now=NOW)
+    document = work_ledger.release(document, "worker", now=NOW)
+    audit = document["audit"]
+    sizes = {work_ledger.unit_id(bucket): 1 for bucket in range(256)}
+
+    updated = work_ledger.ensure_catalog(document, "npm-registry", {
+        "digest": "sha256:" + "c" * 64, "size": 256,
+        "snapshot": "2026-10-22", "source": "fixture",
+    }, sizes, {key: 0 for key in sizes})
+
+    assert updated["audit"] == audit
+
+
+def test_legacy_positions_at_unit_end_remain_claimable_for_attestation():
+    sizes = {work_ledger.unit_id(bucket): 0 for bucket in range(256)}
+    sizes["00"] = 1
+    document = work_ledger.ensure_catalog(
+        work_ledger.empty_document("npm-registry"), "npm-registry",
+        {"digest": DIGEST, "size": 1, "snapshot": "fixture", "source": "fixture"},
+        sizes, dict(sizes),
+    )
+
+    assert document["units"]["00"]["status"] == "available"
+    assert all(document["units"][work_ledger.unit_id(bucket)]["status"] == "empty"
+               for bucket in range(1, 256))
+    claimed, reservation = work_ledger.claim(document, "worker", now=NOW)
+    assert reservation["units"]
+    assert claimed["reservations"]["worker"] == reservation
