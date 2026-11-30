@@ -155,10 +155,13 @@ async def test_mcp_discovery_uses_the_shared_engine_contract(dictionary_root):
     })
 
     content, structured = result
-    expected_with_reservation = {**expected, "reservation": {
-        "status": "unavailable", "reason": "intake_repository_not_configured"}}
-    assert structured == expected_with_reservation
-    assert json.loads(content[0].text) == expected_with_reservation
+    assert {key: structured[key] for key in expected} == expected
+    assert structured["candidate"]["package"] == "sample"
+    assert structured["candidate"]["selector"] == "exact"
+    assert structured["candidate_submission"] == {
+        "status": "not_submitted", "reason": "candidate_ingress_undefined"}
+    assert "reservation" not in structured
+    assert json.loads(content[0].text) == structured
     assert engine.calls == [("npm", "sample", "1.0", "sample", {})]
 
 

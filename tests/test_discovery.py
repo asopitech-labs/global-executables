@@ -298,8 +298,13 @@ def test_cli_returns_the_shared_engine_contract(monkeypatch, capsys):
 
     cli.main(["discover-package", "npm", "sample", "--version", "1.0"])
 
-    assert json.loads(capsys.readouterr().out) == {**expected, "reservation": {
-        "status": "unavailable", "reason": "intake_repository_not_configured"}}
+    result = json.loads(capsys.readouterr().out)
+    assert {key: result[key] for key in expected} == expected
+    assert result["candidate"]["package"] == "sample"
+    assert result["candidate"]["selector"] == "exact"
+    assert result["candidate_submission"] == {
+        "status": "not_submitted", "reason": "candidate_ingress_undefined"}
+    assert "reservation" not in result
 
 
 @pytest.mark.live
