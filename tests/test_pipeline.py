@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import subprocess
@@ -81,8 +82,8 @@ def test_partial_source_preserves_unobserved_history_and_replaces_observed_provi
 def test_rebuild_preserves_declared_coverage_scope(tmp_path):
     npm_scope = {
         "coverage_kind": "exhaustive",
-        "scope": "ecosyste.ms critical npm snapshot (80% of downloads)",
-        "catalog_packages": 2295,
+        "scope": "npm-native high-value population: top 2,500 packages by monthly downloads",
+        "catalog_packages": 2500,
     }
     rebuild(tmp_path, INPUTS, "2026-08-14", coverage_kind={"npm": npm_scope})
     metadata = json.loads((tmp_path / "data/metadata.json").read_text())
@@ -92,6 +93,25 @@ def test_rebuild_preserves_declared_coverage_scope(tmp_path):
         "source": str(ROOT / "fixtures/intermediate/npm.jsonl"),
         **npm_scope,
     }
+
+
+def test_npm_native_seed_coverage_and_workflow_provenance_match():
+    coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())["npm"]
+    catalog_path = ROOT / "data/production/npm-critical-packages.txt"
+    catalog = catalog_path.read_text().splitlines()
+    expected_scope = (
+        "npm-native high-value population: top 2,500 packages by monthly downloads, "
+        "discovered via npm registry search and the npm dependency graph"
+    )
+    expected_source = "https://registry.npmjs.org/-/v1/search"
+
+    assert coverage["catalog_packages"] == len(catalog) == 2500
+    assert coverage["catalog_digest"] == "sha256:" + hashlib.sha256(catalog_path.read_bytes()).hexdigest()
+    assert coverage["scope"] == expected_scope
+    assert coverage["catalog_source"] == expected_source
+    workflow = (ROOT / ".github/workflows/registry-artifacts.yml").read_text()
+    assert f'"catalog_scope": "{expected_scope}"' in workflow
+    assert f'"catalog_source": "{expected_source}"' in workflow
 
 
 def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
@@ -134,7 +154,7 @@ def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness(
             "status": "success",
             "source": "pypi.jsonl",
         },
-        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
+        "npm": {"coverage_kind": "partial", "catalog_packages": 2500},
     }
     state = {"sources": {"pypi": {
         "catalog_size": 956064,
@@ -231,7 +251,7 @@ def test_refresh_syncs_pypi_coverage_from_registry_state(tmp_path):
 
 
 def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
-    coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "critical npm"}}
+    coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "npm high-value"}}
     assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
     separate = sync_npm_coverage(coverage, {"sources": {"npm-registry": {
         "catalog_complete": True, "catalog_size": 4300000, "cursor": 221774,
@@ -246,18 +266,18 @@ def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path)
     complete = {"sources": {"npm": {
         "catalog_complete": True,
         "catalog_digest": "sha256:" + "a" * 64,
-        "catalog_scope": "critical npm",
-        "catalog_size": 2295,
-        "catalog_snapshot": "2026-08-26",
-        "catalog_source": "https://packages.ecosyste.ms/critical?registry=npmjs.org",
-        "cursor": 2295,
+        "catalog_scope": "npm-native high-value population",
+        "catalog_size": 2500,
+        "catalog_snapshot": "2026-11-30",
+        "catalog_source": "https://registry.npmjs.org/-/v1/search",
+        "cursor": 2500,
         "failures": {},
         "retry_npm": [],
     }}}
     synchronized = sync_npm_coverage(coverage, complete)["npm"]
     assert synchronized["coverage_kind"] == "partial"
     assert synchronized["catalog_complete"] is True
-    assert synchronized["catalog_packages"] == 2295
+    assert synchronized["catalog_packages"] == 2500
     rebuild(tmp_path, [ROOT / "fixtures/intermediate/npm.jsonl"], "2026-08-26",
             coverage_kind={"npm": synchronized})
     dataset = Dataset(tmp_path)

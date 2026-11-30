@@ -58,8 +58,7 @@ or a point could not be confirmed.
 
 | Source | Hosts | What we take | Data license | Terms and usage policy | Attribution required | Status |
 |---|---|---|---|---|---|---|
-| ecosyste.ms Packages | packages.ecosyste.ms | Names of the 2,295 "critical" npm packages, scraped from HTML pages | CC BY-SA 4.0 | ecosyste.ms Terms of Service; polite pool needs a `mailto` | Yes: "ecosyste.ms" as the source, CC BY-SA 4.0 | **Gap** (share-alike, scraping clause) |
-| npm registry | registry.npmjs.org, replicate.npmjs.com | `bin` of each listed package's latest version; change feed and package-name index | Not stated for metadata; package contents under each package's license | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
+| npm registry | registry.npmjs.org, api.npmjs.org, replicate.npmjs.com | Monthly-download-ranked high-value seed from registry search, abbreviated packuments, and the downloads API; `bin` of each listed package's latest version; change feed and package-name index | Not stated for metadata; package contents under each package's license | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
 | PyPI | pypi.org, files.pythonhosted.org | Project list, JSON metadata, entry points read from wheels and sdists | Not stated for metadata; files under each project's license | PyPI Terms of Service, API policies | No | OK |
 | crates.io | static.crates.io, index.crates.io, crates.io | `bin_names` from the daily database dump | Not stated in the dump | crates.io Data Access Policy | No | OK |
 | Go module mirror and index | proxy.golang.org, index.golang.org | Module list, versions, `.mod` files, module zips (`package main` directories) | Each module's own license | Go module services page; `/cached-only` for bulk use | No | OK |
@@ -84,101 +83,23 @@ or a point could not be confirmed.
 
 ## Per-source notes
 
-### ecosyste.ms Packages
-
-- Code: `tools/npm_critical_catalog.py` (run by
-  `.github/workflows/registry-artifacts.yml`). It reads
-  `https://packages.ecosyste.ms/critical?registry=npmjs.org&per_page=1000`
-  page by page, keeps only the package names from the links, and writes
-  `data/production/npm-critical-packages.txt` (2,295 names). The file is
-  committed on `main` and copied to the `artifact-data` branch. The npm crawler
-  uses it as the list of npm packages to inspect, and the dataset metadata
-  (`coverage.npm`) records its source URL, digest and package count.
-- License: the footer of every packages.ecosyste.ms page says "Data: CC BY-SA
-  4.0" (https://creativecommons.org/licenses/by-sa/4.0/). The API documentation
-  (https://ecosyste.ms/api) says the APIs "are available under CC-BY-SA-4.0
-  license".
-- Terms: https://ecosyste.ms/terms, section 11(b), says the Data "is subject to
-  a creative commons attribution share-alike license", that users must
-  attribute "ecosyste.ms" as the source of data "when published alongside, or
-  combined with other data", and must not indicate association with
-  ecosyste.ms. Section 11(c) grants a "personal use" license to the Platform
-  and excludes "any data mining, robots or similar data gathering or extraction
-  methods", and section 9 prohibits "any scripts designed to scrape or extract
-  data from our Platform" without prior written consent. robots.txt allows all
-  paths. The same site documents a public API, including a `/api/v1/critical`
-  endpoint, and a polite pool for clients that send a `mailto` address
-  (https://ecosyste.ms/api). ecosyste.ms also offers commercial licenses.
-- Attribution today: none in the repository before this change. This change
-  adds an attribution notice for the file in `NOTICE`.
-- Status: **Gap.** Three points are open:
-  1. Share-alike (see below).
-  2. Our tool parses HTML pages, which sits uneasily with the scraping clause
-     in section 9 even though robots.txt allows it. Switching to the
-     documented `/api/v1/critical` endpoint with a `mailto` in the User-Agent
-     is the closer fit to what the site offers; whether automated API use is
-     covered by the "personal use" wording in 11(c) is **unverified** and is a
-     question for ecosyste.ms.
-  3. The User-Agent has no `mailto`, so requests are served from the common
-     pool.
-
-#### What share-alike requires here
-
-CC BY-SA 4.0 section 3(b) applies to "Adapted Material": material derived
-from the licensed material in which it is "translated, altered, arranged,
-transformed, or otherwise modified". Section 4(b) adds that where we have sui
-generis database rights in a database that includes all or a substantial
-portion of the licensed database contents, that database is Adapted Material.
-
-- The list file, `data/production/npm-critical-packages.txt`, is a copy of
-  ecosyste.ms data with formatting changes. Shared as it is, it has to carry
-  attribution (creator "ecosyste.ms", a copyright notice if supplied, a link
-  to the license, a link to the source, and an indication of changes, section
-  3(a)), and it has to be offered under CC BY-SA 4.0 (or a BY-SA compatible
-  license), with no additional terms or technological measures that restrict
-  others (section 3(b)). Today it sits in a repository whose `LICENSE` is MIT
-  and has no notice of its own.
-- The dataset on the `dictionary` branch does not contain the list. It
-  contains npm command records for those listed packages that declare a
-  `bin`, read from the npm registry, plus the list's URL, digest and count in
-  metadata. Whether that makes the npm part of the dataset Adapted Material is
-  **unverified**: the selection of which npm packages appear comes from the
-  list, but the records themselves come from npm. If it were Adapted Material,
-  the npm part of the dataset (or, under section 4(b), the dataset as a whole)
-  would have to be offered under CC BY-SA 4.0 with attribution. The
-  `dictionary` branch has no license file today, and the README says the data
-  is reusable under the repository license, which is MIT.
-
-The maintainer selected option 2 below. Issue #109 tracks replacing the
-ecosyste.ms-derived list with a reproducible population built from npm's own
-data. Until that replacement is complete, the existing list remains under CC
-BY-SA 4.0 as stated in `NOTICE`; the code remains under MIT. After the
-replacement, the npm-native generated data will be distributed under the same
-MIT license as the code.
-
-Options considered:
-
-1. Keep the list. Add attribution (done in `NOTICE` by this change) and state
-   that `data/production/npm-critical-packages.txt` is licensed under CC BY-SA
-   4.0, separately from the MIT code; also decide and state which license the
-   dataset carries, and add the same attribution where the dataset is
-   published (the `dictionary` branch, the playground and `get_coverage`).
-2. **Selected:** replace the list with one built from a source already in use
-   and not under share-alike, for example npm's own data (the registry, its
-   replication feed, or download counts from api.npmjs.org, which is not used
-   today and whose terms need the same review). This changes what "critical"
-   means and needs its own coverage wording. Tracked in issue #109.
-3. Ask ecosyste.ms (support@ecosyste.ms) whether using the list as a crawl
-   seed and publishing only npm-derived command records needs share-alike,
-   and whether automated use of the API is permitted, or obtain a license
-   that covers it.
-
 ### npm registry
 
-- Code: `internal/registryinspect/npm.go` reads
-  `https://registry.npmjs.org/<name>/latest` for the critical set and keeps
-  `bin`. `tools/npm_registry_crawl.py` reads the same endpoint for a separate
-  broad crawl, and `tools/npm_full_catalog.py` obtains package names from
+- Code: `tools/npm_critical_catalog.py` reads
+  `https://registry.npmjs.org/-/v1/search` for four 250-result pages of each
+  unscoped `a-z`/`0-9` and scoped `@a-@z` segment, using npm's default ranking
+  and each result's attached monthly downloads. It then reads abbreviated
+  packuments from `https://registry.npmjs.org/<encoded-name>` for two dependency
+  expansion rounds. Recurring dependency names get monthly counts from
+  `https://api.npmjs.org/downloads/point/last-month/<encoded-names>`; unscoped
+  names use batches of at most 128, while scoped names are fetched individually.
+  The tool selects by monthly downloads descending and name ascending, then writes
+  the top 2,500 names alphabetically to `data/production/npm-critical-packages.txt`.
+  This is an initial high-value seed, not the broad npm catalog tracked by
+  issue #54. `internal/registryinspect/npm.go` reads
+  `https://registry.npmjs.org/<name>/latest` for that seed and keeps `bin`.
+  `tools/npm_registry_crawl.py` reads the same endpoint for a separate broad
+  crawl, and `tools/npm_full_catalog.py` obtains package names from
   `https://replicate.npmjs.com/_all_docs`.
   `internal/registryinspect/feeds.go` reads
   `https://replicate.npmjs.com/_changes`, and
@@ -193,8 +114,12 @@ Options considered:
   security data; we do not read it.
 - Data license: the terms leave package content to its publishers ("You
   decide whether and how to license it") and grant no separate license for
-  registry metadata.
-- Volume: the critical sweep reads about 2,300 packages. The broad workflow
+  registry metadata. The generated package-name seed and the generated Global
+  Executables dataset are distributed under this repository's MIT License.
+- Volume: the 2026-11-30 regeneration made 3,992 HTTP attempts: 403 registry
+  search attempts, 3,203 abbreviated-packument attempts, and 386 downloads-API
+  attempts. It used the 500,000 monthly-download expansion threshold and dependency
+  frequency threshold 2. The broad workflow
   budgets 10,000 package reads every four hours, with a 200 ms floor between
   requests on one runner, plus a paginated name-index read on its first run and
   every seven days thereafter. New names append to the existing crawl catalog
@@ -446,24 +371,20 @@ These hosts do not supply data for the dataset.
 
 ## Gaps found
 
-1. ecosyste.ms: share-alike for the npm critical list (and possibly the npm
-   part of the dataset) is undecided; the list is gathered by parsing HTML
-   pages, which the ecosyste.ms terms restrict; no `mailto` is sent.
-   Attribution is added by this change.
-2. Dataset license: the `dictionary` branch carries no license file, and the
-   README points to the repository's MIT license. The dataset's license needs
-   to be stated, and the choice depends on item 1.
-3. Packagist: #110 reduced default concurrency to 20. The maintainer chose not
+1. Dataset license artifact: the generated dataset is distributed under the
+   repository's MIT License, but the `dictionary` branch carries no standalone
+   license file.
+2. Packagist: #110 reduced default concurrency to 20. The maintainer chose not
    to disclose an e-mail address in automated requests; the public repository
    URL remains in the User-Agent. This is an accepted risk rather than full
    compliance with Packagist's `mailto` recommendation.
-4. RubyGems.org: process-wide request pacing was added in #110 to enforce the
+3. RubyGems.org: process-wide request pacing was added in #110 to enforce the
    10 requests per second API limit.
-5. PyPI: #110 removed the deprecated XML-RPC change feed; bounded exhaustive
+4. PyPI: #110 removed the deprecated XML-RPC change feed; bounded exhaustive
    rotation now discovers updates.
-6. Test fixtures with vcpkg and xmake-repo excerpts had no license notices.
+5. Test fixtures with vcpkg and xmake-repo excerpts had no license notices.
    Fixed by this change.
-7. Unverified external acquisition references: terms for Debian, Ubuntu, Arch and MSYS2 archive files, the
+6. Unverified external acquisition references: terms for Debian, Ubuntu, Arch and MSYS2 archive files, the
    winget CDN index, ConanCenter's center2 remote, and pkg.go.dev's terms of
    service. These are not findings against local inventory or factual state
    publication.

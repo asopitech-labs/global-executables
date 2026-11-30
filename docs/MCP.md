@@ -191,7 +191,7 @@ scope/catalog provenance, and a link to issue #54. MCP text and structured conte
 carry the same information. Coverage resources and `get_coverage` expose these
 warnings too; assessments preserve them from the underlying check.
 
-A completed 2,295-package npm critical catalog is not complete npm registry coverage.
+A completed 2,500-package npm-native high-value catalog is not complete npm registry coverage.
 The builder records `coverage.npm.catalog_complete` separately and keeps its
 `coverage_kind: partial`. Query readers also treat legacy `exhaustive` descriptors
 containing scope or catalog restrictions as insufficient for negative completeness.

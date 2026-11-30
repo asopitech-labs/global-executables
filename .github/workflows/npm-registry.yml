@@ -1,5 +1,7 @@
 name: npm registry distributed crawl
 
+# A separate source key keeps this broad crawl's cursor and observations apart
+# from the daily npm high-value sweep in registry-artifacts.yml.
 # Runs are intentionally concurrent. artifact-data reservations prevent duplicate
 # ownership, while optimistic Git pushes serialize only the tiny ledger update.
 on:

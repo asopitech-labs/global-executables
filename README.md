@@ -510,7 +510,7 @@ Potential sources include:
 | Debian / Ubuntu | package file contents |
 | Arch Linux | package files database |
 | Homebrew | formula/package contents |
-| npm | ecosyste.ms critical population; npm registry `bin` metadata |
+| npm | npm-native high-value population from registry search, dependency graph, and monthly downloads; npm registry `bin` metadata |
 | PyPI | distribution entry points / `console_scripts` |
 | crates.io | Rust binary targets |
 | Go modules | `package main` directories in module archives |
@@ -663,12 +663,12 @@ For example:
       "coverage_kind": "partial",
       "records": 127,
       "source": "data/production/intermediate/npm.jsonl",
-      "scope": "ecosyste.ms critical npm population covering 80% of downloads or dependent repositories",
+      "scope": "npm-native high-value population: top 2,500 packages by monthly downloads, discovered via npm registry search and the npm dependency graph",
       "catalog_complete": true,
-      "catalog_packages": 2295,
-      "catalog_snapshot": "2026-10-18",
-      "catalog_source": "https://packages.ecosyste.ms/critical?registry=npmjs.org",
-      "catalog_digest": "sha256:4b610ce561d63b72b7a4137ed75ba5ecbec5fbafda236218fc4264c92db605b3"
+      "catalog_packages": 2500,
+      "catalog_snapshot": "2026-11-30",
+      "catalog_source": "https://registry.npmjs.org/-/v1/search",
+      "catalog_digest": "sha256:68dbf42043c0c14deb13e4b971d3945e73190dded122c36f5f389dd70af74bf0"
     }
   },
   "warnings": [
@@ -680,12 +680,12 @@ For example:
         "status": "success",
         "coverage_kind": "partial",
         "source": "data/production/intermediate/npm.jsonl",
-        "scope": "ecosyste.ms critical npm population covering 80% of downloads or dependent repositories",
+        "scope": "npm-native high-value population: top 2,500 packages by monthly downloads, discovered via npm registry search and the npm dependency graph",
         "catalog_complete": true,
-        "catalog_packages": 2295,
-        "catalog_snapshot": "2026-10-18",
-        "catalog_source": "https://packages.ecosyste.ms/critical?registry=npmjs.org",
-        "catalog_digest": "sha256:4b610ce561d63b72b7a4137ed75ba5ecbec5fbafda236218fc4264c92db605b3"
+        "catalog_packages": 2500,
+        "catalog_snapshot": "2026-11-30",
+        "catalog_source": "https://registry.npmjs.org/-/v1/search",
+        "catalog_digest": "sha256:68dbf42043c0c14deb13e4b971d3945e73190dded122c36f5f389dd70af74bf0"
       },
       "reference": "https://github.com/asopitech-labs/global-executables/issues/54"
     }
@@ -712,7 +712,7 @@ means the available coverage is insufficient to make an exhaustive absence
 claim; it does not mean that the query was unavailable. `clear_in_index` is
 returned only when every source in the queried snapshot has
 `coverage_kind: exhaustive`, a successful run, and no finite population limit
-(`scope` or `catalog_*` fields). A completed npm critical catalog sets
+(`scope` or `catalog_*` fields). A completed npm-native high-value catalog sets
 `catalog_complete: true` and keeps `coverage_kind: partial`; it never makes
 the snapshot exhaustive. Incomplete npm coverage also adds a
 `npm_coverage_incomplete` warning. None of these statuses is permission to
@@ -854,9 +854,10 @@ prefix/length/ecosystem/trigram and logical-scope indexes, collector parsers,
 local/HTTP MCP server with Git intake for verified npm/PyPI discovery,
 assessment API, bounded fixture freshness scenarios, and CI checks are implemented
 in this repository. Coverage is measured
-against each source. npm stays `coverage_kind: partial` even when its finite
-ecosyste.ms critical catalog finishes (`catalog_complete: true`); the all-registry
-npm long tail is not in the index. See
+against each source. npm stays `coverage_kind: partial` even when its finite,
+npm-native high-value catalog finishes (`catalog_complete: true`); the all-registry
+npm long tail tracked by issue #54 is not in the index. The generated seed and
+dataset are distributed under this repository's MIT License. See
 [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md) for exact naming, sharding, alias, and
 history rules and [`docs/OPERATIONS.md`](docs/OPERATIONS.md) for reproducible
 commands, freshness-state scenarios, and honest measured coverage limitations.
@@ -887,13 +888,13 @@ observations on the `freshness-data` branch, and publishes a machine-readable te
 report. It is not production freshness or a full dataset refresh. Coverage is
 snapshot-specific and reported by `get_coverage`. The
 published snapshot contains production OS/Homebrew coverage, a completed but
-partial npm critical catalog (`catalog_complete`, not registry-wide exhaustiveness),
+partial npm high-value catalog (`catalog_complete`, not registry-wide exhaustiveness),
 and partial coverage for other registries such as PyPI and Go; it is **not** full
 global ecosystem coverage, so consumers must preserve
 `clear_in_index`/`unknown` semantics and the `npm_coverage_incomplete` warning.
 
-Registry artifact inspection is separately resumable. CI refreshes the finite npm
-critical catalog and crawls it to 100% daily, while dedicated local containers advance
+Registry artifact inspection is separately resumable. CI refreshes the finite
+npm-native high-value catalog and crawls it to 100% daily, while dedicated local containers advance
 PyPI and Go module cursors and publish checkpoints to `artifact-data`; these local
 containers are temporary completion boosters and stop at 100%. The PyPI booster can run as an always-on
 container (`deploy/booster/compose.yml`, docs/OPERATIONS.md "Running it in a container"). After a source reaches
