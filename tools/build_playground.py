@@ -154,7 +154,7 @@ def _valid_work_ledger(document: object, expected_source: str) -> bool:
             or type(failures) is not int
             or not 0 <= position <= unit_size
             or failures < 0
-            or status not in {"available", "completed"}
+            or status not in {"available", "completed", "empty"}
             or (status == "completed" and (position != unit_size or failures != 0))
         ):
             return False
@@ -209,6 +209,7 @@ def work_ledger_summaries(directory: Path | None, now: datetime) -> list[dict]:
             if not _valid_work_ledger(document, path.stem):
                 continue
             summary = work_ledger.status(document, now)
+            summary["completed_units"] += sum(unit["status"] == "empty" for unit in document["units"].values())
             catalog = summary["catalog"]
             if (
                 not isinstance(summary["source"], str)
