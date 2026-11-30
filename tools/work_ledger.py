@@ -87,12 +87,16 @@ def catalog_inputs(args) -> tuple[dict, dict[str, int], dict[str, int]]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["claim", "heartbeat", "checkpoint", "release", "status"])
-    parser.add_argument("--source", default="npm-registry")
+    parser.add_argument(
+        "command", choices=["claim", "heartbeat", "checkpoint", "release", "status", "migrate"]
+    )
+    parser.add_argument("--source")
     parser.add_argument("--id", default="")
     parser.add_argument("--catalog", type=Path)
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--state", type=Path)
+    parser.add_argument("--booster-lease", type=Path)
+    parser.add_argument("--checked-file", type=Path)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--ttl-hours", type=float, default=work_ledger.DEFAULT_TTL_HOURS)
     parser.add_argument("--unit")
@@ -104,8 +108,49 @@ def main() -> int:
     parser.add_argument("--branch", default="artifact-data")
     parser.add_argument("--attempts", type=int, default=5)
     args = parser.parse_args()
-    if not args.id and args.command != "status":
+    if args.command == "migrate" and not args.source:
+        parser.error("migrate needs --source")
+    args.source = args.source or "npm-registry"
+    if not args.id and args.command not in {"status", "migrate"}:
         parser.error("--id is required")
+
+    if args.command == "migrate":
+        if not (args.catalog and args.manifest and args.state):
+            parser.error("migrate needs --catalog, --manifest, and --state")
+        catalog, sizes, positions = catalog_inputs(args)
+        if args.checked_file:
+            checked_names = args.checked_file.read_text(encoding="utf-8").splitlines()
+            if any(not name for name in checked_names):
+                raise ValueError("checked file contains an empty package name")
+            checked_positions = work_ledger.checked_prefix_positions(
+                args.catalog, set(checked_names),
+            )
+            positions = {
+                unit: max(positions[unit], checked_positions[unit])
+                for unit in sizes
+            }
+        lease_document = None
+        if args.booster_lease:
+            lease_document = json.loads(args.booster_lease.read_text(encoding="utf-8"))
+
+        def operation(document):
+            updated = work_ledger.ensure_catalog(
+                document, args.source, catalog, sizes, positions,
+            )
+            if lease_document is not None:
+                updated = work_ledger.migrate_booster_leases(updated, lease_document)
+            return updated, work_ledger.status(updated)
+
+        document, _ = publish(
+            args.source,
+            operation,
+            remote=args.remote,
+            branch=args.branch,
+            attempts=args.attempts,
+            message=f"Migrate {args.source} work ledger from booster leases",
+        )
+        print(json.dumps(work_ledger.status(document), sort_keys=True))
+        return 0
 
     if args.command == "claim":
         if not (args.catalog and args.manifest and args.state):

@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from .booster import BUCKETS, owner_bucket
+from .booster import BUCKETS, is_live, owner_bucket, parse_ranges
 
 VERSION = 1
 DEFAULT_TTL_HOURS = 12.0
@@ -67,6 +67,25 @@ def catalogue_counts(path: Path, prefix: int = 0) -> tuple[dict[str, int], dict[
             if index < prefix:
                 positions[key] += 1
     return totals, positions
+
+
+def checked_prefix_positions(path: Path, checked: set[str]) -> dict[str, int]:
+    """Return each unit's longest catalogue prefix present in ``checked``."""
+    positions = {unit_id(bucket): 0 for bucket in range(BUCKETS)}
+    blocked: set[str] = set()
+    with path.open(encoding="utf-8") as stream:
+        for index, raw in enumerate(stream):
+            name = raw.rstrip("\r\n")
+            if not name:
+                raise ValueError(f"empty package name at catalogue index {index}")
+            key = unit_id(owner_bucket(name))
+            if key in blocked:
+                continue
+            if name in checked:
+                positions[key] += 1
+            else:
+                blocked.add(key)
+    return positions
 
 
 def empty_document(source: str) -> dict[str, Any]:
@@ -128,6 +147,59 @@ def ensure_catalog(document: dict[str, Any], source: str, catalog: dict[str, Any
             if isinstance(entry, dict))})
     return {"version": VERSION, "source": source, "catalog": dict(catalog),
             "units": units, "reservations": {}, "history": history[-20:]}
+
+
+def migrate_booster_leases(document: dict[str, Any], lease_document: dict[str, Any], *,
+                           now: datetime | None = None) -> dict[str, Any]:
+    """Add live legacy booster leases as reservations without disturbing ledger state."""
+    now = now or now_utc()
+    catalog = document.get("catalog")
+    if not isinstance(catalog, dict):
+        raise ValueError("ledger has no catalog generation")
+    reservations = dict(document.get("reservations", {}))
+    units = document.get("units", {})
+    leases = lease_document.get("leases", {})
+    if not isinstance(leases, dict):
+        return document
+
+    held = {
+        unit
+        for reservation in reservations.values()
+        if _live(reservation, now)
+        for unit in reservation.get("units", [])
+    }
+    changed = False
+    for actor, lease in sorted(leases.items()):
+        if actor in reservations or not is_live(lease, now):
+            continue
+        try:
+            buckets = parse_ranges(str(lease.get("ranges", "")))
+        except (AttributeError, ValueError):
+            continue
+        selected = [
+            key for key in (unit_id(bucket) for bucket in sorted(buckets))
+            if key in units
+            and isinstance(units[key], dict)
+            and units[key].get("status") != "completed"
+            and key not in held
+        ]
+        if not selected:
+            continue
+        heartbeat = _time(lease.get("heartbeat"))
+        started_at = _time(lease.get("started_at"))
+        if heartbeat is None or started_at is None:
+            raise ValueError(f"live booster lease {actor!r} has invalid timestamps")
+        ttl_hours = float(lease.get("ttl_hours", DEFAULT_TTL_HOURS))
+        reservations[actor] = {
+            "units": selected,
+            "catalog_digest": catalog["digest"],
+            "heartbeat": _stamp(heartbeat),
+            "ttl_hours": ttl_hours,
+            "started_at": _stamp(started_at),
+        }
+        held.update(selected)
+        changed = True
+    return {**document, "reservations": reservations} if changed else document
 
 
 def _prune(document: dict[str, Any], now: datetime) -> dict[str, Any]:
