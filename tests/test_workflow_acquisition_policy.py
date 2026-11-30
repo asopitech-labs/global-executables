@@ -193,6 +193,27 @@ def test_pages_has_no_duplicate_registry_completion_trigger():
     assert "workflow_run:" not in pages
 
 
+def test_pages_retries_a_failed_deploy_without_hiding_the_last_failure():
+    document = yaml.safe_load(workflow("pages.yml"))
+    job = document["jobs"]["deploy"]
+    steps = job["steps"]
+    deploys = [step for step in steps if step.get("uses") == "actions/deploy-pages@v4"]
+
+    assert job["environment"]["url"] == "${{ steps.deployment.outputs.page_url }}"
+    assert len(deploys) == 2
+    assert deploys[0]["id"] == "deployment_attempt_1"
+    assert deploys[0]["continue-on-error"] is True
+    assert deploys[1]["id"] == "deployment_attempt_2"
+    assert deploys[1]["if"] == "steps.deployment_attempt_1.outcome == 'failure'"
+    assert "continue-on-error" not in deploys[1]
+    wait = next(step for step in steps if step.get("name") == "Wait before retrying the deployment")
+    assert wait["if"] == "steps.deployment_attempt_1.outcome == 'failure'"
+    assert wait["run"] == "sleep 15"
+    output = next(step for step in steps if step.get("id") == "deployment")
+    assert "PAGE_URL_ATTEMPT_1" in output["env"]
+    assert "PAGE_URL_ATTEMPT_2" in output["env"]
+
+
 def test_feature_pull_requests_do_not_also_run_push_validation():
     validate = trigger_block(workflow("validate.yml"))
 
