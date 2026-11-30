@@ -1259,6 +1259,29 @@ from Git history without a scheduler or online identity service. See
 [Work-ledger actor identity and attestation](WORK_LEDGER_ATTESTATION.md) for key
 registration, signing, offline verification, rotation, and compromise procedures.
 
+## Opt-in registry work ledgers
+
+The scheduled registry refresh can use the same claim, publish, and checkpoint protocol
+for `pypi`, `rubygems`, and `packagist`. It is disabled by default. For a manual run, set
+the `ledger_sources` workflow input to a comma- or space-separated list. Scheduled runs
+read the repository variable `ledger_sources`. A source not in the list, an absent or
+empty ledger, a failed claim, or a claimed bucket still covered by a live legacy booster
+lease uses the legacy refresh path. The booster lease wins until cutover is complete.
+
+Cut over one source at a time in this order:
+
+1. Run `tools/work_ledger.py migrate` for the source with its current catalogue,
+   registry state, checked-name file, and live booster lease document.
+2. Verify that the status page renders the new ledger and its live reservations.
+3. Add only that source to `ledger_sources`.
+4. Watch one scheduled run through claim, bucket-limited crawl, transactional publish,
+   and checkpoint.
+5. Retire the legacy booster lease for that source.
+
+Do not reverse steps 1 and 3: the worker deliberately falls back instead of creating a
+missing ledger. To roll back, remove the source from `ledger_sources`; the next run uses
+the legacy path without changing crawler budgets, rate limits, or publication behavior.
+
 ## Registry crawl state layout
 
 Every registry crawler resumes from one logical document,

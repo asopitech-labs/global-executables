@@ -15,6 +15,10 @@ on:
         description: "Maximum downloaded artifact bytes per source"
         required: false
         default: "8000000000"
+      ledger_sources:
+        description: "Comma- or space-separated sources opted into the Git work ledger"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -149,8 +153,51 @@ jobs:
           else
             echo "No live local booster lease for ${SOURCE}; this run owns the whole rotation."
           fi
+      - name: Run one opted-in ledger work unit
+        id: ledger
+        if: steps.restore.outputs.eligible == 'true'
+        env:
+          SOURCE: ${{ matrix.source }}
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_LEDGER_SOURCES: ${{ inputs.ledger_sources }}
+          SCHEDULE_LEDGER_SOURCES: ${{ vars.ledger_sources }}
+          EXCLUDE: ${{ steps.booster.outputs.exclude }}
+          PACKAGE_BUDGET: ${{ inputs.package_budget || '3000' }}
+          BYTE_BUDGET: ${{ inputs.byte_budget || '8000000000' }}
+          ACTOR: github-actions-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.source }}
+        run: |
+          ledger_sources="${SCHEDULE_LEDGER_SOURCES}"
+          if [ "${EVENT_NAME}" = workflow_dispatch ]; then
+            ledger_sources="${DISPATCH_LEDGER_SOURCES}"
+          fi
+          case "${SOURCE}" in
+            pypi|rubygems|packagist) ;;
+            *) echo "mode=legacy" >> "$GITHUB_OUTPUT"; exit 0 ;;
+          esac
+          if ! printf '%s\n' "${ledger_sources}" | tr ',[:space:]' '\n' | grep -Fxq "${SOURCE}"; then
+            echo "mode=legacy" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          set +e
+          worker_output="$(bash tools/registry_ledger_worker.sh \
+            --source "${SOURCE}" --state-base /tmp/ci-refresh \
+            --package-budget "${PACKAGE_BUDGET}" --byte-budget "${BYTE_BUDGET}" \
+            --actor "${ACTOR}" --booster-exclusions "${EXCLUDE}")"
+          worker_status=$?
+          set -e
+          printf '%s\n' "${worker_output}"
+          if [ "${worker_status}" -ne 0 ]; then exit "${worker_status}"; fi
+          mode="$(printf '%s\n' "${worker_output}" | sed -n 's/^mode=//p' | tail -1)"
+          case "${mode}" in ledger|legacy) ;; *) exit 2 ;; esac
+          echo "mode=${mode}" >> "$GITHUB_OUTPUT"
+          if [ "${mode}" = ledger ]; then echo "published=true" >> "$GITHUB_OUTPUT"; fi
+          if printf '%s\n' "${worker_output}" | grep -qx 'observations changed'; then
+            echo "observations_changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh one transactional batch
-        if: steps.restore.outputs.eligible == 'true' && matrix.source != 'nuget'
+        if: steps.restore.outputs.eligible == 'true' && matrix.source != 'nuget' && steps.ledger.outputs.mode != 'ledger'
         env:
           SOURCE: ${{ matrix.source }}
           EXCLUDE: ${{ steps.booster.outputs.exclude }}
@@ -200,7 +247,7 @@ jobs:
           name: registry-refresh-${{ matrix.source }}
           path: /tmp/ci-refresh-${{ matrix.source }}/reports/registry-artifact-crawl.json
       - name: Publish refresh progress and update derived data
-        if: steps.restore.outputs.eligible == 'true'
+        if: steps.restore.outputs.eligible == 'true' && steps.ledger.outputs.mode != 'ledger'
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE: ${{ matrix.source }}
@@ -214,5 +261,18 @@ jobs:
             gh workflow run refresh.yml --ref main
           fi
           if printf '%s\n' "${publish_output}" | grep -qx 'published'; then
+            gh workflow run pages.yml --ref main
+          fi
+      - name: Update derived data after a ledger publication
+        if: steps.ledger.outputs.mode == 'ledger'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OBSERVATIONS_CHANGED: ${{ steps.ledger.outputs.observations_changed }}
+          PUBLISHED: ${{ steps.ledger.outputs.published }}
+        run: |
+          if [ "${OBSERVATIONS_CHANGED}" = true ]; then
+            gh workflow run refresh.yml --ref main
+          fi
+          if [ "${PUBLISHED}" = true ]; then
             gh workflow run pages.yml --ref main
           fi
