@@ -18,6 +18,7 @@ from . import __version__
 from .assessment import assess
 from .coverage import coverage_scope as _scope, coverage_warnings
 from .discovery import PackageDiscovery
+from .crawl_events import user_result
 from .installation import resolve_installation as _resolve_installation
 from .remote import DEFAULT_DATASET_URL, RemoteDataset
 from .search import Dataset
@@ -156,7 +157,6 @@ def create_server(
         Path(cache_dir) / "package-discovery-v1" if cache_dir else None,
         offline=offline,
     )
-    intake_repository = intake_repository or os.getenv("GLOBAL_EXECUTABLES_INTAKE_REPOSITORY")
     transport_security = None
     if allowed_hosts is None and host not in {"127.0.0.1", "localhost", "::1"}:
         allowed_hosts = [f"{host}:{port}", f"127.0.0.1:{port}", f"localhost:{port}"]
@@ -164,7 +164,7 @@ def create_server(
         transport_security = TransportSecuritySettings(allowed_hosts=allowed_hosts)
     mcp = FastMCP("Global Executables", instructions=(
         "Executable collision lookup over the published Git JSON dataset. Lookup tools are read-only; "
-        "verified package discovery can reserve an intake Git branch on a configured runner. "
+        "verified package discovery returns a candidate hint without submitting it by default. "
         "Absence is clear_in_index only for explicitly exhaustive snapshots; otherwise unknown. "
         "Read result warnings and coverage; a missing result is not permission to adopt a name."
     ), website_url="https://asopitech-labs.github.io/global-executables/",
@@ -187,20 +187,22 @@ def create_server(
         that no other package publishes that command. Registry metadata selects an exact release,
         then a bounded official artifact is digest-checked and its npm bin or PyPI console_scripts
         declaration is matched to an archive member. The tool never installs or executes package
-        code or writes the shared dataset. On a configured runner, a verified result also reserves
-        an immutable intake Git branch; otherwise the reservation status is unavailable. Timeouts,
+        code or writes the shared dataset. Candidate ingress is not yet defined. A designated runner
+        may explicitly enable the legacy immutable intake flow. Timeouts,
         throttling, missing releases, target mismatch, unsupported sources, and unverified
         declarations remain separate outcomes.
         """
         result = discovery_engine.discover(ecosystem, package, version, command, target)
+        result = user_result(result, ecosystem=ecosystem, package=package,
+                             version=version, target=target)
         if result.get("outcome") == "verified_entry_point" and intake_repository:
             from .git_intake import reserve_observation
             return {**result, "reservation": reserve_observation(
                 result, Path(intake_repository), remote=intake_remote)}
-        return {**result, "reservation": (
-            {"status": "unavailable", "reason": "intake_repository_not_configured"}
-            if not intake_repository else
-            {"status": "not_eligible", "reason": "entry_point_not_verified"})}
+        if intake_repository:
+            return {**result, "reservation": {
+                "status": "not_eligible", "reason": "entry_point_not_verified"}}
+        return result
 
     @_tool(mcp, "Check one executable name")
     def check_executable(name: ExecutableName, scope: ProviderScope = None) -> dict[str, Any]:
@@ -402,8 +404,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--allowed-host", action="append", default=None)
-    parser.add_argument("--intake-repository", default=os.getenv("GLOBAL_EXECUTABLES_INTAKE_REPOSITORY"),
-                        help="designated Git checkout for automatic intake reservation")
+    parser.add_argument("--intake-repository",
+                        help="legacy explicit mode: designated Git checkout for intake reservation")
     parser.add_argument("--intake-remote", default="origin")
     args = parser.parse_args(argv)
     server = create_server(
