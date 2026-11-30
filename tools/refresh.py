@@ -8,7 +8,7 @@ from dataclasses import asdict
 from datetime import date
 from pathlib import Path
 
-from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage
+from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage, sync_pypi_coverage
 from global_executables.registry_state import load_state
 
 
@@ -46,6 +46,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.registry_state and isinstance(coverage, dict):
         state = load_state(args.registry_state, {})
         coverage = sync_npm_coverage(coverage, state)
+        coverage = sync_pypi_coverage(coverage, state)
     try:
         result = rebuild(
             args.root,

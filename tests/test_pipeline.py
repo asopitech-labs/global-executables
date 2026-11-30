@@ -5,7 +5,15 @@ import sys
 from pathlib import Path
 import pytest
 from global_executables.model import shard, valid_command
-from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
+from global_executables.pipeline import (
+    DatasetShrinkError,
+    RebuildPolicy,
+    load_canonical,
+    rebuild,
+    sync_npm_coverage,
+    sync_pypi_coverage,
+)
+from global_executables.registry_state import save_state
 from global_executables.search import Dataset, DatasetIndexError
 
 ROOT=Path(__file__).parents[1]
@@ -84,6 +92,142 @@ def test_rebuild_preserves_declared_coverage_scope(tmp_path):
         "source": str(ROOT / "fixtures/intermediate/npm.jsonl"),
         **npm_scope,
     }
+
+
+def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
+    coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())
+    pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
+
+    rebuild(tmp_path, [pypi_input], "2026-11-28", coverage_kind=coverage)
+
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    assert metadata["coverage"]["pypi"] == {
+        "status": "success",
+        "records": 1,
+        "source": str(pypi_input),
+        "coverage_kind": "partial",
+        "catalog_packages": 956064,
+        "catalog_snapshot": "2026-11-29",
+        "catalog_source": "https://pypi.org/simple/",
+        "scope": (
+            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
+            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
+            "Unavailable or unreadable projects mean a missing command is not proof the name "
+            "is free."
+        ),
+    }
+    assert metadata["negative_lookup"] == "unknown"
+
+
+def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness():
+    coverage = {
+        "pypi": {
+            "coverage_kind": "exhaustive",
+            "catalog_packages": 870264,
+            "catalog_snapshot": "2026-10-20",
+            "catalog_source": "https://mirror.example/simple/",
+            "scope": (
+                "Static snapshot of PyPI's simple index; projects created later are not covered "
+                "until the catalog refresh lands."
+            ),
+            "records": 448802,
+            "status": "success",
+            "source": "pypi.jsonl",
+        },
+        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
+    }
+    state = {"sources": {"pypi": {
+        "catalog_size": 956064,
+        "catalog_fetched_at": "2026-11-29T20:34:00Z",
+        "cursor": 956064,
+        "catalog_complete": True,
+    }}}
+
+    synchronized = sync_pypi_coverage(coverage, state)
+
+    assert synchronized["pypi"]["catalog_packages"] == 956064
+    assert synchronized["pypi"]["catalog_snapshot"] == "2026-11-29"
+    assert synchronized["pypi"]["catalog_source"] == "https://mirror.example/simple/"
+    assert synchronized["pypi"]["coverage_kind"] == "partial"
+    assert synchronized["pypi"]["records"] == 448802
+    assert synchronized["pypi"]["status"] == "success"
+    assert synchronized["pypi"]["source"] == "pypi.jsonl"
+    assert "until the catalog refresh lands" not in synchronized["pypi"]["scope"]
+    assert "missing command is not proof the name is free" in synchronized["pypi"]["scope"]
+    assert synchronized["npm"] == coverage["npm"]
+
+
+@pytest.mark.parametrize("state", [
+    None,
+    {},
+    {"sources": None},
+    {"sources": {"pypi": None}},
+    {"sources": {"pypi": {"catalog_size": True, "catalog_fetched_at": "not-a-date"}}},
+])
+def test_pypi_catalog_coverage_ignores_missing_or_malformed_state(state):
+    stale_scope = "Static snapshot until the catalog refresh lands."
+    coverage = {"pypi": {
+        "coverage_kind": "exhaustive",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": stale_scope,
+    }}
+
+    synchronized = sync_pypi_coverage(coverage, state)
+
+    assert synchronized["pypi"] == {
+        "coverage_kind": "partial",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": stale_scope,
+    }
+
+
+def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
+    synchronized = sync_pypi_coverage(
+        {"pypi": "partial"},
+        {"sources": {"pypi": {
+            "catalog_size": 956064,
+            "catalog_fetched_at": "2026-11-29T20:34:00+00:00",
+        }}},
+    )
+
+    assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
+
+
+def test_refresh_syncs_pypi_coverage_from_registry_state(tmp_path):
+    coverage_map = tmp_path / "coverage-map.json"
+    coverage_map.write_text(json.dumps({"pypi": {
+        "coverage_kind": "partial",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": "Static snapshot until the catalog refresh lands.",
+    }}))
+    state = tmp_path / "registry-state"
+    save_state(state, {"version": 1, "sources": {"pypi": {
+        "catalog_size": 956064,
+        "catalog_fetched_at": "2026-11-29T20:34:00Z",
+    }}})
+    report = tmp_path / "refresh.json"
+    pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
+    environment = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "tools/refresh.py"), str(pypi_input),
+         "--root", str(tmp_path), "--snapshot", "2026-11-30",
+         "--coverage-map", str(coverage_map), "--registry-state", str(state),
+         "--report", str(report)],
+        capture_output=True, text=True, env=environment,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    descriptor = metadata["coverage"]["pypi"]
+    assert descriptor["catalog_packages"] == 956064
+    assert descriptor["catalog_snapshot"] == "2026-11-29"
+    assert descriptor["coverage_kind"] == "partial"
+    assert descriptor["records"] == 1
+    assert "until the catalog refresh lands" not in descriptor["scope"]
 
 
 def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
@@ -244,3 +388,75 @@ def test_scope_indexes_filter_logical_provider_dimensions(tmp_path):
     assert dataset.search(scope={"language":"javascript"}) == ["envcp", "foocli"]
     assert dataset.check("envcp", {"language":"javascript", "distribution":"debian"})["found"] is False
     assert dataset.check("envcp", {"registry":"npm"})["found"] is True
+
+
+def test_go_name_rule_matches_the_go_import_path_check():
+    """The Go test reads the same fixture through module.CheckImportPath."""
+    from global_executables.model import go_installable_command
+    fixture=json.loads((ROOT/"internal/goproxy/testdata/command-names.json").read_text())
+    assert [n for n in fixture["installable"] if not go_installable_command(n)] == []
+    assert [n for n in fixture["uninstallable"] if go_installable_command(n)] == []
+
+
+def _go_row(command, package="example.com/m"):
+    return {"command":command,"ecosystem":"go","package":package,"version":"v1.0.0",
+            "repository":None,"source":"fixture","confidence":"direct"}
+
+
+def test_uninstallable_go_names_already_published_leave_without_a_shrink_reason(tmp_path):
+    """Before #120 the Go walk published directory names such as " 01_facade" that
+    `go install` cannot build; partial Go coverage kept them on every refresh."""
+    first=tmp_path/"go.jsonl"
+    first.write_text("".join(json.dumps(r)+"\n" for r in (
+        _go_row("gofmt"), _go_row(" 01_facade"), _go_row("Zadatak 1"), _go_row("{}"))))
+    pypi=tmp_path/"pypi.jsonl"
+    pypi.write_text(json.dumps({"command":"{}","ecosystem":"pypi","package":"braces",
+                                "version":"1","repository":None,"source":"fixture",
+                                "confidence":"direct"})+"\n")
+    # Publish the old state the way it was published before the rule existed.
+    from global_executables import pipeline
+    original=pipeline.installable_provider
+    pipeline.installable_provider=lambda command, provider: True
+    try:
+        rebuild(tmp_path,[first,pypi],"2026-11-26",coverage_kind="partial")
+    finally:
+        pipeline.installable_provider=original
+    assert {" 01_facade","Zadatak 1","{}","gofmt"} <= set(load_canonical(tmp_path))
+
+    # The Go observations are unchanged (modules are not re-read), and the walk
+    # may not even list the old rows: both cases must drop the names.
+    for go_input in (first, tmp_path/"empty-go.jsonl"):
+        if not go_input.exists():
+            go_input.write_text(json.dumps(_go_row("gofmt"))+"\n")
+        result=rebuild(tmp_path,[go_input,pypi],"2026-11-27",coverage_kind="partial")
+        records=load_canonical(tmp_path)
+        assert set(records) == {"gofmt","{}"}
+        assert [p["ecosystem"] for p in records["{}"]["providers"]] == ["pypi"]
+        assert result.unique_executables == 2 and result.shrink_reason is None
+
+
+def test_uninstallable_go_rows_are_reported_as_rejected(tmp_path):
+    rows=tmp_path/"go.jsonl"
+    rows.write_text(json.dumps(_go_row("ok"))+"\n"+json.dumps(_go_row("tugas13 "))+"\n")
+    result=rebuild(tmp_path,[rows],"2026-11-27")
+    assert set(load_canonical(tmp_path)) == {"ok"}
+    assert result.rejected_records == 1
+    assert result.rejected[0]["command"] == "tugas13 "
+    assert result.rejected[0]["reason"] == "not an installable command name for this ecosystem"
+
+
+def test_a_real_shrink_is_still_refused_alongside_go_cleanup(tmp_path):
+    first=tmp_path/"in.jsonl"
+    first.write_text(json.dumps(_go_row("Zadatak 1"))+"\n"+json.dumps(
+        {"command":"keepme","ecosystem":"npm","package":"keepme","version":"1",
+         "repository":None,"source":"fixture","confidence":"direct"})+"\n")
+    from global_executables import pipeline
+    original=pipeline.installable_provider
+    pipeline.installable_provider=lambda command, provider: True
+    try:
+        rebuild(tmp_path,[first],"2026-11-26",coverage_kind="exhaustive")
+    finally:
+        pipeline.installable_provider=original
+    empty=tmp_path/"empty.jsonl"; empty.write_text("")
+    with pytest.raises(DatasetShrinkError):
+        rebuild(tmp_path,[empty],"2026-11-27",coverage_kind="exhaustive")

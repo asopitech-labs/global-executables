@@ -121,6 +121,35 @@ def test_ci_periodically_refreshes_every_completed_registry_in_parallel():
     )
 
 
+def test_registry_refresh_merges_the_booster_handover_after_cache_restore():
+    steps = yaml.safe_load(workflow("registry-refresh.yml"))["jobs"]["refresh"]["steps"]
+    names = [step.get("name", "") for step in steps]
+    restore = names.index("Restore the schedule cache")
+    merge = names.index("Merge the local booster schedule cache")
+    ownership = names.index("Find the buckets a local booster owns")
+    step = steps[merge]
+
+    assert restore < merge < ownership
+    assert step["continue-on-error"] is True
+    assert step["if"] == "steps.restore.outputs.eligible == 'true'"
+    assert "tools/cache_handover.py enabled" in step["run"]
+    assert "tools/cache_handover.py merge" in step["run"]
+    assert "origin/artifact-data" in step["run"]
+
+
+def test_pypi_catalog_refresh_runs_before_eligibility_and_uses_contact():
+    refresh = workflow("registry-refresh.yml")
+    restore = refresh.split("Restore the completed source checkpoint", 1)[1].split(
+        "Prepare the schedule cache", 1
+    )[0]
+
+    assert "tools/pypi_catalog.py" in restore
+    assert restore.index("tools/pypi_catalog.py") < restore.index("eligible=true")
+    assert 'REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}' in refresh
+    assert 'elif [ "${SOURCE}" = pypi ]; then' in restore
+    assert "PyPI catalog work is always eligible" in restore
+
+
 def test_go_refresh_can_finish_a_catalog_after_the_page_limit_is_reached():
     steps = yaml.safe_load(workflow("registry-refresh.yml"))["jobs"]["refresh"]["steps"]
     restore = next(step for step in steps if step.get("name") == "Restore the completed source checkpoint")
@@ -167,6 +196,27 @@ def test_pages_has_no_duplicate_registry_completion_trigger():
 
     assert "workflow_dispatch:" in pages
     assert "workflow_run:" not in pages
+
+
+def test_pages_retries_a_failed_deploy_without_hiding_the_last_failure():
+    document = yaml.safe_load(workflow("pages.yml"))
+    job = document["jobs"]["deploy"]
+    steps = job["steps"]
+    deploys = [step for step in steps if step.get("uses") == "actions/deploy-pages@v4"]
+
+    assert job["environment"]["url"] == "${{ steps.deployment.outputs.page_url }}"
+    assert len(deploys) == 2
+    assert deploys[0]["id"] == "deployment_attempt_1"
+    assert deploys[0]["continue-on-error"] is True
+    assert deploys[1]["id"] == "deployment_attempt_2"
+    assert deploys[1]["if"] == "steps.deployment_attempt_1.outcome == 'failure'"
+    assert "continue-on-error" not in deploys[1]
+    wait = next(step for step in steps if step.get("name") == "Wait before retrying the deployment")
+    assert wait["if"] == "steps.deployment_attempt_1.outcome == 'failure'"
+    assert wait["run"] == "sleep 15"
+    output = next(step for step in steps if step.get("id") == "deployment")
+    assert "PAGE_URL_ATTEMPT_1" in output["env"]
+    assert "PAGE_URL_ATTEMPT_2" in output["env"]
 
 
 def test_feature_pull_requests_do_not_also_run_push_validation():

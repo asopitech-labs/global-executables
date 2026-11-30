@@ -81,12 +81,13 @@ and Arch core are marked `exhaustive` for their declared x86_64 file indexes;
 Homebrew's complete formula catalog is also marked `exhaustive` because its
 official API supplies the executable inventory. npm is `exhaustive` for the declared
 ecosyste.ms critical population; crates.io, RubyGems, Packagist, and NuGet are
-exhaustive for their declared catalogs. That snapshot still records PyPI and Go as
-`partial`; PyPI's crawl has since reached its full catalog and carries the exhaustive
-marking into the next publication, while Go stays `partial` until its retry set clears.
+exhaustive for their declared catalogs. PyPI and Go remain `partial`: finishing PyPI's
+current catalog walk does not prove that its moving project population or every
+artifact is exhaustive, while Go stays `partial` until its retry set clears.
 
 The registry artifact crawler is resumable and budgeted. CI regenerates npm's finite
-critical catalog from ecosyste.ms and reuses the PyPI catalog snapshot, reads the crates.io database dump,
+critical catalog from ecosyste.ms, conditionally refreshes PyPI's Simple JSON catalog
+at most daily, reads the crates.io database dump,
 distils Go's module index into a module catalog, enumerates RubyGems' compact-index
 names catalog, and enumerates Packagist's package catalog. For
 each selected package it reads authoritative package metadata, or the smallest
@@ -182,14 +183,15 @@ catalog cursor has now reached its enumerated name list. The row column is the
 | NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
 | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
 | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
-| PyPI | `exhaustive` | 870,264 / 870,264 (100%) | 388,484 | CI refresh matrix |
+| PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 388,484 | CI refresh matrix and local booster |
 | npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
 | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
 
-Go alone remains `partial` after reaching its cursor: its retry set still holds the
+Go remains `partial` after reaching its cursor: its retry set still holds the
 widest module archives, so no pass has yet finished inside its budget with an empty
-retry set. A source cannot be marked exhaustive while any cursor, artifact, or failure
-remains unresolved.
+retry set. PyPI also remains `partial`: a completed cursor covers the published catalog,
+not all projects or all executable declarations. A source cannot be marked exhaustive
+while any cursor, artifact, catalog-freshness gap, or failure remains unresolved.
 
 CI owns crates.io and the bounded npm critical population; both finish comfortably
 inside one job. The `registry-refresh.yml` matrix owns the steady-state refresh of every
@@ -417,8 +419,15 @@ Each mounted source state directory contains:
 
 The DB and derived index are local operational state and are not published. Go extends
 its catalog from the chronological upstream index, and CI replaces npm's critical
-catalog before each daily sweep. PyPI, RubyGems, and Packagist reuse their sampled
-catalogs until an operator deliberately refreshes them. A stop
+catalog before each daily sweep. The PyPI matrix leg conditionally fetches the Simple
+JSON catalog at most once every 24 hours and appends only new names; disappeared names
+remain in place so cursor positions and ownership buckets do not change. A booster
+imports that published tail only when its local catalog is an exact prefix. Its supervisor
+checks at crawler start and every `min(PUBLISH_INTERVAL, 1 hour)` while the crawler keeps
+running. The Go crawler calls `SyncCatalog` at the start of each pass, reuses the immutable
+prefix index, and indexes the new tail without a restart; fetch, validation, or prefix
+divergence errors are logged and leave the local catalog unchanged. RubyGems and Packagist
+reuse their sampled catalogs until an operator deliberately refreshes them. A stop
 between a Go catalog replacement and DB metadata commit is reconciled from the file
 tail on restart.
 
@@ -735,7 +744,7 @@ The crawl keeps two kinds of information apart, the way shields.io does:
 | | history | cache |
 | --- | --- | --- |
 | what | the observations (rows), `unavailable`/failure records, catalogue cursors, change-feed cursors and queues, `due_floor`, `extraction_revision` | when each package was last looked at (`<day>:<streak><outcome>:<version>`, one for **every** inspected package, with or without commands), the position of the refresh rotation, anything that only schedules the next look (ETag/Last-Modified validators, TTL class, backoff tier) |
-| where | `artifact-data` (git): the sharded `registry-state/` and the row transport shards | `data/production/cache/<source>.cache.gz`, never committed (`.gitignore`), kept between CI runs by `actions/cache` and between local runs by the file itself |
+| where | `artifact-data` (git): the sharded `registry-state/` and the row transport shards | `data/production/cache/<source>.cache.gz`, normally uncommitted (`.gitignore`), kept between CI runs by `actions/cache` and between local runs by the file itself; an enabled booster also publishes a throttled copy at `artifact-data:data/production/handover/<source>.cache.gz` |
 | written | only when something actually changed: a new version, different extracted commands, an availability change, a feed that advanced | on every look, including "nothing changed" |
 | lost | never: it is the product | at any time: nothing is wrong, the next run is just more expensive |
 
@@ -882,6 +891,13 @@ history and stay cheap). `actions/cache` evicts only entries unused for seven da
 every source runs several times a day, so this is an exception, not the steady state;
 the 2026-10-09 window in which every cache save failed (#67) is the reason the first
 sweep after it still reads mostly unseen packages.
+- Booster handover: for enabled sources (currently PyPI), Actions merges the published
+  handover after restoring `actions/cache` and before deciding which rotation buckets a
+  live booster owns. Per package the later check day wins; an equal day keeps Actions'
+  entry, and Actions keeps its own rotation cursor unless its cache is cold. A missing,
+  unreadable, other-format or other-extraction-revision handover is ignored. The merged
+  cache is saved by the normal `actions/cache` step, so Actions keeps a warm takeover
+  baseline even while the lease is live.
 
 Rollback: revert the PR. Old readers ignore the missing fields and the rotation restarts
 at the cold position; a leftover cache is harmless and can be deleted.
@@ -934,14 +950,27 @@ Three mechanisms, none of which needs a coordinator:
    its heartbeat; an overlapping request while another lease is alive is refused
    (exit 4). Leases are changed by applying an operation to the freshest branch head
    (rebuild on a non-fast-forward push), so two machines never lose each other's lease.
+   At publication or heartbeat time, `progress` also records the local cache's catalog and
+   outcome totals. Actions copies a live lease into the source report under `booster`; this
+   is separate visibility and does not change the report's canonical `checked`, `outcomes`,
+   `coverage_kind`, `complete`, or status/aggregate semantics. An expired lease removes the
+   overlay from the next report publication. A booster-only change produces at most one
+   report commit for each lease heartbeat.
 3. **What Actions skips.** `registry-refresh.yml` runs `tools/booster.py exclusions` and
    passes `--rotation-exclude <ranges>` to the crawler: the *rotation* entries of leased
-   buckets advance the cursor without a request. Feed work, retries, the catalogue walk
-   and the feed cursor are never skipped, so a change in a leased bucket is still read by
-   Actions at once. When the heartbeat is older than the TTL the exclusion is empty and
+   buckets advance the cursor without a request. The catalogue walk applies the same
+   ownership rule: Actions advances leased positions without requesting them, while the
+   booster reads its owned tail after the periodic catalogue sync. Feed work and its cursor
+   stay with Actions, so an announced change in a leased bucket is still read there at once.
+   When the heartbeat is older than the TTL the exclusion is empty and
    Actions owns the whole rotation again: a laptop that sleeps or loses power returns
-   its buckets within twelve hours without anybody acting. A failed lookup also means "own
-   everything". The booster runs the same crawler with `--rotation-include <ranges>
+   its buckets within twelve hours without anybody acting. Actions has already merged the
+   latest handover on every PyPI leg, whether or not that lease was live. The booster
+   publishes that handover about once every 24 hours when its cache changes (and forces
+   one final copy on a graceful stop), so an ungraceful failure can leave Actions missing
+   at most the booster's final 24 hours of checks when takeover begins; those packages are
+   the remaining worst-case redundant work. A failed lookup also means "own everything".
+   The booster runs the same crawler with `--rotation-include <ranges>
    --no-feed`, so it visits only its buckets and never touches the feed or its cursor.
 
 ### Publication: deltas
@@ -969,9 +998,20 @@ existing rebuild-from-the-latest-branch retry loop, under the machine-wide publi
 lock. Publications are batched: one commit per `PUBLISH_INTERVAL` (hourly), and the lease
 heartbeat adds one tiny commit per hour at most.
 
-History and cache are untouched: the booster's schedule cache (`<dir>/data/production/cache`)
-stays on disk between runs, which is what makes its own cold starts rare, and is never
-published; the rows and failure records are history and follow the delta rules above.
+The booster's schedule cache (`<dir>/data/production/cache`) stays on disk between runs,
+which makes its own cold starts rare. For enabled sources, publication also copies the
+frozen `.snap/cache.gz` byte-for-byte to
+`artifact-data:data/production/handover/<source>.cache.gz`. Only the booster writes that
+path. The same staged commit contains
+`artifact-data:data/production/handover/<source>.json`, whose `published_at`, `entries`,
+`extraction_revision`, and cache `sha256` describe that exact copy. It writes both files
+when the cache is absent, the sidecar timestamp is older than 24 hours, or a graceful
+stop forces the final publication. A missing or unreadable sidecar makes an existing
+cache stale without requiring Git history; the shared publisher continues to fetch only
+the `artifact-data` tip with `--depth=1`. A file over 40 MB or for another extraction
+revision is skipped. Deterministic gzip means equal bytes rewrite neither file and
+produce no commit. These files are still disposable cache, not history; the rows and
+failure records remain the history and follow the delta rules above.
 
 ### Running it
 
@@ -1005,6 +1045,38 @@ supervisor's in `<dir>/supervisor.pid`); a stale file, or one naming an unrelate
 is ignored, and a second start for the same directory is refused (exit 3), including when
 a crawler is running without a PID file. `local_booster.sh pypi stop` also stops such a crawler.
 
+### Running it in a container
+
+For an always-on machine, `Dockerfile.booster` packs the supervisor, the Go crawler and the
+git-based publication into one image (native mode inside the container, no Docker socket),
+and `deploy/booster/compose.yml` runs it with `restart: unless-stopped`, a health check and
+the working directory on the named volume `booster-data` (`/data`: `ge-crawl`, `ge-crawl-pypi`
+with the bbolt store, and the git object store `git`). On the host:
+
+```bash
+git clone https://github.com/asopitech-labs/global-executables && cd global-executables/deploy/booster
+cp booster.env.example booster.env          # CONTACT, BOOSTER_ID (one lease name per machine)
+install -m 600 /dev/null github_token       # then write a token that may push to artifact-data
+docker compose up -d --build
+docker compose logs -f pypi                 # "<id> holds 0-255"; docker inspect shows the health
+```
+
+The image carries no credentials. `github_token` is mounted as a Compose secret at
+`/run/secrets/github_token` and read by a git credential helper at push time; it never
+enters the environment, the image or the logs. It needs only `contents: write` on this
+repository (a fine-grained token limited to it is enough; it pushes to `artifact-data`
+only). `booster.env` and `github_token` are git-ignored and excluded from the build context.
+
+`docker stop` / `docker restart` send SIGTERM through tini: the supervisor stops the crawler,
+publishes once more and releases the lease, so `stop_grace_period` is 20 minutes. A
+re-created container keeps its state and resumes. The container is `unhealthy` when the
+supervisor is gone or the crawler has not committed a package for `HEALTH_MAX_STALE` seconds
+(3600); the supervisor's own `STALL_TIMEOUT` restart acts first. To move a booster to another
+machine: stop the old one cleanly (it releases its lease), optionally copy its `<BASE>` and
+`<BASE>-pypi` directories into the volume (skip `*.corrupt-*` stores) to avoid re-reading the
+published state, then start the new one under its own `BOOSTER_ID`. Starting the new one
+while the old lease is alive is refused (exit 4, the container restarts and retries).
+
 **Native mode needs no container runtime.** `seed`, `merge` and `publish` of
 `crawl_parallel.sh` are git and Python only; only `start` (container mode), `status`,
 `watch` and `stop` require Docker or Podman. (Before this, the script refused to load
@@ -1017,9 +1089,14 @@ is opened with fsync on, but it is a live file: a machine snapshot/restore that 
 file-by-file while the crawler writes (seen on 2026-10-13 after a box reboot: `invalid page
 type: 97544: 10` in `BoltStore.Commit`) leaves it inconsistent. The exported state (registry
 state, observation rows, schedule cache) is written atomically and is the source of truth.
-The booster therefore runs the crawler with `--verify-store`: on its first open per process
-the store is checked (`tx.Check`); a damaged store is renamed to
+With `VERIFY_STORE=1` the booster runs the crawler with `--verify-store`: on its first open
+per process the store is checked (`tx.Check`); a damaged store is renamed to
 `pypi-crawl.db.corrupt-<UTC timestamp>` (never deleted) and rebuilt from the exported state.
+The check is off by default since 2026-11-27: it needs time and memory proportional to the
+store, and on a 15 GB machine an ~840 MB PyPI store ran for over 30 minutes, grew past 11 GB
+and was OOM-killed on every start, so the booster never crawled. Run it by hand after a
+snapshot/restore or a suspected crash, when the machine has the memory to spare:
+`VERIFY_STORE=1 tools/local_booster.sh pypi run` (or `go-registry-crawler crawl ... --verify-store`).
 A corruption panic found later is caught, the store is quarantined the same way and the
 crawler exits with status 75. The supervisor restarts an exited crawler; more than
 `CRASH_LIMIT` (3) exits within `CRASH_WINDOW` (1800 s) is a crash loop: the supervisor
@@ -1068,8 +1145,10 @@ live leases). A package missing from the catalogue (created on PyPI after the ca
 taken, so known only from the change feed, e.g. `libcuopt-*`) belongs to the feed reader,
 Actions: the booster reads no feed and walks only its catalogue, so it never sees such a
 package. A package the feed announced this pass is read by Actions as a feed event in any
-bucket. Both writers use the same published catalogue; the check below flags a booster whose
-catalogue differs.
+bucket. Both writers converge on the same published catalogue. If Actions publishes a new
+tail before the booster's next periodic sync, `owners` reports those queued names as
+`catalog_lag` rather than fatal `orphans`; the next successful sync makes the booster their
+active owner. Other catalogue differences remain visible through `catalogs_match`.
 
 A newer result supersedes an older failure, whoever recorded it: a delta publish takes the
 writer's schedule cache together with its base (`.base/cache.gz`), and a package checked
@@ -1091,8 +1170,10 @@ re-reads any package whose latest version differs from its check.
 `tools/booster.py owners --dir <BASE>-pypi` lists the published failure entries with their
 owner; `orphans` (no owner: not queued for retry, or outside both writers' scope) and
 `duplicates` must be 0 (`--fail-on-orphans` exits 5 otherwise). `local_booster.sh status`
-prints it, every publish logs `retry owners: {"duplicates": 0, "orphans": 0}`, and the
-lease progress carries both counts.
+prints it, every publish logs
+`retry owners: {"catalog_lag": 0, "duplicates": 0, "orphans": 0}`, and the lease progress
+carries all three counts alongside its coverage fields. `catalog_lag` is informational
+propagation delay and does not make `--fail-on-orphans` fail.
 
 **Coverage accounting.** `tools/local_booster.sh pypi status` (or `tools/booster.py coverage
 --source pypi --dir <BASE>-pypi`) puts every catalogue position in exactly one category:

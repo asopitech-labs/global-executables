@@ -27,10 +27,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
+import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable, Iterable
+from typing import Any, Callable, Iterable, NamedTuple
 
 BUCKETS = 256
 LEASE_VERSION = 1
@@ -43,6 +45,36 @@ _ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}\Z")
 
 class LeaseConflict(Exception):
     """Another live lease already owns part of the requested range."""
+
+
+class CatalogSyncResult(NamedTuple):
+    appended: int
+    reason: str
+
+
+def sync_catalog_append(local: Path, published: Path) -> CatalogSyncResult:
+    """Import ``published`` only when it is byte-for-byte equal or appends to ``local``."""
+    published_body = published.read_bytes()
+    local_body = local.read_bytes() if local.is_file() else b""
+    if published_body == local_body:
+        return CatalogSyncResult(0, "unchanged")
+    if (local_body and not local_body.endswith(b"\n")) or not published_body.endswith(b"\n"):
+        return CatalogSyncResult(0, "not-strict-append")
+    if not published_body.startswith(local_body):
+        return CatalogSyncResult(0, "not-strict-append")
+    local.parent.mkdir(parents=True, exist_ok=True)
+    descriptor, temporary_name = tempfile.mkstemp(prefix=f".{local.name}.", suffix=".tmp", dir=local.parent)
+    temporary = Path(temporary_name)
+    try:
+        os.fchmod(descriptor, 0o644)
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(published_body)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, local)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return CatalogSyncResult(published_body[len(local_body):].count(b"\n"), "appended")
 
 
 def owner_bucket(name: str) -> int:
@@ -489,6 +521,60 @@ def coverage(catalog: list[str], checks: dict[str, Any], unavailable: Iterable[s
             "checked_outside_catalog": sum(1 for name in checks if name not in names)}
 
 
+def progress_summary(directory: Path, source: str, owners: dict[str, Any],
+                     now: datetime | None = None) -> dict[str, Any]:
+    """Return lease progress, retaining the base ownership shape when coverage is unavailable.
+
+    Coverage is informational and must never prevent a heartbeat.  In particular, a missing,
+    damaged or obsolete cache is a cold start and leaves only the ownership progress keys.
+    """
+    from .refresh_policy import read_cache
+
+    production = directory / "data/production"
+    checks, rotation_cursor, found = read_cache(production / "cache" / f"{source}.cache.gz")
+    result = {
+        "checked": len(checks),
+        "cache": found,
+        "orphans": owners.get("orphans"),
+        "duplicates": owners.get("duplicates"),
+        "catalog_lag": owners.get("catalog_lag"),
+    }
+    if not found:
+        return result
+    try:
+        from .registry_state import load_state
+
+        entry = load_state(production / "registry-state").get("sources", {}).get(source, {})
+        if not isinstance(entry, dict):
+            return result
+        catalog_name = next(
+            (entry.get(key) for key in ("projects_file", "names_file", "packages_file")
+             if isinstance(entry.get(key), str) and entry.get(key)),
+            None,
+        )
+        if catalog_name is None:
+            return result
+        with (directory / catalog_name).open(encoding="utf-8") as stream:
+            catalog = [line.split("\t", 1)[0].rstrip("\n") for line in stream if line.strip()]
+        retries = next(
+            (value for key, value in entry.items() if key.startswith("retry_") and isinstance(value, list)),
+            [],
+        )
+        summary = coverage(catalog, checks, entry.get("unavailable") or {}, entry.get("failures") or {},
+                           retries, rotation_cursor)
+    except Exception:
+        # This enhancement is deliberately fail-open: the lease heartbeat is more important
+        # than optional visibility, including for unexpected local filesystem damage.
+        return result
+    keys = (
+        "catalog_size", "has_commands", "no_commands", "unreadable", "unavailable",
+        "unaccounted", "rotation_cursor", "checked_outside_catalog",
+    )
+    result.update({key: summary[key] for key in keys})
+    result["computed_at"] = (now or now_utc()).astimezone(timezone.utc).isoformat()
+    return result
+
+
 # --- retry ownership invariant --------------------------------------------------------------
 
 def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_catalog: set[str],
@@ -500,7 +586,10 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
     those buckets, announced by the feed (``feed_pending``), or missing from its catalogue
     (the published one).  A booster owns a queued package in its buckets that its own
     catalogue (``booster_catalog``, default the published one) lists.  A failure entry that
-    is not queued for retry has no owner at all.  ``orphans`` and ``duplicates`` must be 0.
+    is not queued for retry has no owner at all. A newly published name can temporarily be
+    absent from the booster's catalogue until its next periodic sync; ``catalog_lag`` reports
+    that separately instead of treating expected propagation delay as a fatal orphan.
+    ``orphans`` and ``duplicates`` must be 0.
     """
     now = now or now_utc()
     booster_catalog = published_catalog if booster_catalog is None else booster_catalog
@@ -520,6 +609,7 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
     announced = entry.get("feed_pending") if isinstance(entry.get("feed_pending"), dict) else {}
     owners: dict[str, list[str]] = {}
     overlap: list[str] = []
+    lagging: dict[str, dict[str, Any]] = {}
     for name in sorted(set(failures) | queued):
         found: list[str] = []
         if name in queued:
@@ -534,8 +624,11 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
                     overlap.append(name)
                 else:
                     found.append(f"booster:{booster}")
+            elif booster is not None and name in published_catalog and name not in announced:
+                lagging[name] = {"booster": booster, "bucket": owner_bucket(name),
+                                 "reason": failures.get(name, "")}
         owners[name] = found
-    orphans = sorted(name for name, found in owners.items() if not found)
+    orphans = sorted(name for name, found in owners.items() if not found and name not in lagging)
     duplicates = sorted(name for name, found in owners.items() if len(found) > 1)
     counts: dict[str, int] = {}
     for found in owners.values():
@@ -546,4 +639,5 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
                                                           "queued": name in queued,
                                                           "in_published_catalog": name in published_catalog,
                                                           "bucket": owner_bucket(name)} for name in orphans},
-            "duplicates": len(duplicates), "duplicated": duplicates, "feed_overlap": overlap}
+            "duplicates": len(duplicates), "duplicated": duplicates, "feed_overlap": overlap,
+            "catalog_lag": len(lagging), "lagging": lagging}

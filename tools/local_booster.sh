@@ -30,6 +30,10 @@
 #   STOP_TIMEOUT        seconds to wait for the crawler to exit on stop, default 300
 #   WATCH_INTERVAL      seconds between supervisor checks of the crawler, default 60
 #   STALL_TIMEOUT       native: restart a crawler without progress for this long, default 1800
+#   VERIFY_STORE        1 = check the whole local store (bbolt tx.Check) before the first pass,
+#                       default 0. The full check needs memory and time proportional to the store
+#                       (an ~840 MB store took >30 min and >11 GB, and was OOM-killed on a 15 GB
+#                       machine); a corruption found later is still quarantined (exit 75).
 #   CRASH_LIMIT, CRASH_WINDOW  more than CRASH_LIMIT exits/stalls in CRASH_WINDOW seconds
 #                       (default 3 in 1800) hands the lease back to Actions
 #   CRAWLER_BIN         native: use this crawler binary instead of building one
@@ -82,7 +86,12 @@ STALL_TIMEOUT="${STALL_TIMEOUT:-1800}"
 # third of the TTL), so the TTL does not have to follow PUBLISH_INTERVAL.
 HEARTBEAT_INTERVAL="${HEARTBEAT_INTERVAL:-3600}"
 WATCH_INTERVAL="${WATCH_INTERVAL:-${CRASH_CHECK:-60}}"
-for limit in "${HEARTBEAT_INTERVAL}" "${PUBLISH_INTERVAL}"; do
+# A running PyPI crawler re-reads the catalogue at the start of every pass. Keep its
+# atomically replaced file current at least as often as publication, and never wait more
+# than an hour even when publications are less frequent.
+CATALOG_SYNC_INTERVAL=3600
+[ "${PUBLISH_INTERVAL}" -lt "${CATALOG_SYNC_INTERVAL}" ] && CATALOG_SYNC_INTERVAL="${PUBLISH_INTERVAL}"
+for limit in "${HEARTBEAT_INTERVAL}" "${PUBLISH_INTERVAL}" "${CATALOG_SYNC_INTERVAL}"; do
   [ "${WATCH_INTERVAL}" -gt "${limit}" ] && WATCH_INTERVAL="${limit}"
 done
 
@@ -92,6 +101,13 @@ export PACKAGE_BUDGET PUBLISH_LOCK="${PUBLISH_LOCK:-/tmp/global-executables-arti
 
 say() { printf '%s %s\n' "$(date -u +%FT%TZ)" "$*"; }
 lease() { python3 "${ROOT_DIR}/tools/booster.py" "$1" --source "${SOURCE}" --id "${BOOSTER_ID}" --ranges "${BOOSTER_RANGES}" --ttl-hours "${LEASE_TTL_HOURS}" "${@:2}"; }
+lease_failure_text() {
+  if [ "$1" -eq 4 ]; then
+    echo "the lease was refused: another live booster holds part of ${BOOSTER_RANGES}"
+  else
+    echo "could not reach artifact-data (exit $1); will retry"
+  fi
+}
 
 user_agent() {
   [ -n "${CONTACT:-}" ] || { echo "set CONTACT to an e-mail address or URL: it goes into the User-Agent so the registry can reach you" >&2; exit 2; }
@@ -100,8 +116,32 @@ user_agent() {
 
 crawler_args() {
   echo "--continuous --rotation-include ${BOOSTER_RANGES} --no-feed --workers ${WORKERS} \
---max-bytes-per-second ${MAX_BYTES_PER_SECOND} --pause ${PAUSE}s --pause-jitter 0.3 --verify-store"
+--max-bytes-per-second ${MAX_BYTES_PER_SECOND} --pause ${PAUSE}s --pause-jitter 0.3"
+  [ "${VERIFY_STORE:-0}" != 1 ] || echo " --verify-store"
   [ "${MODE}" != native ] || echo " --progress-file ${PROGRESS_FILE}"
+}
+
+# Actions publishes PyPI's catalogue as an append-only file. Import its tail before
+# every crawler start (including supervisor restarts), but never replace a local
+# catalogue whose prefix differs: its cursor and owner buckets describe that order.
+sync_catalog() {
+  [ "${SOURCE}" = pypi ] || return 0
+  local published
+  if ! published="$(mktemp "${TMPDIR:-/tmp}/ge-pypi-catalog.XXXXXX")"; then
+    say "could not create a temporary PyPI catalogue; keeping the local catalogue"
+    return 0
+  fi
+  if git -C "${ROOT_DIR}" fetch --quiet --depth=1 origin artifact-data && \
+     git -C "${ROOT_DIR}" show "FETCH_HEAD:data/production/pypi-projects.txt" > "${published}"; then
+    if ! python3 "${ROOT_DIR}/tools/booster.py" sync-catalog \
+      --published "${published}" --local "${DIR}/data/production/pypi-projects.txt"; then
+      say "could not synchronize the published PyPI catalogue; keeping the local catalogue"
+    fi
+  else
+    say "could not read the published PyPI catalogue; keeping the local catalogue"
+  fi
+  rm -f "${published}" || true
+  return 0
 }
 
 # The progress file's modification time (empty while it does not exist).
@@ -174,6 +214,7 @@ refuse_double_start() {
 }
 
 start_crawler() {
+  sync_catalog
   if [ "${MODE}" = native ]; then
     NO_CONTAINER=1 bash "${ROOT_DIR}/tools/crawl_parallel.sh" start
     local binary="${CRAWLER_BIN:-${BASE}-bin/go-registry-crawler}"
@@ -225,36 +266,26 @@ publish_now() {
   if [ -n "${PUBLISH_CMD:-}" ]; then
     bash -c "${PUBLISH_CMD}" || true
   elif command -v flock >/dev/null 2>&1; then
-    bash "${ROOT_DIR}/tools/crawl_parallel.sh" publish 2>&1 | grep -vE '^remote:' | tr '\n' ' ' || true
+    HANDOVER_FORCE="${HANDOVER_FORCE:-0}" bash "${ROOT_DIR}/tools/crawl_parallel.sh" publish 2>&1 | grep -vE '^remote:' | tr '\n' ' ' || true
     echo
   else
     echo "flock is missing (macOS: brew install flock); publishing without the machine-wide lock" >&2
-    bash "${ROOT_DIR}/tools/crawl_parallel.sh" publish_unlocked 2>&1 | grep -vE '^remote:' | tr '\n' ' ' || true
+    HANDOVER_FORCE="${HANDOVER_FORCE:-0}" bash "${ROOT_DIR}/tools/crawl_parallel.sh" publish_unlocked 2>&1 | grep -vE '^remote:' | tr '\n' ' ' || true
     echo
   fi
 }
 
 # Retry ownership invariant (docs/OPERATIONS.md "Retry ownership"): every failure entry in
-# the published state must have exactly one live owner. `{"orphans": n, "duplicates": n}`.
+# the published state must have exactly one live owner. The summary also reports
+# informational catalogue propagation lag.
 owners_summary() {
   python3 "${ROOT_DIR}/tools/booster.py" owners --source "${SOURCE}" --dir "${DIR}" --summary 2>/dev/null \
-    || echo '{"orphans": null, "duplicates": null}'
+    || echo '{"orphans": null, "duplicates": null, "catalog_lag": null}'
 }
 
 progress_json() {
-  python3 - "${ROOT_DIR}" "${DIR}" "${SOURCE}" "$(owners_summary)" <<'PY'
-import json, pathlib, sys
-sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "src"))
-from global_executables.refresh_policy import read_cache
-cache = pathlib.Path(sys.argv[2]) / "data/production/cache" / f"{sys.argv[3]}.cache.gz"
-checks, cursor, found = read_cache(cache)
-try:
-    owners = json.loads(sys.argv[4])
-except ValueError:
-    owners = {}
-print(json.dumps({"checked": len(checks), "cache": found, "orphans": owners.get("orphans"),
-                  "duplicates": owners.get("duplicates")}))
-PY
+  python3 "${ROOT_DIR}/tools/booster.py" progress --source "${SOURCE}" --dir "${DIR}" \
+    --owners-summary "$(owners_summary)"
 }
 
 case "${COMMAND}" in
@@ -265,7 +296,13 @@ case "${COMMAND}" in
       || { echo "cannot reach origin/artifact-data with your git credentials" >&2; exit 1; }
     refuse_double_start
     say "leasing buckets ${BOOSTER_RANGES} of ${SOURCE} as ${BOOSTER_ID}"
-    lease acquire || { echo "the lease was refused: another live booster holds part of ${BOOSTER_RANGES}" >&2; exit 4; }
+    if lease acquire; then
+      :
+    else
+      lease_status=$?
+      lease_failure_text "${lease_status}" >&2
+      exit 4
+    fi
     echo "$$" > "${SUPERVISOR_PID}"
     finish() {
       trap - INT TERM EXIT
@@ -282,7 +319,7 @@ case "${COMMAND}" in
       # Order matters: the crawler must have exited before the final publication, or the
       # publication races with a crawler that is still writing its state.
       if stop_crawler; then
-        publish_now
+        HANDOVER_FORCE=1 publish_now
         lease release || true
       else
         say "crawler still alive: no final publication, the lease stays until it expires"
@@ -299,6 +336,7 @@ case "${COMMAND}" in
     # wall clock, so they are not postponed by a long sleep after the machine was suspended.
     last_publish="$(date +%s)"
     last_heartbeat="${last_publish}"
+    last_catalog_sync="${last_publish}"
     seen_progress="$(progress_mark)"
     stale=0
     while :; do
@@ -341,6 +379,13 @@ case "${COMMAND}" in
         stale=0
       fi
       now="$(date +%s)"
+      if [ "$((now - last_catalog_sync))" -ge "${CATALOG_SYNC_INTERVAL}" ]; then
+        # Record the attempt before running it so a fetch or validation failure is retried
+        # on the normal schedule instead of spinning on every supervisor wake-up.
+        last_catalog_sync="${now}"
+        sync_catalog
+        now="$(date +%s)"
+      fi
       if [ "$((now - last_publish))" -ge "${PUBLISH_INTERVAL}" ]; then
         printf '%s ' "$(date -u +%FT%TZ)"
         publish_now
@@ -349,11 +394,21 @@ case "${COMMAND}" in
         say "retry owners: $(owners_summary)"
         last_publish="$(date +%s)"
         last_heartbeat="${last_publish}"
-        lease renew --progress "$(progress_json)" >/dev/null || say "lease renewal failed; will retry"
+        if lease renew --progress "$(progress_json)" >/dev/null; then
+          :
+        else
+          lease_status=$?
+          say "$(lease_failure_text "${lease_status}")"
+        fi
       elif [ "$((now - last_heartbeat))" -ge "${HEARTBEAT_INTERVAL}" ]; then
         last_heartbeat="${now}"
         # Heartbeat only: commits nothing unless the lease is older than LEASE_MIN_AGE.
-        lease renew --min-age-hours "${LEASE_MIN_AGE}" >/dev/null || say "lease heartbeat failed; will retry"
+        if lease renew --min-age-hours "${LEASE_MIN_AGE}" --progress "$(progress_json)" >/dev/null; then
+          :
+        else
+          lease_status=$?
+          say "$(lease_failure_text "${lease_status}")"
+        fi
       fi
     done
     [ "${crash_loop:-0}" = 1 ] && exit 1
@@ -361,7 +416,6 @@ case "${COMMAND}" in
   status)
     running && echo "crawler: running" || echo "crawler: not running"
     python3 "${ROOT_DIR}/tools/booster.py" show --source "${SOURCE}" || true
-    progress_json || true
     # Every catalogue position: checked (by outcome), unavailable, failing, or not reached yet.
     python3 "${ROOT_DIR}/tools/booster.py" coverage --source "${SOURCE}" --dir "${DIR}" || true
     # Every published failure entry and its one owner (Actions or this booster); orphans

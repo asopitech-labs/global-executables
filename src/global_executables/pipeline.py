@@ -5,12 +5,12 @@ import hashlib
 import shutil
 from collections import defaultdict
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable
 
 from .coverage import coverage_scope
-from .model import dumps, filename, provider_key, shard, valid_command
+from .model import dumps, filename, installable_provider, provider_key, shard, valid_command
 
 
 @dataclass(frozen=True)
@@ -111,6 +111,49 @@ def sync_npm_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[s
     return result
 
 
+def sync_pypi_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    """Synchronize the published PyPI catalog descriptor without claiming exhaustiveness."""
+    result = dict(coverage)
+    existing_pypi = result.get("pypi", {})
+    descriptor = dict(existing_pypi) if isinstance(existing_pypi, dict) else {}
+    descriptor["coverage_kind"] = "partial"
+
+    sources = state.get("sources", {}) if isinstance(state, dict) else {}
+    pypi = sources.get("pypi", {}) if isinstance(sources, dict) else {}
+    if not isinstance(pypi, dict):
+        pypi = {}
+
+    refreshed = False
+    size = pypi.get("catalog_size")
+    if type(size) is int and size > 0:
+        descriptor["catalog_packages"] = size
+        refreshed = True
+
+    fetched_at = pypi.get("catalog_fetched_at")
+    if isinstance(fetched_at, str):
+        try:
+            parsed = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
+        except ValueError:
+            parsed = None
+        if parsed is not None and parsed.utcoffset() == timedelta(0):
+            descriptor["catalog_snapshot"] = parsed.astimezone(timezone.utc).date().isoformat()
+            refreshed = True
+
+    if refreshed:
+        catalog_source = descriptor.get("catalog_source")
+        if not isinstance(catalog_source, str) or not catalog_source.strip():
+            descriptor["catalog_source"] = "https://pypi.org/simple/"
+        descriptor["scope"] = (
+            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
+            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
+            "Unavailable or unreadable projects mean a missing command is not proof the name "
+            "is free."
+        )
+
+    result["pypi"] = descriptor
+    return result
+
+
 def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]] | None, seen: str,
           history: dict[str, str] | None = None,
           preserve_ecosystems: set[str] | None = None,
@@ -127,6 +170,14 @@ def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]]
                 "ecosystem": raw.get("ecosystem"),
                 "package": raw.get("package"),
                 "reason": "invalid executable name",
+            })
+            continue
+        if not installable_provider(command, raw):
+            rejected.append({
+                "command": command,
+                "ecosystem": raw.get("ecosystem"),
+                "package": raw.get("package"),
+                "reason": "not an installable command name for this ecosystem",
             })
             continue
         observed_commands.add(command)
@@ -149,6 +200,10 @@ def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]]
     for command, old in previous.items():
         for provider in old.get("providers", ()):
             if provider.get("source") in replace_sources:
+                continue
+            # Names published before an ecosystem rule existed leave with it
+            # rather than being preserved as unobserved partial coverage.
+            if not installable_provider(command, provider):
                 continue
             ecosystem = provider.get("ecosystem")
             if (preserve_ecosystems and ecosystem in preserve_ecosystems
@@ -247,15 +302,18 @@ def rebuild(root: Path, inputs: list[Path], snapshot: str | None = None,
                    policy.replace_sources)
     if len(merged.records) < len(previous) and not policy.shrink_reason:
         current_commands = {record["command"] for record in merged.records}
-        removed = [record for command, record in previous.items() if command not in current_commands]
-        source_owned = bool(policy.replace_sources) and all(
+        removed = [(command, record) for command, record in previous.items() if command not in current_commands]
+        # A removal is authorized when every provider of the removed name was
+        # owned by a replaced source or could never have installed that name.
+        explained = all(
             record.get("providers") and all(
                 provider.get("source") in policy.replace_sources
+                or not installable_provider(command, provider)
                 for provider in record.get("providers", [])
             )
-            for record in removed
+            for command, record in removed
         )
-        if not source_owned:
+        if not explained:
             raise DatasetShrinkError(len(previous), len(merged.records))
     publish(root, merged.records, coverage, snapshot, history)
     return RebuildResult(

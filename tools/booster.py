@@ -6,22 +6,30 @@
     tools/booster.py acquire   --source pypi --id my-laptop --ranges 0-255 [--ttl-hours 12]
     tools/booster.py renew     --source pypi --id my-laptop     (same as acquire, keeps the ranges)
     tools/booster.py release   --source pypi --id my-laptop
+    tools/booster.py progress  --source pypi --dir ~/.ge-crawl-pypi
     tools/booster.py rows-delta --published P --local L --base B --output O
+    tools/booster.py sync-catalog --published P --local L
 
 ``acquire``/``renew``/``release`` commit to ``artifact-data`` through a throw-away worktree
 and your own git credentials; a non-fast-forward push re-reads the branch and applies the
 operation again.  Only ``data/production/booster/<source>.json`` is written.
+
+Exit 4 means a live lease conflict, exit 5 is reserved for ``owners
+--fail-on-orphans``, and exit 6 means lease publication could not reach or update
+``artifact-data``.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,7 +96,9 @@ def publish(source: str, operation, remote: str, branch: str, attempts: int, mes
             if pushed.returncode == 0:
                 return document
             if attempt == attempts:
-                raise SystemExit(f"lease publish failed after {attempts} attempts: {pushed.stderr.strip()}")
+                raise subprocess.CalledProcessError(
+                    pushed.returncode, pushed.args, output=pushed.stdout, stderr=pushed.stderr,
+                )
         finally:
             git("worktree", "remove", "--force", str(worktree), check=False)
             shutil.rmtree(worktree, ignore_errors=True)
@@ -96,9 +106,20 @@ def publish(source: str, operation, remote: str, branch: str, attempts: int, mes
     raise SystemExit("unreachable")
 
 
+def publish_error_message(error: Exception) -> str:
+    """A short, stable diagnostic for a failed lease publication."""
+    if isinstance(error, subprocess.CalledProcessError):
+        command = shlex.join(str(part) for part in error.cmd)
+        detail = error.stderr or error.output or ""
+        first_line = detail.strip().splitlines()[0] if detail.strip() else "no error output"
+        return f"lease publish failed: {command} exited {error.returncode}: {first_line}"
+    first_line = str(error).strip().splitlines()[0] if str(error).strip() else type(error).__name__
+    return f"lease publish failed: {first_line}"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["show", "exclusions", "acquire", "renew", "release", "rows-delta", "coverage", "owners"])
+    parser.add_argument("command", choices=["show", "exclusions", "acquire", "renew", "release", "rows-delta", "sync-catalog", "coverage", "progress", "owners"])
     parser.add_argument("--source", default="pypi")
     parser.add_argument("--id", default=os.environ.get("BOOSTER_ID", ""))
     parser.add_argument("--ranges", default=os.environ.get("BOOSTER_RANGES", "0-255"))
@@ -115,7 +136,11 @@ def main() -> int:
     parser.add_argument("--base", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--dir", type=Path, help="coverage, owners: the booster working directory (<BASE>-<source>)")
-    parser.add_argument("--summary", action="store_true", help="owners: print only {orphans, duplicates} on one line")
+    parser.add_argument("--owners-summary", default="{}",
+                        help="progress: JSON object with orphans, duplicates, and catalog_lag")
+    parser.add_argument("--now", help="progress: UTC ISO timestamp override")
+    parser.add_argument("--summary", action="store_true",
+                        help="owners: print only {orphans, duplicates, catalog_lag} on one line")
     parser.add_argument("--fail-on-orphans", action="store_true",
                         help="owners: exit 5 when a published failure entry has no owner or two")
     args = parser.parse_args()
@@ -125,6 +150,12 @@ def main() -> int:
             parser.error("rows-delta needs --local and --output")
         touched, written = booster.merge_rows_delta(args.published, args.local, args.base, args.output)
         print(f"{touched} packages changed, {written} rows applied")
+        return 0
+    if args.command == "sync-catalog":
+        if not (args.local and args.published):
+            parser.error("sync-catalog needs --local and --published")
+        result = booster.sync_catalog_append(args.local, args.published)
+        print(f"catalog {result.reason}: {result.appended} names appended")
         return 0
     if args.command == "coverage":
         from global_executables.refresh_policy import read_cache
@@ -140,10 +171,29 @@ def main() -> int:
         print(json.dumps(booster.coverage(catalog, checks, entry.get("unavailable") or {}, entry.get("failures") or {},
                                           retries, cursor), indent=2))
         return 0
+    if args.command == "progress":
+        if args.dir is None:
+            parser.error("progress needs --dir")
+        try:
+            owners = json.loads(args.owners_summary)
+        except ValueError:
+            owners = {}
+        if not isinstance(owners, dict):
+            owners = {}
+        now = None
+        if args.now:
+            try:
+                now = datetime.fromisoformat(args.now.replace("Z", "+00:00"))
+            except ValueError:
+                parser.error("--now must be an ISO timestamp")
+            if now.tzinfo is None:
+                parser.error("--now must include a UTC offset")
+        print(json.dumps(booster.progress_summary(args.dir, args.source, owners, now)))
+        return 0
     if args.command == "owners":
         report = owners_report(args.source, args.ref, args.dir)
         if args.summary:
-            print(json.dumps({key: report[key] for key in ("orphans", "duplicates")}, sort_keys=True))
+            print(json.dumps({key: report[key] for key in ("orphans", "duplicates", "catalog_lag")}, sort_keys=True))
         else:
             print(json.dumps(report, indent=2))
         return 5 if args.fail_on_orphans and (report["orphans"] or report["duplicates"]) else 0
@@ -157,24 +207,30 @@ def main() -> int:
     if not args.id:
         parser.error("--id (or BOOSTER_ID) names this machine's lease")
     progress = json.loads(args.progress) if args.progress else None
-    if args.command == "release":
-        publish(args.source, lambda document: booster.release(document, args.id), args.remote, args.branch,
-                args.attempts, f"Release {args.source} booster lease {args.id}")
-        print(f"released {args.id}")
-        return 0
-    existing = read_remote_document(args.source, args.ref).get("leases", {}).get(args.id)
-    ranges = args.ranges if args.command == "acquire" or not isinstance(existing, dict) else existing.get("ranges", args.ranges)
-    def renew(doc):
-        if args.command == "renew" and args.min_age_hours > 0 and booster.fresh(doc, args.id, ranges, args.min_age_hours):
-            return doc
-        return booster.acquire(doc, args.id, ranges, ttl_hours=args.ttl_hours, progress=progress)
-
     try:
+        if args.command == "release":
+            publish(args.source, lambda document: booster.release(document, args.id), args.remote, args.branch,
+                    args.attempts, f"Release {args.source} booster lease {args.id}")
+            print(f"released {args.id}")
+            return 0
+        existing = read_remote_document(args.source, args.ref).get("leases", {}).get(args.id)
+        ranges = (args.ranges if args.command == "acquire" or not isinstance(existing, dict)
+                  else existing.get("ranges", args.ranges))
+
+        def renew(doc):
+            if (args.command == "renew" and args.min_age_hours > 0
+                    and booster.fresh(doc, args.id, ranges, args.min_age_hours)):
+                return doc
+            return booster.acquire(doc, args.id, ranges, ttl_hours=args.ttl_hours, progress=progress)
+
         document = publish(args.source, renew,
                            args.remote, args.branch, args.attempts, f"Heartbeat for {args.source} booster lease {args.id}")
     except booster.LeaseConflict as error:
         print(f"lease refused: {error}", file=sys.stderr)
         return 4
+    except Exception as error:
+        print(publish_error_message(error), file=sys.stderr)
+        return 6
     print(f"{args.id} holds {document['leases'][args.id]['ranges']} (ttl {args.ttl_hours} h)")
     return 0
 
