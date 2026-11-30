@@ -53,6 +53,7 @@ ledger. Re-running migration preserves existing ledger reservations and has no a
 effect.
 
 Source-specific rate limits and transactional publication guarantees remain unchanged,
-because the migration changes reservation bookkeeping only. Wiring the PyPI, RubyGems,
-and Packagist crawlers to claim work from their ledgers is the follow-up step after this
-migration tooling lands.
+because the migration changes reservation bookkeeping only. PyPI, RubyGems, and
+Packagist now have opt-in worker wiring; without `ledger_sources` they continue through
+the unchanged legacy path. Cut over one source at a time only after migrating its live
+booster lease and verifying the resulting ledger, as described in `docs/OPERATIONS.md`.

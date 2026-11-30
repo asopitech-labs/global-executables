@@ -137,6 +137,36 @@ def test_registry_refresh_merges_the_booster_handover_after_cache_restore():
     assert "origin/artifact-data" in step["run"]
 
 
+def test_registry_refresh_ledger_wiring_is_explicitly_opt_in_and_falls_back():
+    document = yaml.safe_load(workflow("registry-refresh.yml"))
+    worker = (ROOT / "tools/registry_ledger_worker.sh").read_text()
+    ledger_input = document[True]["workflow_dispatch"]["inputs"]["ledger_sources"]
+    assert ledger_input["default"] == ""
+    steps = document["jobs"]["refresh"]["steps"]
+    names = [step.get("name", "") for step in steps]
+    booster = names.index("Find the buckets a local booster owns")
+    ledger = names.index("Run one opted-in ledger work unit")
+    legacy = names.index("Refresh one transactional batch")
+    publish = names.index("Publish refresh progress and update derived data")
+    ledger_step = steps[ledger]
+
+    assert booster < ledger < legacy
+    assert ledger_step["env"]["DISPATCH_LEDGER_SOURCES"] == "${{ inputs.ledger_sources }}"
+    assert ledger_step["env"]["SCHEDULE_LEDGER_SOURCES"] == "${{ vars.ledger_sources }}"
+    assert "EVENT_NAME" in ledger_step["env"]
+    assert "pypi|rubygems|packagist" in ledger_step["run"]
+    assert "grep -Fxq" in ledger_step["run"]
+    assert "tools/registry_ledger_worker.sh" in ledger_step["run"]
+    assert "--rotation-include" in worker
+    assert "--no-feed" not in worker
+    assert "steps.ledger.outputs.mode != 'ledger'" in steps[legacy]["if"]
+    assert "steps.ledger.outputs.mode != 'ledger'" in steps[publish]["if"]
+    downstream = steps[names.index("Update derived data after a ledger publication")]
+    assert downstream["if"] == "steps.ledger.outputs.mode == 'ledger'"
+    assert "gh workflow run refresh.yml --ref main" in downstream["run"]
+    assert "gh workflow run pages.yml --ref main" in downstream["run"]
+
+
 def test_pypi_catalog_refresh_runs_before_eligibility_and_uses_contact():
     refresh = workflow("registry-refresh.yml")
     restore = refresh.split("Restore the completed source checkpoint", 1)[1].split(
