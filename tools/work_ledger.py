@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from global_executables import work_ledger  # noqa: E402
+from global_executables import work_ledger_identity  # noqa: E402
 from global_executables.registry_state import load_state  # noqa: E402
 
 
@@ -38,6 +39,37 @@ def write(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                     encoding="utf-8")
+
+
+def read_json_object(path: Path, label: str) -> dict:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ValueError(f"cannot load {label} {path}: {error}") from error
+    if not isinstance(value, dict):
+        raise ValueError(f"{label} {path} must contain a JSON object")
+    return value
+
+
+def result_commit_failures(document: dict, result_ref: str) -> list[str]:
+    """Check completed result commits against a local Git ref, without fetching."""
+    failures = []
+    for unit, value in document.get("units", {}).items():
+        if not isinstance(value, dict) or value.get("status") != "completed":
+            continue
+        commit = value.get("result_commit")
+        if not isinstance(commit, str):
+            failures.append(f"completed unit {unit!r} has no result_commit for {result_ref}")
+            continue
+        result = git("merge-base", "--is-ancestor", commit, result_ref, check=False)
+        if result.returncode != 0:
+            detail = result.stderr.strip()
+            suffix = f": {detail}" if detail else ""
+            failures.append(
+                f"completed unit {unit!r} result_commit {commit} is not an ancestor "
+                f"of {result_ref}{suffix}"
+            )
+    return failures
 
 
 def publish(source: str, operation, *, remote: str, branch: str, attempts: int,
@@ -88,7 +120,8 @@ def catalog_inputs(args) -> tuple[dict, dict[str, int], dict[str, int]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "command", choices=["claim", "heartbeat", "checkpoint", "release", "status", "migrate"]
+        "command",
+        choices=["claim", "heartbeat", "checkpoint", "release", "status", "migrate", "verify"],
     )
     parser.add_argument("--source")
     parser.add_argument("--id", default="")
@@ -107,11 +140,18 @@ def main() -> int:
     parser.add_argument("--remote", default="origin")
     parser.add_argument("--branch", default="artifact-data")
     parser.add_argument("--attempts", type=int, default=5)
+    parser.add_argument("--actor-key", type=Path)
+    parser.add_argument("--request-policy", default="")
+    parser.add_argument("--ledger", type=Path)
+    parser.add_argument("--previous-ledger", type=Path)
+    parser.add_argument("--registry", type=Path)
+    parser.add_argument("--result-ref")
+    parser.add_argument("--now")
     args = parser.parse_args()
     if args.command == "migrate" and not args.source:
         parser.error("migrate needs --source")
     args.source = args.source or "npm-registry"
-    if not args.id and args.command not in {"status", "migrate"}:
+    if not args.id and args.command not in {"status", "migrate", "verify"}:
         parser.error("--id is required")
 
     if args.command == "migrate":
@@ -152,14 +192,55 @@ def main() -> int:
         print(json.dumps(work_ledger.status(document), sort_keys=True))
         return 0
 
+    if args.command == "verify":
+        if args.ledger is None or args.registry is None:
+            parser.error("verify needs --ledger and --registry")
+        try:
+            document = read_json_object(args.ledger, "ledger")
+            registry = work_ledger_identity.load_registry(args.registry)
+            observed_at = (work_ledger_identity.parse_timestamp(args.now, field="--now")
+                           if args.now else work_ledger.now_utc())
+            failures = work_ledger_identity.verify_document(document, registry, now=observed_at)
+            if args.previous_ledger is not None:
+                previous = read_json_object(args.previous_ledger, "previous ledger")
+                failures.extend(work_ledger_identity.verify_transition(previous, document, registry))
+            if args.result_ref:
+                failures.extend(result_commit_failures(document, args.result_ref))
+        except ValueError as error:
+            failures = [str(error)]
+        if failures:
+            for failure in failures:
+                print(f"FAIL: {failure}")
+            return 1
+        print("work ledger verification passed")
+        return 0
+
     if args.command == "claim":
         if not (args.catalog and args.manifest and args.state):
             parser.error("claim needs --catalog, --manifest, and --state")
         catalog, sizes, positions = catalog_inputs(args)
         def operation(document):
             document = work_ledger.ensure_catalog(document, args.source, catalog, sizes, positions)
-            return work_ledger.claim(document, args.id, count=args.count,
-                                     ttl_hours=args.ttl_hours)
+            operation_time = work_ledger.now_utc()
+            if args.actor_key is None:
+                return work_ledger.claim(
+                    document, args.id, count=args.count,
+                    ttl_hours=args.ttl_hours, now=operation_time,
+                )
+            _preview_document, preview = work_ledger.claim(
+                document, args.id, count=args.count,
+                ttl_hours=args.ttl_hours, now=operation_time,
+            )
+            payload = work_ledger_identity.claim_payload(
+                actor=args.id, source=args.source,
+                catalog_digest=preview["catalog_digest"], units=preview["units"],
+                ttl_hours=preview["ttl_hours"], timestamp=preview["started_at"],
+            )
+            signature = work_ledger_identity.sign_payload(payload, args.actor_key)
+            return work_ledger.claim(
+                document, args.id, count=args.count, ttl_hours=args.ttl_hours,
+                now=operation_time, signature=signature,
+            )
         try:
             document, result = publish(args.source, operation, remote=args.remote, branch=args.branch,
                                        attempts=args.attempts,
@@ -174,10 +255,28 @@ def main() -> int:
     if args.command == "checkpoint":
         if args.unit is None or args.position is None or args.result_commit is None:
             parser.error("checkpoint needs --unit, --position, and --result-commit")
+        if args.actor_key is not None and not args.request_policy:
+            parser.error("signed checkpoint needs --request-policy")
         def operation(document):
+            operation_time = work_ledger.now_utc()
+            attestation = None
+            if args.actor_key is not None:
+                payload = work_ledger_identity.checkpoint_payload(
+                    actor=args.id, source=args.source, unit=args.unit,
+                    catalog_digest=document.get("catalog", {}).get("digest"),
+                    result_commit=args.result_commit, final_position=args.position,
+                    request_policy=args.request_policy,
+                    execution_environment=work_ledger_identity.execution_environment(),
+                    timestamp=operation_time,
+                )
+                attestation = {
+                    **payload,
+                    "signature": work_ledger_identity.sign_payload(payload, args.actor_key),
+                }
             updated = work_ledger.checkpoint(document, args.id, args.unit, args.position,
                                              failures=args.failures, complete=args.complete,
-                                             result_commit=args.result_commit)
+                                             result_commit=args.result_commit,
+                                             attestation=attestation, now=operation_time)
             return updated, work_ledger.status(updated)
         document, _ = publish(args.source, operation, remote=args.remote, branch=args.branch,
                               attempts=args.attempts,
@@ -193,7 +292,20 @@ def main() -> int:
         return 0
 
     if args.command == "release":
-        operation = lambda document: (work_ledger.release(document, args.id), None)
+        def operation(document):
+            operation_time = work_ledger.now_utc()
+            signature = None
+            reservation = document.get("reservations", {}).get(args.id)
+            if args.actor_key is not None and isinstance(reservation, dict):
+                payload = work_ledger_identity.release_payload(
+                    actor=args.id, source=args.source,
+                    catalog_digest=reservation.get("catalog_digest"),
+                    units=reservation.get("units", []), timestamp=operation_time,
+                )
+                signature = work_ledger_identity.sign_payload(payload, args.actor_key)
+            return work_ledger.release(
+                document, args.id, signature=signature, now=operation_time,
+            ), None
         document, _ = publish(args.source, operation, remote=args.remote, branch=args.branch,
                               attempts=args.attempts, message=f"Release {args.source} work for {args.id}")
         print(json.dumps(work_ledger.status(document), sort_keys=True))

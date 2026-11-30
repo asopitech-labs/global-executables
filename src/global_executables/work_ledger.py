@@ -92,7 +92,7 @@ def empty_document(source: str) -> dict[str, Any]:
     if not _ID.fullmatch(source):
         raise ValueError("source must use 1-128 letters, digits, '.', '_' or '-'")
     return {"version": VERSION, "source": source, "catalog": None, "units": {},
-            "reservations": {}, "history": []}
+            "reservations": {}, "history": [], "audit": []}
 
 
 def _live(reservation: Any, now: datetime) -> bool:
@@ -133,20 +133,37 @@ def ensure_catalog(document: dict[str, Any], source: str, catalog: dict[str, Any
     previous_units = document.get("units", {}) if isinstance(document.get("units"), dict) else {}
     units: dict[str, dict[str, Any]] = {}
     for key, size in sorted(sizes.items()):
-        old_position = previous_units.get(key, {}).get("position", 0)
+        old = previous_units.get(key, {})
+        old_position = old.get("position", 0)
         seed_position = initial.get(key, 0)
         position = min(size, max(old_position if isinstance(old_position, int) else 0,
                                  seed_position if isinstance(seed_position, int) else 0))
-        units[key] = {"size": size, "position": position,
-                      "status": "completed" if position == size else "available",
-                      "failures": 0, "attempts": 0}
+        attested_unchanged = (
+            isinstance(old, dict) and old.get("status") == "completed"
+            and old.get("size") == size and old.get("position") == size
+            and isinstance(old.get("attestation"), dict)
+        )
+        if attested_unchanged:
+            units[key] = dict(old)
+        else:
+            # A legacy cursor can seed position == size, but it cannot authenticate who
+            # produced that result. Keep it claimable so a worker can add an attestation
+            # without repeating already-accounted requests.
+            status = "empty" if size == 0 else "available"
+            units[key] = {"size": size, "position": position, "status": status,
+                          "failures": 0, "attempts": 0}
     history = list(document.get("history", [])) if isinstance(document.get("history"), list) else []
     if isinstance(current, dict):
         history.append({"catalog": current, "completed_units": sum(
             entry.get("status") == "completed" for entry in previous_units.values()
             if isinstance(entry, dict))})
-    return {"version": VERSION, "source": source, "catalog": dict(catalog),
-            "units": units, "reservations": {}, "history": history[-20:]}
+    updated = {"version": VERSION, "source": source, "catalog": dict(catalog),
+               "units": units, "reservations": {}, "history": history[-20:],
+               "audit": list(document.get("audit", []))
+               if isinstance(document.get("audit"), list) else []}
+    if isinstance(document.get("updated_at"), str):
+        updated["updated_at"] = document["updated_at"]
+    return updated
 
 
 def migrate_booster_leases(document: dict[str, Any], lease_document: dict[str, Any], *,
@@ -211,7 +228,8 @@ def _prune(document: dict[str, Any], now: datetime) -> dict[str, Any]:
 
 
 def claim(document: dict[str, Any], actor: str, *, count: int = 1,
-          ttl_hours: float = DEFAULT_TTL_HOURS, now: datetime | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
+          ttl_hours: float = DEFAULT_TTL_HOURS, now: datetime | None = None,
+          signature: str | None = None) -> tuple[dict[str, Any], dict[str, Any]]:
     """Reserve unfinished units without a coordinator; return the updated ledger and lease."""
     now = now or now_utc()
     if not _ID.fullmatch(actor):
@@ -227,13 +245,17 @@ def claim(document: dict[str, Any], actor: str, *, count: int = 1,
     reservations = dict(document.get("reservations", {}))
     existing = reservations.get(actor)
     if _live(existing, now) and existing.get("catalog_digest") == catalog.get("digest"):
+        if signature is not None and existing.get("signature") != signature:
+            existing = {**existing, "signature": signature}
+            reservations[actor] = existing
+            document = {**document, "reservations": reservations, "updated_at": _stamp(now)}
         return document, existing
     held = {unit for owner, reservation in reservations.items() if owner != actor and _live(reservation, now)
             and reservation.get("catalog_digest") == catalog.get("digest")
             for unit in reservation.get("units", [])}
     units = document.get("units", {})
     available = [key for key, value in sorted(units.items())
-                 if isinstance(value, dict) and value.get("status") != "completed" and key not in held]
+                 if isinstance(value, dict) and value.get("status") == "available" and key not in held]
     if not available:
         raise NoWork("no unreserved unfinished work remains for this catalog generation")
     start = int.from_bytes(hashlib.sha256(actor.encode()).digest()[:4], "big") % len(available)
@@ -242,8 +264,10 @@ def claim(document: dict[str, Any], actor: str, *, count: int = 1,
     reservation = {"units": selected, "catalog_digest": catalog["digest"],
                    "heartbeat": _stamp(now), "ttl_hours": ttl_hours,
                    "started_at": _stamp(now)}
+    if signature is not None:
+        reservation["signature"] = signature
     reservations[actor] = reservation
-    updated = {**document, "reservations": reservations}
+    updated = {**document, "reservations": reservations, "updated_at": _stamp(now)}
     return updated, reservation
 
 
@@ -254,18 +278,32 @@ def heartbeat(document: dict[str, Any], actor: str, now: datetime | None = None)
     if not _live(reservation, now):
         raise LedgerConflict(f"actor {actor!r} has no live reservation")
     reservations[actor] = {**reservation, "heartbeat": _stamp(now)}
-    return {**document, "reservations": reservations}
+    return {**document, "reservations": reservations, "updated_at": _stamp(now)}
 
 
-def release(document: dict[str, Any], actor: str) -> dict[str, Any]:
+def release(document: dict[str, Any], actor: str, *, signature: str | None = None,
+            now: datetime | None = None) -> dict[str, Any]:
+    now = now or now_utc()
+    reservation = document.get("reservations", {}).get(actor)
+    if not isinstance(reservation, dict):
+        return document
     reservations = {key: value for key, value in document.get("reservations", {}).items()
                     if key != actor}
-    return {**document, "reservations": reservations}
+    record = {"kind": "release", "actor": actor, "source": document.get("source"),
+              "catalog_digest": reservation.get("catalog_digest"),
+              "units": list(reservation.get("units", [])), "timestamp": _stamp(now)}
+    if signature is not None:
+        record["signature"] = signature
+    audit = list(document.get("audit", [])) if isinstance(document.get("audit"), list) else []
+    audit.append(record)
+    return {**document, "reservations": reservations, "audit": audit,
+            "updated_at": _stamp(now)}
 
 
 def checkpoint(document: dict[str, Any], actor: str, unit: str, position: int, *,
                failures: int, complete: bool, result_commit: str,
-               now: datetime | None = None) -> dict[str, Any]:
+               now: datetime | None = None,
+               attestation: dict[str, Any] | None = None) -> dict[str, Any]:
     """Advance one reserved unit after its crawl result is durable on the same Git branch."""
     now = now or now_utc()
     if not _COMMIT.fullmatch(result_commit):
@@ -286,18 +324,24 @@ def checkpoint(document: dict[str, Any], actor: str, unit: str, position: int, *
         raise ValueError("failure count cannot be negative")
     if complete and (position != current["size"] or failures):
         raise ValueError("a completed unit must reach its end with no retryable failures")
+    if attestation is not None and not isinstance(attestation, dict):
+        raise ValueError("attestation must be an object")
     current.update({"position": position, "failures": failures,
                     "status": "completed" if complete else "available",
                     "attempts": int(current.get("attempts", 0)) + 1,
                     "updated_at": _stamp(now), "actor": actor,
-                    "result_commit": result_commit})
+                    "result_commit": result_commit,
+                    "catalog_digest": catalog.get("digest")})
+    if attestation is not None:
+        current["attestation"] = dict(attestation)
     units[unit] = current
     remaining = [item for item in reservation["units"] if item != unit]
     if remaining:
         reservations[actor] = {**reservation, "units": remaining, "heartbeat": _stamp(now)}
     else:
         reservations.pop(actor, None)
-    return {**document, "units": units, "reservations": reservations}
+    return {**document, "units": units, "reservations": reservations,
+            "updated_at": _stamp(now)}
 
 
 def status(document: dict[str, Any], now: datetime | None = None) -> dict[str, Any]:

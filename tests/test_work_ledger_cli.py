@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from global_executables import work_ledger
+from global_executables import work_ledger, work_ledger_identity
 
 SCRIPT = Path(__file__).parents[1] / "tools" / "work_ledger.py"
 SPEC = importlib.util.spec_from_file_location("work_ledger_cli", SCRIPT)
@@ -178,3 +178,98 @@ def test_migrate_combines_checked_prefixes_and_carries_live_booster_ownership(
     assert output["live_reservations"]["legacy-worker"]["units"] == [unit]
     assert captured["source"] == "pypi"
     assert captured["message"] == "Migrate pypi work ledger from booster leases"
+
+
+def test_result_commit_reachability_is_checked_against_the_requested_ref(
+    tmp_path, monkeypatch,
+):
+    repository = tmp_path / "repository"
+    git(tmp_path, "init", str(repository))
+    configure_author(repository)
+    (repository / "result.txt").write_text("reachable\n", encoding="utf-8")
+    git(repository, "add", "result.txt")
+    git(repository, "commit", "-m", "Reachable result")
+    reachable = git(repository, "rev-parse", "HEAD").stdout.strip()
+    monkeypatch.setattr(work_ledger_cli, "ROOT", repository)
+
+    document = {"units": {"00": {"status": "completed", "result_commit": reachable}}}
+    assert work_ledger_cli.result_commit_failures(document, "HEAD") == []
+
+    document["units"]["00"]["result_commit"] = "d" * 40
+    failures = work_ledger_cli.result_commit_failures(document, "HEAD")
+    assert any("not an ancestor" in failure for failure in failures)
+
+
+@pytest.mark.skipif(shutil.which("ssh-keygen") is None, reason="ssh-keygen is required")
+def test_actor_key_cli_signs_claim_checkpoint_and_release(
+    tmp_path, monkeypatch, capsys,
+):
+    private_key = tmp_path / "actor-key"
+    subprocess.run(
+        ["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", str(private_key)],
+        check=True,
+    )
+    public_key = private_key.with_suffix(".pub").read_text(encoding="utf-8").strip()
+    actor_registry = {"version": 1, "actors": {"actor-a": {"keys": [{
+        "public_key": public_key,
+        "fingerprint": work_ledger_identity.public_key_fingerprint(public_key),
+        "not_before": "2026-10-20T00:00:00Z",
+        "not_after": "2026-10-22T00:00:00Z",
+    }]}}}
+    current = {"document": work_ledger.empty_document("npm-registry")}
+    sizes = {work_ledger.unit_id(bucket): 0 for bucket in range(256)}
+    sizes["00"] = 1
+    catalog = {"digest": DIGEST, "size": 1, "snapshot": "fixture", "source": "fixture"}
+
+    def fake_publish(_source, operation, **_kwargs):
+        current["document"], result = operation(current["document"])
+        return current["document"], result
+
+    monkeypatch.setattr(work_ledger_cli, "publish", fake_publish)
+    monkeypatch.setattr(work_ledger_cli, "catalog_inputs", lambda _args: (
+        catalog, sizes, {unit: 0 for unit in sizes},
+    ))
+    monkeypatch.setattr(work_ledger_cli.work_ledger, "now_utc", lambda: NOW)
+
+    monkeypatch.setattr(sys, "argv", [
+        str(SCRIPT), "claim", "--id", "actor-a", "--catalog", "catalog",
+        "--manifest", "manifest", "--state", "state", "--actor-key", str(private_key),
+    ])
+    assert work_ledger_cli.main() == 0
+    capsys.readouterr()
+    assert work_ledger_identity.verify_document(
+        current["document"], actor_registry, now=NOW,
+    ) == []
+    reservation = current["document"]["reservations"]["actor-a"]
+    unit = reservation["units"][0]
+    before_checkpoint = current["document"]
+
+    monkeypatch.setattr(sys, "argv", [
+        str(SCRIPT), "checkpoint", "--id", "actor-a", "--unit", unit,
+        "--position", "0", "--failures", "1", "--result-commit", "b" * 40,
+        "--actor-key", str(private_key), "--request-policy", "npm-politeness-v1",
+    ])
+    assert work_ledger_cli.main() == 0
+    capsys.readouterr()
+    assert work_ledger_identity.verify_transition(
+        before_checkpoint, current["document"], actor_registry,
+    ) == []
+
+    monkeypatch.setattr(sys, "argv", [
+        str(SCRIPT), "claim", "--id", "actor-a", "--catalog", "catalog",
+        "--manifest", "manifest", "--state", "state", "--actor-key", str(private_key),
+    ])
+    assert work_ledger_cli.main() == 0
+    capsys.readouterr()
+    before_release = current["document"]
+    monkeypatch.setattr(sys, "argv", [
+        str(SCRIPT), "release", "--id", "actor-a", "--actor-key", str(private_key),
+    ])
+    assert work_ledger_cli.main() == 0
+    capsys.readouterr()
+    assert work_ledger_identity.verify_document(
+        current["document"], actor_registry, now=NOW,
+    ) == []
+    assert work_ledger_identity.verify_transition(
+        before_release, current["document"], actor_registry,
+    ) == []

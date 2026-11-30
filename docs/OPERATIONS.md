@@ -1235,9 +1235,12 @@ temporary files for diagnosis. `python tools/work_ledger.py status --source
 npm-registry` prints remaining packages and live reservations directly from the
 branch.
 
-Trust is currently the repository's push permission: the ledger prevents accidental
-overlap and stale writes, not a malicious authorized writer. Result commits provide
-an auditable causal link; stronger signed-worker attestation is tracked separately.
+Workers can authenticate claims, releases, and completed checkpoints with OpenSSH
+detached signatures. The canonical actor registry lives beside the ledger at
+`artifact-data:data/production/work-ledger/actors.json`; verification is reproducible
+from Git history without a scheduler or online identity service. See
+[Work-ledger actor identity and attestation](WORK_LEDGER_ATTESTATION.md) for key
+registration, signing, offline verification, rotation, and compromise procedures.
 
 ## Registry crawl state layout
 

@@ -11,6 +11,12 @@ PYTHON="${PYTHON:-python3}"
 PACKAGE_BUDGET="${PACKAGE_BUDGET:-10000}"
 ACTOR="${ACTOR:-$(hostname)-$$}"
 ACTOR="$(printf '%s' "${ACTOR}" | tr -c 'A-Za-z0-9._-' '-' | cut -c1-128)"
+actor_key_args=()
+request_policy_args=()
+if [ -n "${ACTOR_KEY:-}" ]; then actor_key_args=(--actor-key "${ACTOR_KEY}"); fi
+if [ -n "${REQUEST_POLICY:-}" ]; then
+  request_policy_args=(--request-policy "${REQUEST_POLICY}")
+fi
 remove_workdir=0
 if [ -z "${WORK_BASE:-}" ]; then
   WORK_BASE="$(mktemp -d /tmp/ge-npm-worker.XXXXXX)"
@@ -23,7 +29,7 @@ cleanup() {
   status=$?
   if [ "${claimed:-0}" = 1 ] && [ "${checkpointed:-0}" != 1 ]; then
     "${PYTHON}" "${ROOT_DIR}/tools/work_ledger.py" release \
-      --source npm-registry --id "${ACTOR}" >/dev/null 2>&1 || true
+      --source npm-registry --id "${ACTOR}" "${actor_key_args[@]}" >/dev/null 2>&1 || true
   fi
   if [ "${remove_workdir}" = 1 ]; then
     rm -rf "${WORK_BASE}" "${WORK_BASE}-npm-registry"
@@ -52,7 +58,7 @@ set +e
 claim="$(${PYTHON} tools/work_ledger.py claim --source npm-registry --id "${ACTOR}" \
   --catalog "${WORK_BASE}/data/production/npm-packages.txt" \
   --manifest "${WORK_BASE}/data/production/npm-packages.txt.manifest.json" \
-  --state "${WORK_BASE}/data/production/registry-state")"
+  --state "${WORK_BASE}/data/production/registry-state" "${actor_key_args[@]}")"
 claim_status=$?
 set -e
 printf '%s\n' "${claim}"
@@ -90,6 +96,7 @@ complete_flag=()
 if [ "${complete}" = true ]; then complete_flag=(--complete); fi
 "${PYTHON}" tools/work_ledger.py checkpoint --source npm-registry --id "${ACTOR}" \
   --unit "${unit}" --position "${next_position}" --failures "${failures}" \
-  --result-commit "${result_commit}" "${complete_flag[@]}"
+  --result-commit "${result_commit}" "${complete_flag[@]}" \
+  "${actor_key_args[@]}" "${request_policy_args[@]}"
 checkpointed=1
 echo "npm unit ${unit} checkpointed at ${next_position}; result ${result_commit}"
