@@ -18,7 +18,7 @@ def test_scoped_exhaustive_coverage_validates(tmp_path):
     rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")), "2026-08-14", coverage_kind={
         "npm": {
             "coverage_kind": "exhaustive",
-            "scope": "npm-native high-value population: top 2500 npm search results",
+            "scope": "npm-native high-value population: top 2,500 packages by monthly downloads",
             "catalog_digest": "sha256:" + "a" * 64,
             "catalog_packages": 2500,
             "catalog_complete": True,

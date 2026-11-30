@@ -18,8 +18,9 @@ than stopping publication; malformed input and unexplained shrinkage still block
   `registry-refresh.yml` CI matrix owns steady-state refreshes every six hours and
   redeploys Pages after publishing progress; it rebuilds the dictionary only when
   normalized observations changed.
-- The npm-native high-value seed contains 2,500 packages selected from npm's
-  registry search API. The replacement seed's first crawl is not claimed by this
+- The npm-native high-value seed contains the top 2,500 packages by monthly
+  downloads discovered through npm registry search and two dependency-expansion
+  rounds. The replacement seed's first crawl is not claimed by this
   source-only change.
 - The RubyGems/Packagist cutover measured 805 and 2,434 packages/min respectively;
   both first live passes had zero `429`, zero timeouts, and zero circuit opens.
@@ -49,8 +50,12 @@ re-samples an installed OS, shell, or immutable fixture.
 
 ### npm primary scope
 
-The npm-native catalog's 2,500 packages are a finite high-value seed selected by
-the registry search API's broad `a*` query with popularity-only weights. Completing
+The npm-native catalog's 2,500 packages are a finite high-value seed ranked by
+monthly downloads. Discovery sweeps the first 1,000 default-ranked results for
+each unscoped `a-z`/`0-9` and scoped `@a-@z` segment, then follows dependencies
+and peer dependencies from packages with at least 500,000 monthly downloads for
+two rounds. A dependency name must occur for at least two expanded packages before
+the tool looks up its monthly downloads. Completing
 that seed is not a registry-wide completion percentage. The last recorded broad npm
 checkpoints were 218,774 packages publicly and 221,774 locally against an
 approximately 4.3-million-name index; neither is a current crawl cursor.
@@ -67,7 +72,7 @@ separate migration so the cursor cannot silently switch to a different order.
 
 | Responsibility | Source | Completion rule |
 | --- | --- | --- |
-| Select the high-value population | npm registry `/-/v1/search` (`a*`, popularity-only weights) | The deterministic 2,500-package seed is present in the tracked catalog |
+| Select the high-value population | npm registry search and abbreviated packuments; npm downloads API | The deterministic 2,500-package monthly-download seed is present in the tracked catalog |
 | Resolve executable facts | npm registry latest release `bin` | Cursor reaches catalog size with no retryable failures |
 | Preserve optional long-tail evidence | Retired full-registry crawl state | Historical rows remain; expansion continues only as separate work |
 
@@ -115,10 +120,12 @@ artifact, because most of them already publish the answer.
   backfilled — in one request, which is the bulk access route crates.io points
   crawlers to when they hit the API's pagination limit. crates.io reaches
   `exhaustive` in a single run.
-* The npm registry search API supplies the initial high-value population: up to 2,500
-  unique results from the broad `a*` query with popularity weight 1 and quality and
-  maintenance weights 0. The tool resolves duplicate names by highest popularity score,
-  breaks score ties by name, and writes the selected names alphabetically. The npm
+* The npm registry search API supplies names and attached monthly downloads from a
+  fixed 62-segment, four-page sweep using default ranking. Two dependency-expansion
+  rounds read abbreviated packuments, and the npm downloads API fills counts for
+  recurring dependency names (unscoped names in batches, scoped names individually).
+  The tool ranks the whole pool by monthly downloads descending, breaks ties by name,
+  and writes the selected 2,500 names alphabetically. The npm
   registry also remains authoritative for each selected package's latest `bin`
   metadata. CI refreshes this finite catalog and inspects all of it daily. The retired
   4.3-million-name `_all_docs` catalog is a separate long-tail expansion tracked by
@@ -201,8 +208,9 @@ retry set. PyPI also remains `partial`: a completed cursor covers the published 
 not all projects or all executable declarations. A source cannot be marked exhaustive
 while any cursor, artifact, catalog-freshness gap, or failure remains unresolved.
 
-CI owns crates.io and the bounded npm high-value population; both finish comfortably
-inside one job. The `registry-refresh.yml` matrix owns the steady-state refresh of every
+CI owns crates.io and the bounded npm high-value population; the npm job has a
+60-minute timeout because live rate limiting can make regeneration variable. The
+`registry-refresh.yml` matrix owns the steady-state refresh of every
 completed catalog. The local default excludes npm, and `start` rejects npm unless an
 operator explicitly sets `ALLOW_CI_OWNED_NPM=1`; these guards prevent an accidental
 CI/workstation cursor race. `watch` publishes local progress to `artifact-data` on an

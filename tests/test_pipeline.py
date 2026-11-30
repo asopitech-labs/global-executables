@@ -82,7 +82,7 @@ def test_partial_source_preserves_unobserved_history_and_replaces_observed_provi
 def test_rebuild_preserves_declared_coverage_scope(tmp_path):
     npm_scope = {
         "coverage_kind": "exhaustive",
-        "scope": "npm-native high-value population: top 2500 npm search results",
+        "scope": "npm-native high-value population: top 2,500 packages by monthly downloads",
         "catalog_packages": 2500,
     }
     rebuild(tmp_path, INPUTS, "2026-08-14", coverage_kind={"npm": npm_scope})
@@ -100,8 +100,8 @@ def test_npm_native_seed_coverage_and_workflow_provenance_match():
     catalog_path = ROOT / "data/production/npm-critical-packages.txt"
     catalog = catalog_path.read_text().splitlines()
     expected_scope = (
-        "npm-native high-value population: top 2500 results for the broad a* search "
-        "with popularity-only ranking"
+        "npm-native high-value population: top 2,500 packages by monthly downloads, "
+        "discovered via npm registry search and the npm dependency graph"
     )
     expected_source = "https://registry.npmjs.org/-/v1/search"
 

@@ -58,7 +58,7 @@ or a point could not be confirmed.
 
 | Source | Hosts | What we take | Data license | Terms and usage policy | Attribution required | Status |
 |---|---|---|---|---|---|---|
-| npm registry | registry.npmjs.org, replicate.npmjs.com | Popularity-ranked high-value seed from `/-/v1/search`; `bin` of each listed package's latest version; change feed and package-name index | Not stated for metadata; package contents under each package's license | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
+| npm registry | registry.npmjs.org, api.npmjs.org, replicate.npmjs.com | Monthly-download-ranked high-value seed from registry search, abbreviated packuments, and the downloads API; `bin` of each listed package's latest version; change feed and package-name index | Not stated for metadata; package contents under each package's license | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
 | PyPI | pypi.org, files.pythonhosted.org | Project list, JSON metadata, entry points read from wheels and sdists | Not stated for metadata; files under each project's license | PyPI Terms of Service, API policies | No | OK |
 | crates.io | static.crates.io, index.crates.io, crates.io | `bin_names` from the daily database dump | Not stated in the dump | crates.io Data Access Policy | No | OK |
 | Go module mirror and index | proxy.golang.org, index.golang.org | Module list, versions, `.mod` files, module zips (`package main` directories) | Each module's own license | Go module services page; `/cached-only` for bulk use | No | OK |
@@ -86,11 +86,15 @@ or a point could not be confirmed.
 ### npm registry
 
 - Code: `tools/npm_critical_catalog.py` reads
-  `https://registry.npmjs.org/-/v1/search` with the broad `a*` query,
-  `popularity=1`, `quality=0`, and `maintenance=0`. It pages 250 results at a
-  time until it has 2,500 unique names, keeps the highest popularity score
-  for duplicate names, selects by score descending and name ascending, then
-  writes names alphabetically to `data/production/npm-critical-packages.txt`.
+  `https://registry.npmjs.org/-/v1/search` for four 250-result pages of each
+  unscoped `a-z`/`0-9` and scoped `@a-@z` segment, using npm's default ranking
+  and each result's attached monthly downloads. It then reads abbreviated
+  packuments from `https://registry.npmjs.org/<encoded-name>` for two dependency
+  expansion rounds. Recurring dependency names get monthly counts from
+  `https://api.npmjs.org/downloads/point/last-month/<encoded-names>`; unscoped
+  names use batches of at most 128, while scoped names are fetched individually.
+  The tool selects by monthly downloads descending and name ascending, then writes
+  the top 2,500 names alphabetically to `data/production/npm-critical-packages.txt`.
   This is an initial high-value seed, not the broad npm catalog tracked by
   issue #54. `internal/registryinspect/npm.go` reads
   `https://registry.npmjs.org/<name>/latest` for that seed and keeps `bin`.
@@ -112,8 +116,10 @@ or a point could not be confirmed.
   decide whether and how to license it") and grant no separate license for
   registry metadata. The generated package-name seed and the generated Global
   Executables dataset are distributed under this repository's MIT License.
-- Volume: regenerating the high-value seed uses about 10 search requests, and
-  its sweep reads 2,500 packages. The broad workflow
+- Volume: the 2026-11-30 regeneration made 3,992 HTTP attempts: 403 registry
+  search attempts, 3,203 abbreviated-packument attempts, and 386 downloads-API
+  attempts. It used the 500,000 monthly-download expansion threshold and dependency
+  frequency threshold 2. The broad workflow
   budgets 10,000 package reads every four hours, with a 200 ms floor between
   requests on one runner, plus a paginated name-index read on its first run and
   every seven days thereafter. New names append to the existing crawl catalog

@@ -192,7 +192,7 @@ jobs:
           state.setdefault("sources", {})["npm"] = {
               "catalog_complete": True,
               "catalog_digest": "sha256:" + hashlib.sha256(catalog.read_bytes()).hexdigest(),
-              "catalog_scope": "npm-native high-value population: top 2500 results for the broad a* search with popularity-only ranking",
+              "catalog_scope": "npm-native high-value population: top 2,500 packages by monthly downloads, discovered via npm registry search and the npm dependency graph",
               "catalog_size": len(catalog.read_text().splitlines()),
               "catalog_snapshot": date.today().isoformat(),
               "catalog_source": "https://registry.npmjs.org/-/v1/search",

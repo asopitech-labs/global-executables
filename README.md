@@ -510,7 +510,7 @@ Potential sources include:
 | Debian / Ubuntu | package file contents |
 | Arch Linux | package files database |
 | Homebrew | formula/package contents |
-| npm | npm-native high-value population from registry search; npm registry `bin` metadata |
+| npm | npm-native high-value population from registry search, dependency graph, and monthly downloads; npm registry `bin` metadata |
 | PyPI | distribution entry points / `console_scripts` |
 | crates.io | Rust binary targets |
 | Go modules | `package main` directories in module archives |
@@ -663,12 +663,12 @@ For example:
       "coverage_kind": "partial",
       "records": 127,
       "source": "data/production/intermediate/npm.jsonl",
-      "scope": "npm-native high-value population: top 2500 results for the broad a* search with popularity-only ranking",
+      "scope": "npm-native high-value population: top 2,500 packages by monthly downloads, discovered via npm registry search and the npm dependency graph",
       "catalog_complete": true,
       "catalog_packages": 2500,
       "catalog_snapshot": "2026-11-30",
       "catalog_source": "https://registry.npmjs.org/-/v1/search",
-      "catalog_digest": "sha256:12c0aa3bc12c9d1387e2ed630a046cf693428f95bf60f18eff12d54b3faa98e3"
+      "catalog_digest": "sha256:68dbf42043c0c14deb13e4b971d3945e73190dded122c36f5f389dd70af74bf0"
     }
   },
   "warnings": [
@@ -680,12 +680,12 @@ For example:
         "status": "success",
         "coverage_kind": "partial",
         "source": "data/production/intermediate/npm.jsonl",
-        "scope": "npm-native high-value population: top 2500 results for the broad a* search with popularity-only ranking",
+        "scope": "npm-native high-value population: top 2,500 packages by monthly downloads, discovered via npm registry search and the npm dependency graph",
         "catalog_complete": true,
         "catalog_packages": 2500,
         "catalog_snapshot": "2026-11-30",
         "catalog_source": "https://registry.npmjs.org/-/v1/search",
-        "catalog_digest": "sha256:12c0aa3bc12c9d1387e2ed630a046cf693428f95bf60f18eff12d54b3faa98e3"
+        "catalog_digest": "sha256:68dbf42043c0c14deb13e4b971d3945e73190dded122c36f5f389dd70af74bf0"
       },
       "reference": "https://github.com/asopitech-labs/global-executables/issues/54"
     }
