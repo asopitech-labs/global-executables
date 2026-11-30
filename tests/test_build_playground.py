@@ -1,8 +1,12 @@
+from __future__ import annotations
+
 import importlib.util
 import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+from global_executables import work_ledger
 
 
 ROOT = Path(__file__).parents[1]
@@ -17,11 +21,13 @@ def load_builder():
     return module
 
 
-def _build(output: Path, crawl: Path, recipes: Path) -> Path:
+def _build(output: Path, crawl: Path, recipes: Path, work_ledger_dir: Path | None = None) -> Path:
     builder = load_builder()
     argv = sys.argv
     sys.argv = ["build_playground.py", "--output", str(output), "--crawl-report", str(crawl),
                 "--recipe-report", str(recipes)]
+    if work_ledger_dir is not None:
+        sys.argv.extend(["--work-ledger-dir", str(work_ledger_dir)])
     try:
         cwd = Path.cwd()
         import os
@@ -172,3 +178,93 @@ def test_playground_renders_recipe_snapshots_without_a_cursor():
     assert '["vcpkg", "xmake"]' in app
     assert "state.status?.recipe_report?.sources" in app
     assert "packages declare a command" in app
+
+
+def test_work_ledger_section_is_absent_without_valid_ledger_files(tmp_path):
+    crawl = tmp_path / "crawl.json"
+    crawl.write_text(json.dumps({"status": "success", "coverage_kind": "partial", "sources": {}}))
+    recipes = tmp_path / "recipes.json"
+    empty_ledgers = tmp_path / "empty-ledgers"
+    empty_ledgers.mkdir()
+
+    without_option = tmp_path / "without-option"
+    _build(without_option, crawl, recipes)
+    with_empty_directory = tmp_path / "with-empty-directory"
+    _build(with_empty_directory, crawl, recipes, empty_ledgers)
+
+    source_page = (ROOT / "playground/index.html").read_bytes()
+    assert (without_option / "index.html").read_bytes() == source_page
+    assert (with_empty_directory / "index.html").read_bytes() == source_page
+
+
+def test_work_ledger_section_renders_live_status_and_skips_malformed_files(tmp_path):
+    crawl = tmp_path / "crawl.json"
+    crawl.write_text(json.dumps({"status": "success", "coverage_kind": "partial", "sources": {}}))
+    ledgers = tmp_path / "work-ledger"
+    ledgers.mkdir()
+    sizes = {work_ledger.unit_id(bucket): 0 for bucket in range(256)}
+    sizes["00"] = 2
+    document = work_ledger.ensure_catalog(
+        work_ledger.empty_document("pypi"),
+        "pypi",
+        {"digest": "sha256:" + "a" * 64, "size": 2, "source": "fixture"},
+        sizes,
+        {unit: 0 for unit in sizes},
+    )
+    observed_at = datetime.now(timezone.utc)
+    document, reservation = work_ledger.claim(document, "hayabusa", now=observed_at)
+    document["reservations"]["expired"] = {
+        "units": ["00"],
+        "catalog_digest": document["catalog"]["digest"],
+        "heartbeat": "2020-01-01T00:00:00Z",
+        "ttl_hours": 1,
+        "started_at": "2020-01-01T00:00:00Z",
+    }
+    (ledgers / "pypi.json").write_text(json.dumps(document), encoding="utf-8")
+    retry_document = work_ledger.ensure_catalog(
+        work_ledger.empty_document("rubygems"),
+        "rubygems",
+        {"digest": "sha256:" + "c" * 64, "size": 2, "source": "fixture"},
+        sizes,
+        {unit: 0 for unit in sizes},
+    )
+    retry_document, retry_reservation = work_ledger.claim(
+        retry_document, "retry-worker", now=observed_at,
+    )
+    retry_document = work_ledger.checkpoint(
+        retry_document,
+        "retry-worker",
+        retry_reservation["units"][0],
+        2,
+        failures=1,
+        complete=False,
+        result_commit="d" * 40,
+        now=observed_at,
+    )
+    (ledgers / "rubygems.json").write_text(json.dumps(retry_document), encoding="utf-8")
+    (ledgers / "malformed.json").write_text("{not json", encoding="utf-8")
+    (ledgers / "invalid-version.json").write_text(json.dumps({
+        "version": 999,
+        "source": "invalid-version",
+        "catalog": {"digest": "sha256:" + "b" * 64, "size": 0},
+        "units": {},
+        "reservations": {},
+        "history": [],
+    }), encoding="utf-8")
+
+    output = tmp_path / "site"
+    _build(output, crawl, tmp_path / "missing-recipes.json", ledgers)
+    page = (output / "index.html").read_text(encoding="utf-8")
+
+    assert "Work ledger" in page
+    assert "pypi" in page
+    assert "rubygems" in page
+    assert "Catalog size 2" in page
+    assert "255 / 256 units completed" in page
+    assert "2 packages remaining" in page
+    assert "0 packages remaining" in page
+    assert "hayabusa · 1 unit" in page
+    assert reservation["heartbeat"] in page
+    assert "expired" not in page
+    assert "malformed" not in page
+    assert "invalid-version" not in page

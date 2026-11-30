@@ -49,6 +49,16 @@ jobs:
           else
             printf '%s\n' '{"status":"unavailable","coverage_kind":"partial","sources":{}}' > /tmp/production-crawl.json
           fi
+          mkdir -p /tmp/work-ledger
+          while IFS= read -r ledger_path; do
+            case "$ledger_path" in
+              data/production/work-ledger/*.json)
+                if git cat-file -e "origin/artifact-data:$ledger_path" 2>/dev/null; then
+                  git show "origin/artifact-data:$ledger_path" > "/tmp/work-ledger/${ledger_path##*/}"
+                fi
+                ;;
+            esac
+          done < <(git ls-tree -r --name-only origin/artifact-data -- data/production/work-ledger)
           DICTIONARY_COMMIT=$(git rev-parse origin/dictionary)
           : > /tmp/go-crawl-history.jsonl
           while read -r commit observed_at; do
@@ -69,6 +79,7 @@ jobs:
             --crawl-history /tmp/go-crawl-history.jsonl \
             --production-report /tmp/production-crawl.json \
             --recipe-report /tmp/cpp-registry-crawl.json \
+            --work-ledger-dir /tmp/work-ledger \
             --artifact-data-commit "$ARTIFACT_DATA_COMMIT" \
             --dictionary-commit "$DICTIONARY_COMMIT" \
             --main-commit "$GITHUB_SHA"

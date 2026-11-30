@@ -3,10 +3,19 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import math
 import shutil
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from global_executables import work_ledger  # noqa: E402
 
 
 CRAWL_SCHEDULE = "17 */6 * * *"
@@ -102,6 +111,188 @@ def next_crawl(now: datetime) -> datetime:
     return candidate if candidate > now else candidate + timedelta(hours=6)
 
 
+def _valid_work_ledger(document: object, expected_source: str) -> bool:
+    if not isinstance(document, dict) or document.get("version") != work_ledger.VERSION:
+        return False
+    source = document.get("source")
+    try:
+        work_ledger.empty_document(source)
+    except (TypeError, ValueError):
+        return False
+    if source != expected_source:
+        return False
+    catalog = document.get("catalog")
+    if not isinstance(catalog, dict):
+        return False
+    digest = catalog.get("digest")
+    size = catalog.get("size")
+    if (
+        not isinstance(digest, str)
+        or not digest.startswith("sha256:")
+        or len(digest) != len("sha256:") + 64
+        or any(character not in "0123456789abcdef" for character in digest[7:])
+        or type(size) is not int
+        or size < 0
+    ):
+        return False
+
+    units = document.get("units")
+    expected_units = {work_ledger.unit_id(bucket) for bucket in range(256)}
+    if not isinstance(units, dict) or set(units) != expected_units:
+        return False
+    total_size = 0
+    for unit in units.values():
+        if not isinstance(unit, dict):
+            return False
+        unit_size = unit.get("size")
+        position = unit.get("position")
+        failures = unit.get("failures")
+        status = unit.get("status")
+        if (
+            type(unit_size) is not int
+            or type(position) is not int
+            or type(failures) is not int
+            or not 0 <= position <= unit_size
+            or failures < 0
+            or status not in {"available", "completed"}
+            or (status == "completed" and (position != unit_size or failures != 0))
+        ):
+            return False
+        total_size += unit_size
+    if total_size != size:
+        return False
+
+    reservations = document.get("reservations")
+    if not isinstance(reservations, dict):
+        return False
+    for actor, reservation in reservations.items():
+        if not isinstance(actor, str) or not isinstance(reservation, dict):
+            return False
+        try:
+            work_ledger.empty_document(actor)
+        except (TypeError, ValueError):
+            return False
+        reserved_units = reservation.get("units")
+        reservation_digest = reservation.get("catalog_digest")
+        if (
+            not isinstance(reserved_units, list)
+            or not reserved_units
+            or any(unit not in expected_units for unit in reserved_units)
+            or len(set(reserved_units)) != len(reserved_units)
+            or not isinstance(reservation_digest, str)
+            or not reservation_digest.startswith("sha256:")
+            or len(reservation_digest) != len("sha256:") + 64
+            or any(character not in "0123456789abcdef" for character in reservation_digest[7:])
+            or not isinstance(reservation.get("heartbeat"), str)
+            or not isinstance(reservation.get("started_at"), str)
+        ):
+            return False
+        try:
+            _timestamp(reservation["heartbeat"])
+            _timestamp(reservation["started_at"])
+            ttl_hours = float(reservation.get("ttl_hours"))
+        except (TypeError, ValueError):
+            return False
+        if not math.isfinite(ttl_hours) or ttl_hours <= 0:
+            return False
+    return isinstance(document.get("history"), list)
+
+
+def work_ledger_summaries(directory: Path | None, now: datetime) -> list[dict]:
+    """Read valid ledger snapshots and summarize them with library status semantics."""
+    if directory is None or not directory.is_dir():
+        return []
+    summaries = []
+    for path in sorted(directory.glob("*.json")):
+        try:
+            document = json.loads(path.read_text(encoding="utf-8"))
+            if not _valid_work_ledger(document, path.stem):
+                continue
+            summary = work_ledger.status(document, now)
+            catalog = summary["catalog"]
+            if (
+                not isinstance(summary["source"], str)
+                or not isinstance(catalog, dict)
+                or type(catalog.get("size")) is not int
+                or catalog["size"] < 0
+                or type(summary["units"]) is not int
+                or summary["units"] < 0
+                or type(summary["completed_units"]) is not int
+                or not 0 <= summary["completed_units"] <= summary["units"]
+                or type(summary["remaining_packages"]) is not int
+                or summary["remaining_packages"] < 0
+                or not isinstance(summary["live_reservations"], dict)
+            ):
+                continue
+            reservations = []
+            for actor, reservation in sorted(summary["live_reservations"].items()):
+                if (
+                    not isinstance(actor, str)
+                    or not isinstance(reservation, dict)
+                    or not isinstance(reservation.get("units"), list)
+                    or not isinstance(reservation.get("heartbeat"), str)
+                ):
+                    raise ValueError("malformed live reservation")
+                reservations.append({
+                    "actor": actor,
+                    "unit_count": len(reservation["units"]),
+                    "heartbeat": reservation["heartbeat"],
+                })
+            summaries.append({
+                "source": summary["source"],
+                "catalog_size": catalog["size"],
+                "units": summary["units"],
+                "completed_units": summary["completed_units"],
+                "remaining_packages": summary["remaining_packages"],
+                "live_reservations": reservations,
+            })
+        except (AttributeError, KeyError, OSError, TypeError, ValueError):
+            continue
+    return summaries
+
+
+def render_work_ledgers(summaries: list[dict]) -> str:
+    cards = []
+    for summary in summaries:
+        reservations = summary["live_reservations"]
+        if reservations:
+            reservation_rows = "\n".join(
+                "              <div class=\"source-stats\">"
+                f"<span>{html.escape(item['actor'])} · {item['unit_count']} "
+                f"{'unit' if item['unit_count'] == 1 else 'units'}</span>"
+                f"<span>{html.escape(item['heartbeat'])}</span></div>"
+                for item in reservations
+            )
+        else:
+            reservation_rows = (
+                "              <div class=\"source-stats\"><span>No live reservations</span>"
+                "<span>—</span></div>"
+            )
+        cards.append(
+            "          <article class=\"source-card\">\n"
+            "            <div class=\"source-card-top\">"
+            f"<span class=\"source-name\">{html.escape(summary['source'])}</span>"
+            f"<span class=\"source-status\">Catalog size {summary['catalog_size']:,}</span></div>\n"
+            "            <div class=\"source-stats\">"
+            f"<span>{summary['completed_units']} / {summary['units']} units completed</span>"
+            f"<span>{summary['remaining_packages']:,} packages remaining</span></div>\n"
+            "            <div class=\"source-group-label\">Live reservations</div>\n"
+            f"{reservation_rows}\n"
+            "          </article>"
+        )
+    return (
+        "      <section class=\"panel status-panel\" id=\"work-ledger\">\n"
+        "        <div class=\"section-heading\">\n"
+        "          <div><div class=\"section-kicker\">WORK DISTRIBUTION</div>"
+        "<h2>Work ledger</h2></div>\n"
+        "        </div>\n"
+        "        <div class=\"source-grid\">\n"
+        f"{chr(10).join(cards)}\n"
+        "        </div>\n"
+        "      </section>\n\n"
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
@@ -113,6 +304,7 @@ def main() -> None:
     # records and coverage but never a cursor.
     parser.add_argument("--recipe-report", type=Path, default=Path("reports/cpp-registry-crawl.json"))
     parser.add_argument("--crawl-history", type=Path)
+    parser.add_argument("--work-ledger-dir", type=Path)
     parser.add_argument("--artifact-data-commit", default="")
     parser.add_argument("--dictionary-commit", default="")
     parser.add_argument("--main-commit", default="")
@@ -130,6 +322,17 @@ def main() -> None:
         "status": "unavailable", "coverage_kind": "partial", "sources": {}
     }
     now = datetime.now(timezone.utc)
+    ledger_summaries = work_ledger_summaries(args.work_ledger_dir, now)
+    if ledger_summaries:
+        page_path = args.output / "index.html"
+        page = page_path.read_text(encoding="utf-8")
+        marker = "      <section class=\"playground-layout\" id=\"playground\">"
+        if marker not in page:
+            raise ValueError("playground insertion point is missing")
+        page_path.write_text(
+            page.replace(marker, render_work_ledgers(ledger_summaries) + marker, 1),
+            encoding="utf-8",
+        )
     history = []
     if args.crawl_history and args.crawl_history.is_file():
         history = [json.loads(line) for line in args.crawl_history.read_text().splitlines() if line.strip()]

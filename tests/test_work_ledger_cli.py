@@ -5,6 +5,7 @@ import importlib.util
 import json
 import shutil
 import subprocess
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -112,3 +113,68 @@ def test_publish_reloads_and_reselects_after_a_rejected_push(tmp_path, monkeypat
     )
     assert remote_ledger == document
     assert reservation == remote_ledger["reservations"]["worker"]
+
+
+def test_migrate_combines_checked_prefixes_and_carries_live_booster_ownership(
+        tmp_path, monkeypatch, capsys):
+    catalog_path = tmp_path / "catalog.txt"
+    names = []
+    bucket = None
+    candidate = 0
+    while len(names) < 3:
+        name = f"migration-package-{candidate}"
+        candidate_bucket = work_ledger.owner_bucket(name)
+        if bucket is None or candidate_bucket == bucket:
+            bucket = candidate_bucket
+            names.append(name)
+        candidate += 1
+    catalog_path.write_text("\n".join(names) + "\n", encoding="utf-8")
+    checked_path = tmp_path / "checked.txt"
+    checked_path.write_text("\n".join(names[:2]) + "\n", encoding="utf-8")
+    now = datetime.now(timezone.utc)
+    booster_path = tmp_path / "booster.json"
+    booster_path.write_text(json.dumps({
+        "version": 1,
+        "leases": {"legacy-worker": {
+            "ranges": str(bucket),
+            "heartbeat": now.isoformat(),
+            "ttl_hours": 12.0,
+            "started_at": now.isoformat(),
+        }},
+    }), encoding="utf-8")
+    sizes, cursor_positions = work_ledger.catalogue_counts(catalog_path)
+    captured = {}
+
+    monkeypatch.setattr(
+        work_ledger_cli,
+        "catalog_inputs",
+        lambda _args: (
+            {"digest": DIGEST, "size": 3, "snapshot": "fixture", "source": "fixture"},
+            sizes,
+            cursor_positions,
+        ),
+    )
+
+    def fake_publish(source, operation, **kwargs):
+        captured.update({"source": source, **kwargs})
+        return operation(work_ledger.empty_document(source))
+
+    monkeypatch.setattr(work_ledger_cli, "publish", fake_publish)
+    monkeypatch.setattr(sys, "argv", [
+        "work_ledger.py", "migrate",
+        "--source", "pypi",
+        "--catalog", str(catalog_path),
+        "--manifest", str(tmp_path / "manifest.json"),
+        "--state", str(tmp_path / "state"),
+        "--checked-file", str(checked_path),
+        "--booster-lease", str(booster_path),
+    ])
+
+    assert work_ledger_cli.main() == 0
+
+    output = json.loads(capsys.readouterr().out)
+    unit = work_ledger.unit_id(bucket)
+    assert output["remaining_packages"] == 1
+    assert output["live_reservations"]["legacy-worker"]["units"] == [unit]
+    assert captured["source"] == "pypi"
+    assert captured["message"] == "Migrate pypi work ledger from booster leases"
