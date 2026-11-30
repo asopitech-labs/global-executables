@@ -152,9 +152,39 @@ def _catalog_names(catalog: Path) -> list[str]:
     return names
 
 
+def _claimed_catalog_names(catalog: Path, manifest_path: Path) -> list[str]:
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ValueError(f"cannot load claimed catalog manifest {manifest_path}") from error
+    if not isinstance(manifest, dict):
+        raise ValueError("claimed catalog manifest must be an object")
+    catalog_bytes = manifest.get("catalog_bytes")
+    catalog_size = manifest.get("catalog_size")
+    catalog_digest = manifest.get("catalog_digest")
+    if type(catalog_bytes) is not int or catalog_bytes < 0:
+        raise ValueError("claimed catalog byte size must be a non-negative integer")
+    if type(catalog_size) is not int or catalog_size < 0:
+        raise ValueError("claimed catalog size must be a non-negative integer")
+    body = catalog.read_bytes()
+    if len(body) < catalog_bytes:
+        raise ValueError("catalog is shorter than the claimed generation")
+    claimed = body[:catalog_bytes]
+    digest = "sha256:" + hashlib.sha256(claimed).hexdigest()
+    if digest != catalog_digest:
+        raise ValueError("catalog prefix differs from the claimed generation")
+    try:
+        names = claimed.decode("utf-8").splitlines()
+    except UnicodeDecodeError as error:
+        raise ValueError(f"catalog {catalog} is not UTF-8") from error
+    if any(not name for name in names) or len(names) != catalog_size:
+        raise ValueError("claimed catalog prefix has a different package count")
+    return names
+
+
 def checkpoint_task(
     *, source: str, unit: str, claim_position: int, catalog: Path,
-    state_path: Path, cache_path: Path, report_path: Path,
+    manifest_path: Path, state_path: Path, cache_path: Path, report_path: Path,
 ) -> dict[str, Any]:
     if source not in CATALOGS:
         raise ValueError(f"unsupported ledger source {source!r}")
@@ -172,16 +202,19 @@ def checkpoint_task(
         raise ValueError(f"crawl report does not prove a successful {source} pass")
 
     names = _catalog_names(catalog)
-    owned = [name for name in names if owner_bucket(name) == bucket]
+    claimed_names = _claimed_catalog_names(catalog, manifest_path)
+    owned = [name for name in claimed_names if owner_bucket(name) == bucket]
     owned_names = set(owned)
     state = load_state(state_path).get("sources", {}).get(source, {})
     if not isinstance(state, dict):
         raise ValueError(f"registry state has no {source} object")
     cursor = state.get("cursor", 0)
     catalog_size = state.get("catalog_size")
-    if type(cursor) is not int or not 0 <= cursor <= len(names):
+    if type(catalog_size) is not int or not len(claimed_names) <= catalog_size <= len(names):
+        raise ValueError("crawl evidence uses a different catalog size")
+    if type(cursor) is not int or not 0 <= cursor <= catalog_size:
         raise ValueError("registry state cursor is outside the catalog")
-    if catalog_size != len(names) or source_report.get("catalog_size") != len(names):
+    if source_report.get("catalog_size") != catalog_size:
         raise ValueError("crawl evidence uses a different catalog size")
     if not 0 <= claim_position <= len(owned):
         raise ValueError("claimed position is outside the unit")

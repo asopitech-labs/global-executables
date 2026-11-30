@@ -29,6 +29,7 @@ def main() -> int:
     )
     parser.add_argument("--source", required=True)
     parser.add_argument("--catalog", type=Path)
+    parser.add_argument("--manifest", type=Path)
     parser.add_argument("--state", type=Path)
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--report", type=Path)
@@ -50,15 +51,19 @@ def main() -> int:
             args.claim_status, _stdin_json(), args.booster_exclusions,
         )
     else:
-        required = (args.catalog, args.state, args.cache, args.report, args.unit, args.position)
+        required = (
+            args.catalog, args.manifest, args.state, args.cache,
+            args.report, args.unit, args.position,
+        )
         if any(value is None for value in required):
             parser.error(
-                "checkpoint-task needs --catalog, --state, --cache, --report, --unit, and --position",
+                "checkpoint-task needs --catalog, --manifest, --state, --cache, "
+                "--report, --unit, and --position",
             )
         task = worker.checkpoint_task(
             source=args.source, unit=args.unit, claim_position=args.position,
-            catalog=args.catalog, state_path=args.state, cache_path=args.cache,
-            report_path=args.report,
+            catalog=args.catalog, manifest_path=args.manifest, state_path=args.state,
+            cache_path=args.cache, report_path=args.report,
         )
         print(json.dumps(task, sort_keys=True))
         return 0

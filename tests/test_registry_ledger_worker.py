@@ -128,11 +128,13 @@ def test_checkpoint_task_advances_only_a_proven_contiguous_unit_prefix(tmp_path)
         "failures": {foreign: "timeout", missing_owned: "timeout"},
         "unavailable": {}, "retry_projects": [foreign, missing_owned],
     }}})
+    manifest = registry_ledger_worker.write_catalog_manifest(catalog, "pypi", state)
     write_cache(cache, {owned[2]: "20700:0n:1.0"}, 0)
 
     task = registry_ledger_worker.checkpoint_task(
         source="pypi", unit=f"{bucket:02x}", claim_position=1,
-        catalog=catalog, state_path=state, cache_path=cache, report_path=report,
+        catalog=catalog, manifest_path=manifest, state_path=state,
+        cache_path=cache, report_path=report,
     )
 
     assert task == {
@@ -235,7 +237,8 @@ def test_pypi_cutover_dry_run_then_claim_simulated_crawl_and_checkpoint(
     }))
     task = registry_ledger_worker.checkpoint_task(
         source="pypi", unit=unit, claim_position=position, catalog=catalog,
-        state_path=state, cache_path=cache, report_path=report,
+        manifest_path=manifest, state_path=state, cache_path=cache,
+        report_path=report,
     )
     assert task["complete"] is True
     assert task["position"] == sizes[unit]
@@ -254,3 +257,72 @@ def test_pypi_cutover_dry_run_then_claim_simulated_crawl_and_checkpoint(
     assert final["units"][unit]["status"] == "completed"
     assert final["units"][unit]["position"] == sizes[unit]
     assert "worker-a" not in final["reservations"]
+
+
+def test_checkpoint_uses_claimed_catalog_prefix_when_catalog_grows(tmp_path):
+    owned = names_in_bucket(3, "growth")
+    bucket = booster.owner_bucket(owned[0])
+    unit = f"{bucket:02x}"
+    catalog = tmp_path / "pypi-projects.txt"
+    catalog.write_text("\n".join(owned[:2]) + "\n")
+    state = tmp_path / "registry-state"
+    save_state(state, {"version": 1, "sources": {"pypi": {
+        "catalog_size": 2, "cursor": 0,
+    }}})
+    manifest_path = registry_ledger_worker.write_catalog_manifest(catalog, "pypi", state)
+    pinned_manifest = json.loads(manifest_path.read_text())
+    pinned_sizes, initial = work_ledger.catalogue_counts(catalog)
+    document = work_ledger.ensure_catalog(
+        work_ledger.empty_document("pypi"), "pypi",
+        {"digest": pinned_manifest["catalog_digest"], "size": 2},
+        pinned_sizes, initial,
+    )
+    document, claim = work_ledger.claim(document, "worker-a")
+    assert claim["units"] == [unit]
+
+    with catalog.open("a", encoding="utf-8") as stream:
+        stream.write(owned[2] + "\n")
+    save_state(state, {"version": 1, "sources": {"pypi": {
+        "catalog_size": 3, "cursor": 3,
+        "failures": {}, "unavailable": {}, "retry_projects": [],
+    }}})
+    cache = tmp_path / "pypi.cache.gz"
+    write_cache(cache, {name: "20700:0n:1.0" for name in owned}, 0)
+    report = tmp_path / "registry-artifact-crawl.json"
+    report.write_text(json.dumps({
+        "status": "success", "interrupted": False,
+        "sources": {"pypi": {"status": "success", "catalog_size": 3}},
+    }))
+
+    task = registry_ledger_worker.checkpoint_task(
+        source="pypi", unit=unit, claim_position=0, catalog=catalog,
+        manifest_path=manifest_path, state_path=state, cache_path=cache,
+        report_path=report,
+    )
+
+    assert task == {
+        "complete": True, "failures": 0, "position": 2,
+        "size": 2, "unit": unit,
+    }
+    completed = work_ledger.checkpoint(
+        document, "worker-a", unit, task["position"], failures=0,
+        complete=True, result_commit="a" * 40,
+    )
+    grown_manifest = registry_ledger_worker.catalog_manifest(catalog, "pypi", state)
+    grown_sizes, grown_initial = work_ledger.catalogue_counts(catalog)
+    extended = work_ledger.ensure_catalog(
+        completed, "pypi",
+        {"digest": grown_manifest["catalog_digest"], "size": 3},
+        grown_sizes, grown_initial,
+    )
+    assert extended["units"][unit]["position"] == 2
+    assert extended["units"][unit]["size"] == 3
+    assert extended["units"][unit]["status"] == "available"
+
+    catalog.write_text("replacement\n" + "\n".join(owned[1:]) + "\n")
+    with pytest.raises(ValueError, match="prefix differs from the claimed generation"):
+        registry_ledger_worker.checkpoint_task(
+            source="pypi", unit=unit, claim_position=0, catalog=catalog,
+            manifest_path=manifest_path, state_path=state, cache_path=cache,
+            report_path=report,
+        )

@@ -101,7 +101,7 @@ docker run --rm --init -v "${WORK_DIR}:/state" \
   --package-budget "${PACKAGE_BUDGET}" --byte-budget "${BYTE_BUDGET}"
 
 task="$(${PYTHON} tools/registry_ledger_worker.py checkpoint-task \
-  --source "${SOURCE}" --catalog "${CATALOG}" --state "${STATE}" \
+  --source "${SOURCE}" --catalog "${CATALOG}" --manifest "${manifest}" --state "${STATE}" \
   --cache "${CACHE}" --report "${REPORT}" --unit "${unit}" --position "${position}")"
 printf '%s\n' "${task}"
 publish_output="$(BASE="${STATE_BASE}" SOURCES="${SOURCE}" OBSERVATION_SOURCES=' ' \
