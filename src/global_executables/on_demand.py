@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import tempfile
 from datetime import datetime
 from pathlib import Path
@@ -15,6 +16,7 @@ LAYOUT_VERSION = 1
 SOURCE = "on-demand"
 ROOT = Path("data/production/on-demand")
 PROJECTION = Path("data/production/intermediate/on-demand.jsonl")
+CRAWL_LEGACY = ROOT / "crawl-legacy-claims"
 
 
 class ObservationError(ValueError):
@@ -210,6 +212,187 @@ def persist_observation(root: str | Path, observation: dict[str, Any]) -> dict[s
     _atomic_json(path, claim)
     rows = rebuild_projection(root)
     return {"changed": True, "claim": claim, "projection_records": len(rows)}
+
+
+def _event_commit(root: Path, path: Path) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(root), "log", "--diff-filter=A", "--format=%H", "-1", "--",
+         path.relative_to(root).as_posix()], text=True, capture_output=True,
+    )
+    return result.stdout.strip() if result.returncode == 0 else ""
+
+
+def _ancestor(root: Path, older: str, newer: str) -> bool:
+    if not older or not newer:
+        return False
+    return subprocess.run(
+        ["git", "-C", str(root), "merge-base", "--is-ancestor", older, newer],
+        text=True, capture_output=True,
+    ).returncode == 0
+
+
+def _merged_producer_commit(root: Path, commit: str, head: str) -> bool:
+    """Require the producer commit to be preserved as a non-first merge parent."""
+    if not _ancestor(root, commit, head):
+        return False
+    result = subprocess.run(
+        ["git", "-C", str(root), "rev-list", "--parents", "--merges", head],
+        text=True, capture_output=True,
+    )
+    if result.returncode:
+        return False
+    return any(commit in line.split()[2:] for line in result.stdout.splitlines())
+
+
+def _authoritative(event: dict[str, Any]) -> bool:
+    observation = event["observation"]
+    if not observation.get("verification_complete"):
+        return False
+    if event["outcome"] == "verified_entry_point":
+        return bool(event["commands"])
+    if event["outcome"] == "not_published":
+        return True
+    # The discovery contract uses `unverified` for both proven command absence
+    # and ambiguous evidence. Only the exact, fully inspected artifact outcome
+    # below is authoritative enough to withdraw a provider.
+    return (
+        event["outcome"] == "unverified"
+        and not event["commands"]
+        and bool(event["evidence"].get("artifact_digest"))
+        and observation.get("requested_command") is None
+        and observation.get("unresolved") == ["release declares no installed commands"]
+    )
+
+
+def _semantics(event: dict[str, Any]) -> bytes:
+    observation = event["observation"]
+    return _canonical({
+        "outcome": event["outcome"], "commands": event["commands"],
+        "version": observation.get("version"),
+        "artifact_digest": event["evidence"].get("artifact_digest"),
+    })
+
+
+def _maximal(root: Path, events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [
+        event for event in events
+        if not any(
+            other is not event
+            and _ancestor(root, event["_commit"], other["artifact_base"])
+            for other in events
+        )
+    ]
+
+
+def _claim_from_event(previous: dict[str, Any] | None,
+                      event: dict[str, Any]) -> dict[str, Any]:
+    observation = event["observation"]
+    identifier = claim_id(event["ecosystem"], event["package"])
+    commands = event["commands"] if event["outcome"] == "verified_entry_point" else []
+    return {
+        "layout_version": LAYOUT_VERSION,
+        "claim_id": identifier,
+        "ecosystem": event["ecosystem"],
+        "package": event["package"],
+        "normalized_package": _normalized_package(event["ecosystem"], event["package"]),
+        "status": "active" if commands else "withdrawn",
+        "release_version": observation.get("version"),
+        "commands": commands,
+        "checked_at": event["checked_at"],
+        "event_digest": event["event_id"],
+        "previous_event_digest": previous.get("event_digest") if previous else None,
+        "publication": {"status": "queued_for_refresh", "snapshot": None},
+        "observation": observation,
+        "crawl_event_ids": [event["event_id"]],
+        "resolution": {"status": "resolved", "event_ids": [event["event_id"]]},
+    }
+
+
+def fold_crawl_events(root: str | Path) -> dict[str, int]:
+    """Fold only merged crawl events, preserving legacy claims as migration seeds.
+
+    Causality comes from producer-commit ancestry, never merge order or client
+    timestamps. The concurrent-latest rule is deliberately conservative and
+    interim pending review: incompatible maximal observations retain the last
+    common unambiguous state and mark the claim unresolved.
+    """
+    from .crawl_events import EVENT_ROOT, validate_event
+
+    root = Path(root).resolve()
+    head_result = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                                 text=True, capture_output=True)
+    artifact_head = head_result.stdout.strip() if head_result.returncode == 0 else ""
+    grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for path in sorted((root / EVENT_ROOT).glob("*.json")):
+        event = validate_event(json.loads(path.read_text(encoding="utf-8")))
+        if event["selector"] != "latest" or event["target"] or not _authoritative(event):
+            continue
+        commit = _event_commit(root, path)
+        if not artifact_head or not commit or not _merged_producer_commit(
+                root, commit, artifact_head):
+            # A valid-looking file is not crawl history until its producer
+            # commit is reachable from the artifact-data checkout being folded.
+            continue
+        event = {**event, "_commit": commit}
+        grouped.setdefault((event["ecosystem"], event["package"]), []).append(event)
+
+    counts = {"active": 0, "withdrawn": 0, "unresolved": 0, "legacy_preserved": 0}
+    for (ecosystem, package), events in sorted(grouped.items()):
+        identifier = claim_id(ecosystem, package)
+        current_path = _claim_path(root, identifier)
+        current = _read(current_path)
+        legacy_path = root / CRAWL_LEGACY / f"{identifier[:32]}.json"
+        legacy = _read(legacy_path)
+        if legacy is None and current and not current.get("crawl_event_ids"):
+            legacy = current
+            _atomic_json(legacy_path, legacy)
+
+        maxima = _maximal(root, events)
+        signatures = {_semantics(event) for event in maxima}
+        if len(signatures) == 1:
+            selected = min(maxima, key=lambda event: event["event_id"])
+            claim = _claim_from_event(current, selected)
+            claim["crawl_event_ids"] = sorted(event["event_id"] for event in maxima)
+            claim["resolution"]["event_ids"] = claim["crawl_event_ids"]
+        else:
+            common = [
+                event for event in events
+                if all(_ancestor(root, event["_commit"], maximum["artifact_base"])
+                       for maximum in maxima)
+            ]
+            common_maxima = _maximal(root, common) if common else []
+            if common_maxima and len({_semantics(item) for item in common_maxima}) == 1:
+                claim = _claim_from_event(
+                    current, min(common_maxima, key=lambda event: event["event_id"]))
+            else:
+                claim = dict(legacy) if legacy else {
+                    "layout_version": LAYOUT_VERSION, "claim_id": identifier,
+                    "ecosystem": ecosystem, "package": package,
+                    "normalized_package": _normalized_package(ecosystem, package),
+                    "status": "withdrawn", "release_version": None, "commands": [],
+                    "checked_at": min(event["checked_at"] for event in maxima),
+                    "event_digest": "unresolved:" + hashlib.sha256(
+                        _canonical(sorted(event["event_id"] for event in maxima))).hexdigest(),
+                    "previous_event_digest": None,
+                    "publication": {"status": "queued_for_refresh", "snapshot": None},
+                    "observation": {},
+                }
+            claim["resolution"] = {
+                "status": "unresolved",
+                "reason": "incompatible_concurrent_latest_interim",
+                "event_ids": sorted(event["event_id"] for event in maxima),
+            }
+            claim["crawl_event_ids"] = sorted(event["event_id"] for event in maxima)
+            counts["unresolved"] += 1
+        _atomic_json(current_path, claim)
+        counts[claim["status"]] += 1
+
+    for path in _claim_paths(root):
+        claim = _read(path)
+        if claim and (claim["ecosystem"], claim["package"]) not in grouped:
+            counts["legacy_preserved"] += 1
+    rebuild_projection(root)
+    return counts
 
 
 def _providers(dictionary_root: Path) -> tuple[str, list[dict[str, Any]]]:

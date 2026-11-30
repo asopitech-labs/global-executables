@@ -11,7 +11,9 @@ from .search import Dataset
 from .installation import resolve_installation
 from .coverage import coverage_warnings
 from .discovery import PackageDiscovery
-from .on_demand import persist_observation, reconcile_indexed
+from .crawl_events import produce_event, user_result
+from .crawl_merge import merge_crawl_events
+from .on_demand import fold_crawl_events, persist_observation, reconcile_indexed
 
 def main(argv=None):
     argv=sys.argv[1:] if argv is None else list(argv)
@@ -33,10 +35,27 @@ def main(argv=None):
     discover.add_argument("--offline", action="store_true")
     discover.add_argument("--timeout", type=float, default=20.0)
     discover.add_argument("--intake-repository", type=Path,
-                          default=os.getenv("GLOBAL_EXECUTABLES_INTAKE_REPOSITORY"),
-                          help="designated Git checkout for automatic intake reservation")
+                          help="legacy explicit mode: designated Git checkout for intake reservation")
     discover.add_argument("--intake-remote", default="origin",
                           help="Git remote for intake reservation (default: origin)")
+    crawl=sub.add_parser("crawl-package", help="reacquire one package and create an immutable crawl event")
+    crawl.add_argument("ecosystem", choices=["npm", "pypi"])
+    crawl.add_argument("package")
+    crawl.add_argument("--version")
+    crawl.add_argument("--target", default="{}", help="target constraints as a JSON object")
+    crawl.add_argument("--repository", type=Path, required=True)
+    crawl.add_argument("--remote", default="origin")
+    crawl.add_argument("--producer-id", default="central-crawl")
+    crawl.add_argument("--candidate-id", action="append", default=[])
+    crawl.add_argument("--timeout", type=int, default=30)
+    merge_crawl=sub.add_parser("merge-crawl-events", help="mechanically merge immutable crawl refs")
+    merge_crawl.add_argument("--repository", type=Path, required=True)
+    merge_crawl.add_argument("--remote", default="origin")
+    merge_crawl.add_argument("--limit", type=int, default=20)
+    merge_crawl.add_argument("--retries", type=int, default=3)
+    merge_crawl.add_argument("--timeout", type=int, default=30)
+    fold_crawl=sub.add_parser("fold-crawl-events", help="derive on-demand claims from merged crawl events")
+    fold_crawl.add_argument("--artifact-root", type=Path, required=True)
     persist=sub.add_parser("persist-discovery", help="reverify and persist one package to artifact-data")
     persist.add_argument("ecosystem", choices=["npm", "pypi"])
     persist.add_argument("package")
@@ -81,15 +100,42 @@ def main(argv=None):
                 a.ecosystem, a.package, a.version, a.command, target)
         except (ValueError, TypeError) as error:
             p.error(str(error))
+        result = user_result(result, ecosystem=a.ecosystem, package=a.package,
+                             version=a.version, target=target)
         if result.get("outcome") == "verified_entry_point" and a.intake_repository:
             from .git_intake import reserve_observation
             result = {**result, "reservation": reserve_observation(
                 result, Path(a.intake_repository), remote=a.intake_remote)}
-        else:
-            result = {**result, "reservation": (
-                {"status": "unavailable", "reason": "intake_repository_not_configured"}
-                if not a.intake_repository else
-                {"status": "not_eligible", "reason": "entry_point_not_verified"})}
+        elif a.intake_repository:
+            result = {**result, "reservation": {
+                "status": "not_eligible", "reason": "entry_point_not_verified"}}
+        print(json.dumps(result, indent=2, sort_keys=True)); return
+    if a.action == "crawl-package":
+        try:
+            target = json.loads(a.target)
+            if not isinstance(target, dict):
+                raise ValueError("--target must be a JSON object")
+            result = produce_event(a.repository, a.ecosystem, a.package, version=a.version,
+                                   target=target, candidate_ids=a.candidate_id,
+                                   producer_id=a.producer_id, remote=a.remote, timeout=a.timeout)
+        except (ValueError, TypeError) as error:
+            p.error(str(error))
+        print(json.dumps(result, indent=2, sort_keys=True))
+        if result.get("status") != "committed":
+            raise SystemExit(1)
+        return
+    if a.action == "merge-crawl-events":
+        try:
+            result = merge_crawl_events(a.repository, remote=a.remote, limit=a.limit,
+                                        retries=a.retries, timeout=a.timeout)
+        except (OSError, ValueError, RuntimeError) as error:
+            p.error(str(error))
+        print(json.dumps(result, indent=2, sort_keys=True)); return
+    if a.action == "fold-crawl-events":
+        try:
+            result = fold_crawl_events(a.artifact_root)
+        except (OSError, ValueError, RuntimeError) as error:
+            p.error(str(error))
         print(json.dumps(result, indent=2, sort_keys=True)); return
     if a.action == "persist-discovery":
         observation = PackageDiscovery(a.cache_dir, timeout=a.timeout).discover(
