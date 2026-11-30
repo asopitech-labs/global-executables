@@ -76,6 +76,27 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - name: Deploy to GitHub Pages
-        id: deployment
+      # GitHub Pages can transiently fail to fetch artifact metadata after a successful upload.
+      - name: Deploy to GitHub Pages (attempt 1)
+        id: deployment_attempt_1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: Wait before retrying the deployment
+        if: steps.deployment_attempt_1.outcome == 'failure'
+        run: sleep 15
+      - name: Deploy to GitHub Pages (attempt 2)
+        id: deployment_attempt_2
+        if: steps.deployment_attempt_1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - name: Record the successful deployment URL
+        id: deployment
+        env:
+          PAGE_URL_ATTEMPT_1: ${{ steps.deployment_attempt_1.outputs.page_url }}
+          PAGE_URL_ATTEMPT_2: ${{ steps.deployment_attempt_2.outputs.page_url }}
+        run: |
+          page_url="${PAGE_URL_ATTEMPT_1:-$PAGE_URL_ATTEMPT_2}"
+          if [ -z "$page_url" ]; then
+            echo "::error::The successful Pages deployment did not return a page URL."
+            exit 1
+          fi
+          echo "page_url=$page_url" >> "$GITHUB_OUTPUT"
