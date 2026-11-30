@@ -6,6 +6,7 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from global_executables import work_ledger
+from global_executables.booster import owner_bucket
 
 NOW = datetime(2026, 10, 21, tzinfo=timezone.utc)
 DIGEST = "sha256:" + "a" * 64
@@ -70,6 +71,56 @@ def test_completion_requires_durable_evidence_and_a_finished_unit():
                                       complete=True, result_commit=COMMIT, now=NOW)
     assert document["units"][unit]["status"] == "completed"
     assert document["units"][unit]["result_commit"] == COMMIT
+
+
+def test_completion_rejects_retryable_failures_at_the_unit_end():
+    document, reservation = work_ledger.claim(initialized(), "worker", now=NOW)
+    unit = reservation["units"][0]
+
+    with pytest.raises(ValueError, match="no retryable failures"):
+        work_ledger.checkpoint(
+            document, "worker", unit, document["units"][unit]["size"],
+            failures=1, complete=True, result_commit=COMMIT, now=NOW,
+        )
+
+
+def test_checkpoint_rejects_a_malformed_result_commit():
+    document, reservation = work_ledger.claim(initialized(), "worker", now=NOW)
+
+    with pytest.raises(ValueError, match="full Git object ID"):
+        work_ledger.checkpoint(
+            document, "worker", reservation["units"][0], 0,
+            failures=0, complete=False, result_commit="not-a-commit", now=NOW,
+        )
+
+
+def test_heartbeat_refreshes_a_live_reservation_and_rejects_an_unreserved_actor():
+    document, _ = work_ledger.claim(initialized(), "worker", now=NOW)
+    refreshed_at = NOW + timedelta(hours=1)
+
+    document = work_ledger.heartbeat(document, "worker", now=refreshed_at)
+
+    assert document["reservations"]["worker"]["heartbeat"] == "2026-10-21T01:00:00Z"
+    with pytest.raises(work_ledger.LedgerConflict, match="no live reservation"):
+        work_ledger.heartbeat(document, "stranger", now=refreshed_at)
+
+
+def test_catalogue_counts_migrates_a_global_prefix_into_bucket_positions(tmp_path):
+    names = ["alpha", "beta", "gamma", "delta"]
+    catalog = tmp_path / "catalog.txt"
+    catalog.write_text("\n".join(names) + "\n", encoding="utf-8")
+
+    totals, positions = work_ledger.catalogue_counts(catalog, prefix=2)
+    expected_totals = {work_ledger.unit_id(bucket): 0 for bucket in range(256)}
+    expected_positions = dict(expected_totals)
+    for index, name in enumerate(names):
+        unit = work_ledger.unit_id(owner_bucket(name))
+        expected_totals[unit] += 1
+        if index < 2:
+            expected_positions[unit] += 1
+
+    assert totals == expected_totals
+    assert positions == expected_positions
 
 
 def test_new_catalog_generation_reopens_units_without_rewinding_positions():

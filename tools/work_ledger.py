@@ -18,8 +18,10 @@ from global_executables import work_ledger  # noqa: E402
 from global_executables.registry_state import load_state  # noqa: E402
 
 
-def git(*args: str, cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", *args], cwd=cwd, check=check, capture_output=True, text=True)
+def git(*args: str, cwd: Path | None = None, check: bool = True) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git", *args], cwd=cwd or ROOT, check=check, capture_output=True, text=True,
+    )
 
 
 def read(path: Path, source: str) -> dict:
