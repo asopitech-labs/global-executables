@@ -131,6 +131,29 @@ func TestStateLayoutMigratesLegacyFileToGoldenLayout(t *testing.T) {
 	}
 }
 
+func TestStateManifestSummaryIncludesLiveCatalogAccounting(t *testing.T) {
+	fields := map[string]any{
+		"catalog_discovered":           json.Number("10"),
+		"catalog_dead":                 json.Number("4"),
+		"catalog_live":                 json.Number("6"),
+		"catalog_checked":              json.Number("5"),
+		"catalog_resolved":             json.Number("9"),
+		"catalog_unresolved":           json.Number("1"),
+		"fulfillment":                  json.Number("0.8333333333333334"),
+		"catalog_fulfillment_complete": false,
+	}
+	manifest, _, err := encodeStateLayout(map[string]any{
+		"version": json.Number("1"),
+		"sources": map[string]any{"go": fields},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !maps.Equal(manifest.Sources["go"].Summary, fields) {
+		t.Fatalf("summary=%v", manifest.Sources["go"].Summary)
+	}
+}
+
 func TestStateLayoutIsDeterministicAndRewritesOnlyChangedShards(t *testing.T) {
 	directory := t.TempDir()
 	legacyPath, _ := writeLegacyFixture(t, directory)

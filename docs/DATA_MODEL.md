@@ -39,9 +39,27 @@ evidence). Package names are never substituted for executable names.
 `coverage_kind` is `fixture`, `smoke`, `partial`, or `exhaustive` and describes
 registry-wide coverage for that source, not completion of a named subset.
 A coverage entry may also carry a finite `scope`, `catalog_source`,
-`catalog_packages`, `catalog_snapshot`, `catalog_digest`, and `catalog_complete`.
+`catalog_packages`, `catalog_discovered`, `catalog_dead`, `catalog_live`,
+`catalog_snapshot`, `catalog_digest`, and `catalog_complete`.
+`catalog_discovered` is every name in the source catalogue. `catalog_dead` is the
+subset whose recorded reason positively establishes permanent absence (for example a
+404/410 or explicit not-found/retracted answer); timeouts, 5xx responses, connection
+errors, unreadable artifacts, and ambiguous reasons are never dead. `catalog_live` is
+`catalog_discovered - catalog_dead` and is the denominator for fulfillment. A report's
+`catalog_checked` counts live entries resolved as `has_commands` or `no_commands`,
+`catalog_resolved` is `catalog_checked + catalog_dead` in discovered-catalog space, and
+`fulfillment` is `catalog_checked / catalog_live`. Dead state is retained and can be
+revived by a later successful check; it is a counting classification, not deletion.
+
+For compatibility, `catalog_packages` and crawler `catalog_size` continue to mean the
+raw discovered catalogue and cursor coordinate. Consumers that display fulfillment use
+`catalog_live`; discovery workflows and cursors continue to use `catalog_size`. Sources
+without per-entry terminal reasons omit dead/live accounting rather than infer it.
 `catalog_complete` means the declared catalog crawl finished; it is not
-registry-wide exhaustiveness and is not permission to adopt a missing name.
+registry-wide exhaustiveness and is not permission to adopt a missing name. The crawler
+sets `complete`/`catalog_complete` for fulfillment only after it has visited the whole
+discovered catalogue and every live entry is resolved; transient retries, ambiguous
+terminal reasons, and unreadable entries keep it incomplete.
 npm keeps `coverage_kind: partial` when its npm-native high-value catalog completes and sets
 `catalog_complete: true` instead.
 `npm-registry` is a separate source and records progress through the full npm

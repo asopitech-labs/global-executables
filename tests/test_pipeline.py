@@ -11,6 +11,7 @@ from global_executables.pipeline import (
     RebuildPolicy,
     load_canonical,
     rebuild,
+    sync_catalog_accounting,
     sync_npm_coverage,
     sync_pypi_coverage,
 )
@@ -213,6 +214,64 @@ def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
     )
 
     assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
+
+
+def test_dictionary_coverage_exposes_live_catalog_fields():
+    synchronized = sync_catalog_accounting(
+        {"go": "partial", "crates": {"coverage_kind": "exhaustive"}},
+        {"sources": {
+            "go": {
+                "catalog_size": 10,
+                "cursor": 10,
+                "unavailable": {"gone": "HTTP 404", "slow": "context deadline exceeded"},
+                "catalog_discovered": 10,
+                "catalog_dead": 1,
+                "catalog_live": 9,
+                "catalog_checked": 8,
+                "catalog_resolved": 9,
+                "catalog_unresolved": 1,
+                "fulfillment": .888,
+                "catalog_fulfillment_complete": False,
+            },
+            "crates": {"catalog_size": 100},
+        }},
+    )
+
+    assert synchronized["go"] | {} == {
+        "coverage_kind": "partial",
+        "catalog_packages": 10,
+        "catalog_discovered": 10,
+        "catalog_dead": 1,
+        "catalog_live": 9,
+        "catalog_checked": 8,
+        "catalog_resolved": 9,
+        "catalog_unresolved": 1,
+        "fulfillment": .888,
+        "catalog_complete": False,
+    }
+    assert synchronized["crates"] == {"coverage_kind": "exhaustive"}
+
+
+def test_dictionary_coverage_discards_stale_derived_fields_after_delta_merge():
+    synchronized = sync_catalog_accounting(
+        {"go": {
+            "coverage_kind": "exhaustive", "catalog_complete": True,
+            "catalog_packages": 3, "catalog_discovered": 3, "catalog_dead": 1,
+            "catalog_live": 2, "catalog_checked": 2, "catalog_resolved": 3,
+            "catalog_unresolved": 0, "fulfillment": 1.0,
+        }},
+        {"sources": {"go": {
+            "catalog_size": 4,
+            "catalog_fulfillment_complete": False,
+        }}},
+    )
+
+    assert synchronized["go"] == {
+        "coverage_kind": "partial",
+        "catalog_complete": False,
+        "catalog_packages": 4,
+        "catalog_discovered": 4,
+    }
 
 
 def test_refresh_syncs_pypi_coverage_from_registry_state(tmp_path):

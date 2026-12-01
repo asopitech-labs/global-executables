@@ -30,7 +30,7 @@ function coverageScope(metadata, scope = null) {
 function coverageWarnings(metadata) {
   const npm = metadata?.coverage?.npm || {};
   if (npm.status === "success" && npm.coverage_kind === "exhaustive" && !limitedPopulation(npm)) return [];
-  const provenance = Object.fromEntries(["status", "coverage_kind", "source", "scope", "catalog_complete", "catalog_packages", "catalog_snapshot", "catalog_source", "catalog_digest"].filter((key) => Object.hasOwn(npm, key)).map((key) => [key, npm[key]]));
+  const provenance = Object.fromEntries(["status", "coverage_kind", "source", "scope", "catalog_complete", "catalog_packages", "catalog_discovered", "catalog_dead", "catalog_live", "catalog_checked", "catalog_resolved", "catalog_unresolved", "fulfillment", "catalog_snapshot", "catalog_source", "catalog_digest"].filter((key) => Object.hasOwn(npm, key)).map((key) => [key, npm[key]]));
   return [{ code: "npm_coverage_incomplete", ecosystem: "npm", message: "npm coverage is incomplete or limited to a declared population. A missing result is not proof that no npm package uses this executable and is not permission to adopt the name.", coverage: provenance, reference: "https://github.com/asopitech-labs/global-executables/issues/54" }];
 }
 
@@ -131,15 +131,20 @@ function renderOverview() {
     const complete = source.coverage_kind === "exhaustive" || source.complete;
     const npmCritical = name === "npm";
     const label = npmCritical && complete ? "critical 100%" : complete ? "exhaustive" : statusLabel(source.coverage_kind);
-    const progress = source.catalog_size ? Math.min(100, (Number(source.cursor || 0) / Number(source.catalog_size)) * 100) : complete ? 100 : 3;
+    const denominator = Number(source.catalog_live ?? source.catalog_size ?? 0);
+    const checked = Number(source.catalog_checked ?? source.cursor ?? 0);
+    const progress = denominator ? Math.min(100, (checked / denominator) * 100) : complete ? 100 : 3;
     // npm's cursor is a replication sequence, Go's is a timestamp; "through 2537341"
     // read like a truncated date.
     const cursorLabel = Number.isFinite(Number(source.since))
       ? `change ${formatNumber(Number(source.since))}`
       : `through ${String(source.since).slice(0, 10)}`;
-    const position = source.refresh_cursor != null ? `refresh ${formatNumber(source.refresh_cursor)} / ${formatNumber(source.catalog_size)}`
+    const livePosition = source.catalog_live != null
+      ? `${formatNumber(source.catalog_checked || 0)} / ${formatNumber(source.catalog_live)} live · ${formatNumber(source.catalog_dead || 0)} dead`
+      : null;
+    const position = livePosition || (source.refresh_cursor != null ? `refresh ${formatNumber(source.refresh_cursor)} / ${formatNumber(source.catalog_size)}`
       : source.catalog_size ? `${formatNumber(source.cursor || 0)} / ${formatNumber(source.catalog_size)}`
-      : source.since ? cursorLabel : complete ? "catalog complete" : "in progress";
+      : source.since ? cursorLabel : complete ? "catalog complete" : "in progress");
     const npmPosition = npmCritical ? `critical ${position}` : name === "npm-registry" && !source.catalog_size
       ? "registry: pending (historical public checkpoint 218,774 / 4.3 million)"
       : position;

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import shutil
 from collections import defaultdict
 from dataclasses import dataclass
@@ -12,6 +12,10 @@ from typing import Any, Iterable
 from .coverage import coverage_scope
 from .model import (dumps, filename, installable_provider, normalize_repository, provider_key,
                     shard, valid_command)
+
+REASONED_CATALOG_SOURCES = frozenset({
+    "go", "npm", "pypi", "rubygems", "packagist", "npm-registry", "nuget", "conan",
+})
 
 
 @dataclass(frozen=True)
@@ -46,6 +50,53 @@ class DatasetShrinkError(ValueError):
             f"refusing to shrink the dictionary from {previous} to {current} unique executables; "
             "pass an explicit shrink reason when the drop is intentional"
         )
+
+
+def sync_catalog_accounting(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    """Add live-catalog fields for sources with recorded per-entry reasons."""
+    result = dict(coverage)
+    sources = state.get("sources", {}) if isinstance(state, dict) else {}
+    if not isinstance(sources, dict):
+        return result
+    for name, source in sources.items():
+        if name not in REASONED_CATALOG_SOURCES or name not in result or not isinstance(source, dict):
+            continue
+        existing = result.get(name, {})
+        descriptor = (dict(existing) if isinstance(existing, dict)
+                      else {"coverage_kind": existing} if isinstance(existing, str) else {})
+        discovered = source.get("catalog_discovered")
+        dead = source.get("catalog_dead")
+        live = source.get("catalog_live")
+        core_valid = all(type(value) is int and value >= 0 for value in (discovered, dead, live))
+        if not core_valid:
+            if source.get("catalog_fulfillment_complete") is not False:
+                continue
+            for key in (
+                "catalog_dead", "catalog_live", "catalog_checked", "catalog_resolved",
+                "catalog_unresolved", "fulfillment",
+            ):
+                descriptor.pop(key, None)
+            size = source.get("catalog_size")
+            if type(size) is int and size >= 0:
+                descriptor["catalog_packages"] = size
+                descriptor["catalog_discovered"] = size
+            descriptor["catalog_complete"] = False
+            descriptor["coverage_kind"] = "partial"
+            result[name] = descriptor
+            continue
+        descriptor["catalog_packages"] = source.get("catalog_size", discovered)
+        for key in ("catalog_discovered", "catalog_dead", "catalog_live"):
+            descriptor[key] = source[key]
+        for key in ("catalog_checked", "catalog_resolved", "catalog_unresolved", "fulfillment"):
+            value = source.get(key)
+            if type(value) in (int, float) and value >= 0:
+                descriptor[key] = value
+        if isinstance(source.get("catalog_fulfillment_complete"), bool):
+            descriptor["catalog_complete"] = source["catalog_fulfillment_complete"]
+            if not source["catalog_fulfillment_complete"]:
+                descriptor["coverage_kind"] = "partial"
+        result[name] = descriptor
+    return result
 
 
 def sync_npm_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:

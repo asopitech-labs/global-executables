@@ -25,7 +25,10 @@ def test_broad_npm_cursor_and_rows_do_not_change_critical_state(tmp_path, monkey
         "catalog_snapshot": "2026-10-19", "catalog_scope": "npm registry package-name index",
     }))
     state = tmp_path / "registry-state"
-    save_state(state, {"version": 1, "sources": {"npm": {"cursor": 2295, "catalog_size": 2295}}})
+    save_state(state, {"version": 1, "sources": {
+        "npm": {"cursor": 2295, "catalog_size": 2295},
+        "npm-registry": {"cursor": 0, "unavailable": {"a": "HTTP 404"}},
+    }})
     rows = tmp_path / "npm-registry.jsonl"
     report = tmp_path / "report.json"
     inspected = []
@@ -40,6 +43,8 @@ def test_broad_npm_cursor_and_rows_do_not_change_critical_state(tmp_path, monkey
     result = load_state(state)["sources"]
     assert result["npm"] == {"cursor": 2295, "catalog_size": 2295}
     assert result["npm-registry"]["cursor"] == 3
+    assert result["npm-registry"]["unavailable"] == {}
+    assert result["npm-registry"]["catalog_dead"] == 0
     assert inspected == ["a", "b", "c"]
     assert [json.loads(line)["package"] for line in rows.read_text().splitlines()] == ["a", "b", "c"]
 

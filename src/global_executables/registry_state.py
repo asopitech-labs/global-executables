@@ -57,10 +57,18 @@ SHARD_TARGET = 8192
 MAX_PREFIX_LENGTH = 3
 SUMMARY_FIELDS = (
     "catalog_complete",
+    "catalog_fulfillment_complete",
+    "catalog_checked",
+    "catalog_dead",
     "catalog_digest",
+    "catalog_discovered",
+    "catalog_live",
+    "catalog_resolved",
     "catalog_size",
     "catalog_snapshot",
+    "catalog_unresolved",
     "cursor",
+    "fulfillment",
     "refresh_cursor",
     "snapshot_generation",
 )

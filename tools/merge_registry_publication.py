@@ -194,7 +194,7 @@ EFFORT_KEYS = frozenset({
     "processed", "refreshed", "records", "downloaded_bytes", "requests", "rate_limited", "timeouts", "workers",
     "host_concurrency", "package_budget", "byte_budget", "unchanged", "skipped_not_due", "feed_works",
     "feed_events", "feed_enqueued", "feed_requests", "feed_bytes", "feed_resync", "feed_error", "feed",
-    "feed_queue", "checked", "ttl", "catalog_discovered", "catalog_requests", "budget_exhausted", "refresh_cursor",
+    "feed_queue", "checked", "ttl", "catalog_added", "catalog_requests", "budget_exhausted", "refresh_cursor",
     "state",
 })
 REPORT_OVERLAY_KEYS = frozenset({"booster"})

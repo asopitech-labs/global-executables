@@ -198,6 +198,13 @@ containing scope or catalog restrictions as insufficient for negative completene
 The Playground reports the critical subset as such and keeps its negative-result
 coverage warnings.
 
+Coverage descriptors keep `catalog_packages` as the raw discovered population for
+compatibility and expose `catalog_discovered`, `catalog_dead`, and `catalog_live` when
+the crawler stores per-entry terminal reasons. `catalog_live` is the fulfillment
+denominator; ambiguous, transient, and unreadable entries remain live unresolved work.
+Sources without reason data omit these fields. MCP resources and `get_coverage` return
+the same fields without converting an old report's denominator.
+
 Provider `scope` is a filter, not a declaration of the searched population. Scoped
 negative queries remain `unknown` until coverage can establish completeness for the
 requested dimensions; positive matching providers still return `collision`.

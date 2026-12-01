@@ -41,8 +41,10 @@ const (
 
 var (
 	stateSummaryFields = []string{
-		"catalog_complete", "catalog_digest", "catalog_size", "catalog_snapshot",
-		"cursor", "refresh_cursor", "snapshot_generation",
+		"catalog_checked", "catalog_complete", "catalog_dead", "catalog_digest",
+		"catalog_discovered", "catalog_fulfillment_complete", "catalog_live",
+		"catalog_resolved", "catalog_size", "catalog_snapshot", "catalog_unresolved",
+		"cursor", "fulfillment", "refresh_cursor", "snapshot_generation",
 	}
 	stateSourceName = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]*$`)
 	stateFieldName  = regexp.MustCompile(`^[a-z0-9][a-z0-9_]*$`)

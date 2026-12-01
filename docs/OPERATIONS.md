@@ -680,6 +680,41 @@ new module versions may make it grow on a later pass. CI replaces npm's critical
 denominator daily. Other denominators stay on their sampled complete catalogs until an
 operator deliberately replaces the sample.
 
+### Catalog coverage accounting
+
+Crawler reports preserve two coordinate systems deliberately:
+
+- `catalog_size` and `catalog_discovered` are every name emitted by the catalogue
+  source. `cursor` is measured in that raw discovered coordinate and is never silently
+  rebased.
+- `catalog_dead` counts only names whose stored terminal reason positively establishes
+  permanent absence: an HTTP 404/410-class answer or an explicit not-found/retracted
+  answer. A timeout, 5xx, connection failure, corrupt or unreadable artifact, attempt
+  limit, or mixed permanent/transient reason is unresolved, not dead.
+- `catalog_live = catalog_discovered - catalog_dead` is the headline denominator.
+  `catalog_checked` is the live subset resolved as `has_commands` or `no_commands`,
+  `catalog_resolved = catalog_checked + catalog_dead` accounts for resolved names in
+  discovered-catalog space, and `fulfillment = catalog_checked / catalog_live`.
+
+The split keeps the arithmetic auditable: a dead name is shown, but is not counted as
+live work or added again to the live numerator. `complete` requires the discovery cursor
+to reach the end and every live entry to resolve. Retries, blocked work, unreadable
+artifacts, and unavailable reasons that do not meet the conservative dead rule keep the
+source incomplete. A later successful observation removes the unavailable state, so the
+next report moves that name from dead back into the live checked set.
+
+New crawl reports publish `catalog_discovery_complete` for the old raw-catalog edge
+fact and compute `catalog_complete`/`complete` under the live-fulfillment rule. Durable
+crawler state retains its scheduling `catalog_complete` scalar and separately records
+`catalog_fulfillment_complete`, so discovery workflows do not change coordinate systems.
+
+`catalog_size` and dictionary `catalog_packages` retain their historical raw-discovered
+meaning because workflow cursors, ledger validation, and old clients use that coordinate.
+New reports and metadata add the explicitly named fields instead of silently changing an
+existing field. Historical reports are not rewritten; charts must expect a one-time
+headline discontinuity at the first report carrying `catalog_live`. Registry and OS
+sources with no per-entry reason data omit dead/live fields rather than invent counts.
+
 ## Transactional-source recovery
 
 Go modules, npm, PyPI, RubyGems, and Packagist have one supported crawler: the
@@ -1210,8 +1245,9 @@ propagation delay and does not make `--fail-on-orphans` fail.
 
 **Coverage accounting.** `tools/local_booster.sh pypi status` (or `tools/booster.py coverage
 --source pypi --dir <BASE>-pypi`) puts every catalogue position in exactly one category:
-checked with an outcome (`has_commands`, `no_commands`), `unavailable` (no release, no wheel
-or sdist, 404 ...), `failing` (failures and retries), or `unaccounted` = not reached yet,
+checked with an outcome (`has_commands`, `no_commands`), `unavailable` (a stored terminal
+reason, only some of which meet the conservative `catalog_dead` rule), `failing`
+(failures and retries), or `unaccounted` = not reached yet,
 split into ahead of and behind the rotation cursor. Note that the crawl report's
 `complete: true` and `cursor` describe the catalogue *walk* (discovery), which is finished;
 the lap is the rotation cursor (`refresh_cursor`). A lap is done when nothing is
@@ -1533,9 +1569,12 @@ whose upstream still describes only part of it.
 The same build reads up to seven days of published Go checkpoints, selects the rolling
 24-hour operating window, and writes an advisory completion forecast into `status.json`.
 The short window excludes delayed bulk publication and migration catch-up from normal
-crawler throughput. Its backlog is
-`catalog_size - cursor + retry_pending`, so catalog growth and unresolved retries
-cannot make the estimate look faster than the observed net trend. The forecast uses
+crawler throughput. Its backlog uses `catalog_unresolved` when a new-format report
+provides it; old-format history falls back to
+`catalog_size - cursor + retry_pending`. The live backlog therefore keeps transient,
+ambiguous, and unreadable entries as work while excluding positively dead entries.
+Catalog growth and unresolved retries cannot make the estimate look faster than the
+observed net trend. The forecast uses
 the first and last distinct checkpoint in the 24-hour window. If fewer than two checkpoints
 exist or the backlog is flat or growing, Pages reports no finite completion date
 instead of extrapolating a misleading ETA. The crawl report history remains the source

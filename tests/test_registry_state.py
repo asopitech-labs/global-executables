@@ -59,6 +59,22 @@ def test_paths_accept_the_legacy_file_or_the_directory():
         assert paths.legacy == Path("data/production/registry-state.json")
 
 
+def test_manifest_summary_exposes_live_catalog_accounting():
+    fields = {
+        "catalog_discovered": 10,
+        "catalog_dead": 4,
+        "catalog_live": 6,
+        "catalog_checked": 5,
+        "catalog_resolved": 9,
+        "catalog_unresolved": 1,
+        "fulfillment": 5 / 6,
+        "catalog_fulfillment_complete": False,
+    }
+    manifest, _ = encode_layout({"version": 1, "sources": {"go": fields}})
+
+    assert manifest["sources"]["go"]["summary"] == fields
+
+
 def test_legacy_file_migrates_to_the_golden_layout(tmp_path):
     legacy = legacy_fixture(tmp_path)
     original = json.loads(legacy.read_text())
@@ -318,7 +334,8 @@ def test_publication_migrates_the_branch_in_its_normal_commit(tmp_path):
     work = tmp_path / "work"
     for relative in ("tools/crawl_parallel.sh", "tools/merge_registry_publication.py", "tools/registry_state.py",
                      "tools/transport_shards.py", "src/global_executables/__init__.py",
-                     "src/global_executables/registry_state.py", "src/global_executables/booster.py", "tools/booster.py"):
+                     "src/global_executables/registry_state.py", "src/global_executables/booster.py",
+                     "src/global_executables/catalog_coverage.py", "tools/booster.py"):
         (work / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / relative, work / relative)
     git(work, "init", "-q", "-b", "main")

@@ -11,9 +11,99 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
+	"strings"
 	"time"
 )
+
+var (
+	deadHTTPStatus  = regexp.MustCompile(`(?i)(?:\bHTTP(?: Error)?[ :]|\bhttp_)(404|410)\b`)
+	anyHTTPStatus   = regexp.MustCompile(`(?i)(?:\bHTTP(?: Error)?[ :]|\bhttp_)([1-5][0-9]{2})\b`)
+	accessDenied    = regexp.MustCompile(`(?i)(?:^|[;:]\s)(?:forbidden|unauthorized|permission denied|access denied|authentication required|authorization required)`)
+	transientReason = regexp.MustCompile(`(?i)(?:context deadline exceeded|i/o timeout|timed out|timeout|TLS handshake timeout|connection (?:reset|refused|aborted|closed|error|failed)|network is unreachable|no such host|server misbehaving|temporary failure|temporarily unavailable|unexpected EOF|IncompleteRead|(?:^|[;:]\s)(?:rate[ -]?limit(?:ed|ing)?|too many requests|service unavailable|bad gateway|gateway timeout|internal server error|try again)|(?:\bHTTP(?: Error)?[ :]|\bhttp_)(?:429|5[0-9]{2})\b)`)
+	notFoundReason  = regexp.MustCompile(`(?i)(?:^|:\s)(?:(?:artifact|module|package|project|release|version)\s+)?(?:not[ _-]?found|gone|retracted)(?:\s|[.:;]|$)`)
+)
+
+type catalogCoverage struct {
+	Discovered  uint64
+	Dead        uint64
+	Live        uint64
+	Checked     uint64
+	Resolved    uint64
+	Unresolved  uint64
+	Fulfillment float64
+}
+
+func deadReason(reason string) bool {
+	reason = strings.TrimSpace(reason)
+	if reason == "" || transientReason.MatchString(reason) || accessDenied.MatchString(reason) {
+		return false
+	}
+	for _, match := range anyHTTPStatus.FindAllStringSubmatch(reason, -1) {
+		if match[1] != "404" && match[1] != "410" {
+			return false
+		}
+	}
+	lowered := strings.ToLower(reason)
+	return deadHTTPStatus.MatchString(reason) || notFoundReason.MatchString(reason) ||
+		strings.HasPrefix(lowered, "gem is yanked") ||
+		strings.HasPrefix(lowered, "crate has no non-yanked version:") ||
+		strings.HasPrefix(lowered, "module has no latest version:")
+}
+
+func countCatalogCoverage(snapshot Snapshot) (catalogCoverage, error) {
+	file, err := os.Open(snapshot.ModulesFile)
+	if err != nil {
+		return catalogCoverage{}, fmt.Errorf("open coverage catalog: %w", err)
+	}
+	defer file.Close()
+	scanner := bufio.NewScanner(file)
+	scanner.Buffer(make([]byte, 64*1024), 4*1024*1024)
+	discovered, dead, checked := uint64(0), uint64(0), uint64(0)
+	for scanner.Scan() {
+		module := strings.TrimSpace(scanner.Text())
+		if module == "" {
+			continue
+		}
+		discovered++
+		if reason, unavailable := snapshot.Unavailable[module]; unavailable {
+			if deadReason(reason) {
+				dead++
+			}
+			continue
+		}
+		if _, retrying := snapshot.Retries[module]; retrying {
+			continue
+		}
+		check, ok := ParseCheck(snapshot.Checks[module])
+		if ok && (check.Outcome == HasCommands || check.Outcome == NoCommands) {
+			checked++
+		}
+	}
+	if err := scanner.Err(); err != nil {
+		return catalogCoverage{}, fmt.Errorf("read coverage catalog: %w", err)
+	}
+	if discovered != snapshot.CatalogSize {
+		return catalogCoverage{}, fmt.Errorf(
+			"coverage catalog has %d entries, snapshot declares %d", discovered, snapshot.CatalogSize,
+		)
+	}
+	live := discovered - dead
+	fulfillment := 1.0
+	if live > 0 {
+		fulfillment = float64(checked) / float64(live)
+	}
+	return catalogCoverage{
+		Discovered:  discovered,
+		Dead:        dead,
+		Live:        live,
+		Checked:     checked,
+		Resolved:    checked + dead,
+		Unresolved:  live - checked,
+		Fulfillment: fulfillment,
+	}, nil
+}
 
 type StateDocument map[string]json.RawMessage
 
@@ -185,17 +275,10 @@ func LoadSourceCompatibility(statePath, observationsPath, catalogPath string, pr
 	if state.CatalogComplete != nil {
 		catalogComplete = *state.CatalogComplete
 	}
-	catalogFile := state.ModulesFile
-	if profile.CatalogField == "packages_file" {
-		catalogFile = state.PackagesFile
-	} else if profile.CatalogField == "projects_file" {
-		catalogFile = state.ProjectsFile
-	} else if profile.CatalogField == "names_file" {
-		catalogFile = state.NamesFile
-	}
-	if catalogFile == "" {
-		catalogFile = catalogPath
-	}
+	// catalogPath is authoritative: CountCatalog and both cursor offsets above were
+	// computed from it, so coverage membership must use that same file even when an old
+	// persisted path exists and happens to contain the same number of different names.
+	catalogFile := catalogPath
 	checks, feedPending := state.Checks, state.FeedPending
 	if state.ExtractionRevision != 0 && state.ExtractionRevision < ExtractionRevision {
 		// The extraction logic changed since these checks were recorded, so they can
@@ -327,6 +410,13 @@ func exportCompatibility(
 	if sourceState == nil {
 		sourceState = make(map[string]any)
 	}
+	outcomes := checkOutcomes(snapshot.Checks)
+	accounting, err := countCatalogCoverage(snapshot)
+	if err != nil {
+		return err
+	}
+	fulfillmentComplete := snapshot.CatalogComplete && snapshot.Cursor >= snapshot.CatalogSize &&
+		len(snapshot.Retries) == 0 && accounting.Unresolved == 0
 	for _, key := range []string{"modules_file", "packages_file", "projects_file", "names_file", "retry_modules", "retry_npm", "retry_projects", "retry_gems", "retry_packagist"} {
 		delete(sourceState, key)
 	}
@@ -334,10 +424,18 @@ func exportCompatibility(
 	// branch on the next save (LoadSourceCompatibility still reads it for one release).
 	delete(sourceState, "checked")
 	maps.Copy(sourceState, map[string]any{
-		"catalog_complete": snapshot.CatalogComplete,
-		"catalog_size":     snapshot.CatalogSize,
-		"catalog_since":    snapshot.CatalogSince,
-		"cursor":           snapshot.Cursor,
+		"catalog_complete":             snapshot.CatalogComplete,
+		"catalog_fulfillment_complete": fulfillmentComplete,
+		"catalog_discovered":           accounting.Discovered,
+		"catalog_dead":                 accounting.Dead,
+		"catalog_live":                 accounting.Live,
+		"catalog_checked":              accounting.Checked,
+		"catalog_resolved":             accounting.Resolved,
+		"catalog_unresolved":           accounting.Unresolved,
+		"fulfillment":                  accounting.Fulfillment,
+		"catalog_size":                 snapshot.CatalogSize,
+		"catalog_since":                snapshot.CatalogSince,
+		"cursor":                       snapshot.Cursor,
 		// The rotation position and the per-package checks are cache, not history: they
 		// live in the schedule cache (cache.go) and never reach the state branch.
 		"refresh_cursor":      0,
@@ -366,7 +464,7 @@ func exportCompatibility(
 		document["version"] = json.RawMessage("1")
 	}
 
-	complete := snapshot.CatalogComplete && snapshot.Cursor >= snapshot.CatalogSize && len(snapshot.Retries) == 0
+	complete := fulfillmentComplete
 	coverage := "partial"
 	if complete {
 		coverage = "exhaustive"
@@ -381,50 +479,58 @@ func exportCompatibility(
 		packagesPerMinute = float64(pass.Processed) * 60 / duration
 	}
 	sourceReport := map[string]any{
-		"budget_exhausted":    pass.BudgetExhausted,
-		"catalog_complete":    snapshot.CatalogComplete,
-		"catalog_size":        snapshot.CatalogSize,
-		"catalog_discovered":  pass.CatalogDiscovered,
-		"catalog_requests":    pass.CatalogRequests,
-		"circuit_opens":       pass.CircuitOpens,
-		"catalog_error":       pass.CatalogError,
-		"complete":            complete,
-		"coverage_kind":       coverage,
-		"cursor":              snapshot.Cursor,
-		"downloaded_bytes":    pass.DownloadedBytes,
-		"duration_seconds":    duration,
-		"error":               pass.Error,
-		"failures":            len(snapshot.Retries),
-		"host_concurrency":    pass.HostConcurrency,
-		"packages_per_minute": packagesPerMinute,
-		"package_budget":      pass.PackageBudget,
-		"processed":           pass.Processed,
-		"refreshed":           pass.Refreshed,
-		"refresh_cursor":      snapshot.RefreshCursor,
-		"requests":            pass.Requests,
-		"rate_limited":        pass.RateLimited,
-		"records":             pass.Records,
-		"retry_pending":       len(snapshot.Retries),
-		"snapshot_generation": snapshot.Generation,
-		"status":              status,
-		"timeouts":            pass.Timeouts,
-		"unavailable":         len(snapshot.Unavailable),
-		"workers":             pass.Workers,
-		"unchanged":           pass.Unchanged,
-		"skipped_not_due":     pass.Skipped,
-		"feed_works":          pass.FeedWorks,
-		"feed_events":         pass.FeedEvents,
-		"feed_enqueued":       pass.FeedEnqueued,
-		"feed_requests":       pass.FeedRequests,
-		"feed_bytes":          pass.FeedBytes,
-		"feed_resync":         pass.FeedResync,
-		"feed_error":          pass.FeedError,
-		"feed_pending":        len(snapshot.FeedPending),
-		"checked":             len(snapshot.Checks),
-		"read_no_commands":    pass.ReadNoCommands,
-		"read_with_commands":  pass.ReadWithCommands,
-		"outcomes":            checkOutcomes(snapshot.Checks),
-		profile.CatalogField:  snapshot.ModulesFile,
+		"budget_exhausted":           pass.BudgetExhausted,
+		"catalog_complete":           complete,
+		"catalog_discovery_complete": snapshot.CatalogComplete,
+		"catalog_discovered":         accounting.Discovered,
+		"catalog_dead":               accounting.Dead,
+		"catalog_live":               accounting.Live,
+		"catalog_checked":            accounting.Checked,
+		"catalog_resolved":           accounting.Resolved,
+		"catalog_unresolved":         accounting.Unresolved,
+		"fulfillment":                accounting.Fulfillment,
+		"catalog_size":               snapshot.CatalogSize,
+		"catalog_added":              pass.CatalogDiscovered,
+		"catalog_requests":           pass.CatalogRequests,
+		"circuit_opens":              pass.CircuitOpens,
+		"catalog_error":              pass.CatalogError,
+		"complete":                   complete,
+		"coverage_kind":              coverage,
+		"cursor":                     snapshot.Cursor,
+		"downloaded_bytes":           pass.DownloadedBytes,
+		"duration_seconds":           duration,
+		"error":                      pass.Error,
+		"failures":                   len(snapshot.Retries),
+		"host_concurrency":           pass.HostConcurrency,
+		"packages_per_minute":        packagesPerMinute,
+		"package_budget":             pass.PackageBudget,
+		"processed":                  pass.Processed,
+		"refreshed":                  pass.Refreshed,
+		"refresh_cursor":             snapshot.RefreshCursor,
+		"requests":                   pass.Requests,
+		"rate_limited":               pass.RateLimited,
+		"records":                    pass.Records,
+		"retry_pending":              len(snapshot.Retries),
+		"snapshot_generation":        snapshot.Generation,
+		"status":                     status,
+		"timeouts":                   pass.Timeouts,
+		"unavailable":                len(snapshot.Unavailable),
+		"workers":                    pass.Workers,
+		"unchanged":                  pass.Unchanged,
+		"skipped_not_due":            pass.Skipped,
+		"feed_works":                 pass.FeedWorks,
+		"feed_events":                pass.FeedEvents,
+		"feed_enqueued":              pass.FeedEnqueued,
+		"feed_requests":              pass.FeedRequests,
+		"feed_bytes":                 pass.FeedBytes,
+		"feed_resync":                pass.FeedResync,
+		"feed_error":                 pass.FeedError,
+		"feed_pending":               len(snapshot.FeedPending),
+		"checked":                    len(snapshot.Checks),
+		"read_no_commands":           pass.ReadNoCommands,
+		"read_with_commands":         pass.ReadWithCommands,
+		"outcomes":                   outcomes,
+		profile.CatalogField:         snapshot.ModulesFile,
 	}
 	if profile.Source == "go" {
 		sourceReport["modules_per_minute"] = packagesPerMinute

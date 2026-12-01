@@ -40,10 +40,21 @@ def completion_forecast(history: list[dict]) -> dict:
         dated = [item for item in dated if _timestamp(item["observed_at"]) >= latest - FORECAST_WINDOW]
     for item in sorted(dated, key=lambda value: _timestamp(value["observed_at"])):
         source = item.get("source") or {}
+        catalog_size = int(source.get("catalog_size") or 0)
+        cursor = int(source.get("cursor") or 0)
+        retry_pending = int(source.get("retry_pending") or 0)
+        has_live = type(source.get("catalog_live")) is int
+        live = int(source.get("catalog_live") or 0)
+        checked = int(source.get("catalog_checked") or 0)
+        remaining = source.get("catalog_unresolved")
+        remaining = int(remaining) if type(remaining) is int else max(0, catalog_size - cursor) + retry_pending
         state = (
-            int(source.get("cursor") or 0),
-            int(source.get("catalog_size") or 0),
-            int(source.get("retry_pending") or 0),
+            remaining,
+            live if has_live else catalog_size,
+            checked if has_live else min(cursor, catalog_size),
+            cursor,
+            catalog_size,
+            retry_pending,
         )
         if state[1] <= 0 or state == previous:
             continue
@@ -65,10 +76,9 @@ def completion_forecast(history: list[dict]) -> dict:
     if not observations:
         return result
 
-    latest_time, (cursor, catalog_size, retry_pending) = observations[-1]
-    remaining = max(0, catalog_size - cursor) + retry_pending
+    latest_time, (remaining, denominator, checked, _cursor, _catalog_size, _retry_pending) = observations[-1]
     result["remaining_work"] = remaining
-    result["progress_percent"] = round(cursor / catalog_size * 100, 2)
+    result["progress_percent"] = round(checked / denominator * 100, 2)
     if remaining == 0:
         result["status"] = "complete"
         result["estimated_completion_at"] = _iso(latest_time)
@@ -76,11 +86,11 @@ def completion_forecast(history: list[dict]) -> dict:
     if len(observations) < 2:
         return result
 
-    first_time, (first_cursor, first_catalog, first_retry) = observations[0]
+    first_time, (first_remaining, _first_denominator, _first_checked,
+                 _first_cursor, _first_catalog, _first_retry) = observations[0]
     elapsed_days = (latest_time - first_time).total_seconds() / 86_400
     if elapsed_days <= 0:
         return result
-    first_remaining = max(0, first_catalog - first_cursor) + first_retry
     change_per_day = (remaining - first_remaining) / elapsed_days
     result["backlog_change_per_day"] = round(change_per_day, 1)
     if change_per_day >= 0:
@@ -95,15 +105,26 @@ def completion_forecast(history: list[dict]) -> dict:
 
 
 def registry_progress(report: dict) -> float | None:
-    sources = [
-        source for source in (report.get("sources") or {}).values()
-        if int(source.get("catalog_size") or 0) > 0
-    ]
-    catalog_size = sum(int(source["catalog_size"]) for source in sources)
-    if not catalog_size:
+    sources = [source for source in (report.get("sources") or {}).values()
+               if int(source.get("catalog_live") if type(source.get("catalog_live")) is int
+                      else source.get("catalog_size") or 0) > 0]
+    denominator = sum(
+        int(source.get("catalog_live") if type(source.get("catalog_live")) is int
+            else source.get("catalog_size"))
+        for source in sources
+    )
+    if not denominator:
         return None
-    cursor = sum(min(int(source.get("cursor") or 0), int(source["catalog_size"])) for source in sources)
-    return round(cursor / catalog_size * 100, 2)
+    checked = sum(
+        min(
+            int(source.get("catalog_checked") if source.get("catalog_live") is not None
+                else source.get("cursor") or 0),
+            int(source.get("catalog_live") if type(source.get("catalog_live")) is int
+                else source.get("catalog_size")),
+        )
+        for source in sources
+    )
+    return round(checked / denominator * 100, 2)
 
 
 def next_crawl(now: datetime) -> datetime:
