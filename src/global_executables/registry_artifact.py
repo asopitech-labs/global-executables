@@ -32,6 +32,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any, Callable
 
 from . import change_feeds, refresh_policy
+from .catalog_coverage import apply_catalog_accounting, catalog_accounting
 from .collectors import conan_manifest_commands, crates_manifest, declared_command, record
 from .model import read_jsonl
 from .registry_state import load_state, save_state
@@ -1192,6 +1193,7 @@ def _crawl_nuget(state: dict[str, Any], output: Path, budget: int, byte_budget: 
                 # stay and the package download (megabytes) is skipped.
                 unchanged += 1
                 refresh_policy.record_check(checked, package, version, day)
+                unavailable.pop(package, None)
                 _clear_failure(state, failures, attempts, package)
             else:
                 url = f"{NUGET_FLAT}/{lowered}/{urllib.parse.quote(version, safe='')}/{lowered}.{urllib.parse.quote(version, safe='')}.nupkg"
@@ -1209,6 +1211,7 @@ def _crawl_nuget(state: dict[str, Any], output: Path, budget: int, byte_budget: 
                 replaced_packages.add(package)
                 refresh_policy.record_check(checked, package, version, day,
                                             refresh_policy.HAS_COMMANDS if package_rows else refresh_policy.NO_COMMANDS)
+                unavailable.pop(package, None)
                 _clear_failure(state, failures, attempts, package)
         except Exception as error:
             _record_failure(failures, unavailable, package, error, attempts,
@@ -1248,22 +1251,36 @@ def _crawl_nuget(state: dict[str, Any], output: Path, budget: int, byte_budget: 
     settle_feed()
     truncated = bool(state.get("catalog_truncated"))
     retry_waiting = _retry_waiting_count(state, "retry_tools")
+    accounting = catalog_accounting(
+        tools,
+        cursor,
+        unavailable,
+        checks=checked,
+        unresolved_names=(set(failures) | set(retry_tools) | set(state.get("blocked", {}))),
+    )
+    outcomes = refresh_policy.outcome_summary(checked)
+    apply_catalog_accounting(state, accounting)
     complete = (cursor >= len(tools) and not failures and not retry_tools
-                and not state.get("blocked") and not truncated)
+                and not state.get("blocked") and not truncated
+                and accounting["catalog_unresolved"] == 0)
+    state["catalog_fulfillment_complete"] = complete
     report = {"cursor": cursor, "refresh_cursor": refresh_cursor, "refreshed": refreshed,
               "unchanged": unchanged, "skipped_not_due": skipped, "checked": len(checked),
               "ttl": refresh_policy.ttl_summary(checked, day, max_days),
-              "outcomes": refresh_policy.outcome_summary(checked), "feed": feed_report,
+              "outcomes": outcomes, "feed": feed_report,
               "feed_queue": len(feed_queue),
               "catalog_size": len(tools), "processed": processed,
               "records": collected, "downloaded_bytes": downloaded, "failures": len(failures),
               "unavailable": len(unavailable), "budget_exhausted": budget_exhausted,
               "catalog_truncated": truncated, "catalog_advertised": state.get("catalog_advertised"),
               "catalog_grew": catalog_grew,
+              "catalog_complete": complete,
+              "catalog_discovery_complete": not truncated,
               "retry_pending": len(retry_tools), "retry_waiting": retry_waiting,
               "blocked": len(state.get("blocked", {})),
               "failure_details": _failure_diagnostics(state, failures, "retry_tools"),
               "complete": complete, "coverage_kind": "exhaustive" if complete else "partial"}
+    apply_catalog_accounting(report, accounting)
     report["status"] = "success" if complete else "partial"
     if truncated:
         report["note"] = "NuGet search paging stops short of totalHits; this is a sample of .NET tools"
@@ -1687,8 +1704,20 @@ def _crawl_conan(state: dict[str, Any], output: Path, budget: int, byte_budget: 
     retry_waiting = _retry_waiting_count(state, "retry_recipes")
     # A recipe the remote does not publish was never inspected either, so it holds the
     # source short of complete exactly like one nobody has built.
+    accounting = catalog_accounting(
+        recipes,
+        cursor,
+        unavailable,
+        checks=checked,
+        unresolved_names=(set(failures) | set(retry_recipes) | set(pending)
+                          | set(state.get("blocked", {})) | set(uninspected)),
+    )
+    outcomes = refresh_policy.outcome_summary(checked)
+    apply_catalog_accounting(state, accounting)
     complete = (cursor >= len(recipes) and not failures and not retry_recipes and not pending
-                and not state.get("blocked") and not uninspected and not unavailable)
+                and not state.get("blocked") and not uninspected
+                and accounting["catalog_unresolved"] == 0)
+    state["catalog_fulfillment_complete"] = complete
     result = {"cursor": cursor, "refresh_cursor": refresh_cursor, "refreshed": refreshed,
               "catalog_size": len(recipes), "processed": processed, "records": collected,
               "downloaded_bytes": downloaded, "failures": len(failures),
@@ -1696,19 +1725,24 @@ def _crawl_conan(state: dict[str, Any], output: Path, budget: int, byte_budget: 
               "retry_pending": len(retry_recipes), "retry_waiting": retry_waiting,
               "blocked": len(state.get("blocked", {})), "uninspected": len(uninspected),
               "catalog_pending": len(pending), "catalog_fetched_at": state.get("catalog_fetched_at"),
+              "catalog_complete": complete,
+              "catalog_discovery_complete": state.get("catalog_complete") is True,
               "unchanged": unchanged, "skipped_not_due": skipped, "checked": len(checked),
               "ttl": refresh_policy.ttl_summary(checked, day, BACKOFF_MAX_DAYS_CONAN),
-              "outcomes": refresh_policy.outcome_summary(checked),
+              "outcomes": outcomes,
               "feed": feed_report,
               "failure_details": _failure_diagnostics(state, failures, "retry_recipes"),
               "complete": complete, "coverage_kind": "exhaustive" if complete else "partial"}
+    apply_catalog_accounting(result, accounting)
     if catalog_refresh:
         result["catalog_refresh"] = catalog_refresh
     result["status"] = "success" if complete else "partial"
     return result
 
 
-def _refuse_empty_exhaustive(result: dict[str, Any], observations: Path) -> None:
+def _refuse_empty_exhaustive(
+    result: dict[str, Any], observations: Path, state: dict[str, Any] | None = None
+) -> None:
     """A registry that has yielded nothing has not been surveyed, whatever its cursor says.
 
     npm reported `exhaustive` for its whole history while its parser read the wrong
@@ -1718,8 +1752,10 @@ def _refuse_empty_exhaustive(result: dict[str, Any], observations: Path) -> None
     collected = sum(1 for line in observations.open(encoding="utf-8") if line.strip()) if observations.is_file() else 0
     result["observations"] = collected
     if result.get("coverage_kind") == "exhaustive" and collected == 0:
-        result.update({"coverage_kind": "partial", "complete": False,
+        result.update({"coverage_kind": "partial", "complete": False, "catalog_complete": False,
                        "error": "claimed exhaustive with no observations on file"})
+        if state is not None:
+            state["catalog_fulfillment_complete"] = False
 
 
 def crawl_registry_sources(sources: list[str], state_path: Path, output_dir: Path, report_path: Path,
@@ -1783,7 +1819,7 @@ def crawl_registry_sources(sources: list[str], state_path: Path, output_dir: Pat
             report["sources"][source] = runners[source](source_state, observations, budget,
                                                         byte_budget, timeout, checkpoint)
             report["sources"][source]["package_budget"] = budget
-            _refuse_empty_exhaustive(report["sources"][source], observations)
+            _refuse_empty_exhaustive(report["sources"][source], observations, source_state)
             source_state.pop("source_retry", None)
             source_state.pop("source_failure", None)
             source_state.pop("source_blocked", None)

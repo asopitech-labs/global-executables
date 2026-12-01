@@ -16,6 +16,7 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from global_executables.collectors import npm_metadata  # noqa: E402
 from global_executables.booster import owner_bucket  # noqa: E402
+from global_executables.catalog_coverage import apply_catalog_accounting, catalog_accounting  # noqa: E402
 from global_executables.registry_state import load_state, save_state  # noqa: E402
 
 SOURCE = "npm-registry"
@@ -167,6 +168,7 @@ def crawl(catalog: Path, manifest: Path, state_path: Path, observations: Path,
             try:
                 rows[name] = inspect(name)
                 failures.pop(name, None)
+                unavailable.pop(name, None)
             except HTTPError as error:
                 if error.code in (404, 410, 451):
                     unavailable[name] = f"HTTP {error.code}"
@@ -182,6 +184,20 @@ def crawl(catalog: Path, manifest: Path, state_path: Path, observations: Path,
     records = write_rows(observations, rows)
     if bucket is None:
         current["cursor"] = cursor
+    catalog_cursor = int(current.get("cursor", 0))
+    with catalog.open(encoding="utf-8") as stream:
+        accounting = catalog_accounting(
+            (line.rstrip("\n") for line in stream if line.strip()),
+            catalog_cursor,
+            unavailable,
+            unresolved_names=failures,
+        )
+    apply_catalog_accounting(current, accounting)
+    current["catalog_fulfillment_complete"] = (
+        current.get("catalog_complete") is True
+        and catalog_cursor >= current["catalog_size"]
+        and accounting["catalog_unresolved"] == 0
+    )
     save_state(state_path, state)
     remaining_failures = sum(
         1 for name in failures if bucket is None or owner_bucket(name) == bucket)
@@ -190,13 +206,15 @@ def crawl(catalog: Path, manifest: Path, state_path: Path, observations: Path,
         "failures": remaining_failures,
         "complete": cursor == bucket_size and remaining_failures == 0,
     }
-    result = {"status": "success", "coverage_kind": "partial", "sources": {SOURCE: {
+    source_report = {
         "status": "success", "coverage_kind": "partial", "catalog_scope": current["catalog_scope"],
         "catalog_size": current["catalog_size"], "cursor": cursor,
-        "catalog_complete": True, "failures": len(failures),
+        "catalog_complete": current["catalog_fulfillment_complete"], "failures": len(failures),
         "unavailable": len(unavailable), "records": records,
         **({"task": task} if task is not None else {}),
-    }}}
+    }
+    apply_catalog_accounting(source_report, accounting)
+    result = {"status": "success", "coverage_kind": "partial", "sources": {SOURCE: source_report}}
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
     return result

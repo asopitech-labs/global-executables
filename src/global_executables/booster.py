@@ -34,6 +34,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable, NamedTuple
 
+from .catalog_coverage import refresh_state_accounting
+
 BUCKETS = 256
 LEASE_VERSION = 1
 DEFAULT_TTL_HOURS = 12.0
@@ -304,6 +306,24 @@ def merge_source_delta(published: dict[str, Any], local: dict[str, Any], base: d
     if _clear_resolved(merged, local, resolved_names, succeeded_names):
         changed = True
     if drop_failures_of_unavailable(merged):
+        changed = True
+    progress_keys = {
+        key for key in set(merged) | set(local)
+        if key in {"unavailable", "failures", "blocked", "uninspected"}
+        or key.startswith("retry_")
+    }
+    keep_progress = scalars and all(merged.get(key) == local.get(key) for key in progress_keys)
+    before_accounting = {
+        key: merged.get(key)
+        for key in (
+            "catalog_discovered", "catalog_dead", "catalog_live", "catalog_checked",
+            "catalog_resolved", "catalog_unresolved", "fulfillment",
+            "catalog_fulfillment_complete",
+        )
+    }
+    refresh_state_accounting(merged, keep_progress=keep_progress)
+    after_accounting = {key: merged.get(key) for key in before_accounting}
+    if after_accounting != before_accounting:
         changed = True
     if changed:
         generation = max(int(published.get("snapshot_generation") or 0),

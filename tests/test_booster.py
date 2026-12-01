@@ -106,6 +106,37 @@ def test_state_delta_keeps_the_other_writers_packages_and_is_idempotent():
     assert "gone" not in cleared["unavailable"] and "late" in cleared["unavailable"]
 
 
+def test_delta_merge_drops_membership_dependent_accounting_without_catalog():
+    published = {
+        "catalog_size": 3,
+        "cursor": 3,
+        "unavailable": {"gone": "HTTP 404"},
+        "catalog_discovered": 3,
+        "catalog_dead": 1,
+        "catalog_live": 2,
+        "catalog_checked": 2,
+        "catalog_resolved": 3,
+        "catalog_unresolved": 0,
+        "fulfillment": 1.0,
+        "catalog_fulfillment_complete": True,
+    }
+    base = {**published, "unavailable": {"gone": "HTTP 404"}}
+    local = {**base, "unavailable": {
+        "gone": "HTTP 404",
+        "ambiguous": "gave up after 3 attempts: bad archive",
+    }}
+
+    merged, changed = booster.merge_source_delta(published, local, base, scalars=False)
+
+    assert changed
+    assert merged["catalog_fulfillment_complete"] is False
+    for key in (
+        "catalog_discovered", "catalog_dead", "catalog_live", "catalog_checked",
+        "catalog_resolved", "catalog_unresolved", "fulfillment",
+    ):
+        assert key not in merged
+
+
 def row(package, version, command="tool"):
     return json.dumps({"package": package, "version": version, "command": command}, sort_keys=True)
 
@@ -158,7 +189,8 @@ class Origin:
         for relative in ("tools/crawl_parallel.sh", "tools/merge_observations.py", "tools/merge_registry_publication.py",
                          "tools/registry_state.py", "tools/transport_shards.py", "tools/booster.py", "tools/cache_handover.py",
                          "src/global_executables/__init__.py", "src/global_executables/registry_state.py",
-                         "src/global_executables/booster.py", "src/global_executables/refresh_policy.py",
+                         "src/global_executables/booster.py", "src/global_executables/catalog_coverage.py",
+                         "src/global_executables/refresh_policy.py",
                          "tools/local_booster.sh"):
             (self.work / relative).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / relative, self.work / relative)

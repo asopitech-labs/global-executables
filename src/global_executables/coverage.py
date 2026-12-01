@@ -30,7 +30,9 @@ def coverage_warnings(metadata: dict[str, Any]) -> list[dict[str, Any]]:
         return []
     provenance = {key: npm[key] for key in (
         "status", "coverage_kind", "source", "scope", "catalog_complete", "catalog_packages",
-        "catalog_snapshot", "catalog_source", "catalog_digest",
+        "catalog_discovered", "catalog_dead", "catalog_live", "catalog_checked",
+        "catalog_resolved", "catalog_unresolved", "fulfillment", "catalog_snapshot",
+        "catalog_source", "catalog_digest",
     ) if key in npm}
     return [{
         "code": "npm_coverage_incomplete",

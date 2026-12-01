@@ -27,9 +27,16 @@
           "scope": {"type": "string", "minLength": 1},
           "catalog_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
           "catalog_complete": {"type": "boolean"},
+          "catalog_checked": {"type": "integer", "minimum": 0},
+          "catalog_dead": {"type": "integer", "minimum": 0},
+          "catalog_discovered": {"type": "integer", "minimum": 0},
+          "catalog_live": {"type": "integer", "minimum": 0},
           "catalog_packages": {"type": "integer", "minimum": 0},
+          "catalog_resolved": {"type": "integer", "minimum": 0},
           "catalog_snapshot": {"type": "string", "format": "date"},
-          "catalog_source": {"type": "string", "format": "uri"}
+          "catalog_source": {"type": "string", "format": "uri"},
+          "catalog_unresolved": {"type": "integer", "minimum": 0},
+          "fulfillment": {"type": "number", "minimum": 0, "maximum": 1}
         }
       }
     },

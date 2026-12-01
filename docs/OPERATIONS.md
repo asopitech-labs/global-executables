@@ -703,6 +703,11 @@ artifacts, and unavailable reasons that do not meet the conservative dead rule k
 source incomplete. A later successful observation removes the unavailable state, so the
 next report moves that name from dead back into the live checked set.
 
+New crawl reports publish `catalog_discovery_complete` for the old raw-catalog edge
+fact and compute `catalog_complete`/`complete` under the live-fulfillment rule. Durable
+crawler state retains its scheduling `catalog_complete` scalar and separately records
+`catalog_fulfillment_complete`, so discovery workflows do not change coordinate systems.
+
 `catalog_size` and dictionary `catalog_packages` retain their historical raw-discovered
 meaning because workflow cursors, ledger validation, and old clients use that coordinate.
 New reports and metadata add the explicitly named fields instead of silently changing an

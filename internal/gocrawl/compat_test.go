@@ -132,3 +132,88 @@ func bytesLines(body []byte) [][]byte {
 	}
 	return lines
 }
+
+func TestDeadReasonIsConservative(t *testing.T) {
+	tests := map[string]bool{
+		"HTTP 404: Not Found":         true,
+		"origin HTTP Error 410: Gone": true,
+		"gem is yanked":               true,
+		"gave up after 3 attempts: context deadline exceeded":      false,
+		"gave up after 3 attempts: HTTP 503":                       false,
+		"HTTP 404: Not Found; retry timed out":                     false,
+		"HTTP 404: Not Found; rate limited":                        false,
+		"HTTP 404: Not Found; connection error":                    false,
+		"HTTP 404: Not Found; origin HTTP 403: Forbidden":          false,
+		"HTTP 404: Not Found; HTTP 451":                            false,
+		"HTTP 404: Not Found; permission denied":                   false,
+		"HTTP 404 at https://example.test/rate-limit/x: Not Found": true,
+		"HTTP 404 at https://example.test/forbidden/x: Not Found":  true,
+		"HTTP 405: Method Not Allowed":                             false,
+		"HTTP 451: Unavailable For Legal Reasons":                  false,
+		"module example.com/network-policy declares module x":      false,
+	}
+	for reason, want := range tests {
+		if got := deadReason(reason); got != want {
+			t.Errorf("deadReason(%q)=%v, want %v", reason, got, want)
+		}
+	}
+}
+
+func TestStaleChecksCannotCancelLiveUnresolvedEntries(t *testing.T) {
+	catalogPath := filepath.Join(t.TempDir(), "catalog.txt")
+	if err := os.WriteFile(catalogPath, []byte("ambiguous\ncurrent\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	snapshot := Snapshot{ImportSnapshot: ImportSnapshot{
+		Cursor:      2,
+		CatalogSize: 2,
+		ModulesFile: catalogPath,
+		Unavailable: map[string]string{"ambiguous": "gave up after 3 attempts: bad archive"},
+		Checks: map[string]string{
+			"ambiguous": EncodeCheck(Check{Day: 1, Outcome: HasCommands, Version: "1"}),
+			"current":   EncodeCheck(Check{Day: 1, Outcome: HasCommands, Version: "1"}),
+			"old":       EncodeCheck(Check{Day: 1, Outcome: HasCommands, Version: "1"}),
+		},
+	}}
+	got, err := countCatalogCoverage(snapshot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Checked != 1 || got.Unresolved != 1 || got.Fulfillment != 0.5 {
+		t.Fatalf("coverage=%+v", got)
+	}
+}
+
+func TestCountCatalogCoverageUsesLiveDenominator(t *testing.T) {
+	catalogPath := filepath.Join(t.TempDir(), "catalog.txt")
+	if err := os.WriteFile(catalogPath, []byte("gone\nslow\na\nb\nc\nd\ne\nunreadable\nunknown\nz\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	snapshot := Snapshot{ImportSnapshot: ImportSnapshot{
+		Cursor:      10,
+		CatalogSize: 10,
+		ModulesFile: catalogPath,
+		Unavailable: map[string]string{
+			"gone": "HTTP 404: Not Found",
+			"slow": "context deadline exceeded",
+		},
+		Checks: map[string]string{
+			"a":          EncodeCheck(Check{Day: 1, Outcome: HasCommands, Version: "1"}),
+			"b":          EncodeCheck(Check{Day: 1, Outcome: HasCommands, Version: "1"}),
+			"c":          EncodeCheck(Check{Day: 1, Outcome: HasCommands, Version: "1"}),
+			"d":          EncodeCheck(Check{Day: 1, Outcome: NoCommands, Version: "1"}),
+			"e":          EncodeCheck(Check{Day: 1, Outcome: NoCommands, Version: "1"}),
+			"z":          EncodeCheck(Check{Day: 1, Outcome: NoCommands, Version: "1"}),
+			"unknown":    EncodeCheck(Check{Day: 1, Outcome: NoCommands, Version: "1"}),
+			"unreadable": EncodeCheck(Check{Day: 1, Outcome: Unreadable, Version: "1"}),
+		},
+	}}
+	got, err := countCatalogCoverage(snapshot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Discovered != 10 || got.Dead != 1 || got.Live != 9 || got.Checked != 7 ||
+		got.Resolved != 8 || got.Unresolved != 2 || got.Fulfillment != 7.0/9.0 {
+		t.Fatalf("coverage=%+v", got)
+	}
+}

@@ -407,6 +407,7 @@ def test_fetch_surfaces_rate_limiting_once_the_attempts_run_out(monkeypatch):
 def test_a_source_cannot_claim_exhaustive_with_nothing_on_file(tmp_path, monkeypatch):
     """A cursor alone cannot prove exhaustive coverage without observations."""
     def empty_but_confident(state, output, budget, byte_budget, timeout, checkpoint=None):
+        state["catalog_fulfillment_complete"] = True
         return {"coverage_kind": "exhaustive", "complete": True, "records": 0}
 
     def productive(state, output, budget, byte_budget, timeout, checkpoint=None):
@@ -422,6 +423,8 @@ def test_a_source_cannot_claim_exhaustive_with_nothing_on_file(tmp_path, monkeyp
     nuget = report["sources"]["nuget"]
     assert nuget["coverage_kind"] == "partial" and nuget["complete"] is False
     assert nuget["observations"] == 0 and "no observations" in nuget["error"]
+    persisted = registry_artifact.load_state(tmp_path / "state.json")
+    assert persisted["sources"]["nuget"]["catalog_fulfillment_complete"] is False
     assert report["status"] == "failed"
     # A source that actually collected something keeps its claim.
     assert report["sources"]["crates"]["coverage_kind"] == "exhaustive"
@@ -940,12 +943,16 @@ def test_nuget_continuously_refreshes_completed_catalog_and_replaces_old_command
                         (json.dumps({"versions": ["2.0.0"]}).encode(), {"downloaded_bytes": 1}))
     monkeypatch.setattr(registry_artifact, "_nuget_tool_commands", lambda url, timeout: (["new"], 1))
     state = {"tools_file": str(catalog), "cursor": 2, "refresh_cursor": 0,
-             "catalog_advertised": 2, "catalog_truncated": False}
+             "catalog_advertised": 2, "catalog_truncated": False,
+             "unavailable": {"alpha": "HTTP 404: Not Found"}}
 
     report = registry_artifact._crawl_nuget(state, output, 1, 1_000_000, 120)
 
     rows = [json.loads(line) for line in output.read_text().splitlines()]
-    assert report["complete"] is True and report["refreshed"] == 1
+    # beta carries only a legacy/unknown check, so the refresh worked but live-catalog
+    # fulfillment remains incomplete until beta records has_commands/no_commands.
+    assert report["complete"] is False and report["refreshed"] == 1
+    assert state["unavailable"] == {} and report["catalog_dead"] == 0
     assert state["refresh_cursor"] == 1
     assert state["catalog_size"] == 2 and state["catalog_complete"] is True
     assert {(row["package"], row["command"]) for row in rows} == {("alpha", "new"), ("beta", "keep")}
@@ -1030,7 +1037,9 @@ def test_conan_retry_clears_the_full_recipe_failure_key(tmp_path, monkeypatch):
 
     assert report["failures"] == 0
     assert report["retry_pending"] == 0
-    assert report["complete"] is True
+    # This fixture supplies no recipe revision, so the successful row cannot persist a
+    # checked outcome and conservative live-catalog fulfillment remains incomplete.
+    assert report["complete"] is False
 
 
 def _stale_conan_state(catalog, references, days_old=8, **extra):
@@ -1186,7 +1195,7 @@ def test_conan_fallback_is_bounded_and_an_unresolved_404_is_raised(monkeypatch):
     assert tried == ["3.0", "4.0", "5.0", "6.0"]
 
 
-def test_conan_unavailable_recipes_hold_the_source_short_of_complete(tmp_path, monkeypatch):
+def test_conan_dead_recipes_leave_the_live_denominator(tmp_path, monkeypatch):
     catalog = tmp_path / "conan-recipes.txt"
     state = _stale_conan_state(catalog, ["gcc/16.1.0", "gone/1.0"], days_old=0, cursor=0)
     responses = {"https://center2.conan.io/v2/conans/search?q=gcc": b'{"results": ["gcc/15.2.0@_/_"]}',
@@ -1202,4 +1211,5 @@ def test_conan_unavailable_recipes_hold_the_source_short_of_complete(tmp_path, m
     # gcc is resolved by the fallback; gone/1.0 is published nowhere and is never inspected.
     assert sorted(state["unavailable"]) == ["gone/1.0"]
     assert report["unavailable"] == 1 and report["uninspected"] == 0 and report["failures"] == 0
-    assert report["complete"] is False and report["coverage_kind"] == "partial"
+    assert report["catalog_dead"] == 1 and report["catalog_live"] == 1
+    assert report["complete"] is True and report["coverage_kind"] == "exhaustive"

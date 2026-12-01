@@ -72,6 +72,36 @@ def test_playground_shows_ci_refresh_position_for_every_refreshed_registry():
     assert "refresh ${formatNumber(source.refresh_cursor)} / ${formatNumber(source.catalog_size)}" in app
 
 
+def test_registry_progress_prefers_live_catalog_fulfillment():
+    builder = load_builder()
+    report = {"sources": {
+        "go": {"catalog_size": 10, "cursor": 10, "catalog_live": 4, "catalog_checked": 3},
+        "crates": {"catalog_size": 6, "cursor": 3},
+    }}
+
+    assert builder.registry_progress(report) == 60.0
+
+
+def test_forecast_prefers_published_live_unresolved_count():
+    builder = load_builder()
+    history = [
+        {"observed_at": "2026-09-01T00:00:00Z", "source": {
+            "cursor": 100, "catalog_size": 1_000,
+            "catalog_live": 400, "catalog_checked": 200, "catalog_unresolved": 200,
+        }},
+        {"observed_at": "2026-09-02T00:00:00Z", "source": {
+            "cursor": 200, "catalog_size": 1_100,
+            "catalog_live": 400, "catalog_checked": 300, "catalog_unresolved": 100,
+        }},
+    ]
+
+    forecast = builder.completion_forecast(history)
+
+    assert forecast["remaining_work"] == 100
+    assert forecast["progress_percent"] == 75.0
+    assert forecast["backlog_change_per_day"] == -100
+
+
 def test_forecast_uses_net_backlog_change_from_published_history():
     builder = load_builder()
     history = [

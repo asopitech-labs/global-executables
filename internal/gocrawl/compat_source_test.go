@@ -31,8 +31,41 @@ func TestLoadSourceCompatibilityImportsNPMPythonState(t *testing.T) {
 	if snapshot.Cursor != 2 || snapshot.CatalogSize != 3 || !snapshot.CatalogComplete {
 		t.Fatalf("snapshot=%+v", snapshot)
 	}
-	if snapshot.ModulesFile != "data/production/npm-packages.txt" || snapshot.Retries["flaky"].Attempts != 2 {
+	if snapshot.ModulesFile != catalog || snapshot.Retries["flaky"].Attempts != 2 {
 		t.Fatalf("snapshot=%+v", snapshot)
+	}
+}
+
+func TestLoadSourceCompatibilityUsesTheCallersCatalogWhenPersistedPathExists(t *testing.T) {
+	directory := t.TempDir()
+	currentCatalog := filepath.Join(directory, "current.txt")
+	persistedCatalog := filepath.Join(directory, "persisted.txt")
+	statePath := filepath.Join(directory, "state.json")
+	if err := os.WriteFile(currentCatalog, []byte("current-a\ncurrent-b\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(persistedCatalog, []byte("old-a\nold-b\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	body, err := json.Marshal(map[string]any{
+		"version": 1,
+		"sources": map[string]any{"go": map[string]any{
+			"cursor": 2, "modules_file": persistedCatalog,
+		}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(statePath, body, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	snapshot, _, err := LoadCompatibility(statePath, filepath.Join(directory, "rows.jsonl"), currentCatalog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if snapshot.ModulesFile != currentCatalog {
+		t.Fatalf("modules file=%q, want caller catalog %q", snapshot.ModulesFile, currentCatalog)
 	}
 }
 
@@ -98,6 +131,10 @@ func TestLoadSourceCompatibilityImportsRemainingPythonRegistryStates(t *testing.
 
 func TestExportSourceCompatibilityPreservesOtherSourcesAndPythonKeys(t *testing.T) {
 	directory := t.TempDir()
+	catalogPath := filepath.Join(directory, "npm-critical-packages.txt")
+	if err := os.WriteFile(catalogPath, []byte("demo\ngone\nother\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	paths := ExportPaths{
 		State: filepath.Join(directory, "registry-state.json"), Observations: filepath.Join(directory, "npm.jsonl"),
 		Report: filepath.Join(directory, "report.json"),
@@ -108,7 +145,7 @@ func TestExportSourceCompatibilityPreservesOtherSourcesAndPythonKeys(t *testing.
 	}
 	snapshot := Snapshot{ImportSnapshot: ImportSnapshot{
 		Cursor: 3, CatalogSize: 3, CatalogComplete: true, RefreshCursor: 2,
-		RefreshCatalogOffset: 17, ModulesFile: "data/production/npm-critical-packages.txt",
+		RefreshCatalogOffset: 17, ModulesFile: catalogPath,
 		Retries: map[string]RetryEntry{}, Unavailable: map[string]string{"gone": "HTTP 404"},
 		Observations: []Observation{{Command: "demo", Confidence: "direct", Ecosystem: "npm", Language: "javascript", LatestVersion: "1.0.0", Package: "demo", Registry: "npm", Source: "fixture", SourceType: "language_package", Version: "1.0.0"}},
 	}, Generation: 7, Processed: 3}
@@ -127,7 +164,7 @@ func TestExportSourceCompatibilityPreservesOtherSourcesAndPythonKeys(t *testing.
 	if state.Sources["crates"]["cursor"] != float64(99) || state.Sources["npm"]["parser_generation"] != float64(3) {
 		t.Fatalf("state=%s", body)
 	}
-	if state.Sources["npm"]["packages_file"] != "data/production/npm-critical-packages.txt" || state.Sources["npm"]["cursor"] != float64(3) {
+	if state.Sources["npm"]["packages_file"] != catalogPath || state.Sources["npm"]["cursor"] != float64(3) {
 		t.Fatalf("state=%s", body)
 	}
 	// The rotation position is cache (cache.go), never history: it must not reach the state.
@@ -148,7 +185,7 @@ func TestExportSourceCompatibilityPreservesOtherSourcesAndPythonKeys(t *testing.
 		t.Fatal(err)
 	}
 	if report.Sources["npm"]["packages_per_minute"] != float64(180) || report.Sources["npm"]["package_budget"] != float64(3000) ||
-		report.Sources["npm"]["packages_file"] != "data/production/npm-critical-packages.txt" ||
+		report.Sources["npm"]["packages_file"] != catalogPath ||
 		report.Sources["npm"]["catalog_scope"] != "npm-native high-value population: top 2,500 packages by monthly downloads, discovered via npm registry search and the npm dependency graph" ||
 		report.Sources["npm"]["catalog_snapshot"] != "2026-11-30" ||
 		report.Sources["npm"]["catalog_digest"] != "sha256:abc" {
