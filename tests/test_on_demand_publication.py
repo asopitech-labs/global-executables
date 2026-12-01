@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import json
+import socket
 import subprocess
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -10,6 +12,9 @@ import pytest
 from global_executables.model import write_jsonl
 from global_executables.on_demand import (
     PROJECTION,
+    CONFLICT_REASON,
+    REOBSERVATION_REQUESTS,
+    UNRESOLVED_AGE_THRESHOLD_HOURS,
     StaleObservationError,
     claim_id,
     fold_crawl_events,
@@ -82,6 +87,15 @@ def merge_event(root: Path, value: dict, acquired_at: str, base: str | None = No
     git(root, "checkout", "-q", main)
     git(root, "merge", "--no-ff", "-qm", "merge crawl event", tip)
     return event, tip
+
+
+def merge_conflict(root: Path, first: dict, second: dict):
+    common_base = git(root, "rev-parse", "HEAD")
+    first_event, first_tip = merge_event(
+        root, first, "2026-11-30T01:00:00Z", common_base)
+    second_event, second_tip = merge_event(
+        root, second, "2026-11-30T02:00:00Z", common_base)
+    return (first_event, first_tip), (second_event, second_tip)
 
 
 def test_persist_writes_append_only_event_current_claim_and_projection(tmp_path):
@@ -260,6 +274,35 @@ def test_temporary_event_does_not_withdraw_and_causal_time_does_not_rewind(tmp_p
     assert claim["event_digest"] != first["event_id"]
 
 
+def test_late_old_base_event_cannot_displace_newer_causal_evidence(tmp_path):
+    artifact = tmp_path / "artifact"
+    init_artifact(artifact)
+    old_base = git(artifact, "rev-parse", "HEAD")
+    old = observation(checked_at="2026-11-30T01:00:00Z", version="1.0")
+    old["artifact_digest"] = "sha256:" + "b" * 64
+    merge_event(artifact, old, "2026-11-30T01:00:00Z", old_base)
+    newer = observation(checked_at="2026-11-30T02:00:00Z", version="2.0")
+    newer["artifact_digest"] = "sha256:" + "c" * 64
+    newer_event, _ = merge_event(
+        artifact, newer, "2026-11-30T02:00:00Z")
+    fold_crawl_events(artifact)
+    claim_path = next((artifact / "data/production/on-demand/claims").glob("*.json"))
+    before = json.loads(claim_path.read_text())
+    assert before["event_digest"] == newer_event["event_id"]
+
+    stale = observation(checked_at="2026-12-01T00:00:00Z", version="0.5")
+    stale["artifact_digest"] = "sha256:" + "d" * 64
+    merge_event(artifact, stale, "2026-12-01T00:00:00Z", old_base)
+
+    counts = fold_crawl_events(artifact)
+    after = json.loads(claim_path.read_text())
+
+    assert counts["unresolved"] == 1
+    assert after["release_version"] == "2.0"
+    assert after["event_digest"] == newer_event["event_id"]
+    assert after["resolution"]["status"] == "unresolved"
+
+
 def test_concurrent_latest_keeps_legacy_provider_and_marks_unresolved(tmp_path):
     artifact = tmp_path / "artifact"
     init_artifact(artifact)
@@ -269,11 +312,13 @@ def test_concurrent_latest_keeps_legacy_provider_and_marks_unresolved(tmp_path):
     common_base = git(artifact, "rev-parse", "HEAD")
     first = observation(version="1.0")
     first["artifact_digest"] = "sha256:" + "b" * 64
-    merge_event(artifact, first, "2026-11-30T01:00:00Z", common_base)
+    first_event, first_tip = merge_event(
+        artifact, first, "2026-11-30T01:00:00Z", common_base)
     second = observation(version="2.0")
     second["commands"] = [{"command": "sample2", "entry_point": "bin/sample2.js"}]
     second["artifact_digest"] = "sha256:" + "c" * 64
-    merge_event(artifact, second, "2026-11-30T02:00:00Z", common_base)
+    second_event, second_tip = merge_event(
+        artifact, second, "2026-11-30T02:00:00Z", common_base)
 
     counts = fold_crawl_events(artifact)
     claim = json.loads(next((artifact / "data/production/on-demand/claims").glob("*.json")).read_text())
@@ -282,6 +327,263 @@ def test_concurrent_latest_keeps_legacy_provider_and_marks_unresolved(tmp_path):
     assert claim["release_version"] == "0.9"
     assert claim["resolution"]["status"] == "unresolved"
     assert [row["command"] for row in rows] == ["sample"]
+
+
+def test_first_concurrent_latest_conflict_emits_request_without_fabricated_claim(tmp_path):
+    artifact = tmp_path / "artifact"
+    init_artifact(artifact)
+    common_base = git(artifact, "rev-parse", "HEAD")
+    first = observation(version="1.0")
+    first["artifact_digest"] = "sha256:" + "b" * 64
+    first_event, first_tip = merge_event(
+        artifact, first, "2026-11-30T01:00:00Z", common_base)
+    second = observation(version="2.0")
+    second["commands"] = [{"command": "sample2", "entry_point": "bin/sample2.js"}]
+    second["artifact_digest"] = "sha256:" + "c" * 64
+    second_event, second_tip = merge_event(
+        artifact, second, "2026-11-30T02:00:00Z", common_base)
+
+    counts = fold_crawl_events(artifact)
+    requests = list((artifact / REOBSERVATION_REQUESTS).glob("*.json"))
+
+    assert counts["unresolved"] == 1
+    assert not (artifact / "data/production/on-demand/claims").exists()
+    assert (artifact / PROJECTION).read_text() == ""
+    assert len(requests) == 1
+    request = json.loads(requests[0].read_text())
+    assert request["ecosystem"] == "npm"
+    assert request["package"] == "sample-package"
+    assert request["competing_event_ids"] == sorted(
+        [first_event["event_id"], second_event["event_id"]]
+    )
+    assert request["required_producer_commits"] == sorted([first_tip, second_tip])
+    assert request["required_base"] == git(artifact, "rev-parse", "HEAD")
+
+
+def test_existing_claim_is_preserved_and_repeat_fold_is_deterministic(tmp_path):
+    artifact = tmp_path / "artifact"
+    init_artifact(artifact)
+    persist_observation(artifact, observation(version="0.9"))
+    git(artifact, "add", "data/production/on-demand")
+    git(artifact, "commit", "-qm", "legacy provider")
+    first = observation(version="1.0")
+    first["artifact_digest"] = "sha256:" + "b" * 64
+    second = observation(version="2.0")
+    second["commands"] = [{"command": "sample2", "entry_point": "bin/sample2.js"}]
+    second["artifact_digest"] = "sha256:" + "c" * 64
+    merge_conflict(artifact, first, second)
+
+    fold_crawl_events(artifact)
+    claim_path = next((artifact / "data/production/on-demand/claims").glob("*.json"))
+    request_path = next((artifact / REOBSERVATION_REQUESTS).glob("*.json"))
+    claim_before = claim_path.read_bytes()
+    request_before = request_path.read_bytes()
+    projection_before = (artifact / PROJECTION).read_bytes()
+
+    fold_crawl_events(artifact)
+
+    claim = json.loads(claim_path.read_text())
+    assert claim_path.read_bytes() == claim_before
+    assert request_path.read_bytes() == request_before
+    assert (artifact / PROJECTION).read_bytes() == projection_before
+    assert claim["release_version"] == "0.9"
+    assert claim["commands"] == [{"command": "sample", "entry_point": "bin/sample.js"}]
+    assert claim["resolution"]["reason"] == CONFLICT_REASON
+
+
+def test_legacy_interim_reason_is_migrated_without_changing_published_state(tmp_path):
+    artifact = tmp_path / "artifact"
+    init_artifact(artifact)
+    persisted = persist_observation(artifact, observation(version="0.9"))["claim"]
+    persisted["resolution"] = {
+        "status": "unresolved", "reason": "incompatible_concurrent_latest_interim",
+        "event_ids": ["a" * 64, "b" * 64],
+    }
+    claim_path = next((artifact / "data/production/on-demand/claims").glob("*.json"))
+    claim_path.write_text(json.dumps(persisted))
+    git(artifact, "add", "data/production/on-demand")
+    git(artifact, "commit", "-qm", "legacy unresolved provider")
+    first = observation(version="1.0")
+    first["artifact_digest"] = "sha256:" + "b" * 64
+    second = observation(version="2.0")
+    second["artifact_digest"] = "sha256:" + "c" * 64
+    merge_conflict(artifact, first, second)
+
+    fold_crawl_events(artifact)
+
+    claim = json.loads(claim_path.read_text())
+    assert claim["release_version"] == "0.9"
+    assert claim["event_digest"] == persisted["event_digest"]
+    assert claim["resolution"]["reason"] == CONFLICT_REASON
+
+
+def test_prior_fabricated_withdrawal_is_removed_during_migration(tmp_path):
+    artifact = tmp_path / "artifact"
+    init_artifact(artifact)
+    first = observation(version="1.0")
+    first["artifact_digest"] = "sha256:" + "b" * 64
+    second = observation(version="2.0")
+    second["artifact_digest"] = "sha256:" + "c" * 64
+    (first_event, _), (second_event, _) = merge_conflict(artifact, first, second)
+    identifier = claim_id("npm", "sample-package")
+    claim_path = artifact / "data/production/on-demand/claims" / f"{identifier[:32]}.json"
+    claim_path.parent.mkdir(parents=True, exist_ok=True)
+    claim_path.write_text(json.dumps({
+        "layout_version": 1,
+        "claim_id": identifier,
+        "ecosystem": "npm",
+        "package": "sample-package",
+        "normalized_package": "sample-package",
+        "status": "withdrawn",
+        "release_version": None,
+        "commands": [],
+        "checked_at": "2026-11-30T01:00:00Z",
+        "event_digest": "unresolved:" + "d" * 64,
+        "previous_event_digest": None,
+        "publication": {"status": "queued_for_refresh", "snapshot": None},
+        "observation": {},
+        "crawl_event_ids": sorted([first_event["event_id"], second_event["event_id"]]),
+        "resolution": {
+            "status": "unresolved",
+            "reason": "incompatible_concurrent_latest_interim",
+            "event_ids": sorted([first_event["event_id"], second_event["event_id"]]),
+        },
+    }))
+
+    fold_crawl_events(artifact)
+
+    assert not claim_path.exists()
+    assert (artifact / PROJECTION).read_text() == ""
+
+
+@pytest.mark.parametrize(
+    ("scenario", "first", "second", "resolved", "expected_status", "expected_version"),
+    [
+        (
+            "yank",
+            observation(version="2.0"),
+            observation(version="1.0"),
+            observation(version="1.0"),
+            "active", "1.0",
+        ),
+        (
+            "package-removal",
+            observation(version="1.0"),
+            observation(commands=[], outcome="not_published", version=None),
+            observation(commands=[], outcome="not_published", version=None),
+            "withdrawn", None,
+        ),
+        (
+            "republication",
+            observation(commands=[], outcome="not_published", version=None),
+            observation(version="1.0"),
+            observation(version="1.0"),
+            "active", "1.0",
+        ),
+        (
+            "new-version",
+            observation(version="1.4.1"),
+            observation(version="1.4.2"),
+            observation(version="1.4.2"),
+            "active", "1.4.2",
+        ),
+    ],
+)
+def test_conflict_scenarios_resolve_via_dominating_reobservation(
+        tmp_path, scenario, first, second, resolved, expected_status, expected_version):
+    artifact = tmp_path / scenario
+    init_artifact(artifact)
+    for index, value in enumerate((first, second, resolved), start=1):
+        if value.get("outcome") == "not_published":
+            value["artifact_url"] = None
+            value["artifact_digest"] = None
+        elif index < 3:
+            value["artifact_digest"] = "sha256:" + str(index) * 64
+    merge_conflict(artifact, first, second)
+    conflict = fold_crawl_events(artifact)
+    assert conflict["unresolved"] == 1
+    git(artifact, "add", "data/production/on-demand", "data/production/intermediate")
+    git(artifact, "commit", "-qm", "record conflict request")
+    dominating_base = git(artifact, "rev-parse", "HEAD")
+    resolving_event, _ = merge_event(
+        artifact, resolved, "2026-11-30T03:00:00Z", dominating_base)
+
+    counts = fold_crawl_events(artifact)
+    claim = json.loads(next(
+        (artifact / "data/production/on-demand/claims").glob("*.json")).read_text())
+    request = json.loads(next((artifact / REOBSERVATION_REQUESTS).glob("*.json")).read_text())
+
+    assert counts["unresolved"] == 0
+    assert claim["status"] == expected_status
+    assert claim["release_version"] == expected_version
+    assert claim["event_digest"] == resolving_event["event_id"]
+    assert claim["resolution"]["status"] == "resolved"
+    assert request["status"] == "resolved"
+
+
+def test_conflict_request_retry_bound_and_age_are_visible(tmp_path):
+    artifact = tmp_path / "artifact"
+    init_artifact(artifact)
+    first = observation(version="1.0")
+    first["artifact_digest"] = "sha256:" + "b" * 64
+    second = observation(version="2.0")
+    second["artifact_digest"] = "sha256:" + "c" * 64
+    merge_conflict(artifact, first, second)
+    fold_crawl_events(artifact)
+    request_path = next((artifact / REOBSERVATION_REQUESTS).glob("*.json"))
+    request = json.loads(request_path.read_text())
+    request.update({
+        "attempts": 1, "status": "awaiting_merge", "last_event_id": "f" * 64,
+    })
+    request_path.write_text(json.dumps(request))
+    fold_crawl_events(artifact)
+    waiting = json.loads(request_path.read_text())
+    assert waiting["status"] == "awaiting_merge"
+    assert waiting["attempts"] == 1
+
+    temporary = observation(
+        checked_at="2026-11-30T03:00:00Z", commands=[],
+        outcome="temporarily_unavailable", version=None)
+    temporary.update(
+        verification_complete=False, artifact_url=None, artifact_digest=None)
+    temporary_event, _ = merge_event(
+        artifact, temporary, "2026-11-30T03:00:00Z")
+    waiting["last_event_id"] = temporary_event["event_id"]
+    request_path.write_text(json.dumps(waiting))
+    fold_crawl_events(artifact)
+    reopened = json.loads(request_path.read_text())
+    assert reopened["status"] == "pending"
+    assert reopened["attempts"] == 1
+    request = reopened
+    request.update({"attempts": 3, "status": "awaiting_merge"})
+    request_path.write_text(json.dumps(request))
+    detected = datetime.fromisoformat(request["first_detected_at"])
+
+    counts = fold_crawl_events(
+        artifact,
+        now=detected + timedelta(hours=UNRESOLVED_AGE_THRESHOLD_HOURS + 1),
+    )
+    requests = list((artifact / REOBSERVATION_REQUESTS).glob("*.json"))
+
+    assert len(requests) == 1
+    assert json.loads(requests[0].read_text())["status"] == "exhausted"
+    assert counts["reobservation_exhausted"] == 1
+    assert counts["unresolved_aged"] == 1
+    assert counts["oldest_unresolved_age_hours"] == 25
+
+
+def test_fold_performs_no_registry_network_io(tmp_path, monkeypatch):
+    artifact = tmp_path / "artifact"
+    init_artifact(artifact)
+    merge_event(artifact, observation(version="1.0"), "2026-11-30T01:00:00Z")
+
+    def refuse_network(*_args, **_kwargs):
+        raise AssertionError("fold attempted network I/O")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse_network)
+    counts = fold_crawl_events(artifact)
+
+    assert counts["active"] == 1
 
 
 def test_legacy_provider_survives_when_no_crawl_event_exists(tmp_path):
@@ -304,7 +606,10 @@ def test_unmerged_event_file_cannot_change_projection(tmp_path):
 
     counts = fold_crawl_events(artifact)
     assert counts == {"active": 0, "withdrawn": 0, "unresolved": 0,
-                      "legacy_preserved": 0}
+                      "legacy_preserved": 0, "reobservation_pending": 0,
+                      "reobservation_exhausted": 0, "unresolved_aged": 0,
+                      "oldest_unresolved_age_hours": 0,
+                      "projection_changed": 1}
     assert not (artifact / "data/production/on-demand/claims").exists()
 
 
@@ -368,6 +673,7 @@ def test_exact_and_target_specific_events_do_not_replace_neutral_projection(tmp_
 
 def test_workflows_keep_artifact_and_dictionary_publication_separate():
     acquisition = (ROOT / ".github/workflows/on-demand-discovery.yml").read_text(encoding="utf-8")
+    collector = (ROOT / ".github/workflows/git-intake-collector.yml").read_text(encoding="utf-8")
     refresh = (ROOT / ".github/workflows/refresh.yml").read_text(encoding="utf-8")
 
     assert "tools/git_intake_runner_smoke.py" in acquisition
@@ -377,6 +683,10 @@ def test_workflows_keep_artifact_and_dictionary_publication_separate():
     assert "github.event_name == 'push' && 'global-executables'" in acquisition
     assert "HEAD:artifact-data" not in acquisition
     assert "gh workflow run git-intake-collector.yml" in acquisition
+    assert "merge-crawl-events" in collector
+    assert "fold-crawl-events" in collector
+    assert "data/production/on-demand" in collector
+    assert "steps.fold.outputs.needs_refresh" in collector
     assert "--replace-source on-demand" in refresh
     assert "reconcile-discovery" in refresh
     assert "--dictionary-root /tmp/dictionary-publish" in refresh

@@ -35,8 +35,55 @@ jobs:
             > "$RUNNER_TEMP/intake-result.json"
           cat "$RUNNER_TEMP/intake-result.json"
           python -c 'import json,os; value=json.load(open(os.environ["RUNNER_TEMP"]+"/intake-result.json")); open(os.environ["GITHUB_OUTPUT"],"a").write("needs_refresh="+str(value["needs_refresh"]).lower()+"\n")'
+      - name: Mechanically merge immutable crawl events
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          global-executables merge-crawl-events \
+            --repository "$GITHUB_WORKSPACE" --limit 20 \
+            > "$RUNNER_TEMP/crawl-merge-result.json"
+          cat "$RUNNER_TEMP/crawl-merge-result.json"
+      - name: Fold merged crawl history and publish requests
+        id: fold
+        env:
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -o pipefail
+          FOLD_TREE="$RUNNER_TEMP/crawl-fold"
+          FOLD_RESULT="$RUNNER_TEMP/crawl-fold-result.json"
+          export FOLD_RESULT
+          published=false
+          for attempt in 1 2 3; do
+            git fetch origin artifact-data
+            git worktree add --detach "$FOLD_TREE" origin/artifact-data
+            global-executables fold-crawl-events --artifact-root "$FOLD_TREE" \
+              > "$FOLD_RESULT"
+            git -C "$FOLD_TREE" config user.name github-actions[bot]
+            git -C "$FOLD_TREE" config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git -C "$FOLD_TREE" add -f \
+              data/production/on-demand \
+              data/production/intermediate/on-demand.jsonl
+            if git -C "$FOLD_TREE" diff --cached --quiet; then
+              published=true
+            else
+              git -C "$FOLD_TREE" commit -m "Fold merged crawl observations"
+              if git -C "$FOLD_TREE" push origin HEAD:artifact-data; then
+                published=true
+              fi
+            fi
+            git worktree remove --force "$FOLD_TREE"
+            if test "$published" = true; then
+              break
+            fi
+          done
+          if test "$published" != true; then
+            echo "::error::Unable to publish crawl fold after three attempts"
+            exit 1
+          fi
+          cat "$FOLD_RESULT"
+          python -c 'import json,os; value=json.load(open(os.environ["FOLD_RESULT"])); open(os.environ["GITHUB_OUTPUT"],"a").write("needs_refresh="+str(bool(value["projection_changed"])).lower()+"\n")'
       - name: Queue normal dictionary refresh
-        if: steps.collect.outputs.needs_refresh == 'true'
+        if: steps.collect.outputs.needs_refresh == 'true' || steps.fold.outputs.needs_refresh == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

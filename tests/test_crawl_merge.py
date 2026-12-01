@@ -88,6 +88,24 @@ def test_valid_ref_merges_no_ff_and_reachable_tip_is_skipped(repo):
     assert again["skipped"][0]["reason"] == "already_reachable"
 
 
+def test_reachable_refs_do_not_consume_the_pending_merge_limit(repo):
+    seed, _remote = repo
+    events = [
+        event_branch(seed, acquired="2026-11-30T00:00:01Z")[0],
+        event_branch(seed, acquired="2026-11-30T00:00:02Z")[0],
+    ]
+
+    first = crawl_merge.merge_crawl_events(seed, limit=1)
+    second = crawl_merge.merge_crawl_events(seed, limit=1)
+
+    assert len(first["merged"]) == 1
+    assert len(second["merged"]) == 1
+    assert {item["ref"] for item in first["merged"] + second["merged"]} == {
+        "crawl/" + event["event_id"] for event in events
+    }
+    assert second["skipped"][0]["reason"] == "already_reachable"
+
+
 def test_malformed_shapes_remain_unmerged_with_reasons(repo):
     seed, remote = repo
     extra, _tip = event_branch(seed, acquired="2026-11-30T00:00:02Z", extra=True)

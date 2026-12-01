@@ -20,9 +20,16 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from .crawl_events import produce_event
 from .discovery import PackageDiscovery
 from .git_intake import validate_proposal
-from .on_demand import ROOT, PROJECTION, persist_observation
+from .on_demand import (
+    PROJECTION,
+    REOBSERVATION_MAX_ATTEMPTS,
+    REOBSERVATION_REQUESTS,
+    ROOT,
+    persist_observation,
+)
 
 LEDGER = ROOT / "intake-ledger"
 INTAKE = ROOT / "intake"
@@ -247,6 +254,84 @@ def _sweep_current(root: Path, engine: PackageDiscovery, limit: int) -> int:
     return changed
 
 
+def _reobservation_due(request: dict[str, Any], now: datetime) -> bool:
+    if request.get("status") == "pending":
+        return True
+    if request.get("status") != "retryable":
+        return False
+    try:
+        return datetime.fromisoformat(
+            str(request["next_attempt"]).replace("Z", "+00:00")) <= now
+    except (KeyError, ValueError, TypeError):
+        return True
+
+
+def _reobserve(root: Path, path: Path, engine: PackageDiscovery) -> str:
+    """Produce one dominating crawl event and durably record the attempt."""
+    _reset(root)
+    request = _json(path)
+    now = datetime.now(timezone.utc)
+    if not request or not _reobservation_due(request, now):
+        return "skipped"
+    attempts = min(int(request.get("attempts", 0)) + 1,
+                   REOBSERVATION_MAX_ATTEMPTS)
+    result = produce_event(
+        root,
+        request["ecosystem"],
+        request["package"],
+        producer_id="conflict-reobservation",
+        discovery_engine=engine,
+        required_base=request["required_base"],
+        required_ancestors=request.get("required_producer_commits", []),
+    )
+    committed = result.get("status") == "committed"
+    update = {
+        "attempts": attempts,
+        "last_attempt_at": now.isoformat(),
+        "last_event_id": result.get("event_id") if committed else None,
+        "last_error": None if committed else str(result.get("reason", "unknown failure"))[:256],
+        "next_attempt": None if committed else (
+            now + timedelta(minutes=30)).isoformat(),
+        "status": "awaiting_merge" if committed else (
+            "exhausted" if attempts >= REOBSERVATION_MAX_ATTEMPTS else "retryable"),
+    }
+    for _push_attempt in range(3):
+        _reset(root)
+        current = _json(path)
+        if not current:
+            return "skipped"
+        if current.get("competing_event_ids") != request.get("competing_event_ids"):
+            return "skipped"
+        current.update(update)
+        _save(path, current)
+        _commit(root, f"Record conflict re-observation {request['request_id'][:12]}")
+        if _push(root):
+            return "reobserved" if committed else update["status"]
+    raise RuntimeError(
+        f"re-observation {request['request_id']} failed before durable outcome")
+
+
+def _process_reobservations(root: Path, engine: PackageDiscovery, limit: int) -> dict[str, int]:
+    counts = {"reobserved": 0, "reobservation_retryable": 0,
+              "reobservation_exhausted": 0}
+    selected = 0
+    for path in sorted((root / REOBSERVATION_REQUESTS).glob("*.json")):
+        request = _json(path)
+        if not request or not _reobservation_due(request, datetime.now(timezone.utc)):
+            continue
+        if selected >= limit:
+            break
+        selected += 1
+        outcome = _reobserve(root, path, engine)
+        if outcome == "reobserved":
+            counts["reobserved"] += 1
+        elif outcome == "retryable":
+            counts["reobservation_retryable"] += 1
+        elif outcome == "exhausted":
+            counts["reobservation_exhausted"] += 1
+    return counts
+
+
 def _process(root: Path, ref: str, engine: PackageDiscovery) -> str:
     identifier = ref.rsplit("/", 1)[-1]
     if not _ID.fullmatch(identifier):
@@ -342,11 +427,14 @@ def _process(root: Path, ref: str, engine: PackageDiscovery) -> str:
 
 def run(repository: str | Path, limit: int = 20,
         sweep_limit: int = 5,
+        reobservation_limit: int = 5,
         discovery_engine: PackageDiscovery | None = None) -> dict[str, Any]:
     """Process at most ``limit`` refs, leaving failed work durable for a later run."""
     root = Path(repository).resolve()
-    if not 1 <= limit <= 100 or not 0 <= sweep_limit <= 100:
-        raise ValueError("limit must be 1–100 and sweep_limit 0–100")
+    if (not 1 <= limit <= 100 or not 0 <= sweep_limit <= 100
+            or not 0 <= reobservation_limit <= 100):
+        raise ValueError(
+            "limit must be 1–100; sweep_limit and reobservation_limit 0–100")
     _git(root, "fetch", "--prune", "origin", "artifact-data",
          "+refs/heads/intake/*:refs/remotes/origin/intake/*")
     refs = _git(root, "for-each-ref", "--format=%(refname)",
@@ -357,6 +445,9 @@ def run(repository: str | Path, limit: int = 20,
         worktree = Path(scratch) / "artifact"
         _git(root, "worktree", "add", "--detach", str(worktree), "origin/artifact-data")
         try:
+            counts.update(_process_reobservations(
+                worktree, engine, reobservation_limit))
+            _reset(worktree)
             selected = 0
             for ref in refs:
                 if not _due(worktree, ref):
@@ -385,8 +476,10 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository", type=Path, required=True)
     parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--reobservation-limit", type=int, default=5)
     args = parser.parse_args(argv)
-    print(json.dumps(run(args.repository, args.limit), sort_keys=True))
+    print(json.dumps(run(args.repository, args.limit,
+                         reobservation_limit=args.reobservation_limit), sort_keys=True))
 
 
 if __name__ == "__main__":

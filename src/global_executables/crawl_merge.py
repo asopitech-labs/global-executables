@@ -76,9 +76,22 @@ def merge_crawl_events(repository: str | Path, *, remote: str = "origin", limit:
     root = Path(repository).resolve()
     _git(root, "fetch", "--prune", remote, "artifact-data",
          f"+refs/heads/crawl/*:refs/remotes/{remote}/crawl/*", timeout=timeout)
-    refs = _git(root, "for-each-ref", "--format=%(refname)",
-                f"refs/remotes/{remote}/crawl").stdout.splitlines()[:limit]
     report: dict[str, list[dict[str, str]]] = {"merged": [], "skipped": [], "rejected": []}
+    artifact_head = _git(root, "rev-parse",
+                         f"refs/remotes/{remote}/artifact-data").stdout.strip()
+    refs = []
+    for ref in _git(root, "for-each-ref", "--format=%(refname)",
+                    f"refs/remotes/{remote}/crawl").stdout.splitlines():
+        tip = _git(root, "rev-parse", ref).stdout.strip()
+        if _git(root, "merge-base", "--is-ancestor", tip, artifact_head,
+                check=False, timeout=timeout).returncode == 0:
+            report["skipped"].append({
+                "ref": "crawl/" + ref.rsplit("/", 1)[-1],
+                "tip": tip,
+                "reason": "already_reachable",
+            })
+        elif len(refs) < limit:
+            refs.append(ref)
     with tempfile.TemporaryDirectory(prefix="ge-crawl-merge-") as temporary:
         worktree = Path(temporary) / "artifact"
         _git(root, "worktree", "add", "--detach", str(worktree),

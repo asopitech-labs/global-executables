@@ -121,8 +121,20 @@ events. A delayed old event cannot rewind a causally later event. Two
 incompatible concurrent latest observations cannot be ordered merely by
 merge order or client timestamps: the prior unambiguous public provider is
 retained as stale/unresolved and a producer rechecks from a head containing
-both events. Other sources and same-name providers are unaffected. The
-review must settle this conflict rule before the fold is implemented.
+both events. Other sources and same-name providers are unaffected. Issue #137
+made this conservative rule final on 2026-12-01: fetch time is not registry
+truth ordering because mirrors and CDNs may lag, and merge-time registry
+revalidation was rejected so folding remains deterministic and reproducible.
+
+The fold itself writes a deduplicated package re-observation request. The
+collector must use an `artifact-data` base descended from the merged head that
+contains all competing producer commits; the resulting event causally
+dominates both maxima. The request is retried at most three times and conflicts
+older than 24 hours are surfaced by fold reporting. The claim moves from
+resolved, to unresolved-interim while keeping the last published state, and
+back to resolved only after a dominating observation. When no prior claim or
+common unambiguous state exists, absence remains absence: the fold emits the
+request but must not fabricate a withdrawn claim or projection row.
 
 The refresh publishes through the normal dictionary pipeline. It records a
 selected event digest for each active or withdrawn claim and marks publication
