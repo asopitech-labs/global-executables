@@ -908,13 +908,16 @@ history and stay cheap). `actions/cache` evicts only entries unused for seven da
 every source runs several times a day, so this is an exception, not the steady state;
 the 2026-10-09 window in which every cache save failed (#67) is the reason the first
 sweep after it still reads mostly unseen packages.
-- Booster handover: for enabled sources (currently PyPI), Actions merges the published
+- Booster handover: for enabled sources (currently PyPI and Go), Actions merges the published
   handover after restoring `actions/cache` and before deciding which rotation buckets a
   live booster owns. Per package the later check day wins; an equal day keeps Actions'
   entry, and Actions keeps its own rotation cursor unless its cache is cold. A missing,
   unreadable, other-format or other-extraction-revision handover is ignored. The merged
   cache is saved by the normal `actions/cache` step, so Actions keeps a warm takeover
-  baseline even while the lease is live.
+  baseline even while the lease is live. A cold Go Actions cache takes the name-keyed
+  checks but starts its rotation cursor at zero: a local Go catalogue may have appended
+  index entries that the published Actions catalogue has not received yet, so its numeric
+  cursor is not interchangeable.
 
 Rollback: revert the PR. Old readers ignore the missing fields and the rotation restarts
 at the cold position; a leftover cache is harmless and can be deleted.
@@ -925,11 +928,12 @@ Why. PyPI has 870,264 catalogue entries and the schedule cache knows about 245,0
 them (2026-10-10); the other ~588,000 have never been visited. The Actions refresh spends
 3,000 packages per run and most of that on the change feed (~2,300 changed packages per run
 that must be read), leaving ~700 rotation visits per run: about seven months for the
-backlog. A booster is a crawler on your own machine (and on any extra machine) that works
+backlog. Go has the larger current gap: its 2,209,349-module catalogue had 426,035 checked
+modules on 2026-12-01. A booster is a crawler on your own machine (and on any extra machine) that works
 through the backlog in parallel, without breaking the history/cache split or the
-transactional guarantees. Go and NuGet already use local completion boosters; this one is
-for a source that is *finished* (cursor at the end of the catalogue) but whose rotation
-is far from covered, so it can run next to Actions instead of instead of it.
+transactional guarantees. PyPI is *finished* (cursor at the end of the catalogue) but its
+rotation needs continuous rechecks; Go is still extending its catalogue while its rotation
+coverage trails far behind. Both can run next to Actions instead of replacing it.
 
 Measured on 2026-10-11 against pypi.org with a 500-package random sample of the catalogue
 (read-only, own temporary state, nothing published, User-Agent naming the project):
@@ -982,7 +986,7 @@ Three mechanisms, none of which needs a coordinator:
    When the heartbeat is older than the TTL the exclusion is empty and
    Actions owns the whole rotation again: a laptop that sleeps or loses power returns
    its buckets within twelve hours without anybody acting. Actions has already merged the
-   latest handover on every PyPI leg, whether or not that lease was live. The booster
+   latest handover on every enabled source leg, whether or not that lease was live. The booster
    publishes that handover about once every 24 hours when its cache changes (and forces
    one final copy on a graceful stop), so an ungraceful failure can leave Actions missing
    at most the booster's final 24 hours of checks when takeover begins; those packages are
@@ -994,7 +998,7 @@ Three mechanisms, none of which needs a coordinator:
 
 Replacing a whole source, which was safe with one writer, would let the last of two
 writers erase the other's rows and failure records. For the sources in `DELTA_SOURCES`
-(`pypi`) both writers publish a **delta** relative to the snapshot they last published
+(`pypi`, or `go` when a Go booster runs) both writers publish a **delta** relative to the snapshot they last published
 (`<dir>/.base`, taken when seeding and promoted after every successful push):
 
 - per-package maps (`unavailable`, `failures`, `failure_attempts`, `feed_pending`...) are
@@ -1038,13 +1042,14 @@ publication lock. Windows: use WSL2 (Docker Desktop with WSL integration, or `MO
 inside WSL); run the commands inside the WSL shell. Clone the repository, then:
 
 ```bash
-CONTACT=you@example.org tools/local_booster.sh pypi run        # foreground; Ctrl-C stops cleanly
-tools/local_booster.sh pypi status                             # lease, cache size, container
-tools/local_booster.sh pypi publish                            # publish now
-tools/local_booster.sh pypi stop                               # stop the crawler (keeps the lease until it expires)
-tools/local_booster.sh pypi release                            # give the buckets back at once
-tools/local_booster.sh pypi abort                              # stop WITHOUT a final publication; keeps the lease
-CONTACT=you@example.org tools/local_booster.sh pypi unit       # print systemd / launchd / cron units
+CONTACT=you@example.org tools/local_booster.sh go run          # Go; foreground, Ctrl-C stops cleanly
+CONTACT=you@example.org tools/local_booster.sh pypi run        # PyPI uses the same machinery
+tools/local_booster.sh go status                               # lease, cache coverage, container
+tools/local_booster.sh go publish                              # publish delta and eligible cache handover now
+tools/local_booster.sh go stop                                 # stop the crawler (keeps the lease until it expires)
+tools/local_booster.sh go release                              # give the buckets back at once
+tools/local_booster.sh go abort                                # stop WITHOUT a final publication; keeps the lease
+CONTACT=you@example.org tools/local_booster.sh go unit         # print systemd / launchd / cron units
 ```
 
 A second machine: `BOOSTER_SLICE=0/2` on one and `BOOSTER_SLICE=1/2` on the other (give
@@ -1060,15 +1065,16 @@ lease last. If the crawler cannot be stopped it publishes nothing and keeps the 
 it expires. In native mode the crawler's PID is kept in `<dir>/booster.pid` (the
 supervisor's in `<dir>/supervisor.pid`); a stale file, or one naming an unrelated process,
 is ignored, and a second start for the same directory is refused (exit 3), including when
-a crawler is running without a PID file. `local_booster.sh pypi stop` also stops such a crawler.
+a crawler is running without a PID file. `local_booster.sh <source> stop` also stops such a crawler.
 
 ### Running it in a container
 
 For an always-on machine, `Dockerfile.booster` packs the supervisor, the Go crawler and the
 git-based publication into one image (native mode inside the container, no Docker socket),
 and `deploy/booster/compose.yml` runs it with `restart: unless-stopped`, a health check and
-the working directory on the named volume `booster-data` (`/data`: `ge-crawl`, `ge-crawl-pypi`
-with the bbolt store, and the git object store `git`). On the host:
+the working directory on a source-specific named volume. PyPI uses `booster-data`; the optional
+Go profile uses `booster-go-data`, so their bbolt stores and git object stores never share a
+filesystem. On the host:
 
 ```bash
 git clone https://github.com/asopitech-labs/global-executables && cd global-executables/deploy/booster
@@ -1076,7 +1082,17 @@ cp booster.env.example booster.env          # CONTACT, BOOSTER_ID (one lease nam
 install -m 600 /dev/null github_token       # then write a token that may push to artifact-data
 docker compose up -d --build
 docker compose logs -f pypi                 # "<id> holds 0-255"; docker inspect shows the health
+# A permanent Go deployment is a separate reviewed step; after approval:
+GO_WORKERS=4 GO_MAX_BYTES_PER_SECOND=2500000 \
+  docker compose --profile go up -d --build go
+docker compose --profile go logs -f go
 ```
+
+The Go service defaults to 4 workers and 2.5 MB/s (`GO_WORKERS` and
+`GO_MAX_BYTES_PER_SECOND`) while the existing PyPI service keeps its configured limits.
+Those are per-container caps: size their sum for the host's CPU and bandwidth instead of
+giving both services the full machine. Starting the optional profile does not recreate or
+stop `ge-booster-pypi`; do not use `docker compose down` when only the Go service should stop.
 
 The image carries no credentials. `github_token` is mounted as a Compose secret at
 `/run/secrets/github_token` and read by a git credential helper at push time; it never
@@ -1086,11 +1102,11 @@ only). `booster.env` and `github_token` are git-ignored and excluded from the bu
 
 `docker stop` / `docker restart` send SIGTERM through tini: the supervisor stops the crawler,
 publishes once more and releases the lease, so `stop_grace_period` is 20 minutes. A
-re-created container keeps its state and resumes. The container is `unhealthy` when the
+re-created container keeps its state and resumes. Each container is `unhealthy` when the
 supervisor is gone or the crawler has not committed a package for `HEALTH_MAX_STALE` seconds
 (3600); the supervisor's own `STALL_TIMEOUT` restart acts first. To move a booster to another
 machine: stop the old one cleanly (it releases its lease), optionally copy its `<BASE>` and
-`<BASE>-pypi` directories into the volume (skip `*.corrupt-*` stores) to avoid re-reading the
+`<BASE>-<source>` directories into the volume (skip `*.corrupt-*` stores) to avoid re-reading the
 published state, then start the new one under its own `BOOSTER_ID`. Starting the new one
 while the old lease is alive is refused (exit 4, the container restarts and retries).
 
@@ -1101,7 +1117,7 @@ without a runtime, so a native booster's scheduled publications failed with "Pod
 Docker is required" while the lease heartbeat, which does not use the script, kept
 working. A failed publication never advances `.base`, so the next one carries everything.)
 
-**A damaged local store.** The crawler's bbolt database (`<dir>/data/production/pypi-crawl.db`)
+**A damaged local store.** The crawler's bbolt database (`<dir>/data/production/<source>-crawl.db`)
 is opened with fsync on, but it is a live file: a machine snapshot/restore that copies it
 file-by-file while the crawler writes (seen on 2026-10-13 after a box reboot: `invalid page
 type: 97544: 10` in `BoltStore.Commit`) leaves it inconsistent. The exported state (registry

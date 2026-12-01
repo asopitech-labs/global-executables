@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Crawl one registry's backlog from your own machine, in parallel with the Actions refresh.
 #
-#   CONTACT=you@example.org tools/local_booster.sh pypi run
+#   CONTACT=you@example.org tools/local_booster.sh go run
 #
 # What it does (docs/OPERATIONS.md "Local booster"):
 #   1. leases buckets of the catalogue on artifact-data, so the Actions refresh leaves their
@@ -44,7 +44,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SOURCE="${1:-pypi}"
 COMMAND="${2:-run}"
-case "${SOURCE}" in pypi|rubygems|packagist) ;; *) echo "usage: $0 {pypi|rubygems|packagist} [run|status|publish|stop|release|unit]" >&2; exit 2 ;; esac
+case "${SOURCE}" in go|pypi|rubygems|packagist) ;; *) echo "usage: $0 {go|pypi|rubygems|packagist} [run|status|publish|stop|release|unit]" >&2; exit 2 ;; esac
 
 BASE="${BASE:-${HOME}/.ge-crawl}"
 BOOSTER_ID="${BOOSTER_ID:-$(hostname -s 2>/dev/null || hostname)}"
@@ -65,6 +65,7 @@ MODE="${MODE:-docker}"
 LEASE_TTL_HOURS="${LEASE_TTL_HOURS:-12}"
 LEASE_MIN_AGE="${LEASE_MIN_AGE:-$(python3 -c "print(${LEASE_TTL_HOURS} / 3)")}"
 DIR="${BASE}-${SOURCE}"
+mkdir -p "${DIR}"
 NATIVE_PID="${DIR}/booster.pid"
 SUPERVISOR_PID="${DIR}/supervisor.pid"
 STOP_TIMEOUT="${STOP_TIMEOUT:-300}"

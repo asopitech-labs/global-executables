@@ -154,26 +154,76 @@ func (s *BoltStore) Import(ctx context.Context, snapshot ImportSnapshot) error {
 		if err := meta.Put([]byte("initialized"), []byte{1}); err != nil {
 			return err
 		}
-		for module, entry := range snapshot.Retries {
+		retries := tx.Bucket(retryBucket)
+		retries.FillPercent = 1.0
+		for _, module := range slices.Sorted(maps.Keys(snapshot.Retries)) {
 			if _, given := snapshot.Unavailable[module]; given {
 				continue // an unavailable entry settles the package; see applyVerdict
 			}
-			if err := putJSON(tx.Bucket(retryBucket), module, entry); err != nil {
+			if err := putJSON(retries, module, snapshot.Retries[module]); err != nil {
 				return err
 			}
 		}
-		for module, reason := range snapshot.Unavailable {
-			if err := tx.Bucket(unavailableBucket).Put([]byte(module), []byte(reason)); err != nil {
+		unavailable := tx.Bucket(unavailableBucket)
+		unavailable.FillPercent = 1.0
+		for _, module := range slices.Sorted(maps.Keys(snapshot.Unavailable)) {
+			if err := unavailable.Put([]byte(module), []byte(snapshot.Unavailable[module])); err != nil {
 				return err
 			}
 		}
-		for _, observation := range snapshot.Observations {
-			if err := putObservation(tx, observation); err != nil {
-				return err
-			}
+		if err := importObservations(tx, snapshot.Observations); err != nil {
+			return err
 		}
 		return importChecks(tx, snapshot, Today(s.now()))
 	})
+}
+
+type importedObservation struct {
+	key       string
+	moduleKey string
+	body      []byte
+}
+
+// importObservations packs both observation indexes in key order. A cold Go snapshot
+// contains over a million rows, and random insertion into either B+tree makes startup
+// take tens of minutes. Stable sorting preserves putObservation's last-row-wins rule
+// for duplicate observation keys.
+func importObservations(tx *bolt.Tx, observations []Observation) error {
+	records := make([]importedObservation, 0, len(observations))
+	for _, observation := range observations {
+		observation = sanitizeObservation(observation)
+		key := strings.Join([]string{observation.Command, observation.Ecosystem, observation.Package, observation.Source}, "\x00")
+		body, err := json.Marshal(observation)
+		if err != nil {
+			return err
+		}
+		records = append(records, importedObservation{
+			key:       key,
+			moduleKey: string(observationModuleKey(observation.Package, key)),
+			body:      body,
+		})
+	}
+	observationRows := tx.Bucket(observationBucket)
+	observationRows.FillPercent = 1.0
+	slices.SortStableFunc(records, func(left, right importedObservation) int {
+		return cmp.Compare(left.key, right.key)
+	})
+	for _, record := range records {
+		if err := observationRows.Put([]byte(record.key), record.body); err != nil {
+			return err
+		}
+	}
+	moduleRows := tx.Bucket(observationModuleBucket)
+	moduleRows.FillPercent = 1.0
+	slices.SortStableFunc(records, func(left, right importedObservation) int {
+		return cmp.Compare(left.moduleKey, right.moduleKey)
+	})
+	for _, record := range records {
+		if err := moduleRows.Put([]byte(record.moduleKey), nil); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // importChecks stores the recorded checks, the feed position and the announced

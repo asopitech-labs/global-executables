@@ -70,6 +70,16 @@ def test_entrypoint_wires_git_to_the_token_file_and_survives_recreation(tmp_path
     assert (tmp_path / "git" / "HEAD").is_file()
 
 
+def test_entrypoint_passes_the_configured_go_source(tmp_path):
+    app = _app(tmp_path)
+    token = tmp_path / "token"
+    token.write_text(TOKEN)
+    result = _run(app, tmp_path, CONTACT="a@b.test", BOOSTER_ID="host-booster",
+                  BOOSTER_SOURCE="go", GITHUB_TOKEN_FILE=str(token))
+    assert result.returncode == 0, result.stderr
+    assert "args=go run" in result.stdout
+
+
 def _health(tmp_path: Path) -> subprocess.CompletedProcess:
     env = {"PATH": os.environ["PATH"], "BASE": str(tmp_path / "ge"), "HEALTH_MAX_STALE": "600"}
     return subprocess.run(["bash", str(HEALTHCHECK)], env=env, capture_output=True, text=True)
@@ -102,4 +112,10 @@ def test_image_and_compose_carry_no_secret_and_keep_running():
     assert service["secrets"] == ["github_token"]
     assert "booster-data:/data" in service["volumes"]
     assert not any("TOKEN" in str(key).upper() for key in service.get("environment", {}))
+    go_service = compose["services"]["go"]
+    assert go_service["profiles"] == ["go"]
+    assert go_service["environment"]["BOOSTER_SOURCE"] == "go"
+    assert go_service["container_name"] == "ge-booster-go"
+    assert "booster-go-data:/data" in go_service["volumes"]
+    assert go_service["secrets"] == ["github_token"]
     assert (ROOT / "deploy" / "booster" / ".gitignore").read_text().split() == ["booster.env", "github_token"]

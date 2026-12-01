@@ -413,6 +413,9 @@ def test_local_booster_script_requires_a_contact_and_documents_every_platform():
                              env={k: v for k, v in os.environ.items() if k != "CONTACT"})
     assert refused.returncode == 2 and "CONTACT" in refused.stderr, "never crawl anonymously"
     assert subprocess.run([str(script), "nuget", "run"], capture_output=True).returncode == 2
+    go_unit = subprocess.run([str(script), "go", "unit"], capture_output=True, text=True,
+                             env={**os.environ, "CONTACT": "me@example.org"})
+    assert go_unit.returncode == 0 and "ge-booster-go" in go_unit.stdout
     unit = subprocess.run([str(script), "pypi", "unit"], capture_output=True, text=True,
                           env={**os.environ, "CONTACT": "me@example.org", "BOOSTER_SLICE": "1/2"})
     assert unit.returncode == 0
@@ -497,6 +500,19 @@ def native(tmp_path):
     harness = Native(tmp_path)
     yield harness
     harness.cleanup()
+
+
+def test_cold_start_creates_the_source_directory_before_recording_the_supervisor(tmp_path):
+    harness = Native(tmp_path)
+    shutil.rmtree(harness.dir)
+    try:
+        supervisor = harness.run()
+        assert harness.wait_for(lambda: len(harness.lines()) == 1), supervisor.stdout.read()
+        assert (harness.dir / "supervisor.pid").is_file()
+        os.kill(supervisor.pid, signal.SIGTERM)
+        assert supervisor.wait(timeout=60) == 0
+    finally:
+        harness.cleanup()
 
 
 def test_native_term_stops_the_crawler_first_then_publishes_then_releases_the_lease(native):
@@ -700,6 +716,64 @@ def test_progress_summary_adds_coverage_and_falls_back_for_a_broken_cache(tmp_pa
     script = (ROOT / "tools/local_booster.sh").read_text()
     assert 'tools/booster.py" progress' in script
     assert script.count('--progress "$(progress_json)"') == 2, "publication and heartbeat both attach coverage"
+
+
+def test_go_progress_reads_the_modules_catalog_field(tmp_path):
+    from global_executables.refresh_policy import write_cache
+
+    directory = tmp_path / "booster-go"
+    production = directory / "data/production"
+    catalog = production / "go-modules.txt"
+    catalog.parent.mkdir(parents=True)
+    catalog.write_text("example.org/cli\nexample.org/library\n")
+    save_state(production / "registry-state", {"version": 1, "sources": {"go": {
+        "modules_file": "data/production/go-modules.txt",
+        "unavailable": {}, "failures": {}, "retry_modules": [],
+    }}})
+    write_cache(production / "cache/go.cache.gz", {
+        "example.org/cli": "100:1c:1", "example.org/library": "100:1n:1",
+    }, 2)
+
+    progress = booster.progress_summary(
+        directory, "go", {"orphans": 0, "duplicates": 0, "catalog_lag": 0}, NOW,
+    )
+    assert progress["catalog_size"] == 2
+    assert progress["checked"] == 2
+    assert progress["has_commands"] == 1 and progress["no_commands"] == 1
+
+
+def test_go_owners_uses_the_published_prefix_of_the_local_transport_catalog(tmp_path):
+    origin = Origin(tmp_path)
+    publisher = tmp_path / "go-publisher"
+    subprocess.run(["git", "clone", "-q", "-b", "artifact-data", f"file://{origin.bare}", str(publisher)],
+                   check=True, env=GIT_ENV)
+    module = "example.org/failing"
+    save_state(publisher / "data/production/registry-state", {"version": 1, "sources": {"go": {
+        "modules_file": "data/production/go-modules.txt", "catalog_size": 2,
+        "failures": {module: "timeout"}, "retry_modules": [module],
+    }}})
+    lease = booster.acquire(booster.empty_document(), "go-box", "0-255", datetime.now(timezone.utc))
+    booster.write_document(publisher / "data/production/booster/go.json", lease)
+    for arguments in (("add", "-f", "data/production"), ("commit", "-qm", "go state"),
+                      ("push", "-q", "origin", "artifact-data")):
+        subprocess.run([*GIT, *arguments], cwd=publisher, check=True, env=GIT_ENV)
+    subprocess.run([*GIT, "fetch", "-q", "origin", "artifact-data"], cwd=origin.work,
+                   check=True, env=GIT_ENV)
+
+    directory = tmp_path / "booster-go"
+    catalog = directory / "data/production/go-modules.txt"
+    catalog.parent.mkdir(parents=True)
+    catalog.write_text(f"example.org/first\n{module}\nexample.org/local-tail\n")
+    result = subprocess.run(
+        [sys.executable, "tools/booster.py", "owners", "--source", "go", "--dir", str(directory),
+         "--ref", "origin/artifact-data"], cwd=origin.work, env=GIT_ENV,
+        capture_output=True, text=True, check=True,
+    )
+    report = json.loads(result.stdout)
+    assert report["published_catalog_size"] == 2
+    assert report["booster_catalog_size"] == 3
+    assert report["owners"] == {"booster:go-box": 1}
+    assert report["orphans"] == 0 and report["duplicates"] == 0
 
 
 def test_a_crawler_that_quarantined_its_store_is_restarted_and_keeps_the_lease(tmp_path):

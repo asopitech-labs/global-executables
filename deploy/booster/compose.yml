@@ -1,9 +1,10 @@
-# PyPI local booster as an always-on container (docs/OPERATIONS.md "Running it in a container").
+# Local boosters as always-on containers (docs/OPERATIONS.md "Running it in a container").
 #
 #   cd deploy/booster
 #   cp booster.env.example booster.env        # set CONTACT and BOOSTER_ID
 #   install -m 600 /dev/null github_token     # then write a token with push access to artifact-data
-#   docker compose up -d --build
+#   docker compose up -d --build                    # PyPI only
+#   docker compose --profile go up -d --build go    # reviewed Go deployment
 #
 # booster.env and github_token stay on the host and are ignored by git and by the image build.
 name: ge-booster
@@ -28,8 +29,32 @@ services:
       options:
         max-size: 20m
         max-file: "3"
+  go:
+    profiles: ["go"]
+    build:
+      context: ../..
+      dockerfile: Dockerfile.booster
+    image: global-executables-booster:local
+    container_name: ge-booster-go
+    env_file: booster.env
+    environment:
+      BOOSTER_SOURCE: go
+      WORKERS: "${GO_WORKERS:-4}"
+      MAX_BYTES_PER_SECOND: "${GO_MAX_BYTES_PER_SECOND:-2500000}"
+    restart: unless-stopped
+    stop_grace_period: 20m
+    volumes:
+      - booster-go-data:/data
+    secrets:
+      - github_token
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "3"
 secrets:
   github_token:
     file: ./github_token
 volumes:
   booster-data:
+  booster-go-data:
