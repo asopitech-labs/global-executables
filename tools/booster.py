@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from global_executables import booster  # noqa: E402
+from global_executables.registry_state import load_state  # noqa: E402
+from registry_state import restore as restore_registry_state  # noqa: E402
 
 
 def git(*args: str, cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
@@ -56,8 +58,12 @@ def read_remote_document(source: str, ref: str) -> dict:
 def owners_report(source: str, ref: str, directory: Path | None) -> dict:
     """``booster.failure_owners`` for the published state at ``ref``, the lease at ``ref``
     and, with ``directory``, the booster's own catalogue."""
-    shown = git("show", f"{ref}:data/production/registry-state/{source}/source.json", check=False)
-    entry = json.loads(shown.stdout) if shown.returncode == 0 else {}
+    with tempfile.TemporaryDirectory(prefix="ge-booster-state-") as temporary:
+        state = Path(temporary) / "registry-state"
+        layout = restore_registry_state(
+            ROOT, ref, Path("data/production/registry-state"), state,
+        )
+        entry = load_state(state).get("sources", {}).get(source, {}) if layout != "missing" else {}
     entry = entry if isinstance(entry, dict) else {}
     projects = str(entry.get("projects_file") or entry.get("names_file") or entry.get("packages_file")
                    or entry.get("modules_file") or "")

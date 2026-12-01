@@ -65,7 +65,6 @@ MODE="${MODE:-docker}"
 LEASE_TTL_HOURS="${LEASE_TTL_HOURS:-12}"
 LEASE_MIN_AGE="${LEASE_MIN_AGE:-$(python3 -c "print(${LEASE_TTL_HOURS} / 3)")}"
 DIR="${BASE}-${SOURCE}"
-mkdir -p "${DIR}"
 NATIVE_PID="${DIR}/booster.pid"
 SUPERVISOR_PID="${DIR}/supervisor.pid"
 STOP_TIMEOUT="${STOP_TIMEOUT:-300}"
@@ -304,6 +303,7 @@ case "${COMMAND}" in
       lease_failure_text "${lease_status}" >&2
       exit 4
     fi
+    mkdir -p "${DIR}"
     echo "$$" > "${SUPERVISOR_PID}"
     finish() {
       trap - INT TERM EXIT

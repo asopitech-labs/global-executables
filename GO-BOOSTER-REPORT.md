@@ -25,16 +25,17 @@ restarted, exec'd into, or otherwise changed.
   catalog metadata, retry/unavailable state, feed position, and
   `snapshot_generation`; the large maps are transported in shards. The catalog is the
   append-only `data/production/go-modules.txt` transport named by `modules_file`.
-- `data/production/go-modules.cursor.json` is a transport checkpoint. The current
-  source state under `registry-state/go/`, rather than that small file alone, is the
-  authoritative compatibility snapshot.
+- `data/production/go-modules.cursor.json` is a legacy compatibility artifact still
+  copied during seeding; current crawler code does not read it. The source state under
+  `registry-state/go/` is the authoritative compatibility snapshot.
 - The Go crawler imports the compatibility state, observations, and schedule cache into
   a source-local bbolt store. Within that store, catalog/check/retry/unavailable/
   observation updates and cursor advancement are transactional. Each changed batch
   advances the store generation; compatibility export publishes that generation as
   `snapshot_generation`.
-- `tools/registry_artifact_crawl.py` consumes the Go crawler's compatibility report in
-  the Actions refresh. The Go report's `checked` value is the number of valid entries in
+- The Actions refresh invokes `go-registry-crawler` directly for Go; the Python
+  `tools/registry_artifact_crawl.py` path is for other registry implementations. The Go
+  report's `checked` value is the number of valid entries in
   the crawler snapshot's `checks` map; it is not the observation-row count. An
   observation records a command found in a package, while a check also records packages
   with no commands and the scheduling day/outcome.
@@ -42,9 +43,9 @@ restarted, exec'd into, or otherwise changed.
   crawler and Actions. They are not interchangeable with the `checks` schedule. The
   sharded registry state deliberately does not carry that map. The existing cache
   handover mechanism added in #128 is therefore the correct bridge.
-- A cold local Go booster must import handover checks but must start with handover cursor
-  zero. Its locally restored append-only Go catalog may already extend beyond the
-  Actions cache catalog; importing the Actions cursor could otherwise skip modules.
+- A cold Actions cache can import handover checks but must start with handover cursor
+  zero. The booster's append-only Go catalog may already extend beyond the published
+  Actions catalog; importing the booster's numeric cursor could otherwise skip modules.
   A warm Actions cache continues to retain its own cursor while union-merging the newest
   check value per module.
 
@@ -103,8 +104,9 @@ lease exclusions to every source, including Go.
   supervisor state.
 - `tools/cache_handover.py`: enable Go handover and protect a cold Go catalog with a
   zero cursor.
-- `tools/booster.py` and `src/global_executables/booster.py`: understand Go's
-  `modules_file` catalog and published-prefix ownership/coverage.
+- `tools/booster.py` and `src/global_executables/booster.py`: restore the complete
+  sharded state, understand Go's `modules_file` catalog, and calculate
+  published-prefix ownership/coverage.
 - `internal/gocrawl/store.go`: perform behavior-preserving ordered bulk import for cold
   snapshots.
 - `deploy/booster/compose.yml`: add the optional `go` profile/service and independent
@@ -124,7 +126,7 @@ lease exclusions to every source, including Go.
 - `./tools/go_container.sh ./tools/go_pipeline.sh modern`: passed.
 - `./tools/go_container.sh ./tools/go_pipeline.sh check`: passed all normal and race
   tests, module verification, `govulncheck` (no vulnerabilities), and build.
-- Python 3.12 full suite: **501 passed, 50 skipped, 3 deselected**.
+- Python 3.12 full suite: **502 passed, 50 skipped, 3 deselected**.
 - Earlier focused booster/cache suite: **21 passed**; related Python suite:
   **110 passed**.
 - `bash -n tools/local_booster.sh tools/crawl_parallel.sh`: passed.
@@ -173,7 +175,14 @@ tools/local_booster.sh go run
   delta: **161 changed packages and 423 applied rows**. Snapshot generation advanced
   from 94 to **95**. The Go handover contains **424,776 entries**.
 - Before canonical Actions handover: published report `checked=426,035`.
-- After canonical Actions handover: **pending feature-branch validation run**.
+- After canonical Actions handover: **426,606**, an increase of **571** accepted checks.
+  Feature-branch workflow run
+  [46567052617](https://github.com/asopitech-labs/global-executables/actions/runs/46567052617)
+  succeeded at commit `546e19b635412ad4d0062bb99a1d51ece7da300f`. Its merge log recorded
+  `base_entries=426035`, `handover_entries=424776`,
+  `taken_from_handover=424534`, and `total=426606`; its bounded crawl processed one
+  additional package and published artifact-data commit
+  `faa546bc16d18b2327fe4059c5b97cc623f72372`.
 - `ge-go` is stopped (`Exited (130)`). No permanent Go booster is running.
 - `ge-booster-pypi` remained healthy, with restart count zero and its original start
   time `2026-11-28T15:25:42.529301591Z`.
