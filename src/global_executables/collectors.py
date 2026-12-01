@@ -3,6 +3,8 @@ from __future__ import annotations
 import json, re, tarfile, zipfile
 from pathlib import Path
 
+from .model import normalize_repository
+
 EXEC_DIRS = ("/bin/", "/sbin/", "/usr/bin/", "/usr/sbin/", "/usr/local/bin/", "/usr/local/sbin/")
 
 def record(command, ecosystem, package, version=None, repository=None, source="fixture", confidence="direct", alias_of=None, **attributes):
@@ -132,7 +134,7 @@ def npm_metadata(value, source="npm"):
             command = declared_command(raw)
             if not command: continue
             out.append(record(command,"npm",p["name"],latest_version,
-                              p.get("repository",{}).get("url") if isinstance(p.get("repository"),dict) else p.get("repository"),
+                              normalize_repository(p.get("repository")),
                               source, source_type="language_package", language="javascript", registry="npm",
                               latest_release_at=latest_release_at, latest_version=latest_version,
                               usage_metrics=usage if isinstance(usage, list) else None))

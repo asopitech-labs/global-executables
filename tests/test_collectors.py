@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import pytest
 from jsonschema import Draft202012Validator
 from global_executables.collectors import (conan_manifest_commands, crates_manifest, homebrew_metadata,
                                            npm_metadata, package_files, strip_cmake_comments, vcpkg_ports,
@@ -16,6 +17,22 @@ def test_language_collectors_use_declared_bins():
     assert (npm[0]["package"],npm[0]["command"])==("foo-tool","foocli")
     c=json.loads((ROOT/"crates.json").read_text())
     assert crates_manifest(c["manifest"],c["package"])[0]["command"]=="rcli"
+
+
+@pytest.mark.parametrize(("metadata", "expected"), [
+    ({"repository": [{"type": "git", "url": "git://github.com/CartoDB/cartodb-nodejs.git"}]},
+     "git://github.com/CartoDB/cartodb-nodejs.git"),
+    ({"repository": {"type": "git", "url": "https://example.test/tool.git"}},
+     "https://example.test/tool.git"),
+    ({"repository": "https://example.test/tool"}, "https://example.test/tool"),
+    ({"repository": []}, None),
+    ({"repository": [{"type": "git"}, {"url": ""}]}, None),
+    ({}, None),
+])
+def test_npm_repository_shapes_are_normalized(metadata, expected):
+    package = {"name": "tool", "version": "1.0", "bin": {"tool": "cli.js"}, **metadata}
+
+    assert npm_metadata(package)[0]["repository"] == expected
 def test_homebrew_bottle_inventory_and_alias():
     rows=homebrew_metadata(json.loads((ROOT/"homebrew.json").read_text()))
     assert {r["command"] for r in rows}=={"git","git-old"}

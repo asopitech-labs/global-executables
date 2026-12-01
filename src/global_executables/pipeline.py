@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Any, Iterable
 
 from .coverage import coverage_scope
-from .model import dumps, filename, installable_provider, provider_key, shard, valid_command
+from .model import (dumps, filename, installable_provider, normalize_repository, provider_key,
+                    shard, valid_command)
 
 
 @dataclass(frozen=True)
@@ -185,6 +186,7 @@ def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]]
         if isinstance(ecosystem, str):
             observed_by_ecosystem[ecosystem].add(command)
         provider = {k: raw.get(k) for k in ("ecosystem", "package", "version", "repository", "source", "confidence")}
+        provider["repository"] = normalize_repository(provider["repository"])
         for key in (
             "alias_of", "source_type", "package_system", "distribution_family", "distribution",
             "distribution_release", "language", "registry", "latest_release_at", "latest_version",
