@@ -54,6 +54,23 @@ def installable_provider(command: str, provider: dict[str, Any]) -> bool:
     return provider.get("ecosystem") != "go" or go_installable_command(command)
 
 
+def normalize_repository(value: Any) -> str | None:
+    """Reduce registry repository metadata to the published provider URI shape."""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        url = value.get("url")
+        return url if isinstance(url, str) and url else None
+    if isinstance(value, list):
+        for entry in value:
+            if not isinstance(entry, dict):
+                continue
+            url = normalize_repository(entry)
+            if url is not None:
+                return url
+    return None
+
+
 def shard(command: str) -> str:
     """Two normalized characters; unsafe/non-ASCII names use a stable hash shard."""
     folded = command.casefold()

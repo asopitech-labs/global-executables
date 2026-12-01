@@ -347,6 +347,23 @@ def test_bad_record_is_skipped_and_reported(tmp_path):
                                 "reason": "invalid executable name"},)
 
 
+def test_rebuild_normalizes_repository_metadata_from_stored_observations(tmp_path):
+    observations = tmp_path / "npm-registry.jsonl"
+    observations.write_text(json.dumps({
+        "command": "cartodb", "confidence": "direct", "ecosystem": "npm",
+        "language": "javascript", "latest_version": "0.5.1", "package": "cartodb",
+        "registry": "npm",
+        "repository": [{"type": "git", "url": "git://github.com/CartoDB/cartodb-nodejs.git"}],
+        "source": "https://registry.npmjs.org/cartodb/latest",
+        "source_type": "language_package", "version": "0.5.1",
+    }) + "\n")
+
+    rebuild(tmp_path, [observations], "2026-12-01")
+
+    provider = load_canonical(tmp_path)["cartodb"]["providers"][0]
+    assert provider["repository"] == "git://github.com/CartoDB/cartodb-nodejs.git"
+
+
 def test_refresh_report_counts_rejected_records(tmp_path):
     bad=tmp_path/"bad.jsonl"; bad.write_text('{"command":".","ecosystem":"shell","package":"sh","source":"fixture"}\n')
     report=tmp_path/"refresh.json"
