@@ -570,6 +570,19 @@ def test_cold_start_creates_the_source_directory_before_recording_the_supervisor
         harness.cleanup()
 
 
+def test_a_cold_start_directory_failure_does_not_acquire_a_lease(tmp_path):
+    harness = Native(tmp_path)
+    blocked = tmp_path / "blocked"
+    blocked.write_text("not a directory")
+    try:
+        supervisor = harness.run(BASE=str(blocked / "base"))
+        assert supervisor.wait(timeout=30) != 0
+        assert harness.lease_document()["leases"] == {}
+        assert harness.lines() == []
+    finally:
+        harness.cleanup()
+
+
 def test_native_term_stops_the_crawler_first_then_publishes_then_releases_the_lease(native):
     supervisor = native.run()
     assert native.wait_for(lambda: len(native.lines()) == 1), "crawler never started"
@@ -804,10 +817,12 @@ def test_go_owners_uses_the_published_prefix_of_the_local_transport_catalog(tmp_
                    check=True, env=GIT_ENV)
     module = "example.org/failing"
     announced = "example.org/announced"
+    feed_pending = {f"example.org/feed-{index}": {"version": "v1.0.0"} for index in range(1024)}
+    feed_pending[announced] = {"version": "v1.0.0"}
     save_state(publisher / "data/production/registry-state", {"version": 1, "sources": {"go": {
         "modules_file": "data/production/go-modules.txt", "catalog_size": 3,
         "failures": {module: "timeout", announced: "timeout"},
-        "retry_modules": [module, announced], "feed_pending": {announced: {"version": "v1.0.0"}},
+        "retry_modules": [module, announced], "feed_pending": feed_pending,
     }}})
     lease = booster.acquire(booster.empty_document(), "go-box", "0-255", datetime.now(timezone.utc))
     booster.write_document(publisher / "data/production/booster/go.json", lease)

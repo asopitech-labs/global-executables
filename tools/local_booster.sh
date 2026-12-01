@@ -295,6 +295,7 @@ case "${COMMAND}" in
     git -C "${ROOT_DIR}" ls-remote --exit-code origin artifact-data >/dev/null \
       || { echo "cannot reach origin/artifact-data with your git credentials" >&2; exit 1; }
     refuse_double_start
+    mkdir -p "${DIR}"
     say "leasing buckets ${BOOSTER_RANGES} of ${SOURCE} as ${BOOSTER_ID}"
     if lease acquire; then
       :
@@ -303,7 +304,6 @@ case "${COMMAND}" in
       lease_failure_text "${lease_status}" >&2
       exit 4
     fi
-    mkdir -p "${DIR}"
     echo "$$" > "${SUPERVISOR_PID}"
     finish() {
       trap - INT TERM EXIT

@@ -126,7 +126,7 @@ lease exclusions to every source, including Go.
 - `./tools/go_container.sh ./tools/go_pipeline.sh modern`: passed.
 - `./tools/go_container.sh ./tools/go_pipeline.sh check`: passed all normal and race
   tests, module verification, `govulncheck` (no vulnerabilities), and build.
-- Python 3.12 full suite: **502 passed, 50 skipped, 3 deselected**.
+- Python 3.12 full suite: **503 passed, 50 skipped, 3 deselected**.
 - Earlier focused booster/cache suite: **21 passed**; related Python suite:
   **110 passed**.
 - `bash -n tools/local_booster.sh tools/crawl_parallel.sh`: passed.
