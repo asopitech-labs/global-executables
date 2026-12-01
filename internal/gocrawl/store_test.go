@@ -55,6 +55,35 @@ func TestBoltStoreStripsURLCredentialsFromObservations(t *testing.T) {
 	}
 }
 
+func TestBoltStoreImportPreservesLastObservationForDuplicateKey(t *testing.T) {
+	store, err := OpenBoltStore(filepath.Join(t.TempDir(), "crawl.db"), StoreOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer store.Close()
+	firstRepository := "https://example.test/first"
+	lastRepository := "https://example.test/last"
+	if err := store.Import(t.Context(), ImportSnapshot{Observations: []Observation{
+		{Command: "tool", Ecosystem: "go", Package: "example.com/tool", Source: "tool.zip", Repository: &firstRepository},
+		{Command: "another", Ecosystem: "go", Package: "example.com/another", Source: "another.zip"},
+		{Command: "tool", Ecosystem: "go", Package: "example.com/tool", Source: "tool.zip", Repository: &lastRepository},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	snapshot, err := store.Snapshot(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(snapshot.Observations) != 2 {
+		t.Fatalf("observations=%d", len(snapshot.Observations))
+	}
+	for _, observation := range snapshot.Observations {
+		if observation.Package == "example.com/tool" && *observation.Repository != lastRepository {
+			t.Fatalf("repository=%q", *observation.Repository)
+		}
+	}
+}
+
 func TestBoltStoreCommitsCursorRetryAndObservationsAtomically(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "crawl.db")
 	store, err := OpenBoltStore(path, StoreOptions{FailureAttemptLimit: 3})

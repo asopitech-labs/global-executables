@@ -28,7 +28,7 @@ from global_executables.refresh_policy import (  # noqa: E402
 )
 
 
-HANDOVER_SOURCES = frozenset({"pypi"})
+HANDOVER_SOURCES = frozenset({"go", "pypi"})
 HANDOVER_INTERVAL_SECONDS = 24 * 60 * 60
 MAX_HANDOVER_BYTES = 40_000_000
 
@@ -153,7 +153,13 @@ def merge(
             merged[name] = value
             selected_from_handover[name] = True
 
-    write_cache(base, merged, base_cursor if base_found else handover_cursor)
+    # A Go booster refreshes index.golang.org itself, so its append-only catalogue may be
+    # ahead of the catalogue Actions restored from artifact-data. Checks are keyed by module
+    # name and can still be merged, but its numeric rotation cursor cannot be applied to a
+    # cold Actions cache whose catalogue may have a different length. A warm Actions cache
+    # always keeps its own cursor, as it does for every source.
+    cursor = base_cursor if base_found else (0 if source == "go" else handover_cursor)
+    write_cache(base, merged, cursor)
     written, _, _ = read_cache(base)
     summary = {
         "base_entries": len(base_checks) if base_found else 0,

@@ -548,7 +548,7 @@ def progress_summary(directory: Path, source: str, owners: dict[str, Any],
         if not isinstance(entry, dict):
             return result
         catalog_name = next(
-            (entry.get(key) for key in ("projects_file", "names_file", "packages_file")
+            (entry.get(key) for key in ("projects_file", "names_file", "packages_file", "modules_file")
              if isinstance(entry.get(key), str) and entry.get(key)),
             None,
         )

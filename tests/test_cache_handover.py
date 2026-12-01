@@ -20,6 +20,12 @@ from global_executables import refresh_policy  # noqa: E402
 from global_executables.refresh_policy import is_due, pack, read_cache, write_cache  # noqa: E402
 
 
+def test_pypi_and_go_are_the_only_handover_sources():
+    assert cache_handover.enabled("pypi")
+    assert cache_handover.enabled("go")
+    assert not cache_handover.enabled("rubygems")
+
+
 def test_merge_keeps_newest_check_base_on_ties_and_base_cursor(tmp_path, capsys):
     base = tmp_path / "base.cache.gz"
     handover = tmp_path / "handover.cache.gz"
@@ -60,6 +66,15 @@ def test_merge_uses_handover_cursor_only_for_a_cold_base(tmp_path):
 
     assert cache_handover.merge(base, handover, "pypi")
     assert read_cache(base) == ({"a": pack(12, 1, "1", "n")}, 73, True)
+
+
+def test_cold_go_merge_takes_name_keyed_checks_but_not_the_catalog_dependent_cursor(tmp_path):
+    base = tmp_path / "missing.cache.gz"
+    handover = tmp_path / "handover.cache.gz"
+    write_cache(handover, {"example.org/module": pack(12, 1, "1", "n")}, 73)
+
+    assert cache_handover.merge(base, handover, "go")
+    assert read_cache(base) == ({"example.org/module": pack(12, 1, "1", "n")}, 0, True)
 
 
 @pytest.mark.parametrize("kind", ["missing", "unreadable", "other-revision"])

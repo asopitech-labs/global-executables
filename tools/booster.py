@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from global_executables import booster  # noqa: E402
+from global_executables.registry_state import load_state  # noqa: E402
+from registry_state import restore as restore_registry_state  # noqa: E402
 
 
 def git(*args: str, cwd: Path = ROOT, check: bool = True) -> subprocess.CompletedProcess:
@@ -56,17 +58,34 @@ def read_remote_document(source: str, ref: str) -> dict:
 def owners_report(source: str, ref: str, directory: Path | None) -> dict:
     """``booster.failure_owners`` for the published state at ``ref``, the lease at ``ref``
     and, with ``directory``, the booster's own catalogue."""
-    shown = git("show", f"{ref}:data/production/registry-state/{source}/source.json", check=False)
-    entry = json.loads(shown.stdout) if shown.returncode == 0 else {}
+    with tempfile.TemporaryDirectory(prefix="ge-booster-state-") as temporary:
+        state = Path(temporary) / "registry-state"
+        layout = restore_registry_state(
+            ROOT, ref, Path("data/production/registry-state"), state,
+        )
+        entry = load_state(state).get("sources", {}).get(source, {}) if layout != "missing" else {}
     entry = entry if isinstance(entry, dict) else {}
-    projects = str(entry.get("projects_file") or entry.get("names_file") or entry.get("packages_file") or "")
-    listed = git("show", f"{ref}:{projects}", check=False) if projects else None
-    published_catalog = {line.split("\t", 1)[0].strip() for line in listed.stdout.splitlines()} if listed and listed.returncode == 0 else set()
-    published_catalog.discard("")
+    projects = str(entry.get("projects_file") or entry.get("names_file") or entry.get("packages_file")
+                   or entry.get("modules_file") or "")
     booster_catalog = None
+    local_names: list[str] | None = None
     if directory is not None and projects and (directory / projects).is_file():
         with (directory / projects).open(encoding="utf-8") as stream:
-            booster_catalog = {line.split("\t", 1)[0].strip() for line in stream if line.strip()}
+            local_names = [line.split("\t", 1)[0].strip() for line in stream if line.strip()]
+        booster_catalog = set(local_names)
+    if source == "go" and local_names is not None:
+        # Go publishes its large catalogue as transport shards, not as modules_file. The
+        # local file was seeded from that exact append-only prefix and may only have appended
+        # newer index entries, so catalog_size identifies the published prefix without
+        # unpacking 2M+ names on every heartbeat.
+        size = entry.get("catalog_size")
+        prefix = local_names[:size] if isinstance(size, int) and size >= 0 else local_names
+        published_catalog = set(prefix)
+    else:
+        listed = git("show", f"{ref}:{projects}", check=False) if projects else None
+        published_catalog = ({line.split("\t", 1)[0].strip() for line in listed.stdout.splitlines()}
+                             if listed and listed.returncode == 0 else set())
+        published_catalog.discard("")
     report = booster.failure_owners(entry, read_remote_document(source, ref), published_catalog, booster_catalog)
     report["published_catalog_size"] = len(published_catalog)
     if booster_catalog is not None:
@@ -164,7 +183,8 @@ def main() -> int:
             parser.error("coverage needs --dir")
         production = args.dir / "data/production"
         entry = load_state(production / "registry-state").get("sources", {}).get(args.source, {})
-        catalog_file = args.dir / str(entry.get("projects_file") or entry.get("names_file") or entry.get("packages_file") or "")
+        catalog_file = args.dir / str(entry.get("projects_file") or entry.get("names_file")
+                                      or entry.get("packages_file") or entry.get("modules_file") or "")
         catalog = [line.split("\t", 1)[0].rstrip("\n") for line in catalog_file.open(encoding="utf-8") if line.strip()]
         checks, cursor, _ = read_cache(production / "cache" / f"{args.source}.cache.gz")
         retries = next((value for key, value in entry.items() if key.startswith("retry_") and isinstance(value, list)), [])
