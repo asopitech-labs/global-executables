@@ -44,6 +44,48 @@ dictionary rebuild.
 | Advisory live monitor | Representative upstream protocol/package probes | Weekly | Smoke artifact only; never canonical data |
 | Fixture scenario | Bounded freshness scheduler and parser fixtures | Manual or test suite | Test report/state only |
 
+### Concurrent on-demand observations
+
+Issue #137 fixes the conflict rule for target-neutral `latest` observations. Git
+ancestry of producer commits is the only causal order. Merge order and
+`checked_at` do not choose a winner: a freshly fetched result may still describe
+stale registry truth because a mirror or CDN can lag. The merge and fold stages
+therefore remain mechanical and do not contact a registry.
+
+The normal state transition is:
+
+1. **resolved** — one causal maximum, or compatible maxima, support the claim;
+2. **unresolved-interim** — incompatible maxima preserve the last published
+   status and commands while the fold records an unresolved resolution;
+3. **resolved by dominating re-observation** — the scheduled collector observes
+   the package from an `artifact-data` base descended from the merged head that
+   contains every competing producer commit. The new event then dominates all
+   prior maxima on the next fold.
+
+The fold writes one deduplicated request per ecosystem/package under
+`data/production/on-demand/reobservation-requests/`. A request records the
+competing event IDs, their producer commits, the required `artifact-data` base,
+and its first-detected fold and time. The scheduled `git-intake-collector`
+consumes pending requests before ordinary intake and aged-claim work, creates an
+immutable `crawl/*` event, and leaves merging and folding to their offline
+stages. A still-conflicting fold reopens the same request without resetting its
+attempt count. Three attempts are allowed; after that the request is
+`exhausted`, the claim remains unresolved, and fold output reports the conflict
+as aged after **24 hours** (`unresolved_aged` and
+`oldest_unresolved_age_hours`).
+
+New resolution records use the final reason identifier
+`incompatible_concurrent_latest`. The fold still recognizes the former
+`incompatible_concurrent_latest_interim` value in stored claims and migrates
+it when that package is folded again; no reader depended on the old value.
+
+No negative claim is inferred from missing common evidence. If a current claim
+exists, the fold keeps its status, commands, event digest, and publication state
+and adds only the unresolved resolution. If no claim exists, the fold writes no
+claim and no projection rows; the conflict and request still remain visible.
+`rebuild_projection` consequently publishes only preserved active claims, while
+`reconcile_indexed` continues to reconcile only claims that actually exist.
+
 An unchanged crates.io dump queues no dictionary or Pages work. Feature pull requests
 run validation once; the push trigger is reserved for `main`. No scheduled workflow
 re-samples an installed OS, shell, or immutable fixture.

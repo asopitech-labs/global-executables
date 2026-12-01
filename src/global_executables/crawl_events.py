@@ -287,12 +287,27 @@ def produce_event(repository: str | Path, ecosystem: str, package: str, *,
                   version: str | None = None, target: dict[str, Any] | None = None,
                   candidate_ids: list[str] | None = None, producer_id: str = "crawl-producer",
                   remote: str = "origin", timeout: int = 30, discovery_engine: Any = None,
-                  clock: Callable[[], float] = time.time) -> dict[str, Any]:
+                  clock: Callable[[], float] = time.time,
+                  required_base: str | None = None,
+                  required_ancestors: list[str] | None = None) -> dict[str, Any]:
     """Reacquire a package and atomically create one never-overwritten crawl ref."""
     repository = Path(repository).resolve()
     try:
         base_sha = _remote_head(repository, remote, "artifact-data", timeout)
         _checked_git(repository, "fetch", "--no-tags", remote, base_sha, timeout=timeout)
+        required = [value for value in [required_base, *(required_ancestors or [])]
+                    if value]
+        for required_commit in required:
+            if not re.fullmatch(r"[0-9a-f]{40,64}", required_commit):
+                raise CrawlEventError("invalid required artifact-data ancestor")
+            if _git(repository, "cat-file", "-e", f"{required_commit}^{{commit}}",
+                    timeout=timeout).returncode:
+                raise RuntimeError("required conflict ancestor is unavailable locally")
+            contains = _git(repository, "merge-base", "--is-ancestor",
+                            required_commit, base_sha, timeout=timeout)
+            if contains.returncode:
+                raise RuntimeError(
+                    "artifact-data head does not descend from every required conflict ancestor")
         if discovery_engine is None:
             # The lazy import lets the merge-only module validate events without
             # importing registry/network acquisition paths.

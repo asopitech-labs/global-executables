@@ -7,7 +7,7 @@ import os
 import re
 import subprocess
 import tempfile
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -17,6 +17,12 @@ SOURCE = "on-demand"
 ROOT = Path("data/production/on-demand")
 PROJECTION = Path("data/production/intermediate/on-demand.jsonl")
 CRAWL_LEGACY = ROOT / "crawl-legacy-claims"
+REOBSERVATION_REQUESTS = ROOT / "reobservation-requests"
+REOBSERVATION_MAX_ATTEMPTS = 3
+UNRESOLVED_AGE_THRESHOLD_HOURS = 24
+CONFLICT_REASON = "incompatible_concurrent_latest"
+LEGACY_CONFLICT_REASON = "incompatible_concurrent_latest_interim"
+CONFLICT_REASONS = {CONFLICT_REASON, LEGACY_CONFLICT_REASON}
 
 
 class ObservationError(ValueError):
@@ -90,6 +96,10 @@ def _event_path(root: Path, digest: str) -> Path:
 
 def _claim_path(root: Path, identifier: str) -> Path:
     return root / ROOT / "claims" / f"{identifier[:32]}.json"
+
+
+def _reobservation_path(root: Path, identifier: str) -> Path:
+    return root / REOBSERVATION_REQUESTS / f"{identifier[:32]}.json"
 
 
 def _read(path: Path) -> dict[str, Any] | None:
@@ -289,6 +299,16 @@ def _claim_from_event(previous: dict[str, Any] | None,
     observation = event["observation"]
     identifier = claim_id(event["ecosystem"], event["package"])
     commands = event["commands"] if event["outcome"] == "verified_entry_point" else []
+    same_event = bool(previous and previous.get("event_digest") == event["event_id"])
+    publication = (
+        previous.get("publication")
+        if same_event and isinstance(previous.get("publication"), dict)
+        else {"status": "queued_for_refresh", "snapshot": None}
+    )
+    previous_digest = (
+        previous.get("previous_event_digest")
+        if same_event else previous.get("event_digest") if previous else None
+    )
     return {
         "layout_version": LAYOUT_VERSION,
         "claim_id": identifier,
@@ -300,21 +320,117 @@ def _claim_from_event(previous: dict[str, Any] | None,
         "commands": commands,
         "checked_at": event["checked_at"],
         "event_digest": event["event_id"],
-        "previous_event_digest": previous.get("event_digest") if previous else None,
-        "publication": {"status": "queued_for_refresh", "snapshot": None},
+        "previous_event_digest": previous_digest,
+        "publication": publication,
         "observation": observation,
         "crawl_event_ids": [event["event_id"]],
         "resolution": {"status": "resolved", "event_ids": [event["event_id"]]},
     }
 
 
-def fold_crawl_events(root: str | Path) -> dict[str, int]:
+def _commit_time(root: Path, commit: str) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(root), "show", "-s", "--format=%cI", commit],
+        text=True, capture_output=True,
+    )
+    if result.returncode or not result.stdout.strip():
+        raise RuntimeError("cannot determine the conflict fold time")
+    return result.stdout.strip()
+
+
+def _is_fabricated_conflict_claim(claim: dict[str, Any] | None) -> bool:
+    if not claim:
+        return False
+    resolution = claim.get("resolution")
+    return bool(
+        claim.get("status") == "withdrawn"
+        and claim.get("commands") == []
+        and claim.get("observation") == {}
+        and str(claim.get("event_digest", "")).startswith("unresolved:")
+        and isinstance(resolution, dict)
+        and resolution.get("reason") in CONFLICT_REASONS
+    )
+
+
+def _conflict_request(root: Path, identifier: str, ecosystem: str, package: str,
+                      maxima: list[dict[str, Any]], artifact_head: str,
+                      merged_event_ids: set[str]) -> dict[str, Any]:
+    path = _reobservation_path(root, identifier)
+    previous = _read(path)
+    event_ids = sorted(event["event_id"] for event in maxima)
+    producer_commits = sorted(event["_commit"] for event in maxima)
+    same_conflict = bool(
+        previous
+        and previous.get("competing_event_ids") == event_ids
+        and previous.get("required_producer_commits") == producer_commits
+    )
+    if same_conflict:
+        attempts = min(int(previous.get("attempts", 0)), REOBSERVATION_MAX_ATTEMPTS)
+        status = previous.get("status")
+        if attempts >= REOBSERVATION_MAX_ATTEMPTS:
+            status = "exhausted"
+        elif (status == "awaiting_merge"
+              and previous.get("last_event_id") in merged_event_ids):
+            status = "pending"
+        elif status not in {"pending", "retryable", "awaiting_merge"}:
+            status = "pending"
+        request = dict(previous)
+        request.update({"status": status, "attempts": attempts})
+    else:
+        request = {
+            "schema_version": 1,
+            "request_id": identifier,
+            "ecosystem": ecosystem,
+            "package": package,
+            "normalized_package": _normalized_package(ecosystem, package),
+            "competing_event_ids": event_ids,
+            "required_producer_commits": producer_commits,
+            "required_base": artifact_head,
+            "first_detected_fold": artifact_head,
+            "first_detected_at": _commit_time(root, artifact_head),
+            "attempts": 0,
+            "max_attempts": REOBSERVATION_MAX_ATTEMPTS,
+            "status": "pending",
+            "last_attempt_at": None,
+            "last_event_id": None,
+            "last_error": None,
+            "next_attempt": None,
+        }
+    _atomic_json(path, request)
+    return request
+
+
+def _resolve_request(root: Path, identifier: str, artifact_head: str,
+                     event_ids: list[str]) -> None:
+    path = _reobservation_path(root, identifier)
+    request = _read(path)
+    if not request or request.get("status") == "resolved":
+        return
+    request.update({
+        "status": "resolved",
+        "resolved_at_fold": artifact_head,
+        "resolution_event_ids": sorted(event_ids),
+        "next_attempt": None,
+        "last_error": None,
+    })
+    _atomic_json(path, request)
+
+
+def _age_hours(first_detected_at: str, now: datetime) -> int:
+    detected = datetime.fromisoformat(first_detected_at.replace("Z", "+00:00"))
+    if detected.tzinfo is None:
+        detected = detected.replace(tzinfo=timezone.utc)
+    return max(0, int((now - detected).total_seconds() // 3600))
+
+
+def fold_crawl_events(root: str | Path, *, now: datetime | None = None) -> dict[str, int]:
     """Fold only merged crawl events, preserving legacy claims as migration seeds.
 
     Causality comes from producer-commit ancestry, never merge order or client
-    timestamps. The concurrent-latest rule is deliberately conservative and
-    interim pending review: incompatible maximal observations retain the last
-    common unambiguous state and mark the claim unresolved.
+    timestamps. Issue #137 made the conservative concurrent-latest rule final:
+    incompatible maximal observations retain the last common unambiguous state,
+    mark the claim unresolved, and request a causally dominating re-observation.
+    The fold is mechanical and offline; a collector performs that request later.
     """
     from .crawl_events import EVENT_ROOT, validate_event
 
@@ -323,24 +439,37 @@ def fold_crawl_events(root: str | Path) -> dict[str, int]:
                                  text=True, capture_output=True)
     artifact_head = head_result.stdout.strip() if head_result.returncode == 0 else ""
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    merged_event_ids: set[str] = set()
     for path in sorted((root / EVENT_ROOT).glob("*.json")):
         event = validate_event(json.loads(path.read_text(encoding="utf-8")))
-        if event["selector"] != "latest" or event["target"] or not _authoritative(event):
-            continue
         commit = _event_commit(root, path)
         if not artifact_head or not commit or not _merged_producer_commit(
                 root, commit, artifact_head):
             # A valid-looking file is not crawl history until its producer
             # commit is reachable from the artifact-data checkout being folded.
             continue
+        merged_event_ids.add(event["event_id"])
+        if event["selector"] != "latest" or event["target"] or not _authoritative(event):
+            continue
         event = {**event, "_commit": commit}
         grouped.setdefault((event["ecosystem"], event["package"]), []).append(event)
 
-    counts = {"active": 0, "withdrawn": 0, "unresolved": 0, "legacy_preserved": 0}
+    projection_path = root / PROJECTION
+    projection_before = projection_path.read_bytes() if projection_path.is_file() else None
+    current_time = now or datetime.now(timezone.utc)
+    counts = {
+        "active": 0, "withdrawn": 0, "unresolved": 0, "legacy_preserved": 0,
+        "reobservation_pending": 0, "reobservation_exhausted": 0,
+        "unresolved_aged": 0, "oldest_unresolved_age_hours": 0,
+        "projection_changed": 0,
+    }
     for (ecosystem, package), events in sorted(grouped.items()):
         identifier = claim_id(ecosystem, package)
         current_path = _claim_path(root, identifier)
         current = _read(current_path)
+        if _is_fabricated_conflict_claim(current):
+            current_path.unlink(missing_ok=True)
+            current = None
         legacy_path = root / CRAWL_LEGACY / f"{identifier[:32]}.json"
         legacy = _read(legacy_path)
         if legacy is None and current and not current.get("crawl_event_ids"):
@@ -354,6 +483,7 @@ def fold_crawl_events(root: str | Path) -> dict[str, int]:
             claim = _claim_from_event(current, selected)
             claim["crawl_event_ids"] = sorted(event["event_id"] for event in maxima)
             claim["resolution"]["event_ids"] = claim["crawl_event_ids"]
+            _resolve_request(root, identifier, artifact_head, claim["crawl_event_ids"])
         else:
             common = [
                 event for event in events
@@ -365,33 +495,41 @@ def fold_crawl_events(root: str | Path) -> dict[str, int]:
                 claim = _claim_from_event(
                     current, min(common_maxima, key=lambda event: event["event_id"]))
             else:
-                claim = dict(legacy) if legacy else {
-                    "layout_version": LAYOUT_VERSION, "claim_id": identifier,
-                    "ecosystem": ecosystem, "package": package,
-                    "normalized_package": _normalized_package(ecosystem, package),
-                    "status": "withdrawn", "release_version": None, "commands": [],
-                    "checked_at": min(event["checked_at"] for event in maxima),
-                    "event_digest": "unresolved:" + hashlib.sha256(
-                        _canonical(sorted(event["event_id"] for event in maxima))).hexdigest(),
-                    "previous_event_digest": None,
-                    "publication": {"status": "queued_for_refresh", "snapshot": None},
-                    "observation": {},
+                claim = dict(current) if current else None
+            request = _conflict_request(
+                root, identifier, ecosystem, package, maxima, artifact_head,
+                merged_event_ids)
+            age = _age_hours(request["first_detected_at"], current_time)
+            counts["oldest_unresolved_age_hours"] = max(
+                counts["oldest_unresolved_age_hours"], age)
+            counts["unresolved_aged"] += int(age >= UNRESOLVED_AGE_THRESHOLD_HOURS)
+            counts[
+                "reobservation_exhausted"
+                if request["status"] == "exhausted" else "reobservation_pending"
+            ] += 1
+            if claim:
+                claim["resolution"] = {
+                    "status": "unresolved",
+                    "reason": CONFLICT_REASON,
+                    "event_ids": request["competing_event_ids"],
+                    "reobservation_request_id": request["request_id"],
+                    "first_detected_fold": request["first_detected_fold"],
+                    "first_detected_at": request["first_detected_at"],
+                    "age_threshold_hours": UNRESOLVED_AGE_THRESHOLD_HOURS,
                 }
-            claim["resolution"] = {
-                "status": "unresolved",
-                "reason": "incompatible_concurrent_latest_interim",
-                "event_ids": sorted(event["event_id"] for event in maxima),
-            }
-            claim["crawl_event_ids"] = sorted(event["event_id"] for event in maxima)
+                claim["crawl_event_ids"] = request["competing_event_ids"]
             counts["unresolved"] += 1
-        _atomic_json(current_path, claim)
-        counts[claim["status"]] += 1
+        if claim:
+            _atomic_json(current_path, claim)
+            counts[claim["status"]] += 1
 
     for path in _claim_paths(root):
         claim = _read(path)
         if claim and (claim["ecosystem"], claim["package"]) not in grouped:
             counts["legacy_preserved"] += 1
     rebuild_projection(root)
+    counts["projection_changed"] = int(
+        projection_before != projection_path.read_bytes())
     return counts
 
 

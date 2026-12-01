@@ -102,6 +102,26 @@ def test_readback_mismatch_is_failed(repo, monkeypatch):
     assert len(git(remote, "for-each-ref", "--format=%(refname)", "refs/heads/crawl").splitlines()) == 1
 
 
+def test_required_base_is_checked_before_registry_observation(repo):
+    checkout, _remote = repo
+    tree = git(checkout, "rev-parse", "HEAD^{tree}")
+    outside = subprocess.run(
+        ["git", "-C", str(checkout), "commit-tree", tree, "-m", "outside base"],
+        text=True, capture_output=True, check=True,
+    ).stdout.strip()
+    git(checkout, "push", "-q", "origin", f"{outside}:refs/heads/outside-base")
+    engine = Engine()
+
+    result = crawl_events.produce_event(
+        checkout, "npm", "sample", discovery_engine=engine,
+        required_base=outside, clock=lambda: 1_796_000_000,
+    )
+
+    assert result["status"] == "failed"
+    assert "does not descend" in result["reason"]
+    assert engine.calls == []
+
+
 def test_candidate_identity_excludes_check_time_and_commands():
     first = crawl_events.candidate_from_result(observation())
     changed = observation("2026-11-30T00:01:00Z")

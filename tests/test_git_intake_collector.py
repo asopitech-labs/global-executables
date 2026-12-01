@@ -9,7 +9,11 @@ from pathlib import Path
 
 from global_executables.git_intake import reserve_observation
 from global_executables.git_intake_collector import run
-from global_executables.on_demand import persist_observation
+from global_executables.on_demand import (
+    REOBSERVATION_REQUESTS,
+    claim_id,
+    persist_observation,
+)
 
 
 def git(root: Path, *args: str) -> str:
@@ -64,6 +68,39 @@ class Discovery:
         return dict(self.result)
 
 
+def seed_reobservation_request(runner: Path) -> tuple[Path, dict]:
+    required_base = git(runner, "rev-parse", "HEAD")
+    identifier = claim_id("npm", "sample-package")
+    request = {
+        "schema_version": 1,
+        "request_id": identifier,
+        "ecosystem": "npm",
+        "package": "sample-package",
+        "normalized_package": "sample-package",
+        "competing_event_ids": ["a" * 64, "b" * 64],
+        "required_producer_commits": [required_base],
+        "required_base": required_base,
+        "first_detected_fold": required_base,
+        "first_detected_at": "2026-12-01T00:00:00+00:00",
+        "attempts": 0,
+        "max_attempts": 3,
+        "status": "pending",
+        "last_attempt_at": None,
+        "last_event_id": None,
+        "last_error": None,
+        "next_attempt": None,
+    }
+    path = runner / REOBSERVATION_REQUESTS / f"{identifier[:32]}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(request) + "\n")
+    git(runner, "add", str(path.relative_to(runner)))
+    git(runner, "-c", "user.name=Fixture", "-c", "user.email=fixture@example.test",
+        "commit", "-m", "Seed conflict re-observation request")
+    git(runner, "push", "origin", "HEAD:artifact-data")
+    request["required_base"] = git(runner, "rev-parse", "HEAD^")
+    return path, request
+
+
 def test_verified_intake_is_merged_and_marks_refresh_pending(tmp_path):
     remote, runner = repository(tmp_path)
     selected = observation()
@@ -73,6 +110,8 @@ def test_verified_intake_is_merged_and_marks_refresh_pending(tmp_path):
     engine = Discovery(selected)
     result = run(runner, sweep_limit=0, discovery_engine=engine)
     assert result == {"accepted": 1, "rejected": 0, "retryable": 0,
+                      "reobserved": 0, "reobservation_retryable": 0,
+                      "reobservation_exhausted": 0,
                       "needs_refresh": True}
     assert engine.calls == [("npm", "sample-package", None, None, {}, True)]
     accepted = json.loads(git(runner, "show", "origin/artifact-data:data/production/on-demand/intake-ledger/"
@@ -83,6 +122,71 @@ def test_verified_intake_is_merged_and_marks_refresh_pending(tmp_path):
     assert git(runner, "ls-remote", "--heads", "origin", reserved["branch"]) == ""
     parent_line = git(runner, "rev-list", "--parents", "-n", "1", "origin/artifact-data")
     assert len(parent_line.split()) == 3, "accepted proposal must be a merge parent"
+
+
+def test_conflict_request_produces_event_from_required_descendant_base(tmp_path):
+    _remote, runner = repository(tmp_path)
+    _path, request = seed_reobservation_request(runner)
+    engine = Discovery(observation(checked_at="2026-12-01T01:00:00Z"))
+
+    result = run(runner, limit=1, sweep_limit=0, reobservation_limit=1,
+                 discovery_engine=engine)
+
+    assert result["reobserved"] == 1
+    identifier = request["request_id"]
+    stored = json.loads(git(
+        runner, "show",
+        f"origin/artifact-data:{REOBSERVATION_REQUESTS}/{identifier[:32]}.json"))
+    assert stored["status"] == "awaiting_merge"
+    assert stored["attempts"] == 1
+    event_id = stored["last_event_id"]
+    git(runner, "fetch", "origin", f"refs/heads/crawl/{event_id}")
+    event = json.loads(git(
+        runner, "show", f"FETCH_HEAD:data/production/on-demand/crawl-events/{event_id}.json"))
+    ancestry = subprocess.run(
+        ["git", "-C", str(runner), "merge-base", "--is-ancestor",
+         request["required_base"], event["artifact_base"]],
+        capture_output=True, text=True,
+    )
+    assert ancestry.returncode == 0
+    assert engine.calls == [
+        ("npm", "sample-package", None, None, {}, True),
+    ]
+
+
+def test_conflict_request_failures_stop_at_retry_bound(tmp_path):
+    _remote, runner = repository(tmp_path)
+    path, request = seed_reobservation_request(runner)
+
+    class FailingDiscovery(Discovery):
+        def discover(self, *args, **kwargs):
+            self.calls.append((args, kwargs))
+            raise RuntimeError("registry unavailable")
+
+    engine = FailingDiscovery(observation())
+    for attempt in range(1, 4):
+        result = run(runner, limit=1, sweep_limit=0, reobservation_limit=1,
+                     discovery_engine=engine)
+        expected = "reobservation_exhausted" if attempt == 3 else "reobservation_retryable"
+        assert result[expected] == 1
+        git(runner, "fetch", "origin", "artifact-data")
+        git(runner, "reset", "--hard", "origin/artifact-data")
+        stored = json.loads(path.read_text())
+        assert stored["attempts"] == attempt
+        if attempt < 3:
+            stored.update({"status": "pending", "next_attempt": None})
+            path.write_text(json.dumps(stored) + "\n")
+            git(runner, "add", str(path.relative_to(runner)))
+            git(runner, "-c", "user.name=Fixture", "-c",
+                "user.email=fixture@example.test", "commit", "-m", "Retry conflict request")
+            git(runner, "push", "origin", "HEAD:artifact-data")
+
+    final = json.loads(git(
+        runner, "show",
+        f"origin/artifact-data:{REOBSERVATION_REQUESTS}/{request['request_id'][:32]}.json"))
+    assert final["status"] == "exhausted"
+    assert final["attempts"] == 3
+    assert len(engine.calls) == 3
 
 
 def test_changed_public_artifact_rejects_without_projecting_provider(tmp_path):
@@ -214,7 +318,9 @@ def test_moving_latest_retains_verified_previous_release_as_history(tmp_path):
 
     engine = AdvancedRegistry(observation())
     result = run(runner, discovery_engine=engine)
-    assert result == {"accepted": 1, "rejected": 0, "retryable": 0, "needs_refresh": False}
+    assert result == {"accepted": 1, "rejected": 0, "retryable": 0,
+                      "reobserved": 0, "reobservation_retryable": 0,
+                      "reobservation_exhausted": 0, "needs_refresh": False}
     assert [call[2] for call in engine.calls] == [None, "1.0"]
     ledger = json.loads(git(runner, "show", "origin/artifact-data:data/production/on-demand/intake-ledger/"
                             + reserved["reservation_id"] + ".json"))
