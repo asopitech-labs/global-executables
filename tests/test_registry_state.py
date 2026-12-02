@@ -317,6 +317,87 @@ def test_cli_copy_merge_get_and_summary(tmp_path):
     assert cli("exists", "--state", str(tmp_path / "absent"), check=False).returncode == 1
 
 
+def test_cli_reconciles_booster_checks_against_the_canonical_catalog_snapshot(tmp_path):
+    from global_executables.refresh_policy import pack, write_cache
+
+    state = tmp_path / "registry-state"
+    save_state(state, {"version": 1, "sources": {"go": {
+        "modules_file": "data/production/go-modules.txt",
+        "catalog_since": "2026-09-28T11:03:26Z",
+        "catalog_size": 4,
+        "cursor": 3,
+        "catalog_complete": False,
+        "snapshot_generation": 4,
+        "unavailable": {
+            "gone": "HTTP 404: Not Found",
+            "ambiguous": "gave up after 3 attempts: bad archive",
+        },
+        "failures": {"retrying": "context deadline exceeded"},
+        "retry_modules": ["retrying"],
+    }}})
+    catalog = tmp_path / "go-modules.txt"
+    catalog.write_text("checked\ngone\nambiguous\nretrying\n")
+    cache = tmp_path / "go.cache.gz"
+    write_cache(cache, {
+        "checked": pack(20, 1, "v1", "c"),
+        "ambiguous": pack(20, 1, "v1", "n"),
+        "retrying": pack(20, 1, "v1", "c"),
+        # The booster has a later append-only snapshot. Its name-keyed check is safe
+        # to hand over, but it is outside the canonical catalogue and must not alter
+        # canonical cursor/size/accounting until that catalogue itself is published.
+        "booster-new-snapshot-only": pack(20, 1, "v1", "n"),
+    }, 99)
+    report = tmp_path / "registry-artifact-crawl.json"
+
+    completed = cli(
+        "reconcile-catalog", "--state", str(state), "--source", "go",
+        "--catalog", str(catalog), "--cache", str(cache), "--report", str(report),
+        check=False,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    entry = load_state(state)["sources"]["go"]
+    assert (entry["cursor"], entry["catalog_size"], entry["catalog_since"]) == (
+        3, 4, "2026-09-28T11:03:26Z",
+    )
+    assert entry["catalog_discovered"] == 4
+    assert entry["catalog_dead"] == 1
+    assert entry["catalog_live"] == 3
+    assert entry["catalog_checked"] == 1
+    assert entry["catalog_resolved"] == 2
+    assert entry["catalog_unresolved"] == 2
+    assert entry["catalog_fulfillment_complete"] is False
+    source_report = json.loads(report.read_text())["sources"]["go"]
+    assert source_report["checked"] == 1
+    assert source_report["catalog_discovered"] == source_report["catalog_size"] == 4
+    assert source_report["catalog_dead"] == 1
+    assert source_report["catalog_live"] == 3
+    assert source_report["outcomes"] == {"has_commands": 1, "no_commands": 0}
+
+
+def test_cli_reconcile_catalog_fails_closed_on_a_mismatched_canonical_catalog(tmp_path):
+    from global_executables.refresh_policy import write_cache
+
+    state = tmp_path / "registry-state"
+    save_state(state, {"version": 1, "sources": {"go": {
+        "catalog_size": 2, "cursor": 2, "unavailable": {},
+    }}})
+    catalog = tmp_path / "go-modules.txt"
+    catalog.write_text("only-one\n")
+    cache = tmp_path / "go.cache.gz"
+    write_cache(cache, {}, 0)
+
+    completed = cli(
+        "reconcile-catalog", "--state", str(state), "--source", "go",
+        "--catalog", str(catalog), "--cache", str(cache),
+        "--report", str(tmp_path / "report.json"), check=False,
+    )
+
+    assert completed.returncode != 0
+    assert "catalog declares 2 entries but contains 1" in completed.stderr
+    assert "catalog_discovered" not in load_state(state)["sources"]["go"]
+
+
 def test_publication_migrates_the_branch_in_its_normal_commit(tmp_path):
     """Run crawl_parallel.sh publish against a local origin holding the legacy file."""
     origin = tmp_path / "origin.git"

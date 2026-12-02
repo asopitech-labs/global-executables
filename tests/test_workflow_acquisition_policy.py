@@ -121,6 +121,47 @@ def test_ci_periodically_refreshes_every_completed_registry_in_parallel():
     )
 
 
+def test_lease_held_go_reconciles_and_publishes_without_running_a_crawler():
+    steps = yaml.safe_load(workflow("registry-refresh.yml"))["jobs"]["refresh"]["steps"]
+    named = {step.get("name", ""): step for step in steps}
+    restore = named["Restore the completed source checkpoint"]
+    reconcile = named["Reconcile lease-held booster observations"]
+    ownership = named["Find the buckets a local booster owns"]
+    crawl = named["Refresh one transactional batch"]
+    publish = named["Publish refresh progress and update derived data"]
+
+    assert 'echo "crawl_eligible=false" >> "$GITHUB_OUTPUT"' in restore["run"]
+    assert 'echo "publish_eligible=true" >> "$GITHUB_OUTPUT"' in restore["run"]
+    assert restore["run"].index('[ "${SOURCE}" = go ]') < restore["run"].index(".cursor >= .catalog_size")
+    assert reconcile["if"] == (
+        "steps.restore.outputs.publish_eligible == 'true' && "
+        "(steps.booster.outputs.crawl_eligible != 'true' || "
+        "steps.crawl.outputs.lease_held == 'true')"
+    )
+    assert "tools/registry_state.py reconcile-catalog" in reconcile["run"]
+    assert publish["if"] == (
+        "steps.restore.outputs.publish_eligible == 'true' && steps.ledger.outputs.mode != 'ledger'"
+    )
+    for name in (
+        "Run one opted-in ledger work unit",
+        "Refresh one transactional batch",
+        "Refresh one NuGet batch",
+    ):
+        assert "steps.booster.outputs.crawl_eligible == 'true'" in named[name]["if"]
+        assert "publish_eligible" not in named[name]["if"]
+    assert 'if [ "${SOURCE}" = go ] && [ -n "${exclude}" ]' in ownership["run"]
+    assert "exclusions --source go --ref origin/artifact-data || echo held" in ownership["run"]
+    assert "exclusions --source go --ref origin/artifact-data || echo held" in crawl["run"]
+    assert ownership["run"].index("git fetch --quiet --depth=1 origin artifact-data") < ownership["run"].index("exclusions --source go")
+    assert crawl["run"].index("git fetch --quiet --depth=1 origin artifact-data") < crawl["run"].index("exclusions --source go")
+    assert crawl["run"].index("docker build") < crawl["run"].index("exclusions --source go")
+    assert crawl["run"].index("exclusions --source go") < crawl["run"].index("docker run")
+    assert 'echo "lease_held=true" >> "$GITHUB_OUTPUT"' in crawl["run"]
+    assert 'echo "crawl_eligible=false" >> "$GITHUB_OUTPUT"' in ownership["run"]
+    assert "DELTA_SOURCES='pypi go'" in restore["run"]
+    assert "DELTA_SOURCES='pypi go'" in publish["run"]
+
+
 def test_registry_refresh_merges_the_booster_handover_after_cache_restore():
     steps = yaml.safe_load(workflow("registry-refresh.yml"))["jobs"]["refresh"]["steps"]
     names = [step.get("name", "") for step in steps]
@@ -131,7 +172,7 @@ def test_registry_refresh_merges_the_booster_handover_after_cache_restore():
 
     assert restore < merge < ownership
     assert step["continue-on-error"] is True
-    assert step["if"] == "steps.restore.outputs.eligible == 'true'"
+    assert step["if"] == "steps.restore.outputs.publish_eligible == 'true'"
     assert "tools/cache_handover.py enabled" in step["run"]
     assert "tools/cache_handover.py merge" in step["run"]
     assert "origin/artifact-data" in step["run"]
@@ -174,7 +215,7 @@ def test_pypi_catalog_refresh_runs_before_eligibility_and_uses_contact():
     )[0]
 
     assert "tools/pypi_catalog.py" in restore
-    assert restore.index("tools/pypi_catalog.py") < restore.index("eligible=true")
+    assert restore.index("tools/pypi_catalog.py") < restore.index("crawl_eligible=true")
     assert 'REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}' in refresh
     assert 'elif [ "${SOURCE}" = pypi ]; then' in restore
     assert "PyPI catalog work is always eligible" in restore

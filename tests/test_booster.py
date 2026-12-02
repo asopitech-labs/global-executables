@@ -210,6 +210,7 @@ class Origin:
         shutil.copy2(rows, directory / ".base/rows.jsonl")
         environment = {**GIT_ENV, "BASE": str(base), "SOURCES": source_name, "OBSERVATION_SOURCES": " ",
                        "DELTA_SOURCES": source_name, "CONTAINER_RUNTIME": "docker", "BOOSTER": "1" if booster_mode else "0", "PUBLISH_MAX_ATTEMPTS": "6",
+                       "BOOSTER_ID": f"{name}-owner", "BOOSTER_RANGES": "0-255",
                        "PUBLISH_LOCK": str(self.root / f"{name}.lock")}
         return directory, environment
 
@@ -220,6 +221,20 @@ class Origin:
     def head(self):
         return subprocess.run(["git", "rev-parse", "artifact-data"], cwd=self.bare, env=GIT_ENV,
                               capture_output=True, text=True).stdout.strip()
+
+    def acquire(self, source, lease_id, ranges="0-255"):
+        return subprocess.run(
+            [sys.executable, "tools/booster.py", "acquire", "--source", source,
+             "--id", lease_id, "--ranges", ranges],
+            cwd=self.work, env=GIT_ENV, capture_output=True, text=True,
+        )
+
+    def release(self, source, lease_id):
+        return subprocess.run(
+            [sys.executable, "tools/booster.py", "release", "--source", source,
+             "--id", lease_id],
+            cwd=self.work, env=GIT_ENV, capture_output=True, text=True,
+        )
 
     def published(self, tmp):
         clone = tmp / "clone"
@@ -275,6 +290,126 @@ def test_two_concurrent_publishers_merge_without_losing_either_and_republishing_
     for env in (booster_env, actions_env):
         output = origin.publish(env)
         assert output.returncode == 0 and "nothing to publish" in output.stdout, output.stdout + output.stderr
+    assert origin.head() == head
+
+
+def test_lease_held_actions_publish_cannot_roll_back_a_go_booster_advance(tmp_path):
+    origin = Origin(tmp_path)
+    base = source(
+        modules_file="data/production/go-modules.txt",
+        cursor=20,
+        catalog_size=20,
+        catalog_since="2026-09-28T00:00:00Z",
+    )
+    baseline_rows = [row("module-00", "1")]
+    actions, actions_env = origin.writer(
+        "go-actions-seed", booster_mode=False, base_state=base,
+        base_rows=[], source_name="go",
+    )
+    catalog = actions / "data/production/go-modules.txt"
+    catalog.parent.mkdir(parents=True, exist_ok=True)
+    catalog.write_text("".join(f"module-{index:02d}\n" for index in range(20)))
+    (actions / "data/production/intermediate/go.jsonl").write_text(baseline_rows[0] + "\n")
+    assert origin.publish(actions_env).returncode == 0
+
+    # Actions seeds the old snapshot. Before it can publish its reconciliation, the
+    # lease holder advances both the checkpoint and the existing Go catalog transport.
+    stale_actions, stale_env = origin.writer(
+        "go-actions-stale", booster_mode=False, base_state=base,
+        base_rows=baseline_rows, source_name="go",
+    )
+    stale_catalog = stale_actions / "data/production/go-modules.txt"
+    stale_catalog.parent.mkdir(parents=True, exist_ok=True)
+    stale_catalog.write_text(catalog.read_text())
+    booster_state = {
+        **base,
+        "cursor": 25,
+        "catalog_size": 25,
+        "catalog_since": "2026-10-08T00:00:00Z",
+        "snapshot_generation": 2748,
+        "catalog_complete": True,
+        "catalog_discovered": 25,
+        "catalog_dead": 5,
+        "catalog_live": 20,
+        "catalog_checked": 10,
+        "catalog_resolved": 15,
+        "catalog_unresolved": 10,
+        "fulfillment": .5,
+        "catalog_fulfillment_complete": False,
+    }
+    local, booster_env = origin.writer(
+        "go-booster-advance", booster_mode=True, base_state=base,
+        base_rows=baseline_rows, source_name="go",
+    )
+    acquired = origin.acquire("go", booster_env["BOOSTER_ID"])
+    assert acquired.returncode == 0, acquired.stderr
+    save_state(local / "data/production/registry-state", {
+        "version": 1, "sources": {"go": booster_state},
+    })
+    booster_catalog = local / "data/production/go-modules.txt"
+    booster_catalog.parent.mkdir(parents=True, exist_ok=True)
+    # The crawler appends two more names after exporting the state snapshot. Publication
+    # must freeze the declared 25-name prefix, not pair a 27-name catalog with that state.
+    booster_catalog.write_text("".join(f"module-{index:02d}\n" for index in range(27)))
+    (local / "data/production/intermediate/go.jsonl").write_text(
+        baseline_rows[0] + "\n" + row("module-24", "1") + "\n"
+    )
+
+    advanced = origin.publish(booster_env)
+    assert advanced.returncode == 0, advanced.stdout + advanced.stderr
+    stale = origin.publish(stale_env)
+    assert stale.returncode == 0, stale.stdout + stale.stderr
+
+    clone = tmp_path / "go-race-clone"
+    subprocess.run(
+        ["git", "clone", "-q", "-b", "artifact-data", f"file://{origin.bare}", str(clone)],
+        check=True, env=GIT_ENV,
+    )
+    published = load_state(clone / "data/production/registry-state")["sources"]["go"]
+    assert (published["cursor"], published["catalog_size"], published["catalog_since"]) == (
+        25, 25, "2026-10-08T00:00:00Z",
+    )
+    unpacked_catalog = tmp_path / "published-go-modules.txt"
+    subprocess.run(
+        [sys.executable, "tools/transport_shards.py", "unpack",
+         "--input-dir", str(clone / "data/production/transport/go-modules"),
+         "--output", str(unpacked_catalog)],
+        cwd=origin.work, check=True,
+    )
+    assert len(unpacked_catalog.read_text().splitlines()) == 25
+    unpacked_rows = tmp_path / "published-go-rows.jsonl"
+    subprocess.run(
+        [sys.executable, "tools/transport_shards.py", "unpack",
+         "--input-dir", str(clone / "data/production/transport/go-observations"),
+         "--output", str(unpacked_rows)],
+        cwd=origin.work, check=True,
+    )
+    assert "module-24" in unpacked_rows.read_text()
+
+
+def test_go_booster_cannot_publish_catalog_after_releasing_its_lease(tmp_path):
+    origin = Origin(tmp_path)
+    state = source(
+        modules_file="data/production/go-modules.txt", cursor=1, catalog_size=1,
+        catalog_since="2026-10-08T00:00:00Z",
+    )
+    local, environment = origin.writer(
+        "go-released", booster_mode=True, base_state=state,
+        base_rows=[], source_name="go",
+    )
+    catalog = local / "data/production/go-modules.txt"
+    catalog.parent.mkdir(parents=True, exist_ok=True)
+    catalog.write_text("example.org/module\n")
+    acquired = origin.acquire("go", environment["BOOSTER_ID"])
+    assert acquired.returncode == 0, acquired.stderr
+    released = origin.release("go", environment["BOOSTER_ID"])
+    assert released.returncode == 0, released.stderr
+    head = origin.head()
+
+    result = origin.publish(environment)
+
+    assert result.returncode != 0
+    assert "requires its matching live lease" in result.stderr
     assert origin.head() == head
 
 
@@ -355,6 +490,8 @@ def test_go_booster_publishes_handover_and_actions_merges_it_without_taking_its_
     local, environment = origin.writer(
         "go-booster", booster_mode=True, base_state=go_state, base_rows=[], source_name="go",
     )
+    acquired = origin.acquire("go", environment["BOOSTER_ID"])
+    assert acquired.returncode == 0, acquired.stderr
     catalog = local / "data/production/go-modules.txt"
     catalog.parent.mkdir(parents=True, exist_ok=True)
     catalog.write_text("example.org/shared\nexample.org/go-new\nexample.org/actions-only\n")

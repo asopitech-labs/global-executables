@@ -107,6 +107,35 @@ def would_regress(published: Any, local: Any) -> bool:
     return before is not None and (after is None or after < before) and not catalog_changed_forward(published, local)
 
 
+GO_CATALOG_PROGRESS_KEYS = frozenset({
+    "catalog_complete", "catalog_fulfillment_complete", "catalog_discovered",
+    "catalog_dead", "catalog_live", "catalog_checked", "catalog_resolved",
+    "catalog_unresolved", "fulfillment", "catalog_size", "catalog_since", "cursor",
+})
+
+
+def go_catalog_progress_is_forward(published: Any, local: Any, base: Any) -> bool:
+    """Whether a Go booster extended the append-only catalog from its captured base."""
+    if not all(isinstance(entry, dict) for entry in (published, local, base)):
+        return False
+    if catalog(published) != catalog(local) or catalog(base) != catalog(local):
+        return False
+    coordinates = ("cursor", "catalog_size")
+    for key in coordinates:
+        before, after, origin = published.get(key), local.get(key), base.get(key)
+        if not all(type(value) is int and value >= 0 for value in (before, after, origin)):
+            return False
+        if after < before or after < origin:
+            return False
+    if local["cursor"] > local["catalog_size"]:
+        return False
+    for previous in (published.get("catalog_since"), base.get("catalog_since")):
+        current = local.get("catalog_since")
+        if not isinstance(previous, str) or not previous or not isinstance(current, str) or current < previous:
+            return False
+    return any(local.get(key) != base.get(key) for key in ("cursor", "catalog_size", "catalog_since"))
+
+
 def merge_state(source: str, published_path: Path, local_path: Path, base_path: Path | None = None,
                 scalars: bool = True, local_cache: Path | None = None,
                 base_cache: Path | None = None, owned_catalog: Path | None = None,
@@ -147,8 +176,21 @@ def merge_state(source: str, published_path: Path, local_path: Path, base_path: 
                 owned = booster.owned_names(resolved | succeeded, owned_catalog, owned_ranges)
                 resolved &= owned
                 succeeded &= owned
-        merged, changed = booster.merge_source_delta(previous if isinstance(previous, dict) else {}, local_entry,
-                                                     base_entry, scalars, resolved, succeeded)
+        go_progress_changed = source == "go" and not scalars and any(
+            local_entry.get(key) != base_entry.get(key)
+            for key in ("cursor", "catalog_size", "catalog_since")
+        )
+        go_progress_forward = go_catalog_progress_is_forward(previous, local_entry, base_entry)
+        if go_progress_changed and not go_progress_forward:
+            return False, before, after
+        scalar_keys = (
+            GO_CATALOG_PROGRESS_KEYS.intersection(local_entry)
+            if go_progress_forward else frozenset()
+        )
+        merged, changed = booster.merge_source_delta(
+            previous if isinstance(previous, dict) else {}, local_entry, base_entry,
+            scalars, resolved, succeeded, scalar_keys,
+        )
         if changed or source not in published_sources:
             published_sources[source] = merged
             save_state(published_path, published)

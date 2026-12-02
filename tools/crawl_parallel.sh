@@ -28,8 +28,10 @@ PUBLISH_LOCK="${PUBLISH_LOCK:-/tmp/global-executables-artifact-publish.lock}"
 # same time.  They publish a delta -- only what this writer changed since the snapshot it
 # last published -- instead of replacing the whole source (docs/OPERATIONS.md "Local booster").
 DELTA_SOURCES="${DELTA_SOURCES-pypi}"
-# BOOSTER=1: this machine is a booster.  It publishes rows and per-package state of the
-# packages it crawled, never cursors, the change feed, the catalogue or the report.
+# BOOSTER=1: this machine is a booster. It publishes rows and per-package state of the
+# packages it crawled, never the change feed or report. The leased Go completion booster
+# also publishes its owned append-only catalog and checkpoint; other boosters leave
+# catalog coordinates to Actions.
 BOOSTER="${BOOSTER:-0}"
 # Extra arguments for the Go crawler of `start` (e.g. --continuous --rotation-include ...).
 CRAWL_EXTRA_ARGS="${CRAWL_EXTRA_ARGS:-}"
@@ -112,6 +114,10 @@ seed() {
   git fetch --quiet --depth=1 origin artifact-data
   python3 "${ROOT_DIR}/tools/registry_state.py" restore --require --repo "${ROOT_DIR}" \
     --ref origin/artifact-data --state "${BASE}/data/production/registry-state"
+  if git cat-file -e "origin/artifact-data:reports/registry-artifact-crawl.json" 2>/dev/null; then
+    git show "origin/artifact-data:reports/registry-artifact-crawl.json" > \
+      "${BASE}/reports/registry-artifact-crawl.json"
+  fi
   for source in ${SOURCES}; do
     for name in $(catalog_for "${source}"); do
       local catalog_transport=""
@@ -301,6 +307,13 @@ publish_snapshot() (
   git worktree add --quiet "${worktree}" origin/artifact-data
   mkdir -p "${worktree}/data/production/intermediate" "${worktree}/reports"
   for source in ${SOURCES}; do
+    if [ "${BOOSTER}" = 1 ] && [ "${source}" = go ] && \
+       ! python3 "${ROOT_DIR}/tools/booster.py" owns-live-lease \
+         --source go --id "${BOOSTER_ID:-}" --ranges "${BOOSTER_RANGES:-0-255}" \
+         --ref origin/artifact-data; then
+      echo "go booster publication requires its matching live lease" >&2
+      return 2
+    fi
     local dir="${BASE}-${source}"
     local state="${dir}/data/production/registry-state"
     local rows="data/production/intermediate/${source}.jsonl"
@@ -309,6 +322,11 @@ publish_snapshot() (
     python3 "${ROOT_DIR}/tools/registry_state.py" exists --state "${state}" || continue
     local merge_args=()
     local local_rows="${dir}/${rows}"
+    if [ "${BOOSTER}" = 1 ] && [ "${source}" = go ] && \
+       [ ! -f "${dir}/data/production/go-modules.txt" ]; then
+      echo "go booster publication requires its owned catalog" >&2
+      return 2
+    fi
     if is_delta_source "${source}"; then
       delta=1
       # Work from a frozen copy: a crawler container keeps writing the live files.
@@ -318,6 +336,29 @@ publish_snapshot() (
       [ -f "${dir}/${rows}" ] && cp "${dir}/${rows}" "${dir}/.snap/rows.jsonl"
       [ -f "${dir}/data/production/cache/${source}.cache.gz" ] && \
         cp "${dir}/data/production/cache/${source}.cache.gz" "${dir}/.snap/cache.gz"
+      if [ "${BOOSTER}" = 1 ] && [ "${source}" = go ]; then
+        # The live append-only file can grow after the state snapshot. Publish exactly
+        # the prefix whose size that snapshot declares so catalog and cursor stay one
+        # checkpoint without stopping the crawler.
+        python3 - "${ROOT_DIR}" "${dir}/.snap/registry-state" \
+          "${dir}/data/production/go-modules.txt" "${dir}/.snap/go-modules.txt" <<'PY'
+import pathlib, sys
+sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "src"))
+from global_executables.registry_state import load_state
+
+entry = load_state(pathlib.Path(sys.argv[2])).get("sources", {}).get("go", {})
+size = entry.get("catalog_size")
+if type(size) is not int or size < 0:
+    raise SystemExit("go catalog_size must be a non-negative integer")
+with pathlib.Path(sys.argv[3]).open(encoding="utf-8") as source, \
+     pathlib.Path(sys.argv[4]).open("w", encoding="utf-8") as target:
+    for _ in range(size):
+        line = source.readline()
+        if not line:
+            raise SystemExit(f"go catalog ended before declared size {size}")
+        target.write(line)
+PY
+      fi
       state="${dir}/.snap/registry-state"
       local_rows="${dir}/.snap/rows.jsonl"
       merge_args=(--delta-base-state "${dir}/.base/registry-state")
@@ -363,19 +404,26 @@ publish_snapshot() (
       fi
       return "${merge_status}"
     fi
-    if [ "${BOOSTER}" != 1 ]; then
+    # The Go completion booster is the sole catalog-walk writer while its lease is
+    # live, so it publishes that append-only catalog through the existing transport.
+    # Other boosters still leave their catalog to Actions.
+    if [ "${BOOSTER}" != 1 ] || [ "${source}" = go ]; then
       for name in $(catalog_for "${source}"); do
-        if { [ "${source}" = go ] && [ "${name}" = go-modules.txt ]; } || \
-           { [ "${source}" = npm-registry ] && [ "${name}" = npm-packages.txt ]; } && \
-           [ -f "${dir}/data/production/${name}" ]; then
+        local catalog_input="${dir}/data/production/${name}"
+        if [ "${BOOSTER}" = 1 ] && [ "${source}" = go ] && [ "${name}" = go-modules.txt ]; then
+          catalog_input="${dir}/.snap/go-modules.txt"
+        fi
+        if { { [ "${source}" = go ] && [ "${name}" = go-modules.txt ]; } || \
+             { [ "${source}" = npm-registry ] && [ "${name}" = npm-packages.txt ]; }; } && \
+           [ -f "${catalog_input}" ]; then
           local catalog_transport=go-modules
           [ "${source}" = npm-registry ] && catalog_transport=npm-packages
           python3 "${ROOT_DIR}/tools/transport_shards.py" pack \
-            --input "${dir}/data/production/${name}" \
+            --input "${catalog_input}" \
             --output-dir "${worktree}/data/production/transport/${catalog_transport}"
           rm -f "${worktree}/data/production/${name}"
-        elif [ -f "${dir}/data/production/${name}" ]; then
-          cp "${dir}/data/production/${name}" "${worktree}/data/production/${name}"
+        elif [ -f "${catalog_input}" ]; then
+          cp "${catalog_input}" "${worktree}/data/production/${name}"
         fi
       done
     fi

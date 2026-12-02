@@ -1054,12 +1054,18 @@ Three mechanisms, none of which needs a coordinator:
    `coverage_kind`, `complete`, or status/aggregate semantics. An expired lease removes the
    overlay from the next report publication. A booster-only change produces at most one
    report commit for each lease heartbeat.
-3. **What Actions skips.** `registry-refresh.yml` runs `tools/booster.py exclusions` and
-   passes `--rotation-exclude <ranges>` to the crawler: the *rotation* entries of leased
-   buckets advance the cursor without a request. The catalogue walk applies the same
-   ownership rule: Actions advances leased positions without requesting them, while the
-   booster reads its owned tail after the periodic catalogue sync. Feed work and its cursor
-   stay with Actions, so an announced change in a leased bucket is still read there at once.
+3. **What Actions skips.** For partial bucket leases such as PyPI,
+   `registry-refresh.yml` runs `tools/booster.py exclusions` and passes
+   `--rotation-exclude <ranges>` to the crawler: the *rotation* entries of leased buckets
+   advance the cursor without a request. The catalogue walk applies the same ownership
+   rule, while the booster reads its owned tail after the periodic catalogue sync. A live
+   Go completion lease is different: the booster owns the whole append-only catalogue
+   walk, so Actions does not start the crawler at all. Actions restores the canonical
+   state, intersects the handed-over name-keyed checks with that catalogue, regenerates
+   its report, and publishes through the normal delta merger. Actions checks the Go
+   lease again after building the crawler image and immediately before `docker run`; a
+   lease acquired during the job therefore redirects that leg to reconcile/publish.
+   Feed work and its cursor remain Actions-owned for partial bucket leases.
    When the heartbeat is older than the TTL the exclusion is empty and
    Actions owns the whole rotation again: a laptop that sleeps or loses power returns
    its buckets within twelve hours without anybody acting. Actions has already merged the
@@ -1067,7 +1073,8 @@ Three mechanisms, none of which needs a coordinator:
    publishes that handover about once every 24 hours when its cache changes (and forces
    one final copy on a graceful stop), so an ungraceful failure can leave Actions missing
    at most the booster's final 24 hours of checks when takeover begins; those packages are
-   the remaining worst-case redundant work. A failed lookup also means "own everything".
+   the remaining worst-case redundant work. A failed Go lease lookup fails closed and
+   suppresses the catalogue crawler; other sources retain their prior exclusion fallback.
    The booster runs the same crawler with `--rotation-include <ranges>
    --no-feed`, so it visits only its buckets and never touches the feed or its cursor.
 
@@ -1082,8 +1089,13 @@ writers erase the other's rows and failure records. For the sources in `DELTA_SO
   merged key by key, retry lists member by member;
 - the rows of every package whose rows differ from the base replace the published rows of
   that package; all other rows stay as the other writer published them;
-- the booster (`BOOSTER=1`) leaves cursors, catalogue, feed position and the report to
-  Actions (`--no-scalars`); Actions, as before, publishes those;
+- boosters (`BOOSTER=1`) normally leave cursors, catalogue, feed position and the report
+  to Actions (`--no-scalars`); the live Go completion booster is the sole catalogue-walk
+  writer, so the existing delta merger accepts only its forward append-only catalog
+  checkpoint and publishes the matching `transport/go-modules` snapshot. Actions still
+  owns the Go report and rejects a stale checkpoint that trails the published tip. A Go
+  booster must also prove that its configured ID and ranges still match a live lease at
+  the fetched `artifact-data` tip; a released or expired owner cannot publish the catalog;
 - `snapshot_generation` moves by one when anything changed, and a delta that changes
   nothing makes no commit (re-publishing is idempotent, byte for byte).
 
