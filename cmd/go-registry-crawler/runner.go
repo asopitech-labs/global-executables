@@ -88,8 +88,8 @@ func buildPassWorks(catalogPath string, before gocrawl.Snapshot, budget int, ref
 
 // planPassWorks orders a pass: announced changes first, then the catalog walk, then
 // the rotation backstop, then retries. The rotation always keeps a tenth of the
-// budget once the walk is complete, however many changes a feed announces, and the
-// walk keeps half of it while the catalog is still being read.
+// budget once the planned walk reaches the catalog end, however many changes a feed
+// announces, and the walk keeps half of it while the catalog is still being read.
 func planPassWorks(catalogPath string, before gocrawl.Snapshot, budget int, refresh bool, policy passPolicy) ([]gocrawl.ModuleWork, error) {
 	if budget <= 0 {
 		return nil, nil
@@ -113,20 +113,36 @@ func planPassWorks(catalogPath string, before gocrawl.Snapshot, budget int, refr
 		feedUse = max(0, min(len(policy.Feed), share))
 	}
 	catalogBudget := remaining - feedUse
-	var works []gocrawl.ModuleWork
-	for _, module := range policy.Feed[:feedUse] {
-		works = append(works, gocrawl.ModuleWork{Module: module, Feed: true, Attempt: 1})
-	}
 	var walk []gocrawl.ModuleWork
+	walkUse := 0
+	walkComplete := !walking && before.CatalogSize > 0
 	if walking {
 		walk, err = planCatalogWalk(catalogPath, before, catalogBudget, policy)
 		if err != nil {
 			return nil, err
 		}
+		for _, work := range walk {
+			if !work.Skip {
+				walkUse++
+			}
+		}
+		walkComplete = before.Cursor+uint64(len(walk)) >= before.CatalogSize
+	}
+	if refresh && walkComplete {
+		refreshFloor := max(1, budget/10)
+		if unused := catalogBudget - walkUse; unused < refreshFloor {
+			reclaimed := min(feedUse, refreshFloor-unused)
+			feedUse -= reclaimed
+			catalogBudget += reclaimed
+		}
+	}
+	var works []gocrawl.ModuleWork
+	for _, module := range policy.Feed[:feedUse] {
+		works = append(works, gocrawl.ModuleWork{Module: module, Feed: true, Attempt: 1})
 	}
 	works = append(works, walk...)
-	if refresh && len(walk) < catalogBudget && before.Cursor >= before.CatalogSize && before.CatalogSize > 0 {
-		refreshWorks, err := planRefresh(catalogPath, before, catalogBudget-len(walk), policy)
+	if refresh && walkComplete && walkUse < catalogBudget {
+		refreshWorks, err := planRefresh(catalogPath, before, catalogBudget-walkUse, policy)
 		if err != nil {
 			return nil, err
 		}
