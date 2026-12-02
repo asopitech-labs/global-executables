@@ -138,7 +138,7 @@ def publish_error_message(error: Exception) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["show", "exclusions", "acquire", "renew", "release", "rows-delta", "sync-catalog", "coverage", "progress", "owners"])
+    parser.add_argument("command", choices=["show", "exclusions", "owns-live-lease", "acquire", "renew", "release", "rows-delta", "sync-catalog", "coverage", "progress", "owners"])
     parser.add_argument("--source", default="pypi")
     parser.add_argument("--id", default=os.environ.get("BOOSTER_ID", ""))
     parser.add_argument("--ranges", default=os.environ.get("BOOSTER_RANGES", "0-255"))
@@ -224,6 +224,18 @@ def main() -> int:
         # Nothing but the ranges on stdout: callers put it on a command line.
         print(booster.actions_exclusion(read_remote_document(args.source, args.ref)))
         return 0
+    if args.command == "owns-live-lease":
+        if not args.id:
+            parser.error("--id (or BOOSTER_ID) names this machine's lease")
+        lease = read_remote_document(args.source, args.ref).get("leases", {}).get(args.id)
+        try:
+            expected_ranges = booster.format_ranges(booster.parse_ranges(args.ranges))
+        except ValueError as error:
+            parser.error(str(error))
+        return 0 if (
+            booster.is_live(lease, booster.now_utc())
+            and lease.get("ranges") == expected_ranges
+        ) else 1
     if not args.id:
         parser.error("--id (or BOOSTER_ID) names this machine's lease")
     progress = json.loads(args.progress) if args.progress else None

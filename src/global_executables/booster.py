@@ -248,14 +248,16 @@ FAILURE_MAPS = frozenset({"failures", "failure_attempts"})
 
 def merge_source_delta(published: dict[str, Any], local: dict[str, Any], base: dict[str, Any],
                        scalars: bool, resolved: Iterable[str] = (),
-                       succeeded: Iterable[str] = ()) -> tuple[dict[str, Any], bool]:
+                       succeeded: Iterable[str] = (),
+                       scalar_keys: Iterable[str] = ()) -> tuple[dict[str, Any], bool]:
     """Apply what ``local`` changed relative to ``base`` onto ``published``.
 
     Per-package maps (``unavailable``, ``failures``, ``feed_pending`` ...) are merged key by
     key, retry lists member by member, so the other writer's entries survive.  With
     ``scalars`` the local checkpoint fields (cursors, catalogue identity, feed cursor)
-    are taken as well, as the Actions writer does; a booster passes ``scalars=False`` and
-    leaves them to Actions.  Returns the merged source and whether anything changed.
+    are taken as well, as the Actions writer does. ``scalar_keys`` grants a narrower
+    writer-owned subset, used by the leased Go completion booster for its append-only
+    catalog checkpoint. Returns the merged source and whether anything changed.
 
     ``resolved`` names packages this writer settled since its base (a newer check, or a
     newly final ``unavailable`` entry).  The key-by-key delta cannot remove an entry the
@@ -268,6 +270,7 @@ def merge_source_delta(published: dict[str, Any], local: dict[str, Any], base: d
     merged = dict(published)
     changed = False
     resolved_names, succeeded_names = set(resolved), set(succeeded)
+    selected_scalars = set(scalar_keys)
     for key in sorted(set(local) | set(base)):
         value, before = local.get(key), base.get(key)
         if isinstance(value, dict) or isinstance(before, dict):
@@ -300,7 +303,7 @@ def merge_source_delta(published: dict[str, Any], local: dict[str, Any], base: d
             if target != (merged.get(key) or []):
                 changed = True
             merged[key] = target
-        elif scalars and key in local and merged.get(key) != value and key != "snapshot_generation":
+        elif (scalars or key in selected_scalars) and key in local and merged.get(key) != value and key != "snapshot_generation":
             merged[key] = value
             changed = True
     if _clear_resolved(merged, local, resolved_names, succeeded_names):
@@ -312,14 +315,18 @@ def merge_source_delta(published: dict[str, Any], local: dict[str, Any], base: d
         if key in {"unavailable", "failures", "blocked", "uninspected"}
         or key.startswith("retry_")
     }
-    keep_progress = scalars and all(merged.get(key) == local.get(key) for key in progress_keys)
+    accounting_keys = {
+        "catalog_discovered", "catalog_dead", "catalog_live", "catalog_checked",
+        "catalog_resolved", "catalog_unresolved", "fulfillment",
+        "catalog_fulfillment_complete",
+    }
+    keep_progress = (
+        (scalars or accounting_keys <= selected_scalars)
+        and all(merged.get(key) == local.get(key) for key in progress_keys)
+    )
     before_accounting = {
         key: merged.get(key)
-        for key in (
-            "catalog_discovered", "catalog_dead", "catalog_live", "catalog_checked",
-            "catalog_resolved", "catalog_unresolved", "fulfillment",
-            "catalog_fulfillment_complete",
-        )
+        for key in accounting_keys
     }
     refresh_state_accounting(merged, keep_progress=keep_progress)
     after_accounting = {key: merged.get(key) for key in before_accounting}
@@ -327,7 +334,8 @@ def merge_source_delta(published: dict[str, Any], local: dict[str, Any], base: d
         changed = True
     if changed:
         generation = max(int(published.get("snapshot_generation") or 0),
-                         int(local.get("snapshot_generation") or 0) if scalars else 0)
+                         int(local.get("snapshot_generation") or 0)
+                         if scalars or selected_scalars else 0)
         merged["snapshot_generation"] = generation + 1
     return merged, changed
 

@@ -237,6 +237,121 @@ def test_merger_rejects_newer_snapshot_without_a_catalog_digest(tmp_path):
     assert (before, after) == (2_295, 0)
 
 
+def test_actions_merge_publishes_reconciled_accounting_without_adopting_booster_catalog_coordinates(tmp_path):
+    published_state = tmp_path / "published-state.json"
+    base_state = tmp_path / "base-state.json"
+    local_state = tmp_path / "local-state.json"
+    canonical = {
+        "cursor": 2_176_475,
+        "catalog_size": 2_216_927,
+        "catalog_since": "2026-09-28T11:03:26Z",
+        "snapshot_generation": 4,
+        "unavailable": {"gone": "HTTP 404: Not Found"},
+    }
+    write_json(published_state, {"sources": {"go": canonical}})
+    write_json(base_state, {"sources": {"go": canonical}})
+    write_json(local_state, {"sources": {"go": {
+        **canonical,
+        "catalog_discovered": 2_216_927,
+        "catalog_dead": 1_084_634,
+        "catalog_live": 1_132_293,
+        "catalog_checked": 473_200,
+        "catalog_resolved": 1_557_834,
+        "catalog_unresolved": 659_093,
+        "fulfillment": 473_200 / 1_132_293,
+        "catalog_fulfillment_complete": False,
+    }}})
+
+    merged, before, after = module_merge_state(
+        "go", published_state, local_state, base_path=base_state, scalars=True,
+    )
+
+    assert merged is True
+    assert (before, after) == (2_176_475, 2_176_475)
+    entry = load_state(published_state)["sources"]["go"]
+    assert (entry["cursor"], entry["catalog_size"], entry["catalog_since"]) == (
+        2_176_475, 2_216_927, "2026-09-28T11:03:26Z",
+    )
+    assert entry["catalog_discovered"] == entry["catalog_size"]
+    assert entry["catalog_dead"] + entry["catalog_live"] == entry["catalog_discovered"]
+    assert entry["catalog_checked"] == 473_200
+    assert entry["snapshot_generation"] == 5
+
+
+def test_go_booster_merge_advances_a_newer_append_only_catalog_snapshot(tmp_path):
+    published_state = tmp_path / "published-state.json"
+    base_state = tmp_path / "base-state.json"
+    local_state = tmp_path / "local-state.json"
+    canonical = {
+        "modules_file": "data/production/go-modules.txt",
+        "cursor": 2_176_475,
+        "catalog_size": 2_216_927,
+        "catalog_since": "2026-09-28T11:03:26Z",
+        "snapshot_generation": 4,
+        "unavailable": {"gone": "HTTP 404: Not Found"},
+    }
+    write_json(published_state, {"sources": {"go": canonical}})
+    write_json(base_state, {"sources": {"go": canonical}})
+    write_json(local_state, {"sources": {"go": {
+        **canonical,
+        "cursor": 2_263_096,
+        "catalog_size": 2_263_096,
+        "catalog_since": "2026-10-08T00:00:00Z",
+        "snapshot_generation": 2748,
+        "catalog_complete": True,
+        "catalog_discovered": 2_263_096,
+        "catalog_dead": 1_100_000,
+        "catalog_live": 1_163_096,
+        "catalog_checked": 473_200,
+        "catalog_resolved": 1_573_200,
+        "catalog_unresolved": 689_896,
+        "fulfillment": 473_200 / 1_163_096,
+        "catalog_fulfillment_complete": False,
+    }}})
+
+    merged, before, after = module_merge_state(
+        "go", published_state, local_state, base_path=base_state, scalars=False,
+    )
+
+    assert merged is True
+    assert (before, after) == (2_176_475, 2_263_096)
+    entry = load_state(published_state)["sources"]["go"]
+    assert (entry["cursor"], entry["catalog_size"], entry["catalog_since"]) == (
+        2_263_096, 2_263_096, "2026-10-08T00:00:00Z",
+    )
+    assert entry["catalog_discovered"] == entry["catalog_size"]
+    assert entry["catalog_dead"] + entry["catalog_live"] == entry["catalog_discovered"]
+    assert entry["catalog_checked"] == 473_200
+    assert entry["snapshot_generation"] == 2749
+
+
+def test_go_booster_merge_rejects_a_catalog_checkpoint_behind_the_published_tip(tmp_path):
+    published_state = tmp_path / "published-state.json"
+    base_state = tmp_path / "base-state.json"
+    local_state = tmp_path / "local-state.json"
+    common = {"modules_file": "data/production/go-modules.txt", "unavailable": {}}
+    write_json(published_state, {"sources": {"go": {
+        **common, "cursor": 30, "catalog_size": 30,
+        "catalog_since": "2026-10-09T00:00:00Z",
+    }}})
+    write_json(base_state, {"sources": {"go": {
+        **common, "cursor": 10, "catalog_size": 20,
+        "catalog_since": "2026-10-01T00:00:00Z",
+    }}})
+    write_json(local_state, {"sources": {"go": {
+        **common, "cursor": 25, "catalog_size": 25,
+        "catalog_since": "2026-10-08T00:00:00Z",
+    }}})
+
+    merged, before, after = module_merge_state(
+        "go", published_state, local_state, base_path=base_state, scalars=False,
+    )
+
+    assert merged is False
+    assert (before, after) == (30, 25)
+    assert load_state(published_state)["sources"]["go"]["cursor"] == 30
+
+
 def test_both_publishers_use_source_owned_merge():
     assert "bash tools/crawl_parallel.sh publish" in WORKFLOW
     assert "SOURCES=crates" in WORKFLOW
@@ -508,4 +623,4 @@ def test_a_booster_without_its_catalogue_or_outside_its_buckets_clears_nothing(t
 def test_a_booster_publish_restricts_clearing_to_its_catalogue_and_lease():
     assert "--owned-catalog" in PARALLEL and '--owned-ranges "${BOOSTER_RANGES:-0-255}"' in PARALLEL
     booster_script = (ROOT / "tools/local_booster.sh").read_text()
-    assert "export BASE BOOSTER=1 BOOSTER_RANGES " in booster_script
+    assert "export BASE BOOSTER=1 BOOSTER_ID BOOSTER_RANGES " in booster_script
