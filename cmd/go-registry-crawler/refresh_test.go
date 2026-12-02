@@ -71,6 +71,122 @@ func TestPlanPassWorksSkipsNotDueEntriesWithoutSpendingBudget(t *testing.T) {
 	}
 }
 
+func TestPlanPassWorksRotatesAfterTheWalkReachesTheCatalogEnd(t *testing.T) {
+	catalog := filepath.Join(t.TempDir(), "names.txt")
+	var names strings.Builder
+	for index := range 10 {
+		fmt.Fprintf(&names, "pkg-%02d\n", index)
+	}
+	if err := os.WriteFile(catalog, []byte(names.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	before := gocrawl.Snapshot{ImportSnapshot: gocrawl.ImportSnapshot{
+		CatalogSize: 10, Cursor: 8, CatalogOffset: int64(len("pkg-00\npkg-01\npkg-02\npkg-03\npkg-04\npkg-05\npkg-06\npkg-07\n")),
+	}}
+	policy := passPolicy{Owns: func(module string) bool { return module != "pkg-00" && module != "pkg-02" }}
+	works, err := planPassWorks(catalog, before, 6, true, policy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var walk, refresh []gocrawl.ModuleWork
+	for _, work := range works {
+		if work.Refresh {
+			refresh = append(refresh, work)
+		} else {
+			walk = append(walk, work)
+		}
+	}
+	if len(walk) != 2 || len(refresh) != 4 {
+		t.Fatalf("walk=%d refresh=%d, want the two-entry tail followed by four rotation entries", len(walk), len(refresh))
+	}
+	if !refresh[0].Skip || refresh[1].Skip || !refresh[2].Skip || refresh[3].Skip {
+		t.Fatalf("rotation ownership skips = [%v %v %v %v]", refresh[0].Skip, refresh[1].Skip, refresh[2].Skip, refresh[3].Skip)
+	}
+
+	store, err := gocrawl.OpenBoltStore(filepath.Join(t.TempDir(), "crawl.db"), gocrawl.StoreOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = store.Close() })
+	if err := store.Import(t.Context(), before.ImportSnapshot); err != nil {
+		t.Fatal(err)
+	}
+	results := make([]gocrawl.ModuleResult, len(works))
+	for index, work := range works {
+		results[index] = gocrawl.ModuleResult{Work: work, Verdict: gocrawl.VerdictSuccess, Unchanged: work.Skip}
+	}
+	if err := store.Commit(t.Context(), results); err != nil {
+		t.Fatal(err)
+	}
+	after, err := store.Snapshot(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if after.Cursor != 10 || after.RefreshCursor != 4 {
+		t.Fatalf("walk cursor=%d refresh cursor=%d, want 10 and 4 (including ownership skips)", after.Cursor, after.RefreshCursor)
+	}
+}
+
+func TestPlanPassWorksDoesNotRotateWhileTheWalkFillsItsBudget(t *testing.T) {
+	catalog := filepath.Join(t.TempDir(), "names.txt")
+	var names strings.Builder
+	for index := range 20 {
+		fmt.Fprintf(&names, "pkg-%02d\n", index)
+	}
+	if err := os.WriteFile(catalog, []byte(names.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	before := gocrawl.Snapshot{ImportSnapshot: gocrawl.ImportSnapshot{CatalogSize: 20}}
+	works, err := planPassWorks(catalog, before, 10, true, passPolicy{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(works) != 10 {
+		t.Fatalf("works=%d, want the full ten-entry walk budget", len(works))
+	}
+	for _, work := range works {
+		if work.Refresh {
+			t.Fatalf("rotation must wait while the catalog tail still fills the walk budget: %+v", work)
+		}
+	}
+}
+
+func TestPlanPassWorksKeepsTheRotationBackstopWhenAFeedAndWalkReachTheEnd(t *testing.T) {
+	catalog := filepath.Join(t.TempDir(), "names.txt")
+	var names strings.Builder
+	for index := range 50 {
+		fmt.Fprintf(&names, "pkg-%02d\n", index)
+	}
+	if err := os.WriteFile(catalog, []byte(names.String()), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	flood := make([]string, 500)
+	for index := range flood {
+		flood[index] = fmt.Sprintf("announced-%03d", index)
+	}
+	before := gocrawl.Snapshot{ImportSnapshot: gocrawl.ImportSnapshot{
+		CatalogSize: 50, Cursor: 31, CatalogOffset: int64(31 * len("pkg-00\n")),
+	}}
+	works, err := planPassWorks(catalog, before, 40, true, passPolicy{Feed: flood, MaxDays: 60})
+	if err != nil {
+		t.Fatal(err)
+	}
+	feed, walk, refresh := 0, 0, 0
+	for _, work := range works {
+		switch {
+		case work.Feed:
+			feed++
+		case work.Refresh:
+			refresh++
+		default:
+			walk++
+		}
+	}
+	if feed != 17 || walk != 19 || refresh != 4 {
+		t.Fatalf("feed=%d walk=%d refresh=%d: rotation must keep at least a tenth after the walk reaches the end", feed, walk, refresh)
+	}
+}
+
 func TestCatalogWalkSkipsBucketsOwnedByABoosterWithoutSpendingBudget(t *testing.T) {
 	catalog := filepath.Join(t.TempDir(), "names.txt")
 	var names strings.Builder
@@ -85,13 +201,18 @@ func TestCatalogWalkSkipsBucketsOwnedByABoosterWithoutSpendingBudget(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(works) != 100 {
-		t.Fatalf("walked=%d, want all 100 ownership skips", len(works))
-	}
+	walked := 0
 	for index, work := range works {
+		if work.Refresh {
+			continue
+		}
+		walked++
 		if !work.Skip || work.Refresh || work.CatalogIndex != uint64(index) {
 			t.Fatalf("work %d must be a contiguous catalog skip: %+v", index, work)
 		}
+	}
+	if walked != 100 {
+		t.Fatalf("walked=%d, want all 100 ownership skips", walked)
 	}
 }
 
