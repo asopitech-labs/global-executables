@@ -1,0 +1,108 @@
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+
+ROOT = Path(__file__).parents[1]
+PROBES = ROOT / "playground/probes"
+PAGES = (
+    PROBES / "map/index.html",
+    PROBES / "preflight/index.html",
+    PROBES / "policy-compare/index.html",
+)
+ANALYTICS_SNIPPET = """<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>"""
+EVENT_START = re.compile(r"(?:window\.)?va\(\s*(['\"])event\1\s*,")
+EVENT_CALL = re.compile(
+    r"window\.va\(\s*(['\"])event\1\s*,\s*\{\s*"
+    r"name:\s*(['\"])(?P<name>[a-z_]+)\2(?P<body>[^}]*)\}\s*\)"
+)
+
+
+def load_vercel_config() -> dict[str, object]:
+    return json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+
+
+def test_vercel_config_declares_the_dependency_free_static_build():
+    config = load_vercel_config()
+
+    assert config == {
+        "framework": None,
+        "buildCommand": (
+            "rm -rf dist-probes && mkdir -p dist-probes "
+            "&& cp -R playground/probes/. dist-probes/"
+        ),
+        "outputDirectory": "dist-probes",
+    }
+
+
+def test_each_probe_page_has_the_web_analytics_snippet_exactly_once():
+    for page in PAGES:
+        contents = page.read_text(encoding="utf-8")
+        assert contents.count(ANALYTICS_SNIPPET) == 1, page.relative_to(ROOT)
+
+
+def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
+    source = tmp_path / "playground/probes"
+    shutil.copytree(PROBES, source)
+
+    config = load_vercel_config()
+    subprocess.run(
+        ["sh", "-c", str(config["buildCommand"])],
+        cwd=tmp_path,
+        check=True,
+    )
+
+    output = tmp_path / str(config["outputDirectory"])
+    expected_files = {
+        path.relative_to(PROBES) for path in PROBES.rglob("*") if path.is_file()
+    }
+    actual_files = {
+        path.relative_to(output) for path in output.rglob("*") if path.is_file()
+    }
+    assert actual_files == expected_files
+    assert {
+        Path("map/index.html"),
+        Path("preflight/index.html"),
+        Path("policy-compare/index.html"),
+        Path("policy-compare/result.json"),
+    } <= actual_files
+    for relative_path in actual_files:
+        assert (output / relative_path).read_bytes() == (PROBES / relative_path).read_bytes()
+
+
+def test_probe_custom_events_are_limited_and_preflight_sends_no_data():
+    sources = {
+        path.relative_to(ROOT): path.read_text(encoding="utf-8")
+        for path in PROBES.rglob("*")
+        if path.suffix in {".html", ".js"}
+    }
+    raw_calls = [
+        (path, match.group(0))
+        for path, contents in sources.items()
+        for match in EVENT_START.finditer(contents)
+    ]
+    parsed_calls = [
+        (path, match.group("name"), match.group("body"))
+        for path, contents in sources.items()
+        for match in EVENT_CALL.finditer(contents)
+    ]
+
+    assert len(parsed_calls) == len(raw_calls)
+    assert {name for _, name, _ in parsed_calls} <= {
+        "map_search_click",
+        "preflight_check",
+    }
+    preflight_calls = [
+        (path, body.strip())
+        for path, name, body in parsed_calls
+        if name == "preflight_check"
+    ]
+    assert preflight_calls == [(Path("playground/probes/preflight/preflight.js"), "")]
+    assert all("data" not in body for _, body in preflight_calls)

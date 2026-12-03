@@ -149,6 +149,7 @@ function renderError(error) {
 
 async function runCheck(event) {
   event.preventDefault();
+  window.va('event', { name: 'preflight_check' });
   const button = $("check-button");
   const name = String(new FormData(event.currentTarget).get("name") || "").trim();
   button.disabled = true;
