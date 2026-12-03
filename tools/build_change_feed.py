@@ -253,7 +253,13 @@ def main() -> int:
     parser.add_argument("--repo", type=Path, default=Path.cwd())
     parser.add_argument("--from-commit", required=True)
     parser.add_argument("--to-commit", required=True)
-    parser.add_argument("--output", required=True, type=Path)
+    output = parser.add_mutually_exclusive_group(required=True)
+    output.add_argument("--output", type=Path)
+    output.add_argument(
+        "--output-dir",
+        type=Path,
+        help="derive the append-only filename from the snapshot date and commit pair",
+    )
     parser.add_argument(
         "--generated-at",
         default=None,
@@ -267,12 +273,23 @@ def main() -> int:
     args = parser.parse_args()
     generated_at = args.generated_at or datetime.now(timezone.utc).isoformat()
     try:
-        feed = build_feed(args.repo, args.from_commit, args.to_commit, generated_at)
+        from_commit = resolve_commit(args.repo, args.from_commit)
+        to_commit = resolve_commit(args.repo, args.to_commit)
+        if args.output_dir is not None and from_commit == to_commit:
+            print("No dictionary change; skipping change feed")
+            return 0
+        feed = build_feed(args.repo, from_commit, to_commit, generated_at)
         validate_feed(feed, args.schema)
-        write_append_only(args.output, feed)
+        output_path = args.output
+        if args.output_dir is not None:
+            output_path = args.output_dir / (
+                f"{feed['to_snapshot_date']}-{from_commit[:8]}-{to_commit[:8]}.json"
+            )
+        assert output_path is not None
+        write_append_only(output_path, feed)
     except (FileExistsError, OSError, ValueError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
-    print(args.output)
+    print(output_path)
     return 0
 
 

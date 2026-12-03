@@ -180,6 +180,7 @@ jobs:
           git fetch --depth=1 origin dictionary
           rm -rf /tmp/dictionary-publish
           git worktree add /tmp/dictionary-publish origin/dictionary
+          previous_dictionary=$(git -C /tmp/dictionary-publish rev-parse HEAD)
           rm -rf \
             /tmp/dictionary-publish/data/executables \
             /tmp/dictionary-publish/data/indexes
@@ -201,11 +202,39 @@ jobs:
             reports/production-crawl.json reports/production-refresh.json
           if git -C /tmp/dictionary-publish diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
+            published_dictionary=$previous_dictionary
           else
             git -C /tmp/dictionary-publish commit -m "Refresh generated dictionary"
             git -C /tmp/dictionary-publish push origin HEAD:dictionary
             echo "changed=true" >> "$GITHUB_OUTPUT"
+            published_dictionary=$(git -C /tmp/dictionary-publish rev-parse HEAD)
           fi
+          echo "previous_dictionary=$previous_dictionary" >> "$GITHUB_OUTPUT"
+          echo "published_dictionary=$published_dictionary" >> "$GITHUB_OUTPUT"
+      - name: Append dictionary change feed
+        if: steps.publish_dictionary.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          PREVIOUS_DICTIONARY: ${{ steps.publish_dictionary.outputs.previous_dictionary }}
+          PUBLISHED_DICTIONARY: ${{ steps.publish_dictionary.outputs.published_dictionary }}
+        run: |
+          feed_path=$(python tools/build_change_feed.py \
+            --repo /tmp/dictionary-publish \
+            --from-commit "$PREVIOUS_DICTIONARY" \
+            --to-commit "$PUBLISHED_DICTIONARY" \
+            --output-dir /tmp/dictionary-publish/reports/change-feed)
+          case "$feed_path" in
+            /tmp/dictionary-publish/reports/change-feed/*.json) ;;
+            *) echo "::error::Unexpected change feed path: $feed_path"; exit 1 ;;
+          esac
+          feed_relative=${feed_path#/tmp/dictionary-publish/}
+          git -C /tmp/dictionary-publish add -- "$feed_relative"
+          if git -C /tmp/dictionary-publish diff --cached --quiet; then
+            echo "Change feed entry already accumulated"
+            exit 0
+          fi
+          git -C /tmp/dictionary-publish commit -m "Append dictionary change feed"
+          git -C /tmp/dictionary-publish push origin HEAD:dictionary
       - name: Mark on-demand observations indexed after dictionary read-back
         run: |
           set -o pipefail
