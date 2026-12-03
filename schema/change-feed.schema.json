@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://global-executables.dev/schema/change-feed.schema.json",
+  "title": "Dictionary snapshot change feed entry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "generated_at",
+    "observation_granularity",
+    "observation_kind",
+    "coverage_kind",
+    "comparison_scope",
+    "disappearance_definition",
+    "from_commit",
+    "to_commit",
+    "from_snapshot_date",
+    "to_snapshot_date",
+    "counts",
+    "new",
+    "disappeared",
+    "revived"
+  ],
+  "properties": {
+    "version": {"const": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "observation_granularity": {"const": "day"},
+    "observation_kind": {"const": "sample"},
+    "coverage_kind": {"const": "partial"},
+    "comparison_scope": {"const": "two_dictionary_snapshots"},
+    "disappearance_definition": {
+      "const": "absent_from_to_snapshot_not_confirmed_deleted"
+    },
+    "from_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "to_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "from_snapshot_date": {"type": "string", "format": "date"},
+    "to_snapshot_date": {"type": "string", "format": "date"},
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["new", "disappeared", "revived"],
+      "properties": {
+        "new": {"type": "integer", "minimum": 0},
+        "disappeared": {"type": "integer", "minimum": 0},
+        "revived": {"type": "integer", "minimum": 0}
+      }
+    },
+    "new": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "disappeared": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "revived": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}
