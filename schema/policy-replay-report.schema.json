@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://global-executables.dev/schema/policy-replay-report.schema.json",
+  "title": "Policy replay comparison report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["generated_at", "source_ref", "window", "layout_check", "commits", "method", "budgets", "policies", "limitations"],
+  "properties": {
+    "generated_at": {"type": "string", "format": "date-time"},
+    "source_ref": {"type": "string", "minLength": 1},
+    "window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_date", "end_date", "calendar_days", "snapshot_count", "missing_snapshot_dates", "initial_names", "unique_names", "events"],
+      "properties": {
+        "start_date": {"type": "string", "format": "date"},
+        "end_date": {"type": "string", "format": "date"},
+        "calendar_days": {"type": "integer", "minimum": 1},
+        "snapshot_count": {"type": "integer", "minimum": 2},
+        "missing_snapshot_dates": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "date"}},
+        "initial_names": {"type": "integer", "minimum": 1},
+        "unique_names": {"type": "integer", "minimum": 1},
+        "events": {"$ref": "#/$defs/eventCounts"}
+      }
+    },
+    "layout_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["oldest_available_commit", "series_start_date", "reason", "required_paths", "sampled_commits"],
+      "properties": {
+        "oldest_available_commit": {"$ref": "#/$defs/commit"},
+        "series_start_date": {"type": "string", "format": "date"},
+        "reason": {"type": "string", "minLength": 1},
+        "required_paths": {"type": "array", "minItems": 3, "items": {"type": "string"}},
+        "sampled_commits": {"type": "array", "minItems": 3, "items": {"$ref": "#/$defs/commit"}}
+      }
+    },
+    "commits": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/commit"}},
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["granularity", "snapshot_selection", "name_identity", "labels", "information_boundary", "policy_mapping", "budget_normalization", "false_dead_evaluation"],
+      "properties": {
+        "granularity": {"type": "string", "minLength": 1},
+        "snapshot_selection": {"type": "string", "minLength": 1},
+        "name_identity": {"type": "string", "minLength": 1},
+        "labels": {"type": "string", "minLength": 1},
+        "information_boundary": {"type": "string", "minLength": 1},
+        "policy_mapping": {"type": "string", "minLength": 1},
+        "budget_normalization": {"type": "string", "minLength": 1},
+        "false_dead_evaluation": {"type": "string", "minLength": 1}
+      }
+    },
+    "budgets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["comparison", "method", "total_checks_per_policy", "daily_checks"],
+        "properties": {
+          "comparison": {"type": "string", "minLength": 1},
+          "method": {"type": "string", "minLength": 1},
+          "total_checks_per_policy": {"type": "integer", "minimum": 0},
+          "daily_checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["date", "checks"],
+              "properties": {
+                "date": {"type": "string", "format": "date"},
+                "checks": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    },
+    "policies": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "comparison", "total_checks", "checks_per_name", "metrics"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["current_policy", "fixed_interval"]},
+          "comparison": {"type": "string", "minLength": 1},
+          "max_backoff_days": {"type": "integer", "minimum": 1},
+          "interval_days": {"type": "integer", "minimum": 1},
+          "total_checks": {"type": "integer", "minimum": 0},
+          "checks_per_name": {"type": "number", "minimum": 0},
+          "metrics": {"$ref": "#/$defs/metrics"}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"kind": {"const": "current_policy"}}},
+            "then": {"required": ["max_backoff_days"]},
+            "else": {"required": ["interval_days"]}
+          }
+        ]
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+  },
+  "$defs": {
+    "commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "sha"],
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "eventCounts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["appearance", "disappearance", "revival"],
+      "properties": {
+        "appearance": {"type": "integer", "minimum": 0},
+        "disappearance": {"type": "integer", "minimum": 0},
+        "revival": {"type": "integer", "minimum": 0}
+      }
+    },
+    "eventMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events", "detected", "missed", "miss_rate", "median_days", "p90_days"],
+      "properties": {
+        "events": {"type": "integer", "minimum": 0},
+        "detected": {"type": "integer", "minimum": 0},
+        "missed": {"type": "integer", "minimum": 0},
+        "miss_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "median_days": {"type": ["number", "null"], "minimum": 0},
+        "p90_days": {"type": ["integer", "null"], "minimum": 0}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["overall", "by_event_type", "false_dead_evaluation"],
+      "properties": {
+        "overall": {"$ref": "#/$defs/eventMetric"},
+        "by_event_type": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["appearance", "disappearance", "revival"],
+          "properties": {
+            "appearance": {"$ref": "#/$defs/eventMetric"},
+            "disappearance": {"$ref": "#/$defs/eventMetric"},
+            "revival": {"$ref": "#/$defs/eventMetric"}
+          }
+        },
+        "false_dead_evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["counterfactual_dead_declarations", "later_revivals", "false_dead_rate"],
+          "properties": {
+            "counterfactual_dead_declarations": {"type": "integer", "minimum": 0},
+            "later_revivals": {"type": "integer", "minimum": 0},
+            "false_dead_rate": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        }
+      }
+    }
+  }
+}
