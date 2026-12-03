@@ -26,7 +26,7 @@ function renderIntro(aggregates) {
   const ecosystemCounts = aggregates.ecosystem_counts;
   const providerCounts = aggregates.commands_by_provider_count;
   const measuredCounts = [unique, ecosystemCounts.go, ecosystemCounts.pypi, providerCounts["1"], providerCounts["3+"]];
-  if (unique <= 0 || !measuredCounts.every(Number.isFinite)) throw new Error("The namespace map summary is incomplete.");
+  if (unique <= 0 || !measuredCounts.every(Number.isFinite)) return;
 
   const ecosystemTotal = Object.keys(ecosystemCounts).length;
   const goPypiShare = Math.round(100 * (ecosystemCounts.go + ecosystemCounts.pypi) / unique);
