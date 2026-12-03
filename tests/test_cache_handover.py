@@ -18,6 +18,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import cache_handover  # noqa: E402
 from global_executables import refresh_policy  # noqa: E402
 from global_executables.refresh_policy import is_due, pack, read_cache, write_cache  # noqa: E402
+from global_executables.registry_state import load_state, save_state  # noqa: E402
 
 
 def test_pypi_and_go_are_the_only_handover_sources():
@@ -57,6 +58,89 @@ def test_merge_keeps_newest_check_base_on_ties_and_base_cursor(tmp_path, capsys)
         "taken_from_handover": 2,
         "total": 4,
     }
+
+
+def test_two_consecutive_lease_held_go_integrations_fold_new_booster_parts(tmp_path):
+    """Each fold reports every check while catalog accounting stays membership-bound."""
+    state = tmp_path / "registry-state"
+    catalog = tmp_path / "go-modules.txt"
+    cache = tmp_path / "actions.cache.gz"
+    report = tmp_path / "report.json"
+    transport = tmp_path / "transport"
+    observations = tmp_path / "go.jsonl"
+    handover = tmp_path / "handover.cache.gz"
+
+    def publish_parts(names, observed):
+        catalog_source = tmp_path / "catalog-source.txt"
+        observation_source = tmp_path / "observation-source.jsonl"
+        catalog_source.write_text("".join(f"{name}\n" for name in names))
+        observation_source.write_text("".join(
+            json.dumps({"package": name, "command": name}) + "\n" for name in observed
+        ))
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools/transport_shards.py"), "pack",
+             "--input", str(catalog_source), "--output-dir", str(transport / "catalog")],
+            check=True,
+        )
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools/transport_shards.py"), "pack",
+             "--input", str(observation_source), "--output-dir", str(transport / "observations")],
+            check=True,
+        )
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools/transport_shards.py"), "unpack",
+             "--input-dir", str(transport / "catalog"), "--output", str(catalog)],
+            check=True,
+        )
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools/transport_shards.py"), "unpack",
+             "--input-dir", str(transport / "observations"), "--output", str(observations)],
+            check=True,
+        )
+
+    def reconcile():
+        subprocess.run(
+            [sys.executable, str(ROOT / "tools/registry_state.py"), "reconcile-catalog",
+             "--state", str(state), "--source", "go", "--catalog", str(catalog),
+             "--cache", str(cache), "--report", str(report)],
+            check=True,
+        )
+        return load_state(state)["sources"]["go"]
+
+    save_state(state, {"version": 1, "sources": {"go": {
+        "modules_file": "data/production/go-modules.txt", "cursor": 2,
+        "catalog_size": 3, "catalog_complete": False, "unavailable": {},
+    }}})
+    write_cache(cache, {"a": pack(19, 1, "v1", "c")}, 7)
+    publish_parts(["a", "b", "c"], ["a", "b"])
+    write_cache(handover, {
+        "a": pack(19, 1, "v1", "c"),
+        "b": pack(20, 1, "v1", "n"),
+        "outside-first-catalog": pack(20, 1, "v1", "n"),
+    }, 9)
+    assert cache_handover.merge(cache, handover, "go")
+    first = reconcile()
+    assert (first["catalog_checked"], first["cursor"], first["catalog_discovered"]) == (2, 2, 3)
+    assert json.loads(report.read_text())["sources"]["go"]["checked"] == 3
+
+    second_document = load_state(state)
+    second_document["sources"]["go"].update({"cursor": 4, "catalog_size": 4})
+    save_state(state, second_document)
+    publish_parts(["a", "b", "c", "d"], ["a", "b", "c"])
+    write_cache(handover, {
+        "a": pack(19, 1, "v1", "c"),
+        "b": pack(20, 1, "v1", "n"),
+        "c": pack(21, 1, "v1", "c"),
+        "d": pack(21, 1, "v1", "n"),
+        "outside-first-catalog": pack(20, 1, "v1", "n"),
+        "outside-second-catalog": pack(21, 1, "v1", "c"),
+    }, 11)
+    assert cache_handover.merge(cache, handover, "go")
+    second = reconcile()
+
+    assert '"package": "c"' in observations.read_text()
+    assert (second["catalog_checked"], second["cursor"], second["catalog_discovered"]) == (4, 4, 4)
+    assert json.loads(report.read_text())["sources"]["go"]["checked"] == 6
 
 
 def test_merge_uses_handover_cursor_only_for_a_cold_base(tmp_path):
