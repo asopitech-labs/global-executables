@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://global-executables.dev/schema/aggregates.schema.json",
+  "title": "Namespace map aggregates",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot",
+    "unique_executables",
+    "shard_counts",
+    "length_by_ecosystem",
+    "ecosystem_counts",
+    "commands_by_provider_count"
+  ],
+  "properties": {
+    "snapshot": {"type": "string", "format": "date"},
+    "unique_executables": {"type": "integer", "minimum": 0},
+    "shard_counts": {
+      "type": "object",
+      "propertyNames": {"pattern": "^(?:[a-z0-9._+@-]{2}|_[0-9a-f]{2})$"},
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "length_by_ecosystem": {
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {"pattern": "^[1-9][0-9]*$"},
+        "additionalProperties": {"type": "integer", "minimum": 0}
+      }
+    },
+    "ecosystem_counts": {
+      "type": "object",
+      "propertyNames": {"minLength": 1},
+      "additionalProperties": {"type": "integer", "minimum": 0}
+    },
+    "commands_by_provider_count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["1", "2", "3+"],
+      "properties": {
+        "1": {"type": "integer", "minimum": 0},
+        "2": {"type": "integer", "minimum": 0},
+        "3+": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

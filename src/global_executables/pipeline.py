@@ -294,12 +294,18 @@ def publish(root: Path, records: list[dict[str, Any]], coverage: dict[str, Any],
     prefixes: dict[str, list[str]] = defaultdict(list); lengths: dict[int, list[str]] = defaultdict(list)
     ecosystems: dict[str, list[str]] = defaultdict(list); trigrams: dict[str, list[str]] = defaultdict(list)
     scopes: dict[tuple[str, str], list[str]] = defaultdict(list)
+    length_by_ecosystem: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    commands_by_provider_count = {"1": 0, "2": 0, "3+": 0}
     for record in records:
         command = record["command"]
         out = data / "executables" / shard(command) / filename(command)
         out.parent.mkdir(parents=True, exist_ok=True); out.write_text(dumps(record))
         prefixes[shard(command)].append(command); lengths[len(command)].append(command)
-        for eco in sorted({p["ecosystem"] for p in record["providers"]}): ecosystems[eco].append(command)
+        for eco in sorted({p["ecosystem"] for p in record["providers"]}):
+            ecosystems[eco].append(command)
+            length_by_ecosystem[eco][len(command)] += 1
+        provider_count = len(record["providers"])
+        commands_by_provider_count["3+" if provider_count >= 3 else str(provider_count)] += 1
         for provider in record["providers"]:
             for dimension in ("source_type", "package_system", "distribution_family", "distribution",
                               "distribution_release", "language", "registry", "ecosystem"):
@@ -329,6 +335,20 @@ def publish(root: Path, records: list[dict[str, Any]], coverage: dict[str, Any],
                 "coverage": coverage, "index_manifest": manifest}
     metadata["negative_lookup"] = coverage_scope(metadata)
     data.mkdir(exist_ok=True); (data / "metadata.json").write_text(dumps(metadata))
+    aggregates = {
+        "snapshot": snapshot,
+        "unique_executables": len(records),
+        "shard_counts": {key: len(names) for key, names in sorted(prefixes.items())},
+        "length_by_ecosystem": {
+            ecosystem: {str(length): count for length, count in sorted(counts.items())}
+            for ecosystem, counts in sorted(length_by_ecosystem.items())
+        },
+        "ecosystem_counts": {
+            ecosystem: len(names) for ecosystem, names in sorted(ecosystems.items())
+        },
+        "commands_by_provider_count": commands_by_provider_count,
+    }
+    (data / "aggregates.json").write_text(dumps(aggregates))
     durable_history = dict(history or {})
     durable_history.update({record["command"]: record["first_seen"] for record in records})
     (data / "history.json").write_text(dumps(dict(sorted(durable_history.items()))))

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -23,19 +24,25 @@ def validate_dictionary(
 ) -> dict[str, int]:
     data = root / "data"
     metadata_path = data / "metadata.json"
+    aggregates_path = data / "aggregates.json"
     history_path = data / "history.json"
     executables = data / "executables"
     indexes = data / "indexes"
-    for required in (metadata_path, history_path, executables, indexes):
+    required_paths = [metadata_path, history_path, executables, indexes]
+    if validate_schema:
+        required_paths.append(aggregates_path)
+    for required in required_paths:
         if not required.exists():
             raise ValueError(f"published dictionary is missing {required.relative_to(root)}")
 
     executable_validator = None
     metadata_validator = None
+    aggregates_validator = None
     if validate_schema:
         provider_schema = _json(schema_root / "schema/provider.schema.json")
         executable_schema = _json(schema_root / "schema/executable.schema.json")
         metadata_schema = _json(schema_root / "schema/metadata.schema.json")
+        aggregates_schema = _json(schema_root / "schema/aggregates.schema.json")
         registry = Registry().with_resource(
             provider_schema["$id"], Resource.from_contents(provider_schema)
         )
@@ -45,15 +52,25 @@ def validate_dictionary(
         metadata_validator = Draft202012Validator(
             metadata_schema, format_checker=FormatChecker()
         )
+        aggregates_validator = Draft202012Validator(
+            aggregates_schema, format_checker=FormatChecker()
+        )
 
     metadata = _json(metadata_path)
     if metadata_validator is not None:
         metadata_validator.validate(metadata)
+    aggregates = _json(aggregates_path) if aggregates_path.is_file() else None
+    if aggregates_validator is not None:
+        aggregates_validator.validate(aggregates)
     history = _json(history_path)
     if not isinstance(history, dict):
         raise ValueError("data/history.json must be a JSON object")
 
     commands: set[str] = set()
+    expected_shard_counts: Counter[str] = Counter()
+    expected_length_by_ecosystem: dict[str, Counter[str]] = defaultdict(Counter)
+    expected_ecosystem_counts: Counter[str] = Counter()
+    expected_provider_counts = {"1": 0, "2": 0, "3+": 0}
     executable_paths = sorted(executables.glob("**/*.json"))
     for path in executable_paths:
         record = _json(path)
@@ -68,6 +85,12 @@ def validate_dictionary(
         if command in commands:
             raise ValueError(f"duplicate canonical command: {command}")
         commands.add(command)
+        expected_shard_counts[shard(command)] += 1
+        for ecosystem in {provider["ecosystem"] for provider in record["providers"]}:
+            expected_length_by_ecosystem[ecosystem][str(len(command))] += 1
+            expected_ecosystem_counts[ecosystem] += 1
+        provider_count = len(record["providers"])
+        expected_provider_counts["3+" if provider_count >= 3 else str(provider_count)] += 1
 
     if not commands:
         raise ValueError("published dictionary must contain at least one executable")
@@ -76,6 +99,24 @@ def validate_dictionary(
             "metadata unique_executables does not match canonical file count: "
             f"{metadata['unique_executables']} != {len(commands)}"
         )
+
+    if aggregates is not None:
+        if aggregates["snapshot"] != metadata["snapshot"]:
+            raise ValueError("aggregates snapshot does not match metadata snapshot")
+        if aggregates["unique_executables"] != metadata["unique_executables"]:
+            raise ValueError("aggregates unique_executables does not match metadata")
+        expected = {
+            "shard_counts": dict(sorted(expected_shard_counts.items())),
+            "length_by_ecosystem": {
+                ecosystem: dict(sorted(lengths.items(), key=lambda item: int(item[0])))
+                for ecosystem, lengths in sorted(expected_length_by_ecosystem.items())
+            },
+            "ecosystem_counts": dict(sorted(expected_ecosystem_counts.items())),
+            "commands_by_provider_count": expected_provider_counts,
+        }
+        for field, expected_value in expected.items():
+            if aggregates[field] != expected_value:
+                raise ValueError(f"aggregates {field} does not match canonical records")
 
     manifest = metadata["index_manifest"]
     index_paths = sorted(indexes.glob("**/*.json"))
@@ -90,4 +131,8 @@ def validate_dictionary(
         if digest != manifest[relative]:
             raise ValueError(f"index digest mismatch: {relative}")
 
-    return {"executables": len(commands), "indexes": len(index_paths)}
+    return {
+        "executables": len(commands),
+        "indexes": len(index_paths),
+        "aggregates": 1 if aggregates is not None else 0,
+    }

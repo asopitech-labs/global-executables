@@ -64,6 +64,19 @@ def test_playground_fallback_and_placeholder_match_ci_refresh_schedule():
     assert "Next CI registry refresh" in page
 
 
+def test_build_copies_probe_files_with_relative_paths(tmp_path):
+    crawl = tmp_path / "crawl.json"
+    crawl.write_text(json.dumps({"status": "success", "coverage_kind": "partial", "sources": {}}))
+    output = tmp_path / "site"
+
+    _build(output, crawl, tmp_path / "missing-recipes.json")
+
+    for name in ("index.html", "map.js", "map.css"):
+        assert (output / "probes/map" / name).read_bytes() == (
+            ROOT / "playground/probes/map" / name
+        ).read_bytes()
+
+
 def test_playground_shows_ci_refresh_position_for_every_refreshed_registry():
     app = (ROOT / "playground/app.js").read_text()
 
