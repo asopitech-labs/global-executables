@@ -21,6 +21,22 @@ function shade(count, maximum) {
   return 0.12 + 0.88 * Math.sqrt(count / Math.max(maximum, 1));
 }
 
+function renderIntro(aggregates) {
+  const unique = aggregates.unique_executables;
+  const ecosystemCounts = aggregates.ecosystem_counts;
+  const providerCounts = aggregates.commands_by_provider_count;
+  const measuredCounts = [unique, ecosystemCounts.go, ecosystemCounts.pypi, providerCounts["1"], providerCounts["3+"]];
+  if (unique <= 0 || !measuredCounts.every(Number.isFinite)) throw new Error("The namespace map summary is incomplete.");
+
+  const ecosystemTotal = Object.keys(ecosystemCounts).length;
+  const goPypiShare = Math.round(100 * (ecosystemCounts.go + ecosystemCounts.pypi) / unique);
+  const singleShare = Math.round(100 * providerCounts["1"] / unique);
+  const multiShare = Math.round(100 * providerCounts["3+"] / unique);
+  const intro = byId("map-intro");
+  intro.textContent = `This page maps ${formatNumber(unique)} executable names indexed across ${ecosystemTotal} ecosystems (snapshot ${aggregates.snapshot}). Two of them — Go and PyPI — account for about ${goPypiShare}% of all names. Most names live in a single ecosystem: ${singleShare}% are shipped by exactly one provider, and only about ${multiShare}% appear under three or more — so collisions concentrate in specific prefixes, not across the whole namespace.`;
+  intro.hidden = false;
+}
+
 function renderHeatmap(shardCounts) {
   const entries = Object.entries(shardCounts).sort(([left], [right]) => left.localeCompare(right));
   const rows = [...new Set(entries.map(([shard]) => shard[0]))].sort();
@@ -178,6 +194,7 @@ async function boot() {
       warning.hidden = false;
       return;
     }
+    renderIntro(aggregates);
     renderHeatmap(aggregates.shard_counts);
     renderLengthChart(aggregates.length_by_ecosystem);
   } catch (error) {
