@@ -182,4 +182,12 @@ async function boot() {
 }
 
 $("check-form").addEventListener("submit", runCheck);
+document.querySelectorAll(".example-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = $("command-name");
+    input.value = button.dataset.commandName;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    $("check-form").requestSubmit();
+  });
+});
 boot();
