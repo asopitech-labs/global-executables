@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Check a command name against the published Global Executables index before release.">
+    <title>Before you publish that name · Global Executables</title>
+    <link rel="stylesheet" href="./preflight.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Project links">
+        <a class="brand" href="../../"><span class="brand-mark">GE</span> Global Executables</a>
+        <a href="https://github.com/asopitech-labs/global-executables">GitHub</a>
+      </nav>
+
+      <header class="hero">
+        <p class="eyebrow">PREFLIGHT CHECK · PUBLISHED INDEX</p>
+        <h1>Before you publish that name</h1>
+        <p class="lede">Check a command name against the published executable index before the release, not after the rename.</p>
+        <form id="check-form" class="check-form">
+          <label for="command-name">Command name</label>
+          <div class="input-row">
+            <input id="command-name" name="name" type="text" autocomplete="off" placeholder="e.g. envcp">
+            <button id="check-button" type="submit" disabled>Check the index</button>
+          </div>
+          <p class="input-note">Enter 1–255 characters without path separators or control characters.</p>
+        </form>
+      </header>
+
+      <section class="snapshot-strip" aria-label="Dataset snapshot">
+        <div><span>Snapshot</span><strong id="snapshot">Loading…</strong></div>
+        <div><span>Indexed names</span><strong id="indexed-count">Loading…</strong></div>
+        <p id="snapshot-note">This check uses a published snapshot, not a current registry scan.</p>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="result-heading" role="status">
+        <div class="section-heading">
+          <div><p class="kicker">CHECK RESULT</p><h2 id="result-heading">Enter a command name</h2></div>
+          <span id="coverage-badge" class="badge" hidden></span>
+        </div>
+        <p id="result-summary" class="result-summary">The result will appear here with provider evidence and coverage context.</p>
+        <p id="result-error" class="notice error" role="alert" hidden></p>
+        <p id="coverage-warning" class="notice warning" role="alert" hidden></p>
+        <dl id="record-dates" class="record-dates" hidden>
+          <div><dt>First seen</dt><dd id="first-seen">—</dd></div>
+          <div><dt>Last seen</dt><dd id="last-seen">—</dd></div>
+        </dl>
+        <div id="providers" class="providers"></div>
+        <p id="result-snapshot" class="result-snapshot">Snapshot: loading. Published data can lag registry changes.</p>
+      </section>
+
+      <section class="next-steps" aria-label="Next steps">
+        <article>
+          <p class="kicker">CHECK FROM YOUR AGENT</p>
+          <h2>Use the MCP server</h2>
+          <p>Run <code>uvx global-executables mcp</code> and connect it to your MCP client for repeat or batch checks.</p>
+          <a class="text-link" href="https://github.com/asopitech-labs/global-executables#quick-start">Read the setup guide →</a>
+        </article>
+        <article>
+          <p class="kicker">SHARE AN EXAMPLE</p>
+          <h2>What happened before release?</h2>
+          <p>Tell us about a collision you encountered or what this check was missing. The form does not ask for contact details.</p>
+          <a class="button" href="https://github.com/asopitech-labs/global-executables/issues/new?template=probe-p2-preflight.yml">Share preflight feedback</a>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="./preflight.js"></script>
+  </body>
+</html>
