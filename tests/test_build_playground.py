@@ -71,10 +71,15 @@ def test_build_copies_probe_files_with_relative_paths(tmp_path):
 
     _build(output, crawl, tmp_path / "missing-recipes.json")
 
-    for name in ("index.html", "map.js", "map.css"):
-        assert (output / "probes/map" / name).read_bytes() == (
-            ROOT / "playground/probes/map" / name
-        ).read_bytes()
+    probes = {
+        "map": ("index.html", "map.js", "map.css"),
+        "preflight": ("index.html", "preflight.js", "preflight.css"),
+    }
+    for probe, names in probes.items():
+        for name in names:
+            assert (output / "probes" / probe / name).read_bytes() == (
+                ROOT / "playground/probes" / probe / name
+            ).read_bytes()
 
 
 def test_playground_shows_ci_refresh_position_for_every_refreshed_registry():

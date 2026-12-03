@@ -1,0 +1,36 @@
+name: Preflight check feedback
+description: Share how the command-name check worked before your release.
+title: "[probe-p2] "
+body:
+  - type: input
+    id: checked-name
+    attributes:
+      label: What name did you check?
+      description: Share the command name if you are comfortable making it public.
+      placeholder: e.g. my-command
+    validations:
+      required: false
+  - type: dropdown
+    id: result
+    attributes:
+      label: What result did you get?
+      options:
+        - The name was found
+        - The name was not found
+        - A coverage warning appeared
+    validations:
+      required: true
+  - type: textarea
+    id: release-stage
+    attributes:
+      label: When did you use the check?
+      description: Tell us which stage you had reached before publishing or releasing.
+    validations:
+      required: true
+  - type: textarea
+    id: gaps
+    attributes:
+      label: What was difficult or missing?
+      description: Share what you expected, what was unclear, or what evidence would have helped.
+    validations:
+      required: false
