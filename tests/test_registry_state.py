@@ -356,6 +356,7 @@ def test_cli_reconciles_booster_checks_against_the_canonical_catalog_snapshot(tm
     )
 
     assert completed.returncode == 0, completed.stderr
+    assert "checked=4 catalog_checked=1" in completed.stdout
     entry = load_state(state)["sources"]["go"]
     assert (entry["cursor"], entry["catalog_size"], entry["catalog_since"]) == (
         3, 4, "2026-09-28T11:03:26Z",
@@ -368,7 +369,8 @@ def test_cli_reconciles_booster_checks_against_the_canonical_catalog_snapshot(tm
     assert entry["catalog_unresolved"] == 2
     assert entry["catalog_fulfillment_complete"] is False
     source_report = json.loads(report.read_text())["sources"]["go"]
-    assert source_report["checked"] == 1
+    assert source_report["checked"] == 4
+    assert source_report["catalog_checked"] == 1
     assert source_report["catalog_discovered"] == source_report["catalog_size"] == 4
     assert source_report["catalog_dead"] == 1
     assert source_report["catalog_live"] == 3

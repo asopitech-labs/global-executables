@@ -208,7 +208,11 @@ def reconcile_catalog(state: Path, source: str, catalog: Path, cache: Path, repo
         "catalog_complete": fulfillment_complete,
         "catalog_discovery_complete": entry.get("catalog_complete") is True,
         "catalog_size": declared_size,
-        "checked": accounting["catalog_checked"],
+        # Keep the report contract used by the transactional crawler: ``checked`` is
+        # every schedule check, including a booster's newer-catalog entries. The
+        # membership-bound #142 count remains available separately as
+        # ``catalog_checked`` in ``accounting``.
+        "checked": len(checks),
         "complete": fulfillment_complete,
         "coverage_kind": "exhaustive" if fulfillment_complete else "partial",
         "cursor": cursor,
@@ -233,7 +237,8 @@ def reconcile_catalog(state: Path, source: str, catalog: Path, cache: Path, repo
     })
     print(
         f"reconciled {source}: cursor={cursor} catalog_size={declared_size} "
-        f"checked={accounting['catalog_checked']} dead={accounting['catalog_dead']} "
+        f"checked={len(checks)} catalog_checked={accounting['catalog_checked']} "
+        f"dead={accounting['catalog_dead']} "
         f"live={accounting['catalog_live']}"
     )
 
