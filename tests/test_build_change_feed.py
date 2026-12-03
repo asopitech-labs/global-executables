@@ -102,6 +102,36 @@ def _run_tool(
     )
 
 
+def _run_tool_to_directory(
+    repository: Path,
+    from_commit: str,
+    to_commit: str,
+    output_directory: Path,
+    *,
+    generated_at: str = "2026-12-03T00:00:00+00:00",
+) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable,
+            str(TOOL),
+            "--repo",
+            str(repository),
+            "--from-commit",
+            from_commit,
+            "--to-commit",
+            to_commit,
+            "--output-dir",
+            str(output_directory),
+            "--generated-at",
+            generated_at,
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+
+
 def test_builds_schema_valid_feed_from_tree_paths_and_history(
     snapshots: tuple[Path, str, str], tmp_path: Path
 ):
@@ -154,6 +184,47 @@ def test_output_is_append_only_and_rerun_is_idempotent(
 
     assert output.read_bytes() == first
     assert earlier.read_text() == '{"kept": true}\n'
+
+
+def test_output_directory_selects_stable_pair_name_and_rerun_is_idempotent(
+    snapshots: tuple[Path, str, str], tmp_path: Path
+):
+    repository, from_commit, to_commit = snapshots
+    output_directory = tmp_path / "reports/change-feed"
+    expected = output_directory / (
+        f"2026-12-02-{from_commit[:8]}-{to_commit[:8]}.json"
+    )
+
+    first = _run_tool_to_directory(
+        repository, from_commit, to_commit, output_directory
+    )
+    original = expected.read_bytes()
+    second = _run_tool_to_directory(
+        repository,
+        from_commit,
+        to_commit,
+        output_directory,
+        generated_at="2026-12-03T01:00:00+00:00",
+    )
+
+    assert first.stdout.strip() == str(expected)
+    assert second.stdout.strip() == str(expected)
+    assert expected.read_bytes() == original
+    assert list(output_directory.iterdir()) == [expected]
+
+
+def test_output_directory_skips_when_dictionary_head_did_not_move(
+    snapshots: tuple[Path, str, str], tmp_path: Path
+):
+    repository, _, to_commit = snapshots
+    output_directory = tmp_path / "reports/change-feed"
+
+    result = _run_tool_to_directory(
+        repository, to_commit, to_commit, output_directory
+    )
+
+    assert result.stdout.strip() == "No dictionary change; skipping change feed"
+    assert not output_directory.exists()
 
 
 def test_rejects_non_ancestor_input(

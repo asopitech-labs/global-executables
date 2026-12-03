@@ -45,6 +45,42 @@ def test_refresh_restores_and_publishes_only_the_dictionary_branch():
     assert "steps.publish_dictionary.outputs.changed == 'true'" in publish_body
 
 
+def test_refresh_appends_change_feed_after_dictionary_publish_without_failing_refresh():
+    workflow = _read(".github/workflows/refresh.yml")
+    publish = workflow.index("Publish generated dictionary")
+    change_feed = workflow.index("Append dictionary change feed")
+    reconcile = workflow.index("Mark on-demand observations indexed")
+
+    assert publish < change_feed < reconcile
+    publish_body = workflow[publish:change_feed]
+    previous = publish_body.index(
+        'previous_dictionary=$(git -C /tmp/dictionary-publish rev-parse HEAD)'
+    )
+    stage = publish_body.index("git -C /tmp/dictionary-publish add")
+    refresh_commit = publish_body.index(
+        'git -C /tmp/dictionary-publish commit -m "Refresh generated dictionary"'
+    )
+    published = publish_body.index(
+        'published_dictionary=$(git -C /tmp/dictionary-publish rev-parse HEAD)'
+    )
+    assert previous < stage < refresh_commit < published
+    assert "published_dictionary=$previous_dictionary" in publish_body
+    assert 'echo "previous_dictionary=$previous_dictionary" >> "$GITHUB_OUTPUT"' in publish_body
+    assert 'echo "published_dictionary=$published_dictionary" >> "$GITHUB_OUTPUT"' in publish_body
+
+    feed_body = workflow[change_feed:reconcile]
+    assert "if: steps.publish_dictionary.outputs.changed == 'true'" in feed_body
+    assert "continue-on-error: true" in feed_body
+    assert "python tools/build_change_feed.py" in feed_body
+    assert 'steps.publish_dictionary.outputs.previous_dictionary' in feed_body
+    assert 'steps.publish_dictionary.outputs.published_dictionary' in feed_body
+    assert "--output-dir /tmp/dictionary-publish/reports/change-feed" in feed_body
+    assert 'feed_path=$(python tools/build_change_feed.py' in feed_body
+    assert 'git -C /tmp/dictionary-publish add -- "$feed_relative"' in feed_body
+    assert "git -C /tmp/dictionary-publish add -- reports/change-feed" not in feed_body
+    assert "push origin HEAD:dictionary" in feed_body
+
+
 def test_ci_validation_restores_the_dictionary_without_replacing_pr_code():
     freshness = _read(".github/workflows/freshness.yml")
     validate = _read(".github/workflows/validate.yml")
