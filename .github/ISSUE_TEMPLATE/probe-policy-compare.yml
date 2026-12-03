@@ -1,0 +1,25 @@
+name: Policy comparison replay feedback
+description: Question a replay number or suggest another same-budget comparison.
+title: "[P4] "
+body:
+  - type: textarea
+    id: trust
+    attributes:
+      label: Which number do you not trust, or want to understand better?
+      description: Name the budget, policy, and metric if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: operation
+    attributes:
+      label: How does your catalog or mirror schedule checks today?
+      description: Share the cadence, budget, or change signals that matter in your environment.
+    validations:
+      required: false
+  - type: textarea
+    id: comparison
+    attributes:
+      label: What should we compare with the same measurements?
+      description: Suggest another policy or dataset, without assuming this replay represents production latency.
+    validations:
+      required: false

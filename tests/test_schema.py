@@ -53,3 +53,12 @@ def test_freshness_manifest_and_report_validate(tmp_path):
     report_schema = json.loads((ROOT/"schema/freshness-report.schema.json").read_text())
     Draft202012Validator(manifest_schema, format_checker=FormatChecker()).validate(json.loads(manifest.read_text()))
     Draft202012Validator(report_schema, format_checker=FormatChecker()).validate(json.loads(report_path.read_text()))
+
+
+def test_policy_replay_result_validates():
+    schema = json.loads((ROOT / "schema/policy-replay-report.schema.json").read_text())
+    result = json.loads(
+        (ROOT / "playground/probes/policy-compare/result.json").read_text()
+    )
+
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(result)
