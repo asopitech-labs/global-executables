@@ -12,6 +12,8 @@ def test_generated_records_validate(tmp_path):
     for path in (tmp_path/"data/executables").glob("**/*.json"): validator.validate(json.loads(path.read_text()))
     metadata=json.loads((ROOT/"schema/metadata.schema.json").read_text())
     Draft202012Validator(metadata,format_checker=FormatChecker()).validate(json.loads((tmp_path/"data/metadata.json").read_text()))
+    aggregates=json.loads((ROOT/"schema/aggregates.schema.json").read_text())
+    Draft202012Validator(aggregates,format_checker=FormatChecker()).validate(json.loads((tmp_path/"data/aggregates.json").read_text()))
 
 
 def test_scoped_exhaustive_coverage_validates(tmp_path):

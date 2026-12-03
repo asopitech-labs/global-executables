@@ -186,7 +186,8 @@ jobs:
           mkdir -p /tmp/dictionary-publish/data /tmp/dictionary-publish/reports
           cp -a data/executables /tmp/dictionary-publish/data/executables
           cp -a data/indexes /tmp/dictionary-publish/data/indexes
-          cp data/metadata.json data/history.json /tmp/dictionary-publish/data/
+          cp data/metadata.json data/history.json data/aggregates.json \
+            /tmp/dictionary-publish/data/
           cp reports/production-crawl.json reports/production-refresh.json \
             /tmp/dictionary-publish/reports/
           python tools/validate_dictionary.py \
@@ -196,6 +197,7 @@ jobs:
           git -C /tmp/dictionary-publish config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git -C /tmp/dictionary-publish add \
             data/executables data/indexes data/metadata.json data/history.json \
+            data/aggregates.json \
             reports/production-crawl.json reports/production-refresh.json
           if git -C /tmp/dictionary-publish diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"

@@ -38,6 +38,21 @@ def test_build_merge_indexes_and_incremental_equivalence(tmp_path):
     second={p.relative_to(tmp_path):p.read_text() for p in (tmp_path/"data").glob("**/*") if p.is_file() and p.name!="metadata.json"}
     assert first==second
 
+
+def test_publish_writes_self_consistent_namespace_aggregates(tmp_path):
+    rebuild(tmp_path, INPUTS, "2026-08-14")
+
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    aggregates = json.loads((tmp_path / "data/aggregates.json").read_text())
+
+    assert aggregates["snapshot"] == metadata["snapshot"]
+    assert aggregates["unique_executables"] == metadata["unique_executables"]
+    assert sum(aggregates["shard_counts"].values()) == metadata["unique_executables"]
+    assert sum(aggregates["commands_by_provider_count"].values()) == metadata["unique_executables"]
+    for ecosystem, lengths in aggregates["length_by_ecosystem"].items():
+        assert sum(lengths.values()) == aggregates["ecosystem_counts"][ecosystem]
+    assert "aggregates.json" not in metadata["index_manifest"]
+
 def test_search_semantics_and_similarity(tmp_path):
     rebuild(tmp_path,INPUTS,"2026-08-14"); d=Dataset(tmp_path)
     assert d.check("envcp")["status"]=="collision"

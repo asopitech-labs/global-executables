@@ -41,6 +41,7 @@ def test_refresh_restores_and_publishes_only_the_dictionary_branch():
     validated = publish_body.index("--root /tmp/dictionary-publish")
     pushed = publish_body.index("push origin HEAD:dictionary")
     assert copied < validated < pushed
+    assert "data/aggregates.json" in publish_body
     assert "steps.publish_dictionary.outputs.changed == 'true'" in publish_body
 
 
@@ -73,6 +74,7 @@ def test_program_branch_ignores_generated_dictionary_artifacts():
         "data/indexes/",
         "data/metadata.json",
         "data/history.json",
+        "data/aggregates.json",
         "reports/production-crawl.json",
         "reports/production-refresh.json",
     } <= set(ignored)
@@ -96,6 +98,56 @@ def test_published_dictionary_validator_checks_generated_contract(tmp_path):
     metadata_path.write_text(json.dumps(metadata))
     with pytest.raises(ValueError, match="canonical file count"):
         validate_dictionary(tmp_path, ROOT)
+
+
+def test_published_dictionary_validator_rejects_inconsistent_aggregates(tmp_path):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")),
+            "2026-08-14")
+    aggregates_path = tmp_path / "data/aggregates.json"
+    aggregates = json.loads(aggregates_path.read_text())
+    aggregates["shard_counts"][next(iter(aggregates["shard_counts"]))] += 1
+    aggregates_path.write_text(json.dumps(aggregates))
+
+    with pytest.raises(ValueError, match="shard_counts does not match canonical records"):
+        validate_dictionary(tmp_path, ROOT)
+
+
+@pytest.mark.parametrize(
+    ("field", "mutate"),
+    [
+        (
+            "shard_counts",
+            lambda aggregate: _redistribute(aggregate["shard_counts"]),
+        ),
+        (
+            "length_by_ecosystem",
+            lambda aggregate: _redistribute(aggregate["length_by_ecosystem"]["npm"]),
+        ),
+        (
+            "commands_by_provider_count",
+            lambda aggregate: _redistribute(aggregate["commands_by_provider_count"]),
+        ),
+    ],
+)
+def test_published_dictionary_validator_rejects_redistributed_aggregate_counts(
+    tmp_path, field, mutate
+):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")),
+            "2026-08-14")
+    aggregates_path = tmp_path / "data/aggregates.json"
+    aggregates = json.loads(aggregates_path.read_text())
+    mutate(aggregates)
+    aggregates_path.write_text(json.dumps(aggregates))
+
+    with pytest.raises(ValueError, match=rf"{field} does not match canonical records"):
+        validate_dictionary(tmp_path, ROOT)
+
+
+def _redistribute(counts):
+    populated = next(key for key, value in counts.items() if value > 0)
+    destination = next(key for key in counts if key != populated)
+    counts[populated] -= 1
+    counts[destination] += 1
 
 
 def test_published_dictionary_validator_accepts_shell_builtins(tmp_path):
