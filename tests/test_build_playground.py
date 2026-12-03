@@ -64,22 +64,24 @@ def test_playground_fallback_and_placeholder_match_ci_refresh_schedule():
     assert "Next CI registry refresh" in page
 
 
-def test_build_copies_probe_files_with_relative_paths(tmp_path):
+def test_build_excludes_probes_and_links_to_vercel(tmp_path):
     crawl = tmp_path / "crawl.json"
     crawl.write_text(json.dumps({"status": "success", "coverage_kind": "partial", "sources": {}}))
     output = tmp_path / "site"
 
     _build(output, crawl, tmp_path / "missing-recipes.json")
 
-    probes = {
-        "map": ("index.html", "map.js", "map.css"),
-        "preflight": ("index.html", "preflight.js", "preflight.css"),
-    }
-    for probe, names in probes.items():
-        for name in names:
-            assert (output / "probes" / probe / name).read_bytes() == (
-                ROOT / "playground/probes" / probe / name
-            ).read_bytes()
+    assert not (output / "probes").exists()
+    page = (output / "index.html").read_text(encoding="utf-8")
+    assert (
+        'href="https://probes.asopi.tech/preflight/">Before you publish that name</a>'
+        in page
+    )
+    assert (
+        'href="https://probes.asopi.tech/map/">The shape of the command namespace</a>'
+        in page
+    )
+    assert 'href="./probes/' not in page
 
 
 def test_playground_shows_ci_refresh_position_for_every_refreshed_registry():
