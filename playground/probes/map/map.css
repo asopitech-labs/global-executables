@@ -35,8 +35,9 @@ h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -.045em; }
 .section-heading > p { max-width: 330px; margin: 0; color: var(--muted); font-size: .75rem; line-height: 1.6; }
 .chart-caption { margin: -6px 0 16px; color: var(--muted); font-size: .75rem; line-height: 1.6; }
 .chart-scroll { min-height: 150px; overflow: auto; padding: 8px; background: rgba(0, 0, 0, .12); border-radius: 10px; }
-.chart-scroll svg { display: block; max-width: none; }
-.axis-label, .ecosystem-label { fill: var(--dim); font: 10px ui-monospace, "SFMono-Regular", Consolas, monospace; text-anchor: middle; }
+.chart-scroll svg { display: block; max-width: 100%; }
+.axis-label, .ecosystem-label { fill: var(--dim); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: var(--axis-font-size, 10px); text-anchor: middle; }
+.axis-row-label { dominant-baseline: middle; }
 .ecosystem-label { fill: var(--muted); text-anchor: end; }
 .heat-cell { cursor: pointer; outline: none; }
 .heat-cell:hover, .heat-cell:focus { stroke: var(--ink); stroke-width: 2px; }
