@@ -83,7 +83,9 @@ function renderHeatmapDetails(entries, maximum) {
 }
 
 function renderHeatmap(shardCounts) {
-  const entries = Object.entries(shardCounts).sort(([left], [right]) => left.localeCompare(right));
+  const entries = Object.entries(shardCounts)
+    .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard))
+    .sort(([left], [right]) => left.localeCompare(right));
   const rows = [...new Set(entries.map(([shard]) => shard[0]))].sort();
   const columns = [...new Set(entries.map(([shard]) => shard.slice(1)))].sort();
   const cell = 25;
