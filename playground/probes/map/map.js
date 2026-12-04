@@ -24,6 +24,18 @@ function shade(count, maximum) {
   return 0.12 + 0.88 * Math.sqrt(count / Math.max(maximum, 1));
 }
 
+function heatmapCharacterClass(character) {
+  if (/^[0-9]$/.test(character)) return 0;
+  if (/^[a-z]$/.test(character)) return 1;
+  return 2;
+}
+
+function compareHeatmapCharacters(left, right) {
+  const classDifference = heatmapCharacterClass(left) - heatmapCharacterClass(right);
+  if (classDifference) return classDifference;
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
 function chartContentWidth(container) {
   const style = getComputedStyle(container);
   return Math.floor(
@@ -120,8 +132,8 @@ function renderHeatmap(shardCounts, availableWidth) {
   const entries = Object.entries(shardCounts)
     .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard))
     .sort(([left], [right]) => left.localeCompare(right));
-  const rows = [...new Set(entries.map(([shard]) => shard[0]))].sort();
-  const columns = [...new Set(entries.map(([shard]) => shard.slice(1)))].sort();
+  const rows = [...new Set(entries.map(([shard]) => shard[0]))].sort(compareHeatmapCharacters);
+  const columns = [...new Set(entries.map(([shard]) => shard.slice(1)))].sort(compareHeatmapCharacters);
   const offsetX = 54;
   const offsetY = 44;
   const trailingSpace = 18;
