@@ -8,6 +8,10 @@
     "snapshot",
     "unique_executables",
     "shard_counts",
+    "shard_length_stats",
+    "length_counts",
+    "length_mean",
+    "length_sd",
     "length_by_ecosystem",
     "ecosystem_counts",
     "commands_by_provider_count"
@@ -20,6 +24,27 @@
       "propertyNames": {"pattern": "^(?:[a-z0-9._+@-]{2}|_[0-9a-f]{2})$"},
       "additionalProperties": {"type": "integer", "minimum": 0}
     },
+    "shard_length_stats": {
+      "type": "object",
+      "propertyNames": {"pattern": "^(?:[a-z0-9._+@-]{2}|_[0-9a-f]{2})$"},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 3,
+        "prefixItems": [
+          {"type": "integer", "minimum": 1},
+          {"type": "number", "minimum": 0},
+          {"type": "number", "minimum": 0}
+        ],
+        "items": false
+      }
+    },
+    "length_counts": {
+      "type": "object",
+      "propertyNames": {"pattern": "^[1-9][0-9]*$"},
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "length_mean": {"type": "number", "minimum": 0},
+    "length_sd": {"type": "number", "minimum": 0},
     "length_by_ecosystem": {
       "type": "object",
       "propertyNames": {"minLength": 1},

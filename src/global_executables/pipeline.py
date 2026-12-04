@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import shutil
 from collections import defaultdict
 from dataclasses import dataclass
@@ -295,15 +296,28 @@ def publish(root: Path, records: list[dict[str, Any]], coverage: dict[str, Any],
     ecosystems: dict[str, list[str]] = defaultdict(list); trigrams: dict[str, list[str]] = defaultdict(list)
     scopes: dict[tuple[str, str], list[str]] = defaultdict(list)
     length_by_ecosystem: dict[str, dict[int, int]] = defaultdict(lambda: defaultdict(int))
+    shard_length_moments: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
+    length_counts: dict[int, int] = defaultdict(int)
+    length_total = 0
+    length_squared_total = 0
     commands_by_provider_count = {"1": 0, "2": 0, "3+": 0}
     for record in records:
         command = record["command"]
-        out = data / "executables" / shard(command) / filename(command)
+        command_shard = shard(command)
+        command_length = len(command)
+        out = data / "executables" / command_shard / filename(command)
         out.parent.mkdir(parents=True, exist_ok=True); out.write_text(dumps(record))
-        prefixes[shard(command)].append(command); lengths[len(command)].append(command)
+        prefixes[command_shard].append(command); lengths[command_length].append(command)
+        length_counts[command_length] += 1
+        length_total += command_length
+        length_squared_total += command_length ** 2
+        shard_moments = shard_length_moments[command_shard]
+        shard_moments[0] += 1
+        shard_moments[1] += command_length
+        shard_moments[2] += command_length ** 2
         for eco in sorted({p["ecosystem"] for p in record["providers"]}):
             ecosystems[eco].append(command)
-            length_by_ecosystem[eco][len(command)] += 1
+            length_by_ecosystem[eco][command_length] += 1
         provider_count = len(record["providers"])
         commands_by_provider_count["3+" if provider_count >= 3 else str(provider_count)] += 1
         for provider in record["providers"]:
@@ -335,10 +349,27 @@ def publish(root: Path, records: list[dict[str, Any]], coverage: dict[str, Any],
                 "coverage": coverage, "index_manifest": manifest}
     metadata["negative_lookup"] = coverage_scope(metadata)
     data.mkdir(exist_ok=True); (data / "metadata.json").write_text(dumps(metadata))
+    shard_counts = {}
+    shard_length_stats = {}
+    for key, (count, total, squared_total) in sorted(shard_length_moments.items()):
+        mean = total / count
+        variance = max(0.0, squared_total / count - mean ** 2)
+        shard_counts[key] = count
+        shard_length_stats[key] = [count, round(mean, 2), round(math.sqrt(variance), 2)]
+    if records:
+        length_mean = length_total / len(records)
+        length_variance = max(0.0, length_squared_total / len(records) - length_mean ** 2)
+        length_sd = math.sqrt(length_variance)
+    else:
+        length_mean = length_sd = 0.0
     aggregates = {
         "snapshot": snapshot,
         "unique_executables": len(records),
-        "shard_counts": {key: len(names) for key, names in sorted(prefixes.items())},
+        "shard_counts": shard_counts,
+        "shard_length_stats": shard_length_stats,
+        "length_counts": {str(length): count for length, count in sorted(length_counts.items())},
+        "length_mean": round(length_mean, 2),
+        "length_sd": round(length_sd, 2),
         "length_by_ecosystem": {
             ecosystem: {str(length): count for length, count in sorted(counts.items())}
             for ecosystem, counts in sorted(length_by_ecosystem.items())
