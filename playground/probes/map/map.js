@@ -33,8 +33,53 @@ function renderIntro(aggregates) {
   const singleShare = Math.round(100 * providerCounts["1"] / unique);
   const multiShare = Math.round(100 * providerCounts["3+"] / unique);
   const intro = byId("map-intro");
-  intro.textContent = `This page maps ${formatNumber(unique)} executable names indexed across ${ecosystemTotal} ecosystems (snapshot ${aggregates.snapshot}). Two of them — Go and PyPI — account for about ${goPypiShare}% of all names. Most names live in a single ecosystem: ${singleShare}% are shipped by exactly one provider, and only about ${multiShare}% appear under three or more — so collisions concentrate in specific prefixes, not across the whole namespace.`;
+  intro.textContent = `This page maps ${formatNumber(unique)} executable names indexed across ${ecosystemTotal} ecosystems (snapshot ${aggregates.snapshot}). Two of them — Go and PyPI — account for about ${goPypiShare}% of all names. Most names live in a single ecosystem: ${singleShare}% are shipped by exactly one provider, and only about ${multiShare}% appear under three or more.`;
   intro.hidden = false;
+}
+
+function renderHeatmapDetails(entries, maximum) {
+  const details = byId("heatmap-details");
+  const annotations = byId("heatmap-annotations");
+  const legend = byId("heatmap-legend");
+  details.hidden = true;
+  annotations.replaceChildren();
+  legend.replaceChildren();
+
+  const nonzeroEntries = entries.filter(([, count]) => count > 0);
+  if (!nonzeroEntries.length) return;
+
+  const topEntries = [...nonzeroEntries]
+    .sort(([leftShard, leftCount], [rightShard, rightCount]) => (
+      rightCount - leftCount || leftShard.localeCompare(rightShard)
+    ))
+    .slice(0, 3);
+  topEntries.forEach(([shard, count], index) => {
+    const item = document.createElement("li");
+    item.textContent = index === 0
+      ? `Most names start with '${shard}': ${formatNumber(count)}`
+      : `'${shard}': ${formatNumber(count)}`;
+    annotations.append(item);
+  });
+
+  const minimum = Math.min(...nonzeroEntries.map(([, count]) => count));
+  const labels = document.createElement("div");
+  labels.className = "legend-labels";
+  const fewer = document.createElement("span");
+  fewer.textContent = `Fewer · ${formatNumber(minimum)}`;
+  const more = document.createElement("span");
+  more.textContent = `More · ${formatNumber(maximum)}`;
+  labels.append(fewer, more);
+
+  const strip = document.createElement("div");
+  strip.className = "legend-strip";
+  strip.style.background = `linear-gradient(to right, rgba(200, 255, 99, ${shade(minimum, maximum)}), rgba(200, 255, 99, ${shade(maximum, maximum)}))`;
+  strip.setAttribute("aria-hidden", "true");
+
+  const note = document.createElement("p");
+  note.className = "legend-note";
+  note.textContent = "Shading uses a square-root scale, so mid-range differences stay visible.";
+  legend.append(labels, strip, note);
+  details.hidden = false;
 }
 
 function renderHeatmap(shardCounts) {
@@ -95,6 +140,7 @@ function renderHeatmap(shardCounts) {
     svg.append(rect);
   }
   byId("heatmap").replaceChildren(svg);
+  renderHeatmapDetails(entries, maximum);
 }
 
 function bucketLengths(lengths) {
