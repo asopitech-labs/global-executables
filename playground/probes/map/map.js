@@ -3,6 +3,9 @@ const SVG_NS = document.getElementById("svg-namespace").namespaceURI;
 
 const byId = (id) => document.getElementById(id);
 const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value);
+const MAX_CELL = 25;
+const MIN_CELL = 9;
+const MAX_AXIS_FONT = 10;
 let shardRequestId = 0;
 
 async function fetchJson(path) {
@@ -19,6 +22,37 @@ function svgElement(name, attributes = {}) {
 
 function shade(count, maximum) {
   return 0.12 + 0.88 * Math.sqrt(count / Math.max(maximum, 1));
+}
+
+function chartContentWidth(container) {
+  const style = getComputedStyle(container);
+  return Math.floor(
+    container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
+  );
+}
+
+function observeChartWidth(container, render) {
+  let lastWidth = 0;
+  const update = () => {
+    const width = chartContentWidth(container);
+    if (width < 1 || width === lastWidth) return;
+    lastWidth = width;
+    render(width);
+  };
+  update();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(update).observe(container);
+  } else {
+    window.addEventListener("resize", update);
+  }
+}
+
+function setResponsiveMetrics(svg, cell, bandCount) {
+  const labelFont = Math.min(MAX_AXIS_FONT, Math.max(MIN_CELL, cell));
+  svg.style.setProperty("--axis-font-size", `${labelFont}px`);
+  svg.dataset.cellPitch = cell.toFixed(2);
+  svg.dataset.labelFontSize = labelFont.toFixed(2);
+  svg.dataset.columnBands = String(bandCount);
 }
 
 function renderIntro(aggregates) {
@@ -82,15 +116,24 @@ function renderHeatmapDetails(entries, maximum) {
   details.hidden = false;
 }
 
-function renderHeatmap(shardCounts) {
-  const entries = Object.entries(shardCounts).sort(([left], [right]) => left.localeCompare(right));
+function renderHeatmap(shardCounts, availableWidth) {
+  const entries = Object.entries(shardCounts)
+    .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard))
+    .sort(([left], [right]) => left.localeCompare(right));
   const rows = [...new Set(entries.map(([shard]) => shard[0]))].sort();
   const columns = [...new Set(entries.map(([shard]) => shard.slice(1)))].sort();
-  const cell = 25;
   const offsetX = 54;
   const offsetY = 44;
-  const width = offsetX + columns.length * cell + 18;
-  const height = offsetY + rows.length * cell + 18;
+  const trailingSpace = 18;
+  const usableWidth = Math.max(MIN_CELL, availableWidth - offsetX - trailingSpace);
+  const columnsAtMinimumPitch = Math.max(1, Math.floor(usableWidth / MIN_CELL));
+  const bandCount = Math.max(1, Math.ceil(columns.length / columnsAtMinimumPitch));
+  const columnsPerBand = Math.ceil(columns.length / bandCount);
+  const cell = Math.min(MAX_CELL, usableWidth / columnsPerBand);
+  const width = offsetX + columnsPerBand * cell + trailingSpace;
+  const bandGap = 18;
+  const bandPlotHeight = offsetY + rows.length * cell;
+  const height = bandCount * bandPlotHeight + (bandCount - 1) * bandGap + 18;
   const maximum = Math.max(0, ...entries.map(([, count]) => count));
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
@@ -99,24 +142,39 @@ function renderHeatmap(shardCounts) {
     role: "img",
     "aria-label": "Executable name counts by prefix shard",
   });
+  setResponsiveMetrics(svg, cell, bandCount);
 
-  columns.forEach((column, index) => {
-    const label = svgElement("text", {x: offsetX + index * cell + cell / 2, y: 28, class: "axis-label"});
-    label.textContent = column;
-    svg.append(label);
-  });
-  rows.forEach((row, index) => {
-    const label = svgElement("text", {x: 34, y: offsetY + index * cell + 17, class: "axis-label"});
-    label.textContent = row;
-    svg.append(label);
-  });
+  for (let band = 0; band < bandCount; band += 1) {
+    const bandY = band * (bandPlotHeight + bandGap);
+    columns.slice(band * columnsPerBand, (band + 1) * columnsPerBand).forEach((column, index) => {
+      const label = svgElement("text", {
+        x: offsetX + index * cell + cell / 2,
+        y: bandY + 28,
+        class: "axis-label",
+      });
+      label.textContent = column;
+      svg.append(label);
+    });
+    rows.forEach((row, index) => {
+      const label = svgElement("text", {
+        x: 34,
+        y: bandY + offsetY + index * cell + cell / 2,
+        class: "axis-label axis-row-label",
+      });
+      label.textContent = row;
+      svg.append(label);
+    });
+  }
 
   for (const [shard, count] of entries) {
     const row = rows.indexOf(shard[0]);
     const column = columns.indexOf(shard.slice(1));
+    const band = Math.floor(column / columnsPerBand);
+    const bandY = band * (bandPlotHeight + bandGap);
+    const bandColumn = column % columnsPerBand;
     const rect = svgElement("rect", {
-      x: offsetX + column * cell + 1,
-      y: offsetY + row * cell + 1,
+      x: offsetX + bandColumn * cell + 1,
+      y: bandY + offsetY + row * cell + 1,
       width: cell - 3,
       height: cell - 3,
       rx: 3,
@@ -152,14 +210,15 @@ function bucketLengths(lengths) {
   return buckets;
 }
 
-function renderLengthChart(lengthByEcosystem) {
+function renderLengthChart(lengthByEcosystem, availableWidth) {
   const ecosystems = Object.keys(lengthByEcosystem).sort();
   const rows = ecosystems.map((ecosystem) => bucketLengths(lengthByEcosystem[ecosystem]));
   const maximum = Math.max(0, ...rows.flat());
-  const cell = 25;
-  const offsetX = 126;
+  const trailingSpace = 18;
+  const offsetX = Math.min(126, Math.max(74, availableWidth - 21 * MAX_CELL - trailingSpace));
   const offsetY = 48;
-  const width = offsetX + 21 * cell + 18;
+  const cell = Math.min(MAX_CELL, (availableWidth - offsetX - trailingSpace) / 21);
+  const width = offsetX + 21 * cell + trailingSpace;
   const height = offsetY + ecosystems.length * cell + 18;
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
@@ -168,6 +227,7 @@ function renderLengthChart(lengthByEcosystem) {
     role: "img",
     "aria-label": "Executable name lengths by ecosystem",
   });
+  setResponsiveMetrics(svg, cell, 1);
 
   Array.from({length: 21}, (_, index) => index + 1).forEach((length, index) => {
     const label = svgElement("text", {x: offsetX + index * cell + cell / 2, y: 30, class: "axis-label"});
@@ -175,7 +235,11 @@ function renderLengthChart(lengthByEcosystem) {
     svg.append(label);
   });
   ecosystems.forEach((ecosystem, row) => {
-    const label = svgElement("text", {x: offsetX - 12, y: offsetY + row * cell + 17, class: "ecosystem-label"});
+    const label = svgElement("text", {
+      x: offsetX - 12,
+      y: offsetY + row * cell + cell / 2,
+      class: "ecosystem-label axis-row-label",
+    });
     label.textContent = ecosystem;
     svg.append(label);
     rows[row].forEach((count, column) => {
@@ -241,8 +305,8 @@ async function boot() {
       return;
     }
     renderIntro(aggregates);
-    renderHeatmap(aggregates.shard_counts);
-    renderLengthChart(aggregates.length_by_ecosystem);
+    observeChartWidth(byId("heatmap"), (width) => renderHeatmap(aggregates.shard_counts, width));
+    observeChartWidth(byId("length-chart"), (width) => renderLengthChart(aggregates.length_by_ecosystem, width));
   } catch (error) {
     warning.textContent = `The namespace map could not be loaded. ${error.message}`;
     warning.hidden = false;
