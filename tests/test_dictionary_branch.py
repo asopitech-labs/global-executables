@@ -148,6 +148,30 @@ def test_published_dictionary_validator_rejects_inconsistent_aggregates(tmp_path
         validate_dictionary(tmp_path, ROOT)
 
 
+def test_published_dictionary_validator_accepts_legacy_aggregates(tmp_path):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")),
+            "2026-08-14")
+    aggregates_path = tmp_path / "data/aggregates.json"
+    aggregates = json.loads(aggregates_path.read_text())
+    for field in ("shard_length_stats", "length_counts", "length_mean", "length_sd"):
+        aggregates.pop(field)
+    aggregates_path.write_text(json.dumps(aggregates))
+
+    assert validate_dictionary(tmp_path, ROOT)["aggregates"] == 1
+
+
+def test_published_dictionary_validator_rejects_inconsistent_length_stats(tmp_path):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")),
+            "2026-08-14")
+    aggregates_path = tmp_path / "data/aggregates.json"
+    aggregates = json.loads(aggregates_path.read_text())
+    aggregates["length_mean"] += 1
+    aggregates_path.write_text(json.dumps(aggregates))
+
+    with pytest.raises(ValueError, match="length_mean does not match canonical records"):
+        validate_dictionary(tmp_path, ROOT)
+
+
 @pytest.mark.parametrize(
     ("field", "mutate"),
     [

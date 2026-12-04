@@ -145,7 +145,12 @@ def validate_dictionary(
             "ecosystem_counts": dict(sorted(expected_ecosystem_counts.items())),
             "commands_by_provider_count": expected_provider_counts,
         }
+        optional_fields = {
+            "shard_length_stats", "length_counts", "length_mean", "length_sd",
+        }
         for field, expected_value in expected.items():
+            if field in optional_fields and field not in aggregates:
+                continue
             if aggregates[field] != expected_value:
                 raise ValueError(f"aggregates {field} does not match canonical records")
 
