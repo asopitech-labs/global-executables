@@ -28,15 +28,20 @@
 
       <section class="panel" aria-labelledby="prefix-heading">
         <div class="section-heading">
-          <div><p class="kicker">PREFIX DENSITY</p><h2 id="prefix-heading">Names by shard</h2></div>
+          <div><p class="kicker">NAMES BY SHARD</p><h2 id="prefix-heading">A few prefixes are crowded — most are nearly empty</h2></div>
           <p>Select a cell to read names from that shard.</p>
         </div>
+        <p class="chart-caption">Each cell is a two-character prefix — the first two characters of a command name; rows are the first character, columns the second.</p>
         <div id="heatmap" class="chart-scroll" aria-live="polite"></div>
+        <div id="heatmap-details" class="heatmap-details" hidden>
+          <ol id="heatmap-annotations" class="heatmap-annotations" aria-label="Three prefixes with the most names"></ol>
+          <div id="heatmap-legend" class="heatmap-legend"></div>
+        </div>
       </section>
 
       <section class="panel" aria-labelledby="length-heading">
         <div class="section-heading">
-          <div><p class="kicker">NAME LENGTH</p><h2 id="length-heading">Length by ecosystem</h2></div>
+          <div><p class="kicker">LENGTH BY ECOSYSTEM</p><h2 id="length-heading">Name lengths peak at eight characters</h2></div>
           <p>Lengths 21 and above are grouped as 21+.</p>
         </div>
         <div id="length-chart" class="chart-scroll" aria-live="polite"></div>
