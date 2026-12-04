@@ -21,6 +21,22 @@ function shade(count, maximum) {
   return 0.12 + 0.88 * Math.sqrt(count / Math.max(maximum, 1));
 }
 
+function renderIntro(aggregates) {
+  const unique = aggregates.unique_executables;
+  const ecosystemCounts = aggregates.ecosystem_counts;
+  const providerCounts = aggregates.commands_by_provider_count;
+  const measuredCounts = [unique, ecosystemCounts.go, ecosystemCounts.pypi, providerCounts["1"], providerCounts["3+"]];
+  if (unique <= 0 || !measuredCounts.every(Number.isFinite)) return;
+
+  const ecosystemTotal = Object.keys(ecosystemCounts).length;
+  const goPypiShare = Math.round(100 * (ecosystemCounts.go + ecosystemCounts.pypi) / unique);
+  const singleShare = Math.round(100 * providerCounts["1"] / unique);
+  const multiShare = Math.round(100 * providerCounts["3+"] / unique);
+  const intro = byId("map-intro");
+  intro.textContent = `This page maps ${formatNumber(unique)} executable names indexed across ${ecosystemTotal} ecosystems (snapshot ${aggregates.snapshot}). Two of them — Go and PyPI — account for about ${goPypiShare}% of all names. Most names live in a single ecosystem: ${singleShare}% are shipped by exactly one provider, and only about ${multiShare}% appear under three or more.`;
+  intro.hidden = false;
+}
+
 function renderHeatmapDetails(entries, maximum) {
   const details = byId("heatmap-details");
   const annotations = byId("heatmap-annotations");
@@ -224,6 +240,7 @@ async function boot() {
       warning.hidden = false;
       return;
     }
+    renderIntro(aggregates);
     renderHeatmap(aggregates.shard_counts);
     renderLengthChart(aggregates.length_by_ecosystem);
   } catch (error) {
