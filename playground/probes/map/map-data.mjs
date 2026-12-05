@@ -5,6 +5,18 @@ export const WARM_HUE = 20;
 export const DEVIATION_THRESHOLD = 0.15;
 export const MIN_DEVIATION_SAMPLE = 30;
 
+function heatmapCharacterClass(character) {
+  if (/^[a-z]$/.test(character)) return 0;
+  if (/^[0-9]$/.test(character)) return 1;
+  return 2;
+}
+
+export function compareHeatmapCharacters(left, right) {
+  const classDifference = heatmapCharacterClass(left) - heatmapCharacterClass(right);
+  if (classDifference) return classDifference;
+  return left < right ? -1 : left > right ? 1 : 0;
+}
+
 export function shade(count, maximum) {
   return 0.12 + 0.88 * Math.sqrt(count / Math.max(maximum, 1));
 }

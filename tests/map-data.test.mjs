@@ -5,6 +5,7 @@ import {
   BASE_HUE,
   bucketLengths,
   bucketNameLengths,
+  compareHeatmapCharacters,
   deviationHue,
   directionHue,
   lengthProfileDescription,
@@ -22,6 +23,15 @@ const profile = {
   mean: 10,
   sd: 2,
 };
+
+test("heatmap axes put letters before digits and keep the symbol order", () => {
+  const rows = ["9", "z", "0", "a"].sort(compareHeatmapCharacters);
+  const columns = ["_", "9", "z", ".", "0", "a", "-", "+"]
+    .sort(compareHeatmapCharacters);
+
+  assert.deepEqual(rows, ["a", "z", "0", "9"]);
+  assert.deepEqual(columns, ["a", "z", "0", "9", "+", "-", ".", "_"]);
+});
 
 test("older aggregate fixtures keep the existing map presentation", () => {
   const oldAggregates = {
