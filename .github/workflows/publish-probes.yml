@@ -46,15 +46,16 @@ jobs:
 
       - name: Replace the deploy branch
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_SHA: ${{ steps.stage.outputs.source_sha }}
           STAGE_DIR: ${{ steps.stage.outputs.directory }}
         run: |
+          auth_header="$(git config --local --get http.https://github.com/.extraheader)"
           cd "$STAGE_DIR"
           git init --initial-branch=probes-deploy
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --all
           git commit -m "Publish probes from main $SOURCE_SHA"
-          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push --force origin HEAD:refs/heads/probes-deploy
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.https://github.com/.extraheader="$auth_header" \
+            push --force origin HEAD:refs/heads/probes-deploy
