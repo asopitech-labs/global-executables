@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Compare refresh-policy measurements over fixed daily dictionary snapshots.">
+    <title>Policy comparison replay · Global Executables</title>
+    <meta property="og:title" content="Policy comparison replay · Global Executables">
+    <meta property="og:description" content="Compare refresh-policy measurements over fixed daily dictionary snapshots.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://probes.asopi.tech/policy-compare/">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="./policy-compare.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Project links">
+        <a class="brand" href="../../"><span class="brand-mark">GE</span> Global Executables</a>
+        <a href="https://github.com/asopitech-labs/global-executables/blob/main/docs/POLICY_REPLAY_STUDY.md">Study note</a>
+        <a href="./result.json">Result JSON</a>
+      </nav>
+
+      <header class="hero">
+        <p class="eyebrow">POLICY REPLAY · DAY-GRANULARITY STUDY</p>
+        <h1>Fixed intervals and change-weighted refresh, side by side</h1>
+        <p class="lede">The same snapshot history and the same check budget, measured without an overall winner.</p>
+        <dl class="summary" aria-live="polite">
+          <div><dt>Window</dt><dd id="window">Loading…</dd></div>
+          <div><dt>Snapshots</dt><dd id="snapshots">Loading…</dd></div>
+          <div><dt>Distinct paths</dt><dd id="names">Loading…</dd></div>
+          <div><dt>Events</dt><dd id="events">Loading…</dd></div>
+        </dl>
+        <p class="boundary">All delays are UTC calendar days from dictionary snapshots. They are not registry event time or production wall-clock latency.</p>
+        <p id="error" class="error" role="alert" hidden></p>
+      </header>
+
+      <section class="panel" aria-labelledby="comparison-heading">
+        <div class="section-heading">
+          <div><p class="kicker">EQUAL BUDGETS</p><h2 id="comparison-heading">Measurements by check budget</h2></div>
+          <p>Every value below is read directly from the committed JSON; this page performs no metric calculation.</p>
+        </div>
+        <div id="comparisons" class="comparisons" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="method-heading">
+        <div class="section-heading">
+          <div><p class="kicker">BOUNDARIES</p><h2 id="method-heading">What this replay does and does not know</h2></div>
+        </div>
+        <p id="mapping"></p>
+        <p id="information-boundary"></p>
+        <ul id="limitations" class="limitations"></ul>
+      </section>
+
+      <section class="feedback">
+        <h2>Question a number or add a comparison</h2>
+        <p>Tell us what you do not trust, how your catalog runs, or what should use the same measurements.</p>
+        <a class="button" href="https://github.com/asopitech-labs/global-executables/issues/new?template=probe-policy-compare.yml&amp;title=%5BP4%5D%20">Share policy replay feedback</a>
+      </section>
+    </main>
+    <script type="module" src="./policy-compare.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>

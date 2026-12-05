@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore the distribution of executable names in the Global Executables index.">
+    <title>The shape of the command namespace · Global Executables</title>
+    <meta property="og:title" content="The shape of the command namespace · Global Executables">
+    <meta property="og:description" content="Explore the distribution of executable names in the Global Executables index.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://probes.asopi.tech/map/">
+    <meta name="twitter:card" content="summary">
+    <link rel="stylesheet" href="./map.css">
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Project links">
+        <a class="brand" href="../../"><span class="brand-mark">GE</span> Global Executables</a>
+        <a href="https://github.com/asopitech-labs/global-executables">GitHub</a>
+      </nav>
+
+      <header class="hero">
+        <p class="eyebrow">NAMESPACE MAP · DATA SNAPSHOT</p>
+        <h1>The shape of the command namespace</h1>
+        <p class="lede">A map of the executable names in this index, by prefix and length.</p>
+        <p id="map-intro" class="lede" hidden></p>
+        <dl class="summary" aria-live="polite">
+          <div><dt>Snapshot</dt><dd id="snapshot">Loading…</dd></div>
+          <div><dt>Executable names</dt><dd id="total">Loading…</dd></div>
+        </dl>
+        <p class="snapshot-note">This page shows a published snapshot, not a current registry scan.</p>
+        <p id="warning" class="warning" role="alert" hidden></p>
+      </header>
+
+      <section id="prefix-panel" class="panel" aria-labelledby="prefix-heading">
+        <div class="section-heading">
+          <div><p class="kicker">NAMES BY SHARD</p><h2 id="prefix-heading">A few prefixes are crowded — most are nearly empty</h2></div>
+          <p>Select a cell to read names from that shard.</p>
+        </div>
+        <p class="chart-caption">Each cell is an index shard: usually the first two characters of a command name, with _00–_ff hash buckets for names outside that pattern.</p>
+        <div id="heatmap" class="chart-scroll" aria-live="polite"></div>
+        <div id="heatmap-details" class="heatmap-details" hidden>
+          <ol id="heatmap-annotations" class="heatmap-annotations" aria-label="Three prefixes with the most names"></ol>
+          <div id="heatmap-legend" class="heatmap-legend"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="length-heading">
+        <div class="section-heading">
+          <div><p class="kicker">LENGTH BY ECOSYSTEM</p><h2 id="length-heading">Some ecosystems run long — most stay short</h2></div>
+          <p>Debian, Ubuntu, and Go average about 13 characters, with roughly a third of names at 15+; shell, winget, and macOS average under 9. Lengths 21 and above are grouped as 21+.</p>
+        </div>
+        <div id="length-chart" class="chart-scroll" aria-live="polite"></div>
+      </section>
+
+      <section class="panel shard-panel" aria-labelledby="shard-heading">
+        <div class="section-heading">
+          <div><p class="kicker">SHARD CONTENTS</p><h2 id="shard-heading">Choose a shard</h2></div>
+          <p id="shard-count">The first 100 names will appear here.</p>
+        </div>
+        <p id="shard-error" class="warning" role="alert" hidden></p>
+        <ol id="shard-names" class="name-list"></ol>
+      </section>
+
+      <section class="feedback">
+        <h2>What did you notice?</h2>
+        <p>Tell us what you explored, what felt useful, and what other view you would like.</p>
+        <a class="button" href="https://github.com/asopitech-labs/global-executables/issues/new?template=probe-p1-namespace-map.yml">Share namespace map feedback</a>
+      </section>
+      <svg id="svg-namespace" hidden aria-hidden="true"></svg>
+    </main>
+    <script type="module" src="./map.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
