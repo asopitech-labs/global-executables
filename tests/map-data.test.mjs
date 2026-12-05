@@ -116,7 +116,7 @@ class FakeElement {
     this.listeners = {};
     this.hidden = false;
     this.textContent = "";
-    this.clientWidth = 800;
+    this.clientWidth = owner.clientWidth;
     this.parentNode = null;
     owner.all.push(this);
   }
@@ -152,6 +152,13 @@ class FakeElement {
     this.parentNode.children.splice(index, 0, element);
   }
 
+  after(element) {
+    if (!this.parentNode) return;
+    const index = this.parentNode.children.indexOf(this);
+    element.parentNode = this.parentNode;
+    this.parentNode.children.splice(index + 1, 0, element);
+  }
+
   remove() {
     if (!this.parentNode) return;
     this.parentNode.children = this.parentNode.children.filter((child) => child !== this);
@@ -160,7 +167,8 @@ class FakeElement {
 }
 
 class FakeDocument {
-  constructor(ids) {
+  constructor(ids, clientWidth = 800) {
+    this.clientWidth = clientWidth;
     this.all = [];
     this.initial = new Map(ids.map((id) => {
       const element = new FakeElement(id === "svg-namespace" ? "svg" : "div", this);
@@ -234,7 +242,115 @@ test("the page boot path preserves the old aggregate fixture presentation", asyn
       "42 names · showing the first 42",
     );
     assert.equal(document.getElementById("shard-length-chart"), null);
+    assert.equal(document.getElementById("compressed-length-panel"), null);
     assert.equal(document.getElementById("shard-error").hidden, true);
+  } finally {
+    delete globalThis.document;
+    delete globalThis.window;
+    delete globalThis.getComputedStyle;
+    delete globalThis.fetch;
+  }
+});
+
+test("the compressed shard chart uses hover intent and shares cached names with details", async () => {
+  const document = new FakeDocument([
+    "svg-namespace", "warning", "snapshot", "total", "map-intro", "prefix-panel",
+    "heatmap", "length-chart", "heatmap-details", "heatmap-annotations", "heatmap-legend",
+    "shard-heading", "shard-count", "shard-names", "shard-error",
+  ], 300);
+  document.getElementById("warning").hidden = true;
+  document.getElementById("shard-error").hidden = true;
+  const aggregates = {
+    snapshot: "current-fixture",
+    unique_executables: 6,
+    ecosystem_counts: {go: 3, pypi: 3},
+    commands_by_provider_count: {"1": 6, "3+": 0},
+    shard_counts: {aa: 1, go: 3, py: 2},
+    shard_length_stats: {
+      aa: [1, 2, 0],
+      go: [3, 4.3, 1.7],
+      py: [2, 5.5, 0.5],
+    },
+    length_counts: {"2": 1, "3": 1, "4": 1, "5": 1, "6": 2},
+    length_mean: 4.3,
+    length_sd: 1.5,
+    length_by_ecosystem: {go: {"2": 1, "4": 2}, pypi: {"5": 1, "6": 2}},
+  };
+  const metadata = {snapshot: "current-fixture", unique_executables: 6};
+  const shardNames = {
+    aa: ["aa"],
+    go: ["go", "gofmt", "gopher"],
+    py: ["pydoc", "pydeps"],
+  };
+  const prefixFetches = new Map();
+
+  globalThis.document = document;
+  globalThis.window = {
+    addEventListener() {},
+    setTimeout,
+    clearTimeout,
+  };
+  globalThis.getComputedStyle = () => ({paddingLeft: "8", paddingRight: "8"});
+  globalThis.fetch = async (url) => {
+    let value;
+    if (url.endsWith("aggregates.json")) value = aggregates;
+    else if (url.endsWith("metadata.json")) value = metadata;
+    else {
+      const shard = decodeURIComponent(url.match(/prefix\/([^/]+)\.json$/)[1]);
+      prefixFetches.set(shard, (prefixFetches.get(shard) || 0) + 1);
+      value = shardNames[shard];
+    }
+    return {ok: true, json: async () => JSON.parse(JSON.stringify(value))};
+  };
+
+  try {
+    await import("../playground/probes/map/map.js?compressed-shard-chart");
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.ok(document.getElementById("compressed-length-panel"));
+    assert.equal(
+      document.getElementById("compressed-length-chart").children[0].getAttribute("width"),
+      "284",
+    );
+    assert.match(
+      document.getElementById("compressed-length-heading").textContent,
+      /Prefix “go” · average length 4\.3/,
+    );
+    assert.equal(prefixFetches.get("go"), 1);
+
+    const cells = new Map(document.all
+      .filter((element) => element.getAttribute("class") === "heat-cell")
+      .map((element) => [element.getAttribute("aria-label").slice(0, 2), element]));
+    cells.get("aa").listeners.mouseenter();
+    cells.get("go").listeners.focus();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    assert.equal(prefixFetches.has("aa"), false);
+    assert.match(
+      document.getElementById("compressed-length-heading").textContent,
+      /Prefix “go” · average length 4\.3/,
+    );
+
+    cells.get("aa").listeners.mouseenter();
+    cells.get("aa").listeners.mouseleave();
+    cells.get("py").listeners.mouseenter();
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    assert.equal(prefixFetches.has("aa"), false);
+    assert.equal(prefixFetches.get("py"), 1);
+    assert.match(
+      document.getElementById("compressed-length-heading").textContent,
+      /Prefix “py” · average length 5\.5/,
+    );
+    cells.get("py").listeners.mouseleave();
+    assert.match(
+      document.getElementById("compressed-length-heading").textContent,
+      /Prefix “py” · average length 5\.5/,
+    );
+
+    cells.get("go").listeners.focus();
+    await new Promise((resolve) => setImmediate(resolve));
+    cells.get("go").listeners.click();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(prefixFetches.get("go"), 1);
+    assert.ok(document.getElementById("shard-length-chart"));
   } finally {
     delete globalThis.document;
     delete globalThis.window;

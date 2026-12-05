@@ -23,13 +23,31 @@ const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value);
 const MAX_CELL = 25;
 const MIN_CELL = 9;
 const MAX_AXIS_FONT = 10;
+const HOVER_INTENT_MS = 120;
 let shardRequestId = 0;
+let compressedShardRequestId = 0;
+let hoverIntentTimer = null;
 let lengthProfile = null;
+let compressedChartWidth = 0;
+let compressedChartState = null;
+const shardNamesCache = new Map();
 
 async function fetchJson(path) {
   const response = await fetch(`${RAW_BASE}/${path}`);
   if (!response.ok) throw new Error(`Request failed (${response.status}) for ${path}`);
   return response.json();
+}
+
+function fetchShardNames(shard) {
+  if (!shardNamesCache.has(shard)) {
+    const request = fetchJson(`data/indexes/prefix/${encodeURIComponent(shard)}.json`)
+      .catch((error) => {
+        shardNamesCache.delete(shard);
+        throw error;
+      });
+    shardNamesCache.set(shard, request);
+  }
+  return shardNamesCache.get(shard);
 }
 
 function svgElement(name, attributes = {}) {
@@ -248,7 +266,19 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
     const title = svgElement("title");
     title.textContent = `${shard}: ${formatNumber(count)} names`;
     rect.append(title);
-    const select = () => loadShard(shard);
+    const indicateImmediately = () => {
+      clearHoverIntent();
+      indicateShard(shard);
+    };
+    const select = () => {
+      indicateImmediately();
+      loadShard(shard);
+    };
+    if (profile) {
+      rect.addEventListener("mouseenter", () => scheduleShardIndication(shard));
+      rect.addEventListener("mouseleave", clearHoverIntent);
+      rect.addEventListener("focus", indicateImmediately);
+    }
     rect.addEventListener("click", select);
     rect.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -260,6 +290,165 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
   }
   byId("heatmap").replaceChildren(svg);
   renderHeatmapDetails(entries, maximum, profile);
+}
+
+function clearHoverIntent() {
+  if (hoverIntentTimer !== null) window.clearTimeout(hoverIntentTimer);
+  hoverIntentTimer = null;
+}
+
+function scheduleShardIndication(shard) {
+  clearHoverIntent();
+  hoverIntentTimer = window.setTimeout(() => {
+    hoverIntentTimer = null;
+    indicateShard(shard);
+  }, HOVER_INTENT_MS);
+}
+
+function createCompressedLengthPanel() {
+  const panel = document.createElement("section");
+  panel.id = "compressed-length-panel";
+  panel.className = "panel compressed-length-panel";
+  panel.setAttribute("aria-labelledby", "compressed-length-heading");
+
+  const heading = document.createElement("div");
+  heading.className = "section-heading";
+  const headingText = document.createElement("div");
+  const kicker = document.createElement("p");
+  kicker.className = "kicker";
+  kicker.textContent = "LENGTH PROFILE BY SHARD";
+  const title = document.createElement("h2");
+  title.id = "compressed-length-heading";
+  title.textContent = "Loading a shard…";
+  headingText.append(kicker, title);
+  heading.append(headingText);
+
+  const chart = document.createElement("div");
+  chart.id = "compressed-length-chart";
+  chart.className = "compressed-length-chart";
+  chart.setAttribute("aria-live", "polite");
+  panel.append(heading, chart);
+  byId("prefix-panel").after(panel);
+  observeChartWidth(chart, (width) => {
+    compressedChartWidth = width;
+    if (compressedChartState) {
+      renderCompressedLengthChart(
+        compressedChartState.shard,
+        compressedChartState.names,
+        lengthProfile,
+        width,
+      );
+    }
+  });
+}
+
+function compressedChartElements(shard, width) {
+  const offsetX = 42;
+  const offsetY = 32;
+  const trailingSpace = 8;
+  const rowHeight = 8;
+  const plotWidth = Math.max(1, width - offsetX - trailingSpace);
+  const height = offsetY + 21 * rowHeight + 8;
+  const svg = svgElement("svg", {
+    viewBox: `0 0 ${width} ${height}`,
+    width,
+    height,
+    role: "img",
+  });
+  svg.style.setProperty("--axis-font-size", "9px");
+
+  const axisTitle = svgElement("text", {x: offsetX - 7, y: 17, class: "distribution-axis-title"});
+  axisTitle.textContent = "length";
+  const shardKey = svgElement("rect", {x: offsetX + 8, y: 9, width: 14, height: 8, class: "distribution-shard-key"});
+  const shardKeyLabel = svgElement("text", {x: offsetX + 28, y: 17, class: "distribution-key-label"});
+  shardKeyLabel.textContent = `shard ${shard}`;
+  const globalKey = svgElement("rect", {x: offsetX + 100, y: 9, width: 14, height: 8, class: "distribution-global"});
+  const globalKeyLabel = svgElement("text", {x: offsetX + 120, y: 17, class: "distribution-key-label"});
+  globalKeyLabel.textContent = "global";
+  svg.append(axisTitle, shardKey, shardKeyLabel, globalKey, globalKeyLabel);
+
+  const outlines = [];
+  const bars = [];
+  const titles = [];
+  for (let index = 0; index < 21; index += 1) {
+    const y = offsetY + index * rowHeight;
+    if ([0, 4, 9, 14, 20].includes(index)) {
+      const label = svgElement("text", {
+        x: offsetX - 7,
+        y: y + (rowHeight - 2) / 2,
+        class: "axis-label axis-row-label distribution-length-label",
+      });
+      label.textContent = index === 20 ? "21+" : String(index + 1);
+      svg.append(label);
+    }
+    const outline = svgElement("rect", {
+      x: offsetX,
+      y,
+      width: 0,
+      height: rowHeight - 2,
+      class: "distribution-global compressed-distribution-bar",
+    });
+    const bar = svgElement("rect", {
+      x: offsetX,
+      y: y + 1,
+      width: 0,
+      height: rowHeight - 4,
+      class: "distribution-shard compressed-distribution-bar",
+    });
+    const title = svgElement("title");
+    bar.append(title);
+    outlines.push(outline);
+    bars.push(bar);
+    titles.push(title);
+    svg.append(outline, bar);
+  }
+  return {svg, width, plotWidth, shardKeyLabel, outlines, bars, titles};
+}
+
+function renderCompressedLengthChart(shard, shardNames, profile, width) {
+  const stats = profile.shardStats[shard];
+  const title = byId("compressed-length-heading");
+  title.textContent = `Prefix “${shard}” · average length ${stats[1].toFixed(1)}`;
+
+  const chart = byId("compressed-length-chart");
+  if (!compressedChartState?.elements || compressedChartState.elements.width !== width) {
+    const elements = compressedChartElements(shard, width);
+    chart.replaceChildren(elements.svg);
+    compressedChartState = {shard, names: shardNames, elements};
+  }
+
+  const {elements} = compressedChartState;
+  const shardBuckets = bucketNameLengths(shardNames);
+  const globalBuckets = normaliseBuckets(bucketLengths(profile.lengthCounts), shardNames.length);
+  const maximum = Math.max(1, ...shardBuckets, ...globalBuckets);
+  elements.svg.setAttribute(
+    "aria-label",
+    `Name length distribution for shard ${shard} compared with the global distribution`,
+  );
+  elements.shardKeyLabel.textContent = `shard ${shard}`;
+  shardBuckets.forEach((count, index) => {
+    const globalCount = globalBuckets[index];
+    elements.outlines[index].setAttribute("width", elements.plotWidth * globalCount / maximum);
+    elements.bars[index].setAttribute("width", elements.plotWidth * count / maximum);
+    elements.titles[index].textContent = `${index === 20 ? "21+" : index + 1} characters: shard ${count}, global ${globalCount.toFixed(1)}`;
+  });
+  compressedChartState = {shard, names: shardNames, elements};
+}
+
+async function indicateShard(shard) {
+  if (!lengthProfile || !byId("compressed-length-panel")) return;
+  const stats = lengthProfile.shardStats[shard];
+  if (!stats) return;
+  const requestId = ++compressedShardRequestId;
+  byId("compressed-length-heading").textContent = `Prefix “${shard}” · loading length profile…`;
+  try {
+    const shardNames = await fetchShardNames(shard);
+    if (requestId !== compressedShardRequestId) return;
+    renderCompressedLengthChart(shard, shardNames, lengthProfile, compressedChartWidth);
+  } catch (error) {
+    if (requestId !== compressedShardRequestId) return;
+    byId("compressed-length-heading").textContent = `Prefix “${shard}” · length profile unavailable`;
+  }
 }
 
 function renderLengthChart(lengthByEcosystem, availableWidth) {
@@ -398,7 +587,7 @@ async function loadShard(shard) {
   removeShardLengthChart();
   error.hidden = true;
   try {
-    const shardNames = await fetchJson(`data/indexes/prefix/${encodeURIComponent(shard)}.json`);
+    const shardNames = await fetchShardNames(shard);
     if (requestId !== shardRequestId) return;
     const stats = lengthProfile?.shardStats[shard];
     count.textContent = shardSummary(shardNames.length, stats);
@@ -435,6 +624,15 @@ async function boot() {
     }
     renderIntro(aggregates);
     lengthProfile = lengthProfileFromAggregates(aggregates);
+    if (lengthProfile) {
+      createCompressedLengthPanel();
+      const initialShard = Object.entries(aggregates.shard_counts)
+        .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard) && lengthProfile.shardStats[shard])
+        .sort(([leftShard, leftCount], [rightShard, rightCount]) => (
+          rightCount - leftCount || leftShard.localeCompare(rightShard)
+        ))[0]?.[0];
+      if (initialShard) indicateShard(initialShard);
+    }
     observeChartWidth(byId("heatmap"), (width) => renderHeatmap(aggregates.shard_counts, width, lengthProfile));
     observeChartWidth(byId("length-chart"), (width) => renderLengthChart(aggregates.length_by_ecosystem, width));
   } catch (error) {
