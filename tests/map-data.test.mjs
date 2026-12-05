@@ -316,6 +316,21 @@ test("the compressed shard chart uses hover intent and shares cached names with 
       /Prefix “go” · average length 4\.3/,
     );
     assert.equal(prefixFetches.get("go"), 1);
+    const compressedSvg = document.getElementById("compressed-length-chart").children[0];
+    assert.equal(
+      compressedSvg.children.some((element) => (
+        element.getAttribute("class") === "distribution-global compressed-distribution-bar"
+        && element.getAttribute("y") === "192"
+      )),
+      false,
+    );
+    assert.equal(
+      compressedSvg.children.some((element) => (
+        element.getAttribute("class") === "distribution-shard compressed-distribution-bar"
+        && element.getAttribute("y") === "193"
+      )),
+      true,
+    );
 
     const cells = new Map(document.all
       .filter((element) => element.getAttribute("class") === "heat-cell")
@@ -350,7 +365,23 @@ test("the compressed shard chart uses hover intent and shares cached names with 
     cells.get("go").listeners.click();
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(prefixFetches.get("go"), 1);
-    assert.ok(document.getElementById("shard-length-chart"));
+    const shardLengthChart = document.getElementById("shard-length-chart");
+    assert.ok(shardLengthChart);
+    const shardLengthSvg = shardLengthChart.children[0];
+    assert.equal(
+      shardLengthSvg.children.some((element) => (
+        element.getAttribute("class") === "distribution-global"
+        && element.getAttribute("y") === "348"
+      )),
+      false,
+    );
+    assert.equal(
+      shardLengthSvg.children.some((element) => (
+        element.getAttribute("class") === "distribution-shard"
+        && element.getAttribute("y") === "350"
+      )),
+      true,
+    );
   } finally {
     delete globalThis.document;
     delete globalThis.window;

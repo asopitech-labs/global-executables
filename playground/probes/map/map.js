@@ -381,7 +381,7 @@ function compressedChartElements(shard, width) {
       label.textContent = index === 20 ? "21+" : String(index + 1);
       svg.append(label);
     }
-    const outline = svgElement("rect", {
+    const outline = index === 20 ? null : svgElement("rect", {
       x: offsetX,
       y,
       width: 0,
@@ -400,7 +400,8 @@ function compressedChartElements(shard, width) {
     outlines.push(outline);
     bars.push(bar);
     titles.push(title);
-    svg.append(outline, bar);
+    if (outline) svg.append(outline);
+    svg.append(bar);
   }
   return {svg, width, plotWidth, shardKeyLabel, outlines, bars, titles};
 }
@@ -428,7 +429,7 @@ function renderCompressedLengthChart(shard, shardNames, profile, width) {
   elements.shardKeyLabel.textContent = `shard ${shard}`;
   shardBuckets.forEach((count, index) => {
     const globalCount = globalBuckets[index];
-    elements.outlines[index].setAttribute("width", elements.plotWidth * globalCount / maximum);
+    elements.outlines[index]?.setAttribute("width", elements.plotWidth * globalCount / maximum);
     elements.bars[index].setAttribute("width", elements.plotWidth * count / maximum);
     elements.titles[index].textContent = `${index === 20 ? "21+" : index + 1} characters: shard ${count}, global ${globalCount.toFixed(1)}`;
   });
@@ -553,13 +554,6 @@ function renderShardLengthChart(shard, shardNames, profile) {
     });
     label.textContent = index === 20 ? "21+" : String(index + 1);
     const globalCount = globalBuckets[index];
-    const outline = svgElement("rect", {
-      x: offsetX,
-      y,
-      width: plotWidth * globalCount / maximum,
-      height: rowHeight - 3,
-      class: "distribution-global",
-    });
     const bar = svgElement("rect", {
       x: offsetX,
       y: y + 2,
@@ -570,7 +564,18 @@ function renderShardLengthChart(shard, shardNames, profile) {
     const title = svgElement("title");
     title.textContent = `${index === 20 ? "21+" : index + 1} characters: shard ${count}, global ${globalCount.toFixed(1)}`;
     bar.append(title);
-    svg.append(label, outline, bar);
+    svg.append(label);
+    if (index !== 20) {
+      const outline = svgElement("rect", {
+        x: offsetX,
+        y,
+        width: plotWidth * globalCount / maximum,
+        height: rowHeight - 3,
+        class: "distribution-global",
+      });
+      svg.append(outline);
+    }
+    svg.append(bar);
   });
   chart.replaceChildren(svg);
 }
