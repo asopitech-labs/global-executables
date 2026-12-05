@@ -3,6 +3,7 @@ import {
   BASE_SATURATION,
   bucketLengths,
   bucketNameLengths,
+  compareHeatmapCharacters,
   deviationHue,
   lengthProfileDescription,
   lengthProfileFromAggregates,
@@ -34,18 +35,6 @@ function svgElement(name, attributes = {}) {
   const element = document.createElementNS(SVG_NS, name);
   for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, String(value));
   return element;
-}
-
-function heatmapCharacterClass(character) {
-  if (/^[0-9]$/.test(character)) return 0;
-  if (/^[a-z]$/.test(character)) return 1;
-  return 2;
-}
-
-function compareHeatmapCharacters(left, right) {
-  const classDifference = heatmapCharacterClass(left) - heatmapCharacterClass(right);
-  if (classDifference) return classDifference;
-  return left < right ? -1 : left > right ? 1 : 0;
 }
 
 function chartContentWidth(container) {
