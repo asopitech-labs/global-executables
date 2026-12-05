@@ -8,7 +8,6 @@ import {
   compareHeatmapCharacters,
   deviationHue,
   directionHue,
-  isHashBucketShard,
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
@@ -17,7 +16,6 @@ import {
   normaliseBuckets,
   prefixFill,
   shade,
-  shardFill,
   shardSummary,
 } from "../playground/probes/map/map-data.mjs";
 
@@ -59,20 +57,6 @@ test("noise-floor cells retain the exact neutral fill", () => {
   assert.equal(
     lengthProfileDescription([29, 12, 2], profile),
     "average length 12.0 ± 2.0; no length-deviation claim",
-  );
-});
-
-test("catch-all shards keep count brightness without deviation hue", () => {
-  assert.equal(isHashBucketShard("_00"), true);
-  assert.equal(isHashBucketShard("_ff"), true);
-  assert.equal(isHashBucketShard("go"), false);
-  assert.equal(
-    shardFill("_00", 40, 100, [40, 12, 2], profile),
-    neutralFill(40, 100),
-  );
-  assert.notEqual(
-    shardFill("go", 40, 100, [40, 12, 2], profile),
-    neutralFill(40, 100),
   );
 });
 
@@ -362,8 +346,7 @@ test("the compressed shard chart uses hover intent and shares cached names with 
     const cells = new Map(document.all
       .filter((element) => element.getAttribute("class") === "heat-cell")
       .map((element) => [element.getAttribute("aria-label").split(":", 1)[0], element]));
-    assert.equal(cells.get("_00").getAttribute("fill"), neutralFill(3, 3));
-    assert.equal(cells.get("_00").getAttribute("aria-label"), "_00: 40 names");
+    assert.equal(cells.has("_00"), false);
     assert.equal(cells.get("go").getAttribute("fill"), neutralFill(3, 3));
     assert.equal(
       document.getElementById("heatmap-annotations").children.some((element) => (

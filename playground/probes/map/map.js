@@ -5,15 +5,14 @@ import {
   bucketNameLengths,
   compareHeatmapCharacters,
   deviationHue,
-  isHashBucketShard,
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
   lengthScaleMaximum,
   neutralFill,
   normaliseBuckets,
+  prefixFill,
   shade,
-  shardFill,
   shardSummary,
 } from "./map-data.mjs";
 
@@ -197,8 +196,8 @@ function renderHeatmapDetails(entries, maximum, profile) {
 
 function renderHeatmap(shardCounts, availableWidth, profile) {
   const entries = Object.entries(shardCounts)
+    .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard))
     .sort(([left], [right]) => left.localeCompare(right));
-  const regularEntries = entries.filter(([shard]) => !isHashBucketShard(shard));
   const rows = [...new Set(entries.map(([shard]) => shard[0]))].sort(compareHeatmapCharacters);
   const columns = [...new Set(entries.map(([shard]) => shard.slice(1)))].sort(compareHeatmapCharacters);
   const offsetX = 54;
@@ -213,14 +212,13 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
   const bandGap = 18;
   const bandPlotHeight = offsetY + rows.length * cell;
   const height = bandCount * bandPlotHeight + (bandCount - 1) * bandGap + 18;
-  const scaleEntries = regularEntries.length ? regularEntries : entries;
-  const maximum = Math.max(0, ...scaleEntries.map(([, count]) => count));
+  const maximum = Math.max(0, ...entries.map(([, count]) => count));
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     width,
     height,
     role: "img",
-    "aria-label": "Executable name counts by index shard",
+    "aria-label": "Executable name counts by prefix shard",
   });
   setResponsiveMetrics(svg, cell, bandCount);
 
@@ -252,9 +250,7 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
     const band = Math.floor(column / columnsPerBand);
     const bandY = band * (bandPlotHeight + bandGap);
     const bandColumn = column % columnsPerBand;
-    const lengthDescription = isHashBucketShard(shard)
-      ? null
-      : lengthProfileDescription(profile?.shardStats[shard], profile);
+    const lengthDescription = lengthProfileDescription(profile?.shardStats[shard], profile);
     const cellLabel = `${shard}: ${formatNumber(count)} names${lengthDescription ? `; ${lengthDescription}` : ""}`;
     const rect = svgElement("rect", {
       x: offsetX + bandColumn * cell + 1,
@@ -263,7 +259,7 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
       height: cell - 3,
       rx: 3,
       class: "heat-cell",
-      fill: shardFill(shard, count, maximum, profile?.shardStats[shard], profile),
+      fill: prefixFill(count, maximum, profile?.shardStats[shard], profile),
       tabindex: 0,
       role: "button",
       "aria-label": cellLabel,
@@ -294,7 +290,7 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
     svg.append(rect);
   }
   byId("heatmap").replaceChildren(svg);
-  renderHeatmapDetails(regularEntries, maximum, profile);
+  renderHeatmapDetails(entries, maximum, profile);
 }
 
 function clearHoverIntent() {
@@ -639,7 +635,7 @@ async function boot() {
     if (lengthProfile) {
       createCompressedLengthPanel();
       const initialShard = Object.entries(aggregates.shard_counts)
-        .filter(([shard]) => !isHashBucketShard(shard) && lengthProfile.shardStats[shard])
+        .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard) && lengthProfile.shardStats[shard])
         .sort(([leftShard, leftCount], [rightShard, rightCount]) => (
           rightCount - leftCount || leftShard.localeCompare(rightShard)
         ))[0]?.[0];
