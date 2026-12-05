@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -68,6 +69,10 @@ def validate_dictionary(
 
     commands: set[str] = set()
     expected_shard_counts: Counter[str] = Counter()
+    expected_shard_length_moments: dict[str, list[int]] = defaultdict(lambda: [0, 0])
+    expected_length_counts: Counter[str] = Counter()
+    expected_length_total = 0
+    expected_length_squared_total = 0
     expected_length_by_ecosystem: dict[str, Counter[str]] = defaultdict(Counter)
     expected_ecosystem_counts: Counter[str] = Counter()
     expected_provider_counts = {"1": 0, "2": 0, "3+": 0}
@@ -85,9 +90,17 @@ def validate_dictionary(
         if command in commands:
             raise ValueError(f"duplicate canonical command: {command}")
         commands.add(command)
-        expected_shard_counts[shard(command)] += 1
+        command_shard = shard(command)
+        command_length = len(command)
+        expected_shard_counts[command_shard] += 1
+        shard_moments = expected_shard_length_moments[command_shard]
+        shard_moments[0] += command_length
+        shard_moments[1] += command_length ** 2
+        expected_length_counts[str(command_length)] += 1
+        expected_length_total += command_length
+        expected_length_squared_total += command_length ** 2
         for ecosystem in {provider["ecosystem"] for provider in record["providers"]}:
-            expected_length_by_ecosystem[ecosystem][str(len(command))] += 1
+            expected_length_by_ecosystem[ecosystem][str(command_length)] += 1
             expected_ecosystem_counts[ecosystem] += 1
         provider_count = len(record["providers"])
         expected_provider_counts["3+" if provider_count >= 3 else str(provider_count)] += 1
@@ -105,8 +118,26 @@ def validate_dictionary(
             raise ValueError("aggregates snapshot does not match metadata snapshot")
         if aggregates["unique_executables"] != metadata["unique_executables"]:
             raise ValueError("aggregates unique_executables does not match metadata")
+        expected_shard_length_stats = {}
+        for key, count in sorted(expected_shard_counts.items()):
+            total, squared_total = expected_shard_length_moments[key]
+            mean = total / count
+            variance = max(0.0, squared_total / count - mean ** 2)
+            expected_shard_length_stats[key] = [
+                count, round(mean, 2), round(math.sqrt(variance), 2),
+            ]
+        length_mean = expected_length_total / len(commands)
+        length_variance = max(
+            0.0, expected_length_squared_total / len(commands) - length_mean ** 2
+        )
         expected = {
             "shard_counts": dict(sorted(expected_shard_counts.items())),
+            "shard_length_stats": expected_shard_length_stats,
+            "length_counts": dict(sorted(
+                expected_length_counts.items(), key=lambda item: int(item[0])
+            )),
+            "length_mean": round(length_mean, 2),
+            "length_sd": round(math.sqrt(length_variance), 2),
             "length_by_ecosystem": {
                 ecosystem: dict(sorted(lengths.items(), key=lambda item: int(item[0])))
                 for ecosystem, lengths in sorted(expected_length_by_ecosystem.items())
@@ -114,7 +145,12 @@ def validate_dictionary(
             "ecosystem_counts": dict(sorted(expected_ecosystem_counts.items())),
             "commands_by_provider_count": expected_provider_counts,
         }
+        optional_fields = {
+            "shard_length_stats", "length_counts", "length_mean", "length_sd",
+        }
         for field, expected_value in expected.items():
+            if field in optional_fields and field not in aggregates:
+                continue
             if aggregates[field] != expected_value:
                 raise ValueError(f"aggregates {field} does not match canonical records")
 

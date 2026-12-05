@@ -48,10 +48,49 @@ def test_publish_writes_self_consistent_namespace_aggregates(tmp_path):
     assert aggregates["snapshot"] == metadata["snapshot"]
     assert aggregates["unique_executables"] == metadata["unique_executables"]
     assert sum(aggregates["shard_counts"].values()) == metadata["unique_executables"]
+    assert {
+        shard_key: stats[0]
+        for shard_key, stats in aggregates["shard_length_stats"].items()
+    } == aggregates["shard_counts"]
+    assert sum(
+        stats[0] for stats in aggregates["shard_length_stats"].values()
+    ) == sum(aggregates["shard_counts"].values())
+    assert sum(aggregates["length_counts"].values()) == metadata["unique_executables"]
     assert sum(aggregates["commands_by_provider_count"].values()) == metadata["unique_executables"]
     for ecosystem, lengths in aggregates["length_by_ecosystem"].items():
         assert sum(lengths.values()) == aggregates["ecosystem_counts"][ecosystem]
     assert "aggregates.json" not in metadata["index_manifest"]
+
+
+def test_publish_writes_unique_name_length_statistics(tmp_path):
+    observations = tmp_path / "names.jsonl"
+    rows = [
+        {"command": "a", "ecosystem": "npm", "package": "a"},
+        {"command": "a", "ecosystem": "pypi", "package": "a"},
+        {"command": "ab", "ecosystem": "npm", "package": "ab"},
+        {"command": "abc", "ecosystem": "npm", "package": "abc"},
+        {"command": "☃", "ecosystem": "npm", "package": "snowman"},
+    ]
+    observations.write_text("".join(json.dumps({
+        **row,
+        "version": "1",
+        "repository": None,
+        "source": "fixture",
+        "confidence": "direct",
+    }) + "\n" for row in rows))
+
+    rebuild(tmp_path, [observations], "2026-12-04")
+
+    aggregates = json.loads((tmp_path / "data/aggregates.json").read_text())
+    assert aggregates["unique_executables"] == 4
+    assert aggregates["length_counts"] == {"1": 2, "2": 1, "3": 1}
+    assert aggregates["length_mean"] == 1.75
+    assert aggregates["length_sd"] == .83
+    assert aggregates["shard_length_stats"] == {
+        "a_": [1, 1.0, 0.0],
+        "ab": [2, 2.5, .5],
+        shard("☃"): [1, 1.0, 0.0],
+    }
 
 def test_search_semantics_and_similarity(tmp_path):
     rebuild(tmp_path,INPUTS,"2026-08-14"); d=Dataset(tmp_path)
