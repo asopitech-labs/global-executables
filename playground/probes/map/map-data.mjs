@@ -124,6 +124,11 @@ export function bucketLengths(lengths) {
   return buckets;
 }
 
+export function lengthAxisTicks(cellPitch) {
+  if (cellPitch >= 14) return Array.from({length: 21}, (_, index) => index + 1);
+  return [1, 5, 10, 15, 21];
+}
+
 export function bucketNameLengths(names) {
   const counts = {};
   for (const name of names) {

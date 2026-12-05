@@ -5,6 +5,7 @@ import {
   bucketNameLengths,
   compareHeatmapCharacters,
   deviationHue,
+  lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
   neutralFill,
@@ -280,7 +281,8 @@ function renderLengthChart(lengthByEcosystem, availableWidth) {
   });
   setResponsiveMetrics(svg, cell, 1);
 
-  Array.from({length: 21}, (_, index) => index + 1).forEach((length, index) => {
+  lengthAxisTicks(cell).forEach((length) => {
+    const index = length - 1;
     const label = svgElement("text", {x: offsetX + index * cell + cell / 2, y: 30, class: "axis-label"});
     label.textContent = length === 21 ? "21+" : String(length);
     svg.append(label);

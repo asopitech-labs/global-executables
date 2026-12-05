@@ -8,6 +8,7 @@ import {
   compareHeatmapCharacters,
   deviationHue,
   directionHue,
+  lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
   neutralFill,
@@ -31,6 +32,11 @@ test("heatmap axes put letters before digits and keep the symbol order", () => {
 
   assert.deepEqual(rows, ["a", "z", "0", "9"]);
   assert.deepEqual(columns, ["a", "z", "0", "9", "+", "-", ".", "_"]);
+});
+
+test("length chart thins column labels only when their pitch is narrow", () => {
+  assert.deepEqual(lengthAxisTicks(12), [1, 5, 10, 15, 21]);
+  assert.deepEqual(lengthAxisTicks(14), Array.from({length: 21}, (_, index) => index + 1));
 });
 
 test("older aggregate fixtures keep the existing map presentation", () => {
