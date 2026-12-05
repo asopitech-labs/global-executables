@@ -25,6 +25,10 @@ export function neutralFill(count, maximum) {
   return `rgba(200, 255, 99, ${shade(count, maximum)})`;
 }
 
+export function isHashBucketShard(shard) {
+  return /^_[0-9a-f]{2}$/.test(shard);
+}
+
 function finiteNonnegative(value) {
   return Number.isFinite(value) && value >= 0;
 }
@@ -114,6 +118,13 @@ export function prefixFill(count, maximum, stats, profile) {
   return `hsla(${deviationHue(deviation).toFixed(2)}, ${BASE_SATURATION}%, ${BASE_LIGHTNESS}%, ${shade(count, maximum)})`;
 }
 
+export function shardFill(shard, count, maximum, stats, profile) {
+  if (isHashBucketShard(shard)) {
+    return neutralFill(Math.min(count, maximum), maximum);
+  }
+  return prefixFill(count, maximum, stats, profile);
+}
+
 export function bucketLengths(lengths) {
   const buckets = Array.from({length: 21}, () => 0);
   for (const [rawLength, count] of Object.entries(lengths)) {
@@ -122,6 +133,10 @@ export function bucketLengths(lengths) {
     buckets[Math.min(length, 21) - 1] += count;
   }
   return buckets;
+}
+
+export function lengthScaleMaximum(...bucketSets) {
+  return Math.max(1, ...bucketSets.flatMap((buckets) => buckets.slice(0, 20)));
 }
 
 export function lengthAxisTicks(cellPitch) {

@@ -8,13 +8,16 @@ import {
   compareHeatmapCharacters,
   deviationHue,
   directionHue,
+  isHashBucketShard,
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
+  lengthScaleMaximum,
   neutralFill,
   normaliseBuckets,
   prefixFill,
   shade,
+  shardFill,
   shardSummary,
 } from "../playground/probes/map/map-data.mjs";
 
@@ -56,6 +59,20 @@ test("noise-floor cells retain the exact neutral fill", () => {
   assert.equal(
     lengthProfileDescription([29, 12, 2], profile),
     "average length 12.0 ± 2.0; no length-deviation claim",
+  );
+});
+
+test("catch-all shards keep count brightness without deviation hue", () => {
+  assert.equal(isHashBucketShard("_00"), true);
+  assert.equal(isHashBucketShard("_ff"), true);
+  assert.equal(isHashBucketShard("go"), false);
+  assert.equal(
+    shardFill("_00", 40, 100, [40, 12, 2], profile),
+    neutralFill(40, 100),
+  );
+  assert.notEqual(
+    shardFill("go", 40, 100, [40, 12, 2], profile),
+    neutralFill(40, 100),
   );
 });
 
@@ -103,6 +120,7 @@ test("shard detail reports stats and compares matching 21+ buckets", () => {
   assert.deepEqual(global.slice(20), [3]);
   const normalised = normaliseBuckets(global, 12);
   assert.equal(normalised.reduce((sum, count) => sum + count, 0), 12);
+  assert.equal(lengthScaleMaximum([0, 4, ...Array(18).fill(0), 400]), 4);
 });
 
 class FakeElement {
@@ -265,21 +283,25 @@ test("the compressed shard chart uses hover intent and shares cached names with 
     unique_executables: 6,
     ecosystem_counts: {go: 3, pypi: 3},
     commands_by_provider_count: {"1": 6, "3+": 0},
-    shard_counts: {aa: 1, go: 3, py: 2},
+    shard_counts: {_00: 40, aa: 1, go: 3, py: 2},
     shard_length_stats: {
+      _00: [40, 12, 2],
       aa: [1, 2, 0],
       go: [3, 4.3, 1.7],
       py: [2, 5.5, 0.5],
     },
-    length_counts: {"2": 1, "3": 1, "4": 1, "5": 1, "6": 2},
+    length_counts: {"2": 1, "3": 1, "4": 1, "5": 1, "6": 2, "21": 100},
     length_mean: 4.3,
     length_sd: 1.5,
-    length_by_ecosystem: {go: {"2": 1, "4": 2}, pypi: {"5": 1, "6": 2}},
+    length_by_ecosystem: {
+      go: {"2": 1, "4": 2, "21": 100},
+      pypi: {"5": 1, "6": 2},
+    },
   };
   const metadata = {snapshot: "current-fixture", unique_executables: 6};
   const shardNames = {
     aa: ["aa"],
-    go: ["go", "gofmt", "gopher"],
+    go: ["go", ...Array.from({length: 10}, (_, index) => `${"x".repeat(21)}${index}`)],
     py: ["pydoc", "pydeps"],
   };
   const prefixFetches = new Map();
@@ -317,6 +339,11 @@ test("the compressed shard chart uses hover intent and shares cached names with 
     );
     assert.equal(prefixFetches.get("go"), 1);
     const compressedSvg = document.getElementById("compressed-length-chart").children[0];
+    const compressedExactBar = compressedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-shard compressed-distribution-bar"
+      && element.getAttribute("y") === "41"
+    ));
+    assert.equal(compressedExactBar.getAttribute("width"), "234");
     assert.equal(
       compressedSvg.children.some((element) => (
         element.getAttribute("class") === "distribution-global compressed-distribution-bar"
@@ -334,7 +361,30 @@ test("the compressed shard chart uses hover intent and shares cached names with 
 
     const cells = new Map(document.all
       .filter((element) => element.getAttribute("class") === "heat-cell")
-      .map((element) => [element.getAttribute("aria-label").slice(0, 2), element]));
+      .map((element) => [element.getAttribute("aria-label").split(":", 1)[0], element]));
+    assert.equal(cells.get("_00").getAttribute("fill"), neutralFill(3, 3));
+    assert.equal(cells.get("_00").getAttribute("aria-label"), "_00: 40 names");
+    assert.equal(cells.get("go").getAttribute("fill"), neutralFill(3, 3));
+    assert.equal(
+      document.getElementById("heatmap-annotations").children.some((element) => (
+        element.textContent.includes("'_00'")
+      )),
+      false,
+    );
+    const ecosystemTailTitle = document.all.find((element) => (
+      element.tagName === "title" && element.textContent === "go, 21+: 100 names"
+    ));
+    const ecosystemExactTitle = document.all.find((element) => (
+      element.tagName === "title" && element.textContent === "go, 4: 2 names"
+    ));
+    assert.equal(
+      ecosystemTailTitle.parentNode.getAttribute("fill"),
+      "rgba(255, 255, 255, .025)",
+    );
+    assert.equal(
+      ecosystemExactTitle.parentNode.getAttribute("fill"),
+      "rgba(112, 225, 206, 1)",
+    );
     cells.get("aa").listeners.mouseenter();
     cells.get("go").listeners.focus();
     await new Promise((resolve) => setTimeout(resolve, 150));
@@ -368,6 +418,11 @@ test("the compressed shard chart uses hover intent and shares cached names with 
     const shardLengthChart = document.getElementById("shard-length-chart");
     assert.ok(shardLengthChart);
     const shardLengthSvg = shardLengthChart.children[0];
+    const fullExactBar = shardLengthSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-shard"
+      && element.getAttribute("y") === "65"
+    ));
+    assert.equal(fullExactBar.getAttribute("width"), "384");
     assert.equal(
       shardLengthSvg.children.some((element) => (
         element.getAttribute("class") === "distribution-global"

@@ -34,10 +34,10 @@ function policyCard(policy) {
   const table = document.createElement("table");
   table.innerHTML = "<thead><tr><th>Event scope</th><th>Events</th><th>Detected</th><th>Missed</th><th>Miss rate</th><th>Median days</th><th>p90 days</th></tr></thead>";
   const body = document.createElement("tbody");
-  body.append(metricRow("Overall", policy.metrics.overall));
   for (const kind of ["appearance", "disappearance", "revival"]) {
     body.append(metricRow(kind, policy.metrics.by_event_type[kind]));
   }
+  body.append(metricRow("Overall", policy.metrics.overall));
   table.append(body);
 
   const dead = policy.metrics.false_dead_evaluation;
