@@ -169,6 +169,9 @@ def test_probe_page_reads_result_numbers_and_issue_form_uses_p4_prefix():
     assert 'fetch("./result.json")' in script
     assert "policy.metrics.overall" in script
     assert "policy.metrics.by_event_type[kind]" in script
+    assert script.index('body.append(metricRow("Overall"') > script.index(
+        'body.append(metricRow(kind, policy.metrics.by_event_type[kind]))'
+    )
     assert "false_dead_evaluation" in script
     assert "Math." not in script and ".reduce(" not in script
     assert "title=%5BP4%5D%20" in page

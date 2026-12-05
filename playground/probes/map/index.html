@@ -32,12 +32,12 @@
         <p id="warning" class="warning" role="alert" hidden></p>
       </header>
 
-      <section class="panel" aria-labelledby="prefix-heading">
+      <section id="prefix-panel" class="panel" aria-labelledby="prefix-heading">
         <div class="section-heading">
           <div><p class="kicker">NAMES BY SHARD</p><h2 id="prefix-heading">A few prefixes are crowded — most are nearly empty</h2></div>
           <p>Select a cell to read names from that shard.</p>
         </div>
-        <p class="chart-caption">Each cell is a two-character prefix — the first two characters of a command name; rows are the first character, columns the second.</p>
+        <p class="chart-caption">Each cell is an index shard: usually the first two characters of a command name, with _00–_ff hash buckets for names outside that pattern.</p>
         <div id="heatmap" class="chart-scroll" aria-live="polite"></div>
         <div id="heatmap-details" class="heatmap-details" hidden>
           <ol id="heatmap-annotations" class="heatmap-annotations" aria-label="Three prefixes with the most names"></ol>
@@ -47,8 +47,8 @@
 
       <section class="panel" aria-labelledby="length-heading">
         <div class="section-heading">
-          <div><p class="kicker">LENGTH BY ECOSYSTEM</p><h2 id="length-heading">Name lengths peak at eight characters</h2></div>
-          <p>Lengths 21 and above are grouped as 21+.</p>
+          <div><p class="kicker">LENGTH BY ECOSYSTEM</p><h2 id="length-heading">Some ecosystems run long — most stay short</h2></div>
+          <p>Debian, Ubuntu, and Go average about 13 characters, with roughly a third of names at 15+; shell, winget, and macOS average under 9. Lengths 21 and above are grouped as 21+.</p>
         </div>
         <div id="length-chart" class="chart-scroll" aria-live="polite"></div>
       </section>
