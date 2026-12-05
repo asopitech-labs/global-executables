@@ -35,8 +35,10 @@
 @aws-crypto/crc32c
 @aws-crypto/sha256-js
 @aws-crypto/util
+@aws-sdk/checksums
 @aws-sdk/client-s3
 @aws-sdk/core
+@aws-sdk/crc64-nvme
 @aws-sdk/credential-provider-cognito-identity
 @aws-sdk/credential-provider-node
 @aws-sdk/ec2-metadata-service
@@ -199,6 +201,7 @@
 @codemirror/autocomplete
 @codemirror/commands
 @codemirror/lang-cpp
+@codemirror/lang-html
 @codemirror/language
 @codemirror/lint
 @codemirror/merge
@@ -286,6 +289,7 @@
 @eslint-community/eslint-utils
 @eslint-community/regexpp
 @ethersproject/basex
+@excalidraw/excalidraw
 @excalidraw/random-username
 @expo/config
 @expo/config-plugins
@@ -338,13 +342,13 @@
 @google-cloud/secret-manager
 @google-cloud/sql
 @google-cloud/storage
-@google-cloud/tasks
 @google/genai
 @googleapis/admin
 @googleapis/calendar
 @googleapis/docs
 @googleapis/drive
 @googleapis/gmail
+@googleapis/oauth2
 @googleapis/sheets
 @googleapis/sqladmin
 @graphql-codegen/cli
@@ -366,6 +370,7 @@
 @iconify/vue
 @img/sharp-libvips-linux-riscv64
 @img/sharp-linux-riscv64
+@inertiajs/vue3
 @inquirer/prompts
 @inquirer/select
 @internationalized/date
@@ -411,7 +416,6 @@
 @json2csv/formatters
 @jsonjoy.com/fs-print
 @jspm/core
-@kenjiuno/msgreader
 @koromix/koffi-linux-x64
 @kwsites/file-exists
 @lezer/common
@@ -480,6 +484,7 @@
 @napi-rs/nice-linux-arm64-musl
 @napi-rs/nice-linux-x64-gnu
 @napi-rs/nice-linux-x64-musl
+@napi-rs/nice-win32-arm64-msvc
 @napi-rs/nice-win32-x64-msvc
 @nestjs/common
 @nestjs/core
@@ -501,7 +506,6 @@
 @nuxt/opencollective
 @nuxtjs/opencollective
 @nx/devkit
-@oclif/core
 @oclif/plugin-update
 @octokit/oauth-authorization-url
 @oozcitak/dom
@@ -576,9 +580,12 @@
 @radix-ui/react-dismissable-layer
 @radix-ui/react-focus-guards
 @radix-ui/react-focus-scope
+@radix-ui/react-popover
 @radix-ui/react-portal
 @radix-ui/react-presence
 @radix-ui/react-primitive
+@radix-ui/react-roving-focus
+@radix-ui/react-tabs
 @radix-ui/react-tooltip
 @radix-ui/react-use-effect-event
 @rc-component/util
@@ -673,12 +680,9 @@
 @smithy/util-utf8
 @solana/addresses
 @solana/codecs-core
-@solana/codecs-data-structures
 @solana/codecs-numbers
-@solana/codecs-strings
 @solana/errors
 @solana/nominal-types
-@solana/options
 @solana/rpc-types
 @solana/transaction-messages
 @standard-community/standard-json
@@ -701,10 +705,12 @@
 @stdlib/assert-is-number
 @stdlib/assert-is-plain-object
 @stdlib/assert-is-regexp
+@stdlib/assert-is-regexp-string
 @stdlib/assert-is-string
 @stdlib/assert-is-uint16array
 @stdlib/assert-is-uint32array
 @stdlib/assert-is-uint8array
+@stdlib/buffer-from-string
 @stdlib/complex-reim
 @stdlib/complex-reimf
 @stdlib/constants-float64-exponent-bias
@@ -846,6 +852,7 @@
 @turf/transform-translate
 @turf/triangle-grid
 @turf/voronoi
+@types/base-64
 @types/buffers
 @types/d3
 @types/d3-timer
@@ -856,7 +863,6 @@
 @types/express
 @types/geojson
 @types/hast
-@types/iso-3166-2
 @types/json-schema
 @types/lodash
 @types/lodash-es
@@ -877,10 +883,12 @@
 @types/thrift
 @types/unist
 @types/ws
+@typescript-eslint/parser
 @typescript-eslint/types
 @typescript-eslint/typescript-estree
 @typescript-eslint/utils
 @typescript/typescript-linux-x64
+@typescript/vfs
 @ubjs/node
 @ubjs/node-linux-x64-gnu
 @ungap/structured-clone
@@ -968,7 +976,6 @@ arrify
 asn1
 asn1.js
 asn1js
-ast-module-types
 async
 async-function
 async-mutex
@@ -1032,7 +1039,6 @@ buffer-fill
 buffer-from
 buffer-indexof
 buffer-writer
-buffer-xor
 buffers
 buildcheck
 bun-ffi-structs
@@ -1152,7 +1158,6 @@ cssnano-utils
 csstype
 csv-parse
 csv-writer
-culori
 cypress
 cytoscape-fcose
 d
@@ -1206,7 +1211,6 @@ detect-europe-js
 detect-libc
 detect-newline
 detective-stylus
-detective-typescript
 devalue
 devlop
 dexie
@@ -1235,7 +1239,6 @@ ecdsa-sig-formatter
 echarts
 ee-first
 effect
-ejs
 electron-to-chromium
 element-plus
 email-validator
@@ -1269,6 +1272,7 @@ eslint
 eslint-import-context
 eslint-plugin-es-x
 eslint-plugin-import-x
+eslint-plugin-jsx-a11y-x
 eslint-plugin-n
 eslint-plugin-react-x
 eslint-visitor-keys
@@ -1327,6 +1331,7 @@ fastparse
 faye-websocket
 fbemitter
 fdir
+ffi-rs
 fflate
 fft.js
 figures
@@ -1335,7 +1340,6 @@ file-type
 file-uri-to-path
 filenamify
 fill-range
-filter-obj
 find
 find-package-json
 find-up
@@ -1405,16 +1409,17 @@ gpt-tokenizer
 graceful-fs
 graceful-readlink
 graphmatch
+graphology-layout-forceatlas2
 graphology-types
 graphology-utils
 graphql
-graphql-tag
 groq-js
 growly
 grunt-legacy-log
 grunt-legacy-log-utils
 gtoken
 guarded-fetch
+gzip-size
 h3
 hachure-fill
 handle-thing
@@ -1470,7 +1475,6 @@ i
 i18n-iso-countries
 i18next
 ibantools
-iconv-lite
 idb
 iframe-resizer
 ignore
@@ -1509,7 +1513,6 @@ is-binary-path
 is-blob
 is-buffer
 is-builtin-module
-is-ci
 is-core-module
 is-data-descriptor
 is-data-view
@@ -1520,6 +1523,7 @@ is-dotfile
 is-expression
 is-extendable
 is-extglob
+is-fullwidth-code-point
 is-generator
 is-generator-fn
 is-generator-function
@@ -1532,7 +1536,6 @@ is-hotkey-esm
 is-identifier
 is-inside-container
 is-json
-is-module
 is-natural-number
 is-network-error
 is-number
@@ -1589,6 +1592,7 @@ jiti
 joi
 join-component
 jose
+jotai
 jotai-x
 jpeg-js
 jquery
@@ -1637,7 +1641,6 @@ levenary
 lib0
 libqp
 lie
-lighthouse-logger
 lightningcss
 lightningcss-linux-x64-gnu
 lightningcss-linux-x64-musl
@@ -1697,6 +1700,7 @@ make-dir
 make-event-props
 makeerror
 manage-path
+map-age-cleaner
 map-obj
 mapbox-gl
 markdown-it
@@ -1800,6 +1804,7 @@ mpg123-decoder
 mqtt
 mrmime
 ms
+muggle-string
 multer
 multipasta
 murmurhash3js
@@ -1835,7 +1840,6 @@ node-jose
 node-modules-regexp
 node-notifier
 node-readfiles
-node-source-walk
 nodemailer
 nofilter
 nopt
@@ -1980,7 +1984,6 @@ preact-render-to-string
 prepin
 prettier
 prettier-plugin-tailwindcss
-pretty-bytes
 pretty-format
 printj
 prismjs
@@ -2002,7 +2005,6 @@ proto-list
 protobufjs
 protobufjs-cli
 protostar
-proxy-agent
 proxy-agent-negotiate
 proxy-from-env
 proxy-middleware
@@ -2085,7 +2087,6 @@ repeat-element
 repeat-string
 repeating
 replace-ext
-request
 requires-port
 reselect
 resize-observer-polyfill
@@ -2239,7 +2240,6 @@ supports-hyperlinks
 suspend-react
 svelte
 svelte-toolbelt
-svg-parser
 svg-pathdata
 svg-tags
 swc-loader
@@ -2303,12 +2303,12 @@ tough-cookie
 traverse-chain
 tree-sitter
 tree-sitter-c
+tree-sitter-c-sharp
 tree-sitter-cpp
 treeify
 trigram-utils
 trim-canvas
 trim-newlines
-trim-trailing-lines
 triple-beam
 truncate-json
 ts-algebra
@@ -2384,6 +2384,7 @@ url-template
 url-to-options
 us-atlas
 use-isomorphic-layout-effect
+use-resize-observer
 use-sync-external-store
 utf-8-validate
 utf7
@@ -2466,7 +2467,6 @@ worker-factory
 wrap-ansi
 write-file-atomic
 ws
-wsl-utils
 x-is-string
 xml
 xml-name-validator
