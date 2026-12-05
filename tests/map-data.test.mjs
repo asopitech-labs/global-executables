@@ -1,0 +1,228 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import {
+  BASE_HUE,
+  bucketLengths,
+  bucketNameLengths,
+  deviationHue,
+  directionHue,
+  lengthProfileDescription,
+  lengthProfileFromAggregates,
+  neutralFill,
+  normaliseBuckets,
+  prefixFill,
+  shade,
+  shardSummary,
+} from "../playground/probes/map/map-data.mjs";
+
+const profile = {
+  shardStats: {},
+  lengthCounts: {"2": 1, "21": 1, "22": 2},
+  mean: 10,
+  sd: 2,
+};
+
+test("older aggregate fixtures keep the existing map presentation", () => {
+  const oldAggregates = {
+    shard_counts: {go: 42},
+    length_by_ecosystem: {go: {"2": 42}},
+  };
+
+  assert.equal(lengthProfileFromAggregates(oldAggregates), null);
+  assert.equal(prefixFill(42, 100, undefined, null), neutralFill(42, 100));
+  assert.equal(shardSummary(42), "42 names · showing the first 42");
+});
+
+test("noise-floor cells retain the exact neutral fill", () => {
+  assert.equal(prefixFill(29, 100, [29, 12, 2], profile), neutralFill(29, 100));
+  assert.equal(prefixFill(40, 100, [40, 10.298, 2], profile), neutralFill(40, 100));
+  assert.equal(
+    lengthProfileDescription([29, 12, 2], profile),
+    "average length 12.0 ± 2.0; no length-deviation claim",
+  );
+});
+
+test("direction anchors and the r=1 hue cap are stable", () => {
+  assert.equal(directionHue(1, 0), 20);
+  assert.equal(directionHue(0, 1), 290);
+  assert.equal(directionHue(-1, 0), 200);
+  assert.equal(directionHue(0, -1), 110);
+  assert.equal(deviationHue({x: 1, y: 0, r: 1}), deviationHue({x: 2, y: 0, r: 2}));
+});
+
+test("hue stays continuous across its angular seam and radial boundaries", () => {
+  const circularDistance = (left, right) => Math.abs((left - right + 540) % 360 - 180);
+  const vector = (degrees, r) => ({
+    x: r * Math.cos(degrees * Math.PI / 180),
+    y: r * Math.sin(degrees * Math.PI / 180),
+    r,
+  });
+  assert.ok(circularDistance(
+    deviationHue(vector(119.22, .5)),
+    deviationHue(vector(119.24, .5)),
+  ) < .03);
+  assert.ok(circularDistance(
+    deviationHue(vector(0, .150001)),
+    BASE_HUE,
+  ) < .001);
+  assert.ok(circularDistance(
+    deviationHue(vector(32, .999999)),
+    deviationHue(vector(32, 1.000001)),
+  ) < .001);
+
+  const fill = prefixFill(40, 100, [40, 12, 2], profile);
+  assert.ok(fill.endsWith(`, ${shade(40, 100)})`));
+});
+
+test("shard detail reports stats and compares matching 21+ buckets", () => {
+  assert.equal(
+    shardSummary(1200, [1200, 12.64, 5.27]),
+    "1,200 names · average length 12.6 ± 5.3 · showing the first 100",
+  );
+  assert.deepEqual(bucketNameLengths(["go", "snowman", "x".repeat(21), "😀"]), [
+    1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
+  ]);
+  const global = bucketLengths(profile.lengthCounts);
+  assert.deepEqual(global.slice(20), [3]);
+  const normalised = normaliseBuckets(global, 12);
+  assert.equal(normalised.reduce((sum, count) => sum + count, 0), 12);
+});
+
+class FakeElement {
+  constructor(tagName, owner) {
+    this.tagName = tagName;
+    this.owner = owner;
+    this.attributes = new Map();
+    this.children = [];
+    this.dataset = {};
+    this.style = {setProperty() {}};
+    this.listeners = {};
+    this.hidden = false;
+    this.textContent = "";
+    this.clientWidth = 800;
+    this.parentNode = null;
+    owner.all.push(this);
+  }
+
+  setAttribute(name, value) {
+    this.attributes.set(name, String(value));
+  }
+
+  getAttribute(name) {
+    return this.attributes.get(name);
+  }
+
+  append(...children) {
+    for (const child of children) {
+      child.parentNode = this;
+      this.children.push(child);
+    }
+  }
+
+  replaceChildren(...children) {
+    this.children = [];
+    this.append(...children);
+  }
+
+  addEventListener(name, listener) {
+    this.listeners[name] = listener;
+  }
+
+  before(element) {
+    if (!this.parentNode) return;
+    const index = this.parentNode.children.indexOf(this);
+    element.parentNode = this.parentNode;
+    this.parentNode.children.splice(index, 0, element);
+  }
+
+  remove() {
+    if (!this.parentNode) return;
+    this.parentNode.children = this.parentNode.children.filter((child) => child !== this);
+    this.parentNode = null;
+  }
+}
+
+class FakeDocument {
+  constructor(ids) {
+    this.all = [];
+    this.initial = new Map(ids.map((id) => {
+      const element = new FakeElement(id === "svg-namespace" ? "svg" : "div", this);
+      element.id = id;
+      return [id, element];
+    }));
+    this.initial.get("svg-namespace").namespaceURI = "http://www.w3.org/2000/svg";
+  }
+
+  getElementById(id) {
+    return this.initial.get(id) || this.all.find((element) => element.id === id) || null;
+  }
+
+  createElement(name) {
+    return new FakeElement(name, this);
+  }
+
+  createElementNS(namespaceURI, name) {
+    const element = new FakeElement(name, this);
+    element.namespaceURI = namespaceURI;
+    return element;
+  }
+}
+
+test("the page boot path preserves the old aggregate fixture presentation", async () => {
+  const document = new FakeDocument([
+    "svg-namespace", "warning", "snapshot", "total", "map-intro", "heatmap",
+    "length-chart", "heatmap-details", "heatmap-annotations", "heatmap-legend",
+    "shard-heading", "shard-count", "shard-names", "shard-error",
+  ]);
+  document.getElementById("warning").hidden = true;
+  document.getElementById("shard-error").hidden = true;
+  const oldAggregates = {
+    snapshot: "old-fixture",
+    unique_executables: 42,
+    ecosystem_counts: {go: 42, pypi: 0},
+    commands_by_provider_count: {"1": 42, "3+": 0},
+    shard_counts: {go: 42},
+    length_by_ecosystem: {go: {"2": 42}},
+  };
+  const metadata = {snapshot: "old-fixture", unique_executables: 42};
+  const shardNames = Array.from({length: 42}, (_, index) => `go-${index}`);
+
+  globalThis.document = document;
+  globalThis.window = {addEventListener() {}};
+  globalThis.getComputedStyle = () => ({paddingLeft: "8", paddingRight: "8"});
+  globalThis.fetch = async (url) => ({
+    ok: true,
+    json: async () => JSON.parse(JSON.stringify(
+      url.endsWith("aggregates.json") ? oldAggregates
+        : url.endsWith("metadata.json") ? metadata
+          : shardNames,
+    )),
+  });
+
+  try {
+    await import("../playground/probes/map/map.js?old-aggregate-fixture");
+    await new Promise((resolve) => setImmediate(resolve));
+    const heatCell = document.all.find((element) => element.getAttribute("class") === "heat-cell");
+    assert.equal(heatCell.getAttribute("fill"), neutralFill(42, 42));
+    assert.equal(document.getElementById("warning").hidden, true);
+    assert.equal(
+      document.all.some((element) => element.textContent.includes("Length profile")),
+      false,
+    );
+
+    heatCell.listeners.click();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(
+      document.getElementById("shard-count").textContent,
+      "42 names · showing the first 42",
+    );
+    assert.equal(document.getElementById("shard-length-chart"), null);
+    assert.equal(document.getElementById("shard-error").hidden, true);
+  } finally {
+    delete globalThis.document;
+    delete globalThis.window;
+    delete globalThis.getComputedStyle;
+    delete globalThis.fetch;
+  }
+});
