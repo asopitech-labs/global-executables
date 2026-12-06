@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 PROBES = ROOT / "playground/probes"
 PAGES = (
+    PROBES / "index.html",
     PROBES / "map/index.html",
     PROBES / "preflight/index.html",
     PROBES / "policy-compare/index.html",
@@ -68,6 +69,7 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
     }
     assert actual_files == expected_files
     assert {
+        Path("index.html"),
         Path("map/index.html"),
         Path("preflight/index.html"),
         Path("policy-compare/index.html"),
@@ -75,6 +77,22 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
     } <= actual_files
     for relative_path in actual_files:
         assert (output / relative_path).read_bytes() == (PROBES / relative_path).read_bytes()
+
+
+def test_root_page_links_to_each_probe_with_relative_urls():
+    contents = (PROBES / "index.html").read_text(encoding="utf-8")
+
+    assert 'href="./map/"' in contents
+    assert 'href="./preflight/"' in contents
+    assert 'href="./policy-compare/"' in contents
+
+
+def test_publish_workflow_stages_the_whole_probe_tree():
+    workflow = (ROOT / ".github/workflows/publish-probes.yml").read_text(
+        encoding="utf-8"
+    )
+
+    assert 'cp -a playground/probes/. "$stage_dir/"' in workflow
 
 
 def test_probe_custom_events_are_limited_and_preflight_sends_no_data():
