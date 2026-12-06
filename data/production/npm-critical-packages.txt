@@ -20,6 +20,8 @@
 @angular/forms
 @ant-design/colors
 @ant-design/icons
+@antv/event-emitter
+@antv/g-math
 @antv/util
 @apidevtools/json-schema-ref-parser
 @apollo/client
@@ -158,6 +160,7 @@
 @ckeditor/ckeditor5-editor-decoupled
 @ckeditor/ckeditor5-editor-inline
 @ckeditor/ckeditor5-editor-multi-root
+@ckeditor/ckeditor5-emoji
 @ckeditor/ckeditor5-engine
 @ckeditor/ckeditor5-enter
 @ckeditor/ckeditor5-essentials
@@ -168,6 +171,7 @@
 @ckeditor/ckeditor5-horizontal-line
 @ckeditor/ckeditor5-html-embed
 @ckeditor/ckeditor5-html-support
+@ckeditor/ckeditor5-icons
 @ckeditor/ckeditor5-image
 @ckeditor/ckeditor5-indent
 @ckeditor/ckeditor5-language
@@ -201,7 +205,6 @@
 @codemirror/autocomplete
 @codemirror/commands
 @codemirror/lang-cpp
-@codemirror/lang-html
 @codemirror/language
 @codemirror/lint
 @codemirror/merge
@@ -317,7 +320,9 @@
 @firebase/util
 @firebase/webchannel-wrapper
 @floating-ui/dom
+@fontsource-variable/source-sans-3
 @fontsource-variable/source-serif-4
+@fontsource/source-sans-3
 @fontsource/source-serif-4
 @formatjs/cli
 @formatjs/ecma402-abstract
@@ -333,14 +338,12 @@
 @google-cloud/firestore
 @google-cloud/firestore-api
 @google-cloud/logging
-@google-cloud/monitoring
 @google-cloud/paginator
 @google-cloud/precise-date
 @google-cloud/projectify
 @google-cloud/promisify
 @google-cloud/pubsub
 @google-cloud/secret-manager
-@google-cloud/sql
 @google-cloud/storage
 @google/genai
 @googleapis/admin
@@ -426,7 +429,6 @@
 @livekit/typed-emitter
 @loaderkit/resolve
 @logdna/tail-file
-@logtail/tools
 @lovable.dev/mcp-js
 @malept/flatpak-bundler
 @mapbox/mapbox-gl-supported
@@ -506,8 +508,10 @@
 @nuxt/opencollective
 @nuxtjs/opencollective
 @nx/devkit
+@oclif/core
 @oclif/plugin-update
 @octokit/oauth-authorization-url
+@oh-my-pi/pi-natives
 @oozcitak/dom
 @open-draft/until
 @openai/codex-responses-api-proxy
@@ -552,6 +556,7 @@
 @peculiar/utils
 @peculiar/webcrypto
 @peculiar/x509
+@percy/cli-command
 @pkgjs/parseargs
 @playwright/test
 @pnpm/crypto.base32-hash
@@ -597,8 +602,6 @@
 @react-spring/core
 @react-spring/three
 @react-three/fiber
-@reactflow/core
-@reactflow/node-resizer
 @reactflow/node-toolbar
 @readme/openapi-parser
 @redux-saga/delay-p
@@ -785,6 +788,7 @@
 @tanstack/react-table
 @tanstack/react-virtual
 @tanstack/store
+@thi.ng/random
 @tinyhttp/app
 @tiptap/extension-drag-handle-vue-3
 @tiptap/pm
@@ -854,7 +858,6 @@
 @turf/voronoi
 @types/base-64
 @types/buffers
-@types/d3
 @types/d3-timer
 @types/earcut
 @types/eslint
@@ -965,7 +968,6 @@ app-builder-bin
 append-field
 archiver
 arity-n
-arkregex
 arktype
 arr-union
 array-back
@@ -1092,6 +1094,7 @@ cmdk
 code-red
 codem-isoboxer
 codemirror
+codemirror-formatting
 collapse-white-space
 color
 color-name
@@ -1158,6 +1161,7 @@ cssnano-utils
 csstype
 csv-parse
 csv-writer
+culori
 cypress
 cytoscape-fcose
 d
@@ -1166,7 +1170,6 @@ d3-geo
 d3-interpolate
 d3-interpolate-path
 d3-sankey
-d3-selection
 d3-shape
 d3-time
 d3-time-format
@@ -1235,10 +1238,12 @@ duplexify
 dynamic-dedupe
 earcut
 eastasianwidth
+ebnf
 ecdsa-sig-formatter
 echarts
 ee-first
 effect
+ejs
 electron-to-chromium
 element-plus
 email-validator
@@ -1266,13 +1271,13 @@ es5-shim
 es6-shim
 es6-symbol
 esbuild
+esbuild-linux-s390x
 escalade
 escape-string-regexp
 eslint
 eslint-import-context
 eslint-plugin-es-x
 eslint-plugin-import-x
-eslint-plugin-jsx-a11y-x
 eslint-plugin-n
 eslint-plugin-react-x
 eslint-visitor-keys
@@ -1308,7 +1313,6 @@ extension-port-stream
 extract-zip
 extsprintf
 eyes
-fancy-log
 fast-base64-decode
 fast-copy
 fast-deep-equal
@@ -1414,7 +1418,6 @@ graphology-types
 graphology-utils
 graphql
 groq-js
-growly
 grunt-legacy-log
 grunt-legacy-log-utils
 gtoken
@@ -1434,6 +1437,7 @@ has-symbols
 has-to-string-tag-x
 has-tostringtag
 has-yarn
+hash-stream-validation
 hash-sum
 hash-wasm
 hasown
@@ -1442,7 +1446,6 @@ hast-util-has-property
 hast-util-is-element
 hast-util-parse-selector
 hast-util-raw
-hast-util-sanitize
 hast-util-to-parse5
 hast-util-to-text
 hast-util-whitespace
@@ -1513,6 +1516,7 @@ is-binary-path
 is-blob
 is-buffer
 is-builtin-module
+is-ci
 is-core-module
 is-data-descriptor
 is-data-view
@@ -1523,7 +1527,6 @@ is-dotfile
 is-expression
 is-extendable
 is-extglob
-is-fullwidth-code-point
 is-generator
 is-generator-fn
 is-generator-function
@@ -1566,7 +1569,6 @@ is-utf8
 is-valid-glob
 is-whitespace-character
 is-word-character
-is-wsl
 isbinaryfile
 isexe
 iso-3166-1
@@ -1621,7 +1623,6 @@ jsonc-parser
 jsonpath-rfc9535
 jsonschema
 jsonwebtoken
-jsox
 jssha
 jstat
 jsx-ast-utils-x
@@ -1641,6 +1642,7 @@ levenary
 lib0
 libqp
 lie
+lighthouse-logger
 lightningcss
 lightningcss-linux-x64-gnu
 lightningcss-linux-x64-musl
@@ -1673,7 +1675,6 @@ lodash.isundefined
 lodash.memoize
 lodash.merge
 lodash.mergewith
-lodash.omit
 lodash.once
 lodash.snakecase
 lodash.sortby
@@ -1700,7 +1701,6 @@ make-dir
 make-event-props
 makeerror
 manage-path
-map-age-cleaner
 map-obj
 mapbox-gl
 markdown-it
@@ -1867,7 +1867,6 @@ object-inspect
 object-is
 object-keys
 oblivious-set
-obscenity
 obug
 omggif
 on-finished
@@ -1911,7 +1910,6 @@ p-waterfall
 pac-proxy-agent
 pac-resolver
 package-manager-detector
-pacote
 pad-left
 pad-right
 pako
@@ -2005,6 +2003,7 @@ proto-list
 protobufjs
 protobufjs-cli
 protostar
+proxy-agent
 proxy-agent-negotiate
 proxy-from-env
 proxy-middleware
@@ -2046,7 +2045,6 @@ react-native-quick-base64
 react-native-swipe-gestures
 react-native-web
 react-paginate
-react-phone-input-2
 react-refresh
 react-remove-scroll
 react-resizable
@@ -2087,6 +2085,7 @@ repeat-element
 repeat-string
 repeating
 replace-ext
+replace-homedir
 requires-port
 reselect
 resize-observer-polyfill
@@ -2114,6 +2113,7 @@ rou3
 rslog
 runes2
 rxjs
+s-js
 safe-buffer
 safe-regex-test
 safe-stable-stringify
@@ -2152,7 +2152,6 @@ side-channel-map
 sift
 sigmund
 signal-exit
-simple-git
 simple-plist
 simple-wcswidth
 skmeans
@@ -2262,6 +2261,7 @@ tesseract.js-core
 test-renderer
 text-encoding-utf-8
 text-hex
+textarea-caret
 thenify
 thread-loader
 thread-stream
@@ -2377,7 +2377,6 @@ unquote
 unrs-resolver
 until-async
 untun
-upath
 url
 url-parse
 url-template
@@ -2467,6 +2466,7 @@ worker-factory
 wrap-ansi
 write-file-atomic
 ws
+wsl-utils
 x-is-string
 xml
 xml-name-validator
