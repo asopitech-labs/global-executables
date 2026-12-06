@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The public web probes for global-executables: the namespace map, the preflight check, and the policy comparison pages.">
+    <title>Global Executables</title>
+    <meta property="og:title" content="Global Executables">
+    <meta property="og:description" content="The public web probes for global-executables: the namespace map, the preflight check, and the policy comparison pages.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://probes.asopi.tech/">
+    <meta name="twitter:card" content="summary">
+    <style>
+      :root {
+        color-scheme: dark;
+        --canvas: #08100f;
+        --panel: rgba(16, 25, 23, .9);
+        --ink: #f5f7f2;
+        --muted: #9aa79d;
+        --line: rgba(157, 184, 166, .17);
+        --lime: #c8ff63;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; color: var(--ink); background: radial-gradient(circle at 85% 0, rgba(200, 255, 99, .08), transparent 30rem), var(--canvas); }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1180px, calc(100% - 40px)); margin: auto; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0; color: var(--muted); border-bottom: 1px solid var(--line); font-size: .78rem; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 750; }
+      .brand-mark { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; color: var(--canvas); background: var(--lime); border-radius: 9px; font-size: .68rem; font-weight: 900; }
+      .hero { padding: 80px 0 56px; }
+      h1 { margin: 0 0 17px; font-size: clamp(3rem, 7vw, 6.2rem); line-height: .95; letter-spacing: -.075em; overflow-wrap: anywhere; }
+      .lede { max-width: 720px; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+      .probes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-bottom: 64px; }
+      .probe { display: block; padding: 27px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .probe:hover, .probe:focus-visible { border-color: var(--lime); outline: none; }
+      h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.045em; }
+      .probe p { margin: 14px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.65; }
+
+      @media (max-width: 720px) {
+        .shell { width: min(100% - 24px, 1180px); }
+        .topbar { align-items: flex-start; }
+        .hero { padding: 58px 0 42px; }
+        .probes { grid-template-columns: 1fr; gap: 16px; }
+        .probe { padding: 20px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Project links">
+        <a class="brand" href="./"><span class="brand-mark">GE</span> Global Executables</a>
+        <a href="https://github.com/asopitech-labs/global-executables">GitHub</a>
+      </nav>
+
+      <header class="hero">
+        <h1>Global Executables</h1>
+        <p class="lede">The public web probes for global-executables: the namespace map, the preflight check, and the policy comparison pages.</p>
+      </header>
+
+      <section class="probes" aria-label="Public web probes">
+        <a class="probe" href="./map/">
+          <h2>The shape of the command namespace</h2>
+          <p>Explore the distribution of executable names in the Global Executables index.</p>
+        </a>
+        <a class="probe" href="./preflight/">
+          <h2>Before you publish that name</h2>
+          <p>Check a command name against the published Global Executables index before release.</p>
+        </a>
+        <a class="probe" href="./policy-compare/">
+          <h2>Policy comparison replay</h2>
+          <p>Compare refresh-policy measurements over fixed daily dictionary snapshots.</p>
+        </a>
+      </section>
+    </main>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
