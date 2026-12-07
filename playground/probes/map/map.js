@@ -381,7 +381,7 @@ function legendChartElements(shard, width) {
   const plotLeft = 14;
   const plotTop = 16;
   const plotBottom = 132;
-  const plotRight = width - 14;
+  const plotRight = width - 58;
   const height = 154;
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
@@ -409,12 +409,12 @@ function legendChartElements(shard, width) {
   const globalLine = svgElement("path", {class: "distribution-line distribution-global-line"});
   const shardLabel = svgElement("text", {
     class: "distribution-series-label distribution-shard-label",
-    "text-anchor": "end",
+    "text-anchor": "start",
   });
   shardLabel.textContent = shard;
   const globalLabel = svgElement("text", {
     class: "distribution-series-label distribution-global-label",
-    "text-anchor": "end",
+    "text-anchor": "start",
   });
   globalLabel.textContent = "global";
   svg.append(
@@ -506,9 +506,9 @@ function applySeriesLabels(elements, geometry) {
     }
   }
 
-  elements.shardLabel.setAttribute("x", shardEnd[0] - 6);
+  elements.shardLabel.setAttribute("x", shardEnd[0] + 8);
   elements.shardLabel.setAttribute("y", shardY);
-  elements.globalLabel.setAttribute("x", globalEnd[0] - 6);
+  elements.globalLabel.setAttribute("x", globalEnd[0] + 8);
   elements.globalLabel.setAttribute("y", globalY);
 }
 

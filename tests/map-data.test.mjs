@@ -498,11 +498,16 @@ test("the shard line chart and exact table share cached names without mobile ove
     const initialShardAreaPath = shardArea.getAttribute("d");
     assert.ok(shardArea.getAttribute("d").includes("C"));
     assert.ok(shardArea.getAttribute("d").startsWith("M14.00,132.00 L14.00,"));
-    assert.ok(shardArea.getAttribute("d").endsWith("L286.00,132.00 Z"));
+    assert.ok(shardArea.getAttribute("d").endsWith("L242.00,132.00 Z"));
     assert.ok(shardArea.getAttribute("d").endsWith("Z"));
     const seriesLabels = integratedSvg.children
       .filter((element) => element.getAttribute("class")?.includes("distribution-series-label"));
     assert.deepEqual(seriesLabels.map((element) => element.textContent), ["go", "global"]);
+    assert.deepEqual(
+      seriesLabels.map((element) => element.getAttribute("text-anchor")),
+      ["start", "start"],
+    );
+    assert.ok(seriesLabels.every((element) => Number(element.getAttribute("x")) > 242));
     assert.ok(Math.abs(
       Number(seriesLabels[0].getAttribute("y")) - Number(seriesLabels[1].getAttribute("y")),
     ) >= 14);
@@ -655,10 +660,18 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(styles.includes(".hue-position-marker::before, .hue-position-marker::after"), true);
     assert.equal(styles.includes("top: 0; bottom: 0; width: 24px"), true);
     assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before"), true);
-    assert.equal(styles.includes(".distribution-shard-area { fill: rgba(3, 42, 32, .54)"), true);
+    assert.equal(styles.includes(".distribution-shard-area { fill: rgba(3, 42, 32, .24)"), true);
     assert.equal(styles.includes(".distribution-shard-line { stroke: #c8ff63; }"), true);
     assert.equal(styles.includes(".distribution-series-label"), true);
-    assert.equal(styles.includes("repeating-linear-gradient(to bottom"), true);
+    assert.equal(styles.includes(".distribution-series-label { font: 700 11px/1 ui-monospace"), true);
+    assert.equal(styles.includes(".distribution-shard-label { fill: var(--lime); }"), true);
+    assert.equal(styles.includes(".distribution-global-label { fill: var(--muted); }"), true);
+    assert.equal(styles.includes(".distribution-series-label { font: 700 11px/1 ui-monospace, \"SFMono-Regular\", Consolas, monospace; letter-spacing: .01em; pointer-events: none; }"), true);
+    assert.equal(styles.includes("repeating-linear-gradient(to bottom"), false);
+    assert.equal(styles.includes(".hue-position-marker::after { width: 5px; background: rgba(255, 255, 255, .88)"), true);
+    assert.equal(styles.includes(".hue-position-marker::before { z-index: 1; width: 2px; background: var(--lime)"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::after { width: 3px; opacity: .48"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before { width: 1px; opacity: .62"), true);
     assert.equal(styles.includes("border-radius: 50%"), false);
     assert.equal(styles.includes(".heatmap-legend { width: 100%; min-width: 0; }"), true);
     assert.equal(styles.includes(".heatmap-annotations"), false);
