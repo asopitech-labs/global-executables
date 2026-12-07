@@ -44,6 +44,8 @@ let lengthProfile = null;
 let legendChartWidth = 0;
 let legendChartState = null;
 let selectedLegendState = null;
+let selectedHeatmapShard = "go";
+let heatmapCells = new Map();
 const shardNamesCache = new Map();
 
 async function fetchJson(path) {
@@ -209,27 +211,12 @@ function observeIntegratedLegend(profile) {
 
 function renderHeatmapDetails(entries, maximum, profile) {
   const details = byId("heatmap-details");
-  const annotations = byId("heatmap-annotations");
   const legend = byId("heatmap-legend");
   details.hidden = true;
-  annotations.replaceChildren();
   legend.replaceChildren();
 
   const nonzeroEntries = entries.filter(([, count]) => count > 0);
   if (!nonzeroEntries.length) return;
-
-  const topEntries = [...nonzeroEntries]
-    .sort(([leftShard, leftCount], [rightShard, rightCount]) => (
-      rightCount - leftCount || leftShard.localeCompare(rightShard)
-    ))
-    .slice(0, 3);
-  topEntries.forEach(([shard, count], index) => {
-    const item = document.createElement("li");
-    item.textContent = index === 0
-      ? `Most names start with '${shard}': ${formatNumber(count)}`
-      : `'${shard}': ${formatNumber(count)}`;
-    annotations.append(item);
-  });
 
   const minimum = Math.min(...nonzeroEntries.map(([, count]) => count));
   if (profile) {
@@ -264,6 +251,15 @@ function renderHeatmapDetails(entries, maximum, profile) {
   details.hidden = false;
 }
 
+function selectHeatmapCell(shard) {
+  selectedHeatmapShard = shard;
+  for (const [cellShard, cell] of heatmapCells) {
+    const selected = cellShard === shard;
+    cell.setAttribute("class", `heat-cell${selected ? " is-selected" : ""}`);
+    cell.setAttribute("aria-pressed", String(selected));
+  }
+}
+
 function renderHeatmap(shardCounts, availableWidth, profile) {
   const entries = Object.entries(shardCounts)
     .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard))
@@ -291,6 +287,10 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
     "aria-label": "Executable name counts by prefix shard",
   });
   setResponsiveMetrics(svg, cell, bandCount);
+  heatmapCells = new Map();
+  if (!entries.some(([shard]) => shard === selectedHeatmapShard)) {
+    selectedHeatmapShard = entries[0]?.[0] || null;
+  }
 
   for (let band = 0; band < bandCount; band += 1) {
     const bandY = band * (bandPlotHeight + bandGap);
@@ -328,10 +328,11 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
       width: cell - 3,
       height: cell - 3,
       rx: 3,
-      class: "heat-cell",
+      class: `heat-cell${shard === selectedHeatmapShard ? " is-selected" : ""}`,
       fill: prefixFill(count, maximum, profile?.shardStats[shard], profile),
       tabindex: 0,
       role: "button",
+      "aria-pressed": shard === selectedHeatmapShard,
       "aria-label": cellLabel,
     });
     const title = svgElement("title");
@@ -342,6 +343,7 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
       indicateShard(shard, count, maximum);
     };
     const select = () => {
+      selectHeatmapCell(shard);
       indicateImmediately();
       loadShard(shard);
     };
@@ -357,6 +359,7 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
         select();
       }
     });
+    heatmapCells.set(shard, rect);
     svg.append(rect);
   }
   byId("heatmap").replaceChildren(svg);
@@ -885,11 +888,14 @@ async function boot() {
     if (lengthProfile) {
       const visibleEntries = Object.entries(aggregates.shard_counts)
         .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard));
-      const [initialShard, initialCount] = visibleEntries
+      const initialEntry = visibleEntries.find(([shard]) => (
+        shard === "go" && lengthProfile.shardStats[shard]
+      )) || visibleEntries
         .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard) && lengthProfile.shardStats[shard])
         .sort(([leftShard, leftCount], [rightShard, rightCount]) => (
           rightCount - leftCount || leftShard.localeCompare(rightShard)
-        ))[0] || [];
+        ))[0];
+      const [initialShard, initialCount] = initialEntry || [];
       const maximum = Math.max(0, ...visibleEntries.map(([, count]) => count));
       if (initialShard) indicateShard(initialShard, initialCount, maximum, false);
     }

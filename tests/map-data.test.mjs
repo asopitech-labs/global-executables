@@ -334,7 +334,7 @@ class FakeDocument {
 test("the page boot path preserves the old aggregate fixture presentation", async () => {
   const document = new FakeDocument([
     "svg-namespace", "warning", "snapshot", "total", "map-intro", "heatmap",
-    "length-chart", "heatmap-details", "heatmap-annotations", "heatmap-legend",
+    "length-chart", "heatmap-details", "heatmap-legend",
     "shard-heading", "shard-count", "shard-names", "shard-error",
   ]);
   document.getElementById("warning").hidden = true;
@@ -365,7 +365,7 @@ test("the page boot path preserves the old aggregate fixture presentation", asyn
   try {
     await import("../playground/probes/map/map.js?old-aggregate-fixture");
     await new Promise((resolve) => setImmediate(resolve));
-    const heatCell = document.all.find((element) => element.getAttribute("class") === "heat-cell");
+    const heatCell = document.all.find((element) => element.getAttribute("class")?.startsWith("heat-cell"));
     assert.equal(heatCell.getAttribute("fill"), neutralFill(42, 42));
     assert.equal(document.getElementById("warning").hidden, true);
     assert.equal(
@@ -393,7 +393,7 @@ test("the page boot path preserves the old aggregate fixture presentation", asyn
 test("the shard line chart and exact table share cached names without mobile overflow", async () => {
   const document = new FakeDocument([
     "svg-namespace", "warning", "snapshot", "total", "map-intro", "prefix-panel",
-    "heatmap", "length-chart", "heatmap-details", "heatmap-annotations", "heatmap-legend",
+    "heatmap", "length-chart", "heatmap-details", "heatmap-legend",
     "shard-heading", "shard-count", "shard-names", "shard-error",
   ], 300);
   document.getElementById("warning").hidden = true;
@@ -501,16 +501,14 @@ test("the shard line chart and exact table share cached names without mobile ove
       .getAttribute("d").includes("C"));
 
     const cells = new Map(document.all
-      .filter((element) => element.getAttribute("class") === "heat-cell")
+      .filter((element) => element.getAttribute("class")?.startsWith("heat-cell"))
       .map((element) => [element.getAttribute("aria-label").split(":", 1)[0], element]));
     assert.equal(cells.has("_00"), false);
     assert.notEqual(cells.get("go").getAttribute("fill"), neutralFill(40, 40));
-    assert.equal(
-      document.getElementById("heatmap-annotations").children.some((element) => (
-        element.textContent.includes("'_00'")
-      )),
-      false,
-    );
+    assert.equal(cells.get("go").getAttribute("class"), "heat-cell is-selected");
+    assert.equal(cells.get("go").getAttribute("aria-pressed"), "true");
+    assert.equal(cells.get("py").getAttribute("class"), "heat-cell");
+    assert.equal(cells.get("py").getAttribute("aria-pressed"), "false");
     const ecosystemSvg = document.getElementById("length-chart").children[0];
     assert.match(ecosystemSvg.getAttribute("aria-label"), /Curves share one percentage scale/);
     assert.equal(
@@ -557,6 +555,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(marker.dataset.shard, "py");
     assert.equal(marker.dataset.noiseFloor, "true");
     assert.ok(marker.className.includes("is-hollow"));
+    assert.equal(cells.get("go").getAttribute("class"), "heat-cell is-selected");
+    assert.equal(cells.get("py").getAttribute("aria-pressed"), "false");
     cells.get("py").listeners.mouseleave();
 
     marker.listeners.pointerdown({buttons: 1});
@@ -574,9 +574,17 @@ test("the shard line chart and exact table share cached names without mobile ove
     });
     assert.equal(markerKeyboardDefaultPrevented, true);
 
+    cells.get("py").listeners.click();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(cells.get("py").getAttribute("class"), "heat-cell is-selected");
+    assert.equal(cells.get("py").getAttribute("aria-pressed"), "true");
+    assert.equal(cells.get("go").getAttribute("class"), "heat-cell");
+    assert.equal(cells.get("go").getAttribute("aria-pressed"), "false");
+
     cells.get("go").listeners.focus();
     await new Promise((resolve) => setImmediate(resolve));
     cells.get("go").listeners.click();
+    await new Promise((resolve) => setImmediate(resolve));
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(prefixFetches.get("go"), 1);
     let keyboardDefaultPrevented = false;
@@ -589,7 +597,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(prefixFetches.get("go"), 1);
     assert.equal(document.getElementById("shard-length-chart"), null);
-    const table = document.getElementById("shard-length-table");
+    const table = document.all.filter((element) => element.id === "shard-length-table").at(-1);
     assert.ok(table);
     const body = table.children.find((element) => element.tagName === "tbody");
     assert.equal(body.children.length, 33);
@@ -614,6 +622,12 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(styles.includes("max-width: calc(100% - 16px)"), true);
     assert.equal(styles.includes("--band-saturation: 38%"), true);
     assert.equal(styles.includes("hsl(0 var(--band-saturation) var(--band-lightness))"), true);
+    assert.equal(styles.includes(".heatmap-legend { width: 100%; min-width: 0; }"), true);
+    assert.equal(styles.includes(".heatmap-annotations"), false);
+    assert.equal(styles.includes("filter: drop-shadow(0 0 3px var(--lime))"), true);
+    const page = readFileSync(new URL("../playground/probes/map/index.html", import.meta.url), "utf8");
+    assert.equal(page.includes("heatmap-annotations"), false);
+    assert.equal(page.includes("Most names start with"), false);
   } finally {
     delete globalThis.document;
     delete globalThis.window;

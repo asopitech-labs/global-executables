@@ -56,10 +56,10 @@ h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -.045em; }
 .ecosystem-axis-title { text-anchor: middle; }
 .heat-cell { cursor: pointer; outline: none; }
 .heat-cell:hover, .heat-cell:focus { stroke: var(--ink); stroke-width: 2px; }
-.heatmap-details { display: grid; grid-template-columns: minmax(0, .8fr) minmax(420px, 1.2fr); gap: 18px 28px; align-items: start; margin-top: 16px; }
-.heatmap-annotations { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.heatmap-annotations li { padding: 8px 10px; color: #dce8df; background: rgba(200, 255, 99, .07); border: 1px solid rgba(200, 255, 99, .16); border-radius: 8px; font: .72rem/1.4 ui-monospace, "SFMono-Regular", Consolas, monospace; }
-.heatmap-annotations li:first-child { color: var(--ink); border-color: rgba(200, 255, 99, .32); }
+.heat-cell.is-selected { stroke: #fff; stroke-width: 2px; filter: drop-shadow(0 0 3px var(--lime)); }
+.heat-cell.is-selected:hover, .heat-cell.is-selected:focus { stroke: var(--lime); stroke-width: 3px; }
+.heatmap-details { min-width: 0; margin-top: 16px; }
+.heatmap-legend { width: 100%; min-width: 0; }
 .legend-labels { display: flex; justify-content: space-between; gap: 18px; color: var(--muted); font-size: .68rem; }
 .legend-strip { height: 12px; margin-top: 7px; border: 1px solid rgba(200, 255, 99, .24); border-radius: 999px; }
 .legend-note { margin: 7px 0 0; color: var(--dim); font-size: .68rem; line-height: 1.5; }
@@ -114,7 +114,6 @@ h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -.045em; }
   .summary div { min-width: 0; }
   .section-heading { display: block; }
   .section-heading > p { margin-top: 10px; }
-  .heatmap-details { grid-template-columns: 1fr; }
   .panel { padding: 18px; }
   .shard-length-table { font-size: .61rem; }
   .shard-length-table th, .shard-length-table td { padding: 6px 3px; }
