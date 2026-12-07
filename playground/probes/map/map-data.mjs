@@ -146,6 +146,66 @@ function exactNameLengthCounts(names) {
   return counts;
 }
 
+export const ECOSYSTEM_LENGTH_TICKS = [1, 5, 10, 15, 20, 25, 30];
+export const SMALL_ECOSYSTEM_SAMPLE = 1000;
+
+function validLengthEntries(lengths) {
+  if (!lengths || typeof lengths !== "object") return [];
+  return Object.entries(lengths)
+    .map(([rawLength, count]) => [Number(rawLength), count])
+    .filter(([length, count]) => (
+      Number.isInteger(length)
+      && length >= 1
+      && Number.isInteger(count)
+      && count >= 0
+    ));
+}
+
+export function ecosystemLengthRow(ecosystem, lengths) {
+  const entries = validLengthEntries(lengths);
+  const denominator = entries.reduce((sum, [, count]) => sum + count, 0);
+  const countFrom = (minimum) => entries.reduce(
+    (sum, [length, count]) => sum + (length >= minimum ? count : 0),
+    0,
+  );
+  const exactCounts = Array.from({length: 30}, (_, index) => (
+    entries.reduce(
+      (sum, [length, count]) => sum + (length === index + 1 ? count : 0),
+      0,
+    )
+  ));
+  const share = (count) => denominator > 0 ? count / denominator : 0;
+  const exactTotal = exactCounts.reduce((sum, count) => sum + count, 0);
+  return {
+    ecosystem,
+    denominator,
+    exactShares: exactCounts.map(share),
+    tail15Share: share(countFrom(15)),
+    tail21Share: share(countFrom(21)),
+    over30Share: share(Math.max(0, denominator - exactTotal)),
+    smallSample: denominator > 0 && denominator < SMALL_ECOSYSTEM_SAMPLE,
+  };
+}
+
+export function ecosystemLengthRows(lengthByEcosystem) {
+  if (!lengthByEcosystem || typeof lengthByEcosystem !== "object") return [];
+  return Object.entries(lengthByEcosystem)
+    .map(([ecosystem, lengths]) => ecosystemLengthRow(ecosystem, lengths))
+    .sort((left, right) => (
+      right.tail15Share - left.tail15Share
+      || (left.ecosystem < right.ecosystem ? -1 : left.ecosystem > right.ecosystem ? 1 : 0)
+    ));
+}
+
+export function ecosystemShareMaximum(rows) {
+  return Math.max(
+    0,
+    ...rows
+      .filter((row) => row.denominator >= SMALL_ECOSYSTEM_SAMPLE)
+      .flatMap((row) => row.exactShares),
+  );
+}
+
 export function bucketNameLengths(names) {
   return bucketLengths(exactNameLengthCounts(names));
 }
