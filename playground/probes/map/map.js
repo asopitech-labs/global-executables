@@ -548,7 +548,7 @@ function renderLengthChart(lengthByEcosystem, availableWidth) {
   const maximum = ecosystemShareMaximum(rows);
   const compact = availableWidth < 640;
   const width = availableWidth;
-  const top = 42;
+  const top = compact ? 58 : 42;
   const rowHeight = compact ? 92 : 62;
   const labelWidth = compact ? 8 : Math.min(150, Math.max(118, width * .16));
   const annotationWidth = compact ? 8 : Math.min(230, Math.max(190, width * .23));
@@ -564,14 +564,23 @@ function renderLengthChart(lengthByEcosystem, availableWidth) {
     width,
     height,
     role: "img",
-    "aria-label": "Executable name-length distributions by ecosystem. Curves share one percentage scale, rows are ordered by the share at 15 characters and above, and each row states its sample size and tail shares.",
+    "aria-label": "Executable name-length distributions by ecosystem. Curves share one percentage scale set only by ecosystems with at least 1,000 names. Small-sample peaks above that scale are clipped at the plot top. Rows are ordered by the share at 15 characters and above, and each row states its sample size and tail shares.",
   });
   const maximumPercent = maximum * 100;
   const scale = svgElement("text", {x: plotStart, y: 18, class: "ecosystem-scale"});
   scale.textContent = compact
-    ? `share · common 0–${maximumPercent.toFixed(1)}% scale`
-    : `share within ecosystem · common 0–${maximumPercent.toFixed(1)}% scale`;
-  svg.append(scale);
+    ? `share · common 0–${maximumPercent.toFixed(1)}%`
+    : `share within ecosystem · common 0–${maximumPercent.toFixed(1)}%`;
+  const scaleRule = svgElement("text", {
+    x: compact ? plotStart : plotEnd,
+    y: compact ? 34 : 18,
+    class: "ecosystem-scale",
+    ...(compact ? {} : {"text-anchor": "end"}),
+  });
+  scaleRule.textContent = compact
+    ? "small samples don't set scale · ↑ clipped"
+    : "small samples do not set scale · top ticks = clipped";
+  svg.append(scale, scaleRule);
 
   const pointX = (index) => plotStart + index * plotWidth / 29;
   rows.forEach((row, rowIndex) => {
@@ -619,19 +628,24 @@ function renderLengthChart(lengthByEcosystem, availableWidth) {
       y2: baselineY,
       class: "ecosystem-baseline",
     });
-    const points = row.exactShares.map((share, index) => [
-      pointX(index),
-      baselineY - (maximum > 0 ? share / maximum * plotHeight : 0),
-    ]);
+    const points = row.exactShares.map((share, index) => ({
+      clipped: share > maximum,
+      index,
+      share,
+      x: pointX(index),
+      y: maximum > 0
+        ? baselineY - Math.min(share, maximum) / maximum * plotHeight
+        : share > 0 ? plotTop : baselineY,
+    }));
     const curve = svgElement("path", {
-      d: points.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" "),
+      d: points.map(({x, y}, index) => `${index ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" "),
       class: `ecosystem-curve${row.smallSample ? " ecosystem-curve-small" : ""}`,
     });
     const title = svgElement("title");
     title.textContent = `${row.ecosystem}: n=${formatNumber(row.denominator)}, 15+ ${(row.tail15Share * 100).toFixed(1)}%, 21+ ${(row.tail21Share * 100).toFixed(1)}%, 31+ ${(row.over30Share * 100).toFixed(1)}%`;
     curve.append(title);
     svg.append(name, sample, tail, overflow, ceiling, baseline, curve);
-    points.forEach(([x, y]) => {
+    points.forEach(({clipped, index, share, x, y}) => {
       svg.append(svgElement("circle", {
         cx: x,
         cy: y,
@@ -639,6 +653,20 @@ function renderLengthChart(lengthByEcosystem, availableWidth) {
         class: `ecosystem-point${row.smallSample ? " ecosystem-point-small" : ""}`,
         "aria-hidden": "true",
       }));
+      if (!clipped) return;
+      const clipMarker = svgElement("line", {
+        x1: x,
+        x2: x,
+        y1: plotTop - 2,
+        y2: plotTop + 6,
+        class: "ecosystem-clip-marker",
+        "data-length": index + 1,
+        "data-share": `${(share * 100).toFixed(1)}%`,
+      });
+      const clipTitle = svgElement("title");
+      clipTitle.textContent = `${row.ecosystem}, length ${index + 1}: ${(share * 100).toFixed(1)}%, clipped at the common ${maximumPercent.toFixed(1)}% maximum`;
+      clipMarker.append(clipTitle);
+      svg.append(clipMarker);
     });
   });
 

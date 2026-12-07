@@ -72,14 +72,24 @@ test("ecosystem length rows normalise exact lengths and account for every tail",
 
 test("ecosystem length rows order by 15+ share with a deterministic tie-break", () => {
   const rows = ecosystemLengthRows({
-    large: {"7": 80, "15": 10, "21": 10},
+    large: {"7": 800, "15": 100, "21": 100},
     "tie-b": {"7": 1, "15": 1},
     small: {"7": 2, "15": 1, "21": 1, "31": 6},
     "tie-a": {"7": 1, "15": 1},
   });
 
   assert.deepEqual(rows.map((row) => row.ecosystem), ["small", "tie-a", "tie-b", "large"]);
-  assert.equal(ecosystemShareMaximum([rows[0]]), .2);
+  assert.equal(ecosystemShareMaximum([rows[0]]), 0);
+  assert.equal(ecosystemShareMaximum(rows), .8);
+});
+
+test("small-sample peaks cannot set the common ecosystem share maximum", () => {
+  const rows = ecosystemLengthRows({
+    large: {"7": 800, "15": 100, "21": 100},
+    "small-peak": {"7": 9, "31": 1},
+  });
+
+  assert.equal(rows.find((row) => row.ecosystem === "small-peak").exactShares[6], .9);
   assert.equal(ecosystemShareMaximum(rows), .8);
 });
 
@@ -363,7 +373,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     length_sd: 1.5,
     length_by_ecosystem: {
       go: {"2": 1, "4": 2, "21": 100},
-      pypi: {"5": 1, "6": 2},
+      pypi: {"5": 800, "6": 200},
     },
   };
   const metadata = {snapshot: "current-fixture", unique_executables: 6};
@@ -464,7 +474,15 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.ok(ecosystemLabels.includes("n=103 · small sample"));
     assert.ok(ecosystemLabels.includes("15+ 97.1% · 21+ 97.1%"));
     assert.ok(ecosystemLabels.includes("31+ 0.0%"));
-    assert.ok(ecosystemLabels.includes("share · common 0–97.1% scale"));
+    assert.ok(ecosystemLabels.includes("share · common 0–80.0%"));
+    assert.ok(ecosystemLabels.includes("small samples don't set scale · ↑ clipped"));
+    const clippedPeaks = ecosystemSvg.children.filter((element) => (
+      element.getAttribute("class") === "ecosystem-clip-marker"
+    ));
+    assert.equal(clippedPeaks.length, 1);
+    assert.equal(clippedPeaks[0].getAttribute("data-length"), "21");
+    assert.equal(clippedPeaks[0].getAttribute("data-share"), "97.1%");
+    assert.match(clippedPeaks[0].children[0].textContent, /clipped at the common 80\.0% maximum/);
     assert.ok(ecosystemLabels.includes("exact name length (characters)"));
     cells.get("aa").listeners.mouseenter();
     cells.get("go").listeners.focus();

@@ -198,7 +198,12 @@ export function ecosystemLengthRows(lengthByEcosystem) {
 }
 
 export function ecosystemShareMaximum(rows) {
-  return Math.max(0, ...rows.flatMap((row) => row.exactShares));
+  return Math.max(
+    0,
+    ...rows
+      .filter((row) => row.denominator >= SMALL_ECOSYSTEM_SAMPLE)
+      .flatMap((row) => row.exactShares),
+  );
 }
 
 export function bucketNameLengths(names) {
