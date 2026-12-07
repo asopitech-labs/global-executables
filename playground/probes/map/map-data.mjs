@@ -133,13 +133,70 @@ export function lengthAxisTicks(cellPitch) {
   return [1, 5, 10, 15, 21];
 }
 
-export function bucketNameLengths(names) {
+export function lengthProfileTicks() {
+  return [1, 5, 10, 15, 20, 21];
+}
+
+function exactNameLengthCounts(names) {
   const counts = {};
   for (const name of names) {
     const length = [...name].length;
     counts[length] = (counts[length] || 0) + 1;
   }
-  return bucketLengths(counts);
+  return counts;
+}
+
+export function bucketNameLengths(names) {
+  return bucketLengths(exactNameLengthCounts(names));
+}
+
+export function lengthTableRows(names, globalLengthCounts) {
+  const shardCounts = exactNameLengthCounts(names);
+  const globalCounts = {};
+  for (const [rawLength, count] of Object.entries(globalLengthCounts)) {
+    const length = Number(rawLength);
+    if (!Number.isInteger(length) || length < 1 || !finiteNonnegative(count)) continue;
+    globalCounts[length] = (globalCounts[length] || 0) + count;
+  }
+  const longShardLengths = Object.keys(shardCounts)
+    .map(Number)
+    .filter((length) => length > 30)
+    .sort((left, right) => left - right);
+  const exactLengths = [
+    ...Array.from({length: 30}, (_, index) => index + 1),
+    ...longShardLengths,
+  ];
+  const exactSet = new Set(exactLengths);
+  const rows = exactLengths.map((length) => ({
+    label: String(length),
+    length,
+    shardCount: shardCounts[length] || 0,
+    globalCount: globalCounts[length] || 0,
+    remainder: false,
+  }));
+  rows.push({
+    label: "Other lengths",
+    length: null,
+    shardCount: Object.entries(shardCounts).reduce((sum, [length, count]) => (
+      exactSet.has(Number(length)) ? sum : sum + count
+    ), 0),
+    globalCount: Object.entries(globalCounts).reduce((sum, [length, count]) => (
+      exactSet.has(Number(length)) ? sum : sum + count
+    ), 0),
+    remainder: true,
+  });
+  return rows;
+}
+
+export function formatShare(share) {
+  return `${(share * 100).toFixed(1)}%`;
+}
+
+export function formatPercentagePointDifference(difference) {
+  const rounded = Math.round(difference * 1000) / 10;
+  const percentagePoints = Object.is(rounded, -0) ? 0 : rounded;
+  const sign = percentagePoints > 0 ? "+" : "";
+  return `${sign}${percentagePoints.toFixed(1)} pp`;
 }
 
 export function normaliseBuckets(buckets, total) {

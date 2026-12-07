@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
 import test from "node:test";
 
 import {
@@ -11,7 +12,11 @@ import {
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
+  lengthProfileTicks,
   lengthScaleMaximum,
+  lengthTableRows,
+  formatPercentagePointDifference,
+  formatShare,
   neutralFill,
   normaliseBuckets,
   prefixFill,
@@ -37,6 +42,11 @@ test("heatmap axes put letters before digits and keep the symbol order", () => {
 
 test("length chart thins column labels only when their pitch is narrow", () => {
   assert.deepEqual(lengthAxisTicks(12), [1, 5, 10, 15, 21]);
+  assert.deepEqual(lengthAxisTicks(14), Array.from({length: 21}, (_, index) => index + 1));
+});
+
+test("shard profile uses sparse fixed labels while the ecosystem chart stays unchanged", () => {
+  assert.deepEqual(lengthProfileTicks(), [1, 5, 10, 15, 20, 21]);
   assert.deepEqual(lengthAxisTicks(14), Array.from({length: 21}, (_, index) => index + 1));
 });
 
@@ -92,7 +102,7 @@ test("hue stays continuous across its angular seam and radial boundaries", () =>
   assert.ok(fill.endsWith(`, ${shade(40, 100)})`));
 });
 
-test("shard detail reports stats and compares matching 21+ buckets", () => {
+test("shard detail reports stats and keeps the 21+ bucket out of the scale", () => {
   assert.equal(
     shardSummary(1200, [1200, 12.64, 5.27]),
     "1,200 names · average length 12.6 ± 5.3 · showing the first 100",
@@ -105,6 +115,44 @@ test("shard detail reports stats and compares matching 21+ buckets", () => {
   const normalised = normaliseBuckets(global, 12);
   assert.equal(normalised.reduce((sum, count) => sum + count, 0), 12);
   assert.equal(lengthScaleMaximum([0, 4, ...Array(18).fill(0), 400]), 4);
+});
+
+test("exact length table shows 1–30, selected long lengths, and a reconciling remainder", () => {
+  const names = [
+    "a",
+    "bb",
+    "x".repeat(21),
+    "x".repeat(31),
+    "😀".repeat(35),
+  ];
+  const globalCounts = {
+    "1": 5,
+    "2": 5,
+    "21": 2,
+    "31": 3,
+    "32": 7,
+    "35": 1,
+    "40": 4,
+  };
+
+  const rows = lengthTableRows(names, globalCounts);
+
+  assert.deepEqual(rows.slice(0, 30).map((row) => row.label),
+    Array.from({length: 30}, (_, index) => String(index + 1)));
+  assert.deepEqual(rows.slice(30).map((row) => row.label), ["31", "35", "Other lengths"]);
+  assert.deepEqual(
+    rows.slice(30).map(({shardCount, globalCount, remainder}) => ({shardCount, globalCount, remainder})),
+    [
+      {shardCount: 1, globalCount: 3, remainder: false},
+      {shardCount: 1, globalCount: 1, remainder: false},
+      {shardCount: 0, globalCount: 11, remainder: true},
+    ],
+  );
+  assert.equal(rows.reduce((sum, row) => sum + row.shardCount, 0), names.length);
+  assert.equal(rows.reduce((sum, row) => sum + row.globalCount, 0), 27);
+  assert.equal(formatShare(1 / 5), "20.0%");
+  assert.equal(formatPercentagePointDifference(.2 - 3 / 27), "+8.9 pp");
+  assert.equal(formatPercentagePointDifference(0), "0.0 pp");
 });
 
 class FakeElement {
@@ -254,7 +302,7 @@ test("the page boot path preserves the old aggregate fixture presentation", asyn
   }
 });
 
-test("the compressed shard chart uses hover intent and shares cached names with details", async () => {
+test("the shard line chart and exact table share cached names without mobile overflow", async () => {
   const document = new FakeDocument([
     "svg-namespace", "warning", "snapshot", "total", "map-intro", "prefix-panel",
     "heatmap", "length-chart", "heatmap-details", "heatmap-annotations", "heatmap-legend",
@@ -274,7 +322,10 @@ test("the compressed shard chart uses hover intent and shares cached names with 
       go: [3, 4.3, 1.7],
       py: [2, 5.5, 0.5],
     },
-    length_counts: {"2": 1, "3": 1, "4": 1, "5": 1, "6": 2, "21": 100},
+    length_counts: {
+      "2": 1, "3": 1, "4": 1, "5": 1, "6": 2, "21": 100,
+      "31": 3, "32": 7, "35": 1, "40": 4,
+    },
     length_mean: 4.3,
     length_sd: 1.5,
     length_by_ecosystem: {
@@ -285,7 +336,7 @@ test("the compressed shard chart uses hover intent and shares cached names with 
   const metadata = {snapshot: "current-fixture", unique_executables: 6};
   const shardNames = {
     aa: ["aa"],
-    go: ["go", ...Array.from({length: 10}, (_, index) => `${"x".repeat(21)}${index}`)],
+    go: ["go", ...Array.from({length: 8}, (_, index) => `${"x".repeat(21)}${index}`), "x".repeat(31), "😀".repeat(35)],
     py: ["pydoc", "pydeps"],
   };
   const prefixFetches = new Map();
@@ -323,25 +374,35 @@ test("the compressed shard chart uses hover intent and shares cached names with 
     );
     assert.equal(prefixFetches.get("go"), 1);
     const compressedSvg = document.getElementById("compressed-length-chart").children[0];
-    const compressedExactBar = compressedSvg.children.find((element) => (
-      element.getAttribute("class") === "distribution-shard compressed-distribution-bar"
-      && element.getAttribute("y") === "41"
-    ));
-    assert.equal(compressedExactBar.getAttribute("width"), "234");
-    assert.equal(
-      compressedSvg.children.some((element) => (
-        element.getAttribute("class") === "distribution-global compressed-distribution-bar"
-        && element.getAttribute("y") === "192"
-      )),
-      false,
+    assert.equal(compressedSvg.getAttribute("aria-label"),
+      "Name length shape for shard go compared with the global shape");
+    assert.deepEqual(
+      compressedSvg.children
+        .filter((element) => element.getAttribute("class") === "axis-label distribution-x-label")
+        .map((element) => element.textContent),
+      ["1", "5", "10", "15", "20", "21+"],
     );
     assert.equal(
       compressedSvg.children.some((element) => (
-        element.getAttribute("class") === "distribution-shard compressed-distribution-bar"
-        && element.getAttribute("y") === "193"
+        element.getAttribute("class") === "distribution-line distribution-shard-line"
       )),
       true,
     );
+    assert.equal(
+      compressedSvg.children.some((element) => (
+        element.getAttribute("class") === "distribution-line distribution-global-line"
+      )),
+      true,
+    );
+    const aggregateMarkers = compressedSvg.children.filter((element) => (
+      element.getAttribute("class") === "distribution-tail-marker"
+    ));
+    assert.equal(aggregateMarkers.length, 2);
+    assert.ok(aggregateMarkers.every((element) => Number(element.getAttribute("cy")) >= 32));
+    assert.ok(aggregateMarkers.every((element) => Number(element.getAttribute("cy")) <= 132));
+    assert.equal(compressedSvg.dataset.scaleMaximum, "1");
+    assert.equal(compressedSvg.dataset.tailClamped, "true");
+    assert.equal(compressedSvg.children.some((element) => element.tagName === "title"), false);
 
     const cells = new Map(document.all
       .filter((element) => element.getAttribute("class") === "heat-cell")
@@ -398,28 +459,24 @@ test("the compressed shard chart uses hover intent and shares cached names with 
     cells.get("go").listeners.click();
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(prefixFetches.get("go"), 1);
-    const shardLengthChart = document.getElementById("shard-length-chart");
-    assert.ok(shardLengthChart);
-    const shardLengthSvg = shardLengthChart.children[0];
-    const fullExactBar = shardLengthSvg.children.find((element) => (
-      element.getAttribute("class") === "distribution-shard"
-      && element.getAttribute("y") === "65"
-    ));
-    assert.equal(fullExactBar.getAttribute("width"), "384");
-    assert.equal(
-      shardLengthSvg.children.some((element) => (
-        element.getAttribute("class") === "distribution-global"
-        && element.getAttribute("y") === "348"
-      )),
-      false,
+    assert.equal(document.getElementById("shard-length-chart"), null);
+    const table = document.getElementById("shard-length-table");
+    assert.ok(table);
+    const body = table.children.find((element) => element.tagName === "tbody");
+    assert.equal(body.children.length, 33);
+    assert.deepEqual(
+      body.children.slice(30).map((row) => row.children[0].textContent),
+      ["31", "35", "Other lengths"],
     );
-    assert.equal(
-      shardLengthSvg.children.some((element) => (
-        element.getAttribute("class") === "distribution-shard"
-        && element.getAttribute("y") === "350"
-      )),
-      true,
-    );
+    assert.ok(body.children.at(-1).className.includes("length-table-remainder"));
+    assert.equal(document.getElementById("shard-length-table-wrap").clientWidth, 300);
+
+    const script = readFileSync(new URL("../playground/probes/map/map.js", import.meta.url), "utf8");
+    const styles = readFileSync(new URL("../playground/probes/map/map.css", import.meta.url), "utf8");
+    assert.equal(script.includes("Math.max(460"), false);
+    assert.equal(script.includes("(prefers-reduced-motion: reduce)"), true);
+    assert.equal(script.includes("requestAnimationFrame"), true);
+    assert.equal(styles.includes("min-width: 460px"), false);
   } finally {
     delete globalThis.document;
     delete globalThis.window;

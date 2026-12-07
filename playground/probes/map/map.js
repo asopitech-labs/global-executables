@@ -8,7 +8,11 @@ import {
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
+  lengthProfileTicks,
   lengthScaleMaximum,
+  lengthTableRows,
+  formatPercentagePointDifference,
+  formatShare,
   neutralFill,
   normaliseBuckets,
   prefixFill,
@@ -344,12 +348,12 @@ function createCompressedLengthPanel() {
 }
 
 function compressedChartElements(shard, width) {
-  const offsetX = 42;
-  const offsetY = 32;
-  const trailingSpace = 8;
-  const rowHeight = 8;
-  const plotWidth = Math.max(1, width - offsetX - trailingSpace);
-  const height = offsetY + 21 * rowHeight + 8;
+  const plotLeft = 10;
+  const plotTop = 32;
+  const plotBottom = 132;
+  const tailX = width - 10;
+  const mainRight = tailX - 22;
+  const height = 164;
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     width,
@@ -358,53 +362,134 @@ function compressedChartElements(shard, width) {
   });
   svg.style.setProperty("--axis-font-size", "9px");
 
-  const axisTitle = svgElement("text", {x: offsetX - 7, y: 17, class: "distribution-axis-title"});
-  axisTitle.textContent = "length";
-  const shardKey = svgElement("rect", {x: offsetX + 8, y: 9, width: 14, height: 8, class: "distribution-shard-key"});
-  const shardKeyLabel = svgElement("text", {x: offsetX + 28, y: 17, class: "distribution-key-label"});
+  const shardKey = svgElement("line", {x1: 10, y1: 13, x2: 28, y2: 13, class: "distribution-legend-swatch distribution-shard-line"});
+  const shardKeyLabel = svgElement("text", {x: 34, y: 16, class: "distribution-key-label"});
   shardKeyLabel.textContent = `shard ${shard}`;
-  const globalKey = svgElement("rect", {x: offsetX + 100, y: 9, width: 14, height: 8, class: "distribution-global"});
-  const globalKeyLabel = svgElement("text", {x: offsetX + 120, y: 17, class: "distribution-key-label"});
+  const globalKeyX = Math.max(124, width - 94);
+  const globalKey = svgElement("line", {x1: globalKeyX, y1: 13, x2: globalKeyX + 18, y2: 13, class: "distribution-legend-swatch distribution-global-line"});
+  const globalKeyLabel = svgElement("text", {x: globalKeyX + 24, y: 16, class: "distribution-key-label"});
   globalKeyLabel.textContent = "global";
-  svg.append(axisTitle, shardKey, shardKeyLabel, globalKey, globalKeyLabel);
+  svg.append(shardKey, shardKeyLabel, globalKey, globalKeyLabel);
 
-  const outlines = [];
-  const bars = [];
-  const titles = [];
-  for (let index = 0; index < 21; index += 1) {
-    const y = offsetY + index * rowHeight;
-    if ([0, 4, 9, 14, 20].includes(index)) {
-      const label = svgElement("text", {
-        x: offsetX - 7,
-        y: y + (rowHeight - 2) / 2,
-        class: "axis-label axis-row-label distribution-length-label",
-      });
-      label.textContent = index === 20 ? "21+" : String(index + 1);
-      svg.append(label);
-    }
-    const outline = index === 20 ? null : svgElement("rect", {
-      x: offsetX,
-      y,
-      width: 0,
-      height: rowHeight - 2,
-      class: "distribution-global compressed-distribution-bar",
+  const xForIndex = (index) => (
+    index === 20
+      ? tailX
+      : plotLeft + index * (mainRight - plotLeft) / 19
+  );
+  lengthProfileTicks().forEach((length) => {
+    const label = svgElement("text", {
+      x: xForIndex(length - 1),
+      y: 154,
+      class: "axis-label distribution-x-label",
     });
-    const bar = svgElement("rect", {
-      x: offsetX,
-      y: y + 1,
-      width: 0,
-      height: rowHeight - 4,
-      class: "distribution-shard compressed-distribution-bar",
-    });
-    const title = svgElement("title");
-    bar.append(title);
-    outlines.push(outline);
-    bars.push(bar);
-    titles.push(title);
-    if (outline) svg.append(outline);
-    svg.append(bar);
+    label.textContent = length === 21 ? "21+" : String(length);
+    svg.append(label);
+  });
+
+  const shardLine = svgElement("path", {class: "distribution-line distribution-shard-line"});
+  const globalLine = svgElement("path", {class: "distribution-line distribution-global-line"});
+  const shardTail = svgElement("path", {class: "distribution-tail-segment distribution-shard-line"});
+  const globalTail = svgElement("path", {class: "distribution-tail-segment distribution-global-line"});
+  const shardMarker = svgElement("circle", {r: 3.5, class: "distribution-tail-marker", "data-series": "shard"});
+  const globalMarker = svgElement("circle", {r: 3.5, class: "distribution-tail-marker", "data-series": "global"});
+  svg.append(shardLine, globalLine, shardTail, globalTail, shardMarker, globalMarker);
+  return {
+    svg,
+    width,
+    plotLeft,
+    plotTop,
+    plotBottom,
+    mainRight,
+    tailX,
+    shardKeyLabel,
+    shardLine,
+    globalLine,
+    shardTail,
+    globalTail,
+    shardMarker,
+    globalMarker,
+    geometry: null,
+    animationFrame: null,
+  };
+}
+
+function lengthProfileGeometry(elements, shardBuckets, globalBuckets, maximum) {
+  const yForCount = (count) => {
+    const clamped = Math.min(count, maximum);
+    return elements.plotBottom
+      - clamped / maximum * (elements.plotBottom - elements.plotTop);
+  };
+  const xForIndex = (index) => (
+    index === 20
+      ? elements.tailX
+      : elements.plotLeft + index * (elements.mainRight - elements.plotLeft) / 19
+  );
+  const series = (buckets) => ({
+    main: buckets.slice(0, 20).map((count, index) => [xForIndex(index), yForCount(count)]),
+    tail: [xForIndex(20), yForCount(buckets[20])],
+  });
+  return {shard: series(shardBuckets), global: series(globalBuckets)};
+}
+
+function pathFromPoints(points) {
+  return points.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+}
+
+function applyLengthProfileGeometry(elements, geometry) {
+  for (const [name, line, tail, marker] of [
+    ["shard", elements.shardLine, elements.shardTail, elements.shardMarker],
+    ["global", elements.globalLine, elements.globalTail, elements.globalMarker],
+  ]) {
+    const points = geometry[name].main;
+    line.setAttribute("d", pathFromPoints(points));
+    tail.setAttribute("d", pathFromPoints([points.at(-1), geometry[name].tail]));
+    marker.setAttribute("cx", geometry[name].tail[0]);
+    marker.setAttribute("cy", geometry[name].tail[1]);
   }
-  return {svg, width, plotWidth, shardKeyLabel, outlines, bars, titles};
+}
+
+function interpolateGeometry(from, to, progress) {
+  const point = (left, right) => [
+    left[0] + (right[0] - left[0]) * progress,
+    left[1] + (right[1] - left[1]) * progress,
+  ];
+  const series = (name) => ({
+    main: from[name].main.map((value, index) => point(value, to[name].main[index])),
+    tail: point(from[name].tail, to[name].tail),
+  });
+  return {shard: series("shard"), global: series("global")};
+}
+
+function updateLengthProfileGeometry(elements, geometry) {
+  const reduceMotion = typeof window.matchMedia === "function"
+    && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (
+    !elements.geometry
+    || reduceMotion
+    || typeof window.requestAnimationFrame !== "function"
+  ) {
+    applyLengthProfileGeometry(elements, geometry);
+    elements.geometry = geometry;
+    return;
+  }
+  if (elements.animationFrame !== null && typeof window.cancelAnimationFrame === "function") {
+    window.cancelAnimationFrame(elements.animationFrame);
+  }
+  const previous = elements.geometry;
+  const startedAt = performance.now();
+  const step = (now) => {
+    const progress = Math.min(1, (now - startedAt) / 240);
+    const current = interpolateGeometry(previous, geometry, progress);
+    applyLengthProfileGeometry(elements, current);
+    elements.geometry = current;
+    if (progress < 1) {
+      elements.animationFrame = window.requestAnimationFrame(step);
+    } else {
+      elements.animationFrame = null;
+      elements.geometry = geometry;
+    }
+  };
+  elements.animationFrame = window.requestAnimationFrame(step);
 }
 
 function renderCompressedLengthChart(shard, shardNames, profile, width) {
@@ -425,15 +510,17 @@ function renderCompressedLengthChart(shard, shardNames, profile, width) {
   const maximum = lengthScaleMaximum(shardBuckets, globalBuckets);
   elements.svg.setAttribute(
     "aria-label",
-    `Name length distribution for shard ${shard} compared with the global distribution`,
+    `Name length shape for shard ${shard} compared with the global shape`,
+  );
+  elements.svg.dataset.scaleMaximum = String(maximum);
+  elements.svg.dataset.tailClamped = String(
+    shardBuckets[20] > maximum || globalBuckets[20] > maximum,
   );
   elements.shardKeyLabel.textContent = `shard ${shard}`;
-  shardBuckets.forEach((count, index) => {
-    const globalCount = globalBuckets[index];
-    elements.outlines[index]?.setAttribute("width", elements.plotWidth * globalCount / maximum);
-    elements.bars[index].setAttribute("width", elements.plotWidth * count / maximum);
-    elements.titles[index].textContent = `${index === 20 ? "21+" : index + 1} characters: shard ${count}, global ${globalCount.toFixed(1)}`;
-  });
+  updateLengthProfileGeometry(
+    elements,
+    lengthProfileGeometry(elements, shardBuckets, globalBuckets, maximum),
+  );
   compressedChartState = {shard, names: shardNames, elements};
 }
 
@@ -506,81 +593,71 @@ function renderLengthChart(lengthByEcosystem, availableWidth) {
   byId("length-chart").replaceChildren(svg);
 }
 
-function removeShardLengthChart() {
-  byId("shard-length-chart")?.remove();
+function removeShardLengthTable() {
+  byId("shard-length-table-section")?.remove();
 }
 
-function renderShardLengthChart(shard, shardNames, profile) {
-  const chart = document.createElement("div");
-  chart.id = "shard-length-chart";
-  chart.className = "chart-scroll shard-length-chart";
+function tableCell(tagName, text, className = "") {
+  const cell = document.createElement(tagName);
+  cell.textContent = text;
+  if (className) cell.className = className;
+  return cell;
+}
+
+function renderShardLengthTable(shardNames, profile) {
+  const section = document.createElement("section");
+  section.id = "shard-length-table-section";
+  section.className = "shard-length-table-section";
+
+  const heading = document.createElement("h3");
+  heading.id = "shard-length-table-heading";
+  heading.className = "shard-subheading";
+  heading.textContent = "Name lengths";
+
+  const wrap = document.createElement("div");
+  wrap.id = "shard-length-table-wrap";
+  wrap.className = "shard-length-table-wrap";
+  const table = document.createElement("table");
+  table.id = "shard-length-table";
+  table.className = "shard-length-table";
+  table.setAttribute("aria-labelledby", heading.id);
+
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  for (const label of ["Length", "Shard count", "Shard share", "Global share", "Difference (pp)"]) {
+    const cell = tableCell("th", label);
+    cell.setAttribute("scope", "col");
+    headRow.append(cell);
+  }
+  head.append(headRow);
+
+  const body = document.createElement("tbody");
+  const rows = lengthTableRows(shardNames, profile.lengthCounts);
+  const globalTotal = Object.values(profile.lengthCounts)
+    .reduce((sum, value) => sum + value, 0);
+  for (const row of rows) {
+    const shardShare = shardNames.length ? row.shardCount / shardNames.length : 0;
+    const globalShare = globalTotal ? row.globalCount / globalTotal : 0;
+    const tableRow = document.createElement("tr");
+    if (row.remainder) tableRow.className = "length-table-remainder";
+    const length = tableCell("th", row.label);
+    length.setAttribute("scope", "row");
+    tableRow.append(
+      length,
+      tableCell("td", formatNumber(row.shardCount)),
+      tableCell("td", formatShare(shardShare)),
+      tableCell("td", formatShare(globalShare)),
+      tableCell("td", formatPercentagePointDifference(shardShare - globalShare)),
+    );
+    body.append(tableRow);
+  }
+  table.append(head, body);
+  wrap.append(table);
+  section.append(heading, wrap);
+
   const names = byId("shard-names");
-  names.before(chart);
-
-  const shardBuckets = bucketNameLengths(shardNames);
-  const globalBuckets = normaliseBuckets(bucketLengths(profile.lengthCounts), shardNames.length);
-  const maximum = lengthScaleMaximum(shardBuckets, globalBuckets);
-  const width = Math.max(460, chartContentWidth(chart));
-  const offsetX = 58;
-  const offsetY = 48;
-  const trailingSpace = 18;
-  const rowHeight = 15;
-  const plotWidth = width - offsetX - trailingSpace;
-  const height = offsetY + 21 * rowHeight + 24;
-  const svg = svgElement("svg", {
-    viewBox: `0 0 ${width} ${height}`,
-    width,
-    height,
-    role: "img",
-    "aria-label": `Name length distribution for shard ${shard} compared with the global distribution`,
-  });
-  svg.style.setProperty("--axis-font-size", "9px");
-
-  const axisTitle = svgElement("text", {x: offsetX - 10, y: 19, class: "distribution-axis-title"});
-  axisTitle.textContent = "name length";
-  svg.append(axisTitle);
-
-  const shardKey = svgElement("rect", {x: offsetX + 42, y: 10, width: 16, height: 9, class: "distribution-shard-key"});
-  const shardKeyLabel = svgElement("text", {x: offsetX + 64, y: 18, class: "distribution-key-label"});
-  shardKeyLabel.textContent = `shard ${shard}`;
-  const globalKey = svgElement("rect", {x: offsetX + 150, y: 10, width: 16, height: 9, class: "distribution-global"});
-  const globalKeyLabel = svgElement("text", {x: offsetX + 172, y: 18, class: "distribution-key-label"});
-  globalKeyLabel.textContent = "global";
-  svg.append(shardKey, shardKeyLabel, globalKey, globalKeyLabel);
-
-  shardBuckets.forEach((count, index) => {
-    const y = offsetY + index * rowHeight;
-    const label = svgElement("text", {
-      x: offsetX - 10,
-      y: y + (rowHeight - 3) / 2,
-      class: "axis-label axis-row-label distribution-length-label",
-    });
-    label.textContent = index === 20 ? "21+" : String(index + 1);
-    const globalCount = globalBuckets[index];
-    const bar = svgElement("rect", {
-      x: offsetX,
-      y: y + 2,
-      width: plotWidth * count / maximum,
-      height: rowHeight - 7,
-      class: "distribution-shard",
-    });
-    const title = svgElement("title");
-    title.textContent = `${index === 20 ? "21+" : index + 1} characters: shard ${count}, global ${globalCount.toFixed(1)}`;
-    bar.append(title);
-    svg.append(label);
-    if (index !== 20) {
-      const outline = svgElement("rect", {
-        x: offsetX,
-        y,
-        width: plotWidth * globalCount / maximum,
-        height: rowHeight - 3,
-        class: "distribution-global",
-      });
-      svg.append(outline);
-    }
-    svg.append(bar);
-  });
-  chart.replaceChildren(svg);
+  const anchor = byId("shard-names-heading") || names;
+  anchor.before(section);
 }
 
 async function loadShard(shard) {
@@ -592,14 +669,14 @@ async function loadShard(shard) {
   heading.textContent = `Shard ${shard}`;
   count.textContent = "Loading names…";
   names.replaceChildren();
-  removeShardLengthChart();
+  removeShardLengthTable();
   error.hidden = true;
   try {
     const shardNames = await fetchShardNames(shard);
     if (requestId !== shardRequestId) return;
     const stats = lengthProfile?.shardStats[shard];
     count.textContent = shardSummary(shardNames.length, stats);
-    if (stats) renderShardLengthChart(shard, shardNames, lengthProfile);
+    if (stats) renderShardLengthTable(shardNames, lengthProfile);
     for (const name of shardNames.slice(0, 100)) {
       const item = document.createElement("li");
       item.textContent = name;
