@@ -599,6 +599,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(script.includes("COUNT LIGHTNESS"), false);
     assert.equal(styles.includes("min-width: 460px"), false);
     assert.equal(styles.includes("max-width: calc(100% - 16px)"), true);
+    assert.equal(styles.includes("--band-saturation: 38%"), true);
+    assert.equal(styles.includes("hsl(0 var(--band-saturation) var(--band-lightness))"), true);
   } finally {
     delete globalThis.document;
     delete globalThis.window;
