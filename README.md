@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <a href="https://probes.asopi.tech/preflight/"><strong>Check a name</strong></a>
+  <a href="https://executables.asopi.tech/"><strong>Check a name</strong></a>
   ·
-  <a href="https://probes.asopi.tech/map/"><strong>See the namespace</strong></a>
+  <a href="https://executables.asopi.tech/map/"><strong>See the namespace</strong></a>
   ·
   <a href="#quick-start"><strong>Automate with MCP</strong></a>
   ·
@@ -51,7 +51,7 @@ command → provider → package → ecosystem → source evidence
 
 ## Try it now—no installation
 
-Open the **[Index Playground](https://asopitech-labs.github.io/global-executables/)**
+Open the **[Index Playground](https://executables.asopi.tech/playground/)**
 to check a name, find similar commands, inspect providers, or review source coverage.
 The Playground reads the same public JSON dataset as the MCP server, and query data is
 not sent to a third-party API.
@@ -345,10 +345,10 @@ The dataset itself is the primary artifact.
 
 The MCP server is an access layer over that public data, not the source of truth.
 
-Try the live [Index Playground](https://asopitech-labs.github.io/global-executables/)
+Try the live [Index Playground](https://executables.asopi.tech/playground/)
 to inspect crawl progress and run read-only `check`, `search`, `similar`,
 `coverage`, and `assess` queries directly in a browser. The playground is a
-static GitHub Pages client over the public JSON dataset; no query data is sent
+static browser client over the public JSON dataset; no query data is sent
 to a third-party API.
 
 The program and published data have independent lifecycles. Program source,
@@ -563,7 +563,7 @@ Consumers can use this information when deciding whether a potential naming coll
 `resolve_installation` and `resolve_installations` provide environment-specific
 installation guidance. Agents can call these MCP tools directly; people can enter
 the same target context in the
-[browser Playground](https://asopitech-labs.github.io/global-executables/).
+[browser Playground](https://executables.asopi.tech/playground/).
 The CLI exposes the resolver against a local dictionary too:
 
 ```sh

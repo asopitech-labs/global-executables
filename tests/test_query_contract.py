@@ -12,6 +12,10 @@ from global_executables.pipeline import rebuild
 from global_executables.search import Dataset
 
 ROOT = Path(__file__).parents[1]
+BROWSER_CLIENTS = (
+    ROOT / "playground/app.js",
+    ROOT / "playground/probes/playground/app.js",
+)
 CASES = [
     ("partial", None, "missing-cli", "unknown"),
     ("exhaustive", None, "missing-cli", "clear_in_index"),
@@ -52,17 +56,18 @@ def make_dataset(tmp_path, kind):
     return Dataset(tmp_path)
 
 
-def browser_check(dataset, name, scope, *, batch=False):
+def browser_check(dataset, name, scope, *, client, batch=False):
     node = shutil.which("node")
     if not node:
         pytest.skip("Node.js is required to execute the Playground contract (installed in CI)")
     records = {path.relative_to(dataset.data).as_posix(): json.loads(path.read_text())
                for path in (dataset.data / "executables").glob("**/*.json")}
     # Execute the actual client functions with only boot/network replaced.
-    script = (ROOT / "playground/app.js").read_text().rsplit("boot();", 1)[0]
+    script = client.read_text().rsplit("boot();", 1)[0]
     script += '''
 const fixture = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 state.metadata = fixture.metadata;
+globalThis.window = {va() {}};
 globalThis.fetch = async (url) => {
   const path = url.slice(DATA_BASE.length + 1);
   return {ok: Object.hasOwn(fixture.records, path), status: 404, statusText: "Not Found",
@@ -103,7 +108,8 @@ async def test_python_mcp_and_browser_share_query_contract(tmp_path, kind, scope
         if kind == "subset":
             assert warning["coverage"]["catalog_packages"] == 2500
             assert warning["coverage"]["scope"] == dataset.metadata["coverage"]["npm"]["scope"]
-    assert browser_check(dataset, name, scope) == {"result": expected}
+    for client in BROWSER_CLIENTS:
+        assert browser_check(dataset, name, scope, client=client) == {"result": expected}
     server = create_server(ROOT, dataset_root=tmp_path)
     async with create_connected_server_and_client_session(server) as session:
         single = await session.call_tool("check_executable", {"name": name, "scope": scope})
@@ -114,7 +120,10 @@ async def test_python_mcp_and_browser_share_query_contract(tmp_path, kind, scope
         assert not batch.isError
         assert json.loads(batch.content[0].text) == batch.structuredContent
         assert batch.structuredContent["results"] == [expected]
-        assert browser_check(dataset, name, scope, batch=True) == {"result": batch.structuredContent}
+        for client in BROWSER_CLIENTS:
+            assert browser_check(
+                dataset, name, scope, client=client, batch=True
+            ) == {"result": batch.structuredContent}
         assert batch.structuredContent["coverage_scope"] == expected["coverage_scope"]
         assert batch.structuredContent["warnings"] == expected["warnings"]
         assessment = await session.call_tool("assess_executable", {"name": name, "scope": scope})
@@ -132,7 +141,10 @@ async def test_invalid_names_are_input_errors_in_all_transports(tmp_path, name):
     dataset = make_dataset(tmp_path, "exhaustive")
     with pytest.raises(ValueError, match="invalid executable name"):
         dataset.check(name)
-    assert "invalid executable name" in browser_check(dataset, name, None)["error"]
+    for client in BROWSER_CLIENTS:
+        assert "invalid executable name" in browser_check(
+            dataset, name, None, client=client
+        )["error"]
     async with create_connected_server_and_client_session(create_server(ROOT, dataset_root=tmp_path)) as session:
         for tool, arguments in (("check_executable", {"name": name}),
                                 ("check_executables", {"names": ["envcp", name]})):

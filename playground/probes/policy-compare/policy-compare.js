@@ -98,7 +98,7 @@ async function boot() {
 }
 
 byId("feedback-link").addEventListener("click", () => {
-  window.va('event', { name: 'feedback_click' });
+  window.va("event", { name: "feedback_click", data: { surface: "method" } });
 });
 
 boot();

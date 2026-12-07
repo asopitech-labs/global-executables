@@ -149,7 +149,6 @@ function renderError(error) {
 
 async function runCheck(event) {
   event.preventDefault();
-  window.va('event', { name: 'preflight_check' });
   const button = $("check-button");
   const name = String(new FormData(event.currentTarget).get("name") || "").trim();
   button.disabled = true;
@@ -158,8 +157,10 @@ async function runCheck(event) {
     const result = await checkExecutable(name);
     const record = result.found ? await getExecutable(name) : null;
     renderResult(result, record);
+    window.va("event", { name: "name_check", data: { result: result.status } });
   } catch (error) {
     renderError(error);
+    window.va("event", { name: "name_check", data: { result: "error" } });
   } finally {
     button.disabled = false;
     button.textContent = "Check the index";
@@ -191,9 +192,9 @@ document.querySelectorAll(".example-button").forEach((button) => {
   });
 });
 $('mcp-setup-link').addEventListener("click", () => {
-  window.va('event', { name: 'mcp_setup_click' });
+  window.va("event", { name: "cta_click", data: { destination: "mcp_docs" } });
 });
 $('feedback-link').addEventListener("click", () => {
-  window.va('event', { name: 'feedback_click' });
+  window.va("event", { name: "feedback_click", data: { surface: "preflight" } });
 });
 boot();
