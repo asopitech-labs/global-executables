@@ -13,6 +13,7 @@ import {
   ecosystemLengthRow,
   ecosystemLengthRows,
   ecosystemShareMaximum,
+  legendGroundPalette,
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
@@ -23,6 +24,7 @@ import {
   formatShare,
   neutralFill,
   normaliseBuckets,
+  monotoneCubicSegments,
   prefixFill,
   shade,
   shardSummary,
@@ -50,8 +52,40 @@ test("length chart thins column labels only when their pitch is narrow", () => {
 });
 
 test("shard profile uses sparse fixed labels while the ecosystem chart stays unchanged", () => {
-  assert.deepEqual(lengthProfileTicks(), [1, 5, 10, 15, 20, 21]);
+  assert.deepEqual(lengthProfileTicks(), [1, 5, 10, 15, 20]);
   assert.deepEqual(lengthAxisTicks(14), Array.from({length: 21}, (_, index) => index + 1));
+});
+
+test("monotone profile interpolation passes through points without overshoot", () => {
+  const points = [[0, 8], [1, 4], [2, 6], [3, 6], [4, 1]];
+  const segments = monotoneCubicSegments(points);
+
+  assert.equal(segments.length, points.length - 1);
+  segments.forEach((segment, index) => {
+    assert.deepEqual(segment.start, points[index]);
+    assert.deepEqual(segment.end, points[index + 1]);
+    const lower = Math.min(segment.start[1], segment.end[1]);
+    const upper = Math.max(segment.start[1], segment.end[1]);
+    for (let step = 0; step <= 100; step += 1) {
+      const t = step / 100;
+      const inverse = 1 - t;
+      const y = inverse ** 3 * segment.start[1]
+        + 3 * inverse ** 2 * t * segment.control1[1]
+        + 3 * inverse * t ** 2 * segment.control2[1]
+        + t ** 3 * segment.end[1];
+      assert.ok(y >= lower - 1e-9 && y <= upper + 1e-9);
+    }
+  });
+});
+
+test("dynamic legend text and curves stay legible across count lightness", () => {
+  for (const [count, maximum] of [[0, 1000], [186, 1000], [1000, 1000]]) {
+    const palette = legendGroundPalette(count, maximum);
+    assert.ok(palette.fill.startsWith("rgb("));
+    assert.ok(palette.textContrast >= 4.5);
+    assert.ok(palette.shardContrast >= 4.5);
+    assert.ok(palette.globalContrast >= 3);
+  }
 });
 
 test("ecosystem length rows normalise exact lengths and account for every tail", () => {
@@ -358,11 +392,11 @@ test("the shard line chart and exact table share cached names without mobile ove
     unique_executables: 6,
     ecosystem_counts: {go: 3, pypi: 3},
     commands_by_provider_count: {"1": 6, "3+": 0},
-    shard_counts: {_00: 40, aa: 1, go: 3, py: 2},
+    shard_counts: {_00: 40, aa: 1, go: 40, py: 2},
     shard_length_stats: {
       _00: [40, 12, 2],
       aa: [1, 2, 0],
-      go: [3, 4.3, 1.7],
+      go: [40, 6, 1.7],
       py: [2, 5.5, 0.5],
     },
     length_counts: {
@@ -404,54 +438,68 @@ test("the shard line chart and exact table share cached names without mobile ove
   };
 
   try {
-    await import("../playground/probes/map/map.js?compressed-shard-chart");
+    await import("../playground/probes/map/map.js?dynamic-integrated-legend");
     await new Promise((resolve) => setImmediate(resolve));
-    assert.ok(document.getElementById("compressed-length-panel"));
+    assert.equal(document.getElementById("compressed-length-panel"), null);
+    assert.ok(document.getElementById("dynamic-legend-ground"));
     assert.equal(
-      document.getElementById("compressed-length-chart").children[0].getAttribute("width"),
+      document.getElementById("legend-length-chart").children[0].getAttribute("width"),
       "284",
     );
     assert.match(
-      document.getElementById("compressed-length-heading").textContent,
-      /Prefix “go” · average length 4\.3/,
+      document.getElementById("dynamic-legend-heading").textContent,
+      /Prefix “go” · average length 6\.0 ± 1\.7/,
     );
     assert.equal(prefixFetches.get("go"), 1);
-    const compressedSvg = document.getElementById("compressed-length-chart").children[0];
-    assert.equal(compressedSvg.getAttribute("aria-label"),
-      "Name length shape for shard go compared with the global shape");
+    const dynamicGround = document.getElementById("dynamic-legend-ground");
+    assert.equal(dynamicGround.dataset.shard, "go");
+    assert.equal(dynamicGround.dataset.count, "40");
+    assert.equal(dynamicGround.dataset.groundSource, "count-only");
+    assert.equal(dynamicGround.dataset.contrast, "dark");
+    assert.equal(document.getElementById("deviation-marker").hidden, false);
+    assert.equal(document.getElementById("deviation-marker").dataset.shard, "go");
+    const integratedSvg = document.getElementById("legend-length-chart").children[0];
+    assert.equal(integratedSvg.getAttribute("aria-label"),
+      "Exact name lengths 1 through 20 for shard go compared with the global profile");
     assert.deepEqual(
-      compressedSvg.children
+      integratedSvg.children
         .filter((element) => element.getAttribute("class") === "axis-label distribution-x-label")
         .map((element) => element.textContent),
-      ["1", "5", "10", "15", "20", "21+"],
+      ["1", "5", "10", "15", "20"],
     );
     assert.equal(
-      compressedSvg.children.some((element) => (
+      integratedSvg.children.some((element) => (
         element.getAttribute("class") === "distribution-line distribution-shard-line"
       )),
       true,
     );
     assert.equal(
-      compressedSvg.children.some((element) => (
+      integratedSvg.children.some((element) => (
         element.getAttribute("class") === "distribution-line distribution-global-line"
       )),
       true,
     );
-    const aggregateMarkers = compressedSvg.children.filter((element) => (
-      element.getAttribute("class") === "distribution-tail-marker"
+    const dataPoints = integratedSvg.children.filter((element) => (
+      element.getAttribute("class")?.includes("distribution-point")
     ));
-    assert.equal(aggregateMarkers.length, 2);
-    assert.ok(aggregateMarkers.every((element) => Number(element.getAttribute("cy")) >= 32));
-    assert.ok(aggregateMarkers.every((element) => Number(element.getAttribute("cy")) <= 132));
-    assert.equal(compressedSvg.dataset.scaleMaximum, "1");
-    assert.equal(compressedSvg.dataset.tailClamped, "true");
-    assert.equal(compressedSvg.children.some((element) => element.tagName === "title"), false);
+    assert.equal(dataPoints.length, 40);
+    assert.ok(dataPoints.every((element) => Number(element.getAttribute("cy")) >= 28));
+    assert.ok(dataPoints.every((element) => Number(element.getAttribute("cy")) <= 112));
+    assert.equal(integratedSvg.dataset.scaleMaximum, "1");
+    assert.equal(integratedSvg.dataset.lengthRange, "1-20");
+    assert.equal(integratedSvg.children.some((element) => (
+      element.getAttribute("class")?.includes("tail")
+    )), false);
+    assert.equal(integratedSvg.children.some((element) => element.textContent === "21+"), false);
+    assert.ok(integratedSvg.children
+      .find((element) => element.getAttribute("class") === "distribution-line distribution-shard-line")
+      .getAttribute("d").includes("C"));
 
     const cells = new Map(document.all
       .filter((element) => element.getAttribute("class") === "heat-cell")
       .map((element) => [element.getAttribute("aria-label").split(":", 1)[0], element]));
     assert.equal(cells.has("_00"), false);
-    assert.equal(cells.get("go").getAttribute("fill"), neutralFill(3, 3));
+    assert.notEqual(cells.get("go").getAttribute("fill"), neutralFill(40, 40));
     assert.equal(
       document.getElementById("heatmap-annotations").children.some((element) => (
         element.textContent.includes("'_00'")
@@ -489,8 +537,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     await new Promise((resolve) => setTimeout(resolve, 150));
     assert.equal(prefixFetches.has("aa"), false);
     assert.match(
-      document.getElementById("compressed-length-heading").textContent,
-      /Prefix “go” · average length 4\.3/,
+      document.getElementById("dynamic-legend-heading").textContent,
+      /Prefix “go” · average length 6\.0/,
     );
 
     cells.get("aa").listeners.mouseenter();
@@ -500,12 +548,14 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(prefixFetches.has("aa"), false);
     assert.equal(prefixFetches.get("py"), 1);
     assert.match(
-      document.getElementById("compressed-length-heading").textContent,
+      document.getElementById("dynamic-legend-heading").textContent,
       /Prefix “py” · average length 5\.5/,
     );
+    assert.equal(document.getElementById("dynamic-legend-ground").dataset.shard, "py");
+    assert.equal(document.getElementById("deviation-marker").hidden, true);
     cells.get("py").listeners.mouseleave();
     assert.match(
-      document.getElementById("compressed-length-heading").textContent,
+      document.getElementById("dynamic-legend-heading").textContent,
       /Prefix “py” · average length 5\.5/,
     );
 
@@ -513,6 +563,15 @@ test("the shard line chart and exact table share cached names without mobile ove
     await new Promise((resolve) => setImmediate(resolve));
     cells.get("go").listeners.click();
     await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(prefixFetches.get("go"), 1);
+    let keyboardDefaultPrevented = false;
+    cells.get("go").listeners.keydown({
+      key: " ",
+      preventDefault() { keyboardDefaultPrevented = true; },
+    });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(keyboardDefaultPrevented, true);
+    assert.equal(document.getElementById("dynamic-legend-ground").dataset.shard, "go");
     assert.equal(prefixFetches.get("go"), 1);
     assert.equal(document.getElementById("shard-length-chart"), null);
     const table = document.getElementById("shard-length-table");

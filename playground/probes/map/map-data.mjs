@@ -25,6 +25,51 @@ export function neutralFill(count, maximum) {
   return `rgba(200, 255, 99, ${shade(count, maximum)})`;
 }
 
+function relativeLuminance(rgb) {
+  const channels = rgb.map((value) => {
+    const channel = value / 255;
+    return channel <= 0.04045
+      ? channel / 12.92
+      : ((channel + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(left, right) {
+  const brighter = Math.max(left, right);
+  const darker = Math.min(left, right);
+  return (brighter + 0.05) / (darker + 0.05);
+}
+
+export function legendGroundPalette(count, maximum) {
+  const opacity = shade(count, maximum);
+  const underlay = [15, 24, 22];
+  const lime = [200, 255, 99];
+  const ground = lime.map((channel, index) => (
+    Math.round(channel * opacity + underlay[index] * (1 - opacity))
+  ));
+  const groundLuminance = relativeLuminance(ground);
+  const blackLuminance = relativeLuminance([0, 0, 0]);
+  const whiteLuminance = relativeLuminance([255, 255, 255]);
+  const blackContrast = contrastRatio(groundLuminance, blackLuminance);
+  const whiteContrast = contrastRatio(groundLuminance, whiteLuminance);
+  const darkInk = blackContrast >= whiteContrast;
+  const inkRgb = darkInk ? [0, 0, 0] : [255, 255, 255];
+  const globalRgb = darkInk ? [0, 39, 102] : [168, 255, 243];
+  return {
+    fill: `rgb(${ground.join(", ")})`,
+    ink: darkInk ? "#000000" : "#ffffff",
+    muted: darkInk ? "#000000" : "#ffffff",
+    shard: darkInk ? "#000000" : "#ffffff",
+    global: darkInk ? "#002766" : "#a8fff3",
+    groundLuminance,
+    textContrast: Math.max(blackContrast, whiteContrast),
+    shardContrast: contrastRatio(groundLuminance, relativeLuminance(inkRgb)),
+    globalContrast: contrastRatio(groundLuminance, relativeLuminance(globalRgb)),
+    darkInk,
+  };
+}
+
 function finiteNonnegative(value) {
   return Number.isFinite(value) && value >= 0;
 }
@@ -80,6 +125,15 @@ export function lengthDeviation(stats, profile) {
   return {x, y, r};
 }
 
+export function meaningfulLengthDeviation(stats, profile) {
+  const deviation = lengthDeviation(stats, profile);
+  return deviation
+    && stats[0] >= MIN_DEVIATION_SAMPLE
+    && deviation.r >= DEVIATION_THRESHOLD
+    ? deviation
+    : null;
+}
+
 function normaliseHue(hue) {
   return (hue % 360 + 360) % 360;
 }
@@ -104,12 +158,8 @@ export function deviationHue(deviation) {
 
 export function prefixFill(count, maximum, stats, profile) {
   const neutral = neutralFill(count, maximum);
-  const deviation = lengthDeviation(stats, profile);
-  if (
-    !deviation
-    || stats[0] < MIN_DEVIATION_SAMPLE
-    || deviation.r < DEVIATION_THRESHOLD
-  ) return neutral;
+  const deviation = meaningfulLengthDeviation(stats, profile);
+  if (!deviation) return neutral;
 
   return `hsla(${deviationHue(deviation).toFixed(2)}, ${BASE_SATURATION}%, ${BASE_LIGHTNESS}%, ${shade(count, maximum)})`;
 }
@@ -134,7 +184,65 @@ export function lengthAxisTicks(cellPitch) {
 }
 
 export function lengthProfileTicks() {
-  return [1, 5, 10, 15, 20, 21];
+  return [1, 5, 10, 15, 20];
+}
+
+export function monotoneCubicSegments(points) {
+  if (!Array.isArray(points) || points.length < 2) return [];
+  const coordinates = points.map(([x, y]) => [Number(x), Number(y)]);
+  if (!coordinates.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y))) return [];
+
+  const intervals = coordinates.slice(0, -1).map(([x, y], index) => {
+    const width = coordinates[index + 1][0] - x;
+    if (width <= 0) return null;
+    return {
+      slope: (coordinates[index + 1][1] - y) / width,
+      width,
+    };
+  });
+  if (intervals.some((interval) => interval === null)) return [];
+
+  const tangents = Array(coordinates.length).fill(0);
+  tangents[0] = intervals[0].slope;
+  tangents[tangents.length - 1] = intervals.at(-1).slope;
+  for (let index = 1; index < coordinates.length - 1; index += 1) {
+    const left = intervals[index - 1];
+    const right = intervals[index];
+    if (left.slope === 0 || right.slope === 0 || Math.sign(left.slope) !== Math.sign(right.slope)) {
+      tangents[index] = 0;
+      continue;
+    }
+    const leftWeight = 2 * right.width + left.width;
+    const rightWeight = right.width + 2 * left.width;
+    tangents[index] = (leftWeight + rightWeight)
+      / (leftWeight / left.slope + rightWeight / right.slope);
+  }
+
+  intervals.forEach(({slope}, index) => {
+    if (slope === 0) {
+      tangents[index] = 0;
+      tangents[index + 1] = 0;
+      return;
+    }
+    const leftRatio = tangents[index] / slope;
+    const rightRatio = tangents[index + 1] / slope;
+    const magnitude = Math.hypot(leftRatio, rightRatio);
+    if (magnitude <= 3) return;
+    const scale = 3 / magnitude;
+    tangents[index] = scale * leftRatio * slope;
+    tangents[index + 1] = scale * rightRatio * slope;
+  });
+
+  return intervals.map(({width}, index) => {
+    const start = coordinates[index];
+    const end = coordinates[index + 1];
+    return {
+      start,
+      control1: [start[0] + width / 3, start[1] + tangents[index] * width / 3],
+      control2: [end[0] - width / 3, end[1] - tangents[index + 1] * width / 3],
+      end,
+    };
+  });
 }
 
 function exactNameLengthCounts(names) {
