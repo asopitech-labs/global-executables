@@ -5,6 +5,9 @@ import {
   bucketNameLengths,
   compareHeatmapCharacters,
   deviationHue,
+  ECOSYSTEM_LENGTH_TICKS,
+  ecosystemLengthRows,
+  ecosystemShareMaximum,
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
@@ -541,55 +544,119 @@ async function indicateShard(shard) {
 }
 
 function renderLengthChart(lengthByEcosystem, availableWidth) {
-  const ecosystems = Object.keys(lengthByEcosystem).sort();
-  const rows = ecosystems.map((ecosystem) => bucketLengths(lengthByEcosystem[ecosystem]));
-  const maximum = lengthScaleMaximum(...rows);
-  const trailingSpace = 18;
-  const offsetX = Math.min(126, Math.max(74, availableWidth - 21 * MAX_CELL - trailingSpace));
-  const offsetY = 48;
-  const cell = Math.min(MAX_CELL, (availableWidth - offsetX - trailingSpace) / 21);
-  const width = offsetX + 21 * cell + trailingSpace;
-  const height = offsetY + ecosystems.length * cell + 18;
+  const rows = ecosystemLengthRows(lengthByEcosystem);
+  const maximum = ecosystemShareMaximum(rows);
+  const compact = availableWidth < 640;
+  const width = availableWidth;
+  const top = 42;
+  const rowHeight = compact ? 92 : 62;
+  const labelWidth = compact ? 8 : Math.min(150, Math.max(118, width * .16));
+  const annotationWidth = compact ? 8 : Math.min(230, Math.max(190, width * .23));
+  const plotStart = labelWidth;
+  const plotEnd = width - annotationWidth;
+  const plotWidth = Math.max(1, plotEnd - plotStart);
+  const plotOffset = compact ? 35 : 9;
+  const plotHeight = compact ? 42 : 40;
+  const axisY = top + rows.length * rowHeight + 16;
+  const height = axisY + 38;
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     width,
     height,
     role: "img",
-    "aria-label": "Executable name lengths by ecosystem",
+    "aria-label": "Executable name-length distributions by ecosystem. Curves share one percentage scale, rows are ordered by the share at 15 characters and above, and each row states its sample size and tail shares.",
   });
-  setResponsiveMetrics(svg, cell, 1);
+  const maximumPercent = maximum * 100;
+  const scale = svgElement("text", {x: plotStart, y: 18, class: "ecosystem-scale"});
+  scale.textContent = compact
+    ? `share · common 0–${maximumPercent.toFixed(1)}% scale`
+    : `share within ecosystem · common 0–${maximumPercent.toFixed(1)}% scale`;
+  svg.append(scale);
 
-  lengthAxisTicks(cell).forEach((length) => {
-    const index = length - 1;
-    const label = svgElement("text", {x: offsetX + index * cell + cell / 2, y: 30, class: "axis-label"});
-    label.textContent = length === 21 ? "21+" : String(length);
+  const pointX = (index) => plotStart + index * plotWidth / 29;
+  rows.forEach((row, rowIndex) => {
+    const rowTop = top + rowIndex * rowHeight;
+    const plotTop = rowTop + plotOffset;
+    const baselineY = plotTop + plotHeight;
+    const name = svgElement("text", {
+      x: compact ? plotStart : 0,
+      y: rowTop + (compact ? 10 : 17),
+      class: "ecosystem-name",
+    });
+    name.textContent = row.ecosystem;
+    const sample = svgElement("text", {
+      x: compact ? plotEnd : 0,
+      y: rowTop + (compact ? 10 : 34),
+      class: `ecosystem-sample${row.smallSample ? " ecosystem-small-sample" : ""}`,
+      ...(compact ? {"text-anchor": "end"} : {}),
+    });
+    sample.textContent = `n=${formatNumber(row.denominator)}${row.smallSample ? " · small sample" : ""}`;
+    const tail = svgElement("text", {
+      x: compact ? plotStart : plotEnd + 14,
+      y: rowTop + (compact ? 26 : 17),
+      class: "ecosystem-tail",
+    });
+    tail.textContent = `15+ ${(row.tail15Share * 100).toFixed(1)}% · 21+ ${(row.tail21Share * 100).toFixed(1)}%`;
+    const overflow = svgElement("text", {
+      x: compact ? plotEnd : plotEnd + 14,
+      y: rowTop + (compact ? 26 : 34),
+      class: "ecosystem-overflow",
+      ...(compact ? {"text-anchor": "end"} : {}),
+    });
+    overflow.textContent = `31+ ${(row.over30Share * 100).toFixed(1)}%`;
+
+    const ceiling = svgElement("line", {
+      x1: plotStart,
+      x2: plotEnd,
+      y1: plotTop,
+      y2: plotTop,
+      class: "ecosystem-grid",
+    });
+    const baseline = svgElement("line", {
+      x1: plotStart,
+      x2: plotEnd,
+      y1: baselineY,
+      y2: baselineY,
+      class: "ecosystem-baseline",
+    });
+    const points = row.exactShares.map((share, index) => [
+      pointX(index),
+      baselineY - (maximum > 0 ? share / maximum * plotHeight : 0),
+    ]);
+    const curve = svgElement("path", {
+      d: points.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(2)} ${y.toFixed(2)}`).join(" "),
+      class: `ecosystem-curve${row.smallSample ? " ecosystem-curve-small" : ""}`,
+    });
+    const title = svgElement("title");
+    title.textContent = `${row.ecosystem}: n=${formatNumber(row.denominator)}, 15+ ${(row.tail15Share * 100).toFixed(1)}%, 21+ ${(row.tail21Share * 100).toFixed(1)}%, 31+ ${(row.over30Share * 100).toFixed(1)}%`;
+    curve.append(title);
+    svg.append(name, sample, tail, overflow, ceiling, baseline, curve);
+    points.forEach(([x, y]) => {
+      svg.append(svgElement("circle", {
+        cx: x,
+        cy: y,
+        r: compact ? 1.15 : 1.35,
+        class: `ecosystem-point${row.smallSample ? " ecosystem-point-small" : ""}`,
+        "aria-hidden": "true",
+      }));
+    });
+  });
+
+  ECOSYSTEM_LENGTH_TICKS.forEach((length) => {
+    const x = pointX(length - 1);
+    const label = svgElement("text", {x, y: axisY, class: "ecosystem-axis-label"});
+    label.textContent = String(length);
     svg.append(label);
   });
-  ecosystems.forEach((ecosystem, row) => {
-    const label = svgElement("text", {
-      x: offsetX - 12,
-      y: offsetY + row * cell + cell / 2,
-      class: "ecosystem-label axis-row-label",
-    });
-    label.textContent = ecosystem;
-    svg.append(label);
-    rows[row].forEach((count, column) => {
-      const rect = svgElement("rect", {
-        x: offsetX + column * cell + 1,
-        y: offsetY + row * cell + 1,
-        width: cell - 3,
-        height: cell - 3,
-        rx: 3,
-        fill: count && column !== 20
-          ? `rgba(112, 225, 206, ${shade(count, maximum)})`
-          : "rgba(255, 255, 255, .025)",
-      });
-      const title = svgElement("title");
-      title.textContent = `${ecosystem}, ${column === 20 ? "21+" : column + 1}: ${formatNumber(count)} names`;
-      rect.append(title);
-      svg.append(rect);
-    });
+  const axisTitle = svgElement("text", {
+    x: plotStart + plotWidth / 2,
+    y: axisY + 22,
+    class: "ecosystem-axis-title",
   });
+  axisTitle.textContent = compact
+    ? "exact name length (characters)"
+    : "exact executable name length (characters)";
+  svg.append(axisTitle);
   byId("length-chart").replaceChildren(svg);
 }
 
