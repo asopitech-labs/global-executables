@@ -53,7 +53,7 @@ test("length chart thins column labels only when their pitch is narrow", () => {
 });
 
 test("shard profile uses sparse fixed labels while the ecosystem chart stays unchanged", () => {
-  assert.deepEqual(lengthProfileTicks(), [1, 20]);
+  assert.deepEqual(lengthProfileTicks(), [1, 5, 10, 15, 20]);
   assert.deepEqual(lengthAxisTicks(14), Array.from({length: 21}, (_, index) => index + 1));
 });
 
@@ -462,12 +462,23 @@ test("the shard line chart and exact table share cached names without mobile ove
     const hueBandCaption = document.getElementById("hue-band-caption");
     assert.equal(
       hueBandCaption.textContent,
-      "Solid = selected shard; dashed = global; horizontal axis = name length 1–20; vertical axis = share of names at that length (frequency). Band hue = length-distribution deviation; band lightness = shard count; vertical marker = selected shard’s hue position.",
+      "Exact name lengths 1–20.",
     );
     assert.equal(hueBandCaption.className, "chart-caption");
     assert.equal(hueBandCaption.parentNode, hueBand.parentNode);
     assert.notEqual(hueBandCaption.parentNode, hueBand);
     assert.equal(hueBand.getAttribute("aria-describedby"), "hue-band-caption");
+    const hueBandKey = document.getElementById("hue-band-key");
+    assert.deepEqual(
+      hueBandKey.children.map((item) => item.children[1].textContent),
+      [
+        "go",
+        "global",
+        "hue · length deviation",
+        "lightness · count",
+        "marker · selected hue",
+      ],
+    );
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(hueBand.dataset.count, "40");
     assert.equal(hueBand.dataset.lightnessSource, "displayed-cell-mean");
@@ -489,7 +500,19 @@ test("the shard line chart and exact table share cached names without mobile ove
       integratedSvg.children
         .filter((element) => element.getAttribute("class") === "axis-label distribution-x-label")
         .map((element) => element.textContent),
-      ["1", "20"],
+      ["1", "5", "10", "15", "20"],
+    );
+    assert.deepEqual(
+      integratedSvg.children
+        .filter((element) => element.getAttribute("class") === "axis-label distribution-axis-title")
+        .map((element) => element.textContent),
+      ["name length", "share"],
+    );
+    assert.deepEqual(
+      integratedSvg.children
+        .filter((element) => element.getAttribute("class") === "axis-label distribution-y-label")
+        .map((element) => element.textContent),
+      ["100.0%", "0%"],
     );
     assert.equal(
       integratedSvg.children.some((element) => (
@@ -508,8 +531,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     ));
     const initialShardAreaPath = shardArea.getAttribute("d");
     assert.ok(shardArea.getAttribute("d").includes("C"));
-    assert.ok(shardArea.getAttribute("d").startsWith("M14.00,132.00 L14.00,"));
-    assert.ok(shardArea.getAttribute("d").endsWith("L242.00,132.00 Z"));
+    assert.ok(shardArea.getAttribute("d").startsWith("M38.00,118.00 L38.00,"));
+    assert.ok(shardArea.getAttribute("d").endsWith("L242.00,118.00 Z"));
     assert.ok(shardArea.getAttribute("d").endsWith("Z"));
     const seriesLabels = integratedSvg.children
       .filter((element) => element.getAttribute("class")?.includes("distribution-series-label"));
@@ -605,6 +628,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(prefixFetches.has("aa"), false);
     assert.equal(prefixFetches.get("py"), 1);
     assert.equal(hueBand.dataset.shard, "py");
+    assert.equal(document.getElementById("hue-band-key-shard").textContent, "py");
     assert.notEqual(shardArea.getAttribute("d"), initialShardAreaPath);
     assert.deepEqual(
       integratedSvg.children
