@@ -1,7 +1,5 @@
 import {
   BASE_HUE,
-  BASE_LIGHTNESS,
-  BASE_SATURATION,
   bucketLengths,
   bucketNameLengths,
   compareHeatmapCharacters,
@@ -154,7 +152,7 @@ function createHueBand() {
 
   const marker = document.createElement("button");
   marker.id = "hue-position-marker";
-  marker.className = "hue-position-marker is-hollow";
+  marker.className = "hue-position-marker is-noise-floor";
   marker.type = "button";
   marker.hidden = true;
   marker.setAttribute("aria-controls", "hue-marker-popup");
@@ -543,13 +541,15 @@ function renderIntegratedLegend(
   const markerX = hue / 360 * 100;
   band.style.setProperty("--marker-x", `${markerX.toFixed(2)}%`);
   marker.hidden = false;
-  marker.className = `hue-position-marker${meaningfulDeviation ? "" : " is-hollow"}`;
+  marker.className = `hue-position-marker${meaningfulDeviation ? "" : " is-noise-floor"}`;
   marker.style.setProperty("--marker-x", `${markerX.toFixed(2)}%`);
-  marker.style.setProperty("--marker-hue", `hsl(${hue.toFixed(2)}, ${BASE_SATURATION}%, ${BASE_LIGHTNESS}%)`);
   marker.dataset.shard = shard;
   marker.dataset.hue = hue.toFixed(2);
   marker.dataset.noiseFloor = String(!meaningfulDeviation);
-  marker.setAttribute("aria-label", `Details for prefix ${shard}`);
+  marker.setAttribute(
+    "aria-label",
+    `Details for prefix ${shard} at hue ${hue.toFixed(1)} degrees; ${meaningfulDeviation ? "meaningful length deviation" : "no length-deviation claim"}`,
+  );
 
   const popup = byId("hue-marker-popup");
   const popupWidth = Math.min(280, Math.max(0, band.clientWidth - 16));

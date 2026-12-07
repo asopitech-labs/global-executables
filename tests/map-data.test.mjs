@@ -468,6 +468,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(marker.hidden, false);
     assert.equal(marker.dataset.shard, "go");
     assert.equal(marker.dataset.noiseFloor, "false");
+    assert.equal(marker.className, "hue-position-marker");
+    assert.match(marker.getAttribute("aria-label"), /meaningful length deviation$/);
     assert.equal(document.getElementById("hue-marker-popup").hidden, true);
     const integratedSvg = document.getElementById("legend-length-chart").children[0];
     assert.equal(integratedSvg.getAttribute("aria-label"),
@@ -554,7 +556,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(marker.hidden, false);
     assert.equal(marker.dataset.shard, "py");
     assert.equal(marker.dataset.noiseFloor, "true");
-    assert.ok(marker.className.includes("is-hollow"));
+    assert.ok(marker.className.includes("is-noise-floor"));
+    assert.match(marker.getAttribute("aria-label"), /no length-deviation claim$/);
     assert.equal(cells.get("go").getAttribute("class"), "heat-cell is-selected");
     assert.equal(cells.get("py").getAttribute("aria-pressed"), "false");
     cells.get("py").listeners.mouseleave();
@@ -622,6 +625,11 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(styles.includes("max-width: calc(100% - 16px)"), true);
     assert.equal(styles.includes("--band-saturation: 38%"), true);
     assert.equal(styles.includes("hsl(0 var(--band-saturation) var(--band-lightness))"), true);
+    assert.equal(styles.includes(".hue-position-marker::before, .hue-position-marker::after"), true);
+    assert.equal(styles.includes("top: 0; bottom: 0; width: 24px"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before"), true);
+    assert.equal(styles.includes("repeating-linear-gradient(to bottom"), true);
+    assert.equal(styles.includes("border-radius: 50%"), false);
     assert.equal(styles.includes(".heatmap-legend { width: 100%; min-width: 0; }"), true);
     assert.equal(styles.includes(".heatmap-annotations"), false);
     assert.equal(styles.includes("filter: drop-shadow(0 0 3px var(--lime))"), true);
