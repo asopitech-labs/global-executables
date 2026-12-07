@@ -13,7 +13,7 @@ import {
   ecosystemLengthRow,
   ecosystemLengthRows,
   ecosystemShareMaximum,
-  legendGroundPalette,
+  legendBandLightness,
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
@@ -52,7 +52,7 @@ test("length chart thins column labels only when their pitch is narrow", () => {
 });
 
 test("shard profile uses sparse fixed labels while the ecosystem chart stays unchanged", () => {
-  assert.deepEqual(lengthProfileTicks(), [1, 5, 10, 15, 20]);
+  assert.deepEqual(lengthProfileTicks(), [1, 20]);
   assert.deepEqual(lengthAxisTicks(14), Array.from({length: 21}, (_, index) => index + 1));
 });
 
@@ -78,14 +78,15 @@ test("monotone profile interpolation passes through points without overshoot", (
   });
 });
 
-test("dynamic legend text and curves stay legible across count lightness", () => {
-  for (const [count, maximum] of [[0, 1000], [186, 1000], [1000, 1000]]) {
-    const palette = legendGroundPalette(count, maximum);
-    assert.ok(palette.fill.startsWith("rgb("));
-    assert.ok(palette.textContrast >= 4.5);
-    assert.ok(palette.shardContrast >= 4.5);
-    assert.ok(palette.globalContrast >= 3);
-  }
+test("hue band lightness follows the selected count scale", () => {
+  const low = legendBandLightness(0, 1000);
+  const middle = legendBandLightness(186, 1000);
+  const high = legendBandLightness(1000, 1000);
+
+  assert.ok(low > 0);
+  assert.ok(low < middle);
+  assert.ok(middle < high);
+  assert.equal(high, 69.411765);
 });
 
 test("ecosystem length rows normalise exact lengths and account for every tail", () => {
@@ -441,23 +442,22 @@ test("the shard line chart and exact table share cached names without mobile ove
     await import("../playground/probes/map/map.js?dynamic-integrated-legend");
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(document.getElementById("compressed-length-panel"), null);
-    assert.ok(document.getElementById("dynamic-legend-ground"));
+    assert.ok(document.getElementById("hue-profile-band"));
     assert.equal(
       document.getElementById("legend-length-chart").children[0].getAttribute("width"),
       "300",
     );
-    assert.match(
-      document.getElementById("dynamic-legend-heading").textContent,
-      /Prefix “go” · average length 6\.0 ± 1\.7/,
-    );
     assert.equal(prefixFetches.get("go"), 1);
-    const dynamicGround = document.getElementById("dynamic-legend-ground");
-    assert.equal(dynamicGround.dataset.shard, "go");
-    assert.equal(dynamicGround.dataset.count, "40");
-    assert.equal(dynamicGround.dataset.groundSource, "count-only");
-    assert.equal(dynamicGround.dataset.contrast, "dark");
-    assert.equal(document.getElementById("deviation-marker").hidden, false);
-    assert.equal(document.getElementById("deviation-marker").dataset.shard, "go");
+    const hueBand = document.getElementById("hue-profile-band");
+    assert.equal(hueBand.dataset.shard, "go");
+    assert.equal(hueBand.dataset.count, "40");
+    assert.equal(hueBand.dataset.lightnessSource, "selected-count");
+    assert.equal(hueBand.dataset.bandLightness, "69.41");
+    const marker = document.getElementById("hue-position-marker");
+    assert.equal(marker.hidden, false);
+    assert.equal(marker.dataset.shard, "go");
+    assert.equal(marker.dataset.noiseFloor, "false");
+    assert.equal(document.getElementById("hue-marker-popup").hidden, true);
     const integratedSvg = document.getElementById("legend-length-chart").children[0];
     assert.equal(integratedSvg.getAttribute("aria-label"),
       "Exact name lengths 1 through 20 for shard go compared with the global profile");
@@ -465,7 +465,7 @@ test("the shard line chart and exact table share cached names without mobile ove
       integratedSvg.children
         .filter((element) => element.getAttribute("class") === "axis-label distribution-x-label")
         .map((element) => element.textContent),
-      ["1", "5", "10", "15", "20"],
+      ["1", "20"],
     );
     assert.equal(
       integratedSvg.children.some((element) => (
@@ -479,12 +479,6 @@ test("the shard line chart and exact table share cached names without mobile ove
       )),
       true,
     );
-    const dataPoints = integratedSvg.children.filter((element) => (
-      element.getAttribute("class")?.includes("distribution-point")
-    ));
-    assert.equal(dataPoints.length, 40);
-    assert.ok(dataPoints.every((element) => Number(element.getAttribute("cy")) >= 28));
-    assert.ok(dataPoints.every((element) => Number(element.getAttribute("cy")) <= 112));
     assert.equal(integratedSvg.dataset.scaleMaximum, "1");
     assert.equal(integratedSvg.dataset.lengthRange, "1-20");
     assert.equal(integratedSvg.children.some((element) => (
@@ -536,10 +530,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     cells.get("go").listeners.focus();
     await new Promise((resolve) => setTimeout(resolve, 150));
     assert.equal(prefixFetches.has("aa"), false);
-    assert.match(
-      document.getElementById("dynamic-legend-heading").textContent,
-      /Prefix “go” · average length 6\.0/,
-    );
+    assert.equal(hueBand.dataset.shard, "go");
 
     cells.get("aa").listeners.mouseenter();
     cells.get("aa").listeners.mouseleave();
@@ -547,17 +538,28 @@ test("the shard line chart and exact table share cached names without mobile ove
     await new Promise((resolve) => setTimeout(resolve, 150));
     assert.equal(prefixFetches.has("aa"), false);
     assert.equal(prefixFetches.get("py"), 1);
-    assert.match(
-      document.getElementById("dynamic-legend-heading").textContent,
-      /Prefix “py” · average length 5\.5/,
-    );
-    assert.equal(document.getElementById("dynamic-legend-ground").dataset.shard, "py");
-    assert.equal(document.getElementById("deviation-marker").hidden, true);
+    assert.equal(hueBand.dataset.shard, "py");
+    assert.ok(Number(hueBand.dataset.bandLightness) < 69.41);
+    assert.equal(marker.hidden, false);
+    assert.equal(marker.dataset.shard, "py");
+    assert.equal(marker.dataset.noiseFloor, "true");
+    assert.ok(marker.className.includes("is-hollow"));
     cells.get("py").listeners.mouseleave();
-    assert.match(
-      document.getElementById("dynamic-legend-heading").textContent,
-      /Prefix “py” · average length 5\.5/,
-    );
+
+    marker.listeners.pointerdown({buttons: 1});
+    assert.equal(document.getElementById("hue-marker-popup").hidden, false);
+    assert.equal(marker.getAttribute("aria-expanded"), "true");
+    assert.equal(document.getElementById("hue-popup-prefix").textContent, "“py”");
+    assert.equal(document.getElementById("hue-popup-count").textContent, "2 names");
+    assert.equal(document.getElementById("hue-popup-average").textContent, "5.5 ± 0.5 characters");
+    assert.equal(document.getElementById("hue-popup-deviation").textContent, "no length-deviation claim");
+    assert.equal(document.getElementById("hue-popup-global").textContent, "4.3 ± 1.5 characters");
+    let markerKeyboardDefaultPrevented = false;
+    marker.listeners.keydown({
+      key: " ",
+      preventDefault() { markerKeyboardDefaultPrevented = true; },
+    });
+    assert.equal(markerKeyboardDefaultPrevented, true);
 
     cells.get("go").listeners.focus();
     await new Promise((resolve) => setImmediate(resolve));
@@ -571,7 +573,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     });
     await new Promise((resolve) => setImmediate(resolve));
     assert.equal(keyboardDefaultPrevented, true);
-    assert.equal(document.getElementById("dynamic-legend-ground").dataset.shard, "go");
+    assert.equal(hueBand.dataset.shard, "go");
     assert.equal(prefixFetches.get("go"), 1);
     assert.equal(document.getElementById("shard-length-chart"), null);
     const table = document.getElementById("shard-length-table");
@@ -590,7 +592,13 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(script.includes("Math.max(460"), false);
     assert.equal(script.includes("(prefers-reduced-motion: reduce)"), true);
     assert.equal(script.includes("requestAnimationFrame"), true);
+    assert.equal(script.includes('"Wider"'), false);
+    assert.equal(script.includes('"Shorter"'), false);
+    assert.equal(script.includes('"Longer"'), false);
+    assert.equal(script.includes('"Narrower"'), false);
+    assert.equal(script.includes("COUNT LIGHTNESS"), false);
     assert.equal(styles.includes("min-width: 460px"), false);
+    assert.equal(styles.includes("max-width: calc(100% - 16px)"), true);
   } finally {
     delete globalThis.document;
     delete globalThis.window;

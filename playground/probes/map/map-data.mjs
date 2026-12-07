@@ -25,49 +25,8 @@ export function neutralFill(count, maximum) {
   return `rgba(200, 255, 99, ${shade(count, maximum)})`;
 }
 
-function relativeLuminance(rgb) {
-  const channels = rgb.map((value) => {
-    const channel = value / 255;
-    return channel <= 0.04045
-      ? channel / 12.92
-      : ((channel + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
-}
-
-function contrastRatio(left, right) {
-  const brighter = Math.max(left, right);
-  const darker = Math.min(left, right);
-  return (brighter + 0.05) / (darker + 0.05);
-}
-
-export function legendGroundPalette(count, maximum) {
-  const opacity = shade(count, maximum);
-  const underlay = [15, 24, 22];
-  const lime = [200, 255, 99];
-  const ground = lime.map((channel, index) => (
-    Math.round(channel * opacity + underlay[index] * (1 - opacity))
-  ));
-  const groundLuminance = relativeLuminance(ground);
-  const blackLuminance = relativeLuminance([0, 0, 0]);
-  const whiteLuminance = relativeLuminance([255, 255, 255]);
-  const blackContrast = contrastRatio(groundLuminance, blackLuminance);
-  const whiteContrast = contrastRatio(groundLuminance, whiteLuminance);
-  const darkInk = blackContrast >= whiteContrast;
-  const inkRgb = darkInk ? [0, 0, 0] : [255, 255, 255];
-  const globalRgb = darkInk ? [0, 39, 102] : [168, 255, 243];
-  return {
-    fill: `rgb(${ground.join(", ")})`,
-    ink: darkInk ? "#000000" : "#ffffff",
-    muted: darkInk ? "#000000" : "#ffffff",
-    shard: darkInk ? "#000000" : "#ffffff",
-    global: darkInk ? "#002766" : "#a8fff3",
-    groundLuminance,
-    textContrast: Math.max(blackContrast, whiteContrast),
-    shardContrast: contrastRatio(groundLuminance, relativeLuminance(inkRgb)),
-    globalContrast: contrastRatio(groundLuminance, relativeLuminance(globalRgb)),
-    darkInk,
-  };
+export function legendBandLightness(count, maximum) {
+  return BASE_LIGHTNESS * shade(count, maximum);
 }
 
 function finiteNonnegative(value) {
@@ -184,7 +143,7 @@ export function lengthAxisTicks(cellPitch) {
 }
 
 export function lengthProfileTicks() {
-  return [1, 5, 10, 15, 20];
+  return [1, 20];
 }
 
 export function monotoneCubicSegments(points) {
