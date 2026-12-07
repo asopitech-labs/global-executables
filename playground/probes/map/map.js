@@ -35,6 +35,7 @@ const MAX_CELL = 25;
 const MIN_CELL = 9;
 const MAX_AXIS_FONT = 10;
 const HOVER_INTENT_MS = 120;
+const LIGHT_BAND_THRESHOLD = 55;
 let shardRequestId = 0;
 let legendShardRequestId = 0;
 let hoverIntentTimer = null;
@@ -142,7 +143,7 @@ function setLegendPopup(open) {
 function createHueBand() {
   const band = document.createElement("div");
   band.id = "hue-profile-band";
-  band.className = "hue-profile-band";
+  band.className = "hue-profile-band band-ticks-light";
   band.setAttribute("aria-label", "Hue and exact name-length profile band");
 
   const chart = document.createElement("div");
@@ -188,6 +189,15 @@ function createHueBand() {
   return band;
 }
 
+function applyBandLightness(band, lightness, source) {
+  const tickTone = lightness >= LIGHT_BAND_THRESHOLD ? "dark" : "light";
+  band.style.setProperty("--band-lightness", `${lightness.toFixed(2)}%`);
+  band.className = `hue-profile-band band-ticks-${tickTone}`;
+  band.dataset.bandLightness = lightness.toFixed(2);
+  band.dataset.lightnessSource = source;
+  band.dataset.tickTone = tickTone;
+}
+
 function observeIntegratedLegend(profile) {
   const chart = byId("legend-length-chart");
   legendChartState = null;
@@ -223,9 +233,7 @@ function renderHeatmapDetails(entries, maximum, profile) {
       entries.map(([, count]) => count),
       maximum,
     );
-    band.style.setProperty("--band-lightness", `${meanLightness.toFixed(2)}%`);
-    band.dataset.bandLightness = meanLightness.toFixed(2);
-    band.dataset.lightnessSource = "displayed-cell-mean";
+    applyBandLightness(band, meanLightness, "displayed-cell-mean");
     band.dataset.lightnessCellCount = String(entries.length);
     legend.append(band);
     observeIntegratedLegend(profile);
@@ -419,10 +427,10 @@ function legendChartElements(shard, width) {
   globalLabel.textContent = "global";
   svg.append(
     shardArea,
-    shardHalo,
-    shardLine,
     globalHalo,
+    shardHalo,
     globalLine,
+    shardLine,
     shardLabel,
     globalLabel,
   );
@@ -596,9 +604,7 @@ function renderIntegratedLegend(
   band.dataset.countShade = countShade.toFixed(4);
   if (updateBandLightness) {
     const lightness = legendBandLightness(count, maximumCount);
-    band.style.setProperty("--band-lightness", `${lightness.toFixed(2)}%`);
-    band.dataset.bandLightness = lightness.toFixed(2);
-    band.dataset.lightnessSource = "selected-count";
+    applyBandLightness(band, lightness, "selected-count");
   }
 
   const marker = byId("hue-position-marker");

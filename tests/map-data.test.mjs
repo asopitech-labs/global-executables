@@ -462,6 +462,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(hueBand.dataset.count, "40");
     assert.equal(hueBand.dataset.lightnessSource, "displayed-cell-mean");
+    assert.equal(hueBand.dataset.tickTone, "light");
+    assert.equal(hueBand.className, "hue-profile-band band-ticks-light");
     assert.equal(hueBand.dataset.lightnessCellCount, "3");
     assert.equal(hueBand.dataset.bandLightness, "36.46");
     const marker = document.getElementById("hue-position-marker");
@@ -517,6 +519,21 @@ test("the shard line chart and exact table share cached names without mobile ove
         element.getAttribute("class") === "distribution-line distribution-global-line"
       )),
     );
+    const shardCasing = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-halo distribution-shard-halo"
+    ));
+    const globalCasing = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-halo distribution-global-halo"
+    ));
+    const shardCore = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-line distribution-shard-line"
+    ));
+    const globalCore = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-line distribution-global-line"
+    ));
+    assert.ok(integratedSvg.children.indexOf(shardCasing) < integratedSvg.children.indexOf(globalCore));
+    assert.ok(integratedSvg.children.indexOf(globalCasing) < integratedSvg.children.indexOf(globalCore));
+    assert.ok(integratedSvg.children.indexOf(globalCore) < integratedSvg.children.indexOf(shardCore));
     assert.equal(integratedSvg.dataset.scaleMaximum, "1");
     assert.equal(integratedSvg.dataset.lengthRange, "1-20");
     assert.equal(integratedSvg.children.some((element) => (
@@ -569,6 +586,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(hueBand.dataset.lightnessSource, "selected-count");
     assert.equal(hueBand.dataset.bandLightness, "69.41");
+    assert.equal(hueBand.dataset.tickTone, "dark");
+    assert.equal(hueBand.className, "hue-profile-band band-ticks-dark");
 
     cells.get("aa").listeners.mouseenter();
     cells.get("aa").listeners.mouseleave();
@@ -660,18 +679,25 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(styles.includes(".hue-position-marker::before, .hue-position-marker::after"), true);
     assert.equal(styles.includes("top: 0; bottom: 0; width: 24px"), true);
     assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before"), true);
-    assert.equal(styles.includes(".distribution-shard-area { fill: rgba(3, 42, 32, .24)"), true);
-    assert.equal(styles.includes(".distribution-shard-line { stroke: #c8ff63; }"), true);
+    assert.equal(styles.includes(".distribution-shard-area { fill: rgba(6, 26, 16, .12)"), true);
+    assert.equal(styles.includes(".distribution-shard-halo { stroke: rgba(4, 14, 9, .8); stroke-width: 7px; }"), true);
+    assert.equal(styles.includes(".distribution-shard-line { stroke: #c8ff63; stroke-width: 2.5px; }"), true);
+    assert.equal(styles.includes(".distribution-global-halo { stroke: rgba(4, 14, 9, .8); stroke-width: 6px; stroke-dasharray: 7 5; stroke-dashoffset: 0; }"), true);
+    assert.equal(styles.includes(".distribution-global-line { stroke: #f0f8ee; stroke-width: 2px; stroke-dasharray: 7 5; stroke-dashoffset: 0; }"), true);
     assert.equal(styles.includes(".distribution-series-label"), true);
-    assert.equal(styles.includes(".distribution-series-label { font: 700 11px/1 ui-monospace"), true);
+    assert.equal(styles.includes("font: 700 11px/1 ui-monospace"), true);
     assert.equal(styles.includes(".distribution-shard-label { fill: var(--lime); }"), true);
-    assert.equal(styles.includes(".distribution-global-label { fill: var(--muted); }"), true);
-    assert.equal(styles.includes(".distribution-series-label { font: 700 11px/1 ui-monospace, \"SFMono-Regular\", Consolas, monospace; letter-spacing: .01em; pointer-events: none; }"), true);
+    assert.equal(styles.includes(".distribution-global-label { fill: rgba(240, 248, 238, .72); }"), true);
+    assert.equal(styles.includes(".distribution-series-label { stroke: rgba(4, 14, 9, .9); stroke-width: 3px; paint-order: stroke;"), true);
     assert.equal(styles.includes("repeating-linear-gradient(to bottom"), false);
-    assert.equal(styles.includes(".hue-position-marker::after { width: 5px; background: rgba(255, 255, 255, .88)"), true);
-    assert.equal(styles.includes(".hue-position-marker::before { z-index: 1; width: 2px; background: var(--lime)"), true);
-    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::after { width: 3px; opacity: .48"), true);
-    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before { width: 1px; opacity: .62"), true);
+    assert.equal(styles.includes("top center / 14px 3px no-repeat"), true);
+    assert.equal(styles.includes("bottom center / 14px 3px no-repeat"), true);
+    assert.equal(styles.includes(".hue-position-marker::after { width: 7px; background: rgba(4, 14, 9, .86); }"), true);
+    assert.equal(styles.includes(".hue-position-marker::before { z-index: 1; width: 2px; background: #fff; }"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor { opacity: .62; }"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::after { width: 5px; }"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before { width: 1px; }"), true);
+    assert.equal(styles.includes(".hue-profile-band.band-ticks-dark .axis-label { fill: #041009; stroke: rgba(240, 248, 238, .92); }"), true);
     assert.equal(styles.includes("border-radius: 50%"), false);
     assert.equal(styles.includes(".heatmap-legend { width: 100%; min-width: 0; }"), true);
     assert.equal(styles.includes(".heatmap-annotations"), false);
