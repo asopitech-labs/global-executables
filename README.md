@@ -3,10 +3,9 @@
 <h1 align="center">Global Executables</h1>
 
 <p align="center">
-  <strong>Check whether a CLI command name is already in use—before you publish it.</strong>
+  <strong>Is that command name taken?</strong>
   <br>
-  Search executable names across npm, PyPI, crates.io, Go modules, Homebrew,
-  Debian, and more from your AI agent or browser.
+  Search executable names across package ecosystems.
 </p>
 
 <p align="center">

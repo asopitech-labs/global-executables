@@ -86,7 +86,8 @@ def test_root_page_links_to_each_probe_with_relative_urls():
     assert 'href="./map/"' in contents
     assert 'href="./preflight/"' in contents
     assert 'href="./policy-compare/"' in contents
-    assert "Check whether a CLI command name is already in use—before you publish it." in contents
+    assert "Is that command name taken?" in contents
+    assert "Search executable names across package ecosystems." in contents
     assert '<dd id="indexed-count">1,044,765</dd>' in contents
     assert '<dd id="ecosystem-count">20</dd>' in contents
     assert '<dd id="snapshot">2026-12-07</dd>' in contents
