@@ -93,6 +93,26 @@ def test_root_page_links_to_each_probe_with_relative_urls():
     assert '<dd id="snapshot">2026-12-07</dd>' in contents
 
 
+def test_root_page_embeds_copyable_mcp_setup_from_the_readme():
+    contents = (PROBES / "index.html").read_text(encoding="utf-8")
+    script = (PROBES / "index.js").read_text(encoding="utf-8")
+
+    assert 'href="#mcp-setup"' in contents
+    assert "Automate candidate checks before recommendations" in contents
+    assert "uvx global-executables mcp" in contents
+    assert '"mcpServers": {' in contents
+    assert '"args": ["global-executables", "mcp"]' in contents
+    assert (
+        "Check `envc`, `evcr`, `evpk`, and `envcp` as possible CLI names. "
+        "Do not show rejected candidates; explain the dataset coverage for the "
+        "survivors."
+    ) in contents
+    assert contents.count('data-copy-target="') == 3
+    assert contents.count('data-mcp-setup aria-live="polite"') == 3
+    assert "navigator.clipboard.writeText(source.textContent)" in script
+    assert "window.va('event', { name: 'mcp_setup_click' });" in script
+
+
 def test_readme_promotes_preflight_and_namespace_map_near_the_top():
     contents = (ROOT / "README.md").read_text(encoding="utf-8")
     top = contents[:2500]

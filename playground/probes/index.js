@@ -48,5 +48,16 @@ document.querySelectorAll("[data-mcp-setup]").forEach((link) => {
     window.va('event', { name: 'mcp_setup_click' });
   });
 });
+document.querySelectorAll("[data-copy-target]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const source = byId(button.dataset.copyTarget);
+    if (!source || !navigator.clipboard) return;
+    await navigator.clipboard.writeText(source.textContent);
+    button.textContent = "Copied";
+    setTimeout(() => {
+      button.textContent = button.dataset.copyLabel;
+    }, 1200);
+  });
+});
 
 refreshSignboard();
