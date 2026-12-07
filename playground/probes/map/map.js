@@ -1,6 +1,5 @@
 import {
-  BASE_LIGHTNESS,
-  BASE_SATURATION,
+  BASE_HUE,
   bucketLengths,
   bucketNameLengths,
   compareHeatmapCharacters,
@@ -8,7 +7,10 @@ import {
   ECOSYSTEM_LENGTH_TICKS,
   ecosystemLengthRows,
   ecosystemShareMaximum,
+  legendBandLightness,
   lengthAxisTicks,
+  lengthDeviation,
+  meaningfulLengthDeviation,
   lengthProfileDescription,
   lengthProfileFromAggregates,
   lengthProfileTicks,
@@ -16,7 +18,8 @@ import {
   lengthTableRows,
   formatPercentagePointDifference,
   formatShare,
-  neutralFill,
+  meanLegendBandLightness,
+  monotoneCubicSegments,
   normaliseBuckets,
   prefixFill,
   shade,
@@ -33,11 +36,14 @@ const MIN_CELL = 9;
 const MAX_AXIS_FONT = 10;
 const HOVER_INTENT_MS = 120;
 let shardRequestId = 0;
-let compressedShardRequestId = 0;
+let legendShardRequestId = 0;
 let hoverIntentTimer = null;
 let lengthProfile = null;
-let compressedChartWidth = 0;
-let compressedChartState = null;
+let legendChartWidth = 0;
+let legendChartState = null;
+let selectedLegendState = null;
+let selectedHeatmapShard = "go";
+let heatmapCells = new Map();
 const shardNamesCache = new Map();
 
 async function fetchJson(path) {
@@ -66,9 +72,10 @@ function svgElement(name, attributes = {}) {
 
 function chartContentWidth(container) {
   const style = getComputedStyle(container);
-  return Math.floor(
-    container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
-  );
+  const paddingLeft = parseFloat(style.paddingLeft) || 0;
+  const paddingRight = parseFloat(style.paddingRight) || 0;
+  const width = Math.floor(container.clientWidth - paddingLeft - paddingRight);
+  return Number.isFinite(width) ? width : 0;
 }
 
 function observeChartWidth(container, render) {
@@ -111,94 +118,144 @@ function renderIntro(aggregates) {
   intro.hidden = false;
 }
 
-function legendAnchor(label, className, x, y) {
-  const anchor = document.createElement("div");
-  anchor.className = `deviation-anchor ${className}`;
-  const swatch = document.createElement("span");
-  swatch.className = "deviation-swatch";
-  swatch.style.background = `hsl(${deviationHue({x, y, r: 1})}, ${BASE_SATURATION}%, ${BASE_LIGHTNESS}%)`;
-  swatch.setAttribute("aria-hidden", "true");
-  const text = document.createElement("span");
-  text.textContent = label;
-  anchor.append(swatch, text);
-  return anchor;
+function popupLine(label, id) {
+  const line = document.createElement("p");
+  line.className = "hue-popup-line";
+  const term = document.createElement("strong");
+  term.textContent = `${label}: `;
+  const value = document.createElement("span");
+  value.id = id;
+  line.append(term, value);
+  return line;
 }
 
-function renderDeviationLegend(profile) {
-  const section = document.createElement("div");
-  section.className = "deviation-legend";
+function setLegendPopup(open) {
+  const marker = byId("hue-position-marker");
+  const popup = byId("hue-marker-popup");
+  const band = byId("hue-profile-band");
+  if (!marker || !popup || !band) return;
+  marker.setAttribute("aria-expanded", String(open));
+  popup.hidden = !open;
+  band.dataset.popupOpen = String(open);
+}
 
-  const compass = document.createElement("div");
-  compass.className = "deviation-compass";
-  compass.append(
-    legendAnchor("Wider spread", "deviation-wider", 0, 1),
-    legendAnchor("Shorter", "deviation-shorter", -1, 0),
-    legendAnchor("Longer", "deviation-longer", 1, 0),
-    legendAnchor("Narrower spread", "deviation-narrower", 0, -1),
+function createHueBand() {
+  const band = document.createElement("div");
+  band.id = "hue-profile-band";
+  band.className = "hue-profile-band";
+  band.setAttribute("aria-label", "Hue and exact name-length profile band");
+
+  const chart = document.createElement("div");
+  chart.id = "legend-length-chart";
+  chart.className = "legend-length-chart";
+  chart.setAttribute("aria-live", "polite");
+
+  const marker = document.createElement("button");
+  marker.id = "hue-position-marker";
+  marker.className = "hue-position-marker is-noise-floor";
+  marker.type = "button";
+  marker.hidden = true;
+  marker.setAttribute("aria-controls", "hue-marker-popup");
+  marker.setAttribute("aria-expanded", "false");
+  marker.addEventListener("focus", () => setLegendPopup(true));
+  marker.addEventListener("click", () => setLegendPopup(true));
+  marker.addEventListener("pointerdown", () => setLegendPopup(true));
+  marker.addEventListener("pointermove", (event) => {
+    if (event.buttons) setLegendPopup(true);
+  });
+  marker.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      setLegendPopup(true);
+    } else if (event.key === "Escape") {
+      setLegendPopup(false);
+    }
+  });
+
+  const popup = document.createElement("div");
+  popup.id = "hue-marker-popup";
+  popup.className = "hue-marker-popup";
+  popup.hidden = true;
+  popup.setAttribute("role", "status");
+  popup.append(
+    popupLine("Prefix", "hue-popup-prefix"),
+    popupLine("Name count", "hue-popup-count"),
+    popupLine("Average length", "hue-popup-average"),
+    popupLine("Deviation", "hue-popup-deviation"),
+    popupLine("Global reference", "hue-popup-global"),
   );
+  band.append(chart, marker, popup);
+  return band;
+}
 
-  const centre = document.createElement("div");
-  centre.className = "deviation-centre";
-  const swatch = document.createElement("span");
-  swatch.className = "deviation-swatch deviation-neutral";
-  swatch.style.background = neutralFill(1, 1);
-  swatch.setAttribute("aria-hidden", "true");
-  const text = document.createElement("span");
-  text.textContent = "Length profile matches the global shape";
-  centre.append(swatch, text);
-  compass.append(centre);
-
-  const reference = document.createElement("p");
-  reference.className = "legend-note deviation-reference";
-  reference.textContent = `Reference: global mean ${profile.mean.toFixed(1)}, sd ${profile.sd.toFixed(1)}.`;
-  section.append(compass, reference);
-  return section;
+function observeIntegratedLegend(profile) {
+  const chart = byId("legend-length-chart");
+  legendChartState = null;
+  observeChartWidth(chart, (width) => {
+    legendChartWidth = width;
+    if (selectedLegendState) {
+      renderIntegratedLegend(
+        selectedLegendState.shard,
+        selectedLegendState.names,
+        profile,
+        width,
+        selectedLegendState.count,
+        selectedLegendState.maximum,
+        selectedLegendState.updateBandLightness,
+      );
+    }
+  });
 }
 
 function renderHeatmapDetails(entries, maximum, profile) {
   const details = byId("heatmap-details");
-  const annotations = byId("heatmap-annotations");
   const legend = byId("heatmap-legend");
   details.hidden = true;
-  annotations.replaceChildren();
   legend.replaceChildren();
 
   const nonzeroEntries = entries.filter(([, count]) => count > 0);
   if (!nonzeroEntries.length) return;
 
-  const topEntries = [...nonzeroEntries]
-    .sort(([leftShard, leftCount], [rightShard, rightCount]) => (
-      rightCount - leftCount || leftShard.localeCompare(rightShard)
-    ))
-    .slice(0, 3);
-  topEntries.forEach(([shard, count], index) => {
-    const item = document.createElement("li");
-    item.textContent = index === 0
-      ? `Most names start with '${shard}': ${formatNumber(count)}`
-      : `'${shard}': ${formatNumber(count)}`;
-    annotations.append(item);
-  });
-
   const minimum = Math.min(...nonzeroEntries.map(([, count]) => count));
-  const labels = document.createElement("div");
-  labels.className = "legend-labels";
-  const fewer = document.createElement("span");
-  fewer.textContent = `Fewer · ${formatNumber(minimum)}`;
-  const more = document.createElement("span");
-  more.textContent = `More · ${formatNumber(maximum)}`;
-  labels.append(fewer, more);
-
-  const strip = document.createElement("div");
-  strip.className = "legend-strip";
-  strip.style.background = `linear-gradient(to right, rgba(200, 255, 99, ${shade(minimum, maximum)}), rgba(200, 255, 99, ${shade(maximum, maximum)}))`;
-  strip.setAttribute("aria-hidden", "true");
-
-  const note = document.createElement("p");
-  note.className = "legend-note";
-  note.textContent = "Shading uses a square-root scale, so mid-range differences stay visible.";
-  legend.append(labels, strip, note);
-  if (profile) legend.append(renderDeviationLegend(profile));
+  if (profile) {
+    const band = createHueBand();
+    const meanLightness = meanLegendBandLightness(
+      entries.map(([, count]) => count),
+      maximum,
+    );
+    band.style.setProperty("--band-lightness", `${meanLightness.toFixed(2)}%`);
+    band.dataset.bandLightness = meanLightness.toFixed(2);
+    band.dataset.lightnessSource = "displayed-cell-mean";
+    band.dataset.lightnessCellCount = String(entries.length);
+    legend.append(band);
+    observeIntegratedLegend(profile);
+  } else {
+    const labels = document.createElement("div");
+    labels.className = "legend-labels";
+    const fewer = document.createElement("span");
+    fewer.textContent = `Fewer · ${formatNumber(minimum)}`;
+    const more = document.createElement("span");
+    more.textContent = `More · ${formatNumber(maximum)}`;
+    labels.append(fewer, more);
+    const strip = document.createElement("div");
+    strip.className = "legend-strip";
+    strip.style.background = `linear-gradient(to right, rgba(200, 255, 99, ${shade(minimum, maximum)}), rgba(200, 255, 99, ${shade(maximum, maximum)}))`;
+    strip.setAttribute("aria-hidden", "true");
+    const note = document.createElement("p");
+    note.className = "legend-note";
+    note.textContent = "Shading uses a square-root scale, so mid-range differences stay visible.";
+    legend.append(labels, strip, note);
+  }
   details.hidden = false;
+}
+
+function selectHeatmapCell(shard) {
+  selectedHeatmapShard = shard;
+  for (const [cellShard, cell] of heatmapCells) {
+    const selected = cellShard === shard;
+    cell.setAttribute("class", `heat-cell${selected ? " is-selected" : ""}`);
+    cell.setAttribute("aria-pressed", String(selected));
+  }
 }
 
 function renderHeatmap(shardCounts, availableWidth, profile) {
@@ -228,6 +285,10 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
     "aria-label": "Executable name counts by prefix shard",
   });
   setResponsiveMetrics(svg, cell, bandCount);
+  heatmapCells = new Map();
+  if (!entries.some(([shard]) => shard === selectedHeatmapShard)) {
+    selectedHeatmapShard = entries[0]?.[0] || null;
+  }
 
   for (let band = 0; band < bandCount; band += 1) {
     const bandY = band * (bandPlotHeight + bandGap);
@@ -265,10 +326,11 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
       width: cell - 3,
       height: cell - 3,
       rx: 3,
-      class: "heat-cell",
+      class: `heat-cell${shard === selectedHeatmapShard ? " is-selected" : ""}`,
       fill: prefixFill(count, maximum, profile?.shardStats[shard], profile),
       tabindex: 0,
       role: "button",
+      "aria-pressed": shard === selectedHeatmapShard,
       "aria-label": cellLabel,
     });
     const title = svgElement("title");
@@ -276,14 +338,15 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
     rect.append(title);
     const indicateImmediately = () => {
       clearHoverIntent();
-      indicateShard(shard);
+      indicateShard(shard, count, maximum);
     };
     const select = () => {
+      selectHeatmapCell(shard);
       indicateImmediately();
       loadShard(shard);
     };
     if (profile) {
-      rect.addEventListener("mouseenter", () => scheduleShardIndication(shard));
+      rect.addEventListener("mouseenter", () => scheduleShardIndication(shard, count, maximum));
       rect.addEventListener("mouseleave", clearHoverIntent);
       rect.addEventListener("focus", indicateImmediately);
     }
@@ -294,6 +357,7 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
         select();
       }
     });
+    heatmapCells.set(shard, rect);
     svg.append(rect);
   }
   byId("heatmap").replaceChildren(svg);
@@ -305,58 +369,20 @@ function clearHoverIntent() {
   hoverIntentTimer = null;
 }
 
-function scheduleShardIndication(shard) {
+function scheduleShardIndication(shard, count, maximum) {
   clearHoverIntent();
   hoverIntentTimer = window.setTimeout(() => {
     hoverIntentTimer = null;
-    indicateShard(shard);
+    indicateShard(shard, count, maximum);
   }, HOVER_INTENT_MS);
 }
 
-function createCompressedLengthPanel() {
-  const panel = document.createElement("section");
-  panel.id = "compressed-length-panel";
-  panel.className = "panel compressed-length-panel";
-  panel.setAttribute("aria-labelledby", "compressed-length-heading");
-
-  const heading = document.createElement("div");
-  heading.className = "section-heading";
-  const headingText = document.createElement("div");
-  const kicker = document.createElement("p");
-  kicker.className = "kicker";
-  kicker.textContent = "LENGTH PROFILE BY SHARD";
-  const title = document.createElement("h2");
-  title.id = "compressed-length-heading";
-  title.textContent = "Loading a shard…";
-  headingText.append(kicker, title);
-  heading.append(headingText);
-
-  const chart = document.createElement("div");
-  chart.id = "compressed-length-chart";
-  chart.className = "compressed-length-chart";
-  chart.setAttribute("aria-live", "polite");
-  panel.append(heading, chart);
-  byId("prefix-panel").after(panel);
-  observeChartWidth(chart, (width) => {
-    compressedChartWidth = width;
-    if (compressedChartState) {
-      renderCompressedLengthChart(
-        compressedChartState.shard,
-        compressedChartState.names,
-        lengthProfile,
-        width,
-      );
-    }
-  });
-}
-
-function compressedChartElements(shard, width) {
-  const plotLeft = 10;
-  const plotTop = 32;
+function legendChartElements(shard, width) {
+  const plotLeft = 14;
+  const plotTop = 16;
   const plotBottom = 132;
-  const tailX = width - 10;
-  const mainRight = tailX - 22;
-  const height = 164;
+  const plotRight = width - 58;
+  const height = 154;
   const svg = svgElement("svg", {
     viewBox: `0 0 ${width} ${height}`,
     width,
@@ -365,52 +391,55 @@ function compressedChartElements(shard, width) {
   });
   svg.style.setProperty("--axis-font-size", "9px");
 
-  const shardKey = svgElement("line", {x1: 10, y1: 13, x2: 28, y2: 13, class: "distribution-legend-swatch distribution-shard-line"});
-  const shardKeyLabel = svgElement("text", {x: 34, y: 16, class: "distribution-key-label"});
-  shardKeyLabel.textContent = `shard ${shard}`;
-  const globalKeyX = Math.max(124, width - 94);
-  const globalKey = svgElement("line", {x1: globalKeyX, y1: 13, x2: globalKeyX + 18, y2: 13, class: "distribution-legend-swatch distribution-global-line"});
-  const globalKeyLabel = svgElement("text", {x: globalKeyX + 24, y: 16, class: "distribution-key-label"});
-  globalKeyLabel.textContent = "global";
-  svg.append(shardKey, shardKeyLabel, globalKey, globalKeyLabel);
-
-  const xForIndex = (index) => (
-    index === 20
-      ? tailX
-      : plotLeft + index * (mainRight - plotLeft) / 19
-  );
+  const xForIndex = (index) => plotLeft + index * (plotRight - plotLeft) / 19;
   lengthProfileTicks().forEach((length) => {
     const label = svgElement("text", {
       x: xForIndex(length - 1),
-      y: 154,
+      y: 149,
       class: "axis-label distribution-x-label",
     });
-    label.textContent = length === 21 ? "21+" : String(length);
+    label.textContent = String(length);
     svg.append(label);
   });
 
+  const shardArea = svgElement("path", {class: "distribution-shard-area", "aria-hidden": "true"});
+  const shardHalo = svgElement("path", {class: "distribution-halo distribution-shard-halo", "aria-hidden": "true"});
   const shardLine = svgElement("path", {class: "distribution-line distribution-shard-line"});
+  const globalHalo = svgElement("path", {class: "distribution-halo distribution-global-halo", "aria-hidden": "true"});
   const globalLine = svgElement("path", {class: "distribution-line distribution-global-line"});
-  const shardTail = svgElement("path", {class: "distribution-tail-segment distribution-shard-line"});
-  const globalTail = svgElement("path", {class: "distribution-tail-segment distribution-global-line"});
-  const shardMarker = svgElement("circle", {r: 3.5, class: "distribution-tail-marker", "data-series": "shard"});
-  const globalMarker = svgElement("circle", {r: 3.5, class: "distribution-tail-marker", "data-series": "global"});
-  svg.append(shardLine, globalLine, shardTail, globalTail, shardMarker, globalMarker);
+  const shardLabel = svgElement("text", {
+    class: "distribution-series-label distribution-shard-label",
+    "text-anchor": "start",
+  });
+  shardLabel.textContent = shard;
+  const globalLabel = svgElement("text", {
+    class: "distribution-series-label distribution-global-label",
+    "text-anchor": "start",
+  });
+  globalLabel.textContent = "global";
+  svg.append(
+    shardArea,
+    shardHalo,
+    shardLine,
+    globalHalo,
+    globalLine,
+    shardLabel,
+    globalLabel,
+  );
   return {
     svg,
     width,
     plotLeft,
     plotTop,
     plotBottom,
-    mainRight,
-    tailX,
-    shardKeyLabel,
+    plotRight,
+    shardArea,
+    shardHalo,
     shardLine,
+    globalHalo,
     globalLine,
-    shardTail,
-    globalTail,
-    shardMarker,
-    globalMarker,
+    shardLabel,
+    globalLabel,
     geometry: null,
     animationFrame: null,
   };
@@ -423,32 +452,81 @@ function lengthProfileGeometry(elements, shardBuckets, globalBuckets, maximum) {
       - clamped / maximum * (elements.plotBottom - elements.plotTop);
   };
   const xForIndex = (index) => (
-    index === 20
-      ? elements.tailX
-      : elements.plotLeft + index * (elements.mainRight - elements.plotLeft) / 19
+    elements.plotLeft + index * (elements.plotRight - elements.plotLeft) / 19
   );
-  const series = (buckets) => ({
-    main: buckets.slice(0, 20).map((count, index) => [xForIndex(index), yForCount(count)]),
-    tail: [xForIndex(20), yForCount(buckets[20])],
-  });
+  const series = (buckets) => buckets.map((count, index) => [xForIndex(index), yForCount(count)]);
   return {shard: series(shardBuckets), global: series(globalBuckets)};
 }
 
 function pathFromPoints(points) {
-  return points.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(2)},${y.toFixed(2)}`).join(" ");
+  const segments = monotoneCubicSegments(points);
+  if (!segments.length) return "";
+  const [firstX, firstY] = segments[0].start;
+  return [
+    `M${firstX.toFixed(2)},${firstY.toFixed(2)}`,
+    ...segments.map(({control1, control2, end}) => (
+      `C${control1[0].toFixed(2)},${control1[1].toFixed(2)} `
+      + `${control2[0].toFixed(2)},${control2[1].toFixed(2)} `
+      + `${end[0].toFixed(2)},${end[1].toFixed(2)}`
+    )),
+  ].join(" ");
+}
+
+function areaPathFromPoints(points, baseline) {
+  const curve = pathFromPoints(points);
+  if (!curve) return "";
+  const [firstX] = points[0];
+  const [lastX] = points.at(-1);
+  return [
+    `M${firstX.toFixed(2)},${baseline.toFixed(2)}`,
+    `L${curve.slice(1)}`,
+    `L${lastX.toFixed(2)},${baseline.toFixed(2)}`,
+    "Z",
+  ].join(" ");
+}
+
+function applySeriesLabels(elements, geometry) {
+  const labelGap = 14;
+  const minimumY = elements.plotTop + 10;
+  const maximumY = elements.plotBottom - 4;
+  const clampY = (value) => Math.min(maximumY, Math.max(minimumY, value));
+  const shardEnd = geometry.shard.at(-1);
+  const globalEnd = geometry.global.at(-1);
+  let shardY = clampY(shardEnd[1] - 7);
+  let globalY = clampY(globalEnd[1] + 10);
+
+  if (Math.abs(globalY - shardY) < labelGap) {
+    const midpoint = (shardEnd[1] + globalEnd[1]) / 2;
+    if (midpoint > (minimumY + maximumY) / 2) {
+      globalY = maximumY;
+      shardY = maximumY - labelGap;
+    } else {
+      shardY = minimumY;
+      globalY = minimumY + labelGap;
+    }
+  }
+
+  elements.shardLabel.setAttribute("x", shardEnd[0] + 8);
+  elements.shardLabel.setAttribute("y", shardY);
+  elements.globalLabel.setAttribute("x", globalEnd[0] + 8);
+  elements.globalLabel.setAttribute("y", globalY);
 }
 
 function applyLengthProfileGeometry(elements, geometry) {
-  for (const [name, line, tail, marker] of [
-    ["shard", elements.shardLine, elements.shardTail, elements.shardMarker],
-    ["global", elements.globalLine, elements.globalTail, elements.globalMarker],
+  elements.shardArea.setAttribute(
+    "d",
+    areaPathFromPoints(geometry.shard, elements.plotBottom),
+  );
+  for (const [name, line, halo] of [
+    ["shard", elements.shardLine, elements.shardHalo],
+    ["global", elements.globalLine, elements.globalHalo],
   ]) {
-    const points = geometry[name].main;
-    line.setAttribute("d", pathFromPoints(points));
-    tail.setAttribute("d", pathFromPoints([points.at(-1), geometry[name].tail]));
-    marker.setAttribute("cx", geometry[name].tail[0]);
-    marker.setAttribute("cy", geometry[name].tail[1]);
+    const points = geometry[name];
+    const path = pathFromPoints(points);
+    line.setAttribute("d", path);
+    halo.setAttribute("d", path);
   }
+  applySeriesLabels(elements, geometry);
 }
 
 function interpolateGeometry(from, to, progress) {
@@ -456,10 +534,7 @@ function interpolateGeometry(from, to, progress) {
     left[0] + (right[0] - left[0]) * progress,
     left[1] + (right[1] - left[1]) * progress,
   ];
-  const series = (name) => ({
-    main: from[name].main.map((value, index) => point(value, to[name].main[index])),
-    tail: point(from[name].tail, to[name].tail),
-  });
+  const series = (name) => from[name].map((value, index) => point(value, to[name][index]));
   return {shard: series("shard"), global: series("global")};
 }
 
@@ -495,51 +570,124 @@ function updateLengthProfileGeometry(elements, geometry) {
   elements.animationFrame = window.requestAnimationFrame(step);
 }
 
-function renderCompressedLengthChart(shard, shardNames, profile, width) {
+function renderIntegratedLegend(
+  shard,
+  shardNames,
+  profile,
+  width,
+  count,
+  maximumCount,
+  updateBandLightness = true,
+) {
   const stats = profile.shardStats[shard];
-  const title = byId("compressed-length-heading");
-  title.textContent = `Prefix “${shard}” · average length ${stats[1].toFixed(1)}`;
+  const band = byId("hue-profile-band");
+  if (!stats || !band) return;
+  selectedLegendState = {
+    shard,
+    names: shardNames,
+    count,
+    maximum: maximumCount,
+    updateBandLightness,
+  };
 
-  const chart = byId("compressed-length-chart");
-  if (!compressedChartState?.elements || compressedChartState.elements.width !== width) {
-    const elements = compressedChartElements(shard, width);
-    chart.replaceChildren(elements.svg);
-    compressedChartState = {shard, names: shardNames, elements};
+  const countShade = shade(count, maximumCount);
+  band.dataset.shard = shard;
+  band.dataset.count = String(count);
+  band.dataset.countShade = countShade.toFixed(4);
+  if (updateBandLightness) {
+    const lightness = legendBandLightness(count, maximumCount);
+    band.style.setProperty("--band-lightness", `${lightness.toFixed(2)}%`);
+    band.dataset.bandLightness = lightness.toFixed(2);
+    band.dataset.lightnessSource = "selected-count";
   }
 
-  const {elements} = compressedChartState;
-  const shardBuckets = bucketNameLengths(shardNames);
-  const globalBuckets = normaliseBuckets(bucketLengths(profile.lengthCounts), shardNames.length);
+  const marker = byId("hue-position-marker");
+  const rawDeviation = lengthDeviation(stats, profile);
+  const meaningfulDeviation = meaningfulLengthDeviation(stats, profile);
+  const hue = rawDeviation ? deviationHue(rawDeviation) : BASE_HUE;
+  const markerX = hue / 360 * 100;
+  band.style.setProperty("--marker-x", `${markerX.toFixed(2)}%`);
+  marker.hidden = false;
+  marker.className = `hue-position-marker${meaningfulDeviation ? "" : " is-noise-floor"}`;
+  marker.style.setProperty("--marker-x", `${markerX.toFixed(2)}%`);
+  marker.dataset.shard = shard;
+  marker.dataset.hue = hue.toFixed(2);
+  marker.dataset.noiseFloor = String(!meaningfulDeviation);
+  marker.setAttribute(
+    "aria-label",
+    `Details for prefix ${shard} at hue ${hue.toFixed(1)} degrees; ${meaningfulDeviation ? "meaningful length deviation" : "no length-deviation claim"}`,
+  );
+
+  const popup = byId("hue-marker-popup");
+  const popupWidth = Math.min(280, Math.max(0, band.clientWidth - 16));
+  const markerPosition = band.clientWidth * markerX / 100;
+  const edgeInset = popupWidth / 2 + 8;
+  popup.className = markerPosition < edgeInset
+    ? "hue-marker-popup hue-popup-start"
+    : markerPosition > band.clientWidth - edgeInset
+      ? "hue-marker-popup hue-popup-end"
+      : "hue-marker-popup";
+  byId("hue-popup-prefix").textContent = `“${shard}”`;
+  byId("hue-popup-count").textContent = `${formatNumber(count)} names`;
+  byId("hue-popup-average").textContent = `${stats[1].toFixed(1)} ± ${stats[2].toFixed(1)} characters`;
+  const description = lengthProfileDescription(stats, profile);
+  byId("hue-popup-deviation").textContent = description?.split("; ").slice(1).join("; ")
+    || "unavailable";
+  byId("hue-popup-global").textContent = `${profile.mean.toFixed(1)} ± ${profile.sd.toFixed(1)} characters`;
+
+  if (width < 1) return;
+  const chart = byId("legend-length-chart");
+  if (!legendChartState?.elements || legendChartState.elements.width !== width) {
+    const elements = legendChartElements(shard, width);
+    chart.replaceChildren(elements.svg);
+    legendChartState = {shard, names: shardNames, elements};
+  }
+
+  const {elements} = legendChartState;
+  elements.shardLabel.textContent = shard;
+  const shardBuckets = bucketNameLengths(shardNames).slice(0, 20);
+  const shardExactTotal = shardBuckets.reduce((sum, value) => sum + value, 0);
+  const globalBuckets = normaliseBuckets(
+    bucketLengths(profile.lengthCounts).slice(0, 20),
+    shardExactTotal,
+  );
   const maximum = lengthScaleMaximum(shardBuckets, globalBuckets);
   elements.svg.setAttribute(
     "aria-label",
-    `Name length shape for shard ${shard} compared with the global shape`,
+    `Exact name lengths 1 through 20. Selected shard ${shard} is the solid lime curve with a dark filled area; global is the dashed reference curve.`,
   );
   elements.svg.dataset.scaleMaximum = String(maximum);
-  elements.svg.dataset.tailClamped = String(
-    shardBuckets[20] > maximum || globalBuckets[20] > maximum,
-  );
-  elements.shardKeyLabel.textContent = `shard ${shard}`;
+  elements.svg.dataset.lengthRange = "1-20";
+  elements.svg.dataset.shard = shard;
   updateLengthProfileGeometry(
     elements,
     lengthProfileGeometry(elements, shardBuckets, globalBuckets, maximum),
   );
-  compressedChartState = {shard, names: shardNames, elements};
+  legendChartState = {shard, names: shardNames, elements};
 }
 
-async function indicateShard(shard) {
-  if (!lengthProfile || !byId("compressed-length-panel")) return;
+async function indicateShard(shard, count, maximum, updateBandLightness = true) {
+  if (!lengthProfile || !byId("hue-profile-band")) return;
   const stats = lengthProfile.shardStats[shard];
   if (!stats) return;
-  const requestId = ++compressedShardRequestId;
-  byId("compressed-length-heading").textContent = `Prefix “${shard}” · loading length profile…`;
+  const requestId = ++legendShardRequestId;
+  byId("hue-profile-band").setAttribute("aria-busy", "true");
   try {
     const shardNames = await fetchShardNames(shard);
-    if (requestId !== compressedShardRequestId) return;
-    renderCompressedLengthChart(shard, shardNames, lengthProfile, compressedChartWidth);
+    if (requestId !== legendShardRequestId) return;
+    renderIntegratedLegend(
+      shard,
+      shardNames,
+      lengthProfile,
+      legendChartWidth,
+      count,
+      maximum,
+      updateBandLightness,
+    );
+    byId("hue-profile-band").setAttribute("aria-busy", "false");
   } catch (error) {
-    if (requestId !== compressedShardRequestId) return;
-    byId("compressed-length-heading").textContent = `Prefix “${shard}” · length profile unavailable`;
+    if (requestId !== legendShardRequestId) return;
+    byId("hue-profile-band").setAttribute("aria-busy", "false");
   }
 }
 
@@ -804,16 +952,21 @@ async function boot() {
     }
     renderIntro(aggregates);
     lengthProfile = lengthProfileFromAggregates(aggregates);
+    observeChartWidth(byId("heatmap"), (width) => renderHeatmap(aggregates.shard_counts, width, lengthProfile));
     if (lengthProfile) {
-      createCompressedLengthPanel();
-      const initialShard = Object.entries(aggregates.shard_counts)
+      const visibleEntries = Object.entries(aggregates.shard_counts)
+        .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard));
+      const initialEntry = visibleEntries.find(([shard]) => (
+        shard === "go" && lengthProfile.shardStats[shard]
+      )) || visibleEntries
         .filter(([shard]) => !/^_[0-9a-f]{2}$/.test(shard) && lengthProfile.shardStats[shard])
         .sort(([leftShard, leftCount], [rightShard, rightCount]) => (
           rightCount - leftCount || leftShard.localeCompare(rightShard)
-        ))[0]?.[0];
-      if (initialShard) indicateShard(initialShard);
+        ))[0];
+      const [initialShard, initialCount] = initialEntry || [];
+      const maximum = Math.max(0, ...visibleEntries.map(([, count]) => count));
+      if (initialShard) indicateShard(initialShard, initialCount, maximum, false);
     }
-    observeChartWidth(byId("heatmap"), (width) => renderHeatmap(aggregates.shard_counts, width, lengthProfile));
     observeChartWidth(byId("length-chart"), (width) => renderLengthChart(aggregates.length_by_ecosystem, width));
   } catch (error) {
     warning.textContent = `The namespace map could not be loaded. ${error.message}`;
