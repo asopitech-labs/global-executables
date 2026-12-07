@@ -14,6 +14,7 @@ import {
   ecosystemLengthRows,
   ecosystemShareMaximum,
   legendBandLightness,
+  meanLegendBandLightness,
   lengthAxisTicks,
   lengthProfileDescription,
   lengthProfileFromAggregates,
@@ -87,6 +88,15 @@ test("hue band lightness follows the selected count scale", () => {
   assert.ok(low < middle);
   assert.ok(middle < high);
   assert.equal(high, 69.411765);
+});
+
+test("default hue band lightness is the mean of displayed cell lightness values", () => {
+  const counts = [0, 186, 1000];
+  const expected = counts
+    .map((count) => legendBandLightness(count, 1000))
+    .reduce((sum, lightness) => sum + lightness, 0) / counts.length;
+
+  assert.equal(meanLegendBandLightness(counts, 1000), expected);
 });
 
 test("ecosystem length rows normalise exact lengths and account for every tail", () => {
@@ -451,8 +461,9 @@ test("the shard line chart and exact table share cached names without mobile ove
     const hueBand = document.getElementById("hue-profile-band");
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(hueBand.dataset.count, "40");
-    assert.equal(hueBand.dataset.lightnessSource, "selected-count");
-    assert.equal(hueBand.dataset.bandLightness, "69.41");
+    assert.equal(hueBand.dataset.lightnessSource, "displayed-cell-mean");
+    assert.equal(hueBand.dataset.lightnessCellCount, "3");
+    assert.equal(hueBand.dataset.bandLightness, "36.46");
     const marker = document.getElementById("hue-position-marker");
     assert.equal(marker.hidden, false);
     assert.equal(marker.dataset.shard, "go");
@@ -531,6 +542,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     await new Promise((resolve) => setTimeout(resolve, 150));
     assert.equal(prefixFetches.has("aa"), false);
     assert.equal(hueBand.dataset.shard, "go");
+    assert.equal(hueBand.dataset.lightnessSource, "selected-count");
+    assert.equal(hueBand.dataset.bandLightness, "69.41");
 
     cells.get("aa").listeners.mouseenter();
     cells.get("aa").listeners.mouseleave();

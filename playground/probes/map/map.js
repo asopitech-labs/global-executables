@@ -20,6 +20,7 @@ import {
   lengthTableRows,
   formatPercentagePointDifference,
   formatShare,
+  meanLegendBandLightness,
   monotoneCubicSegments,
   normaliseBuckets,
   prefixFill,
@@ -200,6 +201,7 @@ function observeIntegratedLegend(profile) {
         width,
         selectedLegendState.count,
         selectedLegendState.maximum,
+        selectedLegendState.updateBandLightness,
       );
     }
   });
@@ -231,7 +233,16 @@ function renderHeatmapDetails(entries, maximum, profile) {
 
   const minimum = Math.min(...nonzeroEntries.map(([, count]) => count));
   if (profile) {
-    legend.append(createHueBand());
+    const band = createHueBand();
+    const meanLightness = meanLegendBandLightness(
+      entries.map(([, count]) => count),
+      maximum,
+    );
+    band.style.setProperty("--band-lightness", `${meanLightness.toFixed(2)}%`);
+    band.dataset.bandLightness = meanLightness.toFixed(2);
+    band.dataset.lightnessSource = "displayed-cell-mean";
+    band.dataset.lightnessCellCount = String(entries.length);
+    legend.append(band);
     observeIntegratedLegend(profile);
   } else {
     const labels = document.createElement("div");
@@ -491,20 +502,36 @@ function updateLengthProfileGeometry(elements, geometry) {
   elements.animationFrame = window.requestAnimationFrame(step);
 }
 
-function renderIntegratedLegend(shard, shardNames, profile, width, count, maximumCount) {
+function renderIntegratedLegend(
+  shard,
+  shardNames,
+  profile,
+  width,
+  count,
+  maximumCount,
+  updateBandLightness = true,
+) {
   const stats = profile.shardStats[shard];
   const band = byId("hue-profile-band");
   if (!stats || !band) return;
-  selectedLegendState = {shard, names: shardNames, count, maximum: maximumCount};
+  selectedLegendState = {
+    shard,
+    names: shardNames,
+    count,
+    maximum: maximumCount,
+    updateBandLightness,
+  };
 
   const countShade = shade(count, maximumCount);
-  const lightness = legendBandLightness(count, maximumCount);
-  band.style.setProperty("--band-lightness", `${lightness.toFixed(2)}%`);
   band.dataset.shard = shard;
   band.dataset.count = String(count);
   band.dataset.countShade = countShade.toFixed(4);
-  band.dataset.bandLightness = lightness.toFixed(2);
-  band.dataset.lightnessSource = "selected-count";
+  if (updateBandLightness) {
+    const lightness = legendBandLightness(count, maximumCount);
+    band.style.setProperty("--band-lightness", `${lightness.toFixed(2)}%`);
+    band.dataset.bandLightness = lightness.toFixed(2);
+    band.dataset.lightnessSource = "selected-count";
+  }
 
   const marker = byId("hue-position-marker");
   const rawDeviation = lengthDeviation(stats, profile);
@@ -568,7 +595,7 @@ function renderIntegratedLegend(shard, shardNames, profile, width, count, maximu
   legendChartState = {shard, names: shardNames, elements};
 }
 
-async function indicateShard(shard, count, maximum) {
+async function indicateShard(shard, count, maximum, updateBandLightness = true) {
   if (!lengthProfile || !byId("hue-profile-band")) return;
   const stats = lengthProfile.shardStats[shard];
   if (!stats) return;
@@ -577,7 +604,15 @@ async function indicateShard(shard, count, maximum) {
   try {
     const shardNames = await fetchShardNames(shard);
     if (requestId !== legendShardRequestId) return;
-    renderIntegratedLegend(shard, shardNames, lengthProfile, legendChartWidth, count, maximum);
+    renderIntegratedLegend(
+      shard,
+      shardNames,
+      lengthProfile,
+      legendChartWidth,
+      count,
+      maximum,
+      updateBandLightness,
+    );
     byId("hue-profile-band").setAttribute("aria-busy", "false");
   } catch (error) {
     if (requestId !== legendShardRequestId) return;
@@ -856,7 +891,7 @@ async function boot() {
           rightCount - leftCount || leftShard.localeCompare(rightShard)
         ))[0] || [];
       const maximum = Math.max(0, ...visibleEntries.map(([, count]) => count));
-      if (initialShard) indicateShard(initialShard, initialCount, maximum);
+      if (initialShard) indicateShard(initialShard, initialCount, maximum, false);
     }
     observeChartWidth(byId("length-chart"), (width) => renderLengthChart(aggregates.length_by_ecosystem, width));
   } catch (error) {

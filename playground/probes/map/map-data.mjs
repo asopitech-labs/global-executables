@@ -29,6 +29,14 @@ export function legendBandLightness(count, maximum) {
   return BASE_LIGHTNESS * shade(count, maximum);
 }
 
+export function meanLegendBandLightness(counts, maximum) {
+  if (!counts.length) return legendBandLightness(0, maximum);
+  return counts.reduce(
+    (sum, count) => sum + legendBandLightness(count, maximum),
+    0,
+  ) / counts.length;
+}
+
 function finiteNonnegative(value) {
   return Number.isFinite(value) && value >= 0;
 }
