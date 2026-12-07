@@ -144,7 +144,7 @@ function createHueBand() {
   const band = document.createElement("div");
   band.id = "hue-profile-band";
   band.className = "hue-profile-band band-ticks-light";
-  band.setAttribute("aria-label", "Hue and exact name-length profile band");
+  band.setAttribute("aria-label", "Name-length distribution and tendency band");
   band.setAttribute("aria-describedby", "hue-band-caption");
 
   const chart = document.createElement("div");
@@ -207,13 +207,12 @@ function createHueBandKey() {
   const key = document.createElement("div");
   key.id = "hue-band-key";
   key.className = "hue-band-key";
-  key.setAttribute("aria-label", "Chart and hue band key");
+  key.setAttribute("aria-label", "Chart and tendency band key");
   key.append(
     hueBandKeyItem("selected shard", "hue-band-key-solid", "hue-band-key-shard"),
     hueBandKeyItem("global", "hue-band-key-dashed"),
-    hueBandKeyItem("hue · length deviation", "hue-band-key-hue"),
     hueBandKeyItem("lightness · count", "hue-band-key-lightness"),
-    hueBandKeyItem("marker · selected hue", "hue-band-key-marker"),
+    hueBandKeyItem("selected tendency", "hue-band-key-marker", "hue-band-key-tendency"),
   );
   return key;
 }
@@ -424,7 +423,7 @@ function scheduleShardIndication(shard, count, maximum) {
 
 function legendChartElements(shard, width) {
   const plotLeft = 38;
-  const plotTop = 20;
+  const plotTop = 34;
   const plotBottom = 118;
   const plotRight = width - 58;
   const height = 164;
@@ -435,6 +434,29 @@ function legendChartElements(shard, width) {
     role: "img",
   });
   svg.style.setProperty("--axis-font-size", "9px");
+
+  const hueZones = [
+    {label: "Longer", x: 1, y: 0},
+    {label: "Narrower", x: 0, y: -1},
+    {label: "Shorter", x: -1, y: 0},
+    {label: "Wider", x: 0, y: 1},
+  ].map((zone) => ({
+    ...zone,
+    hue: deviationHue({x: zone.x, y: zone.y, r: 1}),
+  }));
+  for (const zone of hueZones) {
+    const label = svgElement("text", {
+      x: width * zone.hue / 360,
+      y: 16,
+      class: "axis-label hue-zone-label",
+      "data-hue": zone.hue.toFixed(2),
+      "data-deviation-x": zone.x,
+      "data-deviation-y": zone.y,
+      "text-anchor": zone.hue < 45 ? "start" : "middle",
+    });
+    label.textContent = zone.label;
+    svg.append(label);
+  }
 
   const xForIndex = (index) => plotLeft + index * (plotRight - plotLeft) / 19;
   lengthProfileTicks().forEach((length) => {
@@ -669,6 +691,7 @@ function renderIntegratedLegend(
   band.dataset.count = String(count);
   band.dataset.countShade = countShade.toFixed(4);
   byId("hue-band-key-shard").textContent = shard;
+  byId("hue-band-key-tendency").textContent = `${shard} tendency`;
   if (updateBandLightness) {
     const lightness = legendBandLightness(count, maximumCount);
     applyBandLightness(band, lightness, "selected-count");
@@ -688,7 +711,7 @@ function renderIntegratedLegend(
   marker.dataset.noiseFloor = String(!meaningfulDeviation);
   marker.setAttribute(
     "aria-label",
-    `Details for prefix ${shard} at hue ${hue.toFixed(1)} degrees; ${meaningfulDeviation ? "meaningful length deviation" : "no length-deviation claim"}`,
+    `Details for prefix ${shard} length-distribution tendency; ${meaningfulDeviation ? "meaningful length deviation" : "no length-deviation claim"}`,
   );
 
   const popup = byId("hue-marker-popup");
@@ -729,7 +752,7 @@ function renderIntegratedLegend(
   elements.yTopLabel.textContent = formatShare(maximumShare);
   elements.svg.setAttribute(
     "aria-label",
-    `Exact name lengths 1 through 20. Selected shard ${shard} is the solid lime curve with a dark filled area; global is the dashed reference curve.`,
+    `Exact name lengths 1 through 20. Selected shard ${shard} is the solid lime curve with a dark filled area; global is the dashed reference curve. The band marks longer, narrower, shorter, and wider distribution tendencies.`,
   );
   elements.svg.dataset.scaleMaximum = String(maximum);
   elements.svg.dataset.shareMaximum = maximumShare.toFixed(4);
