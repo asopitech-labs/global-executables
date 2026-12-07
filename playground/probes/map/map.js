@@ -145,6 +145,7 @@ function createHueBand() {
   band.id = "hue-profile-band";
   band.className = "hue-profile-band band-ticks-light";
   band.setAttribute("aria-label", "Hue and exact name-length profile band");
+  band.setAttribute("aria-describedby", "hue-band-caption");
 
   const chart = document.createElement("div");
   chart.id = "legend-length-chart";
@@ -187,6 +188,14 @@ function createHueBand() {
   );
   band.append(chart, marker, popup);
   return band;
+}
+
+function createHueBandCaption() {
+  const caption = document.createElement("p");
+  caption.id = "hue-band-caption";
+  caption.className = "chart-caption";
+  caption.textContent = "Solid = selected shard; dashed = global; horizontal axis = name length 1–20; vertical axis = share of names at that length (frequency). Band hue = length-distribution deviation; band lightness = shard count; vertical marker = selected shard’s hue position.";
+  return caption;
 }
 
 function applyBandLightness(band, lightness, source) {
@@ -235,7 +244,7 @@ function renderHeatmapDetails(entries, maximum, profile) {
     );
     applyBandLightness(band, meanLightness, "displayed-cell-mean");
     band.dataset.lightnessCellCount = String(entries.length);
-    legend.append(band);
+    legend.append(createHueBandCaption(), band);
     observeIntegratedLegend(profile);
   } else {
     const labels = document.createElement("div");

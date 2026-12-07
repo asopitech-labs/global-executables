@@ -459,6 +459,15 @@ test("the shard line chart and exact table share cached names without mobile ove
     );
     assert.equal(prefixFetches.get("go"), 1);
     const hueBand = document.getElementById("hue-profile-band");
+    const hueBandCaption = document.getElementById("hue-band-caption");
+    assert.equal(
+      hueBandCaption.textContent,
+      "Solid = selected shard; dashed = global; horizontal axis = name length 1–20; vertical axis = share of names at that length (frequency). Band hue = length-distribution deviation; band lightness = shard count; vertical marker = selected shard’s hue position.",
+    );
+    assert.equal(hueBandCaption.className, "chart-caption");
+    assert.equal(hueBandCaption.parentNode, hueBand.parentNode);
+    assert.notEqual(hueBandCaption.parentNode, hueBand);
+    assert.equal(hueBand.getAttribute("aria-describedby"), "hue-band-caption");
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(hueBand.dataset.count, "40");
     assert.equal(hueBand.dataset.lightnessSource, "displayed-cell-mean");
