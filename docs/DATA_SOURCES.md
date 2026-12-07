@@ -364,6 +364,7 @@ These hosts do not supply data for the dataset.
 
 - asopitech-labs.github.io: this project's playground and homepage.
 - probes.asopi.tech: Vercel-hosted observation probes linked from the playground.
+- executables.asopi.tech: this project's canonical Vercel-hosted public site.
 - static.modelcontextprotocol.io: JSON schema referenced by `server.json`.
 - ghcr.io and Docker Hub (`python`, `golang`, `node`, `debian`, `alpine`,
   `fedora` images): container images for builds, tests and the MCP image.
