@@ -473,7 +473,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(document.getElementById("hue-marker-popup").hidden, true);
     const integratedSvg = document.getElementById("legend-length-chart").children[0];
     assert.equal(integratedSvg.getAttribute("aria-label"),
-      "Exact name lengths 1 through 20 for shard go compared with the global profile");
+      "Exact name lengths 1 through 20. Selected shard go is the solid lime curve with a dark filled area; global is the dashed reference curve.");
     assert.deepEqual(
       integratedSvg.children
         .filter((element) => element.getAttribute("class") === "axis-label distribution-x-label")
@@ -491,6 +491,26 @@ test("the shard line chart and exact table share cached names without mobile ove
         element.getAttribute("class") === "distribution-line distribution-global-line"
       )),
       true,
+    );
+    const shardArea = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-shard-area"
+    ));
+    const initialShardAreaPath = shardArea.getAttribute("d");
+    assert.ok(shardArea.getAttribute("d").includes("C"));
+    assert.ok(shardArea.getAttribute("d").startsWith("M14.00,132.00 L14.00,"));
+    assert.ok(shardArea.getAttribute("d").endsWith("L286.00,132.00 Z"));
+    assert.ok(shardArea.getAttribute("d").endsWith("Z"));
+    const seriesLabels = integratedSvg.children
+      .filter((element) => element.getAttribute("class")?.includes("distribution-series-label"));
+    assert.deepEqual(seriesLabels.map((element) => element.textContent), ["go", "global"]);
+    assert.ok(Math.abs(
+      Number(seriesLabels[0].getAttribute("y")) - Number(seriesLabels[1].getAttribute("y")),
+    ) >= 14);
+    assert.ok(
+      integratedSvg.children.indexOf(shardArea)
+      < integratedSvg.children.findIndex((element) => (
+        element.getAttribute("class") === "distribution-line distribution-global-line"
+      )),
     );
     assert.equal(integratedSvg.dataset.scaleMaximum, "1");
     assert.equal(integratedSvg.dataset.lengthRange, "1-20");
@@ -552,6 +572,13 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(prefixFetches.has("aa"), false);
     assert.equal(prefixFetches.get("py"), 1);
     assert.equal(hueBand.dataset.shard, "py");
+    assert.notEqual(shardArea.getAttribute("d"), initialShardAreaPath);
+    assert.deepEqual(
+      integratedSvg.children
+        .filter((element) => element.getAttribute("class")?.includes("distribution-series-label"))
+        .map((element) => element.textContent),
+      ["py", "global"],
+    );
     assert.ok(Number(hueBand.dataset.bandLightness) < 69.41);
     assert.equal(marker.hidden, false);
     assert.equal(marker.dataset.shard, "py");
@@ -628,6 +655,9 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(styles.includes(".hue-position-marker::before, .hue-position-marker::after"), true);
     assert.equal(styles.includes("top: 0; bottom: 0; width: 24px"), true);
     assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before"), true);
+    assert.equal(styles.includes(".distribution-shard-area { fill: rgba(3, 42, 32, .54)"), true);
+    assert.equal(styles.includes(".distribution-shard-line { stroke: #c8ff63; }"), true);
+    assert.equal(styles.includes(".distribution-series-label"), true);
     assert.equal(styles.includes("repeating-linear-gradient(to bottom"), true);
     assert.equal(styles.includes("border-radius: 50%"), false);
     assert.equal(styles.includes(".heatmap-legend { width: 100%; min-width: 0; }"), true);

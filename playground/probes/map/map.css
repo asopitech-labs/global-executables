@@ -73,12 +73,16 @@ h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -.045em; }
 .legend-length-chart svg { position: relative; z-index: 1; display: block; width: 100%; max-width: 100%; }
 .hue-profile-band .axis-label { fill: #fff; stroke: #000; stroke-width: 3px; paint-order: stroke; font: 700 10px ui-monospace, "SFMono-Regular", Consolas, monospace; }
 .distribution-line, .distribution-halo { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.distribution-shard-area { fill: rgba(3, 42, 32, .54); pointer-events: none; }
 .distribution-halo { stroke-width: 6px; }
 .distribution-line { stroke-width: 2.4px; }
-.distribution-shard-halo { stroke: #000; opacity: .82; }
-.distribution-shard-line { stroke: #fff; }
+.distribution-shard-halo { stroke: #041712; opacity: .9; }
+.distribution-shard-line { stroke: #c8ff63; }
 .distribution-global-halo { stroke: #fff; opacity: .84; stroke-dasharray: 7 5; }
 .distribution-global-line { stroke: #000; stroke-dasharray: 7 5; }
+.distribution-series-label { font: 800 11px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .01em; paint-order: stroke; pointer-events: none; }
+.distribution-shard-label { fill: #c8ff63; stroke: #041712; stroke-width: 4px; }
+.distribution-global-label { fill: #06110d; stroke: rgba(255, 255, 255, .94); stroke-width: 4px; }
 .hue-position-marker { appearance: none; position: absolute; z-index: 3; left: var(--marker-x, 50%); top: 0; bottom: 0; width: 24px; height: auto; padding: 0; cursor: pointer; touch-action: manipulation; background: transparent; border: 0; transform: translateX(-50%); transition: left 240ms ease, transform 160ms ease; }
 .hue-position-marker::before, .hue-position-marker::after { position: absolute; top: 0; bottom: 0; left: 50%; content: ""; pointer-events: none; transform: translateX(-50%); }
 .hue-position-marker::after { width: 7px; background: #000; box-shadow: 0 0 7px rgba(0, 0, 0, .75); }

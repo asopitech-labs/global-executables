@@ -402,11 +402,30 @@ function legendChartElements(shard, width) {
     svg.append(label);
   });
 
+  const shardArea = svgElement("path", {class: "distribution-shard-area", "aria-hidden": "true"});
   const shardHalo = svgElement("path", {class: "distribution-halo distribution-shard-halo", "aria-hidden": "true"});
   const shardLine = svgElement("path", {class: "distribution-line distribution-shard-line"});
   const globalHalo = svgElement("path", {class: "distribution-halo distribution-global-halo", "aria-hidden": "true"});
   const globalLine = svgElement("path", {class: "distribution-line distribution-global-line"});
-  svg.append(shardHalo, shardLine, globalHalo, globalLine);
+  const shardLabel = svgElement("text", {
+    class: "distribution-series-label distribution-shard-label",
+    "text-anchor": "end",
+  });
+  shardLabel.textContent = shard;
+  const globalLabel = svgElement("text", {
+    class: "distribution-series-label distribution-global-label",
+    "text-anchor": "end",
+  });
+  globalLabel.textContent = "global";
+  svg.append(
+    shardArea,
+    shardHalo,
+    shardLine,
+    globalHalo,
+    globalLine,
+    shardLabel,
+    globalLabel,
+  );
   return {
     svg,
     width,
@@ -414,10 +433,13 @@ function legendChartElements(shard, width) {
     plotTop,
     plotBottom,
     plotRight,
+    shardArea,
     shardHalo,
     shardLine,
     globalHalo,
     globalLine,
+    shardLabel,
+    globalLabel,
     geometry: null,
     animationFrame: null,
   };
@@ -450,7 +472,51 @@ function pathFromPoints(points) {
   ].join(" ");
 }
 
+function areaPathFromPoints(points, baseline) {
+  const curve = pathFromPoints(points);
+  if (!curve) return "";
+  const [firstX] = points[0];
+  const [lastX] = points.at(-1);
+  return [
+    `M${firstX.toFixed(2)},${baseline.toFixed(2)}`,
+    `L${curve.slice(1)}`,
+    `L${lastX.toFixed(2)},${baseline.toFixed(2)}`,
+    "Z",
+  ].join(" ");
+}
+
+function applySeriesLabels(elements, geometry) {
+  const labelGap = 14;
+  const minimumY = elements.plotTop + 10;
+  const maximumY = elements.plotBottom - 4;
+  const clampY = (value) => Math.min(maximumY, Math.max(minimumY, value));
+  const shardEnd = geometry.shard.at(-1);
+  const globalEnd = geometry.global.at(-1);
+  let shardY = clampY(shardEnd[1] - 7);
+  let globalY = clampY(globalEnd[1] + 10);
+
+  if (Math.abs(globalY - shardY) < labelGap) {
+    const midpoint = (shardEnd[1] + globalEnd[1]) / 2;
+    if (midpoint > (minimumY + maximumY) / 2) {
+      globalY = maximumY;
+      shardY = maximumY - labelGap;
+    } else {
+      shardY = minimumY;
+      globalY = minimumY + labelGap;
+    }
+  }
+
+  elements.shardLabel.setAttribute("x", shardEnd[0] - 6);
+  elements.shardLabel.setAttribute("y", shardY);
+  elements.globalLabel.setAttribute("x", globalEnd[0] - 6);
+  elements.globalLabel.setAttribute("y", globalY);
+}
+
 function applyLengthProfileGeometry(elements, geometry) {
+  elements.shardArea.setAttribute(
+    "d",
+    areaPathFromPoints(geometry.shard, elements.plotBottom),
+  );
   for (const [name, line, halo] of [
     ["shard", elements.shardLine, elements.shardHalo],
     ["global", elements.globalLine, elements.globalHalo],
@@ -460,6 +526,7 @@ function applyLengthProfileGeometry(elements, geometry) {
     line.setAttribute("d", path);
     halo.setAttribute("d", path);
   }
+  applySeriesLabels(elements, geometry);
 }
 
 function interpolateGeometry(from, to, progress) {
@@ -577,6 +644,7 @@ function renderIntegratedLegend(
   }
 
   const {elements} = legendChartState;
+  elements.shardLabel.textContent = shard;
   const shardBuckets = bucketNameLengths(shardNames).slice(0, 20);
   const shardExactTotal = shardBuckets.reduce((sum, value) => sum + value, 0);
   const globalBuckets = normaliseBuckets(
@@ -586,7 +654,7 @@ function renderIntegratedLegend(
   const maximum = lengthScaleMaximum(shardBuckets, globalBuckets);
   elements.svg.setAttribute(
     "aria-label",
-    `Exact name lengths 1 through 20 for shard ${shard} compared with the global profile`,
+    `Exact name lengths 1 through 20. Selected shard ${shard} is the solid lime curve with a dark filled area; global is the dashed reference curve.`,
   );
   elements.svg.dataset.scaleMaximum = String(maximum);
   elements.svg.dataset.lengthRange = "1-20";
