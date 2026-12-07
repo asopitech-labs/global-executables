@@ -69,9 +69,10 @@ function svgElement(name, attributes = {}) {
 
 function chartContentWidth(container) {
   const style = getComputedStyle(container);
-  return Math.floor(
-    container.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight),
-  );
+  const paddingLeft = parseFloat(style.paddingLeft) || 0;
+  const paddingRight = parseFloat(style.paddingRight) || 0;
+  const width = Math.floor(container.clientWidth - paddingLeft - paddingRight);
+  return Number.isFinite(width) ? width : 0;
 }
 
 function observeChartWidth(container, render) {

@@ -424,7 +424,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     setTimeout,
     clearTimeout,
   };
-  globalThis.getComputedStyle = () => ({paddingLeft: "8", paddingRight: "8"});
+  globalThis.getComputedStyle = () => ({paddingLeft: "", paddingRight: ""});
   globalThis.fetch = async (url) => {
     let value;
     if (url.endsWith("aggregates.json")) value = aggregates;
@@ -444,7 +444,7 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.ok(document.getElementById("dynamic-legend-ground"));
     assert.equal(
       document.getElementById("legend-length-chart").children[0].getAttribute("width"),
-      "284",
+      "300",
     );
     assert.match(
       document.getElementById("dynamic-legend-heading").textContent,
