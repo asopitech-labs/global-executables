@@ -53,7 +53,7 @@ test("length chart thins column labels only when their pitch is narrow", () => {
 });
 
 test("shard profile uses sparse fixed labels while the ecosystem chart stays unchanged", () => {
-  assert.deepEqual(lengthProfileTicks(), [1, 20]);
+  assert.deepEqual(lengthProfileTicks(), [1, 5, 10, 15, 20]);
   assert.deepEqual(lengthAxisTicks(14), Array.from({length: 21}, (_, index) => index + 1));
 });
 
@@ -459,9 +459,30 @@ test("the shard line chart and exact table share cached names without mobile ove
     );
     assert.equal(prefixFetches.get("go"), 1);
     const hueBand = document.getElementById("hue-profile-band");
+    const hueBandCaption = document.getElementById("hue-band-caption");
+    assert.equal(
+      hueBandCaption.textContent,
+      "Exact name lengths 1–20.",
+    );
+    assert.equal(hueBandCaption.className, "chart-caption");
+    assert.equal(hueBandCaption.parentNode, hueBand.parentNode);
+    assert.notEqual(hueBandCaption.parentNode, hueBand);
+    assert.equal(hueBand.getAttribute("aria-describedby"), "hue-band-caption");
+    const hueBandKey = document.getElementById("hue-band-key");
+    assert.deepEqual(
+      hueBandKey.children.map((item) => item.children[1].textContent),
+      [
+        "go",
+        "global",
+        "lightness · count",
+        "go tendency",
+      ],
+    );
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(hueBand.dataset.count, "40");
     assert.equal(hueBand.dataset.lightnessSource, "displayed-cell-mean");
+    assert.equal(hueBand.dataset.tickTone, "light");
+    assert.equal(hueBand.className, "hue-profile-band band-ticks-light");
     assert.equal(hueBand.dataset.lightnessCellCount, "3");
     assert.equal(hueBand.dataset.bandLightness, "36.46");
     const marker = document.getElementById("hue-position-marker");
@@ -469,16 +490,46 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(marker.dataset.shard, "go");
     assert.equal(marker.dataset.noiseFloor, "false");
     assert.equal(marker.className, "hue-position-marker");
-    assert.match(marker.getAttribute("aria-label"), /meaningful length deviation$/);
+    assert.match(marker.getAttribute("aria-label"), /^Details for prefix go length-distribution tendency; meaningful length deviation$/);
     assert.equal(document.getElementById("hue-marker-popup").hidden, true);
     const integratedSvg = document.getElementById("legend-length-chart").children[0];
     assert.equal(integratedSvg.getAttribute("aria-label"),
-      "Exact name lengths 1 through 20. Selected shard go is the solid lime curve with a dark filled area; global is the dashed reference curve.");
+      "Exact name lengths 1 through 20. Selected shard go is the solid lime curve with a dark filled area; global is the dashed reference curve. The band marks longer, narrower, shorter, and wider distribution tendencies.");
+    const zoneLabels = integratedSvg.children
+      .filter((element) => element.getAttribute("class") === "axis-label hue-zone-label");
+    assert.deepEqual(zoneLabels.map((element) => element.textContent), [
+      "Longer", "Narrower", "Shorter", "Wider",
+    ]);
+    assert.deepEqual(zoneLabels.map((element) => element.getAttribute("data-hue")), [
+      "20.00", "110.00", "200.00", "290.00",
+    ]);
+    assert.deepEqual(zoneLabels.map((element) => [
+      element.getAttribute("data-deviation-x"),
+      element.getAttribute("data-deviation-y"),
+    ]), [
+      ["1", "0"], ["0", "-1"], ["-1", "0"], ["0", "1"],
+    ]);
+    assert.deepEqual(zoneLabels.map((element) => element.getAttribute("x")), [
+      "16.666666666666668", "91.66666666666667", "166.66666666666666", "241.66666666666666",
+    ]);
+    assert.ok(zoneLabels.every((element) => Number(element.getAttribute("y")) < 34));
     assert.deepEqual(
       integratedSvg.children
         .filter((element) => element.getAttribute("class") === "axis-label distribution-x-label")
         .map((element) => element.textContent),
-      ["1", "20"],
+      ["1", "5", "10", "15", "20"],
+    );
+    assert.deepEqual(
+      integratedSvg.children
+        .filter((element) => element.getAttribute("class") === "axis-label distribution-axis-title")
+        .map((element) => element.textContent),
+      ["name length", "share"],
+    );
+    assert.deepEqual(
+      integratedSvg.children
+        .filter((element) => element.getAttribute("class") === "axis-label distribution-y-label")
+        .map((element) => element.textContent),
+      ["100.0%", "0%"],
     );
     assert.equal(
       integratedSvg.children.some((element) => (
@@ -497,8 +548,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     ));
     const initialShardAreaPath = shardArea.getAttribute("d");
     assert.ok(shardArea.getAttribute("d").includes("C"));
-    assert.ok(shardArea.getAttribute("d").startsWith("M14.00,132.00 L14.00,"));
-    assert.ok(shardArea.getAttribute("d").endsWith("L242.00,132.00 Z"));
+    assert.ok(shardArea.getAttribute("d").startsWith("M38.00,118.00 L38.00,"));
+    assert.ok(shardArea.getAttribute("d").endsWith("L242.00,118.00 Z"));
     assert.ok(shardArea.getAttribute("d").endsWith("Z"));
     const seriesLabels = integratedSvg.children
       .filter((element) => element.getAttribute("class")?.includes("distribution-series-label"));
@@ -517,6 +568,21 @@ test("the shard line chart and exact table share cached names without mobile ove
         element.getAttribute("class") === "distribution-line distribution-global-line"
       )),
     );
+    const shardCasing = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-halo distribution-shard-halo"
+    ));
+    const globalCasing = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-halo distribution-global-halo"
+    ));
+    const shardCore = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-line distribution-shard-line"
+    ));
+    const globalCore = integratedSvg.children.find((element) => (
+      element.getAttribute("class") === "distribution-line distribution-global-line"
+    ));
+    assert.ok(integratedSvg.children.indexOf(shardCasing) < integratedSvg.children.indexOf(globalCore));
+    assert.ok(integratedSvg.children.indexOf(globalCasing) < integratedSvg.children.indexOf(globalCore));
+    assert.ok(integratedSvg.children.indexOf(globalCore) < integratedSvg.children.indexOf(shardCore));
     assert.equal(integratedSvg.dataset.scaleMaximum, "1");
     assert.equal(integratedSvg.dataset.lengthRange, "1-20");
     assert.equal(integratedSvg.children.some((element) => (
@@ -569,6 +635,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(hueBand.dataset.shard, "go");
     assert.equal(hueBand.dataset.lightnessSource, "selected-count");
     assert.equal(hueBand.dataset.bandLightness, "69.41");
+    assert.equal(hueBand.dataset.tickTone, "dark");
+    assert.equal(hueBand.className, "hue-profile-band band-ticks-dark");
 
     cells.get("aa").listeners.mouseenter();
     cells.get("aa").listeners.mouseleave();
@@ -577,6 +645,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(prefixFetches.has("aa"), false);
     assert.equal(prefixFetches.get("py"), 1);
     assert.equal(hueBand.dataset.shard, "py");
+    assert.equal(document.getElementById("hue-band-key-shard").textContent, "py");
+    assert.equal(document.getElementById("hue-band-key-tendency").textContent, "py tendency");
     assert.notEqual(shardArea.getAttribute("d"), initialShardAreaPath);
     assert.deepEqual(
       integratedSvg.children
@@ -648,10 +718,8 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(script.includes("Math.max(460"), false);
     assert.equal(script.includes("(prefers-reduced-motion: reduce)"), true);
     assert.equal(script.includes("requestAnimationFrame"), true);
-    assert.equal(script.includes('"Wider"'), false);
-    assert.equal(script.includes('"Shorter"'), false);
-    assert.equal(script.includes('"Longer"'), false);
-    assert.equal(script.includes('"Narrower"'), false);
+    assert.equal(script.includes("hue · length deviation"), false);
+    assert.equal(script.includes("marker · selected hue"), false);
     assert.equal(script.includes("COUNT LIGHTNESS"), false);
     assert.equal(styles.includes("min-width: 460px"), false);
     assert.equal(styles.includes("max-width: calc(100% - 16px)"), true);
@@ -660,18 +728,25 @@ test("the shard line chart and exact table share cached names without mobile ove
     assert.equal(styles.includes(".hue-position-marker::before, .hue-position-marker::after"), true);
     assert.equal(styles.includes("top: 0; bottom: 0; width: 24px"), true);
     assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before"), true);
-    assert.equal(styles.includes(".distribution-shard-area { fill: rgba(3, 42, 32, .24)"), true);
-    assert.equal(styles.includes(".distribution-shard-line { stroke: #c8ff63; }"), true);
+    assert.equal(styles.includes(".distribution-shard-area { fill: rgba(6, 26, 16, .12)"), true);
+    assert.equal(styles.includes(".distribution-shard-halo { stroke: rgba(4, 14, 9, .8); stroke-width: 7px; }"), true);
+    assert.equal(styles.includes(".distribution-shard-line { stroke: #c8ff63; stroke-width: 2.5px; }"), true);
+    assert.equal(styles.includes(".distribution-global-halo { stroke: rgba(4, 14, 9, .8); stroke-width: 6px; stroke-dasharray: 7 5; stroke-dashoffset: 0; }"), true);
+    assert.equal(styles.includes(".distribution-global-line { stroke: #f0f8ee; stroke-width: 2px; stroke-dasharray: 7 5; stroke-dashoffset: 0; }"), true);
     assert.equal(styles.includes(".distribution-series-label"), true);
-    assert.equal(styles.includes(".distribution-series-label { font: 700 11px/1 ui-monospace"), true);
+    assert.equal(styles.includes("font: 700 11px/1 ui-monospace"), true);
     assert.equal(styles.includes(".distribution-shard-label { fill: var(--lime); }"), true);
-    assert.equal(styles.includes(".distribution-global-label { fill: var(--muted); }"), true);
-    assert.equal(styles.includes(".distribution-series-label { font: 700 11px/1 ui-monospace, \"SFMono-Regular\", Consolas, monospace; letter-spacing: .01em; pointer-events: none; }"), true);
+    assert.equal(styles.includes(".distribution-global-label { fill: rgba(240, 248, 238, .72); }"), true);
+    assert.equal(styles.includes(".distribution-series-label { stroke: rgba(4, 14, 9, .9); stroke-width: 3px; paint-order: stroke;"), true);
     assert.equal(styles.includes("repeating-linear-gradient(to bottom"), false);
-    assert.equal(styles.includes(".hue-position-marker::after { width: 5px; background: rgba(255, 255, 255, .88)"), true);
-    assert.equal(styles.includes(".hue-position-marker::before { z-index: 1; width: 2px; background: var(--lime)"), true);
-    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::after { width: 3px; opacity: .48"), true);
-    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before { width: 1px; opacity: .62"), true);
+    assert.equal(styles.includes("top center / 14px 3px no-repeat"), true);
+    assert.equal(styles.includes("bottom center / 14px 3px no-repeat"), true);
+    assert.equal(styles.includes(".hue-position-marker::after { width: 7px; background: rgba(4, 14, 9, .86); }"), true);
+    assert.equal(styles.includes(".hue-position-marker::before { z-index: 1; width: 2px; background: #fff; }"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor { opacity: .62; }"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::after { width: 5px; }"), true);
+    assert.equal(styles.includes(".hue-position-marker.is-noise-floor::before { width: 1px; }"), true);
+    assert.equal(styles.includes(".hue-profile-band.band-ticks-dark .axis-label { fill: #041009; stroke: rgba(240, 248, 238, .92); }"), true);
     assert.equal(styles.includes("border-radius: 50%"), false);
     assert.equal(styles.includes(".heatmap-legend { width: 100%; min-width: 0; }"), true);
     assert.equal(styles.includes(".heatmap-annotations"), false);

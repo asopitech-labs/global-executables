@@ -151,7 +151,7 @@ export function lengthAxisTicks(cellPitch) {
 }
 
 export function lengthProfileTicks() {
-  return [1, 20];
+  return [1, 5, 10, 15, 20];
 }
 
 export function monotoneCubicSegments(points) {
