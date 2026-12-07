@@ -47,7 +47,7 @@
       .signboard dt { color: var(--dim); font-size: .66rem; }
       .signboard dd { margin: 6px 0 0; font-size: 1.32rem; font-weight: 850; font-variant-numeric: tabular-nums; }
       .signal-note { margin: 13px 0 0 !important; color: var(--dim) !important; font-size: .66rem !important; }
-      .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 0 72px; }
+      .paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 0 0 72px; }
       .path { display: flex; min-height: 220px; flex-direction: column; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
       .path:hover, .path:focus-visible { border-color: rgba(200, 255, 99, .6); outline: none; }
       .path h2 { margin: 10px 0 0; font-size: clamp(1.65rem, 3vw, 2.45rem); letter-spacing: -.05em; }
@@ -99,6 +99,7 @@
           <p class="lede">Search executable names across package ecosystems.</p>
           <div class="actions" aria-label="Primary actions">
             <a class="button" href="./preflight/" data-cta-destination="preflight">Check a name</a>
+            <a class="text-link" href="https://asopitech-labs.github.io/global-executables/" data-cta-destination="index_playground">Index Playground →</a>
             <a class="text-link" href="./map/" data-cta-destination="map">See the namespace →</a>
             <a class="text-link" href="#mcp-setup" data-cta-destination="mcp_setup" data-mcp-setup>Automate with MCP ↓</a>
           </div>
@@ -116,6 +117,12 @@
       </header>
 
       <section class="paths" aria-label="Explore Global Executables">
+        <a class="path" href="https://asopitech-labs.github.io/global-executables/" data-cta-destination="index_playground">
+          <p class="kicker">INDEX PLAYGROUND</p>
+          <h2>Browse and search the index itself</h2>
+          <p>Check a name, find similar commands, inspect providers, and review source coverage in the full public index.</p>
+          <span class="path-link">Open Index Playground →</span>
+        </a>
         <a class="path" href="./map/" data-cta-destination="map">
           <p class="kicker">NAMESPACE MAP</p>
           <h2>See where command names cluster</h2>

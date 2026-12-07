@@ -83,9 +83,12 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
 def test_root_page_links_to_each_probe_with_relative_urls():
     contents = (PROBES / "index.html").read_text(encoding="utf-8")
 
+    assert 'href="https://asopitech-labs.github.io/global-executables/"' in contents
     assert 'href="./map/"' in contents
     assert 'href="./preflight/"' in contents
     assert 'href="./policy-compare/"' in contents
+    assert "Index Playground" in contents
+    assert "Browse and search the index itself" in contents
     assert "Is that command name taken?" in contents
     assert "Search executable names across package ecosystems." in contents
     assert '<dd id="indexed-count">1,044,765</dd>' in contents
@@ -187,7 +190,10 @@ def test_probe_custom_events_are_limited_and_preflight_sends_no_data():
     assert cta_calls[0][0] == Path("playground/probes/index.js")
     assert "data: { destination }" in cta_calls[0][1]
     index_script = sources[Path("playground/probes/index.js")]
-    assert 'CTA_DESTINATIONS = new Set(["preflight", "map", "mcp_setup"])' in index_script
+    assert (
+        'CTA_DESTINATIONS = new Set(["preflight", "index_playground", "map", '
+        '"mcp_setup"])'
+    ) in index_script
 
     assert all(
         "data:" not in payload

@@ -1,6 +1,6 @@
 const RAW_BASE = "https://raw.githubusercontent.com/asopitech-labs/global-executables/dictionary/data";
 const FALLBACK_SNAPSHOT = "2026-12-07";
-const CTA_DESTINATIONS = new Set(["preflight", "map", "mcp_setup"]);
+const CTA_DESTINATIONS = new Set(["preflight", "index_playground", "map", "mcp_setup"]);
 
 const byId = (id) => document.getElementById(id);
 const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value);
