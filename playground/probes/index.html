@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="The public web probes for global-executables: the namespace map, the preflight check, and the policy comparison pages.">
-    <title>Global Executables</title>
-    <meta property="og:title" content="Global Executables">
-    <meta property="og:description" content="The public web probes for global-executables: the namespace map, the preflight check, and the policy comparison pages.">
+    <meta name="description" content="Check whether a CLI command name is already in use across the published Global Executables index before you publish it.">
+    <title>Check a CLI command name · Global Executables</title>
+    <meta property="og:title" content="Check a CLI command name · Global Executables">
+    <meta property="og:description" content="Check whether a CLI command name is already in use across the published Global Executables index before you publish it.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://probes.asopi.tech/">
     <meta name="twitter:card" content="summary">
@@ -17,33 +17,58 @@
         --panel: rgba(16, 25, 23, .9);
         --ink: #f5f7f2;
         --muted: #9aa79d;
+        --dim: #68766d;
         --line: rgba(157, 184, 166, .17);
         --lime: #c8ff63;
         font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       }
 
       * { box-sizing: border-box; }
-      body { margin: 0; color: var(--ink); background: radial-gradient(circle at 85% 0, rgba(200, 255, 99, .08), transparent 30rem), var(--canvas); }
+      body { margin: 0; min-width: 320px; color: var(--ink); background: radial-gradient(circle at 85% 0, rgba(200, 255, 99, .09), transparent 32rem), var(--canvas); }
       a { color: inherit; text-decoration: none; }
       .shell { width: min(1180px, calc(100% - 40px)); margin: auto; }
       .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0; color: var(--muted); border-bottom: 1px solid var(--line); font-size: .78rem; }
       .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 750; }
       .brand-mark { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; color: var(--canvas); background: var(--lime); border-radius: 9px; font-size: .68rem; font-weight: 900; }
-      .hero { padding: 80px 0 56px; }
-      h1 { margin: 0 0 17px; font-size: clamp(3rem, 7vw, 6.2rem); line-height: .95; letter-spacing: -.075em; overflow-wrap: anywhere; }
-      .lede { max-width: 720px; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
-      .probes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-bottom: 64px; }
-      .probe { display: block; padding: 27px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
-      .probe:hover, .probe:focus-visible { border-color: var(--lime); outline: none; }
-      h2 { margin: 0; font-size: 1.45rem; letter-spacing: -.045em; }
-      .probe p { margin: 14px 0 0; color: var(--muted); font-size: .85rem; line-height: 1.65; }
+      .topbar > a:last-child:hover, .topbar > a:last-child:focus-visible { color: var(--ink); }
+      .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); gap: clamp(48px, 8vw, 112px); align-items: end; padding: 92px 0 72px; }
+      .eyebrow, .kicker { margin: 0; color: var(--lime); font-size: .67rem; font-weight: 800; letter-spacing: .16em; }
+      h1 { max-width: 830px; margin: 18px 0 22px; font-size: clamp(3rem, 6.4vw, 6rem); line-height: .96; letter-spacing: -.07em; }
+      .lede { max-width: 690px; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 32px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 13px 18px; color: var(--canvas); background: var(--lime); border: 1px solid var(--lime); border-radius: 10px; font-size: .82rem; font-weight: 850; }
+      .button:hover, .button:focus-visible { background: #dcff9d; outline: none; }
+      .text-link { color: var(--ink); font-size: .8rem; font-weight: 750; }
+      .text-link:hover, .text-link:focus-visible { color: var(--lime); outline: none; }
+      .signal { padding: 22px; background: linear-gradient(155deg, rgba(200, 255, 99, .08), transparent 55%), var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .signal > p { margin: 0 0 16px; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+      .signboard { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); }
+      .signboard div { padding: 15px 16px; background: rgba(8, 16, 15, .86); }
+      .signboard dt { color: var(--dim); font-size: .66rem; }
+      .signboard dd { margin: 6px 0 0; font-size: 1.32rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+      .signal-note { margin: 13px 0 0 !important; color: var(--dim) !important; font-size: .66rem !important; }
+      .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 0 72px; }
+      .path { display: flex; min-height: 220px; flex-direction: column; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .path:hover, .path:focus-visible { border-color: rgba(200, 255, 99, .6); outline: none; }
+      .path h2 { margin: 10px 0 0; font-size: clamp(1.65rem, 3vw, 2.45rem); letter-spacing: -.05em; }
+      .path p:not(.kicker) { max-width: 520px; margin: 16px 0 24px; color: var(--muted); font-size: .86rem; line-height: 1.65; }
+      .path .path-link { margin-top: auto; color: var(--lime); font-size: .78rem; font-weight: 800; }
+      .method { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 68px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .method h2 { margin: 7px 0 0; font-size: 1.2rem; letter-spacing: -.035em; }
+      .method p { max-width: 560px; margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.6; }
 
-      @media (max-width: 720px) {
+      @media (max-width: 760px) {
         .shell { width: min(100% - 24px, 1180px); }
-        .topbar { align-items: flex-start; }
-        .hero { padding: 58px 0 42px; }
-        .probes { grid-template-columns: 1fr; gap: 16px; }
-        .probe { padding: 20px; }
+        .topbar { padding: 20px 0; }
+        .hero { grid-template-columns: 1fr; gap: 36px; padding: 60px 0 44px; }
+        h1 { font-size: clamp(2.75rem, 12.5vw, 4.3rem); overflow-wrap: anywhere; }
+        .actions { align-items: stretch; }
+        .actions .button { width: 100%; }
+        .signal { padding: 16px; }
+        .paths { grid-template-columns: 1fr; gap: 16px; padding-bottom: 52px; }
+        .path { min-height: 0; padding: 22px; }
+        .method { display: block; margin-bottom: 40px; }
+        .method p { margin-top: 13px; }
       }
     </style>
   </head>
@@ -55,25 +80,52 @@
       </nav>
 
       <header class="hero">
-        <h1>Global Executables</h1>
-        <p class="lede">The public web probes for global-executables: the namespace map, the preflight check, and the policy comparison pages.</p>
+        <div>
+          <p class="eyebrow">CLI NAME PREFLIGHT · PUBLIC INDEX</p>
+          <h1>Check whether a CLI command name is already in use—before you publish it.</h1>
+          <p class="lede">Search executable names across package ecosystems, then keep the coverage limits with the result.</p>
+          <div class="actions" aria-label="Primary actions">
+            <a class="button" href="./preflight/" data-cta-destination="preflight">Check a name</a>
+            <a class="text-link" href="./map/" data-cta-destination="map">See the namespace →</a>
+            <a class="text-link" href="https://github.com/asopitech-labs/global-executables#quick-start" data-cta-destination="mcp_setup" data-mcp-setup>Automate with MCP →</a>
+          </div>
+        </div>
+
+        <aside class="signal" aria-label="Published dataset snapshot">
+          <p>Measured from the published dictionary.</p>
+          <dl class="signboard" aria-live="polite">
+            <div><dt>Indexed names</dt><dd id="indexed-count">1,044,765</dd></div>
+            <div><dt>Ecosystems</dt><dd id="ecosystem-count">20</dd></div>
+            <div><dt>Snapshot</dt><dd id="snapshot">2026-12-07</dd></div>
+          </dl>
+          <p id="signal-note" class="signal-note">Published data can lag registry changes.</p>
+        </aside>
       </header>
 
-      <section class="probes" aria-label="Public web probes">
-        <a class="probe" href="./map/">
-          <h2>The shape of the command namespace</h2>
-          <p>Explore the distribution of executable names in the Global Executables index.</p>
+      <section class="paths" aria-label="Explore Global Executables">
+        <a class="path" href="./map/" data-cta-destination="map">
+          <p class="kicker">NAMESPACE MAP</p>
+          <h2>See where command names cluster</h2>
+          <p>Explore the published index by prefix and length, then inspect the names behind each shard.</p>
+          <span class="path-link">Open the map →</span>
         </a>
-        <a class="probe" href="./preflight/">
-          <h2>Before you publish that name</h2>
-          <p>Check a command name against the published Global Executables index before release.</p>
-        </a>
-        <a class="probe" href="./policy-compare/">
-          <h2>Policy comparison replay</h2>
-          <p>Compare refresh-policy measurements over fixed daily dictionary snapshots.</p>
+        <a class="path" href="https://github.com/asopitech-labs/global-executables#quick-start" data-cta-destination="mcp_setup" data-mcp-setup>
+          <p class="kicker">MCP SERVER</p>
+          <h2>Put the check in your agent’s workflow</h2>
+          <p>Run exact and batch checks before your agent presents CLI name recommendations.</p>
+          <span class="path-link">Read the MCP setup →</span>
         </a>
       </section>
+
+      <section class="method" aria-labelledby="method-heading">
+        <div>
+          <p class="kicker">METHOD &amp; MEASUREMENTS</p>
+          <h2 id="method-heading">How the refresh policy was compared</h2>
+        </div>
+        <p>Review the fixed-snapshot replay, its measured budgets, and the boundaries on what those measurements can establish. <a class="text-link" href="./policy-compare/">Open the comparison →</a></p>
+      </section>
     </main>
+    <script type="module" src="./index.js"></script>
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>

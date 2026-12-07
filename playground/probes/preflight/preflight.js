@@ -190,4 +190,10 @@ document.querySelectorAll(".example-button").forEach((button) => {
     $("check-form").requestSubmit();
   });
 });
+$('mcp-setup-link').addEventListener("click", () => {
+  window.va('event', { name: 'mcp_setup_click' });
+});
+$('feedback-link').addEventListener("click", () => {
+  window.va('event', { name: 'feedback_click' });
+});
 boot();

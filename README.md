@@ -10,9 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://asopitech-labs.github.io/global-executables/"><strong>Try the Playground</strong></a>
+  <a href="https://probes.asopi.tech/preflight/"><strong>Check a name</strong></a>
   ·
-  <a href="#quick-start"><strong>Install the MCP server</strong></a>
+  <a href="https://probes.asopi.tech/map/"><strong>See the namespace</strong></a>
+  ·
+  <a href="#quick-start"><strong>Automate with MCP</strong></a>
   ·
   <a href="docs/MCP.md"><strong>Read the docs</strong></a>
   ·

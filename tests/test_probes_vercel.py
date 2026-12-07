@@ -21,9 +21,10 @@ ANALYTICS_SNIPPET = """<script>
 <script defer src="/_vercel/insights/script.js"></script>"""
 EVENT_START = re.compile(r"(?:window\.)?va\(\s*(['\"])event\1\s*,")
 EVENT_CALL = re.compile(
-    r"window\.va\(\s*(['\"])event\1\s*,\s*\{\s*"
-    r"name:\s*(['\"])(?P<name>[a-z_]+)\2(?P<body>[^}]*)\}\s*\)"
+    r"window\.va\(\s*(['\"])event\1\s*,\s*(?P<payload>\{.*?\})\s*\);",
+    re.DOTALL,
 )
+EVENT_NAME = re.compile(r"name:\s*(['\"])(?P<name>[a-z_]+)\1")
 
 
 def load_vercel_config() -> dict[str, object]:
@@ -85,6 +86,18 @@ def test_root_page_links_to_each_probe_with_relative_urls():
     assert 'href="./map/"' in contents
     assert 'href="./preflight/"' in contents
     assert 'href="./policy-compare/"' in contents
+    assert "Check whether a CLI command name is already in use—before you publish it." in contents
+    assert '<dd id="indexed-count">1,044,765</dd>' in contents
+    assert '<dd id="ecosystem-count">20</dd>' in contents
+    assert '<dd id="snapshot">2026-12-07</dd>' in contents
+
+
+def test_readme_promotes_preflight_and_namespace_map_near_the_top():
+    contents = (ROOT / "README.md").read_text(encoding="utf-8")
+    top = contents[:2500]
+
+    assert "https://probes.asopi.tech/preflight/" in top
+    assert "https://probes.asopi.tech/map/" in top
 
 
 def test_publish_workflow_stages_the_whole_probe_tree():
@@ -106,21 +119,57 @@ def test_probe_custom_events_are_limited_and_preflight_sends_no_data():
         for path, contents in sources.items()
         for match in EVENT_START.finditer(contents)
     ]
-    parsed_calls = [
-        (path, match.group("name"), match.group("body"))
+    calls = [
+        (path, EVENT_NAME.search(match.group("payload")), match.group("payload"))
         for path, contents in sources.items()
         for match in EVENT_CALL.finditer(contents)
     ]
 
-    assert len(parsed_calls) == len(raw_calls)
-    assert {name for _, name, _ in parsed_calls} <= {
+    assert len(calls) == len(raw_calls)
+    assert all(name_match is not None for _, name_match, _ in calls)
+    parsed_calls = [
+        (path, name_match.group("name"), payload)
+        for path, name_match, payload in calls
+    ]
+    event_names = {name for _, name, _ in parsed_calls}
+    assert event_names <= {
+        "cta_click",
+        "feedback_click",
+        "map_cell_select",
         "map_search_click",
+        "mcp_setup_click",
         "preflight_check",
     }
+    assert {
+        "cta_click",
+        "feedback_click",
+        "map_cell_select",
+        "mcp_setup_click",
+        "preflight_check",
+    } <= event_names
+    assert all(name != "map_search_click" for _, name, _ in parsed_calls)
     preflight_calls = [
-        (path, body.strip())
-        for path, name, body in parsed_calls
+        (path, payload)
+        for path, name, payload in parsed_calls
         if name == "preflight_check"
     ]
-    assert preflight_calls == [(Path("playground/probes/preflight/preflight.js"), "")]
-    assert all("data" not in body for _, body in preflight_calls)
+    assert len(preflight_calls) == 1
+    assert preflight_calls[0][0] == Path("playground/probes/preflight/preflight.js")
+    assert "data:" not in preflight_calls[0][1]
+
+    cta_calls = [
+        (path, payload)
+        for path, name, payload in parsed_calls
+        if name == "cta_click"
+    ]
+    assert len(cta_calls) == 1
+    assert cta_calls[0][0] == Path("playground/probes/index.js")
+    assert "data: { destination }" in cta_calls[0][1]
+    index_script = sources[Path("playground/probes/index.js")]
+    assert 'CTA_DESTINATIONS = new Set(["preflight", "map", "mcp_setup"])' in index_script
+
+    assert all(
+        "data:" not in payload
+        for _, name, payload in parsed_calls
+        if name != "cta_click"
+    )
