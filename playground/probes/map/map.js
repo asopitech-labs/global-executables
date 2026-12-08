@@ -47,6 +47,12 @@ let selectedHeatmapShard = "go";
 let heatmapCells = new Map();
 const shardNamesCache = new Map();
 
+function trackMapCellSelect() {
+  if (typeof window.va === "function") {
+    window.va('event', { name: 'map_cell_select' });
+  }
+}
+
 async function fetchJson(path) {
   const response = await fetch(`${RAW_BASE}/${path}`);
   if (!response.ok) throw new Error(`Request failed (${response.status}) for ${path}`);
@@ -385,6 +391,7 @@ function renderHeatmap(shardCounts, availableWidth, profile) {
       indicateShard(shard, count, maximum);
     };
     const select = () => {
+      trackMapCellSelect();
       selectHeatmapCell(shard);
       indicateImmediately();
       loadShard(shard);
@@ -1072,5 +1079,9 @@ async function boot() {
     warning.hidden = false;
   }
 }
+
+byId("feedback-link")?.addEventListener("click", () => {
+  window.va("event", { name: "feedback_click", data: { surface: "map" } });
+});
 
 boot();

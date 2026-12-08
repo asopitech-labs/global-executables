@@ -1,5 +1,25 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "rm -rf dist-probes && mkdir -p dist-probes && cp -R playground/probes/. dist-probes/",
-  "outputDirectory": "dist-probes"
+  "outputDirectory": "dist-probes",
+  "redirects": [
+    {
+      "source": "/preflight/",
+      "has": [{ "type": "host", "value": "probes.asopi.tech" }],
+      "destination": "https://executables.asopi.tech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preflight/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "probes.asopi.tech" }],
+      "destination": "https://executables.asopi.tech/:path*",
+      "statusCode": 301
+    }
+  ]
 }

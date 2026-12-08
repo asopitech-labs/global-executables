@@ -12,6 +12,7 @@ PROBES = ROOT / "playground/probes"
 PAGES = (
     PROBES / "index.html",
     PROBES / "map/index.html",
+    PROBES / "playground/index.html",
     PROBES / "preflight/index.html",
     PROBES / "policy-compare/index.html",
 )
@@ -21,9 +22,10 @@ ANALYTICS_SNIPPET = """<script>
 <script defer src="/_vercel/insights/script.js"></script>"""
 EVENT_START = re.compile(r"(?:window\.)?va\(\s*(['\"])event\1\s*,")
 EVENT_CALL = re.compile(
-    r"window\.va\(\s*(['\"])event\1\s*,\s*\{\s*"
-    r"name:\s*(['\"])(?P<name>[a-z_]+)\2(?P<body>[^}]*)\}\s*\)"
+    r"window\.va\(\s*(['\"])event\1\s*,\s*(?P<payload>\{.*?\})\s*\);",
+    re.DOTALL,
 )
+EVENT_NAME = re.compile(r"name:\s*(['\"])(?P<name>[a-z_]+)\1")
 
 
 def load_vercel_config() -> dict[str, object]:
@@ -33,14 +35,28 @@ def load_vercel_config() -> dict[str, object]:
 def test_vercel_config_declares_the_dependency_free_static_build():
     config = load_vercel_config()
 
-    assert config == {
-        "framework": None,
-        "buildCommand": (
-            "rm -rf dist-probes && mkdir -p dist-probes "
-            "&& cp -R playground/probes/. dist-probes/"
-        ),
-        "outputDirectory": "dist-probes",
-    }
+    assert config["$schema"] == "https://openapi.vercel.sh/vercel.json"
+    assert config["framework"] is None
+    assert config["buildCommand"] == (
+        "rm -rf dist-probes && mkdir -p dist-probes "
+        "&& cp -R playground/probes/. dist-probes/"
+    )
+    assert config["outputDirectory"] == "dist-probes"
+    assert config["redirects"] == [
+        {
+            "source": "/preflight/",
+            "has": [{"type": "host", "value": "probes.asopi.tech"}],
+            "destination": "https://executables.asopi.tech/",
+            "statusCode": 301,
+        },
+        {"source": "/preflight/", "destination": "/", "statusCode": 301},
+        {
+            "source": "/:path*",
+            "has": [{"type": "host", "value": "probes.asopi.tech"}],
+            "destination": "https://executables.asopi.tech/:path*",
+            "statusCode": 301,
+        },
+    ]
 
 
 def test_each_probe_page_has_the_web_analytics_snippet_exactly_once():
@@ -71,6 +87,10 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
     assert {
         Path("index.html"),
         Path("map/index.html"),
+        Path("playground/index.html"),
+        Path("playground/app.js"),
+        Path("playground/styles.css"),
+        Path("playground/openapi.json"),
         Path("preflight/index.html"),
         Path("policy-compare/index.html"),
         Path("policy-compare/result.json"),
@@ -79,12 +99,69 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
         assert (output / relative_path).read_bytes() == (PROBES / relative_path).read_bytes()
 
 
-def test_root_page_links_to_each_probe_with_relative_urls():
+def test_root_page_embeds_the_name_check_and_links_to_secondary_surfaces():
     contents = (PROBES / "index.html").read_text(encoding="utf-8")
 
+    assert 'id="check-form"' in contents
+    assert 'id="command-name"' in contents
+    assert 'id="result-heading"' in contents
+    assert 'id="coverage-warning"' in contents
+    assert 'href="./playground/"' in contents
     assert 'href="./map/"' in contents
-    assert 'href="./preflight/"' in contents
     assert 'href="./policy-compare/"' in contents
+    assert 'href="./preflight/"' not in contents
+    assert "Index Playground" in contents
+    assert "Browse and search the index itself" in contents
+    assert "Is that command name taken?" in contents
+    assert "Search executable names across package ecosystems." in contents
+    assert '<dd id="indexed-count">1,044,765</dd>' in contents
+    assert '<dd id="ecosystem-count">20</dd>' in contents
+    assert '<dd id="snapshot">2026-12-07</dd>' in contents
+
+
+def test_root_page_embeds_copyable_mcp_setup_from_the_readme():
+    contents = (PROBES / "index.html").read_text(encoding="utf-8")
+    script = (PROBES / "index.js").read_text(encoding="utf-8")
+
+    assert "Automate candidate checks before recommendations" in contents
+    assert "uvx global-executables mcp" in contents
+    assert '"mcpServers": {' in contents
+    assert '"args": ["global-executables", "mcp"]' in contents
+    assert (
+        "Check `envc`, `evcr`, `evpk`, and `envcp` as possible CLI names. "
+        "Do not show rejected candidates; explain the dataset coverage for the "
+        "survivors."
+    ) in contents
+    assert contents.count('data-copy-target="') == 3
+    assert contents.count('data-mcp-surface="') == 3
+    assert 'data-mcp-surface="command"' in contents
+    assert 'data-mcp-surface="config"' in contents
+    assert 'data-mcp-surface="prompt"' in contents
+    assert "navigator.clipboard.writeText(source.textContent)" in script
+    assert 'name: "mcp_copy", data: { surface }' in script
+
+
+def test_playground_port_keeps_the_pages_data_sources_and_moves_control_room_down():
+    page = (PROBES / "playground/index.html").read_text(encoding="utf-8")
+    script = (PROBES / "playground/app.js").read_text(encoding="utf-8")
+    styles = (PROBES / "playground/styles.css").read_text(encoding="utf-8")
+
+    assert "https://raw.githubusercontent.com/asopitech-labs/global-executables/dictionary" in script
+    assert "https://asopitech-labs.github.io/global-executables/status.json" in script
+    assert 'id="playground"' in page
+    assert 'id="status"' in page
+    assert ".playground-layout { order: 4; }" in styles
+    assert ".status-panel { order: 5;" in styles
+
+
+def test_readme_promotes_the_single_home_and_new_playground_route():
+    contents = (ROOT / "README.md").read_text(encoding="utf-8")
+    top = contents[:2500]
+
+    assert "https://executables.asopi.tech/" in top
+    assert "https://executables.asopi.tech/map/" in top
+    assert "https://probes.asopi.tech" not in contents
+    assert contents.count("https://executables.asopi.tech/playground/") == 3
 
 
 def test_publish_workflow_stages_the_whole_probe_tree():
@@ -95,7 +172,7 @@ def test_publish_workflow_stages_the_whole_probe_tree():
     assert 'cp -a playground/probes/. "$stage_dir/"' in workflow
 
 
-def test_probe_custom_events_are_limited_and_preflight_sends_no_data():
+def test_probe_custom_events_use_only_the_privacy_bounded_dictionary():
     sources = {
         path.relative_to(ROOT): path.read_text(encoding="utf-8")
         for path in PROBES.rglob("*")
@@ -106,21 +183,57 @@ def test_probe_custom_events_are_limited_and_preflight_sends_no_data():
         for path, contents in sources.items()
         for match in EVENT_START.finditer(contents)
     ]
-    parsed_calls = [
-        (path, match.group("name"), match.group("body"))
+    calls = [
+        (path, EVENT_NAME.search(match.group("payload")), match.group("payload"))
         for path, contents in sources.items()
         for match in EVENT_CALL.finditer(contents)
     ]
 
-    assert len(parsed_calls) == len(raw_calls)
-    assert {name for _, name, _ in parsed_calls} <= {
-        "map_search_click",
-        "preflight_check",
-    }
-    preflight_calls = [
-        (path, body.strip())
-        for path, name, body in parsed_calls
-        if name == "preflight_check"
+    assert len(calls) == len(raw_calls)
+    assert all(name_match is not None for _, name_match, _ in calls)
+    parsed_calls = [
+        (path, name_match.group("name"), payload)
+        for path, name_match, payload in calls
     ]
-    assert preflight_calls == [(Path("playground/probes/preflight/preflight.js"), "")]
-    assert all("data" not in body for _, body in preflight_calls)
+    event_names = {name for _, name, _ in parsed_calls}
+    assert event_names == {
+        "cta_click",
+        "feedback_click",
+        "map_cell_select",
+        "mcp_copy",
+        "name_check",
+        "playground_op",
+    }
+    index_script = sources[Path("playground/probes/index.js")]
+    assert (
+        'CTA_DESTINATIONS = new Set(["playground", "map", "mcp_docs", "method"])'
+    ) in index_script
+    assert 'MCP_SURFACES = new Set(["command", "config", "prompt"])' in index_script
+    assert 'NAME_CHECK_RESULTS = new Set(["collision", "clear_in_index", "unknown", "error"])' in index_script
+    playground_script = sources[Path("playground/probes/playground/app.js")]
+    assert (
+        'PLAYGROUND_OPERATIONS = new Set(["check_executable", '
+        '"check_executables", "resolve_installation", "resolve_installations", '
+        '"get_executable", "search_executables", '
+        '"search_similar_executables", "assess_executable", "get_coverage"])'
+    ) in playground_script
+    assert 'CTA_DESTINATIONS = new Set(["home", "query", "map", "metadata"])' in playground_script
+
+    for _, name, payload in parsed_calls:
+        if name == "map_cell_select":
+            assert "data:" not in payload
+        elif name == "name_check":
+            assert "data: { result" in payload
+        elif name == "playground_op":
+            assert "data: { op }" in payload
+        elif name == "mcp_copy":
+            assert "data: { surface }" in payload
+        elif name == "cta_click":
+            assert "data: { destination" in payload
+        elif name == "feedback_click":
+            assert "data: { surface:" in payload
+
+    joined_payloads = "\n".join(payload for _, _, payload in parsed_calls)
+    assert "command-name" not in joined_payloads
+    assert "selectedName" not in joined_payloads
+    assert "query" not in joined_payloads
