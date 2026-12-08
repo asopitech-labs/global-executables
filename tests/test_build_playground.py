@@ -82,6 +82,9 @@ def test_build_excludes_probes_and_links_to_vercel(tmp_path):
         in page
     )
     assert 'href="./probes/' not in page
+    assert (output / "provider-groups.mjs").read_bytes() == (
+        ROOT / "playground/provider-groups.mjs"
+    ).read_bytes()
 
 
 def test_playground_shows_ci_refresh_position_for_every_refreshed_registry():

@@ -80,6 +80,13 @@
       .provider-card dt { color: var(--dim); font-size: .68rem; }
       .provider-card dd { margin: 0; overflow-wrap: anywhere; color: var(--muted); font: .73rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace; }
       .provider-card dd a { color: var(--lime); text-decoration: underline; }
+      .provider-card, .provider-observation { min-width: 0; }
+      .provider-identity { padding-bottom: 12px; }
+      .provider-observations { display: grid; gap: 10px; }
+      .provider-observation { padding: 12px; background: rgba(8, 16, 15, .72); border: 1px solid rgba(161, 190, 170, .12); border-radius: 8px; }
+      .provider-route { display: flex; align-items: flex-start; justify-content: space-between; min-width: 0; gap: 12px; margin-bottom: 10px; }
+      .provider-route strong { min-width: 0; overflow-wrap: anywhere; color: var(--ink); font: 750 .76rem/1.45 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .provider-route span { flex: 0 0 auto; color: var(--dim); font: .66rem/1.45 ui-monospace, "SFMono-Regular", Consolas, monospace; }
       .result-snapshot { margin: 20px 0 0; color: var(--dim); font-size: .72rem; }
       .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 0 72px; }
       .path { display: flex; min-height: 220px; flex-direction: column; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
@@ -113,6 +120,8 @@
         .badge { display: inline-block; margin-top: 12px; }
         .record-dates { width: 100%; }
         .record-dates div { min-width: 0; flex: 1; }
+        .provider-route { display: block; }
+        .provider-route span { display: block; margin-top: 4px; }
         .signal { padding: 16px; }
         .paths { grid-template-columns: 1fr; gap: 16px; padding-bottom: 52px; }
         .path { min-height: 0; padding: 22px; }
