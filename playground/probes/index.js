@@ -1,3 +1,5 @@
+import {renderProviderGroups} from "./provider-groups.mjs";
+
 const RAW_BASE = "https://raw.githubusercontent.com/asopitech-labs/global-executables/dictionary";
 const DATA_BASE = `${RAW_BASE}/data`;
 const FALLBACK_SNAPSHOT = "2026-12-07";
@@ -87,51 +89,6 @@ async function checkExecutable(name, scope = null) {
   return result;
 }
 
-function safeSourceLink(value) {
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.href : null;
-  } catch {
-    return null;
-  }
-}
-
-function providerCard(provider) {
-  const card = document.createElement("article");
-  card.className = "provider-card";
-  const heading = document.createElement("div");
-  heading.className = "provider-heading";
-  const ecosystem = document.createElement("strong");
-  ecosystem.textContent = provider.ecosystem || "unknown ecosystem";
-  const confidence = document.createElement("span");
-  confidence.textContent = provider.confidence || "unknown confidence";
-  heading.append(ecosystem, confidence);
-  card.append(heading);
-
-  const facts = document.createElement("dl");
-  for (const [label, value] of [["Package", provider.package], ["Version", provider.version], ["Source", provider.source]]) {
-    const row = document.createElement("div");
-    const term = document.createElement("dt");
-    term.textContent = label;
-    const detail = document.createElement("dd");
-    const source = label === "Source" ? safeSourceLink(value) : null;
-    if (source) {
-      const link = document.createElement("a");
-      link.href = source;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = value;
-      detail.append(link);
-    } else {
-      detail.textContent = value ?? "—";
-    }
-    row.append(term, detail);
-    facts.append(row);
-  }
-  card.append(facts);
-  return card;
-}
-
 function renderResult(result, record) {
   const providers = byId("providers");
   const dates = byId("record-dates");
@@ -142,11 +99,11 @@ function renderResult(result, record) {
   badge.textContent = `Coverage: ${result.coverage_scope}`;
   byId("result-heading").textContent = result.found ? `Found: ${result.name}` : `Not found: ${result.name}`;
   if (result.found) {
-    byId("result-summary").textContent = `${result.providers.length} provider record${result.providers.length === 1 ? "" : "s"} found in this index.`;
+    const groups = renderProviderGroups(providers, result.providers);
+    byId("result-summary").textContent = `${groups.length} provider group${groups.length === 1 ? "" : "s"} from ${result.providers.length} source record${result.providers.length === 1 ? "" : "s"} found in this index.`;
     byId("first-seen").textContent = record?.first_seen || "—";
     byId("last-seen").textContent = record?.last_seen || "—";
     dates.hidden = false;
-    for (const provider of result.providers) providers.append(providerCard(provider));
   } else {
     byId("result-summary").textContent = result.coverage_scope === "exhaustive"
       ? "Not found in this index. A missing result is not proof that the name is free. The current unscoped coverage result is exhaustive."

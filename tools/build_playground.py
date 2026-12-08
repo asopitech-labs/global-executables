@@ -332,7 +332,13 @@ def main() -> None:
     parser.add_argument("--main-commit", default="")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    for source in (Path("playground/index.html"), Path("playground/styles.css"), Path("playground/app.js"), Path("playground/openapi.json")):
+    for source in (
+        Path("playground/index.html"),
+        Path("playground/styles.css"),
+        Path("playground/app.js"),
+        Path("playground/provider-groups.mjs"),
+        Path("playground/openapi.json"),
+    ):
         shutil.copy2(source, args.output / source.name)
     report = json.loads(args.crawl_report.read_text()) if args.crawl_report.is_file() else {
         "status": "unavailable", "coverage_kind": "partial", "sources": {}
