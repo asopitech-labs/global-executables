@@ -5,6 +5,7 @@ import {
   createProviderCard,
   groupProviders,
   providerRouteLabel,
+  providerRouteSummary,
   providerSections,
 } from "../playground/probes/provider-groups.mjs";
 
@@ -32,6 +33,20 @@ const fakeDocument = {
 
 function elementText(element) {
   return [element.textContent, ...element.children.map(elementText)].join("\n");
+}
+
+function elementsByTag(element, tagName) {
+  return [
+    ...(element.tagName === tagName ? [element] : []),
+    ...element.children.flatMap((child) => elementsByTag(child, tagName)),
+  ];
+}
+
+function elementsByClass(element, className) {
+  return [
+    ...(String(element.className || "").split(/\s+/).includes(className) ? [element] : []),
+    ...element.children.flatMap((child) => elementsByClass(child, className)),
+  ];
 }
 
 const debianProviders = [
@@ -69,6 +84,33 @@ test("providers group only by ecosystem and package without dropping observation
 test("Debian route labels fall back to release, component, and architecture in source URLs", () => {
   assert.equal(providerRouteLabel(debianProviders[0], 0, 2), "sid / main / amd64");
   assert.equal(providerRouteLabel(debianProviders[1], 1, 2), "stable / main / amd64");
+});
+
+test("Debian distribution channels fold into one summary without repeating common route parts", () => {
+  assert.deepEqual(providerRouteSummary(debianProviders), {
+    channels: ["stable", "sid"],
+    common: ["main", "amd64"],
+  });
+
+  const [group] = groupProviders(debianProviders);
+  const card = createProviderCard(group, fakeDocument);
+  const rendered = elementText(card);
+
+  assert.match(rendered, /debian \/ git/);
+  assert.equal(elementsByClass(card, "provider-card").length, 1);
+  assert.equal(elementsByClass(card, "provider-observation").length, 0);
+  assert.deepEqual(
+    elementsByClass(card, "provider-channel-tag").map((element) => element.textContent),
+    ["stable", "sid"],
+  );
+  assert.equal(elementsByClass(card, "provider-route-common")[0].textContent, "main / amd64");
+
+  const details = elementsByTag(card, "details");
+  assert.equal(details.length, 1);
+  assert.equal(details[0].open, undefined);
+  assert.equal(elementsByTag(details[0], "a").length, 2);
+  assert.match(rendered, /dists\/stable\/main\/Contents-amd64/);
+  assert.match(rendered, /dists\/sid\/main\/Contents-amd64/);
 });
 
 test("structured route fields take precedence over source URL values", () => {

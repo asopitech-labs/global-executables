@@ -94,6 +94,58 @@ export function providerRouteLabel(provider, index = 0, total = 1) {
   return total > 1 ? `Observation ${index + 1}` : "Observation";
 }
 
+function routeValues(provider) {
+  const fallback = routePartsFromSource(provider?.source);
+  return {
+    release: displayValue(provider?.distribution_release || fallback.release, ""),
+    component: displayValue(
+      provider?.component || provider?.distribution_component || fallback.component,
+      "",
+    ),
+    architecture: displayValue(provider?.architecture || fallback.architecture, ""),
+  };
+}
+
+function commonValue(values, field) {
+  const candidates = values.map((value) => value[field]);
+  return candidates[0] && candidates.every((value) => value === candidates[0])
+    ? candidates[0]
+    : "";
+}
+
+function channelRank(channel) {
+  const order = new Map([["stable", 0], ["testing", 1], ["sid", 2]]);
+  return order.get(channel) ?? 3;
+}
+
+export function providerRouteSummary(providers = []) {
+  const routes = (providers || []).map(routeValues);
+  if (!routes.length) return {channels: [], common: []};
+
+  const commonComponent = commonValue(routes, "component");
+  const commonArchitecture = commonValue(routes, "architecture");
+  const canFoldDistributionChannels = routes.every((route) => route.release);
+  const common = canFoldDistributionChannels
+    ? [commonComponent, commonArchitecture].filter(Boolean)
+    : [];
+  const channels = routes.map((route, index) => {
+    if (!canFoldDistributionChannels) {
+      return providerRouteLabel(providers[index], index, providers.length);
+    }
+    return [
+      route.release,
+      route.component !== commonComponent ? route.component : "",
+      route.architecture !== commonArchitecture ? route.architecture : "",
+    ].filter(Boolean).join(" / ");
+  });
+  return {
+    channels: [...new Set(channels)].sort((left, right) => (
+      channelRank(left) - channelRank(right) || left.localeCompare(right)
+    )),
+    common,
+  };
+}
+
 export function providerSections(result) {
   if (!result || typeof result !== "object") return [];
   const direct = result.providers;
@@ -116,39 +168,67 @@ export function createProviderCard(group, document = globalThis.document) {
   const heading = document.createElement("div");
   heading.className = "provider-heading";
   const ecosystem = document.createElement("strong");
-  ecosystem.textContent = group.ecosystem;
+  ecosystem.textContent = `${group.ecosystem} / ${group.package}`;
   const count = document.createElement("span");
   count.textContent = `${group.observations.length} observation${group.observations.length === 1 ? "" : "s"}`;
   heading.append(ecosystem, count);
   card.append(heading);
 
-  const identity = document.createElement("dl");
-  identity.className = "provider-identity";
-  appendFact(identity, "Package", group.package, document);
-  card.append(identity);
+  const routeSummary = providerRouteSummary(group.observations);
+  if (routeSummary.channels.length) {
+    const routes = document.createElement("div");
+    routes.className = "provider-route-summary";
+    const routeLabel = document.createElement("span");
+    routeLabel.className = "provider-route-label";
+    routeLabel.textContent = routeSummary.channels.length === 1 ? "Channel" : "Channels";
+    const channelList = document.createElement("div");
+    channelList.className = "provider-channel-list";
+    for (const channel of routeSummary.channels) {
+      const tag = document.createElement("span");
+      tag.className = "provider-channel-tag";
+      tag.textContent = channel;
+      channelList.append(tag);
+    }
+    if (routeSummary.common.length) {
+      const common = document.createElement("span");
+      common.className = "provider-route-common";
+      common.textContent = routeSummary.common.join(" / ");
+      channelList.append(common);
+    }
+    routes.append(routeLabel, channelList);
+    card.append(routes);
+  }
 
+  const details = document.createElement("details");
+  details.className = "provider-details";
+  const detailsLabel = document.createElement("summary");
+  detailsLabel.textContent = `Observation details (${group.observations.length})`;
+  details.append(detailsLabel);
   const observations = document.createElement("div");
-  observations.className = "provider-observations";
+  observations.className = "provider-detail-list";
   group.observations.forEach((provider, index) => {
     const observation = document.createElement("section");
-    observation.className = "provider-observation";
-    const route = document.createElement("div");
-    route.className = "provider-route";
+    observation.className = "provider-detail-row";
     const label = document.createElement("strong");
-    label.textContent = providerRouteLabel(provider, index, group.observations.length);
-    const confidence = document.createElement("span");
-    confidence.textContent = displayValue(provider?.confidence, "unknown confidence");
-    route.append(label, confidence);
-    observation.append(route);
+    const route = routeValues(provider);
+    const compactRoute = [
+      route.release,
+      routeSummary.common.includes(route.component) ? "" : route.component,
+      routeSummary.common.includes(route.architecture) ? "" : route.architecture,
+    ].filter(Boolean).join(" / ");
+    label.textContent = compactRoute || providerRouteLabel(provider, index, group.observations.length);
+    observation.append(label);
 
     const facts = document.createElement("dl");
     appendFact(facts, "Version", provider?.version ?? provider?.latest_version, document);
     appendFact(facts, "Repository", provider?.repository, document);
+    appendFact(facts, "Confidence", provider?.confidence, document);
     appendFact(facts, "Source", provider?.source, document);
     observation.append(facts);
     observations.append(observation);
   });
-  card.append(observations);
+  details.append(observations);
+  card.append(details);
   return card;
 }
 
