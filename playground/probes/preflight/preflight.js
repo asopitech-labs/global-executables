@@ -77,7 +77,7 @@ function renderResult(result, record) {
   $("result-heading").textContent = result.found ? `Found: ${result.name}` : `Not found: ${result.name}`;
   if (result.found) {
     const groups = renderProviderGroups(providers, result.providers);
-    $("result-summary").textContent = `${groups.length} provider group${groups.length === 1 ? "" : "s"} from ${result.providers.length} observation${result.providers.length === 1 ? "" : "s"} found in this index.`;
+    $("result-summary").textContent = `${groups.length} provider group${groups.length === 1 ? "" : "s"} from ${result.providers.length} source record${result.providers.length === 1 ? "" : "s"} found in this index.`;
     $("first-seen").textContent = record?.first_seen || "—";
     $("last-seen").textContent = record?.last_seen || "—";
     dates.hidden = false;

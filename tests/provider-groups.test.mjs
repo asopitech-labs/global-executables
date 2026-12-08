@@ -97,6 +97,10 @@ test("Debian distribution channels fold into one summary without repeating commo
   const rendered = elementText(card);
 
   assert.match(rendered, /debian \/ git/);
+  assert.match(rendered, /2 sources/);
+  assert.match(rendered, /Channels:/);
+  assert.match(rendered, /Source details \(2\)/);
+  assert.doesNotMatch(rendered, /observation|route/i);
   assert.equal(elementsByClass(card, "provider-card").length, 1);
   assert.equal(elementsByClass(card, "provider-observation").length, 0);
   assert.deepEqual(
@@ -152,6 +156,10 @@ test("same-package npm observations keep distinguishing repositories", () => {
 
   const card = createProviderCard(group, fakeDocument);
   const rendered = elementText(card);
+  assert.doesNotMatch(rendered, /observation|route/i);
+  assert.doesNotMatch(rendered, /Channels?:/);
+  assert.match(rendered, /Source 1/);
+  assert.match(rendered, /Source 2/);
   assert.match(rendered, /https:\/\/github\.com\/example\/one/);
   assert.match(rendered, /https:\/\/github\.com\/example\/two/);
   assert.equal(rendered.match(/Repository/g)?.length, 2);

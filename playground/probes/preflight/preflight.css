@@ -54,8 +54,8 @@ button:disabled { cursor: wait; opacity: .55; }
 .providers { display: grid; gap: 10px; max-height: 610px; overflow: auto; }
 .provider-card { padding: 17px; background: rgba(0, 0, 0, .16); border: 1px solid var(--line); border-radius: 11px; }
 .provider-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
-.provider-heading strong { color: var(--lime); }
-.provider-heading span { color: var(--dim); font: .7rem ui-monospace, "SFMono-Regular", Consolas, monospace; }
+.provider-heading strong { min-width: 0; overflow-wrap: anywhere; color: var(--lime); }
+.provider-heading span { flex: 0 0 auto; color: var(--dim); font: .7rem ui-monospace, "SFMono-Regular", Consolas, monospace; }
 .provider-card dl { display: grid; gap: 8px; margin: 0; }
 .provider-card dl div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
 .provider-card dt { color: var(--dim); font-size: .68rem; }

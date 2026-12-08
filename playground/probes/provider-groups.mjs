@@ -91,7 +91,7 @@ export function providerRouteLabel(provider, index = 0, total = 1) {
     provider?.architecture || fallback.architecture,
   ].filter((value) => displayValue(value, ""));
   if (values.length) return values.join(" / ");
-  return total > 1 ? `Observation ${index + 1}` : "Observation";
+  return total > 1 ? `Source ${index + 1}` : "Source";
 }
 
 function routeValues(provider) {
@@ -125,13 +125,9 @@ export function providerRouteSummary(providers = []) {
   const commonComponent = commonValue(routes, "component");
   const commonArchitecture = commonValue(routes, "architecture");
   const canFoldDistributionChannels = routes.every((route) => route.release);
-  const common = canFoldDistributionChannels
-    ? [commonComponent, commonArchitecture].filter(Boolean)
-    : [];
-  const channels = routes.map((route, index) => {
-    if (!canFoldDistributionChannels) {
-      return providerRouteLabel(providers[index], index, providers.length);
-    }
+  if (!canFoldDistributionChannels) return {channels: [], common: []};
+  const common = [commonComponent, commonArchitecture].filter(Boolean);
+  const channels = routes.map((route) => {
     return [
       route.release,
       route.component !== commonComponent ? route.component : "",
@@ -170,7 +166,7 @@ export function createProviderCard(group, document = globalThis.document) {
   const ecosystem = document.createElement("strong");
   ecosystem.textContent = `${group.ecosystem} / ${group.package}`;
   const count = document.createElement("span");
-  count.textContent = `${group.observations.length} observation${group.observations.length === 1 ? "" : "s"}`;
+  count.textContent = `${group.observations.length} source${group.observations.length === 1 ? "" : "s"}`;
   heading.append(ecosystem, count);
   card.append(heading);
 
@@ -180,7 +176,7 @@ export function createProviderCard(group, document = globalThis.document) {
     routes.className = "provider-route-summary";
     const routeLabel = document.createElement("span");
     routeLabel.className = "provider-route-label";
-    routeLabel.textContent = routeSummary.channels.length === 1 ? "Channel" : "Channels";
+    routeLabel.textContent = routeSummary.channels.length === 1 ? "Channel:" : "Channels:";
     const channelList = document.createElement("div");
     channelList.className = "provider-channel-list";
     for (const channel of routeSummary.channels) {
@@ -202,7 +198,7 @@ export function createProviderCard(group, document = globalThis.document) {
   const details = document.createElement("details");
   details.className = "provider-details";
   const detailsLabel = document.createElement("summary");
-  detailsLabel.textContent = `Observation details (${group.observations.length})`;
+  detailsLabel.textContent = `Source details (${group.observations.length})`;
   details.append(detailsLabel);
   const observations = document.createElement("div");
   observations.className = "provider-detail-list";

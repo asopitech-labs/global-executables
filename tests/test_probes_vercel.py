@@ -255,3 +255,15 @@ def test_provider_grouping_renderer_contract():
     assert 'from "./provider-groups.mjs"' in top_script
     assert 'from "../provider-groups.mjs"' in legacy_script
     assert 'import("../provider-groups.mjs")' in playground_script
+
+    card_styles = (
+        (PROBES / "index.html").read_text(encoding="utf-8"),
+        (PROBES / "preflight/preflight.css").read_text(encoding="utf-8"),
+        (PROBES / "playground/styles.css").read_text(encoding="utf-8"),
+        (ROOT / "playground/styles.css").read_text(encoding="utf-8"),
+    )
+    for styles in card_styles:
+        heading = re.search(r"\.provider-heading strong\s*\{(?P<body>[^}]*)\}", styles)
+        assert heading is not None
+        assert "min-width: 0" in heading["body"]
+        assert "overflow-wrap: anywhere" in heading["body"]
