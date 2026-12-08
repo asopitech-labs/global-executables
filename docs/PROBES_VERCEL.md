@@ -33,7 +33,7 @@ links returned 404.
 The old GitHub Pages `/probes/...` URLs now return 404. GitHub Pages does not provide
 a redirect mechanism for these paths, and this is an accepted migration constraint.
 
-## Vercel build
+## Vercel build and deployment
 
 The repository-root `vercel.json` deliberately supplies both `buildCommand` and
 `outputDirectory`. Omitting the build command lets Vercel select its instant-static
@@ -41,14 +41,20 @@ path; in that mode `/_vercel/insights/*` is not available and Web Analytics does
 work. The configured dependency-free shell command copies the complete
 `playground/probes/` tree into `dist-probes/` without using Python or Node.
 
+Production deploys from the generated `probes-deploy` branch. The publish workflow
+copies the probe tree and `deploy/probes/vercel.json` into that branch, so the deployed
+configuration keeps the canonical-host redirects while serving the already-staged
+static files from the branch root. Redirect changes must keep the rules in the root
+and deploy configurations identical.
+
 ## Owner steps completed for phase A
 
 The owner imported this repository as a separate Vercel project, kept the repository
-root as the project root, and used the Git integration so pushes to `main` deploy the
-configuration in `vercel.json`. The owner enabled Web Analytics in the project,
-verified the three probe routes and `policy-compare/result.json`, and recorded the
-stable deployment URL. Detailed dashboard and project-creation steps were delivered
-separately.
+root as the project root, and used the Git integration so pushes to the generated
+`probes-deploy` production branch deploy its `vercel.json`. The owner enabled Web
+Analytics in the project, verified the three probe routes and
+`policy-compare/result.json`, and recorded the stable deployment URL. Detailed
+dashboard and project-creation steps were delivered separately.
 
 The phase-B pull request was allowed only after that URL was fixed and the owner had
 confirmed the deployed pages and analytics setup. Creating the Vercel project,

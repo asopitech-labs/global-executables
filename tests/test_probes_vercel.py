@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 PROBES = ROOT / "playground/probes"
+DEPLOY_CONFIG = ROOT / "deploy/probes/vercel.json"
+STAGE_SCRIPT = ROOT / "tools/stage_probes_deploy.sh"
 PAGES = (
     PROBES / "index.html",
     PROBES / "map/index.html",
@@ -30,6 +32,10 @@ EVENT_NAME = re.compile(r"name:\s*(['\"])(?P<name>[a-z_]+)\1")
 
 def load_vercel_config() -> dict[str, object]:
     return json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
+
+
+def load_deploy_config() -> dict[str, object]:
+    return json.loads(DEPLOY_CONFIG.read_text(encoding="utf-8"))
 
 
 def test_vercel_config_declares_the_dependency_free_static_build():
@@ -169,7 +175,40 @@ def test_publish_workflow_stages_the_whole_probe_tree():
         encoding="utf-8"
     )
 
-    assert 'cp -a playground/probes/. "$stage_dir/"' in workflow
+    assert 'bash tools/stage_probes_deploy.sh "$stage_dir"' in workflow
+    assert '- "playground/probes/**"' in workflow
+    assert '- "deploy/probes/vercel.json"' in workflow
+    assert '- "tools/stage_probes_deploy.sh"' in workflow
+    assert '- ".github/workflows/publish-probes.yml"' in workflow
+
+
+def test_deploy_branch_config_keeps_the_root_redirect_contract():
+    root_config = load_vercel_config()
+    deploy_config = load_deploy_config()
+
+    assert deploy_config == {
+        "$schema": "https://openapi.vercel.sh/vercel.json",
+        "framework": None,
+        "outputDirectory": ".",
+        "redirects": root_config["redirects"],
+    }
+
+
+def test_stage_script_builds_the_final_deploy_tree(tmp_path: Path):
+    stage = tmp_path / "stage"
+
+    subprocess.run(["bash", str(STAGE_SCRIPT), str(stage)], cwd=ROOT, check=True)
+
+    expected_files = {
+        path.relative_to(PROBES) for path in PROBES.rglob("*") if path.is_file()
+    } | {Path("vercel.json")}
+    actual_files = {
+        path.relative_to(stage) for path in stage.rglob("*") if path.is_file()
+    }
+    assert actual_files == expected_files
+    assert json.loads((stage / "vercel.json").read_text(encoding="utf-8")) == (
+        load_deploy_config()
+    )
 
 
 def test_probe_custom_events_use_only_the_privacy_bounded_dictionary():
