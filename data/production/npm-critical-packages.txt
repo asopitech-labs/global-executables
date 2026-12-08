@@ -12,7 +12,6 @@
 @allurereport/core-api
 @allurereport/plugin-allure2
 @allurereport/plugin-api
-@anatine/zod-openapi
 @angular-devkit/schematics
 @angular/cdk
 @angular/common
@@ -45,6 +44,7 @@
 @aws-sdk/crc64-nvme
 @aws-sdk/credential-provider-cognito-identity
 @aws-sdk/credential-provider-node
+@aws-sdk/credential-providers
 @aws-sdk/ec2-metadata-service
 @aws-sdk/endpoint-cache
 @aws-sdk/eventstream-handler-node
@@ -94,7 +94,6 @@
 @babel/helper-create-regexp-features-plugin
 @babel/helper-define-polyfill-provider
 @babel/helper-globals
-@babel/helper-module-imports
 @babel/helper-plugin-utils
 @babel/helper-string-parser
 @babel/helper-validator-identifier
@@ -162,6 +161,7 @@
 @ckeditor/ckeditor5-editor-decoupled
 @ckeditor/ckeditor5-editor-inline
 @ckeditor/ckeditor5-editor-multi-root
+@ckeditor/ckeditor5-emoji
 @ckeditor/ckeditor5-engine
 @ckeditor/ckeditor5-enter
 @ckeditor/ckeditor5-essentials
@@ -208,11 +208,11 @@
 @codemirror/lang-cpp
 @codemirror/language
 @codemirror/lint
-@codemirror/merge
 @codemirror/search
 @codemirror/state
 @codemirror/streamparser
 @codemirror/view
+@commander-js/extra-typings
 @commitlint/lint
 @compodoc/compodoc
 @composio/json-schema-to-zod
@@ -268,6 +268,7 @@
 @effect/sql-pg
 @egjs/hammerjs
 @electric-sql/pglite
+@electric-sql/pglite-socket
 @electric-sql/pglite-tools
 @electron/rebuild
 @element-plus/icons-vue
@@ -286,6 +287,7 @@
 @emotion/use-insertion-effect-with-fallbacks
 @emotion/utils
 @emotion/weak-memoize
+@envelop/core
 @esbuild/linux-riscv64
 @esbuild/linux-s390x
 @esbuild/linux-x64
@@ -336,7 +338,6 @@
 @google-cloud/bigquery
 @google-cloud/common
 @google-cloud/firestore
-@google-cloud/firestore-api
 @google-cloud/logging
 @google-cloud/paginator
 @google-cloud/precise-date
@@ -351,14 +352,22 @@
 @googleapis/docs
 @googleapis/drive
 @googleapis/gmail
-@googleapis/oauth2
 @googleapis/sheets
 @googleapis/sqladmin
 @graphql-codegen/cli
 @graphql-codegen/core
 @graphql-codegen/plugin-helpers
 @graphql-codegen/schema-ast
+@graphql-hive/logger
+@graphql-tools/batch-delegate
+@graphql-tools/code-file-loader
+@graphql-tools/delegate
+@graphql-tools/graphql-file-loader
+@graphql-tools/load
+@graphql-tools/load-files
+@graphql-tools/schema
 @graphql-tools/utils
+@graphql-typed-document-node/core
 @grpc/grpc-js
 @hapi/shot
 @hcaptcha/react-hcaptcha
@@ -377,7 +386,6 @@
 @inquirer/select
 @internationalized/date
 @ioredis/as-callback
-@isaacs/nonrecursive-glob-match
 @jest/get-type
 @jest/schemas
 @jest/types
@@ -479,10 +487,14 @@
 @mui/x-virtualizer
 @n1ru4l/push-pull-async-iterable-iterator
 @napi-rs/nice
+@napi-rs/nice-android-arm-eabi
+@napi-rs/nice-android-arm64
 @napi-rs/nice-darwin-arm64
 @napi-rs/nice-darwin-x64
 @napi-rs/nice-linux-arm64-gnu
 @napi-rs/nice-linux-arm64-musl
+@napi-rs/nice-linux-ppc64-gnu
+@napi-rs/nice-linux-riscv64-gnu
 @napi-rs/nice-linux-s390x-gnu
 @napi-rs/nice-linux-x64-gnu
 @napi-rs/nice-linux-x64-musl
@@ -555,7 +567,7 @@
 @peculiar/utils
 @peculiar/webcrypto
 @peculiar/x509
-@percy/cli-command
+@percy/cli-build
 @pkgjs/parseargs
 @playwright/test
 @pnpm/crypto.base32-hash
@@ -601,13 +613,14 @@
 @react-spring/core
 @react-spring/three
 @react-three/fiber
+@reactflow/core
+@reactflow/node-resizer
 @reactflow/node-toolbar
 @readme/openapi-parser
 @redux-saga/delay-p
 @remotion/studio-server
 @renovatebot/osv-offline
 @renovatebot/osv-offline-db
-@rjsf/core
 @rjsf/utils
 @rjsf/validator-ajv8
 @rolldown/pluginutils
@@ -631,7 +644,6 @@
 @secretlint/formatter
 @secretlint/types
 @semantic-release/error
-@sentry/browser
 @sentry/conventions
 @serverless/platform-client
 @shikijs/engine-oniguruma
@@ -659,7 +671,6 @@
 @smithy/hash-stream-node
 @smithy/invalid-dependency
 @smithy/md5-js
-@smithy/middleware-apply-body-checksum
 @smithy/middleware-content-length
 @smithy/middleware-endpoint
 @smithy/middleware-retry
@@ -683,13 +694,7 @@
 @smithy/util-stream
 @smithy/util-uri-escape
 @smithy/util-utf8
-@solana/addresses
-@solana/codecs-core
-@solana/codecs-numbers
-@solana/errors
-@solana/nominal-types
 @solana/rpc-types
-@solana/transaction-messages
 @standard-community/standard-json
 @standard-community/standard-openapi
 @standard-schema/spec
@@ -860,6 +865,7 @@
 @turf/voronoi
 @types/base-64
 @types/buffers
+@types/d3
 @types/d3-timer
 @types/earcut
 @types/eslint
@@ -905,6 +911,7 @@
 @unocss/rule-utils
 @unpic/core
 @upstash/ratelimit
+@upstash/redis
 @vercel/gatsby-plugin-vercel-builder
 @vercel/sdk
 @vitejs/plugin-react
@@ -933,6 +940,9 @@
 @wdio/xvfb
 @webassemblyjs/wasm-edit
 @webpack-cli/configtest
+@whatwg-node/disposablestack
+@whatwg-node/fetch
+@whatwg-node/promise-helpers
 @xhmikosr/bin-check
 @xmldom/xmldom
 @xtuc/long
@@ -975,7 +985,6 @@ archiver
 arity-n
 arktype
 arr-union
-array-back
 array-initial
 array-last
 array-map
@@ -1048,7 +1057,6 @@ buffer-fill
 buffer-from
 buffer-indexof
 buffer-writer
-buffer-xor
 buffers
 buildcheck
 bun-ffi-structs
@@ -1074,7 +1082,6 @@ cbor-extract
 cbor-x
 ccount
 ce-la-react
-chain-function
 chalk
 changelog-filename-regex
 character-entities-html4
@@ -1095,7 +1102,6 @@ cli-truncate
 clickable-path
 client-only
 clone-deep
-clone-regexp
 clone-response
 cloneable-readable
 clsx
@@ -1105,18 +1111,14 @@ codem-isoboxer
 codemirror
 codemirror-formatting
 collapse-white-space
-color
 color-name
 color-parse
 colord
 colorette
 colorjs.io
 colors
-colorspace
 combined-stream
 comma-separated-tokens
-command-line-args
-command-line-usage
 commander
 common-ancestor-path
 common-tags
@@ -1133,7 +1135,6 @@ constructs
 content-type
 contentful-resolve-response
 continuable-cache
-conventional-changelog
 convert-to-spaces
 cookie-parser
 copy-descriptor
@@ -1163,7 +1164,6 @@ css-mediaquery
 css-select
 css-tree
 css-what
-cssfilter
 cssnano-util-get-arguments
 cssnano-util-get-match
 cssnano-utils
@@ -1179,6 +1179,7 @@ d3-geo
 d3-interpolate
 d3-interpolate-path
 d3-sankey
+d3-selection
 d3-shape
 d3-time
 d3-time-format
@@ -1222,6 +1223,7 @@ detect-browser
 detect-europe-js
 detect-libc
 detect-newline
+detective-stylus
 devalue
 devlop
 dexie
@@ -1349,6 +1351,7 @@ figures
 file-loader
 file-type
 file-uri-to-path
+file-url
 filenamify
 fill-range
 find
@@ -1369,6 +1372,7 @@ focus-trap
 font-atlas
 fontace
 fontkit
+fontkitten
 for-each
 form-data
 formdata-node
@@ -1388,6 +1392,7 @@ fuse.js
 gaxios
 gcp-metadata
 generator-function
+get-assigned-identifiers
 get-east-asian-width
 get-intrinsic
 get-package-type
@@ -1419,6 +1424,7 @@ got
 gpt-tokenizer
 graceful-fs
 graceful-readlink
+graphlib
 graphmatch
 graphology-layout-forceatlas2
 graphology-types
@@ -1453,7 +1459,6 @@ hast-util-is-element
 hast-util-parse-selector
 hast-util-raw
 hast-util-to-parse5
-hast-util-to-text
 hast-util-whitespace
 hastscript
 he
@@ -1467,7 +1472,6 @@ hoist-non-react-statics
 hono
 hookified
 html-entities
-html-tags
 html5parser
 htmlparser2
 http-errors
@@ -1623,6 +1627,7 @@ jsep
 jsesc
 json-2-csv
 json-diff
+json-pointer
 json-stream-stringify
 json-stringify-nice
 json5
@@ -1668,6 +1673,7 @@ lodash.defaults
 lodash.difference
 lodash.escaperegexp
 lodash.flatten
+lodash.get
 lodash.groupby
 lodash.includes
 lodash.isarguments
@@ -1708,6 +1714,7 @@ make-dir
 make-event-props
 makeerror
 manage-path
+map-age-cleaner
 map-obj
 mapbox-gl
 markdown-it
@@ -1718,7 +1725,6 @@ marked
 math-expression-evaluator
 math-intrinsics
 maxmin
-md5
 md5-o-matic
 mdast-util-find-and-replace
 mdast-util-from-markdown
@@ -1795,7 +1801,6 @@ mkdirp
 ml-matrix
 mnemonist
 mocha
-mocha-junit-reporter
 module-definition
 module-details-from-path
 moment
@@ -1844,6 +1849,7 @@ node-jose
 node-modules-regexp
 node-notifier
 node-readfiles
+node-source-walk
 nodemailer
 nofilter
 nopt
@@ -1986,7 +1992,6 @@ preact
 preact-render-to-string
 prepin
 prettier
-prettier-plugin-tailwindcss
 pretty-format
 printj
 prismjs
@@ -2017,7 +2022,6 @@ pumpify
 punycode
 qrcode
 qs
-quansync
 queue
 quick-format-unescaped
 quickjs-wasi
@@ -2051,7 +2055,6 @@ react-native-web
 react-paginate
 react-refresh
 react-remove-scroll
-react-resizable
 react-router
 react-router-dom
 react-rx
@@ -2240,11 +2243,11 @@ supercluster
 superjson
 supports-color
 supports-hyperlinks
+sury
 suspend-react
 svelte
 svelte-toolbelt
 svg-pathdata
-svg-tags
 swc-loader
 sweepline-intersections
 swrv
@@ -2254,6 +2257,7 @@ tailwindcss
 tailwindcss-animate
 tapable
 tar
+tarjan-graph
 tcp-port-used
 tdigest
 teeny-request
@@ -2312,7 +2316,6 @@ tree-sitter-cpp
 treeify
 trigram-utils
 trim-canvas
-trim-newlines
 triple-beam
 truncate-json
 ts-api-utils
@@ -2323,7 +2326,6 @@ ts-morph
 ts-proto
 ts-toolbelt
 ts-tqdm
-tsconfig-paths
 tslib
 tsrs
 ttl-set
@@ -2344,7 +2346,6 @@ typedoc-plugin-coverage
 typeid-js
 typescript
 typescript-eslint
-typical
 uhyphen
 uid
 uid-promise
@@ -2353,7 +2354,6 @@ uint8array-tools
 ulid
 unbox-primitive
 unc-path-regex
-unconfig-core
 underscore
 undertaker-registry
 undici
@@ -2364,6 +2364,7 @@ unified
 unique-string
 unist-builder
 unist-util-filter
+unist-util-find-after
 unist-util-is
 unist-util-position
 unist-util-remove-position
@@ -2373,12 +2374,14 @@ unist-util-visit-parents
 universal-user-agent
 universalify
 unix-crypt-td-js
+unixify
 unpipe
 unquote
 unrs-resolver
 until-async
 untun
 url
+url-join
 url-parse
 url-template
 url-to-options
@@ -2394,7 +2397,6 @@ util-promisify
 utils-merge
 uuid
 uuidv7
-uvu
 vali-date
 valibot
 valid-data-url
@@ -2411,7 +2413,6 @@ vfile-message
 vfile-reporter
 video.js
 vite
-vite-plugin-commonjs
 vite-plugin-vue-inspector
 vscode-jsonrpc
 vscode-languageserver-textdocument
@@ -2458,7 +2459,6 @@ winston-transport
 word-wrap
 wordnet-db
 wordwrap
-workbox-broadcast-update
 workbox-cacheable-response
 workbox-core
 workbox-range-requests
@@ -2468,7 +2468,6 @@ wrap-ansi
 write-file-atomic
 ws
 x-is-string
-xml
 xml-name-validator
 xml-naming
 xml-parser-xo
@@ -2478,6 +2477,7 @@ xmldom
 xpath
 xss
 xtend
+xvfb
 xxhash-wasm
 y-indexeddb
 y-prosemirror
