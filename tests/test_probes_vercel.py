@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import struct
 import subprocess
 from pathlib import Path
 
@@ -18,6 +19,15 @@ PAGES = (
     PROBES / "preflight/index.html",
     PROBES / "policy-compare/index.html",
 )
+PUBLIC_PAGE_CANONICALS = {
+    Path("index.html"): "https://executables.asopi.tech/",
+    Path("playground/index.html"): "https://executables.asopi.tech/playground/",
+    Path("map/index.html"): "https://executables.asopi.tech/map/",
+    Path("policy-compare/index.html"): (
+        "https://executables.asopi.tech/policy-compare/"
+    ),
+}
+OG_IMAGE_URL = "https://executables.asopi.tech/og-image.png"
 ANALYTICS_SNIPPET = """<script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
@@ -92,6 +102,7 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
     assert actual_files == expected_files
     assert {
         Path("index.html"),
+        Path("og-image.png"),
         Path("map/index.html"),
         Path("playground/index.html"),
         Path("playground/app.js"),
@@ -103,6 +114,46 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
     } <= actual_files
     for relative_path in actual_files:
         assert (output / relative_path).read_bytes() == (PROBES / relative_path).read_bytes()
+
+
+def test_og_image_is_a_1200_by_630_png():
+    header = (PROBES / "og-image.png").read_bytes()[:24]
+
+    assert header[:8] == b"\x89PNG\r\n\x1a\n"
+    assert header[12:16] == b"IHDR"
+    assert struct.unpack(">II", header[16:24]) == (1200, 630)
+
+
+def test_publish_output_contains_social_image_and_public_page_metadata(tmp_path: Path):
+    stage = tmp_path / "stage"
+    subprocess.run(["bash", str(STAGE_SCRIPT), str(stage)], cwd=ROOT, check=True)
+
+    image = stage / "og-image.png"
+    assert image.is_file()
+    assert image.read_bytes() == (PROBES / "og-image.png").read_bytes()
+
+    for relative_path, canonical_url in PUBLIC_PAGE_CANONICALS.items():
+        contents = (stage / relative_path).read_text(encoding="utf-8")
+        assert contents.count(
+            f'<link rel="canonical" href="{canonical_url}">'
+        ) == 1
+        assert contents.count(
+            f'<meta property="og:url" content="{canonical_url}">'
+        ) == 1
+        assert contents.count(
+            f'<meta property="og:image" content="{OG_IMAGE_URL}">'
+        ) == 1
+        assert contents.count(
+            f'<meta name="twitter:image" content="{OG_IMAGE_URL}">'
+        ) == 1
+        assert contents.count(
+            '<meta name="twitter:card" content="summary_large_image">'
+        ) == 1
+        assert '<meta property="og:image:width" content="1200">' in contents
+        assert '<meta property="og:image:height" content="630">' in contents
+        assert '<meta property="og:image:type" content="image/png">' in contents
+        assert '<meta property="og:image:alt" content="' in contents
+        assert '<meta name="twitter:image:alt" content="' in contents
 
 
 def test_root_page_embeds_the_name_check_and_links_to_secondary_surfaces():
