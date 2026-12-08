@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "playground/probes/**"
+      - "deploy/probes/vercel.json"
+      - "tools/stage_probes_deploy.sh"
+      - ".github/workflows/publish-probes.yml"
   workflow_dispatch:
 
 permissions:
@@ -30,8 +33,7 @@ jobs:
           stage_dir="$(mktemp -d)"
           source_sha="$(git rev-parse HEAD)"
 
-          cp -a playground/probes/. "$stage_dir/"
-          printf '%s\n' '{"framework": null, "outputDirectory": "."}' > "$stage_dir/vercel.json"
+          bash tools/stage_probes_deploy.sh "$stage_dir"
           {
             printf '%s\n' '# Probes deployment branch'
             printf '\n'

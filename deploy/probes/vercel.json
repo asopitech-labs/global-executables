@@ -1,0 +1,24 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/preflight/",
+      "has": [{ "type": "host", "value": "probes.asopi.tech" }],
+      "destination": "https://executables.asopi.tech/",
+      "statusCode": 301
+    },
+    {
+      "source": "/preflight/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "probes.asopi.tech" }],
+      "destination": "https://executables.asopi.tech/:path*",
+      "statusCode": 301
+    }
+  ]
+}
