@@ -1,5 +1,3 @@
-import {renderProviderResult} from "../provider-groups.mjs";
-
 const RAW_BASE = "https://raw.githubusercontent.com/asopitech-labs/global-executables/dictionary";
 const DATA_BASE = `${RAW_BASE}/data`;
 const STATUS_URL = "https://asopitech-labs.github.io/global-executables/status.json";
@@ -446,6 +444,12 @@ function renderInstallationCard(result) {
     }
   }
 }
+async function renderProviderResultView(result) {
+  const container = $("provider-groups");
+  if (!container || !document.baseURI) return;
+  const {renderProviderResult} = await import("../provider-groups.mjs");
+  renderProviderResult(container, result);
+}
 function renderForm() {
   const form = $("query-form");
   const operation = state.operation;
@@ -464,8 +468,8 @@ async function runQuery(event) {
   event.preventDefault(); const form = new FormData(event.target); const op = state.operation; const scope = ["get_coverage", "resolve_installation", "resolve_installations"].includes(op) ? null : await scopeFromInput(String(form.get("scope") || ""));
   if (PLAYGROUND_OPERATIONS.has(op)) window.va("event", { name: "playground_op", data: { op } });
   try { let result; if (op === "resolve_installation" || op === "resolve_installations") { const environment = installationEnvironmentFromForm(form); const preferences = JSON.parse(String(form.get("preferences") || "{}")); if (op === "resolve_installation") result = await resolveInstallation(String(form.get("name") || "").trim(), environment, preferences); else { const names = String(form.get("names") || "").split(/[,\n]/).map((name) => name.trim()).filter(Boolean); result = { results: await Promise.all(names.map((name) => resolveInstallation(name, environment, preferences))), snapshot: state.metadata.snapshot, contract_version: "installation-v1", warnings: coverageWarnings(state.metadata) }; } } else if (op === "get_coverage") result = { ...state.metadata, negative_lookup: coverageScope(state.metadata), warnings: coverageWarnings(state.metadata), freshness: state.status?.freshness || { status: "unavailable" } }; else if (op === "check_executable" || op === "get_executable" || op === "assess_executable") { const name = String(form.get("name") || "").trim(); if (op === "check_executable") result = await checkExecutable(name, scope); else if (op === "assess_executable") result = await assessExecutable(name, scope); else result = { record: await getExecutable(name), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), scope }; } else if (op === "check_executables") { const names = String(form.get("names") || "").split(/[,\n]/).map((name) => name.trim()).filter(Boolean); result = { results: await Promise.all(names.map((name) => checkExecutable(name, scope))), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), warnings: coverageWarnings(state.metadata) }; } else if (op === "search_executables") result = { executables: await searchExecutables({ prefix: String(form.get("prefix") || "").trim(), length: String(form.get("length") || "").trim(), ecosystem: String(form.get("ecosystem") || "").trim(), limit: form.get("limit"), scope }), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), scope }; else result = { matches: await similar(String(form.get("name") || "").trim(), form.get("limit")), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), scope };
-    state.result = result; renderInstallationCard(result); renderProviderResult($("provider-groups"), result); $("result").textContent = JSON.stringify(result, null, 2);
-  } catch (error) { const result = { error: error.message }; state.result = result; renderInstallationCard(result); renderProviderResult($("provider-groups"), result); $("result").textContent = JSON.stringify(result, null, 2); }
+    state.result = result; renderInstallationCard(result); await renderProviderResultView(result); $("result").textContent = JSON.stringify(result, null, 2);
+  } catch (error) { const result = { error: error.message }; state.result = result; renderInstallationCard(result); await renderProviderResultView(result); $("result").textContent = JSON.stringify(result, null, 2); }
 }
 async function boot() {
   try { state.metadata = await json(`${RAW_BASE}/data/metadata.json`); } catch (error) { $("result").textContent = JSON.stringify({ error: error.message }, null, 2); }

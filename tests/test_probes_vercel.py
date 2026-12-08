@@ -254,4 +254,4 @@ def test_provider_grouping_renderer_contract():
     playground_script = (PROBES / "playground/app.js").read_text(encoding="utf-8")
     assert 'from "./provider-groups.mjs"' in top_script
     assert 'from "../provider-groups.mjs"' in legacy_script
-    assert 'from "../provider-groups.mjs"' in playground_script
+    assert 'import("../provider-groups.mjs")' in playground_script
