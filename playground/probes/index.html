@@ -39,7 +39,7 @@
       .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 750; }
       .brand-mark { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; color: var(--canvas); background: var(--lime); border-radius: 9px; font-size: .68rem; font-weight: 900; }
       .topbar > a:last-child:hover, .topbar > a:last-child:focus-visible { color: var(--ink); }
-      .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); gap: clamp(48px, 8vw, 112px); align-items: end; padding: 92px 0 72px; }
+      .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); column-gap: clamp(48px, 8vw, 112px); row-gap: 32px; align-items: end; padding: 92px 0 72px; }
       .eyebrow, .kicker { margin: 0; color: var(--lime); font-size: .67rem; font-weight: 800; letter-spacing: .16em; }
       h1 { max-width: 830px; margin: 18px 0 22px; font-size: clamp(3rem, 6.4vw, 6rem); line-height: .96; letter-spacing: -.07em; }
       .lede { max-width: 690px; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
@@ -55,6 +55,8 @@
       .signboard dt { color: var(--dim); font-size: .66rem; }
       .signboard dd { margin: 6px 0 0; font-size: 1.32rem; font-weight: 850; font-variant-numeric: tabular-nums; }
       .signal-note { margin: 13px 0 0 !important; color: var(--dim) !important; font-size: .66rem !important; }
+      .hero-art { grid-column: 1 / -1; width: min(100%, 960px); margin: 0; overflow: hidden; justify-self: center; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .hero-art-image { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
       .check-form { margin-top: 30px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
       .check-form label { display: block; margin-bottom: 10px; color: var(--muted); font-size: .78rem; font-weight: 750; text-align: center; }
       .input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
@@ -182,6 +184,10 @@
           </dl>
           <p id="signal-note" class="signal-note">Published data can lag registry changes.</p>
         </aside>
+
+        <figure class="hero-art">
+          <img class="hero-art-image" src="./og-image.png" width="1200" height="630" alt="Global Executables command-name check illustrated as a network of terminal icons.">
+        </figure>
       </header>
 
       <section class="result-panel" aria-labelledby="result-heading" role="status">

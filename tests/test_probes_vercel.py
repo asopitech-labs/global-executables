@@ -176,6 +176,21 @@ def test_root_page_embeds_the_name_check_and_links_to_secondary_surfaces():
     assert '<dd id="snapshot">2026-12-07</dd>' in contents
 
 
+def test_root_page_uses_the_social_image_as_sized_hero_art():
+    contents = (PROBES / "index.html").read_text(encoding="utf-8")
+
+    assert '<figure class="hero-art">' in contents
+    assert '<img class="hero-art-image" src="./og-image.png"' in contents
+    assert 'width="1200" height="630"' in contents
+    assert (
+        'alt="Global Executables command-name check illustrated as a network '
+        'of terminal icons."' in contents
+    )
+    assert ".hero-art { grid-column: 1 / -1;" in contents
+    assert ".hero-art-image { display: block; width: 100%; height: auto;" in contents
+    assert "aspect-ratio: 1200 / 630;" in contents
+
+
 def test_root_page_embeds_copyable_mcp_setup_from_the_readme():
     contents = (PROBES / "index.html").read_text(encoding="utf-8")
     script = (PROBES / "index.js").read_text(encoding="utf-8")
