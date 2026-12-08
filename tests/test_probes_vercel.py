@@ -57,7 +57,7 @@ def test_vercel_config_declares_the_dependency_free_static_build():
         },
         {"source": "/preflight/", "destination": "/", "statusCode": 301},
         {
-            "source": "/:path*",
+            "source": "/:path(.*)",
             "has": [{"type": "host", "value": "probes.asopi.tech"}],
             "destination": "https://executables.asopi.tech/:path*",
             "statusCode": 301,
