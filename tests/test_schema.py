@@ -23,6 +23,8 @@ def test_scoped_exhaustive_coverage_validates(tmp_path):
             "scope": "npm-native high-value population: top 2,500 packages by monthly downloads",
             "catalog_digest": "sha256:" + "a" * 64,
             "catalog_packages": 2500,
+            "catalog_records": 2600,
+            "catalog_commands": 2400,
             "catalog_complete": True,
             "catalog_snapshot": "2026-11-30",
             "catalog_source": "https://registry.npmjs.org/-/v1/search",
