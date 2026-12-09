@@ -343,7 +343,8 @@ def test_conan_walk_is_daily_resumable_and_restores_only_its_own_catalogue():
 
 def test_ci_does_not_fetch_the_repository_history_for_data_jobs():
     for name in ("base-commands.yml", "cpp-registries.yml", "freshness.yml",
-                 "pages.yml", "registry-artifacts.yml", "registry-refresh.yml"):
+                 "jvm-channels.yml", "pages.yml", "registry-artifacts.yml",
+                 "registry-refresh.yml"):
         assert "fetch-depth: 0" not in workflow(name)
 
     cpp = workflow("cpp-registries.yml")
@@ -400,3 +401,39 @@ def test_recipe_snapshot_report_reaches_the_published_page():
     assert 'OBSERVATION_REPORT:-' in parallel
     assert "origin/artifact-data:reports/cpp-registry-crawl.json" in pages
     assert "--recipe-report /tmp/cpp-registry-crawl.json" in pages
+
+
+def test_jvm_channel_snapshots_publish_and_refresh_only_on_change():
+    jvm = workflow("jvm-channels.yml")
+    triggers = trigger_block(jvm)
+    restore = jvm.split("Restore the published JVM channel observations", 1)[1].split(
+        "Collect bounded JVM command channels", 1
+    )[0]
+    refresh = workflow("refresh.yml")
+
+    assert 'cron: "47 5 * * *"' in triggers
+    assert "coursier jbang sdkman" in restore
+    assert "sdkman.cache.json" in restore
+    for unrelated in ("npm", "pypi", "rubygems", "packagist", "nuget", "conan"):
+        assert unrelated not in restore
+    assert "--source coursier --source jbang --source sdkman" in jvm
+    assert "OBSERVATION_SOURCES='coursier jbang sdkman'" in jvm
+    assert "OBSERVATION_REPORT=reports/jvm-channel-crawl.json" in jvm
+    assert "${source}.cache.json" in (ROOT / "tools/crawl_parallel.sh").read_text()
+    assert "grep -qx 'observations changed'" in jvm
+    assert "steps.publish.outputs.changed == 'true'" in jvm
+    assert "gh workflow run refresh.yml --ref main" in jvm
+    for source in ("coursier", "jbang", "sdkman"):
+        assert f"data/production/intermediate/{source}.jsonl" in refresh
+
+
+def test_refresh_refuses_to_publish_jvm_coverage_before_catalog_observations_exist():
+    refresh = workflow("refresh.yml")
+    gate = refresh.split("Require bounded JVM channel observations", 1)[1].split(
+        "Acquire production OS indexes", 1
+    )[0]
+
+    assert "for source in coursier jbang sdkman" in gate
+    assert 'test ! -s "data/production/intermediate/${source}.jsonl"' in gate
+    assert "run jvm-channels.yml first" in gate
+    assert "exit 1" in gate

@@ -169,6 +169,26 @@ def test_npm_native_seed_coverage_and_workflow_provenance_match():
     assert f'"catalog_source": "{expected_source}"' in workflow
 
 
+def test_java_channel_coverage_declares_its_bounded_catalogs():
+    coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())
+
+    assert coverage["coursier"]["catalog_packages"] == 110
+    assert coverage["coursier"]["catalog_checked"] == 110
+    assert "108 distinct effective launcher names" in coverage["coursier"]["scope"]
+    assert coverage["jbang"]["catalog_packages"] == 20
+    assert coverage["jbang"]["catalog_checked"] == 20
+    assert "Templates" in coverage["jbang"]["scope"]
+    assert coverage["coursier"]["coverage_kind"] == "exhaustive"
+    assert coverage["jbang"]["coverage_kind"] == "exhaustive"
+    assert coverage["sdkman"]["catalog_packages"] == 80
+    assert coverage["sdkman"]["catalog_checked"] == 80
+    assert coverage["sdkman"]["catalog_resolved"] == 72
+    assert coverage["sdkman"]["catalog_records"] == 186
+    assert coverage["sdkman"]["catalog_commands"] == 184
+    assert coverage["sdkman"]["coverage_kind"] == "partial"
+    assert "linuxx64" in coverage["sdkman"]["scope"]
+
+
 def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
     coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())
     pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
