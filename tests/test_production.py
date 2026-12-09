@@ -1,14 +1,19 @@
 import json
+import stat
 import tarfile
+import zipfile
 from io import BytesIO
 
 import pytest
 
 from global_executables.production import (ACCUMULATING_SOURCES, COLLECTED_SOURCES,
+                                           SDKMAN_CACHE_SCHEMA, SDKMAN_PARSER_REVISION,
                                            ProductionSourceError, _arch_text,
                                            _crawl_coursier, _crawl_homebrew, _crawl_jbang,
-                                           _crawl_os,
-                                           _merge_observations, crawl_sources)
+                                           _crawl_os, _crawl_sdkman, _sdkman_archive_commands,
+                                           _sdkman_hook_kind,
+                                           _merge_observations, crawl_sources,
+                                           reparsed_path, sdkman_cache_path)
 
 
 def test_arch_archive_is_normalized_to_exhaustive_records():
@@ -160,6 +165,394 @@ def test_java_channel_crawl_aggregates_bounded_catalog_metrics(tmp_path, monkeyp
 def test_java_channel_catalogs_fail_closed_on_malformed_entries(crawler, body):
     with pytest.raises(ProductionSourceError, match="malformed"):
         crawler(body, "test://catalog")
+
+
+def _zip_member(archive, name, mode, payload=b"#!/bin/sh\n"):
+    info = zipfile.ZipInfo(name)
+    info.create_system = 3
+    info.external_attr = mode << 16
+    archive.writestr(info, payload)
+
+
+def _sdkman_default_zip_hook(extra=""):
+    return ("#!/bin/bash\n"
+            "#Post Hook: default-zip\n"
+            "function __sdkman_post_installation_hook {\n"
+            "    __sdkman_echo_debug \"No Linux 64bit post-install hook found.\"\n"
+            "    __sdkman_echo_debug \"Moving $binary_input to $zip_output\"\n"
+            "    mv -f \"$binary_input\" \"$zip_output\"\n"
+            f"{extra}"
+            "}\n").encode()
+
+
+def test_sdkman_zip_uses_the_normalized_path_directory_and_real_filenames(tmp_path):
+    artifact = tmp_path / "kotlin.zip"
+    with zipfile.ZipFile(artifact, "w") as archive:
+        _zip_member(archive, "kotlin-2.5.0/bin/kotlin", stat.S_IFREG | 0o755)
+        _zip_member(archive, "kotlin-2.5.0/bin/kotlinc", stat.S_IFLNK | 0o777,
+                    b"kotlin")
+        _zip_member(archive, "kotlin-2.5.0/bin/kotlinc-chain", stat.S_IFLNK | 0o777,
+                    b"kotlinc")
+        _zip_member(archive, "kotlin-2.5.0/bin/kotlin.bat", stat.S_IFREG | 0o755)
+        _zip_member(archive, "kotlin-2.5.0/bin/compiler.jar", stat.S_IFREG | 0o755)
+        _zip_member(archive, "kotlin-2.5.0/bin/internal/helper", stat.S_IFREG | 0o755)
+        _zip_member(archive, "kotlin-2.5.0/bin/README", stat.S_IFREG | 0o644)
+        _zip_member(archive, "kotlin-2.5.0/bin/not-runnable", stat.S_IFLNK | 0o777,
+                    b"README")
+        _zip_member(archive, "kotlin-2.5.0/bin/broken", stat.S_IFLNK | 0o777,
+                    b"missing")
+        _zip_member(archive, "kotlin-2.5.0/bin/escape", stat.S_IFLNK | 0o777,
+                    b"../../../outside")
+        _zip_member(archive, "kotlin-2.5.0/bin/safe-relative", stat.S_IFLNK | 0o777,
+                    b"../lib/real")
+        _zip_member(archive, "kotlin-2.5.0/lib/real", stat.S_IFREG | 0o755)
+        _zip_member(archive, "kotlin-2.5.0/README", stat.S_IFREG | 0o644)
+
+    assert _sdkman_archive_commands(artifact, "zip") == [
+        "kotlin", "kotlinc", "kotlinc-chain", "safe-relative"]
+
+
+def test_sdkman_tar_and_root_only_distributions_follow_sdkmans_path_rules(tmp_path):
+    tar_artifact = tmp_path / "clojure.tgz"
+    with tarfile.open(tar_artifact, "w:gz") as archive:
+        command = tarfile.TarInfo("clojure-tools/bin/clj")
+        command.mode = 0o755
+        command.size = 2
+        archive.addfile(command, BytesIO(b"#!"))
+        link = tarfile.TarInfo("clojure-tools/bin/clojure")
+        link.type = tarfile.SYMTYPE
+        link.linkname = "clj"
+        archive.addfile(link)
+        hardlink = tarfile.TarInfo("clojure-tools/bin/clj-hard")
+        hardlink.type = tarfile.LNKTYPE
+        hardlink.linkname = "clojure-tools/bin/clj"
+        archive.addfile(hardlink)
+    assert _sdkman_archive_commands(tar_artifact, "tar") == ["clj", "clj-hard", "clojure"]
+
+    root_artifact = tmp_path / "lein.zip"
+    with zipfile.ZipFile(root_artifact, "w") as archive:
+        _zip_member(archive, "leiningen/lein", stat.S_IFREG | 0o755)
+        _zip_member(archive, "leiningen/README", stat.S_IFREG | 0o644)
+    assert _sdkman_archive_commands(root_artifact, "zip") == ["lein"]
+
+
+def test_sdkman_only_accepts_the_exact_default_zip_template():
+    assert _sdkman_hook_kind(_sdkman_default_zip_hook().decode()) == "zip"
+    assert _sdkman_hook_kind(_sdkman_default_zip_hook(
+        '    mv "$zip_output" "$zip_output.changed"\n').decode()) is None
+    assert _sdkman_hook_kind(_sdkman_default_zip_hook().decode().replace(
+        "No Linux 64bit post-install hook found.", "$(rm -f $zip_output)")) is None
+    assert _sdkman_hook_kind(
+        "#!/bin/bash\n#Post Hook: default-zip\nfunction hook { :; }\n") is None
+
+
+def test_sdkman_accepts_the_exact_linux_java_tarball_template():
+    hook = """#!/bin/bash
+#Post Hook: linux-java-tarball
+function __sdkman_post_installation_hook {
+    __sdkman_echo_debug "A Linux hook was found."
+    __sdkman_validate_binary_input "$binary_input" || return 1
+    local present_dir="$(pwd)"
+    local work_dir="${SDKMAN_DIR}/tmp/out"
+    echo ""
+    echo "Repackaging Java..."
+    mkdir -p "$work_dir"
+    /usr/bin/env tar zxf "$binary_input" -C "$work_dir"
+    cd "$work_dir"
+    /usr/bin/env zip -qyr "$zip_output" .
+    cd "$present_dir"
+    echo "Done repackaging..."
+    rm -f "$binary_input"
+    rm -rf "$work_dir"
+}
+function __sdkman_validate_binary_input {
+    if ! tar tzf "$1" &> /dev/null; then
+        echo "Download has failed"
+        return 1
+    fi
+}
+"""
+    assert _sdkman_hook_kind(hook) == "tar"
+    assert _sdkman_hook_kind(hook.replace(
+        'rm -f "$binary_input"', 'mv "$work_dir" "$work_dir.changed"')) is None
+    assert _sdkman_hook_kind(hook.replace(
+        'echo "Repackaging Java..."', 'echo "$(rm -f $zip_output)"')) is None
+
+
+def test_sdkman_accepts_the_exact_default_tarball_template():
+    hook = """#!/bin/bash
+#Post Hook: default-tarball
+function __sdkman_post_installation_hook {
+    __sdkman_echo_debug "No Linux hook found."
+    __sdkman_check_commands_present || return 1
+    __sdkman_validate_binary_input "$binary_input" || return 1
+    local present_dir="$(pwd)"
+    local work_dir="${SDKMAN_DIR}/tmp/out"
+    echo ""
+    __sdkman_echo_green "Repackaging..."
+    mkdir -p "$work_dir"
+    /usr/bin/env tar zxf "$binary_input" -C "$work_dir"
+    cd "$work_dir"
+    /usr/bin/env zip -qyr "$zip_output" .
+    cd "$present_dir"
+    __sdkman_echo_green "Done repackaging..."
+    rm -f "$binary_input"
+    rm -rf "$work_dir"
+}
+function __sdkman_validate_binary_input {
+    if ! tar tzf "$1" &> /dev/null; then
+        __sdkman_echo_red "Download failed"
+        return 1
+    fi
+}
+function __sdkman_check_commands_present {
+    if ! which tar &> /dev/null || ! which gzip &> /dev/null; then
+        __sdkman_echo_red 'tar and/or gzip not available on this system.'
+        return 1
+    fi
+}
+"""
+    assert _sdkman_hook_kind(hook) == "tar"
+    assert _sdkman_hook_kind(hook.replace(
+        '__sdkman_echo_green "Repackaging..."', 'echo "safe"; mv x y')) is None
+
+
+def test_sdkman_crawl_reuses_stable_rows_and_never_substitutes_candidate_ids(
+        tmp_path, monkeypatch):
+    from global_executables import production
+
+    output = tmp_path / "sdkman.jsonl"
+    cached = {"command": "mvn", "ecosystem": "sdkman", "package": "maven",
+              "version": "3.9.16", "repository": None,
+              "source": "https://broker.sdkman.io/download/maven/3.9.16/linuxx64",
+              "confidence": "filesystem", "source_type": "language_package",
+              "package_system": "sdkman", "language": "jvm",
+              "registry": "sdkman-linuxx64", "distribution_family": "linux",
+              "distribution": "linuxx64", "latest_version": "3.9.16"}
+    output.write_text(json.dumps(cached) + "\n")
+    sdkman_cache_path(output).write_text(json.dumps({
+        "schema": SDKMAN_CACHE_SCHEMA,
+        "parser_revision": SDKMAN_PARSER_REVISION,
+        "platform": "linuxx64",
+        "candidates": {"maven": {
+            "version": "3.9.16",
+            "source": "https://broker.sdkman.io/download/maven/3.9.16/linuxx64",
+            "archive_kind": "zip",
+            "commands": ["mvn"],
+            "artifact_digest": "sha256:cached",
+        }},
+    }))
+
+    def fake_fetch(url, timeout=300):
+        if url.endswith("/candidates/all"):
+            body = b"maven,scalacli"
+        elif "/default/maven" in url:
+            body = b"3.9.16"
+        elif "/default/scalacli" in url:
+            body = b"1.9.1"
+        elif "/validate/" in url:
+            body = b"valid"
+        elif "/hooks/post/" in url:
+            body = _sdkman_default_zip_hook()
+        else:
+            raise AssertionError(url)
+        return body, {"downloaded_bytes": len(body), "source": url}
+
+    downloaded = []
+
+    def fake_fetch_to_path(url, path, timeout=300):
+        downloaded.append(url)
+        with zipfile.ZipFile(path, "w") as archive:
+            _zip_member(archive, "scala-cli/bin/scala-cli", stat.S_IFREG | 0o755)
+        return {"downloaded_bytes": path.stat().st_size, "final_url": url,
+                "artifact_digest": "sha256:fixture"}
+
+    monkeypatch.setattr(production, "fetch", fake_fetch)
+    monkeypatch.setattr(production, "fetch_to_path", fake_fetch_to_path)
+    rows, coverage = _crawl_sdkman(output, timeout=10)
+
+    assert [(row["command"], row["package"]) for row in rows] == [
+        ("mvn", "maven"), ("scala-cli", "scalacli")]
+    assert "maven" not in {row["command"] for row in rows}
+    assert downloaded == [
+        "https://broker.sdkman.io/download/scalacli/1.9.1/linuxx64"]
+    assert coverage["candidates_discovered"] == coverage["candidates_checked"] == 2
+    assert coverage["artifacts_checked"] == coverage["artifacts_reused"] == 1
+    assert coverage["commands"] == 2
+    assert coverage["coverage_kind"] == "exhaustive"
+    assert {json.loads(line)["command"] for line in output.read_text().splitlines()} == {
+        "mvn", "scala-cli"}
+
+
+def test_sdkman_crawl_reports_candidate_specific_hooks_as_partial(tmp_path, monkeypatch):
+    from global_executables import production
+
+    def fake_fetch(url, timeout=300):
+        if url.endswith("/candidates/all"):
+            body = b"custom,nostable"
+        elif "/default/nostable" in url:
+            raise ProductionSourceError("HTTP 400", status_code=400)
+        elif "/default/" in url:
+            body = b"1.0"
+        elif "/validate/" in url:
+            body = b"valid"
+        elif "/hooks/post/" in url:
+            body = b"#!/bin/bash\n#Post Hook: candidate-specific-rewrite\n"
+        else:
+            raise AssertionError(url)
+        return body, {"downloaded_bytes": len(body)}
+
+    monkeypatch.setattr(production, "fetch", fake_fetch)
+    rows, coverage = _crawl_sdkman(tmp_path / "sdkman.jsonl", timeout=10)
+
+    assert rows == []
+    assert coverage["coverage_kind"] == "partial"
+    assert coverage["unsupported_candidates"] == ["custom"]
+    assert coverage["unavailable_candidates"] == ["nostable"]
+
+
+def test_sdkman_crawl_reports_one_artifact_failure_and_continues(tmp_path, monkeypatch):
+    from global_executables import production
+
+    def fake_fetch(url, timeout=300):
+        if url.endswith("/candidates/all"):
+            body = b"broken,working"
+        elif "/default/" in url:
+            body = b"1.0"
+        elif "/validate/" in url:
+            body = b"valid"
+        elif "/hooks/post/" in url:
+            body = _sdkman_default_zip_hook()
+        else:
+            raise AssertionError(url)
+        return body, {"downloaded_bytes": len(body)}
+
+    def fake_fetch_to_path(url, path, timeout=300):
+        if "/broken/" in url:
+            raise ProductionSourceError("total transfer time exceeded")
+        with zipfile.ZipFile(path, "w") as archive:
+            _zip_member(archive, "working/bin/actual", stat.S_IFREG | 0o755)
+        return {"downloaded_bytes": path.stat().st_size, "final_url": url,
+                "artifact_digest": "sha256:fixture"}
+
+    monkeypatch.setattr(production, "fetch", fake_fetch)
+    monkeypatch.setattr(production, "fetch_to_path", fake_fetch_to_path)
+    rows, coverage = _crawl_sdkman(tmp_path / "sdkman.jsonl", timeout=10)
+
+    assert [(row["command"], row["package"]) for row in rows] == [("actual", "working")]
+    assert coverage["failed_candidates"] == ["broken"]
+    assert coverage["artifacts_checked"] == 1
+    assert coverage["coverage_kind"] == "partial"
+
+
+def test_sdkman_cache_reuses_zero_command_results_and_invalidates_parser_revisions(
+        tmp_path, monkeypatch):
+    from global_executables import production
+
+    output = tmp_path / "sdkman.jsonl"
+    downloads = []
+    hook = [_sdkman_default_zip_hook()]
+
+    def fake_fetch(url, timeout=300):
+        if url.endswith("/candidates/all"):
+            body = b"server"
+        elif "/default/" in url:
+            body = b"1.0"
+        elif "/validate/" in url:
+            body = b"valid"
+        elif "/hooks/post/" in url:
+            body = hook[0]
+        else:
+            raise AssertionError(url)
+        return body, {"downloaded_bytes": len(body)}
+
+    def fake_fetch_to_path(url, path, timeout=300):
+        downloads.append(url)
+        with zipfile.ZipFile(path, "w") as archive:
+            _zip_member(archive, "server/README", stat.S_IFREG | 0o644)
+        return {"downloaded_bytes": path.stat().st_size, "final_url": url,
+                "artifact_digest": "sha256:empty"}
+
+    monkeypatch.setattr(production, "fetch", fake_fetch)
+    monkeypatch.setattr(production, "fetch_to_path", fake_fetch_to_path)
+
+    first_rows, first = _crawl_sdkman(output, timeout=10)
+    second_rows, second = _crawl_sdkman(output, timeout=10)
+
+    assert first_rows == second_rows == []
+    assert first["artifacts_checked"] == 1
+    assert second["artifacts_reused"] == 1
+    assert len(downloads) == 1
+
+    hook[0] = b"#!/bin/bash\n#Post Hook: candidate-specific-rewrite\n"
+    changed_rows, changed = _crawl_sdkman(output, timeout=10)
+    assert changed_rows == []
+    assert changed["artifacts_reused"] == 0
+    assert changed["unsupported_candidates"] == ["server"]
+    assert len(downloads) == 1
+    hook[0] = _sdkman_default_zip_hook()
+
+    cache = json.loads(sdkman_cache_path(output).read_text())
+    cache["parser_revision"] = "old-parser"
+    sdkman_cache_path(output).write_text(json.dumps(cache))
+    _, invalidated = _crawl_sdkman(output, timeout=10)
+    assert invalidated["artifacts_checked"] == 1
+    assert len(downloads) == 2
+
+    sdkman_cache_path(output).write_text('{"schema":')
+    _, recovered = _crawl_sdkman(output, timeout=10)
+    assert recovered["artifacts_checked"] == 1
+    assert len(downloads) == 3
+
+    sdkman_cache_path(output).write_text("[]")
+    _, recovered_nonobject = _crawl_sdkman(output, timeout=10)
+    assert recovered_nonobject["artifacts_checked"] == 1
+    assert len(downloads) == 4
+
+
+def test_sdkman_metadata_failure_after_checkpoint_keeps_new_rows_and_reparsed_sidecar(
+        tmp_path, monkeypatch):
+    from global_executables import production
+
+    output = tmp_path / "sdkman.jsonl"
+    output.write_text(json.dumps({
+        "command": "old-name", "ecosystem": "sdkman", "package": "first",
+        "version": "0.9", "source": "test://old",
+    }) + "\n")
+
+    def fake_fetch(url, timeout=300):
+        if url.endswith("/candidates/all"):
+            body = b"first,middle,last"
+        elif "/default/middle" in url:
+            raise ProductionSourceError("temporary metadata outage", status_code=503)
+        elif "/default/" in url:
+            body = b"1.0"
+        elif "/validate/" in url:
+            body = b"valid"
+        elif "/hooks/post/" in url:
+            body = _sdkman_default_zip_hook()
+        else:
+            raise AssertionError(url)
+        return body, {"downloaded_bytes": len(body)}
+
+    def fake_fetch_to_path(url, path, timeout=300):
+        candidate = "first" if "/first/" in url else "last"
+        with zipfile.ZipFile(path, "w") as archive:
+            _zip_member(archive, f"{candidate}/bin/{candidate}-cmd", stat.S_IFREG | 0o755)
+        return {"downloaded_bytes": path.stat().st_size, "final_url": url,
+                "artifact_digest": f"sha256:{candidate}"}
+
+    monkeypatch.setattr(production, "fetch", fake_fetch)
+    monkeypatch.setattr(production, "fetch_to_path", fake_fetch_to_path)
+    rows, coverage = _crawl_sdkman(output, timeout=10)
+
+    assert [(row["command"], row["package"]) for row in rows] == [
+        ("first-cmd", "first"), ("last-cmd", "last")]
+    assert coverage["failed_candidates"] == ["middle"]
+    assert coverage["coverage_kind"] == "partial"
+    sidecar = json.loads(reparsed_path(output).read_text())
+    assert sidecar["packages"] == [["sdkman", "first"], ["sdkman", "last"]]
+    assert "old-name" not in output.read_text()
 
 
 def _repository_tarball(members: dict[str, bytes]) -> bytes:

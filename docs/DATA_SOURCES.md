@@ -71,6 +71,7 @@ or a point could not be confirmed.
 | xmake-repo | codeload.github.com (xmake-io/xmake-repo) | Package recipes (`set_kind("binary")`) | Apache-2.0 | GitHub terms | Only for copied excerpts | OK (excerpt noticed in `NOTICE`) |
 | Coursier Main and Contrib | raw.githubusercontent.com (coursier/apps) | App keys and explicit launcher `name` values | Repository license not stated; factual names only | GitHub terms | No | **Unverified** (repository license not stated) |
 | JBang default catalog | raw.githubusercontent.com (jbangdev/jbang-catalog) | Installable alias names; templates excluded | Repository license not stated; factual names only | GitHub terms | No | **Unverified** (repository license not stated) |
+| SDKMAN candidates | api.sdkman.io, broker.sdkman.io, candidate vendor artifact hosts | Executable and symlink basenames in the stable linuxx64 distribution directory SDKMAN adds to PATH | SDKMAN CLI/API source is Apache-2.0; candidate artifacts retain their own licenses; factual names only | SDKMAN and candidate-host terms; no common artifact policy found | No | **Unverified** (candidate-host terms vary) |
 | Debian | deb.debian.org | `Contents-amd64.gz` file lists | Not stated for index files | No published usage terms found | No | **Unverified** |
 | Ubuntu | archive.ubuntu.com | `Contents-amd64.gz` file list (noble) | Not stated for index files | Canonical IP rights policy (trademarks, redistribution of Ubuntu) | No | **Unverified** |
 | Arch Linux | geo.mirror.pkgbuild.com | `.files` databases (core, extra, multilib) | Not stated for index files | Arch Linux Terms of Service cover interactive services | No | **Unverified** |
@@ -255,7 +256,7 @@ or a point could not be confirmed.
   `LICENSES/Apache-2.0.txt`.
 - Status: OK after this change.
 
-### Coursier and JBang command catalogs
+### Bounded JVM command channels
 
 - Code: `production.py` reads Coursier's Main and Contrib listings from
   `raw.githubusercontent.com/coursier/apps`. The collector uses a descriptor's
@@ -263,18 +264,33 @@ or a point could not be confirmed.
   establish the launcher installed by Coursier. It reads the default JBang
   catalog from `raw.githubusercontent.com/jbangdev/jbang-catalog` and keeps only
   `aliases`, which `jbang app install` exposes as commands. JBang templates do
-  not install a PATH command and are excluded.
+  not install a PATH command and are excluded. For SDKMAN, it enumerates the
+  finite candidate list, resolves each stable version for `linuxx64`, downloads
+  the distribution through the broker, and reads executable files and symlinks
+  from the exact directory SDKMAN adds to PATH. Candidate IDs are never used as
+  command names: for example, Maven installs `mvn`, and Scala CLI installs
+  `scala-cli`.
 - Scope: the Coursier source is limited to the two official bounded listings;
   the JBang source is limited to the bounded default catalog. Custom Coursier
   descriptors, custom JBang catalogs, arbitrary URLs, and JBang `--name`
-  overrides are not enumerated. Maven coordinates inside descriptors identify
-  program content but do not supply an installed filename, so Maven Central is
-  not treated as a command catalog.
+  overrides are not enumerated. SDKMAN covers one stable version and one declared
+  platform. The collector recognizes SDKMAN's standard ZIP, TAR, and Linux Java
+  TAR normalization hooks without executing downloaded shell; candidate-specific
+  hooks remain explicit partial coverage. Verified candidates are checkpointed so
+  retries reuse the same stable artifact observations. Maven coordinates inside
+  descriptors identify program content but do not supply an installed filename,
+  so Maven Central is not treated as a command catalog. Clojars is likewise a
+  library registry rather than a PATH command catalog; Clojure-related commands
+  such as Leiningen's `lein` come from bounded distribution artifacts instead.
 - License and terms: GitHub reported no detected repository license for either
   repository on 2026-12-09. The collector publishes only factual provider and
   command names, not catalog descriptions, scripts, templates, or source code.
-  Acquisition follows GitHub's terms and acceptable-use policy.
-- Status: **Unverified** (repository licenses not stated); factual names only.
+  SDKMAN's own source is Apache-2.0, while candidate artifacts retain their own
+  licenses and arrive from multiple vendor hosts. Acquisition follows GitHub's,
+  SDKMAN's, and each artifact host's applicable terms.
+- Status: Coursier/JBang are **Unverified** because their catalog repository
+  licenses are not stated. SDKMAN candidate-host terms vary and remain
+  **Unverified**; all three publish factual names only.
 
 ### Debian and Ubuntu
 

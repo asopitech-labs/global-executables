@@ -9,15 +9,19 @@ completed that inspection.
 from __future__ import annotations
 
 import gzip
+import hashlib
 import io
 import json
 import os
 import platform
+import re
 import sqlite3
+import stat
 import tarfile
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -87,6 +91,10 @@ SOURCE_INDEXES = {
         "https://raw.githubusercontent.com/coursier/apps/main/listings/apps-contrib.json",
     ],
     "jbang": ["https://raw.githubusercontent.com/jbangdev/jbang-catalog/main/jbang-catalog.json"],
+    # SDKMAN's candidate list is finite, but candidate IDs are install selectors rather
+    # than command names.  The adapter resolves each stable linuxx64 distribution and
+    # reads the directory that SDKMAN actually adds to PATH.
+    "sdkman": ["https://api.sdkman.io/2/candidates/all"],
     "npm": ["https://replicate.npmjs.com/_all_docs"],
     "pypi": ["https://pypi.org/simple/"],
     "crates": ["https://index.crates.io/config.json"],
@@ -94,7 +102,7 @@ SOURCE_INDEXES = {
 SOURCE_URLS = {source: urls[0] for source, urls in SOURCE_INDEXES.items()}
 FILE_INDEX_SOURCES = {"debian", "ubuntu", "arch", "msys2"}
 COLLECTED_SOURCES = FILE_INDEX_SOURCES | {"homebrew", "scoop", "winget", "windows", "macos", "shell",
-                                          "vcpkg", "xmake", "coursier", "jbang"}
+                                          "vcpkg", "xmake", "coursier", "jbang", "sdkman"}
 # A source whose upstream declares commands for only part of its population can never
 # report the absence of a name, however completely its own index was read.
 PARTIAL_DECLARATION_SOURCES = {"winget", "vcpkg", "xmake"}
@@ -102,6 +110,12 @@ PARTIAL_DECLARATION_SOURCES = {"winget", "vcpkg", "xmake"}
 REPARSED_PACKAGES = "_reparsed_packages"
 PREBUILT_COMMANDS = "_prebuilt_commands"
 GRAALVM_NATIVE_IMAGE_COMMANDS = "_graalvm_native_image_commands"
+SDKMAN_API = "https://api.sdkman.io/2"
+SDKMAN_BROKER = "https://broker.sdkman.io"
+SDKMAN_PLATFORM = "linuxx64"
+SDKMAN_NON_COMMAND_SUFFIXES = (".bat", ".cmd", ".exe", ".ps1", ".jar", ".war")
+SDKMAN_CACHE_SCHEMA = 1
+SDKMAN_PARSER_REVISION = "normalized-path-v2"
 
 
 def reparsed_path(output: Path) -> Path:
@@ -112,6 +126,11 @@ def reparsed_path(output: Path) -> Path:
     re-added every row the collector had just replaced (#58).
     """
     return output.with_name(f"{output.stem}.reparsed.json")
+
+
+def sdkman_cache_path(output: Path) -> Path:
+    """Durable SDKMAN artifact-inspection results, including zero-command archives."""
+    return output.with_name(f"{output.stem}.cache.json")
 PACMAN_IDENTITY = {"arch": ("arch", "archlinux"), "msys2": ("windows", "msys2")}
 # There is no privileged observation of a base command set: every run samples one
 # installed system.  Those samples accumulate rather than replace each other, so a
@@ -147,6 +166,10 @@ def _merge_observations(rows: list[dict[str, Any]], output: Path,
 class ProductionSourceError(RuntimeError):
     """A source could not be collected to its declared completeness."""
 
+    def __init__(self, message: str, *, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
+
 
 def fetch(url: str, timeout: int = 300) -> tuple[bytes, dict[str, Any]]:
     started = time.monotonic()
@@ -161,8 +184,44 @@ def fetch(url: str, timeout: int = 300) -> tuple[bytes, dict[str, Any]]:
                 "downloaded_bytes": len(body),
                 "duration_seconds": round(time.monotonic() - started, 3),
             }
+    except urllib.error.HTTPError as error:
+        raise ProductionSourceError(
+            f"download failed: {error}", status_code=error.code) from error
     except (urllib.error.URLError, TimeoutError) as error:
         raise ProductionSourceError(f"download failed: {error}") from error
+
+
+def _stable_url(url: str) -> str:
+    """Drop transient signed-query credentials from a report URL."""
+    parts = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+
+
+def fetch_to_path(url: str, output: Path, timeout: int = 300) -> dict[str, Any]:
+    """Stream a potentially large artifact to disk and report its immutable digest."""
+    started = time.monotonic()
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    digest = hashlib.sha256()
+    downloaded = 0
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response, output.open("wb") as target:
+            while chunk := response.read(1024 * 1024):
+                target.write(chunk)
+                digest.update(chunk)
+                downloaded += len(chunk)
+                if time.monotonic() - started > timeout:
+                    raise TimeoutError(f"total transfer time exceeded {timeout} seconds")
+            return {
+                "url": url,
+                "final_url": _stable_url(response.url),
+                "status_code": response.status,
+                "downloaded_bytes": downloaded,
+                "duration_seconds": round(time.monotonic() - started, 3),
+                "artifact_digest": f"sha256:{digest.hexdigest()}",
+            }
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        output.unlink(missing_ok=True)
+        raise ProductionSourceError(f"artifact download failed: {url}: {error}") from error
 
 
 def _arch_text(body: bytes) -> str:
@@ -493,6 +552,444 @@ def _crawl_jbang(body: bytes, source_url: str) -> tuple[list[dict[str, Any]], di
     }
 
 
+def _sdkman_candidate_ids(body: bytes, source_url: str) -> list[str]:
+    try:
+        text = body.decode("utf-8").strip()
+    except UnicodeDecodeError as error:
+        raise ProductionSourceError(f"sdkman candidate list is not UTF-8: {source_url}") from error
+    candidates = text.split(",") if text else []
+    if (not candidates or len(candidates) != len(set(candidates))
+            or any(not re.fullmatch(r"[a-z0-9][a-z0-9-]*", candidate) for candidate in candidates)):
+        raise ProductionSourceError(f"sdkman candidate list is empty, duplicated, or malformed: {source_url}")
+    return sorted(candidates)
+
+
+def _sdkman_hook_kind(hook: str) -> str | None:
+    """Recognize exact safe SDKMAN templates without executing remote shell.
+
+    A marker alone is not evidence: a candidate-specific hook can carry the marker
+    and then rename or delete launchers.  We therefore accept only the operation
+    sequence of SDKMAN's generated default ZIP or Linux Java tarball templates.
+    """
+    hook = hook.replace("\r\n", "\n").strip()
+    if "`" in hook:
+        return None
+
+    def display_line(line: str) -> bool:
+        return re.fullmatch(
+            r'(?:echo|__sdkman_echo_(?:debug|green|red|no_colour)) '
+            r'(?:"[^"$`\\\n]*"|\'[^\'$`\\\n]*\')', line) is not None
+
+    if re.fullmatch(
+            r'#!/bin/bash\n#Post Hook: default-zip\n'
+            r'function __sdkman_post_installation_hook \{\n'
+            r'\s+__sdkman_echo_debug "[^"`\n]*"\n'
+            r'\s+__sdkman_echo_debug "[^"`\n]*"\n'
+            r'\s+mv -f "\$binary_input" "\$zip_output"\n\}', hook):
+        expansions = set(re.findall(
+            r'\$(?:\{[^}\n]+\}|[A-Za-z_][A-Za-z0-9_]*|[0-9]+|\([^\n)]*\))', hook))
+        return "zip" if expansions <= {"$binary_input", "$zip_output"} else None
+    if ("#Post Hook: default-tarball" in hook
+            or "#Post Hook: linux-java-tarball" in hook):
+        lines = [line.strip() for line in hook.splitlines() if line.strip()]
+        display_lines = [line for line in lines if line.startswith(("echo ", "__sdkman_echo_"))]
+        if any(not display_line(line) for line in display_lines):
+            return None
+        operations = [line for line in lines if line not in display_lines]
+        expansions = set(re.findall(
+            r'\$(?:\{[^}\n]+\}|[A-Za-z_][A-Za-z0-9_]*|[0-9]+|\([^\n)]*\))', hook))
+        allowed_expansions = {"$binary_input", "$zip_output", "${SDKMAN_DIR}", "$work_dir",
+                              "$present_dir", "$1", "$(pwd)"}
+        if not expansions <= allowed_expansions:
+            return None
+        java_operations = [
+                "#!/bin/bash",
+                "#Post Hook: linux-java-tarball",
+                "function __sdkman_post_installation_hook {",
+                '__sdkman_validate_binary_input "$binary_input" || return 1',
+                'local present_dir="$(pwd)"',
+                'local work_dir="${SDKMAN_DIR}/tmp/out"',
+                'mkdir -p "$work_dir"',
+                '/usr/bin/env tar zxf "$binary_input" -C "$work_dir"',
+                'cd "$work_dir"',
+                '/usr/bin/env zip -qyr "$zip_output" .',
+                'cd "$present_dir"',
+                'rm -f "$binary_input"',
+                'rm -rf "$work_dir"',
+                "}",
+                "function __sdkman_validate_binary_input {",
+                'if ! tar tzf "$1" &> /dev/null; then',
+                "return 1",
+                "fi",
+                "}",
+        ]
+        tar_operations = [
+                "#!/bin/bash",
+                "#Post Hook: default-tarball",
+                "function __sdkman_post_installation_hook {",
+                "__sdkman_check_commands_present || return 1",
+                '__sdkman_validate_binary_input "$binary_input" || return 1',
+                'local present_dir="$(pwd)"',
+                'local work_dir="${SDKMAN_DIR}/tmp/out"',
+                'mkdir -p "$work_dir"',
+                '/usr/bin/env tar zxf "$binary_input" -C "$work_dir"',
+                'cd "$work_dir"',
+                '/usr/bin/env zip -qyr "$zip_output" .',
+                'cd "$present_dir"',
+                'rm -f "$binary_input"',
+                'rm -rf "$work_dir"',
+                "}",
+                "function __sdkman_validate_binary_input {",
+                'if ! tar tzf "$1" &> /dev/null; then',
+                "return 1",
+                "fi",
+                "}",
+                "function __sdkman_check_commands_present {",
+                "if ! which tar &> /dev/null || ! which gzip &> /dev/null; then",
+                "return 1",
+                "fi",
+                "}",
+        ]
+        if operations in (java_operations, tar_operations):
+            return "tar"
+    return None
+
+
+def _safe_archive_parts(name: str) -> tuple[str, ...] | None:
+    normalized = name.replace("\\", "/")
+    parts = tuple(part for part in normalized.split("/") if part not in {"", "."})
+    if not parts or normalized.startswith("/") or ".." in parts:
+        return None
+    return parts
+
+
+def _sdkman_archive_entries(
+        artifact: Path, kind: str) -> list[tuple[tuple[str, ...], int, str | None, bool]]:
+    """Return safe entries as ``(path, mode, link_target, target_is_relative)``."""
+    entries: list[tuple[tuple[str, ...], int, str | None, bool]] = []
+    try:
+        if kind == "zip":
+            with zipfile.ZipFile(artifact) as archive:
+                for member in archive.infolist():
+                    if member.is_dir():
+                        continue
+                    parts = _safe_archive_parts(member.filename)
+                    if parts is None:
+                        continue
+                    mode = member.external_attr >> 16
+                    target = None
+                    if stat.S_ISLNK(mode):
+                        payload = archive.open(member).read(4097)
+                        if len(payload) <= 4096:
+                            try:
+                                target = payload.decode("utf-8")
+                            except UnicodeDecodeError:
+                                pass
+                    entries.append((parts, mode, target, True))
+        elif kind == "tar":
+            with tarfile.open(artifact, mode="r:*") as archive:
+                for member in archive:
+                    if not (member.isfile() or member.issym() or member.islnk()):
+                        continue
+                    parts = _safe_archive_parts(member.name)
+                    if parts is None:
+                        continue
+                    target = member.linkname if member.issym() or member.islnk() else None
+                    entries.append((parts, member.mode, target, member.issym()))
+        else:
+            raise ProductionSourceError(f"unsupported SDKMAN archive kind: {kind}")
+    except (OSError, tarfile.TarError, zipfile.BadZipFile) as error:
+        raise ProductionSourceError(f"invalid SDKMAN {kind} artifact: {artifact}: {error}") from error
+    return entries
+
+
+def _sdkman_link_is_executable(
+        path: tuple[str, ...], entries: dict[tuple[str, ...], tuple[int, str | None, bool]]) -> bool:
+    """Resolve an in-archive link and require an executable regular target."""
+    visited: set[tuple[str, ...]] = set()
+    current = path
+    while current not in visited:
+        visited.add(current)
+        entry = entries.get(current)
+        if entry is None:
+            return False
+        mode, target, relative = entry
+        if target is None:
+            return bool(mode & 0o111)
+        normalized = target.replace("\\", "/")
+        if normalized.startswith("/"):
+            return False
+        raw_parts = tuple(part for part in normalized.split("/") if part not in {"", "."})
+        parts = (*current[:-1], *raw_parts) if relative else raw_parts
+        collapsed: list[str] = []
+        for part in parts:
+            if part == "..":
+                if not collapsed:
+                    return False
+                collapsed.pop()
+            elif part != ".":
+                collapsed.append(part)
+        current = tuple(collapsed)
+    return False
+
+
+def _sdkman_archive_commands(artifact: Path, kind: str) -> list[str]:
+    """Read the filenames SDKMAN's normalized candidate directory adds to PATH.
+
+    SDKMAN unpacks into a temporary directory and moves its sole top-level directory
+    to the candidate version path.  It then adds ``current/bin`` when present, or the
+    candidate root otherwise.  Only direct executable files and symlinks in that exact
+    directory are command evidence.
+    """
+    entries = _sdkman_archive_entries(artifact, kind)
+    entry_map = {parts: (mode, target, relative)
+                 for parts, mode, target, relative in entries}
+    top_levels = {parts[0] for parts, _, _, _ in entries}
+    strip_root = len(top_levels) == 1 and any(len(parts) > 1 for parts, _, _, _ in entries)
+    visible = [(parts[1:] if strip_root else parts, parts, mode, target)
+               for parts, mode, target, _ in entries if not strip_root or len(parts) > 1]
+    has_bin = any(parts and parts[0] == "bin" for parts, _, _, _ in visible)
+    commands = set()
+    for parts, original, mode, target in visible:
+        in_path = (len(parts) == 2 and parts[0] == "bin") if has_bin else len(parts) == 1
+        if not in_path or not (mode & 0o111 if target is None
+                               else _sdkman_link_is_executable(original, entry_map)):
+            continue
+        command = parts[-1]
+        if command.lower().endswith(SDKMAN_NON_COMMAND_SUFFIXES) or not valid_command(command):
+            continue
+        commands.add(command)
+    return sorted(commands)
+
+
+def _sdkman_text(body: bytes, label: str) -> str:
+    try:
+        value = body.decode("utf-8").strip()
+    except UnicodeDecodeError as error:
+        raise ProductionSourceError(f"SDKMAN {label} is not UTF-8") from error
+    if not value:
+        raise ProductionSourceError(f"SDKMAN {label} is empty")
+    return value
+
+
+def _read_sdkman_cache(output: Path) -> dict[str, dict[str, Any]]:
+    path = sdkman_cache_path(output)
+    if not path.is_file():
+        return {}
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        # The rows remain the evidence source.  An interrupted cache checkpoint is
+        # disposable acceleration state and must recover by re-inspecting artifacts.
+        return {}
+    if (not isinstance(value, dict)
+            or value.get("schema") != SDKMAN_CACHE_SCHEMA
+            or value.get("parser_revision") != SDKMAN_PARSER_REVISION
+            or not isinstance(value.get("candidates"), dict)):
+        return {}
+    return value["candidates"]
+
+
+def _write_sdkman_cache(output: Path, candidates: dict[str, dict[str, Any]]) -> None:
+    path = sdkman_cache_path(output)
+    payload = json.dumps({
+        "schema": SDKMAN_CACHE_SCHEMA,
+        "parser_revision": SDKMAN_PARSER_REVISION,
+        "platform": SDKMAN_PLATFORM,
+        "candidates": candidates,
+    }, ensure_ascii=False, sort_keys=True) + "\n"
+    temporary: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+                mode="w", encoding="utf-8", dir=path.parent,
+                prefix=f".{path.name}.", delete=False) as handle:
+            handle.write(payload)
+            handle.flush()
+            os.fsync(handle.fileno())
+            temporary = Path(handle.name)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def _crawl_sdkman(output: Path, timeout: int = 300) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Inspect each stable SDKMAN linuxx64 distribution without running remote hooks."""
+    catalog_url = SOURCE_INDEXES["sdkman"][0]
+    catalog_body, catalog_transfer = fetch(catalog_url, timeout)
+    candidates = _sdkman_candidate_ids(catalog_body, catalog_url)
+    cache = _read_sdkman_cache(output)
+    rows: list[dict[str, Any]] = []
+    indexes: list[dict[str, Any]] = []
+    unsupported: list[str] = []
+    unavailable: list[str] = []
+    failed: list[str] = []
+    downloaded = catalog_transfer.get("downloaded_bytes", 0)
+    duration = catalog_transfer.get("duration_seconds", 0)
+    artifacts_checked = 0
+    artifacts_reused = 0
+    reparsed: set[tuple[str, str]] = set()
+
+    def checkpoint() -> None:
+        # A first full pass is large.  Persist each verified candidate immediately so
+        # a timeout or cancelled workflow resumes from evidence already acquired.
+        merged = _merge_observations(rows, output, reparsed)
+        write_jsonl(sorted(merged, key=lambda row: (
+            row["command"], row["package"], row["source"])), output)
+        reparsed_path(output).write_text(
+            json.dumps({"packages": sorted([list(pair) for pair in reparsed])},
+                       ensure_ascii=False) + "\n", encoding="utf-8")
+        _write_sdkman_cache(output, cache)
+
+    def metadata_failure(candidate: str, stage: str, source: str,
+                         error: ProductionSourceError, version: str | None = None) -> None:
+        failed.append(candidate)
+        entry = {"candidate": candidate, "status": "metadata-failed", "stage": stage,
+                 "source": source, "error": str(error)}
+        if version is not None:
+            entry["version"] = version
+        indexes.append(entry)
+
+    for candidate in candidates:
+        default_url = f"{SDKMAN_API}/candidates/default/{candidate}"
+        try:
+            version_body, default_transfer = fetch(default_url, timeout)
+        except ProductionSourceError as error:
+            # SDKMAN keeps announced "Coming Soon" candidates in the finite catalog;
+            # its default endpoint answers 400 until a stable version exists.
+            if error.status_code == 400:
+                unavailable.append(candidate)
+                indexes.append({"candidate": candidate, "status": "no-stable-default",
+                                "source": default_url})
+            else:
+                metadata_failure(candidate, "default", default_url, error)
+            continue
+        try:
+            version = _sdkman_text(version_body, f"default version for {candidate}")
+        except ProductionSourceError as error:
+            metadata_failure(candidate, "default", default_url, error)
+            continue
+        downloaded += default_transfer.get("downloaded_bytes", 0)
+        duration += default_transfer.get("duration_seconds", 0)
+
+        validate_url = f"{SDKMAN_API}/candidates/validate/{candidate}/{version}/{SDKMAN_PLATFORM}"
+        try:
+            validation_body, validation_transfer = fetch(validate_url, timeout)
+            validation = _sdkman_text(validation_body, f"validation for {candidate} {version}")
+        except ProductionSourceError as error:
+            metadata_failure(candidate, "validate", validate_url, error, version)
+            continue
+        downloaded += validation_transfer.get("downloaded_bytes", 0)
+        duration += validation_transfer.get("duration_seconds", 0)
+        if validation == "invalid":
+            unavailable.append(candidate)
+            indexes.append({"candidate": candidate, "version": version, "status": "unavailable"})
+            continue
+        if validation != "valid":
+            metadata_failure(candidate, "validate", validate_url, ProductionSourceError(
+                f"SDKMAN validation for {candidate} {version} returned {validation!r}"), version)
+            continue
+
+        source = f"{SDKMAN_BROKER}/download/{candidate}/{version}/{SDKMAN_PLATFORM}"
+        hook_url = f"{SDKMAN_API}/hooks/post/{candidate}/{version}/{SDKMAN_PLATFORM}"
+        try:
+            hook_body, hook_transfer = fetch(hook_url, timeout)
+            hook = _sdkman_text(hook_body, f"post-install hook for {candidate} {version}")
+        except ProductionSourceError as error:
+            metadata_failure(candidate, "hook", hook_url, error, version)
+            continue
+        kind = _sdkman_hook_kind(hook)
+        downloaded += hook_transfer.get("downloaded_bytes", 0)
+        duration += hook_transfer.get("duration_seconds", 0)
+        if kind is None:
+            unsupported.append(candidate)
+            indexes.append({"candidate": candidate, "version": version,
+                            "status": "unsupported-hook", "source": hook_url})
+            continue
+
+        cached = cache.get(candidate)
+        if (isinstance(cached, dict) and cached.get("version") == version
+                and cached.get("source") == source and cached.get("archive_kind") == kind
+                and isinstance(cached.get("commands"), list)
+                and all(isinstance(command, str) and valid_command(command)
+                        for command in cached["commands"])):
+            commands = cached["commands"]
+            rows.extend(record(
+                command, "sdkman", candidate, version, source=source, confidence="filesystem",
+                source_type="language_package", package_system="sdkman", language="jvm",
+                registry=f"sdkman-{SDKMAN_PLATFORM}", distribution_family="linux",
+                distribution=SDKMAN_PLATFORM, latest_version=version)
+                        for command in commands)
+            reparsed.add(("sdkman", candidate))
+            artifacts_reused += 1
+            indexes.append({"candidate": candidate, "version": version, "status": "reused",
+                            "archive_kind": kind, "commands": len(commands), "source": source,
+                            "artifact_digest": cached.get("artifact_digest")})
+            checkpoint()
+            continue
+
+        with tempfile.TemporaryDirectory(prefix="global-executables-sdkman-") as directory:
+            artifact = Path(directory) / "artifact"
+            try:
+                transfer = fetch_to_path(source, artifact, timeout)
+                commands = _sdkman_archive_commands(artifact, kind)
+            except ProductionSourceError as error:
+                failed.append(candidate)
+                indexes.append({"candidate": candidate, "version": version,
+                                "status": "artifact-failed", "source": source,
+                                "error": str(error)})
+                continue
+        downloaded += transfer.get("downloaded_bytes", 0)
+        duration += transfer.get("duration_seconds", 0)
+        artifacts_checked += 1
+        reparsed.add(("sdkman", candidate))
+        cache[candidate] = {
+            "version": version,
+            "source": source,
+            "archive_kind": kind,
+            "commands": commands,
+            "artifact_url": transfer.get("final_url"),
+            "artifact_digest": transfer.get("artifact_digest"),
+        }
+        indexes.append({
+            "candidate": candidate, "version": version, "status": "inspected",
+            "archive_kind": kind, "commands": len(commands), "source": source,
+            "artifact_url": transfer.get("final_url"),
+            "artifact_digest": transfer.get("artifact_digest"),
+            "downloaded_bytes": transfer.get("downloaded_bytes", 0),
+        })
+        rows.extend(record(
+            command, "sdkman", candidate, version, source=source, confidence="filesystem",
+            source_type="language_package", package_system="sdkman", language="jvm",
+            registry=f"sdkman-{SDKMAN_PLATFORM}", distribution_family="linux",
+            distribution=SDKMAN_PLATFORM, latest_version=version)
+                    for command in commands)
+        checkpoint()
+
+    # Rewrite even an empty cache so a truncated prior checkpoint cannot poison every
+    # later run when all candidates are temporarily unavailable or unsupported.
+    _write_sdkman_cache(output, cache)
+    return sorted(rows, key=lambda row: (row["command"], row["package"], row["source"])), {
+        "status": "success",
+        "coverage_kind": "partial" if unsupported or failed else "exhaustive",
+        "records": len(rows),
+        "commands": len({row["command"] for row in rows}),
+        "candidates_discovered": len(candidates),
+        "candidates_checked": len(candidates),
+        "artifacts_checked": artifacts_checked,
+        "artifacts_reused": artifacts_reused,
+        "unsupported_candidates": unsupported,
+        "unavailable_candidates": unavailable,
+        "failed_candidates": failed,
+        "platform": SDKMAN_PLATFORM,
+        "source": catalog_url,
+        "indexes": indexes,
+        "downloaded_bytes": downloaded,
+        "duration_seconds": round(duration, 3),
+        REPARSED_PACKAGES: reparsed,
+    }
+
+
 def _tarball_members(body: bytes, keep: Callable[[str], bool]) -> dict[str, str]:
     """Read the text members a recipe repository snapshot carries, by relative path."""
     members: dict[str, str] = {}
@@ -599,12 +1096,17 @@ def crawl_source(source: str, output: Path, timeout: int = 300) -> dict[str, Any
     observed_commands: set[str] = set()
     prebuilt_commands: set[str] = set()
     graalvm_native_image_commands: set[str] = set()
+    sdkman_coverage: dict[str, Any] | None = None
     catalog_items = 0
     templates_excluded = 0
     downloaded = 0
     coverage_kind = "exhaustive"
     for source_url in SOURCE_INDEXES[source]:
-        if source == "shell":
+        if source == "sdkman":
+            index_rows, index_coverage = _crawl_sdkman(output, timeout)
+            sdkman_coverage = index_coverage
+            transfer = {"downloaded_bytes": index_coverage["downloaded_bytes"]}
+        elif source == "shell":
             try:
                 index_rows, index_coverage = _shell_builtin_rows(source_url)
             except ProductionSourceError as error:
@@ -656,6 +1158,11 @@ def crawl_source(source: str, output: Path, timeout: int = 300) -> dict[str, Any
     elif source == "jbang":
         result.update({"aliases": catalog_items, "commands": len(observed_commands),
                        "templates_excluded": templates_excluded})
+    elif source == "sdkman" and sdkman_coverage is not None:
+        result.update({key: sdkman_coverage[key] for key in (
+            "commands", "candidates_discovered", "candidates_checked", "artifacts_checked",
+            "artifacts_reused", "unsupported_candidates", "unavailable_candidates",
+            "failed_candidates", "platform")})
     return result
 
 
@@ -672,6 +1179,8 @@ def crawl_sources(sources: list[str], output_dir: Path, report_path: Path, timeo
         output = output_dir / f"{source}.jsonl"
         try:
             report["sources"][source] = crawl_source(source, output, timeout)
+            if report["sources"][source].get("coverage_kind") != "exhaustive":
+                report["coverage_kind"] = "partial"
         except ProductionSourceError as error:
             try:
                 stored = read_jsonl(output) if output.is_file() else []

@@ -454,11 +454,19 @@ PY
     local rows="data/production/intermediate/${source}.jsonl"
     local observed="${ROOT_DIR}/${rows}"
     local target="${worktree}/${rows}"
+    local cache="data/production/intermediate/${source}.cache.json"
     if [ -f "${observed}" ]; then
       # Moving package indexes are evidence over time: merge by provider identity so
       # a newly observed version wins without deleting a command that disappeared.
       # Packages a recipe snapshot just re-parsed are replaced, not merged.
       python3 "${ROOT_DIR}/tools/merge_observations.py" --observed "${observed}" --target "${target}"
+    fi
+    # Artifact-backed snapshot collectors may persist parser-versioned inspection
+    # results, including successful zero-row packages.  The cache is not command
+    # evidence, but publishing it avoids downloading the same large archive daily.
+    if [ -f "${ROOT_DIR}/${cache}" ]; then
+      mkdir -p "$(dirname "${worktree}/${cache}")"
+      cp "${ROOT_DIR}/${cache}" "${worktree}/${cache}"
     fi
   done
   # A snapshot collector advances no cursor, so it has nothing to merge into the

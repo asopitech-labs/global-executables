@@ -180,6 +180,13 @@ def test_java_channel_coverage_declares_its_bounded_catalogs():
     assert "Templates" in coverage["jbang"]["scope"]
     assert coverage["coursier"]["coverage_kind"] == "exhaustive"
     assert coverage["jbang"]["coverage_kind"] == "exhaustive"
+    assert coverage["sdkman"]["catalog_packages"] == 80
+    assert coverage["sdkman"]["catalog_checked"] == 80
+    assert coverage["sdkman"]["catalog_resolved"] == 72
+    assert coverage["sdkman"]["catalog_records"] == 186
+    assert coverage["sdkman"]["catalog_commands"] == 184
+    assert coverage["sdkman"]["coverage_kind"] == "partial"
+    assert "linuxx64" in coverage["sdkman"]["scope"]
 
 
 def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
