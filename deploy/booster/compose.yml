@@ -5,6 +5,7 @@
 #   install -m 600 /dev/null github_token     # then write a token with push access to artifact-data
 #   docker compose up -d --build                    # PyPI only
 #   docker compose --profile go up -d --build go    # reviewed Go deployment
+#   docker compose --profile packagist up -d --build packagist
 #
 # booster.env and github_token stay on the host and are ignored by git and by the image build.
 name: ge-booster
@@ -52,9 +53,33 @@ services:
       options:
         max-size: 20m
         max-file: "3"
+  packagist:
+    profiles: ["packagist"]
+    build:
+      context: ../..
+      dockerfile: Dockerfile.booster
+    image: global-executables-booster:local
+    container_name: ge-booster-packagist
+    env_file: booster.env
+    environment:
+      BOOSTER_SOURCE: packagist
+      WORKERS: "${PACKAGIST_WORKERS:-20}"
+      MAX_BYTES_PER_SECOND: "${PACKAGIST_MAX_BYTES_PER_SECOND:-5000000}"
+    restart: unless-stopped
+    stop_grace_period: 20m
+    volumes:
+      - booster-packagist-data:/data
+    secrets:
+      - github_token
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "3"
 secrets:
   github_token:
     file: ./github_token
 volumes:
   booster-data:
   booster-go-data:
+  booster-packagist-data:

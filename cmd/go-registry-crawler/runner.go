@@ -507,12 +507,20 @@ func buildAdapter(config crawlConfig) (crawlAdapter, error) {
 
 func registryClientConfig(config crawlConfig) registryinspect.Config {
 	initialHostConcurrency := config.Workers
+	maxHostConcurrency := config.Workers
 	if config.Source == "npm" {
 		initialHostConcurrency = min(8, config.Workers)
 	}
+	if config.Source == "packagist" {
+		// The inspector reads only Packagist's static /p2 files, whose published
+		// concurrency ceiling is 20. Keep the gate safe even when a caller passes
+		// a larger explicit --workers value; the API feed has its own serial client.
+		initialHostConcurrency = min(20, config.Workers)
+		maxHostConcurrency = min(20, config.Workers)
+	}
 	registryConfig := registryinspect.Config{
 		BaseURL: config.RegistryURL, RequestTimeout: config.RequestTimeout, PackageTimeout: config.ModuleTimeout,
-		InitialHostConcurrency: initialHostConcurrency, MaxHostConcurrency: config.Workers,
+		InitialHostConcurrency: initialHostConcurrency, MaxHostConcurrency: maxHostConcurrency,
 		UserAgent: config.UserAgent, MaxBytesPerSecond: config.MaxBytesPerSecond,
 	}
 	if config.Source == "npm" {

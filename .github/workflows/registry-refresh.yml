@@ -34,6 +34,7 @@ jobs:
     timeout-minutes: 360
     env:
       REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}
+      GE_USER_AGENT: global-executables-registry-crawl/2.0 (+https://github.com/${{ github.repository }}; mailto=${{ vars.REGISTRY_CONTACT }})
     strategy:
       fail-fast: false
       max-parallel: 5
@@ -53,13 +54,18 @@ jobs:
         env:
           SOURCE: ${{ matrix.source }}
         run: |
-          BASE="/tmp/ci-refresh-${SOURCE}" SOURCES="${SOURCE}" DELTA_SOURCES='pypi go' OBSERVATION_SOURCES=' ' \
+          BASE="/tmp/ci-refresh-${SOURCE}" SOURCES="${SOURCE}" DELTA_SOURCES='pypi go packagist' OBSERVATION_SOURCES=' ' \
             bash tools/crawl_parallel.sh seed
           state="/tmp/ci-refresh-${SOURCE}/data/production/registry-state"
           if [ "${SOURCE}" = pypi ]; then
             python3 tools/pypi_catalog.py \
               --catalog "/tmp/ci-refresh-${SOURCE}/data/production/pypi-projects.txt" \
               --companion "/tmp/ci-refresh-${SOURCE}/data/production/pypi-projects.txt.gz" \
+              --state "${state}"
+          elif [ "${SOURCE}" = packagist ]; then
+            python3 tools/packagist_catalog.py \
+              --catalog "/tmp/ci-refresh-${SOURCE}/data/production/packagist-packages.txt" \
+              --companion "/tmp/ci-refresh-${SOURCE}/data/production/packagist-packages.txt.gz" \
               --state "${state}"
           fi
           go_lease=""
@@ -83,6 +89,13 @@ jobs:
             echo "crawl_eligible=true" >> "$GITHUB_OUTPUT"
             echo "publish_eligible=true" >> "$GITHUB_OUTPUT"
             echo "PyPI catalog work is always eligible; lease exclusions decide rotation ownership."
+          elif [ "${SOURCE}" = packagist ]; then
+            # Packagist's append-only local catalogue may grow after the completion
+            # cursor. CI keeps the changes feed; lease exclusions leave static-file
+            # rotation buckets to an optional local completion booster.
+            echo "crawl_eligible=true" >> "$GITHUB_OUTPUT"
+            echo "publish_eligible=true" >> "$GITHUB_OUTPUT"
+            echo "Packagist catalog work is always eligible; lease exclusions decide rotation ownership."
           elif [ "${SOURCE}" = go ]; then
             # The Go walk was left to a local container that stopped on 2026-10-22,
             # 1,816 modules short of the catalog; nothing advanced it for five weeks.
@@ -250,6 +263,7 @@ jobs:
           fi
           docker run --rm --init -v "/tmp/ci-refresh-${SOURCE}:/state" \
             -v "${PWD}/data/production/cache:/cache" \
+            -e GE_USER_AGENT \
             global-executables-go-crawler:ci crawl --source "${SOURCE}" \
             --cache "/cache/${SOURCE}.cache.gz" \
             ${EXCLUDE:+--rotation-exclude "${EXCLUDE}"} \
@@ -301,7 +315,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          publish_output="$(BASE=/tmp/ci-refresh SOURCES="${SOURCE}" DELTA_SOURCES='pypi go' OBSERVATION_SOURCES=' ' \
+          publish_output="$(BASE=/tmp/ci-refresh SOURCES="${SOURCE}" DELTA_SOURCES='pypi go packagist' OBSERVATION_SOURCES=' ' \
             PUBLISH_MAX_ATTEMPTS=3 bash tools/crawl_parallel.sh publish)"
           printf '%s\n' "${publish_output}"
           if printf '%s\n' "${publish_output}" | grep -qx 'observations changed'; then

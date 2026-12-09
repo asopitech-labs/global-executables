@@ -617,6 +617,26 @@ def test_local_booster_distinguishes_conflict_from_publish_failure(tmp_path, lea
         assert "the lease was refused" not in result.stderr
 
 
+def test_packagist_booster_formats_an_email_contact_as_mailto(tmp_path):
+    origin = Origin(tmp_path)
+    fake = origin.work / "tools/booster.py"
+    fake.write_text(
+        "import os, sys\n"
+        "print(os.environ.get('GE_USER_AGENT', ''))\n"
+        "sys.exit(4)\n"
+    )
+    result = subprocess.run(
+        ["bash", "tools/local_booster.sh", "packagist", "run"],
+        cwd=origin.work,
+        env={**os.environ, "CONTACT": "me@example.org", "BASE": str(tmp_path / "local")},
+        capture_output=True,
+        text=True,
+    )
+
+    assert result.returncode == 4
+    assert "mailto=me@example.org" in result.stdout
+
+
 def test_registry_refresh_leaves_a_live_boosters_buckets_to_it():
     import yaml
     document = yaml.safe_load((ROOT / ".github/workflows/registry-refresh.yml").read_text())
@@ -648,6 +668,18 @@ def test_local_booster_script_requires_a_contact_and_documents_every_platform():
     text = script.read_text()
     assert 'DELTA_SOURCES' in text and "BOOSTER=1" in text, "a booster publishes deltas, never the whole source"
     assert "--no-feed" in text and "--rotation-include" in text and "--max-bytes-per-second" in text
+    assert "packagist) catalog=packagist-packages.txt" in text
+
+
+def test_packagist_booster_rejects_more_than_twenty_static_workers():
+    result = subprocess.run(
+        [str(ROOT / "tools/local_booster.sh"), "packagist", "unit"],
+        capture_output=True,
+        text=True,
+        env={**os.environ, "CONTACT": "me@example.org", "WORKERS": "21"},
+    )
+    assert result.returncode == 2
+    assert "at most 20" in result.stderr
 
 
 # --- native mode supervisor: PID tracking, stop ordering, stale PID, double start --------------
