@@ -21,9 +21,10 @@ from global_executables.refresh_policy import is_due, pack, read_cache, write_ca
 from global_executables.registry_state import load_state, save_state  # noqa: E402
 
 
-def test_pypi_and_go_are_the_only_handover_sources():
+def test_completion_boosters_are_handover_sources():
     assert cache_handover.enabled("pypi")
     assert cache_handover.enabled("go")
+    assert cache_handover.enabled("packagist")
     assert not cache_handover.enabled("rubygems")
 
 

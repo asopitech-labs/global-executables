@@ -72,6 +72,10 @@ func TestRegistryPolicyDefaults(t *testing.T) {
 	if rubyGems.MinRequestInterval != 100*time.Millisecond || rubyGems.MaxHostConcurrency != 16 {
 		t.Fatalf("RubyGems config=%+v", rubyGems)
 	}
+	packagist := registryClientConfig(crawlConfig{Source: "packagist", Workers: 40})
+	if packagist.InitialHostConcurrency != 20 || packagist.MaxHostConcurrency != 20 {
+		t.Fatalf("Packagist static-file concurrency must stay at 20: %+v", packagist)
+	}
 
 	config := crawlConfig{Source: "pypi", Workers: 24}
 	adapter, err := buildAdapter(config)

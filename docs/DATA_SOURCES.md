@@ -205,11 +205,11 @@ or a point could not be confirmed.
   that includes `mailto=you@example.com`; at most 10 concurrent requests, or
   up to 20 if only fetching static files; avoid running scheduled jobs on the
   hour.
-- Status: **Accepted risk.** The crawler defaults to 20 workers and the
-  schedule (`17 */6 * * *`) avoids the top of the hour. Its User-Agent links
-  to the public repository, but deliberately does not disclose an operator
-  e-mail address. This does not follow Packagist's `mailto` recommendation and
-  may make blocking more likely if Packagist needs to contact the operator.
+- Status: OK. The static-file inspector and local completion booster are hard-capped
+  at 20 concurrent requests, while the changes feed uses a separate serial client.
+  The schedule (`17 */6 * * *`) avoids the top of the hour. CI forwards its configured
+  registry contact in the User-Agent, and the local booster refuses to start without
+  `CONTACT`; both User-Agents also identify the public repository.
 
 ### NuGet
 

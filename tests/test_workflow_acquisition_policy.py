@@ -158,8 +158,8 @@ def test_lease_held_go_reconciles_and_publishes_without_running_a_crawler():
     assert crawl["run"].index("exclusions --source go") < crawl["run"].index("docker run")
     assert 'echo "lease_held=true" >> "$GITHUB_OUTPUT"' in crawl["run"]
     assert 'echo "crawl_eligible=false" >> "$GITHUB_OUTPUT"' in ownership["run"]
-    assert "DELTA_SOURCES='pypi go'" in restore["run"]
-    assert "DELTA_SOURCES='pypi go'" in publish["run"]
+    assert "DELTA_SOURCES='pypi go packagist'" in restore["run"]
+    assert "DELTA_SOURCES='pypi go packagist'" in publish["run"]
 
 
 def test_registry_refresh_merges_the_booster_handover_after_cache_restore():
@@ -200,6 +200,7 @@ def test_registry_refresh_ledger_wiring_is_explicitly_opt_in_and_falls_back():
     assert "tools/registry_ledger_worker.sh" in ledger_step["run"]
     assert "--rotation-include" in worker
     assert "--no-feed" not in worker
+    assert '${GE_USER_AGENT:+-e GE_USER_AGENT}' in worker
     assert "steps.ledger.outputs.mode != 'ledger'" in steps[legacy]["if"]
     assert "steps.ledger.outputs.mode != 'ledger'" in steps[publish]["if"]
     downstream = steps[names.index("Update derived data after a ledger publication")]
@@ -218,6 +219,20 @@ def test_pypi_catalog_refresh_runs_before_eligibility_and_uses_contact():
     assert restore.index("tools/pypi_catalog.py") < restore.index("crawl_eligible=true")
     assert 'REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}' in refresh
     assert 'elif [ "${SOURCE}" = pypi ]; then' in restore
+
+
+def test_packagist_catalog_refresh_and_partial_completion_are_always_eligible():
+    refresh = workflow("registry-refresh.yml")
+    restore = refresh.split("Restore the completed source checkpoint", 1)[1].split(
+        "Prepare the schedule cache", 1
+    )[0]
+
+    assert "tools/packagist_catalog.py" in restore
+    assert restore.index("tools/packagist_catalog.py") < restore.index("crawl_eligible=true")
+    assert 'elif [ "${SOURCE}" = packagist ]; then' in restore
+    assert "Packagist catalog work is always eligible" in restore
+    assert "-e GE_USER_AGENT" in refresh
+    assert "mailto=${{ vars.REGISTRY_CONTACT }}" in refresh
     assert "PyPI catalog work is always eligible" in restore
 
 

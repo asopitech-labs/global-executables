@@ -80,6 +80,16 @@ def test_entrypoint_passes_the_configured_go_source(tmp_path):
     assert "args=go run" in result.stdout
 
 
+def test_entrypoint_passes_the_configured_packagist_source(tmp_path):
+    app = _app(tmp_path)
+    token = tmp_path / "token"
+    token.write_text(TOKEN)
+    result = _run(app, tmp_path, CONTACT="a@b.test", BOOSTER_ID="host-booster",
+                  BOOSTER_SOURCE="packagist", GITHUB_TOKEN_FILE=str(token))
+    assert result.returncode == 0, result.stderr
+    assert "args=packagist run" in result.stdout
+
+
 def _health(tmp_path: Path) -> subprocess.CompletedProcess:
     env = {"PATH": os.environ["PATH"], "BASE": str(tmp_path / "ge"), "HEALTH_MAX_STALE": "600"}
     return subprocess.run(["bash", str(HEALTHCHECK)], env=env, capture_output=True, text=True)
@@ -118,4 +128,12 @@ def test_image_and_compose_carry_no_secret_and_keep_running():
     assert go_service["container_name"] == "ge-booster-go"
     assert "booster-go-data:/data" in go_service["volumes"]
     assert go_service["secrets"] == ["github_token"]
+    packagist_service = compose["services"]["packagist"]
+    assert packagist_service["profiles"] == ["packagist"]
+    assert packagist_service["environment"]["BOOSTER_SOURCE"] == "packagist"
+    assert packagist_service["environment"]["WORKERS"] == "${PACKAGIST_WORKERS:-20}"
+    assert packagist_service["container_name"] == "ge-booster-packagist"
+    assert "booster-packagist-data:/data" in packagist_service["volumes"]
+    assert packagist_service["secrets"] == ["github_token"]
+    assert packagist_service["restart"] == "unless-stopped"
     assert (ROOT / "deploy" / "booster" / ".gitignore").read_text().split() == ["booster.env", "github_token"]

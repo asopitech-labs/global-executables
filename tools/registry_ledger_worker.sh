@@ -95,6 +95,7 @@ docker build --file Dockerfile.go-crawler --target runtime \
   --tag global-executables-go-crawler:ci .
 docker run --rm --init -v "${WORK_DIR}:/state" \
   -v "${ROOT_DIR}/data/production/cache:/cache" \
+  ${GE_USER_AGENT:+-e GE_USER_AGENT} \
   global-executables-go-crawler:ci crawl --source "${SOURCE}" \
   --cache "/cache/${SOURCE}.cache.gz" --rotation-include "${bucket}" \
   --passes 1 --continuous --catalog-pages 10 \

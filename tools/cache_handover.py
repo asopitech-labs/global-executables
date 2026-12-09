@@ -28,7 +28,7 @@ from global_executables.refresh_policy import (  # noqa: E402
 )
 
 
-HANDOVER_SOURCES = frozenset({"go", "pypi"})
+HANDOVER_SOURCES = frozenset({"go", "pypi", "packagist"})
 HANDOVER_INTERVAL_SECONDS = 24 * 60 * 60
 MAX_HANDOVER_BYTES = 40_000_000
 

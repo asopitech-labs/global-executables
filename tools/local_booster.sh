@@ -19,7 +19,7 @@
 #   BOOSTER_ID          lease name, default: this machine's host name
 #   BOOSTER_RANGES      buckets to own, default 0-255 (everything); BOOSTER_SLICE=i/n takes the
 #                       i-th of n equal slices instead (extra machines: 0/2 and 1/2)
-#   WORKERS             concurrent inspections, default 8
+#   WORKERS             concurrent inspections, default 20 for Packagist and 8 otherwise
 #   MAX_BYTES_PER_SECOND  download cap, default 5000000 (5 MB/s); 0 = none
 #   PUBLISH_INTERVAL    seconds between publications, default 3600
 #   PAUSE               seconds between passes, default 30 (+-30 % jitter)
@@ -56,7 +56,16 @@ index, _, count = sys.argv[1].partition('/')
 print(slice_ranges(int(index), int(count)))" "${BOOSTER_SLICE}")"
 fi
 BOOSTER_RANGES="${BOOSTER_RANGES:-0-255}"
-WORKERS="${WORKERS:-8}"
+if [ "${SOURCE}" = packagist ]; then
+  WORKERS="${WORKERS:-20}"
+  case "${WORKERS}" in
+    ''|*[!0-9]*) echo "Packagist WORKERS must be an integer from 1 to 20" >&2; exit 2 ;;
+  esac
+  [ "${WORKERS}" -ge 1 ] && [ "${WORKERS}" -le 20 ] \
+    || { echo "Packagist static metadata permits at most 20 concurrent workers" >&2; exit 2; }
+else
+  WORKERS="${WORKERS:-8}"
+fi
 MAX_BYTES_PER_SECOND="${MAX_BYTES_PER_SECOND:-5000000}"
 PUBLISH_INTERVAL="${PUBLISH_INTERVAL:-3600}"
 PAUSE="${PAUSE:-30}"
@@ -111,7 +120,12 @@ lease_failure_text() {
 
 user_agent() {
   [ -n "${CONTACT:-}" ] || { echo "set CONTACT to an e-mail address or URL: it goes into the User-Agent so the registry can reach you" >&2; exit 2; }
-  echo "global-executables-booster/1 (+https://github.com/asopitech-labs/global-executables; ${CONTACT})"
+  local contact="${CONTACT}"
+  case "${contact}" in
+    mailto=*|http://*|https://*) ;;
+    *@*) contact="mailto=${contact}" ;;
+  esac
+  echo "global-executables-booster/1 (+https://github.com/asopitech-labs/global-executables; ${contact})"
 }
 
 crawler_args() {
@@ -121,24 +135,29 @@ crawler_args() {
   [ "${MODE}" != native ] || echo " --progress-file ${PROGRESS_FILE}"
 }
 
-# Actions publishes PyPI's catalogue as an append-only file. Import its tail before
+# Actions publishes PyPI and Packagist catalogues as append-only files. Import their tails before
 # every crawler start (including supervisor restarts), but never replace a local
 # catalogue whose prefix differs: its cursor and owner buckets describe that order.
 sync_catalog() {
-  [ "${SOURCE}" = pypi ] || return 0
+  local catalog
+  case "${SOURCE}" in
+    pypi) catalog=pypi-projects.txt ;;
+    packagist) catalog=packagist-packages.txt ;;
+    *) return 0 ;;
+  esac
   local published
-  if ! published="$(mktemp "${TMPDIR:-/tmp}/ge-pypi-catalog.XXXXXX")"; then
-    say "could not create a temporary PyPI catalogue; keeping the local catalogue"
+  if ! published="$(mktemp "${TMPDIR:-/tmp}/ge-${SOURCE}-catalog.XXXXXX")"; then
+    say "could not create a temporary ${SOURCE} catalogue; keeping the local catalogue"
     return 0
   fi
   if git -C "${ROOT_DIR}" fetch --quiet --depth=1 origin artifact-data && \
-     git -C "${ROOT_DIR}" show "FETCH_HEAD:data/production/pypi-projects.txt" > "${published}"; then
+     git -C "${ROOT_DIR}" show "FETCH_HEAD:data/production/${catalog}" > "${published}"; then
     if ! python3 "${ROOT_DIR}/tools/booster.py" sync-catalog \
-      --published "${published}" --local "${DIR}/data/production/pypi-projects.txt"; then
-      say "could not synchronize the published PyPI catalogue; keeping the local catalogue"
+      --published "${published}" --local "${DIR}/data/production/${catalog}"; then
+      say "could not synchronize the published ${SOURCE} catalogue; keeping the local catalogue"
     fi
   else
-    say "could not read the published PyPI catalogue; keeping the local catalogue"
+    say "could not read the published ${SOURCE} catalogue; keeping the local catalogue"
   fi
   rm -f "${published}" || true
   return 0

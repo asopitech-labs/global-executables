@@ -22,8 +22,10 @@ than stopping publication; malformed input and unexplained shrinkage still block
   downloads discovered through npm registry search and two dependency-expansion
   rounds. The replacement seed's first crawl is not claimed by this
   source-only change.
-- The RubyGems/Packagist cutover measured 805 and 2,434 packages/min respectively;
-  both first live passes had zero `429`, zero timeouts, and zero circuit opens.
+- The RubyGems cutover measured 805 packages/min. A later bounded Packagist pass
+  measured 3,001 packages in 16.0 seconds (11,243 packages/min as reported by the
+  crawler), with zero rate-limit events and zero timeouts. The completion booster
+  keeps Packagist's published static-file ceiling of 20 concurrent requests.
 - npm uses a 200 ms request floor because this runner's egress path hit a two-minute
   throttle window without pacing. This is a local safety setting, not a global npm
   quota shared by every runner or every user. PyPI uses 24 adaptive workers.
@@ -479,14 +481,16 @@ Each mounted source state directory contains:
 The DB and derived index are local operational state and are not published. Go extends
 its catalog from the chronological upstream index, and CI replaces npm's critical
 catalog before each daily sweep. The PyPI matrix leg conditionally fetches the Simple
-JSON catalog at most once every 24 hours and appends only new names; disappeared names
-remain in place so cursor positions and ownership buckets do not change. A booster
-imports that published tail only when its local catalog is an exact prefix. Its supervisor
+JSON catalog and the Packagist leg fetches the static package-name catalog at most once
+every 24 hours. Both append only new names; disappeared names remain in place so cursor
+positions and ownership buckets do not change, and later 404 inspections reconcile them
+as unavailable. A booster imports a published PyPI or Packagist tail only when its local
+catalog is an exact prefix. Its supervisor
 checks at crawler start and every `min(PUBLISH_INTERVAL, 1 hour)` while the crawler keeps
 running. The Go crawler calls `SyncCatalog` at the start of each pass, reuses the immutable
 prefix index, and indexes the new tail without a restart; fetch, validation, or prefix
-divergence errors are logged and leave the local catalog unchanged. RubyGems and Packagist
-reuse their sampled catalogs until an operator deliberately refreshes them. A stop
+divergence errors are logged and leave the local catalog unchanged. RubyGems reuses its
+sampled catalog until an operator deliberately refreshes it. A stop
 between a Go catalog replacement and DB metadata commit is reconciled from the file
 tail on restart.
 
@@ -523,7 +527,7 @@ The 2026-08-25 cutover measurements used bounded live passes on the production h
 | npm | about 60 packages/min | 302–328 packages/min | fixed 200 ms interval per runner plus adaptive concurrency |
 | PyPI | about 23 packages/min | 1,901–2,285 packages/min | 24 workers; wheel range reads avoid full downloads when supported |
 | RubyGems | about 48 packages/min | 805 packages/min | 16 workers; 65,536-byte gem head with bounded full fallback |
-| Packagist | about 67 packages/min | 2,434 packages/min | 24 workers; one bounded metadata response per package |
+| Packagist | about 67 packages/min | 11,243 packages/min in a bounded 3,001-package pass | 20 workers; one bounded static metadata response per package |
 
 npm's unconstrained 64-worker run from one production host produced 4,741 `429`
 responses in 5,798 requests, and that edge advertised `Retry-After: 122`. This
@@ -534,7 +538,13 @@ without `429`; its concurrency remains adaptive if that changes. Reusing the art
 size already present in PyPI JSON removed the redundant wheel `HEAD` request and cut a
 representative 3,000-package pass from 8,543 to 5,965 requests (30.2%).
 RubyGems and Packagist also completed their cited live passes with zero `429`, zero
-timeouts, and zero circuit opens.
+timeouts, and zero circuit opens. The Packagist measurement is a short bounded pass, not
+a guarantee for the entire backlog. With the supervisor's default 30-second pause, the
+same 3,001 packages per 46 seconds imply an upper estimate of about 3,900 processed
+packages/minute. Checked coverage approaches that rate only while those processed packages
+are newly resolved live entries; retries, failures, or already-current entries reduce it.
+The 211,508 live-package gap measured on 2026-12-08 would take about 54 minutes only under
+the ideal first-pass conditions of that estimate.
 
 ### C and C++ recipe registries
 
@@ -1133,6 +1143,7 @@ inside WSL); run the commands inside the WSL shell. Clone the repository, then:
 ```bash
 CONTACT=you@example.org tools/local_booster.sh go run          # Go; foreground, Ctrl-C stops cleanly
 CONTACT=you@example.org tools/local_booster.sh pypi run        # PyPI uses the same machinery
+CONTACT=you@example.org tools/local_booster.sh packagist run   # static metadata, maximum 20 workers
 tools/local_booster.sh go status                               # lease, cache coverage, container
 tools/local_booster.sh go publish                              # publish delta and eligible cache handover now
 tools/local_booster.sh go stop                                 # stop the crawler (keeps the lease until it expires)
@@ -1143,7 +1154,8 @@ CONTACT=you@example.org tools/local_booster.sh go unit         # print systemd /
 
 A second machine: `BOOSTER_SLICE=0/2` on one and `BOOSTER_SLICE=1/2` on the other (give
 each its own `BOOSTER_ID`). Settings (all environment variables): `CONTACT` (required, goes
-into the User-Agent), `BOOSTER_ID`, `BOOSTER_RANGES` / `BOOSTER_SLICE`, `WORKERS` (8),
+into the User-Agent), `BOOSTER_ID`, `BOOSTER_RANGES` / `BOOSTER_SLICE`, `WORKERS` (20 for
+Packagist, which rejects larger values; 8 otherwise),
 `MAX_BYTES_PER_SECOND` (5,000,000; 0 = none), `PUBLISH_INTERVAL` (3600), `PAUSE` (30 s,
 +-30 % jitter), `PACKAGE_BUDGET` (3000), `BASE` (`~/.ge-crawl`), `MODE` (`docker` or `native`),
 `LEASE_TTL_HOURS` (12), `HEARTBEAT_INTERVAL` (3600), `LEASE_MIN_AGE` (TTL/3 hours),
@@ -1162,8 +1174,8 @@ For an always-on machine, `Dockerfile.booster` packs the supervisor, the Go craw
 git-based publication into one image (native mode inside the container, no Docker socket),
 and `deploy/booster/compose.yml` runs it with `restart: unless-stopped`, a health check and
 the working directory on a source-specific named volume. PyPI uses `booster-data`; the optional
-Go profile uses `booster-go-data`, so their bbolt stores and git object stores never share a
-filesystem. On the host:
+Go and Packagist profiles use `booster-go-data` and `booster-packagist-data`, so their bbolt
+stores and git object stores never share a filesystem. On the host:
 
 ```bash
 git clone https://github.com/asopitech-labs/global-executables && cd global-executables/deploy/booster
@@ -1175,10 +1187,19 @@ docker compose logs -f pypi                 # "<id> holds 0-255"; docker inspect
 GO_WORKERS=4 GO_MAX_BYTES_PER_SECOND=2500000 \
   docker compose --profile go up -d --build go
 docker compose --profile go logs -f go
+# Packagist is also opt-in and does not recreate or stop the other services:
+PACKAGIST_WORKERS=20 PACKAGIST_MAX_BYTES_PER_SECOND=5000000 \
+  docker compose --profile packagist up -d --build packagist
+docker compose --profile packagist logs -f packagist
 ```
 
 The Go service defaults to 4 workers and 2.5 MB/s (`GO_WORKERS` and
-`GO_MAX_BYTES_PER_SECOND`) while the existing PyPI service keeps its configured limits.
+`GO_MAX_BYTES_PER_SECOND`). Packagist defaults to 20 workers and 5 MB/s
+(`PACKAGIST_WORKERS` and `PACKAGIST_MAX_BYTES_PER_SECOND`) while the existing PyPI service
+keeps its configured limits. The Packagist supervisor disables the changes feed, so its
+20 workers read only static `/p2/` metadata; CI remains the single API-feed owner. Its
+schedule-cache handover lets the next CI run count name-keyed booster checks in the public
+coverage report.
 Those are per-container caps: size their sum for the host's CPU and bandwidth instead of
 giving both services the full machine. Starting the optional profile does not recreate or
 stop `ge-booster-pypi`; do not use `docker compose down` when only the Go service should stop.
