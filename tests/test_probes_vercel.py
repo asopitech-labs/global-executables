@@ -102,6 +102,7 @@ def test_vercel_build_output_matches_only_the_probe_tree(tmp_path: Path):
     assert actual_files == expected_files
     assert {
         Path("index.html"),
+        Path("hero-illustration.png"),
         Path("og-image.png"),
         Path("map/index.html"),
         Path("playground/index.html"),
@@ -174,6 +175,52 @@ def test_root_page_embeds_the_name_check_and_links_to_secondary_surfaces():
     assert '<dd id="indexed-count">1,044,765</dd>' in contents
     assert '<dd id="ecosystem-count">20</dd>' in contents
     assert '<dd id="snapshot">2026-12-07</dd>' in contents
+
+
+def test_root_page_places_the_hero_art_beside_and_behind_the_title():
+    contents = (PROBES / "index.html").read_text(encoding="utf-8")
+    header = (PROBES / "hero-illustration.png").read_bytes()[:24]
+
+    assert '<div class="hero-title">' in contents
+    assert '<div class="hero-copy">' in contents
+    assert '<div class="hero-lower">' in contents
+    assert '<figure class="hero-art">' in contents
+    assert '<img class="hero-art-image" src="./hero-illustration.png"' in contents
+    assert '<img class="hero-art-image" src="./og-image.png"' not in contents
+    assert contents.count('src="./hero-illustration.png"') == 1
+    assert 'width="1536" height="1024"' in contents
+    assert (
+        'alt="A network of connected terminal icons."' in contents
+    )
+    assert ".hero-title { display: grid; grid-template-columns:" in contents
+    assert ".hero-lower { display: grid; grid-template-columns:" in contents
+    assert ".hero-art { width: 100%; margin: 0;" in contents
+    assert ".hero-art-image { display: block; width: 100%; height: auto;" in contents
+    assert "aspect-ratio: 3 / 2;" in contents
+    mobile_styles = contents.split("@media (max-width: 760px)", 1)[1]
+    assert ".hero-title { grid-template-columns: 1fr;" in mobile_styles
+    assert ".hero-title > * { grid-area: 1 / 1; }" in mobile_styles
+    assert "width: calc(100% + 24px);" in mobile_styles
+    assert "margin-inline: -12px;" in mobile_styles
+    mobile_title = re.search(r"\.hero-title\s*\{(?P<body>[^}]*)\}", mobile_styles)
+    assert mobile_title is not None
+    assert "border:" not in mobile_title["body"]
+    assert "border-radius:" not in mobile_title["body"]
+    mobile_copy = re.search(r"\.hero-copy\s*\{(?P<body>[^}]*)\}", mobile_styles)
+    assert mobile_copy is not None
+    assert "background: linear-gradient(" in mobile_copy["body"]
+    assert "border:" not in mobile_copy["body"]
+    assert "border-radius:" not in mobile_copy["body"]
+    assert "backdrop-filter:" not in mobile_copy["body"]
+    assert ".hero-art { height: 100%; border-radius: 0; }" in mobile_styles
+    assert (
+        ".hero-art-image { height: 100%; object-fit: cover; object-position: center; }"
+        in mobile_styles
+    )
+    assert ".hero-lower { grid-template-columns: 1fr;" in mobile_styles
+    assert header[:8] == b"\x89PNG\r\n\x1a\n"
+    assert header[12:16] == b"IHDR"
+    assert struct.unpack(">II", header[16:24]) == (1536, 1024)
 
 
 def test_root_page_embeds_copyable_mcp_setup_from_the_readme():
