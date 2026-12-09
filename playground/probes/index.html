@@ -48,6 +48,7 @@
       .button:hover, .button:focus-visible { background: #dcff9d; outline: none; }
       .text-link { color: var(--ink); font-size: .8rem; font-weight: 750; }
       .text-link:hover, .text-link:focus-visible { color: var(--lime); outline: none; }
+      .hero-side { min-width: 0; display: grid; gap: 24px; align-content: end; }
       .signal { padding: 22px; background: linear-gradient(155deg, rgba(200, 255, 99, .08), transparent 55%), var(--panel); border: 1px solid var(--line); border-radius: 16px; }
       .signal > p { margin: 0 0 16px; color: var(--muted); font-size: .74rem; line-height: 1.55; }
       .signboard { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); }
@@ -55,8 +56,8 @@
       .signboard dt { color: var(--dim); font-size: .66rem; }
       .signboard dd { margin: 6px 0 0; font-size: 1.32rem; font-weight: 850; font-variant-numeric: tabular-nums; }
       .signal-note { margin: 13px 0 0 !important; color: var(--dim) !important; font-size: .66rem !important; }
-      .hero-art { grid-column: 1 / -1; width: min(100%, 960px); margin: 0; overflow: hidden; justify-self: center; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
-      .hero-art-image { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+      .hero-art { width: 100%; margin: 0; overflow: hidden; }
+      .hero-art-image { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
       .check-form { margin-top: 30px; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
       .check-form label { display: block; margin-bottom: 10px; color: var(--muted); font-size: .78rem; font-weight: 750; text-align: center; }
       .input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
@@ -175,19 +176,21 @@
           </form>
         </div>
 
-        <aside class="signal" aria-label="Published dataset snapshot">
-          <p>Measured from the published dictionary.</p>
-          <dl class="signboard" aria-live="polite">
-            <div><dt>Indexed names</dt><dd id="indexed-count">1,044,765</dd></div>
-            <div><dt>Ecosystems</dt><dd id="ecosystem-count">20</dd></div>
-            <div><dt>Snapshot</dt><dd id="snapshot">2026-12-07</dd></div>
-          </dl>
-          <p id="signal-note" class="signal-note">Published data can lag registry changes.</p>
-        </aside>
+        <div class="hero-side">
+          <aside class="signal" aria-label="Published dataset snapshot">
+            <p>Measured from the published dictionary.</p>
+            <dl class="signboard" aria-live="polite">
+              <div><dt>Indexed names</dt><dd id="indexed-count">1,044,765</dd></div>
+              <div><dt>Ecosystems</dt><dd id="ecosystem-count">20</dd></div>
+              <div><dt>Snapshot</dt><dd id="snapshot">2026-12-07</dd></div>
+            </dl>
+            <p id="signal-note" class="signal-note">Published data can lag registry changes.</p>
+          </aside>
 
-        <figure class="hero-art">
-          <img class="hero-art-image" src="./og-image.png" width="1200" height="630" alt="Global Executables command-name check illustrated as a network of terminal icons.">
-        </figure>
+          <figure class="hero-art">
+            <img class="hero-art-image" src="./hero-illustration.png" width="1536" height="1024" alt="A network of connected terminal icons.">
+          </figure>
+        </div>
       </header>
 
       <section class="result-panel" aria-labelledby="result-heading" role="status">
