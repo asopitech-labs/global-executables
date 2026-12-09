@@ -24,9 +24,9 @@ from pathlib import Path
 from collections.abc import Callable
 from typing import Any
 
-from .collectors import (homebrew_metadata, package_files, record, scoop_manifests,
-                         vcpkg_ports, vcpkg_tool_names, winget_commands, windows_command,
-                         xmake_packages)
+from .collectors import (coursier_apps, homebrew_metadata, jbang_catalog, package_files,
+                         record, scoop_manifests, vcpkg_ports, vcpkg_tool_names,
+                         winget_commands, windows_command, xmake_packages)
 from .model import read_jsonl, valid_command, write_jsonl
 
 
@@ -80,6 +80,13 @@ SOURCE_INDEXES = {
     # registry, and each repository is a single snapshot tarball.
     "vcpkg": ["https://codeload.github.com/microsoft/vcpkg/tar.gz/refs/heads/master"],
     "xmake": ["https://codeload.github.com/xmake-io/xmake-repo/tar.gz/refs/heads/master"],
+    # These channels directly declare the launcher name that their installers expose.
+    # Maven coordinates may appear inside descriptors, but do not establish PATH names.
+    "coursier": [
+        "https://raw.githubusercontent.com/coursier/apps/main/listings/apps.json",
+        "https://raw.githubusercontent.com/coursier/apps/main/listings/apps-contrib.json",
+    ],
+    "jbang": ["https://raw.githubusercontent.com/jbangdev/jbang-catalog/main/jbang-catalog.json"],
     "npm": ["https://replicate.npmjs.com/_all_docs"],
     "pypi": ["https://pypi.org/simple/"],
     "crates": ["https://index.crates.io/config.json"],
@@ -87,12 +94,14 @@ SOURCE_INDEXES = {
 SOURCE_URLS = {source: urls[0] for source, urls in SOURCE_INDEXES.items()}
 FILE_INDEX_SOURCES = {"debian", "ubuntu", "arch", "msys2"}
 COLLECTED_SOURCES = FILE_INDEX_SOURCES | {"homebrew", "scoop", "winget", "windows", "macos", "shell",
-                                          "vcpkg", "xmake"}
+                                          "vcpkg", "xmake", "coursier", "jbang"}
 # A source whose upstream declares commands for only part of its population can never
 # report the absence of a name, however completely its own index was read.
 PARTIAL_DECLARATION_SOURCES = {"winget", "vcpkg", "xmake"}
 # A recipe snapshot reports which packages it parsed, so their stale rows can be replaced.
 REPARSED_PACKAGES = "_reparsed_packages"
+PREBUILT_COMMANDS = "_prebuilt_commands"
+GRAALVM_NATIVE_IMAGE_COMMANDS = "_graalvm_native_image_commands"
 
 
 def reparsed_path(output: Path) -> Path:
@@ -430,6 +439,60 @@ def _crawl_homebrew(body: bytes, source_url: str) -> tuple[list[dict[str, Any]],
     }
 
 
+def _json_object(body: bytes, source_url: str) -> dict[str, Any]:
+    try:
+        value = json.loads(body)
+    except (json.JSONDecodeError, UnicodeDecodeError) as error:
+        raise ProductionSourceError(f"catalog is not valid JSON: {source_url}: {error}") from error
+    if not isinstance(value, dict):
+        raise ProductionSourceError(f"catalog root is not an object: {source_url}")
+    return value
+
+
+def _crawl_coursier(body: bytes, source_url: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Read one of Coursier's Main or Contrib app listings."""
+    value = _json_object(body, source_url)
+    registry = "coursier-contrib" if source_url.endswith("apps-contrib.json") else "coursier-main"
+    rows = coursier_apps(value, registry, source_url)
+    if not value or len(rows) != len(value):
+        raise ProductionSourceError(
+            f"coursier catalog has malformed app descriptors: {len(rows)} of {len(value)} parsed")
+    prebuilt = {
+        row["command"] for row in rows
+        if "prebuilt" in value[row["package"]] or "prebuiltBinaries" in value[row["package"]]
+    }
+    graalvm = {
+        row["command"] for row in rows
+        if value[row["package"]].get("launcherType") == "graalvm-native-image"
+    }
+    return rows, {
+        "status": "success", "coverage_kind": "exhaustive", "records": len(rows),
+        "apps": len(value), "commands": len({row["command"] for row in rows}),
+        "prebuilt_commands": len(prebuilt),
+        "graalvm_native_image_commands": len(graalvm), "source": source_url,
+        PREBUILT_COMMANDS: prebuilt, GRAALVM_NATIVE_IMAGE_COMMANDS: graalvm,
+    }
+
+
+def _crawl_jbang(body: bytes, source_url: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Read aliases, but never templates, from JBang's bounded default catalog."""
+    value = _json_object(body, source_url)
+    aliases = value.get("aliases")
+    templates = value.get("templates", {})
+    if not isinstance(aliases, dict) or not aliases:
+        raise ProductionSourceError(f"jbang catalog carried no alias object: {source_url}")
+    if not isinstance(templates, dict):
+        raise ProductionSourceError(f"jbang catalog templates are not an object: {source_url}")
+    rows = jbang_catalog(value, source_url)
+    if len(rows) != len(aliases):
+        raise ProductionSourceError(
+            f"jbang catalog has malformed aliases: {len(rows)} of {len(aliases)} parsed")
+    return rows, {
+        "status": "success", "coverage_kind": "exhaustive", "records": len(rows),
+        "aliases": len(aliases), "templates_excluded": len(templates), "source": source_url,
+    }
+
+
 def _tarball_members(body: bytes, keep: Callable[[str], bool]) -> dict[str, str]:
     """Read the text members a recipe repository snapshot carries, by relative path."""
     members: dict[str, str] = {}
@@ -504,6 +567,10 @@ def _crawl_xmake(body: bytes, source_url: str) -> tuple[list[dict[str, Any]], di
 
 
 def _crawl_index(source: str, body: bytes, source_url: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    if source == "coursier":
+        return _crawl_coursier(body, source_url)
+    if source == "jbang":
+        return _crawl_jbang(body, source_url)
     if source == "vcpkg":
         return _crawl_vcpkg(body, source_url)
     if source == "xmake":
@@ -529,6 +596,11 @@ def crawl_source(source: str, output: Path, timeout: int = 300) -> dict[str, Any
     rows: list[dict[str, Any]] = []
     indexes: list[dict[str, Any]] = []
     reparsed: set[tuple[str, str]] = set()
+    observed_commands: set[str] = set()
+    prebuilt_commands: set[str] = set()
+    graalvm_native_image_commands: set[str] = set()
+    catalog_items = 0
+    templates_excluded = 0
     downloaded = 0
     coverage_kind = "exhaustive"
     for source_url in SOURCE_INDEXES[source]:
@@ -553,8 +625,13 @@ def crawl_source(source: str, output: Path, timeout: int = 300) -> dict[str, Any
             body, transfer = fetch(source_url, timeout)
             index_rows, index_coverage = _crawl_index(source, body, source_url)
         rows.extend(index_rows)
+        observed_commands.update(row["command"] for row in index_rows)
         # The package set is bookkeeping for the merge, not part of the published report.
         reparsed |= index_coverage.pop(REPARSED_PACKAGES, set())
+        prebuilt_commands |= index_coverage.pop(PREBUILT_COMMANDS, set())
+        graalvm_native_image_commands |= index_coverage.pop(GRAALVM_NATIVE_IMAGE_COMMANDS, set())
+        catalog_items += index_coverage.get("apps", index_coverage.get("aliases", 0))
+        templates_excluded += index_coverage.get("templates_excluded", 0)
         downloaded += transfer["downloaded_bytes"]
         if index_coverage.get("coverage_kind") != "exhaustive":
             coverage_kind = index_coverage["coverage_kind"]
@@ -565,13 +642,21 @@ def crawl_source(source: str, output: Path, timeout: int = 300) -> dict[str, Any
     if reparsed:
         reparsed_path(output).write_text(
             json.dumps({"packages": sorted([list(pair) for pair in reparsed])}, ensure_ascii=False) + "\n")
-    return {"status": "success", "coverage_kind": coverage_kind, "records": len(rows),
+    result = {"status": "success", "coverage_kind": coverage_kind, "records": len(rows),
             "indexes": indexes, "index_count": len(indexes), "downloaded_bytes": downloaded,
             "source": indexes[-1].get("source", SOURCE_INDEXES[source][0]),
             "observed": [index.get("source") for index in indexes],
             "url": SOURCE_INDEXES[source][0], "final_url": indexes[-1].get("final_url"),
             "status_code": indexes[-1].get("status_code"),
             "duration_seconds": round(sum(i.get("duration_seconds", 0) for i in indexes), 3)}
+    if source == "coursier":
+        result.update({"apps": catalog_items, "commands": len(observed_commands),
+                       "prebuilt_commands": len(prebuilt_commands),
+                       "graalvm_native_image_commands": len(graalvm_native_image_commands)})
+    elif source == "jbang":
+        result.update({"aliases": catalog_items, "commands": len(observed_commands),
+                       "templates_excluded": templates_excluded})
+    return result
 
 
 def crawl_sources(sources: list[str], output_dir: Path, report_path: Path, timeout: int = 300) -> dict[str, Any]:

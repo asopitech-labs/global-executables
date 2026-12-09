@@ -2,8 +2,9 @@ import json
 from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
-from global_executables.collectors import (conan_manifest_commands, crates_manifest, homebrew_metadata,
-                                           npm_metadata, package_files, strip_cmake_comments, vcpkg_ports,
+from global_executables.collectors import (conan_manifest_commands, coursier_apps, crates_manifest,
+                                           homebrew_metadata, jbang_catalog, npm_metadata,
+                                           package_files, strip_cmake_comments, vcpkg_ports,
                                            vcpkg_tool_names, version_sort_key, xmake_packages)
 ROOT=Path(__file__).parents[1]/"fixtures/collectors"
 
@@ -37,6 +38,32 @@ def test_homebrew_bottle_inventory_and_alias():
     rows=homebrew_metadata(json.loads((ROOT/"homebrew.json").read_text()))
     assert {r["command"] for r in rows}=={"git","git-old"}
     assert next(r for r in rows if r["command"]=="git-old")["alias_of"]=="git"
+
+
+def _jvm_rows():
+    main = json.loads((ROOT / "coursier-main.json").read_text())
+    jbang = json.loads((ROOT / "jbang-catalog.json").read_text())
+    return (coursier_apps(main, "coursier-main", "fixture-main") +
+            jbang_catalog(jbang, "fixture-jbang"))
+
+
+def test_coursier_uses_the_effective_launcher_name_and_keeps_the_app_provider():
+    rows = coursier_apps(json.loads((ROOT / "coursier-main.json").read_text()),
+                         "coursier-main", "fixture-main")
+
+    assert [(row["command"], row["package"]) for row in rows] == [
+        ("amm", "ammonite"), ("scala-cli", "scala-cli")]
+    assert all(row["ecosystem"] == "coursier" and row["language"] == "jvm" for row in rows)
+    assert all(row["registry"] == "coursier-main" and row["confidence"] == "direct" for row in rows)
+
+
+def test_jbang_records_aliases_but_not_templates():
+    rows = jbang_catalog(json.loads((ROOT / "jbang-catalog.json").read_text()), "fixture-jbang")
+
+    assert [row["command"] for row in rows] == ["h2", "hello"]
+    assert all(row["ecosystem"] == "jbang-app" and row["package_system"] == "jbang"
+               for row in rows)
+    assert "github" not in {row["command"] for row in rows}
 
 
 def _cpp_rows():
@@ -134,6 +161,7 @@ def test_collectors_are_deterministic_and_intermediate_schema_valid():
                 package_files((ROOT/"arch.txt").read_text(),"arch","fixture")+
                 npm_metadata(json.loads((ROOT/"npm.json").read_text()))+
                 homebrew_metadata(json.loads((ROOT/"homebrew.json").read_text()))+
+                _jvm_rows()+
                 _cpp_rows())
     rows=collect()
     assert [json.dumps(row,sort_keys=True) for row in rows] == [json.dumps(row,sort_keys=True) for row in collect()]

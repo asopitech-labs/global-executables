@@ -343,7 +343,8 @@ def test_conan_walk_is_daily_resumable_and_restores_only_its_own_catalogue():
 
 def test_ci_does_not_fetch_the_repository_history_for_data_jobs():
     for name in ("base-commands.yml", "cpp-registries.yml", "freshness.yml",
-                 "pages.yml", "registry-artifacts.yml", "registry-refresh.yml"):
+                 "java-channels.yml", "pages.yml", "registry-artifacts.yml",
+                 "registry-refresh.yml"):
         assert "fetch-depth: 0" not in workflow(name)
 
     cpp = workflow("cpp-registries.yml")
@@ -400,3 +401,37 @@ def test_recipe_snapshot_report_reaches_the_published_page():
     assert 'OBSERVATION_REPORT:-' in parallel
     assert "origin/artifact-data:reports/cpp-registry-crawl.json" in pages
     assert "--recipe-report /tmp/cpp-registry-crawl.json" in pages
+
+
+def test_java_channel_snapshots_publish_and_refresh_only_on_change():
+    java = workflow("java-channels.yml")
+    triggers = trigger_block(java)
+    restore = java.split("Restore the published Java channel observations", 1)[1].split(
+        "Collect Coursier and JBang catalogs", 1
+    )[0]
+    refresh = workflow("refresh.yml")
+
+    assert 'cron: "47 5 * * *"' in triggers
+    assert "coursier jbang" in restore
+    for unrelated in ("npm", "pypi", "rubygems", "packagist", "nuget", "conan"):
+        assert unrelated not in restore
+    assert "--source coursier --source jbang" in java
+    assert "OBSERVATION_SOURCES='coursier jbang'" in java
+    assert "OBSERVATION_REPORT=reports/java-channel-crawl.json" in java
+    assert "grep -qx 'observations changed'" in java
+    assert "steps.publish.outputs.changed == 'true'" in java
+    assert "gh workflow run refresh.yml --ref main" in java
+    for source in ("coursier", "jbang"):
+        assert f"data/production/intermediate/{source}.jsonl" in refresh
+
+
+def test_refresh_refuses_to_publish_java_coverage_before_catalog_observations_exist():
+    refresh = workflow("refresh.yml")
+    gate = refresh.split("Require bounded Java channel observations", 1)[1].split(
+        "Acquire production OS indexes", 1
+    )[0]
+
+    assert "for source in coursier jbang" in gate
+    assert 'test ! -s "data/production/intermediate/${source}.jsonl"' in gate
+    assert "run java-channels.yml first" in gate
+    assert "exit 1" in gate

@@ -181,6 +181,45 @@ def homebrew_metadata(value, source="homebrew-api"):
                 source_type="os_package", package_system="homebrew", distribution_family="macos", distribution="macos"))
     return out
 
+# --- JVM command-bearing catalogs -------------------------------------------------
+
+def coursier_apps(value, registry, source):
+    """Read the launcher name installed by a Coursier app descriptor.
+
+    Coursier installs the descriptor's explicit ``name`` when present and otherwise
+    uses the app key.  Maven coordinates describe what the launcher runs, but they do
+    not establish the PATH name, so the Coursier catalog remains the provider here.
+    """
+    if not isinstance(value, dict):
+        return []
+    out = []
+    for package, descriptor in sorted(value.items()):
+        if not isinstance(package, str) or not package or not isinstance(descriptor, dict):
+            continue
+        command = descriptor.get("name", package)
+        if not isinstance(command, str) or not _is_command_name(command):
+            continue
+        out.append(record(command, "coursier", package, source=source,
+                          source_type="language_package", package_system="coursier",
+                          language="jvm", registry=registry))
+    return out
+
+
+def jbang_catalog(value, source):
+    """Read installable aliases from JBang's bounded default catalog.
+
+    ``jbang app install`` exposes an alias as the command name.  Templates initialize
+    files and are deliberately outside the command catalog.
+    """
+    aliases = value.get("aliases", {}) if isinstance(value, dict) else {}
+    if not isinstance(aliases, dict):
+        return []
+    return [record(alias, "jbang-app", alias, source=source,
+                   source_type="language_package", package_system="jbang",
+                   language="jvm", registry="jbang-default")
+            for alias, descriptor in sorted(aliases.items())
+            if isinstance(alias, str) and _is_command_name(alias) and isinstance(descriptor, dict)]
+
 # --- C and C++ recipe registries ---------------------------------------------------
 # C and C++ have no single registry, and none of the three recipe repositories answers
 # "which commands does this install?" the way npm or RubyGems do.  Each one is read for

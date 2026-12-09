@@ -69,6 +69,8 @@ or a point could not be confirmed.
 | ConanCenter | center2.conan.io, codeload.github.com (conan-io/conan-center-index), api.github.com | Recipe index, package manifests, recipe change feed | Recipes: MIT; manifests not stated | conan.io Terms and Conditions (website); GitHub terms | No | OK; center2 terms **unverified** |
 | vcpkg | codeload.github.com (microsoft/vcpkg) | Port files (`vcpkg_copy_tools`) | MIT | GitHub terms | Only for copied excerpts | OK (excerpts noticed in `NOTICE`) |
 | xmake-repo | codeload.github.com (xmake-io/xmake-repo) | Package recipes (`set_kind("binary")`) | Apache-2.0 | GitHub terms | Only for copied excerpts | OK (excerpt noticed in `NOTICE`) |
+| Coursier Main and Contrib | raw.githubusercontent.com (coursier/apps) | App keys and explicit launcher `name` values | Repository license not stated; factual names only | GitHub terms | No | **Unverified** (repository license not stated) |
+| JBang default catalog | raw.githubusercontent.com (jbangdev/jbang-catalog) | Installable alias names; templates excluded | Repository license not stated; factual names only | GitHub terms | No | **Unverified** (repository license not stated) |
 | Debian | deb.debian.org | `Contents-amd64.gz` file lists | Not stated for index files | No published usage terms found | No | **Unverified** |
 | Ubuntu | archive.ubuntu.com | `Contents-amd64.gz` file list (noble) | Not stated for index files | Canonical IP rights policy (trademarks, redistribution of Ubuntu) | No | **Unverified** |
 | Arch Linux | geo.mirror.pkgbuild.com | `.files` databases (core, extra, multilib) | Not stated for index files | Arch Linux Terms of Service cover interactive services | No | **Unverified** |
@@ -252,6 +254,27 @@ or a point could not be confirmed.
   notices were missing; this change adds them to `NOTICE` and adds
   `LICENSES/Apache-2.0.txt`.
 - Status: OK after this change.
+
+### Coursier and JBang command catalogs
+
+- Code: `production.py` reads Coursier's Main and Contrib listings from
+  `raw.githubusercontent.com/coursier/apps`. The collector uses a descriptor's
+  explicit `name`, or its app key when `name` is absent, because those fields
+  establish the launcher installed by Coursier. It reads the default JBang
+  catalog from `raw.githubusercontent.com/jbangdev/jbang-catalog` and keeps only
+  `aliases`, which `jbang app install` exposes as commands. JBang templates do
+  not install a PATH command and are excluded.
+- Scope: the Coursier source is limited to the two official bounded listings;
+  the JBang source is limited to the bounded default catalog. Custom Coursier
+  descriptors, custom JBang catalogs, arbitrary URLs, and JBang `--name`
+  overrides are not enumerated. Maven coordinates inside descriptors identify
+  program content but do not supply an installed filename, so Maven Central is
+  not treated as a command catalog.
+- License and terms: GitHub reported no detected repository license for either
+  repository on 2026-12-09. The collector publishes only factual provider and
+  command names, not catalog descriptions, scripts, templates, or source code.
+  Acquisition follows GitHub's terms and acceptable-use policy.
+- Status: **Unverified** (repository licenses not stated); factual names only.
 
 ### Debian and Ubuntu
 

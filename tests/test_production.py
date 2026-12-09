@@ -6,7 +6,8 @@ import pytest
 
 from global_executables.production import (ACCUMULATING_SOURCES, COLLECTED_SOURCES,
                                            ProductionSourceError, _arch_text,
-                                           _crawl_homebrew, _crawl_os,
+                                           _crawl_coursier, _crawl_homebrew, _crawl_jbang,
+                                           _crawl_os,
                                            _merge_observations, crawl_sources)
 
 
@@ -80,6 +81,85 @@ def test_homebrew_formula_catalog_uses_declared_executable_inventory():
     rows, coverage = _crawl_homebrew(json.dumps([{"name": "demo", "versions": {"stable": "1.0"}, "homepage": "https://example.test", "executables": ["demo"]}]).encode(), "test://homebrew")
     assert rows[0]["command"] == "demo"
     assert coverage["coverage_kind"] == "exhaustive"
+
+
+def test_coursier_catalog_reports_apps_effective_names_and_native_slices():
+    body = json.dumps({
+        "scala-experimental": {
+            "name": "scala", "launcherType": "graalvm-native-image", "prebuiltBinaries": {}},
+        "scala": {"launcherType": "prebuilt", "prebuiltBinaries": {}},
+    }).encode()
+
+    rows, coverage = _crawl_coursier(
+        body, "https://raw.githubusercontent.com/coursier/apps/main/listings/apps.json")
+
+    assert [(row["command"], row["package"], row["registry"]) for row in rows] == [
+        ("scala", "scala", "coursier-main"),
+        ("scala", "scala-experimental", "coursier-main"),
+    ]
+    assert coverage["apps"] == 2 and coverage["commands"] == 1
+    assert coverage["prebuilt_commands"] == 1
+    assert coverage["graalvm_native_image_commands"] == 1
+    assert coverage["coverage_kind"] == "exhaustive"
+
+
+def test_jbang_catalog_reports_aliases_and_excludes_templates():
+    body = json.dumps({
+        "aliases": {"hello": {"script-ref": "hello.java"}, "h2": {"script-ref": "g:a:1"}},
+        "templates": {"github": {"file-refs": {"a": "b"}}},
+    }).encode()
+
+    rows, coverage = _crawl_jbang(body, "test://jbang")
+
+    assert [row["command"] for row in rows] == ["h2", "hello"]
+    assert coverage["aliases"] == coverage["records"] == 2
+    assert coverage["templates_excluded"] == 1
+    assert coverage["coverage_kind"] == "exhaustive"
+
+
+def test_java_channel_crawl_aggregates_bounded_catalog_metrics(tmp_path, monkeypatch):
+    from global_executables import production
+
+    main = json.dumps({
+        "scala-experimental": {
+            "name": "scala", "launcherType": "graalvm-native-image", "prebuilt": "main"},
+        "scala": {"launcherType": "prebuilt", "prebuiltBinaries": {}},
+    }).encode()
+    contrib = json.dumps({
+        "rsc": {"launcherType": "graalvm-native-image", "prebuilt": "contrib"},
+        "plantuml": {},
+    }).encode()
+    jbang = json.dumps({
+        "aliases": {"hello": {"script-ref": "hello.java"}},
+        "templates": {"github": {"file-refs": {"a": "b"}}},
+    }).encode()
+
+    def fetch(url, timeout=300):
+        body = jbang if "jbang" in url else contrib if url.endswith("apps-contrib.json") else main
+        return body, {"downloaded_bytes": len(body)}
+
+    monkeypatch.setattr(production, "fetch", fetch)
+    report = production.crawl_sources(
+        ["coursier", "jbang"], tmp_path / "intermediate", tmp_path / "report.json")
+
+    coursier = report["sources"]["coursier"]
+    assert coursier["apps"] == coursier["records"] == 4
+    assert coursier["commands"] == 3
+    assert coursier["prebuilt_commands"] == 2
+    assert coursier["graalvm_native_image_commands"] == 2
+    assert coursier["index_count"] == 2
+    assert report["sources"]["jbang"]["aliases"] == 1
+    assert report["sources"]["jbang"]["templates_excluded"] == 1
+    assert report["coverage_kind"] == "exhaustive"
+
+
+@pytest.mark.parametrize(("crawler", "body"), [
+    (_crawl_coursier, b'{"broken": null}'),
+    (_crawl_jbang, b'{"aliases": {"broken": null}}'),
+])
+def test_java_channel_catalogs_fail_closed_on_malformed_entries(crawler, body):
+    with pytest.raises(ProductionSourceError, match="malformed"):
+        crawler(body, "test://catalog")
 
 
 def _repository_tarball(members: dict[str, bytes]) -> bytes:

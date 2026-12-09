@@ -66,7 +66,7 @@ jobs:
           for source in \
             arch debian ubuntu homebrew msys2 scoop winget windows \
             npm npm-registry pypi crates go rubygems packagist nuget macos shell \
-            conan vcpkg xmake on-demand; do
+            conan vcpkg xmake coursier jbang on-demand; do
             transport="data/production/transport/${source}-observations"
             if git cat-file -e "origin/artifact-data:${transport}/manifest.json" 2>/dev/null; then
               rm -rf /tmp/artifact-transport
@@ -84,6 +84,14 @@ jobs:
               else
                 : > data/production/intermediate/$source.jsonl
               fi
+            fi
+          done
+      - name: Require bounded Java channel observations
+        run: |
+          for source in coursier jbang; do
+            if test ! -s "data/production/intermediate/${source}.jsonl"; then
+              echo "::error::Missing ${source} catalog observations; run java-channels.yml first"
+              exit 1
             fi
           done
       - name: Acquire production OS indexes
@@ -156,6 +164,8 @@ jobs:
             data/production/intermediate/conan.jsonl \
             data/production/intermediate/vcpkg.jsonl \
             data/production/intermediate/xmake.jsonl \
+            data/production/intermediate/coursier.jsonl \
+            data/production/intermediate/jbang.jsonl \
             data/production/intermediate/msys2.jsonl \
             data/production/intermediate/scoop.jsonl \
             data/production/intermediate/winget.jsonl \
