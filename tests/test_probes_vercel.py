@@ -200,7 +200,23 @@ def test_root_page_places_the_hero_art_beside_and_behind_the_title():
     mobile_styles = contents.split("@media (max-width: 760px)", 1)[1]
     assert ".hero-title { grid-template-columns: 1fr;" in mobile_styles
     assert ".hero-title > * { grid-area: 1 / 1; }" in mobile_styles
-    assert "background: rgba(8, 16, 15, .82);" in mobile_styles
+    assert "width: calc(100% + 24px);" in mobile_styles
+    assert "margin-inline: -12px;" in mobile_styles
+    mobile_title = re.search(r"\.hero-title\s*\{(?P<body>[^}]*)\}", mobile_styles)
+    assert mobile_title is not None
+    assert "border:" not in mobile_title["body"]
+    assert "border-radius:" not in mobile_title["body"]
+    mobile_copy = re.search(r"\.hero-copy\s*\{(?P<body>[^}]*)\}", mobile_styles)
+    assert mobile_copy is not None
+    assert "background: linear-gradient(" in mobile_copy["body"]
+    assert "border:" not in mobile_copy["body"]
+    assert "border-radius:" not in mobile_copy["body"]
+    assert "backdrop-filter:" not in mobile_copy["body"]
+    assert ".hero-art { height: 100%; border-radius: 0; }" in mobile_styles
+    assert (
+        ".hero-art-image { height: 100%; object-fit: cover; object-position: center; }"
+        in mobile_styles
+    )
     assert ".hero-lower { grid-template-columns: 1fr;" in mobile_styles
     assert header[:8] == b"\x89PNG\r\n\x1a\n"
     assert header[12:16] == b"IHDR"
