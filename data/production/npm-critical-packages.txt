@@ -19,6 +19,7 @@
 @angular/forms
 @ant-design/colors
 @ant-design/icons
+@antv/component
 @antv/event-emitter
 @antv/g-canvas
 @antv/g-math
@@ -29,8 +30,6 @@
 @apollo/usage-reporting-protobuf
 @apollo/utils.removealiases
 @appium/logger
-@arethetypeswrong/cli
-@ark/schema
 @asamuzakjp/dom-selector
 @asteasolutions/zod-to-openapi
 @asyncapi/parser
@@ -206,8 +205,10 @@
 @codemirror/autocomplete
 @codemirror/commands
 @codemirror/lang-cpp
+@codemirror/lang-html
 @codemirror/language
 @codemirror/lint
+@codemirror/merge
 @codemirror/search
 @codemirror/state
 @codemirror/streamparser
@@ -215,7 +216,6 @@
 @commander-js/extra-typings
 @commitlint/lint
 @compodoc/compodoc
-@composio/json-schema-to-zod
 @cspell/cspell-bundled-dicts
 @cspell/cspell-types
 @cspell/dict-cpp
@@ -239,7 +239,6 @@
 @deepgram/sdk
 @deepseek-ai/cordis
 @deepseek-ai/cosmokit
-@deepseek-ai/dsh-atomic-write
 @deepseek-ai/dsh-brand
 @deepseek-ai/dsh-web-fetch-http
 @deepseek-ai/schemastery
@@ -294,7 +293,6 @@
 @eslint-community/eslint-utils
 @eslint-community/regexpp
 @ethersproject/basex
-@excalidraw/excalidraw
 @excalidraw/random-username
 @expo/config
 @expo/config-plugins
@@ -313,6 +311,7 @@
 @fastify/busboy
 @fastify/formbody
 @fastify/forwarded
+@fastify/merge-json-schemas
 @fastify/proxy-addr
 @fidm/asn1
 @firebase/analytics
@@ -338,7 +337,6 @@
 @google-cloud/bigquery
 @google-cloud/common
 @google-cloud/firestore
-@google-cloud/logging
 @google-cloud/paginator
 @google-cloud/precise-date
 @google-cloud/projectify
@@ -347,7 +345,6 @@
 @google-cloud/secret-manager
 @google-cloud/storage
 @google/genai
-@googleapis/admin
 @googleapis/calendar
 @googleapis/docs
 @googleapis/drive
@@ -368,14 +365,12 @@
 @graphql-tools/schema
 @graphql-tools/utils
 @graphql-typed-document-node/core
-@grpc/grpc-js
 @hapi/shot
-@hcaptcha/react-hcaptcha
 @headlessui/tailwindcss
 @headlessui/vue
 @heroicons/react
 @hono/zod-openapi
-@hono/zod-validator
+@hotwired/stimulus
 @humanwhocodes/retry
 @iarna/toml
 @iconify/vue
@@ -442,6 +437,7 @@
 @mapbox/node-pre-gyp
 @mapbox/point-geometry
 @maplibre/maplibre-gl-style-spec
+@mastra/core
 @mastra/schema-compat
 @material/elevation
 @material/material-color-utilities
@@ -487,18 +483,15 @@
 @mui/x-virtualizer
 @n1ru4l/push-pull-async-iterable-iterator
 @napi-rs/nice
-@napi-rs/nice-android-arm-eabi
-@napi-rs/nice-android-arm64
 @napi-rs/nice-darwin-arm64
 @napi-rs/nice-darwin-x64
+@napi-rs/nice-linux-arm-gnueabihf
 @napi-rs/nice-linux-arm64-gnu
 @napi-rs/nice-linux-arm64-musl
-@napi-rs/nice-linux-ppc64-gnu
-@napi-rs/nice-linux-riscv64-gnu
-@napi-rs/nice-linux-s390x-gnu
 @napi-rs/nice-linux-x64-gnu
 @napi-rs/nice-linux-x64-musl
 @napi-rs/nice-win32-arm64-msvc
+@napi-rs/nice-win32-ia32-msvc
 @napi-rs/nice-win32-x64-msvc
 @nestjs/common
 @nestjs/core
@@ -567,7 +560,6 @@
 @peculiar/utils
 @peculiar/webcrypto
 @peculiar/x509
-@percy/cli-build
 @pkgjs/parseargs
 @playwright/test
 @pnpm/crypto.base32-hash
@@ -596,16 +588,16 @@
 @radix-ui/react-dismissable-layer
 @radix-ui/react-focus-guards
 @radix-ui/react-focus-scope
-@radix-ui/react-popover
 @radix-ui/react-portal
 @radix-ui/react-presence
 @radix-ui/react-primitive
-@radix-ui/react-roving-focus
-@radix-ui/react-tabs
 @radix-ui/react-tooltip
 @radix-ui/react-use-effect-event
 @rc-component/util
 @react-aria/focus
+@react-aria/i18n
+@react-aria/overlays
+@react-aria/utils
 @react-hook/resize-observer
 @react-native-community/slider
 @react-pdf/pdfkit
@@ -613,6 +605,7 @@
 @react-spring/core
 @react-spring/three
 @react-three/fiber
+@react-types/overlays
 @reactflow/core
 @reactflow/node-resizer
 @reactflow/node-toolbar
@@ -643,7 +636,6 @@
 @sec-ant/readable-stream
 @secretlint/formatter
 @secretlint/types
-@semantic-release/error
 @sentry/conventions
 @serverless/platform-client
 @shikijs/engine-oniguruma
@@ -671,6 +663,7 @@
 @smithy/hash-stream-node
 @smithy/invalid-dependency
 @smithy/md5-js
+@smithy/middleware-apply-body-checksum
 @smithy/middleware-content-length
 @smithy/middleware-endpoint
 @smithy/middleware-retry
@@ -694,7 +687,6 @@
 @smithy/util-stream
 @smithy/util-uri-escape
 @smithy/util-utf8
-@solana/rpc-types
 @standard-community/standard-json
 @standard-community/standard-openapi
 @standard-schema/spec
@@ -1028,10 +1020,10 @@ bidi-js
 bignumber.js
 binary-version-check
 bip174
-bip32
 bl
 blamer
 blob-to-buffer
+block-stream
 bloom-filters
 bluebird
 bmp-js
@@ -1057,11 +1049,13 @@ buffer-fill
 buffer-from
 buffer-indexof
 buffer-writer
+buffer-xor
 buffers
 buildcheck
 bun-ffi-structs
 bundle-name
 bundle-require
+bunyan
 busboy
 byte-counter
 bytes
@@ -1082,10 +1076,12 @@ cbor-extract
 cbor-x
 ccount
 ce-la-react
+chain-function
 chalk
 changelog-filename-regex
 character-entities-html4
 chart.js
+chat
 cheerio
 chokidar
 chownr
@@ -1102,6 +1098,7 @@ cli-truncate
 clickable-path
 client-only
 clone-deep
+clone-regexp
 clone-response
 cloneable-readable
 clsx
@@ -1118,7 +1115,6 @@ colorette
 colorjs.io
 colors
 combined-stream
-comma-separated-tokens
 commander
 common-ancestor-path
 common-tags
@@ -1135,6 +1131,7 @@ constructs
 content-type
 contentful-resolve-response
 continuable-cache
+conventional-changelog
 convert-to-spaces
 cookie-parser
 copy-descriptor
@@ -1206,6 +1203,7 @@ decamelize
 decode-named-character-reference
 decode-uri-component
 decompress-response
+dedent
 deep-extend
 deepmerge
 deepmerge-ts
@@ -1223,7 +1221,7 @@ detect-browser
 detect-europe-js
 detect-libc
 detect-newline
-detective-stylus
+detective-sass
 devalue
 devlop
 dexie
@@ -1328,7 +1326,6 @@ fast-deep-equal
 fast-equals
 fast-fifo
 fast-glob
-fast-json-stable-stringify
 fast-memoize
 fast-querystring
 fast-string-truncated-width
@@ -1341,6 +1338,7 @@ fast-xml-parser
 fastestsmallesttextencoderdecoder
 fastify-type-provider-zod
 fastparse
+fastq
 faye-websocket
 fbemitter
 fdir
@@ -1351,7 +1349,6 @@ figures
 file-loader
 file-type
 file-uri-to-path
-file-url
 filenamify
 fill-range
 find
@@ -1380,7 +1377,6 @@ forwarded
 fp-ts
 fragment-cache
 framer-motion
-from
 fromentries
 fs-exists-sync
 fs-extra
@@ -1392,7 +1388,6 @@ fuse.js
 gaxios
 gcp-metadata
 generator-function
-get-assigned-identifiers
 get-east-asian-width
 get-intrinsic
 get-package-type
@@ -1424,13 +1419,13 @@ got
 gpt-tokenizer
 graceful-fs
 graceful-readlink
-graphlib
 graphmatch
 graphology-layout-forceatlas2
 graphology-types
 graphology-utils
 graphql
 groq-js
+growly
 grunt-legacy-log
 grunt-legacy-log-utils
 gtoken
@@ -1467,6 +1462,7 @@ heap-js
 hermes-parser
 hermes-profile-transformer
 hi-base32
+hide-powered-by
 hogan.js
 hoist-non-react-statics
 hono
@@ -1526,7 +1522,6 @@ is-binary-path
 is-blob
 is-buffer
 is-builtin-module
-is-ci
 is-core-module
 is-data-descriptor
 is-data-view
@@ -1580,6 +1575,7 @@ is-utf8
 is-valid-glob
 is-whitespace-character
 is-word-character
+is-wsl
 isbinaryfile
 isexe
 iso-3166-1
@@ -1605,7 +1601,6 @@ jiti
 joi
 join-component
 jose
-jotai
 jotai-x
 jpeg-js
 jquery
@@ -1628,10 +1623,12 @@ jsesc
 json-2-csv
 json-diff
 json-pointer
+json-schema
 json-stream-stringify
 json-stringify-nice
 json5
 jsonc-parser
+jsonp
 jsonpath-rfc9535
 jsonschema
 jsonwebtoken
@@ -1639,7 +1636,6 @@ jssha
 jstat
 jsx-ast-utils-x
 jszip
-just-curry-it
 jwk-to-pem
 jws
 jwt-decode
@@ -1654,7 +1650,6 @@ levenary
 lib0
 libqp
 lie
-lighthouse-logger
 lightningcss
 lightningcss-linux-x64-gnu
 lightningcss-linux-x64-musl
@@ -1673,6 +1668,7 @@ lodash.defaults
 lodash.difference
 lodash.escaperegexp
 lodash.flatten
+lodash.flattendeep
 lodash.get
 lodash.groupby
 lodash.includes
@@ -1691,7 +1687,6 @@ lodash.mergewith
 lodash.once
 lodash.snakecase
 lodash.sortby
-lodash.startcase
 lodash.throttle
 lodash.truncate
 lodash.union
@@ -1725,6 +1720,7 @@ marked
 math-expression-evaluator
 math-intrinsics
 maxmin
+md5
 md5-o-matic
 mdast-util-find-and-replace
 mdast-util-from-markdown
@@ -1801,6 +1797,7 @@ mkdirp
 ml-matrix
 mnemonist
 mocha
+mocha-junit-reporter
 module-definition
 module-details-from-path
 moment
@@ -1814,6 +1811,7 @@ mpg123-decoder
 mqtt
 mrmime
 ms
+muggle-string
 multer
 multipasta
 murmurhash3js
@@ -1921,6 +1919,7 @@ p-waterfall
 pac-proxy-agent
 pac-resolver
 package-manager-detector
+pacote
 pad-left
 pad-right
 pako
@@ -1970,7 +1969,6 @@ pngjs
 point-in-polygon
 points-on-curve
 points-on-path
-polished
 polylabel
 possible-typed-array-names
 postcss
@@ -1992,6 +1990,7 @@ preact
 preact-render-to-string
 prepin
 prettier
+prettier-plugin-tailwindcss
 pretty-format
 printj
 prismjs
@@ -2018,7 +2017,6 @@ proxy-middleware
 prr
 ps-tree
 pug-walk
-pumpify
 punycode
 qrcode
 qs
@@ -2055,9 +2053,11 @@ react-native-web
 react-paginate
 react-refresh
 react-remove-scroll
+react-resizable
 react-router
 react-router-dom
 react-rx
+react-select
 react-spring
 react-style-singleton
 react-syntax-highlighter
@@ -2074,7 +2074,6 @@ recast
 redis
 reduce-function-call
 refa
-reference-spec-reader
 reflect-metadata
 reflect.getprototypeof
 reftools
@@ -2159,6 +2158,7 @@ side-channel-map
 sift
 sigmund
 signal-exit
+simple-git
 simple-plist
 simple-wcswidth
 skmeans
@@ -2180,7 +2180,6 @@ sorted-btree
 source-map
 source-map-js
 source-map-loader
-space-separated-tokens
 spacetrim
 sparse-bitfield
 spawnd
@@ -2192,6 +2191,7 @@ split
 split-on-first
 split-string
 split2
+sponge-case
 sst
 stable-hash-x
 stackback
@@ -2205,9 +2205,7 @@ std-env
 stdin-discarder
 storybook
 stream-combiner
-stream-events
 stream-replace-string
-stream-shift
 stream-to-array
 streamsearch
 streamx
@@ -2236,7 +2234,6 @@ strnum
 strtok3
 style-mod
 styled-components
-styleq
 stylis
 super-media-element
 supercluster
@@ -2257,7 +2254,6 @@ tailwindcss
 tailwindcss-animate
 tapable
 tar
-tarjan-graph
 tcp-port-used
 tdigest
 teeny-request
@@ -2316,6 +2312,7 @@ tree-sitter-cpp
 treeify
 trigram-utils
 trim-canvas
+trim-trailing-lines
 triple-beam
 truncate-json
 ts-api-utils
@@ -2350,11 +2347,9 @@ uhyphen
 uid
 uid-promise
 uint8array-extras
-uint8array-tools
 ulid
 unbox-primitive
 unc-path-regex
-underscore
 undertaker-registry
 undici
 undici-types
@@ -2364,7 +2359,6 @@ unified
 unique-string
 unist-builder
 unist-util-filter
-unist-util-find-after
 unist-util-is
 unist-util-position
 unist-util-remove-position
@@ -2380,6 +2374,8 @@ unquote
 unrs-resolver
 until-async
 untun
+upath
+urijs
 url
 url-join
 url-parse
@@ -2413,6 +2409,7 @@ vfile-message
 vfile-reporter
 video.js
 vite
+vite-plugin-commonjs
 vite-plugin-vue-inspector
 vscode-jsonrpc
 vscode-languageserver-textdocument
@@ -2432,7 +2429,6 @@ warn-once
 warning
 wasm-feature-detect
 watch
-watskeburt
 wawoff2
 web-namespaces
 web-tree-sitter
@@ -2459,6 +2455,7 @@ winston-transport
 word-wrap
 wordnet-db
 wordwrap
+workbox-broadcast-update
 workbox-cacheable-response
 workbox-core
 workbox-range-requests
@@ -2468,11 +2465,14 @@ wrap-ansi
 write-file-atomic
 ws
 x-is-string
+x-xss-protection
+xml
 xml-name-validator
 xml-naming
 xml-parser-xo
 xml2js
 xmlbuilder
+xmldoc
 xmldom
 xpath
 xss
