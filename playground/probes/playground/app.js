@@ -45,10 +45,157 @@ function nextScheduled(now = new Date()) {
   return candidate;
 }
 
+function finiteNumber(...values) {
+  for (const value of values) {
+    if (value === null || value === "") continue;
+    const number = Number(value);
+    if (Number.isFinite(number) && number >= 0) return number;
+  }
+  return null;
+}
+
+function coverageEntries(metadata = {}, status = {}) {
+  const coverage = metadata.coverage || {};
+  const reports = [status.production_report, status.recipe_report, status.crawl_report];
+  const names = new Set(Object.keys(coverage));
+  for (const report of reports) {
+    for (const name of Object.keys(report?.sources || {})) names.add(name);
+  }
+  return [...names].sort((left, right) => left.localeCompare(right)).map((name) => {
+    const declared = coverage[name];
+    const source = typeof declared === "string" ? { coverage_kind: declared } : { ...(declared || {}) };
+    for (const report of reports) Object.assign(source, report?.sources?.[name] || {});
+    return { name, source };
+  });
+}
+
+function progressKind(source) {
+  if (source.indexes?.some((index) => Object.hasOwn(index, "declaring_packages"))) return "recipes";
+  const fields = ["catalog_packages", "catalog_discovered", "catalog_live", "catalog_size",
+    "catalog_checked", "catalog_resolved", "cursor", "refresh_cursor", "since"];
+  return fields.some((field) => Object.hasOwn(source, field)) ? "catalogs" : "snapshots";
+}
+
+function sourceCardModel(name, source) {
+  const kind = progressKind(source);
+  const complete = source.coverage_kind === "exhaustive" || source.complete === true;
+  const label = statusLabel(source.coverage_kind || (source.status === "success" ? "partial" : source.status || "pending"));
+  const records = finiteNumber(source.records, source.catalog_records) || 0;
+  if (kind === "recipes") {
+    const index = source.indexes[0] || {};
+    const packages = finiteNumber(index.packages) || 0;
+    const declared = finiteNumber(index.declaring_packages) || 0;
+    return {
+      name, kind, complete, label,
+      width: packages ? Math.max(3, Math.min(100, declared / packages * 100)) : 3,
+      position: packages
+        ? `${formatNumber(declared)} / ${formatNumber(packages)} packages declare a command`
+        : source.status ? statusLabel(source.status) : "not yet collected",
+      stats: `${formatNumber(records)} records`,
+    };
+  }
+
+  if (kind === "catalogs") {
+    const denominator = finiteNumber(source.catalog_live, source.catalog_packages,
+      source.catalog_discovered, source.catalog_size);
+    let checked = finiteNumber(source.catalog_checked);
+    if (checked === null && source.catalog_live == null) {
+      checked = finiteNumber(source.cursor, source.refresh_cursor);
+    }
+    if (checked === null && source.catalog_complete === true) checked = denominator;
+    const resolved = finiteNumber(source.catalog_resolved);
+    let position;
+    if (denominator !== null && checked !== null) {
+      position = `${formatNumber(Math.min(checked, denominator))} / ${formatNumber(denominator)} checked`;
+      if (resolved !== null && resolved !== checked) position += ` · ${formatNumber(resolved)} resolved`;
+    } else if (source.since) {
+      position = Number.isFinite(Number(source.since))
+        ? `change ${formatNumber(Number(source.since))}`
+        : `through ${String(source.since).slice(0, 10)}`;
+    } else if (denominator !== null) {
+      position = `${formatNumber(denominator)} catalog entries · check progress unavailable`;
+    } else {
+      position = complete ? "catalog complete" : "in progress";
+    }
+    const progress = denominator && checked !== null
+      ? Math.min(100, checked / denominator * 100)
+      : complete ? 100 : 3;
+    const errors = finiteNumber(source.failures) || 0;
+    return {
+      name, kind, complete, label, width: progress, position,
+      stats: `${formatNumber(records)} records${errors ? ` · ${formatNumber(errors)} failures` : ""}`,
+    };
+  }
+
+  const position = source.status === "success"
+    ? (complete ? "published exhaustive snapshot" : "published partial snapshot")
+    : source.status ? statusLabel(source.status) : "not yet collected";
+  return {
+    name, kind, complete, label, width: complete ? 100 : 3, position,
+    stats: `${formatNumber(records)} records`,
+  };
+}
+
+function coverageGroups(metadata = {}, status = {}) {
+  const groups = { snapshots: [], catalogs: [], recipes: [] };
+  for (const {name, source} of coverageEntries(metadata, status)) {
+    const model = sourceCardModel(name, source);
+    groups[model.kind].push(model);
+  }
+  return groups;
+}
+
+function renderCoverageProgress() {
+  const container = $("ecosystem-progress");
+  container.replaceChildren();
+  const groups = coverageGroups(state.metadata, state.status);
+  const sections = [
+    ["snapshots", "Published source snapshots"],
+    ["catalogs", "Catalog progress · checked population"],
+    ["recipes", "Recipe repositories · declared commands"],
+  ];
+  for (const [key, title] of sections) {
+    if (!groups[key].length) continue;
+    const heading = document.createElement("div");
+    heading.className = "source-group-label";
+    heading.textContent = title;
+    container.append(heading);
+    const grid = document.createElement("div");
+    grid.className = "source-grid";
+    for (const model of groups[key]) {
+      const card = document.createElement("article");
+      card.className = "source-card";
+      const top = document.createElement("div");
+      top.className = "source-card-top";
+      const name = document.createElement("span");
+      name.className = "source-name";
+      name.textContent = model.name;
+      const status = document.createElement("span");
+      status.className = `source-status${model.complete ? " exhaustive" : ""}`;
+      status.textContent = model.label;
+      top.append(name, status);
+      const bar = document.createElement("div");
+      bar.className = "source-bar";
+      const fill = document.createElement("i");
+      fill.style.width = `${model.width}%`;
+      bar.append(fill);
+      const stats = document.createElement("div");
+      stats.className = "source-stats";
+      const position = document.createElement("span");
+      position.textContent = model.position;
+      const records = document.createElement("span");
+      records.textContent = model.stats;
+      stats.append(position, records);
+      card.append(top, bar, stats);
+      grid.append(card);
+    }
+    container.append(grid);
+  }
+}
+
 function renderOverview() {
   const metadata = state.metadata || {};
   const report = state.status?.crawl_report || {};
-  const sources = report.sources || {};
   $("metric-snapshot").textContent = metadata.snapshot || "—";
   $("metric-count").textContent = formatNumber(metadata.unique_executables);
   $("metric-sweep").textContent = statusLabel(report.coverage_kind || "partial");
@@ -86,79 +233,7 @@ function renderOverview() {
     $("forecast-detail").textContent = "At least two distinct published checkpoints are required for a forecast.";
   }
 
-  // The OS indexes come from their own pipeline: each run takes a whole file index,
-  // so they have records and a coverage kind but never a cursor to advance.
-  const osGrid = $("os-grid");
-  osGrid.replaceChildren();
-  const osSources = state.status?.production_report?.sources || {};
-  for (const name of ["debian", "ubuntu", "arch", "homebrew"]) {
-    const source = osSources[name];
-    const card = document.createElement("article");
-    card.className = "source-card";
-    const complete = source?.coverage_kind === "exhaustive";
-    const label = source ? (complete ? "exhaustive" : statusLabel(source.coverage_kind)) : "pending";
-    const position = source?.status === "success" ? "index taken whole" : source ? statusLabel(source.status) : "not yet crawled";
-    card.innerHTML = `<div class="source-card-top"><span class="source-name">${name}</span><span class="source-status ${complete ? "exhaustive" : ""}">${label}</span></div><div class="source-bar"><i style="width:${complete ? 100 : 3}%"></i></div><div class="source-stats"><span>${position}</span><span>${formatNumber(source?.records || 0)} records</span></div>`;
-    osGrid.append(card);
-  }
-
-  // A recipe repository is read whole on every run, so it has records and a coverage
-  // kind but no cursor to advance, and its evidence differs per source: vcpkg declares
-  // its tools, while xmake only declares that a package is a binary.
-  const recipeGrid = $("recipe-grid");
-  recipeGrid.replaceChildren();
-  const recipeSources = state.status?.recipe_report?.sources || {};
-  for (const name of ["vcpkg", "xmake"]) {
-    const source = recipeSources[name];
-    const card = document.createElement("article");
-    card.className = "source-card";
-    const index = source?.indexes?.[0] || {};
-    const declared = Number(index.declaring_packages || 0);
-    const packages = Number(index.packages || 0);
-    const label = source ? statusLabel(source.coverage_kind) : "pending";
-    const width = packages ? Math.max(3, Math.min(100, (declared / packages) * 100)) : 3;
-    const position = packages
-      ? `${formatNumber(declared)} / ${formatNumber(packages)} packages declare a command`
-      : source ? statusLabel(source.status) : "not yet collected";
-    card.innerHTML = `<div class="source-card-top"><span class="source-name">${name}</span><span class="source-status">${label}</span></div><div class="source-bar"><i style="width:${width}%"></i></div><div class="source-stats"><span>${position}</span><span>${formatNumber(source?.records || 0)} records</span></div>`;
-    recipeGrid.append(card);
-  }
-
-  const grid = $("source-grid");
-  grid.replaceChildren();
-  const order = ["npm", "npm-registry", "pypi", "crates", "go", "rubygems", "packagist", "nuget", "conan"];
-  for (const name of order) {
-    const source = sources[name] || { coverage_kind: "pending", complete: false };
-    const card = document.createElement("article");
-    card.className = "source-card";
-    const complete = source.coverage_kind === "exhaustive" || source.complete;
-    const npmCritical = name === "npm";
-    const label = npmCritical && complete ? "critical 100%" : complete ? "exhaustive" : statusLabel(source.coverage_kind);
-    const denominator = Number(source.catalog_live ?? source.catalog_size ?? 0);
-    const checked = Number(source.catalog_checked ?? source.cursor ?? 0);
-    const progress = denominator ? Math.min(100, (checked / denominator) * 100) : complete ? 100 : 3;
-    // npm's cursor is a replication sequence, Go's is a timestamp; "through 2537341"
-    // read like a truncated date.
-    const cursorLabel = Number.isFinite(Number(source.since))
-      ? `change ${formatNumber(Number(source.since))}`
-      : `through ${String(source.since).slice(0, 10)}`;
-    const livePosition = source.catalog_live != null
-      ? `${formatNumber(source.catalog_checked || 0)} / ${formatNumber(source.catalog_live)} live · ${formatNumber(source.catalog_dead || 0)} dead`
-      : null;
-    const position = livePosition || (source.refresh_cursor != null ? `refresh ${formatNumber(source.refresh_cursor)} / ${formatNumber(source.catalog_size)}`
-      : source.catalog_size ? `${formatNumber(source.cursor || 0)} / ${formatNumber(source.catalog_size)}`
-      : source.since ? cursorLabel : complete ? "catalog complete" : "in progress");
-    const npmPosition = npmCritical ? `critical ${position}` : name === "npm-registry" && !source.catalog_size
-      ? "registry: pending (historical public checkpoint 218,774 / 4.3 million)"
-      : position;
-    const errors = Number(source.failures || 0);
-    // Records and failures are separate facts: a run that collected thousands of records
-    // alongside two failures used to report only the failures.
-    const stats = [`${formatNumber(source.records || 0)} records`];
-    if (errors) stats.push(`${formatNumber(errors)} failures`);
-    card.innerHTML = `<div class="source-card-top"><span class="source-name">${name}</span><span class="source-status ${complete ? "exhaustive" : ""}">${label}</span></div><div class="source-bar"><i style="width:${progress}%"></i></div><div class="source-stats"><span>${npmPosition}</span><span>${stats.join(" · ")}</span></div>`;
-    grid.append(card);
-  }
+  renderCoverageProgress();
 }
 
 function asciiShard(command) {

@@ -254,6 +254,8 @@ def test_playground_port_keeps_the_pages_data_sources_and_moves_control_room_dow
     assert "https://asopitech-labs.github.io/global-executables/status.json" in script
     assert 'id="playground"' in page
     assert 'id="status"' in page
+    assert 'id="ecosystem-progress"' in page
+    assert "coverageGroups(state.metadata, state.status)" in script
     assert ".playground-layout { order: 4; }" in styles
     assert ".status-panel { order: 5;" in styles
 
