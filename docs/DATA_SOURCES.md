@@ -303,7 +303,7 @@ or a point could not be confirmed.
   a conditional branch can make it buildable. The workflow makes no per-package
   requests and never downloads or executes package source.
 - Scope: the 2026-12-10 pilot read 19,859 latest manifests and produced 8,201
-  provider rows for 7,705 distinct names across 4,836 packages. It excluded 47
+  provider rows for 7,703 distinct names across 4,836 packages. It excluded 47
   private and 33 unconditionally disabled executable components. Coverage is
   exhaustive only for the latest manifest revisions in that bounded index, not
   for older package versions, private helper programs, or executables generated

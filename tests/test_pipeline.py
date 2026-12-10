@@ -195,7 +195,7 @@ def test_hackage_coverage_declares_its_bounded_latest_manifest_population():
     assert coverage["catalog_packages"] == coverage["catalog_checked"] == 19859
     assert coverage["catalog_resolved"] == 19859
     assert coverage["catalog_records"] == 8201
-    assert coverage["catalog_commands"] == 7705
+    assert coverage["catalog_commands"] == 7703
     assert coverage["coverage_kind"] == "exhaustive"
     assert "Latest Cabal manifest" in coverage["scope"]
     assert "private libexec" in coverage["scope"]

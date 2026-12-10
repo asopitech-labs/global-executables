@@ -105,6 +105,40 @@ test-suite not-a-command
                and row["confidence"] == "direct" for row in rows)
 
 
+@pytest.mark.parametrize("name", ["brians-brain", "example"])
+def test_hackage_removes_cabal_syntax_quotes_from_executable_names(name):
+    manifest = f'''cabal-version: 1.10
+name: quoted-command
+version: 1.0
+
+executable "{name}"
+  main-is: Main.hs
+'''
+
+    names, excluded = cabal_executable_names(manifest)
+    rows = hackage_manifest(manifest, "quoted-command", "1.0", "test://hackage")
+
+    assert names == [name]
+    assert excluded == {"private": 0, "disabled": 0, "invalid": 0}
+    assert [row["command"] for row in rows] == [name]
+
+
+def test_hackage_rejects_malformed_or_space_containing_quoted_section_names():
+    manifest = '''cabal-version: 1.10
+name: invalid-commands
+version: 1.0
+
+executable "two words"
+  main-is: Spaces.hs
+
+executable "unterminated
+  main-is: Unterminated.hs
+'''
+
+    assert cabal_executable_names(manifest) == (
+        [], {"private": 0, "disabled": 0, "invalid": 0})
+
+
 def _cpp_rows():
     """C/C++ recipes, read for the strongest evidence each repository carries."""
     return (vcpkg_ports([("toolkit", "1.4.0", (ROOT / "vcpkg-portfile.cmake").read_text()),
