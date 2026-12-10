@@ -28,9 +28,10 @@ from pathlib import Path
 from collections.abc import Callable
 from typing import Any
 
-from .collectors import (coursier_apps, homebrew_metadata, jbang_catalog, package_files,
-                         record, scoop_manifests, vcpkg_ports, vcpkg_tool_names,
-                         winget_commands, windows_command, xmake_packages)
+from .collectors import (cabal_executable_names, coursier_apps, hackage_manifest,
+                         homebrew_metadata, jbang_catalog, package_files, record,
+                         scoop_manifests, vcpkg_ports, vcpkg_tool_names, winget_commands,
+                         windows_command, xmake_packages)
 from .model import read_jsonl, valid_command, write_jsonl
 
 
@@ -91,6 +92,9 @@ SOURCE_INDEXES = {
         "https://raw.githubusercontent.com/coursier/apps/main/listings/apps-contrib.json",
     ],
     "jbang": ["https://raw.githubusercontent.com/jbangdev/jbang-catalog/main/jbang-catalog.json"],
+    # Hackage's security index is the package manager's bounded bulk metadata source.
+    # It carries every Cabal manifest, so no per-package requests are needed.
+    "hackage": ["https://hackage.haskell.org/01-index.tar.gz"],
     # SDKMAN's candidate list is finite, but candidate IDs are install selectors rather
     # than command names.  The adapter resolves each stable linuxx64 distribution and
     # reads the directory that SDKMAN actually adds to PATH.
@@ -102,7 +106,8 @@ SOURCE_INDEXES = {
 SOURCE_URLS = {source: urls[0] for source, urls in SOURCE_INDEXES.items()}
 FILE_INDEX_SOURCES = {"debian", "ubuntu", "arch", "msys2"}
 COLLECTED_SOURCES = FILE_INDEX_SOURCES | {"homebrew", "scoop", "winget", "windows", "macos", "shell",
-                                          "vcpkg", "xmake", "coursier", "jbang", "sdkman"}
+                                          "vcpkg", "xmake", "coursier", "jbang", "sdkman",
+                                          "hackage"}
 # A source whose upstream declares commands for only part of its population can never
 # report the absence of a name, however completely its own index was read.
 PARTIAL_DECLARATION_SOURCES = {"winget", "vcpkg", "xmake"}
@@ -549,6 +554,68 @@ def _crawl_jbang(body: bytes, source_url: str) -> tuple[list[dict[str, Any]], di
     return rows, {
         "status": "success", "coverage_kind": "exhaustive", "records": len(rows),
         "aliases": len(aliases), "templates_excluded": len(templates), "source": source_url,
+    }
+
+
+_HACKAGE_CABAL_PATH = re.compile(
+    r"(?P<package>[^/]+)/(?P<version>[0-9]+(?:\.[0-9]+)*)/(?P=package)\.cabal\Z")
+
+
+def _crawl_hackage(body: bytes, source_url: str) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Read the latest Cabal manifest for every package from Hackage's bulk index."""
+    latest: dict[str, tuple[tuple[int, ...], str, bytes]] = {}
+    try:
+        with tarfile.open(fileobj=io.BytesIO(body), mode="r:gz") as archive:
+            for member in archive:
+                match = _HACKAGE_CABAL_PATH.fullmatch(member.name)
+                if not member.isfile() or match is None:
+                    continue
+                if member.size > 8 * 1024 * 1024:
+                    raise ProductionSourceError(
+                        f"Hackage Cabal manifest exceeds the 8 MiB safety bound: {member.name}")
+                version_text = match.group("version")
+                version = tuple(int(part) for part in version_text.split("."))
+                previous = latest.get(match.group("package"))
+                # Repeated paths are Cabal-file revisions; the last index entry wins.
+                if previous is not None and version < previous[0]:
+                    continue
+                handle = archive.extractfile(member)
+                if handle is None:
+                    raise ProductionSourceError(f"Hackage index member is unreadable: {member.name}")
+                latest[match.group("package")] = (version, version_text, handle.read())
+    except (tarfile.TarError, EOFError) as error:
+        raise ProductionSourceError(f"Hackage index is not a readable gzip tar: {error}") from error
+    if not latest:
+        raise ProductionSourceError(f"Hackage index carried no Cabal manifests: {source_url}")
+
+    rows: list[dict[str, Any]] = []
+    declaring = 0
+    private = 0
+    disabled = 0
+    invalid = 0
+    for package, (_, version, payload) in sorted(latest.items()):
+        try:
+            manifest = payload.decode("utf-8")
+        except UnicodeDecodeError as error:
+            raise ProductionSourceError(
+                f"latest Hackage Cabal manifest is not UTF-8: {package}-{version}") from error
+        names, excluded = cabal_executable_names(manifest)
+        package_rows = hackage_manifest(manifest, package, version, source_url)
+        if names:
+            declaring += 1
+        rows.extend(package_rows)
+        private += excluded["private"]
+        disabled += excluded["disabled"]
+        invalid += excluded["invalid"]
+    if invalid:
+        raise ProductionSourceError(
+            f"latest Hackage manifests declared {invalid} command names outside the dataset schema")
+    return rows, {
+        "status": "success", "coverage_kind": "exhaustive", "records": len(rows),
+        "commands": len({row["command"] for row in rows}), "packages": len(latest),
+        "declaring_packages": declaring, "private_executables_excluded": private,
+        "disabled_executables_excluded": disabled, "source": source_url,
+        REPARSED_PACKAGES: {("hackage", package) for package in latest},
     }
 
 
@@ -1068,6 +1135,8 @@ def _crawl_index(source: str, body: bytes, source_url: str) -> tuple[list[dict[s
         return _crawl_coursier(body, source_url)
     if source == "jbang":
         return _crawl_jbang(body, source_url)
+    if source == "hackage":
+        return _crawl_hackage(body, source_url)
     if source == "vcpkg":
         return _crawl_vcpkg(body, source_url)
     if source == "xmake":
@@ -1163,6 +1232,16 @@ def crawl_source(source: str, output: Path, timeout: int = 300) -> dict[str, Any
             "commands", "candidates_discovered", "candidates_checked", "artifacts_checked",
             "artifacts_reused", "unsupported_candidates", "unavailable_candidates",
             "failed_candidates", "platform")})
+    elif source == "hackage":
+        current = indexes[-1]
+        result.update({
+            "catalog_packages": current["packages"],
+            "catalog_records": current["records"],
+            "catalog_commands": current["commands"],
+            "declaring_packages": current["declaring_packages"],
+            "private_executables_excluded": current["private_executables_excluded"],
+            "disabled_executables_excluded": current["disabled_executables_excluded"],
+        })
     return result
 
 
