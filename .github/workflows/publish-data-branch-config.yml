@@ -1,0 +1,32 @@
+name: Publish data branch configuration
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "deploy/data-branch/vercel.json"
+      - "tools/publish_data_branch_vercel_config.sh"
+      - "tools/stage_data_branch_vercel_config.sh"
+      - ".github/workflows/publish-data-branch-config.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-data-branch-config
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Disable Vercel deployments on data branches
+        run: bash tools/publish_data_branch_vercel_config.sh
