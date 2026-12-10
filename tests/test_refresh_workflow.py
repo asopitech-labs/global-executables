@@ -3,6 +3,8 @@ import os
 import subprocess
 from pathlib import Path
 
+import yaml
+
 
 ROOT = Path(__file__).parents[1]
 REFRESH = (ROOT / ".github/workflows/refresh.yml").read_text()
@@ -38,6 +40,26 @@ def test_refresh_reuses_durable_os_samples_by_default():
 
     acquire = REFRESH.split("Acquire production OS indexes", 1)[1].split("Publish refreshed OS observations", 1)[0]
     assert "if: github.event_name == 'workflow_dispatch' && inputs.refresh_os_samples" in acquire
+
+
+def test_manual_refresh_forwards_an_explicit_shrink_reason():
+    workflow = yaml.safe_load(REFRESH)
+    shrink_input = workflow[True]["workflow_dispatch"]["inputs"]["allow_shrink_reason"]
+    assert shrink_input == {
+        "description": "Explicit reason for intentionally publishing fewer executable names",
+        "required": False,
+        "type": "string",
+    }
+
+    rebuild = next(
+        step
+        for step in workflow["jobs"]["refresh"]["steps"]
+        if step.get("name") == "Rebuild from production and registry inputs"
+    )
+    assert rebuild["env"]["ALLOW_SHRINK_REASON"] == "${{ inputs.allow_shrink_reason }}"
+    assert 'if test -n "$ALLOW_SHRINK_REASON"' in rebuild["run"]
+    assert 'shrink_args=(--allow-shrink-reason "$ALLOW_SHRINK_REASON")' in rebuild["run"]
+    assert '"${shrink_args[@]}"' in rebuild["run"]
 
 
 def test_refresh_publishes_os_observations_and_alerts_on_failure():
