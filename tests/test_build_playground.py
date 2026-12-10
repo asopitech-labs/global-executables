@@ -112,12 +112,30 @@ def test_playground_progress_is_data_driven_and_preserves_catalog_semantics():
                   "catalog_packages": 20, "catalog_checked": 20, "catalog_resolved": 20},
         "sdkman": {"status": "success", "coverage_kind": "partial", "records": 186,
                    "catalog_packages": 80, "catalog_checked": 80, "catalog_resolved": 72},
+        "npm": {"coverage_kind": "exhaustive"},
+        "pypi": {"coverage_kind": "partial"},
+        "go": {"coverage_kind": "partial"},
+        "conan": {"coverage_kind": "partial"},
         "hackage": {"status": "success", "coverage_kind": "exhaustive", "records": 8201,
                     "catalog_packages": 19859, "catalog_checked": 19859},
         "future-ecosystem": {"status": "success", "coverage_kind": "partial", "records": 7},
     }}
 
     status = {
+        "crawl_report": {"sources": {
+            "npm": {"status": "success", "records": 26, "catalog_live": 2500,
+                    "catalog_checked": 2500, "catalog_resolved": 2500,
+                    "catalog_unresolved": 0},
+            "pypi": {"status": "success", "records": 0, "catalog_live": 100,
+                     "catalog_checked": 60, "catalog_resolved": 64,
+                     "catalog_unresolved": 40},
+            "go": {"status": "success", "records": 0, "catalog_live": 50,
+                   "catalog_checked": 40, "catalog_resolved": 45,
+                   "catalog_unresolved": 10},
+            "conan": {"status": "success", "records": 0, "catalog_live": 20,
+                      "catalog_checked": 12, "catalog_resolved": 12,
+                      "catalog_unresolved": 8},
+        }},
         "production_report": {"sources": {
             "arch": {"status": "success", "coverage_kind": "exhaustive", "records": 24977,
                      "indexes": [{"packages": 14600}]},
@@ -129,18 +147,29 @@ def test_playground_progress_is_data_driven_and_preserves_catalog_semantics():
     }
     apps = [ROOT / "playground/app.js", ROOT / "playground/probes/playground/app.js"]
     for app in apps:
+        assert '"catalogs", "Catalog resolution progress"' in app.read_text()
         groups = browser_coverage_groups(metadata, status, app)
         catalogs = {card["name"]: card for card in groups["catalogs"]}
         snapshots = {card["name"]: card for card in groups["snapshots"]}
         recipes = {card["name"]: card for card in groups["recipes"]}
 
-        assert set(catalogs) == {"coursier", "jbang", "sdkman", "hackage"}
+        assert set(catalogs) == {
+            "conan", "coursier", "go", "hackage", "jbang", "npm", "pypi", "sdkman",
+        }
         assert snapshots["future-ecosystem"]["label"] == "partial"
         assert snapshots["arch"]["position"] == "published exhaustive snapshot"
         assert recipes["future-recipe"]["position"] == "3 / 30 packages declare a command"
-        assert catalogs["coursier"]["position"] == "110 / 110 checked"
-        assert catalogs["sdkman"]["position"] == "80 / 80 checked · 72 resolved"
+        assert catalogs["coursier"]["position"] == "110 / 110 resolved"
+        assert catalogs["sdkman"]["position"] == "72 / 80 resolved"
+        assert catalogs["sdkman"]["width"] == 90
+        assert catalogs["sdkman"]["stats"] == "8 unresolved"
         assert catalogs["sdkman"]["label"] == "partial"
+        assert catalogs["pypi"]["position"] == "60 / 100 live checked"
+        assert catalogs["pypi"]["stats"] == "40 unresolved"
+        assert catalogs["conan"]["position"] == "12 / 20 live checked"
+        assert catalogs["npm"]["position"] == "2,500 / 2,500 live checked"
+        for name in ("conan", "go", "npm", "pypi", "sdkman"):
+            assert "records" not in catalogs[name]["stats"]
 
 
 def test_registry_progress_prefers_live_catalog_fulfillment():

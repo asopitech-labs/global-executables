@@ -96,7 +96,8 @@ function sourceCardModel(name, source) {
   }
 
   if (kind === "catalogs") {
-    const denominator = finiteNumber(source.catalog_live, source.catalog_packages,
+    const live = finiteNumber(source.catalog_live);
+    const denominator = live ?? finiteNumber(source.catalog_packages,
       source.catalog_discovered, source.catalog_size);
     let checked = finiteNumber(source.catalog_checked);
     if (checked === null && source.catalog_live == null) {
@@ -104,10 +105,11 @@ function sourceCardModel(name, source) {
     }
     if (checked === null && source.catalog_complete === true) checked = denominator;
     const resolved = finiteNumber(source.catalog_resolved);
+    const completed = live === null && resolved !== null ? resolved : checked;
+    const progressLabel = live !== null ? "live checked" : resolved !== null ? "resolved" : "checked";
     let position;
-    if (denominator !== null && checked !== null) {
-      position = `${formatNumber(Math.min(checked, denominator))} / ${formatNumber(denominator)} checked`;
-      if (resolved !== null && resolved !== checked) position += ` · ${formatNumber(resolved)} resolved`;
+    if (denominator !== null && completed !== null) {
+      position = `${formatNumber(Math.min(completed, denominator))} / ${formatNumber(denominator)} ${progressLabel}`;
     } else if (source.since) {
       position = Number.isFinite(Number(source.since))
         ? `change ${formatNumber(Number(source.since))}`
@@ -117,13 +119,20 @@ function sourceCardModel(name, source) {
     } else {
       position = complete ? "catalog complete" : "in progress";
     }
-    const progress = denominator && checked !== null
-      ? Math.min(100, checked / denominator * 100)
+    const progress = denominator && completed !== null
+      ? Math.min(complete ? 100 : 99, completed / denominator * 100)
       : complete ? 100 : 3;
     const errors = finiteNumber(source.failures) || 0;
+    let unresolved = finiteNumber(source.catalog_unresolved);
+    if (unresolved === null && denominator !== null && completed !== null) {
+      unresolved = Math.max(0, denominator - completed);
+    }
+    const stats = [];
+    if (unresolved !== null) stats.push(`${formatNumber(unresolved)} unresolved`);
+    if (errors) stats.push(`${formatNumber(errors)} failures`);
     return {
       name, kind, complete, label, width: progress, position,
-      stats: `${formatNumber(records)} records${errors ? ` · ${formatNumber(errors)} failures` : ""}`,
+      stats: stats.join(" · "),
     };
   }
 
@@ -151,7 +160,7 @@ function renderCoverageProgress() {
   const groups = coverageGroups(state.metadata, state.status);
   const sections = [
     ["snapshots", "Published source snapshots"],
-    ["catalogs", "Catalog progress · checked population"],
+    ["catalogs", "Catalog resolution progress"],
     ["recipes", "Recipe repositories · declared commands"],
   ];
   for (const [key, title] of sections) {
@@ -183,9 +192,12 @@ function renderCoverageProgress() {
       stats.className = "source-stats";
       const position = document.createElement("span");
       position.textContent = model.position;
-      const records = document.createElement("span");
-      records.textContent = model.stats;
-      stats.append(position, records);
+      stats.append(position);
+      if (model.stats) {
+        const details = document.createElement("span");
+        details.textContent = model.stats;
+        stats.append(details);
+      }
       card.append(top, bar, stats);
       grid.append(card);
     }
