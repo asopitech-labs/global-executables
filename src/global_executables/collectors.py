@@ -223,7 +223,8 @@ def jbang_catalog(value, source):
 
 # --- Hackage / Cabal -------------------------------------------------------------
 
-_CABAL_EXECUTABLE = re.compile(r"executable[ \t]+(\S+)[ \t]*\Z", re.IGNORECASE)
+_CABAL_EXECUTABLE = re.compile(
+    r'executable[ \t]+(?:"([^"\s]+)"|([^"\s]+))[ \t]*\Z', re.IGNORECASE)
 _CABAL_FIELD = re.compile(r"([A-Za-z][A-Za-z0-9-]*)[ \t]*:[ \t]*(\S.*)?\Z")
 
 
@@ -254,7 +255,10 @@ def cabal_executable_names(text):
         if match is None:
             index += 1
             continue
-        name = match.group(1)
+        # Cabal section arguments may use Haskell-style double-quoted tokens even
+        # when the component name itself contains no whitespace.  The quotes are
+        # syntax and are not part of the executable name installed for the user.
+        name = match.group(1) if match.group(1) is not None else match.group(2)
         block = []
         index += 1
         while index < len(lines):
