@@ -9,6 +9,10 @@ on:
         required: false
         default: false
         type: boolean
+      allow_shrink_reason:
+        description: "Explicit reason for intentionally publishing fewer executable names"
+        required: false
+        type: string
 permissions:
   actions: write
   contents: write
@@ -153,7 +157,13 @@ jobs:
             sleep 5
           done
       - name: Rebuild from production and registry inputs
+        env:
+          ALLOW_SHRINK_REASON: ${{ inputs.allow_shrink_reason }}
         run: |
+          shrink_args=()
+          if test -n "$ALLOW_SHRINK_REASON"; then
+            shrink_args=(--allow-shrink-reason "$ALLOW_SHRINK_REASON")
+          fi
           python tools/refresh.py \
             data/production/intermediate/arch.jsonl \
             data/production/intermediate/debian.jsonl \
@@ -185,6 +195,7 @@ jobs:
             --coverage-map data/production/coverage-map.json \
             --registry-state /tmp/registry-state \
             --replace-source on-demand \
+            "${shrink_args[@]}" \
             --report reports/production-refresh.json
       - run: pytest -q
       - run: git diff --check
