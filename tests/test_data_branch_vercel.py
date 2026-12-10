@@ -104,6 +104,9 @@ def test_publisher_seeds_all_branches_and_second_run_is_a_no_op(tmp_path: Path):
             tmp_path, "--git-dir", str(remote), "show", f"{branch}:vercel.json"
         ).stdout
         assert published.encode() == CONFIG.read_bytes()
+        assert _git(
+            tmp_path, "--git-dir", str(remote), "show", f"{branch}:seed.txt"
+        ).stdout == "seed\n"
 
     subprocess.run(
         ["bash", str(PUBLISH_SCRIPT)],

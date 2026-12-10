@@ -20,8 +20,10 @@ for branch in dictionary artifact-data freshness-data; do
   target="$work_root/data-branch-config-$branch-$$"
   for attempt in 1 2 3; do
     cleanup
-    git fetch --no-tags --depth=1 "$remote" "$branch"
-    git worktree add --detach "$target" FETCH_HEAD
+    git fetch --no-tags --depth=1 --filter=blob:none "$remote" "$branch"
+    git worktree add --no-checkout --detach "$target" FETCH_HEAD
+    git -C "$target" sparse-checkout set --no-cone /vercel.json
+    git -C "$target" checkout
     bash "$script_dir/stage_data_branch_vercel_config.sh" "$target"
 
     if git -C "$target" diff --cached --quiet; then
