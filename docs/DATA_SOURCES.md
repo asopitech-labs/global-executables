@@ -72,6 +72,7 @@ or a point could not be confirmed.
 | Coursier Main and Contrib | raw.githubusercontent.com (coursier/apps) | App keys and explicit launcher `name` values | Repository license not stated; factual names only | GitHub terms | No | **Unverified** (repository license not stated) |
 | JBang default catalog | raw.githubusercontent.com (jbangdev/jbang-catalog) | Installable alias names; templates excluded | Repository license not stated; factual names only | GitHub terms | No | **Unverified** (repository license not stated) |
 | SDKMAN candidates | api.sdkman.io, broker.sdkman.io, candidate vendor artifact hosts | Executable and symlink basenames in the stable linuxx64 distribution directory SDKMAN adds to PATH | SDKMAN CLI/API source is Apache-2.0; candidate artifacts retain their own licenses; factual names only | SDKMAN and candidate-host terms; no common artifact policy found | No | **Unverified** (candidate-host terms vary) |
+| Hackage | hackage.haskell.org | Public, potentially buildable executable component names from each latest Cabal manifest in `01-index.tar.gz` | Each package uses its declared open-source license; factual names only | Hackage's bulk security index is the package-manager update path; no numeric request limit found | No | OK |
 | Debian | deb.debian.org | `Contents-amd64.gz` file lists | Not stated for index files | No published usage terms found | No | **Unverified** |
 | Ubuntu | archive.ubuntu.com | `Contents-amd64.gz` file list (noble) | Not stated for index files | Canonical IP rights policy (trademarks, redistribution of Ubuntu) | No | **Unverified** |
 | Arch Linux | geo.mirror.pkgbuild.com | `.files` databases (core, extra, multilib) | Not stated for index files | Arch Linux Terms of Service cover interactive services | No | **Unverified** |
@@ -291,6 +292,31 @@ or a point could not be confirmed.
 - Status: Coursier/JBang are **Unverified** because their catalog repository
   licenses are not stated. SDKMAN candidate-host terms vary and remain
   **Unverified**; all three publish factual names only.
+
+### Hackage
+
+- Code: `production.py` downloads Hackage's single `01-index.tar.gz` security
+  index and keeps the greatest numeric version and final Cabal-file revision for
+  every package. It records `executable <name>` components from those latest
+  manifests. A direct `scope: private` component is excluded because Cabal places
+  it under `libexec`, and a direct `buildable: false` component is excluded unless
+  a conditional branch can make it buildable. The workflow makes no per-package
+  requests and never downloads or executes package source.
+- Scope: the 2026-12-10 pilot read 19,859 latest manifests and produced 8,201
+  provider rows for 7,705 distinct names across 4,836 packages. It excluded 47
+  private and 33 unconditionally disabled executable components. Coverage is
+  exhaustive only for the latest manifest revisions in that bounded index, not
+  for older package versions, private helper programs, or executables generated
+  outside Cabal component declarations.
+- License and terms: the Hackage upload policy requires uploaded material to use
+  an open-source license and states that operators expect rights to distribute
+  uploads and format conversions (https://hackage-content-origin.haskell.org/upload).
+  The Hackage Security documentation identifies the index tarball as the metadata
+  source package clients download (https://github.com/haskell/hackage-security).
+  This project republishes factual package, version, and executable names rather
+  than Cabal files or package source. No numeric request limit was found; one bulk
+  request per scheduled run follows the intended index access pattern.
+- Status: OK.
 
 ### Debian and Ubuntu
 

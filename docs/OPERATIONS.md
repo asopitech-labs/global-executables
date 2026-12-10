@@ -42,6 +42,7 @@ dictionary rebuild.
 | Durable environment sample | Windows/macOS PATH, shell built-ins, runner images | Manual, when intentionally adding an environment or release | `artifact-data` observations |
 | Moving registry catalog | CI npm high-value population and crates.io dump; ConanCenter recipe walk; local completion boosters; CI refresh matrix for completed catalogs | Daily discovery sweep, temporary local booster, or six-hour CI refresh | `artifact-data` discovery cursor, refresh cursor, and current observations |
 | Recipe repository snapshot | vcpkg ports, xmake-repo packages | Daily single-request snapshot | `artifact-data` observations |
+| Bounded command catalog | Hackage security index; Coursier, JBang, and SDKMAN channels | Daily bounded snapshot | `artifact-data` observations and explicit catalog scope |
 | Derived rebuild | Dictionary indexes and Pages | Only after canonical publication changes; weekly refresh is a recovery backstop | `dictionary` and Pages |
 | Advisory live monitor | Representative upstream protocol/package probes | Weekly | Smoke artifact only; never canonical data |
 | Fixture scenario | Bounded freshness scheduler and parser fixtures | Manual or test suite | Test report/state only |

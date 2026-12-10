@@ -265,7 +265,7 @@ lifecycle.
 |---|---|---|
 | System packages | Debian, Ubuntu, Arch Linux | Installed package file lists |
 | macOS packages | Homebrew | Formula metadata and package contents |
-| Language registries | npm, PyPI, crates.io, Go modules, RubyGems, Packagist | Declared bins, entry points, or executable targets |
+| Language registries | npm, PyPI, crates.io, Go modules, RubyGems, Packagist, Hackage | Declared bins, entry points, or executable targets |
 | C and C++ recipes | ConanCenter, vcpkg, xmake-repo | Built file lists, tool declarations, or marked binary packages |
 
 Every provider keeps its source and a confidence level (`direct`, `filesystem`, or
@@ -517,6 +517,7 @@ Potential sources include:
 | Go modules | `package main` directories in module archives |
 | RubyGems | gemspec `executables` metadata |
 | Packagist / Composer | `composer.json` `bin` declarations in Packagist metadata |
+| Hackage / Cabal | public, buildable `executable <name>` stanzas in each latest Cabal manifest |
 | ConanCenter | `bin/` contents of the built package, read from `conanmanifest.txt` |
 | vcpkg | `vcpkg_copy_tools(TOOL_NAMES ...)` declarations in `portfile.cmake` |
 | xmake-repo | `set_kind("binary")` packages, whose command name is inferred |

@@ -1,0 +1,71 @@
+name: Hackage executable crawl
+
+# Hackage publishes one bounded security index containing every Cabal manifest.
+# The collector reads only each package's latest manifest and makes no per-package
+# requests. Private libexec components and unconditionally disabled executables are
+# excluded from PATH-command coverage.
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: hackage-crawl
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e '.[test]'
+      - name: Restore the published Hackage observations
+        run: |
+          git fetch --depth=1 origin artifact-data || true
+          mkdir -p data/production/intermediate reports
+          if git cat-file -e "origin/artifact-data:data/production/intermediate/hackage.jsonl" 2>/dev/null; then
+            git show "origin/artifact-data:data/production/intermediate/hackage.jsonl" \
+              > "data/production/intermediate/hackage.jsonl"
+          fi
+      - name: Collect the bounded Hackage index
+        run: |
+          python tools/production_crawl.py \
+            --source hackage \
+            --output-dir data/production/intermediate \
+            --report reports/hackage-crawl.json \
+            --timeout 300
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: hackage-crawl-report
+          path: reports/hackage-crawl.json
+      - name: Publish the Hackage observations
+        id: publish
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          publish_output="$(SOURCES='' OBSERVATION_SOURCES='hackage' \
+            OBSERVATION_REPORT=reports/hackage-crawl.json \
+            PUBLISH_MAX_ATTEMPTS=3 bash tools/crawl_parallel.sh publish)"
+          printf '%s\n' "$publish_output"
+          if printf '%s\n' "$publish_output" | grep -qx 'observations changed'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Refresh the dictionary after a catalog change
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run refresh.yml --ref main

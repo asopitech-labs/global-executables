@@ -189,6 +189,18 @@ def test_java_channel_coverage_declares_its_bounded_catalogs():
     assert "linuxx64" in coverage["sdkman"]["scope"]
 
 
+def test_hackage_coverage_declares_its_bounded_latest_manifest_population():
+    coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())["hackage"]
+
+    assert coverage["catalog_packages"] == coverage["catalog_checked"] == 19859
+    assert coverage["catalog_resolved"] == 19859
+    assert coverage["catalog_records"] == 8201
+    assert coverage["catalog_commands"] == 7705
+    assert coverage["coverage_kind"] == "exhaustive"
+    assert "Latest Cabal manifest" in coverage["scope"]
+    assert "private libexec" in coverage["scope"]
+
+
 def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
     coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())
     pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"

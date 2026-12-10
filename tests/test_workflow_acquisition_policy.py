@@ -437,3 +437,30 @@ def test_refresh_refuses_to_publish_jvm_coverage_before_catalog_observations_exi
     assert 'test ! -s "data/production/intermediate/${source}.jsonl"' in gate
     assert "run jvm-channels.yml first" in gate
     assert "exit 1" in gate
+
+
+def test_hackage_snapshot_publishes_and_refreshes_only_on_change():
+    hackage = workflow("hackage.yml")
+    triggers = trigger_block(hackage)
+    refresh = workflow("refresh.yml")
+
+    assert 'cron: "23 6 * * *"' in triggers
+    assert "01-index.tar.gz" not in hackage  # acquisition URL stays centralized in production.py
+    assert "--source hackage" in hackage
+    assert "OBSERVATION_SOURCES='hackage'" in hackage
+    assert "OBSERVATION_REPORT=reports/hackage-crawl.json" in hackage
+    assert "grep -qx 'observations changed'" in hackage
+    assert "steps.publish.outputs.changed == 'true'" in hackage
+    assert "gh workflow run refresh.yml --ref main" in hackage
+    assert "data/production/intermediate/hackage.jsonl" in refresh
+
+
+def test_refresh_refuses_to_publish_hackage_coverage_before_observations_exist():
+    refresh = workflow("refresh.yml")
+    gate = refresh.split("Require bounded Hackage observations", 1)[1].split(
+        "Acquire production OS indexes", 1
+    )[0]
+
+    assert 'test ! -s "data/production/intermediate/hackage.jsonl"' in gate
+    assert "run hackage.yml first" in gate
+    assert "exit 1" in gate

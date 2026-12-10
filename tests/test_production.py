@@ -9,7 +9,8 @@ import pytest
 from global_executables.production import (ACCUMULATING_SOURCES, COLLECTED_SOURCES,
                                            SDKMAN_CACHE_SCHEMA, SDKMAN_PARSER_REVISION,
                                            ProductionSourceError, _arch_text,
-                                           _crawl_coursier, _crawl_homebrew, _crawl_jbang,
+                                           _crawl_coursier, _crawl_hackage, _crawl_homebrew,
+                                           _crawl_jbang,
                                            _crawl_os, _crawl_sdkman, _sdkman_archive_commands,
                                            _sdkman_hook_kind,
                                            _merge_observations, crawl_sources,
@@ -120,6 +121,40 @@ def test_jbang_catalog_reports_aliases_and_excludes_templates():
     assert coverage["aliases"] == coverage["records"] == 2
     assert coverage["templates_excluded"] == 1
     assert coverage["coverage_kind"] == "exhaustive"
+
+
+def _tar_member(archive, name, payload):
+    info = tarfile.TarInfo(name)
+    info.size = len(payload)
+    archive.addfile(info, BytesIO(payload))
+
+
+def test_hackage_bulk_index_uses_latest_version_and_latest_revision():
+    stream = BytesIO()
+    with tarfile.open(fileobj=stream, mode="w:gz") as archive:
+        _tar_member(archive, "demo/1.0/demo.cabal",
+                    b"name: demo\nversion: 1.0\nexecutable old\n  main-is: Old.hs\n")
+        _tar_member(archive, "demo/2.0/demo.cabal",
+                    b"name: demo\nversion: 2.0\nexecutable first-revision\n  main-is: Main.hs\n")
+        _tar_member(archive, "private/1/private.cabal",
+                    b"name: private\nversion: 1\nexecutable helper\n  scope: private\n  main-is: H.hs\n")
+        _tar_member(archive, "demo/2.0/demo.cabal",
+                    b"name: demo\nversion: 2.0\nexecutable current\n  main-is: Main.hs\n")
+        # A late tar entry for an older version must not replace the package maximum.
+        _tar_member(archive, "demo/1.0/demo.cabal",
+                    b"name: demo\nversion: 1.0\nexecutable stale-revision\n  main-is: Old.hs\n")
+
+    rows, coverage = _crawl_hackage(stream.getvalue(), "test://01-index.tar.gz")
+
+    assert [(row["command"], row["package"], row["version"]) for row in rows] == [
+        ("current", "demo", "2.0")]
+    assert coverage == {
+        "status": "success", "coverage_kind": "exhaustive", "records": 1,
+        "commands": 1, "packages": 2, "declaring_packages": 1,
+        "private_executables_excluded": 1, "disabled_executables_excluded": 0,
+        "source": "test://01-index.tar.gz", "_reparsed_packages": {
+            ("hackage", "demo"), ("hackage", "private")},
+    }
 
 
 def test_java_channel_crawl_aggregates_bounded_catalog_metrics(tmp_path, monkeypatch):

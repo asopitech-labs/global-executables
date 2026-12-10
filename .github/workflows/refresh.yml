@@ -66,7 +66,7 @@ jobs:
           for source in \
             arch debian ubuntu homebrew msys2 scoop winget windows \
             npm npm-registry pypi crates go rubygems packagist nuget macos shell \
-            conan vcpkg xmake coursier jbang sdkman on-demand; do
+            conan vcpkg xmake coursier jbang sdkman hackage on-demand; do
             transport="data/production/transport/${source}-observations"
             if git cat-file -e "origin/artifact-data:${transport}/manifest.json" 2>/dev/null; then
               rm -rf /tmp/artifact-transport
@@ -94,6 +94,12 @@ jobs:
               exit 1
             fi
           done
+      - name: Require bounded Hackage observations
+        run: |
+          if test ! -s "data/production/intermediate/hackage.jsonl"; then
+            echo "::error::Missing hackage catalog observations; run hackage.yml first"
+            exit 1
+          fi
       - name: Acquire production OS indexes
         if: github.event_name == 'workflow_dispatch' && inputs.refresh_os_samples
         run: |
@@ -167,6 +173,7 @@ jobs:
             data/production/intermediate/coursier.jsonl \
             data/production/intermediate/jbang.jsonl \
             data/production/intermediate/sdkman.jsonl \
+            data/production/intermediate/hackage.jsonl \
             data/production/intermediate/msys2.jsonl \
             data/production/intermediate/scoop.jsonl \
             data/production/intermediate/winget.jsonl \

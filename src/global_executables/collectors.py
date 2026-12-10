@@ -3,7 +3,7 @@ from __future__ import annotations
 import json, re, tarfile, zipfile
 from pathlib import Path
 
-from .model import normalize_repository
+from .model import normalize_repository, valid_command
 
 EXEC_DIRS = ("/bin/", "/sbin/", "/usr/bin/", "/usr/sbin/", "/usr/local/bin/", "/usr/local/sbin/")
 
@@ -219,6 +219,90 @@ def jbang_catalog(value, source):
                    language="jvm", registry="jbang-default")
             for alias, descriptor in sorted(aliases.items())
             if isinstance(alias, str) and _is_command_name(alias) and isinstance(descriptor, dict)]
+
+
+# --- Hackage / Cabal -------------------------------------------------------------
+
+_CABAL_EXECUTABLE = re.compile(r"executable[ \t]+(\S+)[ \t]*\Z", re.IGNORECASE)
+_CABAL_FIELD = re.compile(r"([A-Za-z][A-Za-z0-9-]*)[ \t]*:[ \t]*(\S.*)?\Z")
+
+
+def cabal_executable_names(text):
+    """Return public, potentially buildable executable component names.
+
+    Cabal component headers are top-level declarations.  ``scope: private`` puts an
+    executable in ``libexec`` instead of the user's binary directory, while a direct
+    ``buildable: false`` disables it.  Conditional nested fields are treated as
+    alternate configurations: an explicit nested ``public`` or ``true`` keeps a
+    component when at least one configuration can expose it.
+
+    The returned counters make deliberate exclusions visible to coverage reporting.
+    """
+    lines = text.expandtabs().splitlines()
+    content = [line for line in lines if line.strip() and not line.lstrip().startswith("--")]
+    if not content:
+        return [], {"private": 0, "disabled": 0, "invalid": 0}
+    top_indent = min(len(line) - len(line.lstrip()) for line in content)
+    public = []
+    excluded = {"private": 0, "disabled": 0, "invalid": 0}
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        stripped = line.strip()
+        indent = len(line) - len(line.lstrip())
+        match = _CABAL_EXECUTABLE.fullmatch(stripped) if indent == top_indent else None
+        if match is None:
+            index += 1
+            continue
+        name = match.group(1)
+        block = []
+        index += 1
+        while index < len(lines):
+            child = lines[index]
+            child_stripped = child.strip()
+            child_indent = len(child) - len(child.lstrip())
+            if (child_stripped and not child.lstrip().startswith("--")
+                    and child_indent <= indent):
+                break
+            if child_stripped and not child.lstrip().startswith("--"):
+                block.append((child_indent, child_stripped))
+            index += 1
+
+        field_indents = [field_indent for field_indent, value in block
+                         if _CABAL_FIELD.fullmatch(value)]
+        direct_indent = min(field_indents, default=indent + 1)
+        direct = {}
+        nested = {}
+        for field_indent, value in block:
+            field = _CABAL_FIELD.fullmatch(value)
+            if field is None:
+                continue
+            target = direct if field_indent == direct_indent else nested
+            target.setdefault(field.group(1).casefold(), []).append(
+                (field.group(2) or "").strip().casefold())
+
+        scope = direct.get("scope", ["public"])[-1]
+        buildable = direct.get("buildable", ["true"])[-1]
+        conditionally_public = "public" in nested.get("scope", [])
+        conditionally_buildable = "true" in nested.get("buildable", [])
+        if scope == "private" and not conditionally_public:
+            excluded["private"] += 1
+        elif buildable == "false" and not conditionally_buildable:
+            excluded["disabled"] += 1
+        elif not valid_command(name):
+            excluded["invalid"] += 1
+        else:
+            public.append(name)
+    return sorted(set(public)), excluded
+
+
+def hackage_manifest(text, package, version, source):
+    """Build direct records from one latest Hackage Cabal manifest."""
+    names, _ = cabal_executable_names(text)
+    return [record(name, "hackage", package, version, source=source,
+                   source_type="language_package", package_system="cabal",
+                   language="haskell", registry="hackage", latest_version=version)
+            for name in names]
 
 # --- C and C++ recipe registries ---------------------------------------------------
 # C and C++ have no single registry, and none of the three recipe repositories answers

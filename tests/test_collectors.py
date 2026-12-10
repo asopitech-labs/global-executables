@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
-from global_executables.collectors import (conan_manifest_commands, coursier_apps, crates_manifest,
+from global_executables.collectors import (cabal_executable_names, conan_manifest_commands,
+                                           coursier_apps, crates_manifest, hackage_manifest,
                                            homebrew_metadata, jbang_catalog, npm_metadata,
                                            package_files, strip_cmake_comments, vcpkg_ports,
                                            vcpkg_tool_names, version_sort_key, xmake_packages)
@@ -64,6 +65,44 @@ def test_jbang_records_aliases_but_not_templates():
     assert all(row["ecosystem"] == "jbang-app" and row["package_system"] == "jbang"
                for row in rows)
     assert "github" not in {row["command"] for row in rows}
+
+
+def test_hackage_keeps_public_executables_and_reports_deliberate_exclusions():
+    manifest = """cabal-version: 3.0
+name: demo
+version: 2.0
+
+executable demo
+  main-is: Main.hs
+
+executable helper
+  scope: private
+  main-is: Helper.hs
+
+executable disabled
+  buildable: false
+  main-is: Disabled.hs
+
+executable conditional
+  buildable: false
+  if os(linux)
+    buildable: true
+  main-is: Conditional.hs
+
+test-suite not-a-command
+  type: exitcode-stdio-1.0
+"""
+
+    names, excluded = cabal_executable_names(manifest)
+    rows = hackage_manifest(manifest, "demo", "2.0", "test://hackage")
+
+    assert names == ["conditional", "demo"]
+    assert excluded == {"private": 1, "disabled": 1, "invalid": 0}
+    assert [(row["command"], row["package"], row["version"]) for row in rows] == [
+        ("conditional", "demo", "2.0"), ("demo", "demo", "2.0")]
+    assert all(row["ecosystem"] == "hackage" and row["package_system"] == "cabal"
+               and row["language"] == "haskell" and row["registry"] == "hackage"
+               and row["confidence"] == "direct" for row in rows)
 
 
 def _cpp_rows():
