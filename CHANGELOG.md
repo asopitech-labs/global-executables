@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Go toolchain: 1.26.11 to 1.26.12 in `go.mod` and the digest-pinned crawler
+  and booster images, fixing the reachable standard-library vulnerabilities
+  GO-2026-7052, GO-2026-7051, and GO-2026-7049.
+
 - Package universe (#191): add a traceable package record for first/last version
   publication times and current direct dependency declarations. PyPI, npm and
   RubyGems have bounded resumable HTTP collectors; crates.io has a registry-scale
