@@ -1,0 +1,433 @@
+"""Package-universe normalization and bounded registry collection.
+
+The executable dictionary already maps a command to provider ``ecosystem`` and
+``package``.  Those two fields are the foreign key for the records written here;
+routes to the same package do not create another identity or a collision.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import os
+import re
+import tempfile
+import urllib.parse
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+from .model import dumps, filename, shard
+
+SCHEMA_VERSION = 1
+ECOSYSTEM = re.compile(r"^[a-z][a-z0-9-]*$")
+PYPI_BASE = "https://pypi.org/pypi"
+NPM_BASE = "https://registry.npmjs.org"
+RUBYGEMS_BASE = "https://rubygems.org/api/v1"
+CRATES_DUMP = "https://static.crates.io/db-dump.tar.gz"
+CRATES_API = "https://crates.io/api/v1/crates"
+
+FetchJSON = Callable[[str], Any]
+
+
+def _timestamp(value: Any) -> str | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _release(version: Any, published_at: Any, source_url: str) -> dict[str, str] | None:
+    timestamp = _timestamp(published_at)
+    if not isinstance(version, str) or not version or timestamp is None:
+        return None
+    return {"version": version, "published_at": timestamp, "source_url": source_url}
+
+
+def _dependency(name: Any, requirement: Any, kind: str = "runtime", *,
+                optional: bool = False, target: Any = None) -> dict[str, Any] | None:
+    if not isinstance(name, str) or not name.strip():
+        return None
+    result: dict[str, Any] = {
+        "name": name.strip(),
+        "requirement": requirement if isinstance(requirement, str) else None,
+        "kind": kind,
+        "optional": bool(optional),
+    }
+    if isinstance(target, str) and target.strip():
+        result["target"] = target.strip()
+    return result
+
+
+def _sort_dependencies(values: Iterable[dict[str, Any] | None]) -> list[dict[str, Any]]:
+    unique = {
+        json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")): value
+        for value in values if value is not None
+    }
+    return sorted(unique.values(), key=lambda value: (
+        value["name"].casefold(), value["name"], value["kind"], value["requirement"] or "",
+        value.get("target", ""), value["optional"],
+    ))
+
+
+def _record(ecosystem: str, package: str, first: dict[str, str] | None,
+            last: dict[str, str] | None, dependency_version: str | None,
+            dependencies: Iterable[dict[str, Any] | None],
+            source_urls: list[tuple[str, str, str]], collected_at: str,
+            *, dependency_status: str = "known") -> dict[str, Any]:
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "ecosystem": ecosystem,
+        "package": package,
+        "first_version": first,
+        "last_version": last,
+        "dependency_version": dependency_version,
+        "dependency_status": dependency_status,
+        "dependencies": _sort_dependencies(dependencies),
+        "provenance": [
+            {"role": role, "source_url": url, "collected_at": collected_at, "method": method}
+            for role, url, method in source_urls
+        ],
+    }
+
+
+_PYPI_REQUIREMENT = re.compile(
+    r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]]+\])?\s*(.*)$")
+
+
+def pypi_package(value: dict[str, Any], source_url: str, collected_at: str) -> dict[str, Any]:
+    """Normalize one project-level PyPI JSON response."""
+    info = value.get("info") if isinstance(value.get("info"), dict) else {}
+    package = info.get("name")
+    if not isinstance(package, str) or not package:
+        raise ValueError("PyPI metadata has no project name")
+    releases = value.get("releases") if isinstance(value.get("releases"), dict) else {}
+    dated: list[tuple[str, str]] = []
+    for version, files in releases.items():
+        timestamps = sorted(filter(None, (
+            _timestamp(file.get("upload_time_iso_8601") or file.get("upload_time"))
+            for file in files if isinstance(file, dict)
+        ))) if isinstance(files, list) else []
+        if isinstance(version, str) and version and timestamps:
+            dated.append((timestamps[0], version))
+    dated.sort()
+    selected_name = info.get("version")
+    first = _release(dated[0][1], dated[0][0], source_url) if dated else None
+    last = _release(dated[-1][1], dated[-1][0], source_url) if dated else None
+    dependencies = []
+    for raw in info.get("requires_dist") or []:
+        if not isinstance(raw, str):
+            continue
+        match = _PYPI_REQUIREMENT.match(raw)
+        if match:
+            requirement = match.group(2).strip() or None
+            optional = bool(requirement and re.search(r"\bextra\s*==", requirement))
+            dependencies.append(_dependency(match.group(1), requirement,
+                                            "optional" if optional else "runtime",
+                                            optional=optional))
+    return _record("pypi", package, first, last,
+                   selected_name if isinstance(selected_name, str) else None, dependencies,
+                   [("versions-and-dependencies", source_url, "pypi-project-json")], collected_at,
+                   dependency_status="known" if isinstance(info.get("requires_dist"), list) else "unavailable")
+
+
+def _npm_dependencies(version: dict[str, Any]) -> list[dict[str, Any] | None]:
+    result: list[dict[str, Any] | None] = []
+    optional_names = set((version.get("optionalDependencies") or {}).keys())
+    for field, kind in (("dependencies", "runtime"), ("devDependencies", "development"),
+                        ("peerDependencies", "peer"), ("optionalDependencies", "optional"),
+                        ("acceptDependencies", "accepted")):
+        entries = version.get(field)
+        if not isinstance(entries, dict):
+            continue
+        for name, requirement in entries.items():
+            if kind == "runtime" and name in optional_names:
+                continue  # npm specifies that optionalDependencies overrides dependencies
+            peer_meta = (version.get("peerDependenciesMeta") or {}).get(name, {})
+            optional = kind == "optional" or name in optional_names or (
+                kind == "peer" and isinstance(peer_meta, dict) and peer_meta.get("optional") is True)
+            result.append(_dependency(name, requirement, kind, optional=optional))
+    return result
+
+
+def npm_package(value: dict[str, Any], source_url: str, collected_at: str) -> dict[str, Any]:
+    """Normalize one full npm packument."""
+    package = value.get("name")
+    if not isinstance(package, str) or not package:
+        raise ValueError("npm packument has no package name")
+    times = value.get("time") if isinstance(value.get("time"), dict) else {}
+    versions = value.get("versions") if isinstance(value.get("versions"), dict) else {}
+    selected_name = (value.get("dist-tags") or {}).get("latest")
+    dated = sorted(
+        (timestamp, version) for version, raw in times.items()
+        if version not in {"created", "modified"} and (timestamp := _timestamp(raw)) is not None
+    )
+    first = _release(dated[0][1], dated[0][0], source_url) if dated else None
+    last = _release(dated[-1][1], dated[-1][0], source_url) if dated else None
+    selected_value = versions.get(selected_name) if isinstance(selected_name, str) else None
+    status = "known" if isinstance(selected_value, dict) else "unavailable"
+    return _record("npm", package, first, last,
+                   selected_name if isinstance(selected_name, str) else None,
+                   _npm_dependencies(selected_value) if isinstance(selected_value, dict) else [],
+                   [("versions-and-dependencies", source_url, "npm-full-packument")], collected_at,
+                   dependency_status=status)
+
+
+def rubygems_package(versions: list[dict[str, Any]], latest: dict[str, Any],
+                     versions_url: str, latest_url: str, collected_at: str) -> dict[str, Any]:
+    """Normalize RubyGems versions history and current gem metadata."""
+    package = latest.get("name")
+    if not isinstance(package, str) or not package:
+        raise ValueError("RubyGems metadata has no gem name")
+    dated = sorted(
+        (timestamp, str(item.get("number"))) for item in versions if isinstance(item, dict)
+        if item.get("number") is not None and (timestamp := _timestamp(item.get("created_at"))) is not None
+    )
+    selected_name = latest.get("version")
+    first = _release(dated[0][1], dated[0][0], versions_url) if dated else None
+    last = _release(dated[-1][1], dated[-1][0], versions_url) if dated else None
+    dependencies: list[dict[str, Any] | None] = []
+    raw_dependencies = latest.get("dependencies")
+    if isinstance(raw_dependencies, dict):
+        for field, kind in (("runtime", "runtime"), ("development", "development")):
+            entries = raw_dependencies.get(field)
+            if isinstance(entries, list):
+                dependencies.extend(_dependency(item.get("name"), item.get("requirements"), kind)
+                                    for item in entries if isinstance(item, dict))
+    return _record("rubygems", package, first, last,
+                   selected_name if isinstance(selected_name, str) else None, dependencies,
+                   [("versions", versions_url, "rubygems-versions-api"),
+                    ("dependencies", latest_url, "rubygems-gem-api")], collected_at,
+                   dependency_status="known" if isinstance(raw_dependencies, dict) else "unavailable")
+
+
+def crates_dump_records(tables: dict[str, bytes], source_url: str,
+                        collected_at: str) -> list[dict[str, Any]]:
+    """Normalize the four relevant CSV tables from the official crates.io dump."""
+    def rows(name: str) -> list[dict[str, str]]:
+        try:
+            return list(csv.DictReader(io.StringIO(tables[name].decode("utf-8-sig"))))
+        except KeyError as error:
+            raise ValueError(f"crates.io dump is missing {name}") from error
+
+    crates = {row["id"]: row for row in rows("crates.csv")}
+    versions_by_crate: dict[str, list[dict[str, str]]] = {}
+    versions_by_id: dict[str, dict[str, str]] = {}
+    for version in rows("versions.csv"):
+        if version.get("crate_id") not in crates:
+            continue
+        versions_by_crate.setdefault(version["crate_id"], []).append(version)
+        versions_by_id[version["id"]] = version
+    dependencies_by_version: dict[str, list[dict[str, str]]] = {}
+    for dependency in rows("dependencies.csv"):
+        if dependency.get("version_id") in versions_by_id:
+            dependencies_by_version.setdefault(dependency["version_id"], []).append(dependency)
+    kind_names = {"0": "runtime", "1": "development", "2": "build"}
+    records = []
+    for crate_id, crate in sorted(crates.items(), key=lambda item: item[1].get("name", "")):
+        versions = [version for version in versions_by_crate.get(crate_id, [])
+                    if _timestamp(version.get("created_at")) is not None]
+        if not versions:
+            continue
+        versions.sort(key=lambda item: (_timestamp(item.get("created_at")) or "", item.get("num", "")))
+        active = [version for version in versions if str(version.get("yanked", "")).lower() not in {"t", "true", "1"}]
+        selected_row = (active or versions)[-1]
+        dependencies = []
+        for raw in dependencies_by_version.get(selected_row["id"], []):
+            target_crate = crates.get(raw.get("crate_id", ""), {})
+            name = raw.get("explicit_name") or target_crate.get("name")
+            dependencies.append(_dependency(name, raw.get("req"), kind_names.get(raw.get("kind", ""), "unknown"),
+                                            optional=str(raw.get("optional", "")).lower() in {"t", "true", "1"},
+                                            target=raw.get("target")))
+        records.append(_record(
+            "crates", crate["name"],
+            _release(versions[0].get("num"), versions[0].get("created_at"), source_url),
+            _release(versions[-1].get("num"), versions[-1].get("created_at"), source_url),
+            selected_row.get("num"), dependencies,
+            [("versions-and-dependencies", source_url, "crates-io-database-dump")], collected_at,
+        ))
+    return records
+
+
+def crates_api_package(value: dict[str, Any], dependency_value: dict[str, Any],
+                       versions_url: str, dependencies_url: str,
+                       collected_at: str) -> dict[str, Any]:
+    """Normalize a bounded crates.io API pilot; production uses the DB dump."""
+    crate = value.get("crate") if isinstance(value.get("crate"), dict) else {}
+    package = crate.get("name")
+    if not isinstance(package, str) or not package:
+        raise ValueError("crates.io API metadata has no crate name")
+    versions = value.get("versions") if isinstance(value.get("versions"), list) else []
+    dated = sorted(
+        (timestamp, str(item.get("num"))) for item in versions if isinstance(item, dict)
+        if item.get("num") is not None and (timestamp := _timestamp(item.get("created_at"))) is not None
+    )
+    selected_name = crate.get("default_version") or crate.get("max_stable_version") or crate.get("max_version")
+    kind_names = {"normal": "runtime", "dev": "development", "build": "build"}
+    dependencies = []
+    raw_dependencies = dependency_value.get("dependencies")
+    if isinstance(raw_dependencies, list):
+        for raw in raw_dependencies:
+            if isinstance(raw, dict):
+                dependencies.append(_dependency(
+                    raw.get("explicit_name") or raw.get("crate_id"), raw.get("req"),
+                    kind_names.get(raw.get("kind"), "unknown"),
+                    optional=raw.get("optional") is True, target=raw.get("target")))
+    return _record(
+        "crates", package,
+        _release(dated[0][1], dated[0][0], versions_url) if dated else None,
+        _release(dated[-1][1], dated[-1][0], versions_url) if dated else None,
+        selected_name if isinstance(selected_name, str) else None, dependencies,
+        [("versions", versions_url, "crates-io-bounded-api-pilot"),
+         ("dependencies", dependencies_url, "crates-io-bounded-api-pilot")], collected_at,
+        dependency_status="known" if isinstance(raw_dependencies, list) else "unavailable",
+    )
+
+
+def package_record_path(ecosystem: str, package: str) -> str:
+    """Return the dictionary-relative path for one provider foreign key."""
+    if not isinstance(ecosystem, str) or not ECOSYSTEM.fullmatch(ecosystem):
+        raise ValueError(f"invalid package ecosystem: {ecosystem!r}")
+    if not isinstance(package, str) or not package:
+        raise ValueError("package name must be a non-empty string")
+    return f"data/packages/{ecosystem}/{shard(package)}/{filename(package)}"
+
+
+def publish_package_records(root: Path, records: Iterable[dict[str, Any]]) -> int:
+    """Atomically replace supplied package records in deterministic dictionary paths."""
+    count = 0
+    seen: set[tuple[str, str]] = set()
+    for record in sorted(records, key=lambda item: (item["ecosystem"], item["package"].casefold(), item["package"])):
+        key = (record["ecosystem"], record["package"])
+        if key in seen:
+            raise ValueError(f"duplicate package metadata record: {key[0]}/{key[1]}")
+        seen.add(key)
+        path = root / package_record_path(*key)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".tmp-")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                handle.write(dumps(record))
+            os.replace(temporary, path)
+        except BaseException:
+            Path(temporary).unlink(missing_ok=True)
+            raise
+        count += 1
+    return count
+
+
+def collect_http_package(ecosystem: str, package: str, fetch_json: FetchJSON,
+                         collected_at: str) -> tuple[dict[str, Any], int]:
+    """Collect one package through official HTTP metadata; return record and requests."""
+    quoted = urllib.parse.quote(package, safe="" if ecosystem != "npm" else "@")
+    if ecosystem == "pypi":
+        url = f"{PYPI_BASE}/{quoted}/json"
+        return pypi_package(fetch_json(url), url, collected_at), 1
+    if ecosystem == "npm":
+        url = f"{NPM_BASE}/{quoted}"
+        return npm_package(fetch_json(url), url, collected_at), 1
+    if ecosystem == "rubygems":
+        versions_url = f"{RUBYGEMS_BASE}/versions/{quoted}.json"
+        latest_url = f"{RUBYGEMS_BASE}/gems/{quoted}.json"
+        return rubygems_package(fetch_json(versions_url), fetch_json(latest_url),
+                                versions_url, latest_url, collected_at), 2
+    if ecosystem == "crates":
+        versions_url = f"{CRATES_API}/{quoted}"
+        value = fetch_json(versions_url)
+        crate = value.get("crate") if isinstance(value, dict) else None
+        selected_name = crate.get("default_version") if isinstance(crate, dict) else None
+        if not isinstance(selected_name, str) or not selected_name:
+            raise ValueError("crates.io API metadata has no default version")
+        dependencies_url = f"{CRATES_API}/{quoted}/{urllib.parse.quote(selected_name, safe='')}/dependencies"
+        return crates_api_package(value, fetch_json(dependencies_url), versions_url,
+                                  dependencies_url, collected_at), 2
+    raise ValueError(f"unsupported HTTP package ecosystem: {ecosystem}")
+
+
+def queue_digest(ecosystem: str, packages: Iterable[str]) -> str:
+    payload = json.dumps([ecosystem, sorted(set(packages))], separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(payload.encode()).hexdigest()
+
+
+def _atomic_json(path: Path, value: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".tmp-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            handle.write(dumps(value))
+        os.replace(temporary, path)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+
+
+def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, root: Path,
+                   fetch_json: FetchJSON, collected_at: str, budget: int) -> dict[str, Any]:
+    """Run a fixed, resumable package queue and checkpoint after every verdict.
+
+    The queue digest prevents a cursor from being reused with a different population.
+    Failed packages stay pending and record bounded diagnostic text; a later run retries
+    them before declaring the queue complete.
+    """
+    names = sorted({name.strip() for name in packages if isinstance(name, str) and name.strip()})
+    digest = queue_digest(ecosystem, names)
+    if state_path.is_file():
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        if state.get("version") != 1 or state.get("ecosystem") != ecosystem:
+            raise ValueError("package metadata queue state has a different format or ecosystem")
+        if state.get("queue_digest") != digest:
+            raise ValueError("package metadata queue changed; use a new state path")
+    else:
+        state = {"version": 1, "ecosystem": ecosystem, "queue_digest": digest,
+                 "completed": [], "failures": {}}
+    completed = set(state.get("completed", []))
+    failures = state.get("failures", {}) if isinstance(state.get("failures"), dict) else {}
+    processed = requests = succeeded = 0
+    for package in names:
+        if processed >= max(0, budget) or package in completed:
+            continue
+        processed += 1
+        package_requests = 0
+
+        def counted_fetch(url: str):
+            nonlocal package_requests
+            package_requests += 1
+            return fetch_json(url)
+
+        try:
+            record, request_count = collect_http_package(
+                ecosystem, package, counted_fetch, collected_at)
+            assert request_count == package_requests
+            publish_package_records(root, [record])
+            completed.add(package)
+            failures.pop(package, None)
+            succeeded += 1
+        except Exception as error:  # each package is an independent durable queue item
+            prior = failures.get(package, {})
+            failures[package] = {
+                "attempts": int(prior.get("attempts", 0)) + 1,
+                "error": f"{type(error).__name__}: {error}"[:500],
+            }
+        requests += package_requests
+        state["completed"] = sorted(completed)
+        state["failures"] = dict(sorted(failures.items()))
+        _atomic_json(state_path, state)
+    pending = [package for package in names if package not in completed]
+    return {
+        "ecosystem": ecosystem,
+        "queue_digest": digest,
+        "catalog_packages": len(names),
+        "processed": processed,
+        "succeeded": succeeded,
+        "requests": requests,
+        "completed": len(completed),
+        "pending": len(pending),
+        "failures": len(failures),
+        "complete": not pending and not failures,
+    }

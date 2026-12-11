@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from global_executables.pipeline import rebuild
+from global_executables.package_metadata import npm_package, publish_package_records
 from global_executables.validation import validate_dictionary
 
 
@@ -107,6 +108,7 @@ def test_program_branch_ignores_generated_dictionary_artifacts():
     ignored = _read(".gitignore").splitlines()
     assert {
         "data/executables/",
+        "data/packages/",
         "data/indexes/",
         "data/metadata.json",
         "data/history.json",
@@ -133,6 +135,24 @@ def test_published_dictionary_validator_checks_generated_contract(tmp_path):
     metadata["unique_executables"] += 1
     metadata_path.write_text(json.dumps(metadata))
     with pytest.raises(ValueError, match="canonical file count"):
+        validate_dictionary(tmp_path, ROOT)
+
+
+def test_published_dictionary_validator_checks_optional_package_records(tmp_path):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")),
+            "2026-08-14")
+    record = npm_package({
+        "name": "@scope/demo", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+        "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+    }, "https://registry.npmjs.org/@scope%2Fdemo", "2026-12-11T08:10:00Z")
+    publish_package_records(tmp_path, [record])
+    assert validate_dictionary(tmp_path, ROOT)["packages"] == 1
+
+    path = next((tmp_path / "data/packages").glob("**/*.json"))
+    value = json.loads(path.read_text())
+    value["ecosystem"] = "pypi"
+    path.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="path mismatch"):
         validate_dictionary(tmp_path, ROOT)
 
 

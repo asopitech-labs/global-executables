@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 from referencing import Registry, Resource
 
 from .model import filename, shard
+from .package_metadata import package_record_path
 
 
 def _json(path: Path):
@@ -39,11 +40,13 @@ def validate_dictionary(
     executable_validator = None
     metadata_validator = None
     aggregates_validator = None
+    package_validator = None
     if validate_schema:
         provider_schema = _json(schema_root / "schema/provider.schema.json")
         executable_schema = _json(schema_root / "schema/executable.schema.json")
         metadata_schema = _json(schema_root / "schema/metadata.schema.json")
         aggregates_schema = _json(schema_root / "schema/aggregates.schema.json")
+        package_schema = _json(schema_root / "schema/package-metadata.schema.json")
         registry = Registry().with_resource(
             provider_schema["$id"], Resource.from_contents(provider_schema)
         )
@@ -55,6 +58,9 @@ def validate_dictionary(
         )
         aggregates_validator = Draft202012Validator(
             aggregates_schema, format_checker=FormatChecker()
+        )
+        package_validator = Draft202012Validator(
+            package_schema, format_checker=FormatChecker()
         )
 
     metadata = _json(metadata_path)
@@ -113,6 +119,22 @@ def validate_dictionary(
             f"{metadata['unique_executables']} != {len(commands)}"
         )
 
+    package_keys: set[tuple[str, str]] = set()
+    package_paths = sorted((data / "packages").glob("**/*.json"))
+    for path in package_paths:
+        record = _json(path)
+        if package_validator is not None:
+            package_validator.validate(record)
+        key = (record["ecosystem"], record["package"])
+        expected = root / package_record_path(*key)
+        if path != expected:
+            raise ValueError(
+                f"package metadata path mismatch for {key[0]}/{key[1]}: {path.relative_to(root)}"
+            )
+        if key in package_keys:
+            raise ValueError(f"duplicate package metadata record: {key[0]}/{key[1]}")
+        package_keys.add(key)
+
     if aggregates is not None:
         if aggregates["snapshot"] != metadata["snapshot"]:
             raise ValueError("aggregates snapshot does not match metadata snapshot")
@@ -169,6 +191,7 @@ def validate_dictionary(
 
     return {
         "executables": len(commands),
+        "packages": len(package_keys),
         "indexes": len(index_paths),
         "aggregates": 1 if aggregates is not None else 0,
     }

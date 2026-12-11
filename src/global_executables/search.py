@@ -7,6 +7,7 @@ from typing import Any
 
 from .coverage import coverage_scope as negative_coverage_scope, coverage_warnings
 from .model import filename, provider_matches_scope, shard, valid_command
+from .package_metadata import package_record_path
 
 
 class DatasetIndexError(RuntimeError):
@@ -58,6 +59,22 @@ class Dataset:
             if not providers:
                 return None
             value = {**value, "providers": providers}
+        return value
+
+    def get_package(self, ecosystem: str, package: str) -> dict[str, Any] | None:
+        """Resolve an executable provider's ecosystem/package foreign key."""
+        if not ecosystem or not package:
+            return None
+        try:
+            relative = package_record_path(ecosystem, package)
+        except ValueError:
+            return None
+        raw = self._read_bytes(relative)
+        if raw is None:
+            return None
+        value = json.loads(raw)
+        if value.get("ecosystem") != ecosystem or value.get("package") != package:
+            return None
         return value
 
     def check(self, name: str, scope: dict[str, str] | None = None) -> dict[str, Any]:

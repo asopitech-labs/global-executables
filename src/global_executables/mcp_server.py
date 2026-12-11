@@ -23,7 +23,7 @@ from .installation import resolve_installation as _resolve_installation
 from .remote import DEFAULT_DATASET_URL, RemoteDataset
 from .search import Dataset
 
-SCHEMAS = {"executable", "provider", "intermediate", "metadata"}
+SCHEMAS = {"executable", "provider", "intermediate", "metadata", "package-metadata"}
 
 
 def _truthy(value: str | None) -> bool:

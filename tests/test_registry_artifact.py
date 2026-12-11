@@ -321,7 +321,7 @@ def test_source_package_budget_overrides_the_shared_budget(tmp_path, monkeypatch
     assert report["sources"]["crates"]["package_budget"] == 10_000
 
 
-def test_crates_api_requests_are_paced_but_other_hosts_are_not(monkeypatch):
+def test_registry_requests_use_host_specific_pacing(monkeypatch):
     slept = []
     monkeypatch.setattr(registry_artifact.time, "sleep", slept.append)
     monkeypatch.setattr(registry_artifact, "_last_request", {})
@@ -331,9 +331,13 @@ def test_crates_api_requests_are_paced_but_other_hosts_are_not(monkeypatch):
     registry_artifact._throttle("https://crates.io/api/v1/crates/demo/1.0.0/download")
     assert len(slept) == 1 and 0 < slept[0] <= 1.0
 
+    registry_artifact._throttle("https://rubygems.org/api/v1/versions/demo.json")
+    registry_artifact._throttle("https://rubygems.org/api/v1/gems/demo.json")
+    assert len(slept) == 2 and 0 < slept[1] <= 0.1
+
     registry_artifact._throttle("https://static.crates.io/crates/demo/demo-1.0.0.crate")
     registry_artifact._throttle("https://pypi.org/simple/")
-    assert len(slept) == 1  # CDN mirrors and other registries keep their own pace
+    assert len(slept) == 2  # CDN mirrors and other registries keep their own pace
 
 
 def test_fetch_backs_off_on_rate_limiting_instead_of_failing(monkeypatch):
