@@ -3,6 +3,7 @@ package registryinspect
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/url"
 	"strings"
@@ -49,8 +50,11 @@ func (i *PackagistInspector) Inspect(ctx context.Context, work gocrawl.ModuleWor
 	}
 	versions := payload.Packages[work.Module]
 	if len(versions) == 0 {
-		result.Verdict = gocrawl.VerdictSuccess
-		return result
+		// Packagist keeps withdrawn names in packages/list.json and answers their
+		// /p2 endpoint with 200 plus an empty version list. This is a settled
+		// negative result, not a successful check: a success without Latest is not
+		// recorded and would otherwise be requested on every rotation forever.
+		return classifyResult(ctx, result, permanentError{errors.New("package has no versions")})
 	}
 	latest := versions[0]
 	version := latest.Version

@@ -386,7 +386,7 @@ rather than assumed:
 | PyPI | yanked releases keep serving their files; `info.version` already skips them | nothing to skip; a release with no wheel or sdist is permanent |
 | Go | the proxy excludes retracted versions from `@latest` | nothing to skip; unknown modules 404 |
 | NuGet | the search catalogue omits unlisted packages; deleted ones 404 | permanent on the first answer |
-| Packagist | removed packages 404 | permanent on the first answer |
+| Packagist | removed packages 404, or their `/p2` document has an empty version list | permanent on the first answer |
 
 The two that need the flag read first are the two where metadata answers `200` while
 the artifact host refuses. Fetching those bought a `403` on every pass: 38 yanked gems
