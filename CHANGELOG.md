@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Package universe (#191): add a traceable package record for first/last version
+  publication times and current direct dependency declarations. PyPI, npm and
+  RubyGems have bounded resumable HTTP collectors; crates.io has a registry-scale
+  database-dump collector plus a one-request-per-second named-package pilot path.
+  The deterministic `data/packages/{ecosystem}/...` layout is resolved from an
+  executable provider's existing ecosystem/package key, is available through local
+  and remote `Dataset` readers, and is validated by a strict bundled JSON Schema.
+
 - Dictionary: Go names that `go install` can never produce (not a valid import path
   element, e.g. `" 01_facade"`, `"Zadatak 1"`, `"01_选择排序"`) are dropped. The Go
   walk stopped extracting them in #120, but 8,852 names published by earlier walks

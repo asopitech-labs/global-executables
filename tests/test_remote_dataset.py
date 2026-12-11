@@ -10,6 +10,7 @@ from global_executables import __version__
 from global_executables.cli import main as cli_main
 from global_executables.mcp_server import create_server, open_dataset
 from global_executables.pipeline import rebuild
+from global_executables.package_metadata import npm_package, publish_package_records
 from global_executables.remote import DatasetUnavailableError, RemoteDataset
 from global_executables.search import Dataset
 
@@ -66,6 +67,18 @@ def test_remote_lookup_matches_a_local_checkout_and_fetches_only_what_it_needs(o
     assert "data/metadata.json" in fetched
     assert not any(path.startswith("data/executables/gi/") and "git" not in path for path in fetched)
     assert len(origin.fetched("data/metadata.json")) == 1  # metadata is reused, not refetched per call
+
+
+def test_remote_package_lookup_follows_provider_foreign_key(origin, tmp_path):
+    record = npm_package({
+        "name": "@scope/demo", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+        "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+    }, "https://registry.npmjs.org/@scope%2Fdemo", "2026-12-11T08:10:00Z")
+    publish_package_records(origin.root, [record])
+
+    assert remote(origin, tmp_path).get_package("npm", "@scope/demo") == record
+    fetched = {path for path, _ in origin.requests}
+    assert any(path.startswith("data/packages/npm/") for path in fetched)
 
 
 def test_unchanged_files_are_revalidated_with_their_etag(origin, tmp_path):
@@ -156,6 +169,8 @@ async def test_server_over_remote_dataset_reports_its_version_and_tool_effects(o
     assert next(tool for tool in tools if tool.name == "discover_published_package").annotations.readOnlyHint is False
     schema = await server.read_resource("global-executables://schema/executable")
     assert json.loads(schema[0].content)["title"] == "Canonical executable record"
+    package_schema = await server.read_resource("global-executables://schema/package-metadata")
+    assert json.loads(package_schema[0].content)["title"] == "Package universe record"
 
 
 def test_cli_mcp_subcommand_forwards_its_arguments(monkeypatch):

@@ -42,7 +42,7 @@ USER_AGENT = "global-executables-registry-crawl/1.0 (+https://github.com/asopite
 CRATES_DB_DUMP = "https://static.crates.io/db-dump.tar.gz"
 # crates.io asks crawlers for at most one request per second and answers 429 well before
 # a CI runner's natural pace.  Only the API host is paced; its CDN mirrors are not.
-HOST_MIN_INTERVAL = {"crates.io": 1.0}
+HOST_MIN_INTERVAL = {"crates.io": 1.0, "rubygems.org": 0.1}
 # ConanCenter binaries are rebuilt without a recipe commit, which no feed announces, so
 # its rotation may skip a package for less long than a feed-covered source's.
 BACKOFF_MAX_DAYS_CONAN = 30
