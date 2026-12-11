@@ -22,7 +22,7 @@ func TestPackagistInspectorProducesComposerBinObservations(t *testing.T) {
 	defer server.Close()
 
 	result := NewPackagistInspector(Config{BaseURL: server.URL, RequestTimeout: time.Second}).Inspect(
-		context.Background(), gocrawl.ModuleWork{Module: "demo/tool"},
+		t.Context(), gocrawl.ModuleWork{Module: "demo/tool"},
 	)
 	if result.Verdict != gocrawl.VerdictSuccess || len(result.Observations) != 2 {
 		t.Fatalf("result=%+v", result)
@@ -42,7 +42,7 @@ func TestPackagistInspectorSupportsStringBinAndHomepage(t *testing.T) {
 	defer server.Close()
 
 	result := NewPackagistInspector(Config{BaseURL: server.URL, RequestTimeout: time.Second}).Inspect(
-		context.Background(), gocrawl.ModuleWork{Module: "demo/tool"},
+		t.Context(), gocrawl.ModuleWork{Module: "demo/tool"},
 	)
 	if result.Verdict != gocrawl.VerdictSuccess || len(result.Observations) != 1 ||
 		result.Observations[0].Command != "demo" || result.Observations[0].Repository == nil ||
@@ -50,7 +50,7 @@ func TestPackagistInspectorSupportsStringBinAndHomepage(t *testing.T) {
 		t.Fatalf("result=%+v", result)
 	}
 	empty := NewPackagistInspector(Config{BaseURL: server.URL, RequestTimeout: time.Second}).Inspect(
-		context.Background(), gocrawl.ModuleWork{Module: "demo/empty"},
+		t.Context(), gocrawl.ModuleWork{Module: "demo/empty"},
 	)
 	if empty.Verdict != gocrawl.VerdictSuccess || len(empty.Observations) != 0 {
 		t.Fatalf("missing bin result=%+v", empty)
@@ -65,13 +65,16 @@ func TestPackagistInspectorClassifiesBadInputs(t *testing.T) {
 	}{
 		{"malformed", http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = w.Write([]byte(`{"packages":`)) }), gocrawl.VerdictRetry},
 		{"withdrawn", http.NotFoundHandler(), gocrawl.VerdictPermanent},
+		{"withdrawn empty version list", http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			_, _ = w.Write([]byte(`{"packages":{"demo/tool":[]}}`))
+		}), gocrawl.VerdictPermanent},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			server := httptest.NewServer(test.handler)
 			defer server.Close()
 			result := NewPackagistInspector(Config{BaseURL: server.URL, RequestTimeout: time.Second}).Inspect(
-				context.Background(), gocrawl.ModuleWork{Module: "demo/tool"},
+				t.Context(), gocrawl.ModuleWork{Module: "demo/tool"},
 			)
 			if result.Verdict != test.verdict {
 				t.Fatalf("result=%+v", result)
@@ -97,7 +100,7 @@ func TestPackagistInspectorUsesSharedRequestPolicies(t *testing.T) {
 			BaseURL: server.URL, RequestTimeout: time.Second, MaxAttempts: 2,
 			Sleep: func(context.Context, time.Duration) error { return nil },
 		})
-		result := inspector.Inspect(context.Background(), gocrawl.ModuleWork{Module: "demo/tool"})
+		result := inspector.Inspect(t.Context(), gocrawl.ModuleWork{Module: "demo/tool"})
 		if result.Verdict != gocrawl.VerdictSuccess || requests != 2 || inspector.Metrics().RateLimited != 1 {
 			t.Fatalf("result=%+v requests=%d metrics=%+v", result, requests, inspector.Metrics())
 		}
@@ -108,7 +111,7 @@ func TestPackagistInspectorUsesSharedRequestPolicies(t *testing.T) {
 		defer server.Close()
 		result := NewPackagistInspector(Config{
 			BaseURL: server.URL, RequestTimeout: time.Millisecond, PackageTimeout: time.Second, MaxAttempts: 1,
-		}).Inspect(context.Background(), gocrawl.ModuleWork{Module: "demo/tool"})
+		}).Inspect(t.Context(), gocrawl.ModuleWork{Module: "demo/tool"})
 		if result.Verdict != gocrawl.VerdictRetry || !result.UncountedRetry {
 			t.Fatalf("result=%+v", result)
 		}
@@ -119,7 +122,7 @@ func TestPackagistInspectorUsesSharedRequestPolicies(t *testing.T) {
 			return nil, &netError{errors.New("connection reset")}
 		})}
 		result := NewPackagistInspector(Config{BaseURL: "https://example.test", Client: client, MaxAttempts: 1}).Inspect(
-			context.Background(), gocrawl.ModuleWork{Module: "demo/tool"},
+			t.Context(), gocrawl.ModuleWork{Module: "demo/tool"},
 		)
 		if result.Verdict != gocrawl.VerdictRetry || !result.UncountedRetry {
 			t.Fatalf("result=%+v", result)
@@ -144,7 +147,7 @@ func TestPackagistInspectorUsesSharedRequestPolicies(t *testing.T) {
 		defer server.Close()
 		result := NewPackagistInspector(Config{
 			BaseURL: server.URL, RequestTimeout: time.Second, MaxAttempts: 1, MaxMetadataBytes: 8,
-		}).Inspect(context.Background(), gocrawl.ModuleWork{Module: "demo/tool"})
+		}).Inspect(t.Context(), gocrawl.ModuleWork{Module: "demo/tool"})
 		if result.Verdict != gocrawl.VerdictRetry || result.UncountedRetry {
 			t.Fatalf("result=%+v", result)
 		}
