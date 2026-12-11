@@ -13,6 +13,8 @@ import json
 import os
 import re
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
@@ -99,6 +101,10 @@ def _record(ecosystem: str, package: str, first: dict[str, str] | None,
 
 _PYPI_REQUIREMENT = re.compile(
     r"^\s*([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]]+\])?\s*(.*)$")
+
+
+def _normalized_pypi_name(value: str) -> str:
+    return re.sub(r"[-_.]+", "-", value).lower()
 
 
 def pypi_package(value: dict[str, Any], source_url: str, collected_at: str) -> dict[str, Any]:
@@ -322,13 +328,56 @@ def publish_package_records(root: Path, records: Iterable[dict[str, Any]]) -> in
     return count
 
 
+def provider_package_catalog(root: Path, ecosystems: Iterable[str]) -> dict[str, list[str]]:
+    """Return package identities referenced by the materialized executable dictionary."""
+    selected = set(ecosystems)
+    invalid = sorted(ecosystem for ecosystem in selected if not ECOSYSTEM.fullmatch(ecosystem))
+    if invalid:
+        raise ValueError(f"invalid package ecosystems: {invalid!r}")
+    catalog: dict[str, set[str]] = {ecosystem: set() for ecosystem in sorted(selected)}
+    for path in sorted((root / "data/executables").glob("**/*.json")):
+        value = json.loads(path.read_text(encoding="utf-8"))
+        for provider in value.get("providers", []):
+            if not isinstance(provider, dict):
+                continue
+            ecosystem = provider.get("ecosystem")
+            package = provider.get("package")
+            if ecosystem in catalog and isinstance(package, str) and package.strip():
+                catalog[ecosystem].add(package.strip())
+    return {ecosystem: sorted(packages) for ecosystem, packages in catalog.items()}
+
+
+def prune_package_records(root: Path, ecosystem: str, packages: Iterable[str]) -> int:
+    """Remove records no longer referenced by the current provider catalog."""
+    names = {package for package in packages if isinstance(package, str) and package}
+    if not names:
+        raise ValueError(f"refusing to prune an empty {ecosystem} provider catalog")
+    expected = {root / package_record_path(ecosystem, package) for package in names}
+    base = root / "data/packages" / ecosystem
+    removed = 0
+    for path in sorted(base.glob("**/*.json")):
+        if path not in expected:
+            path.unlink()
+            removed += 1
+    for directory in sorted(base.glob("*"), reverse=True):
+        if directory.is_dir() and not any(directory.iterdir()):
+            directory.rmdir()
+    return removed
+
+
 def collect_http_package(ecosystem: str, package: str, fetch_json: FetchJSON,
                          collected_at: str) -> tuple[dict[str, Any], int]:
     """Collect one package through official HTTP metadata; return record and requests."""
     quoted = urllib.parse.quote(package, safe="" if ecosystem != "npm" else "@")
     if ecosystem == "pypi":
         url = f"{PYPI_BASE}/{quoted}/json"
-        return pypi_package(fetch_json(url), url, collected_at), 1
+        record = pypi_package(fetch_json(url), url, collected_at)
+        if _normalized_pypi_name(record["package"]) != _normalized_pypi_name(package):
+            raise ValueError(
+                f"PyPI metadata package {record['package']!r} does not match provider {package!r}"
+            )
+        record["package"] = package
+        return record, 1
     if ecosystem == "npm":
         url = f"{NPM_BASE}/{quoted}"
         return npm_package(fetch_json(url), url, collected_at), 1
@@ -367,30 +416,89 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
         raise
 
 
+def _failure_details(error: Exception) -> dict[str, Any]:
+    result: dict[str, Any] = {"error": f"{type(error).__name__}: {error}"[:500]}
+    category = getattr(error, "category", None)
+    status_code = getattr(error, "status_code", None)
+    if isinstance(category, str):
+        result["category"] = category
+    elif isinstance(error, TimeoutError):
+        result["category"] = "timeout"
+    if isinstance(status_code, int):
+        result["status_code"] = status_code
+    elif isinstance(error, urllib.error.HTTPError):
+        result["status_code"] = error.code
+    return result
+
+
 def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, root: Path,
-                   fetch_json: FetchJSON, collected_at: str, budget: int) -> dict[str, Any]:
+                   fetch_json: FetchJSON, collected_at: str, budget: int, *,
+                   reconcile_queue: bool = False, refresh_complete: bool = False,
+                   clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
     """Run a fixed, resumable package queue and checkpoint after every verdict.
 
     The queue digest prevents a cursor from being reused with a different population.
-    Failed packages stay pending and record bounded diagnostic text; a later run retries
-    them before declaring the queue complete.
+    Failed packages stay pending and record bounded diagnostic text. Scheduled refresh
+    cycles give every package one verdict before starting the next cycle, so one
+    permanently unavailable package cannot prevent successful records from refreshing.
     """
     names = sorted({name.strip() for name in packages if isinstance(name, str) and name.strip()})
     digest = queue_digest(ecosystem, names)
+    started = clock()
+    state_changed = False
     if state_path.is_file():
         state = json.loads(state_path.read_text(encoding="utf-8"))
         if state.get("version") != 1 or state.get("ecosystem") != ecosystem:
             raise ValueError("package metadata queue state has a different format or ecosystem")
         if state.get("queue_digest") != digest:
-            raise ValueError("package metadata queue changed; use a new state path")
+            if not reconcile_queue:
+                raise ValueError("package metadata queue changed; use a new state path")
+            name_set = set(names)
+            state["queue_digest"] = digest
+            state["completed"] = sorted(name_set.intersection(state.get("completed", [])))
+            state["failures"] = {
+                package: failure for package, failure in state.get("failures", {}).items()
+                if package in name_set
+            }
+            state["attempted"] = sorted(
+                name_set.intersection(state.get("attempted", []))
+            )
+            state["cursor"] = 0
+            state_changed = True
     else:
         state = {"version": 1, "ecosystem": ecosystem, "queue_digest": digest,
-                 "completed": [], "failures": {}}
+                 "completed": [], "failures": {}, "attempted": [], "cursor": 0,
+                 "cycle": 1, "cycle_started_at": collected_at}
+        state_changed = True
     completed = set(state.get("completed", []))
     failures = state.get("failures", {}) if isinstance(state.get("failures"), dict) else {}
-    processed = requests = succeeded = 0
-    for package in names:
-        if processed >= max(0, budget) or package in completed:
+    attempted = set(state.get("attempted", []))
+    if "attempted" not in state:
+        attempted = completed.union(failures)
+        state["attempted"] = sorted(attempted)
+        state_changed = True
+    if "cycle" not in state:
+        state["cycle"] = 1
+        state_changed = True
+    if refresh_complete and names and attempted == set(names):
+        completed.clear()
+        attempted.clear()
+        state["completed"] = []
+        state["attempted"] = []
+        state["cursor"] = 0
+        state["cycle"] = int(state.get("cycle", 1)) + 1
+        state["cycle_started_at"] = collected_at
+        state_changed = True
+    if state_changed:
+        _atomic_json(state_path, state)
+    processed = requests = succeeded = dated_records = dependency_edges = 0
+    run_failures = final_429_failures = timeout_failures = 0
+    start_index = int(state.get("cursor", 0)) % len(names) if names else 0
+    order = list(range(start_index, len(names))) + list(range(0, start_index))
+    for index in order:
+        package = names[index]
+        already_visited = attempted if refresh_complete else completed
+        if processed >= max(0, budget) or package in already_visited:
             continue
         processed += 1
         package_requests = 0
@@ -406,16 +514,26 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
             assert request_count == package_requests
             publish_package_records(root, [record])
             completed.add(package)
+            attempted.add(package)
             failures.pop(package, None)
             succeeded += 1
+            dated_records += int(record["first_version"] is not None and record["last_version"] is not None)
+            dependency_edges += len(record["dependencies"])
         except Exception as error:  # each package is an independent durable queue item
             prior = failures.get(package, {})
+            details = _failure_details(error)
             failures[package] = {
                 "attempts": int(prior.get("attempts", 0)) + 1,
-                "error": f"{type(error).__name__}: {error}"[:500],
+                **details,
             }
+            attempted.add(package)
+            run_failures += 1
+            final_429_failures += int(details.get("status_code") == 429)
+            timeout_failures += int(details.get("category") == "timeout")
         requests += package_requests
+        state["cursor"] = (index + 1) % len(names) if names else 0
         state["completed"] = sorted(completed)
+        state["attempted"] = sorted(attempted)
         state["failures"] = dict(sorted(failures.items()))
         _atomic_json(state_path, state)
     pending = [package for package in names if package not in completed]
@@ -425,7 +543,16 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
         "catalog_packages": len(names),
         "processed": processed,
         "succeeded": succeeded,
+        "run_failures": run_failures,
         "requests": requests,
+        "dated_records": dated_records,
+        "dependency_edges": dependency_edges,
+        "final_429_failures": final_429_failures,
+        "timeout_failures": timeout_failures,
+        "elapsed_seconds": round(clock() - started, 3),
+        "cycle": int(state.get("cycle", 1)),
+        "attempted": len(attempted),
+        "cycle_complete": attempted == set(names),
         "completed": len(completed),
         "pending": len(pending),
         "failures": len(failures),

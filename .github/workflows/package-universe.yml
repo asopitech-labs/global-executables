@@ -1,0 +1,129 @@
+name: Collect package universe metadata
+
+# This workflow is the only writer for package-universe checkpoints and records.
+# A single job keeps all four registries in one ordered collection/publication sequence.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      package_budget:
+        description: "Maximum provider packages collected per ecosystem"
+        required: false
+        default: "100"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: package-universe-metadata
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e '.[test]'
+      - name: Restore dictionary and package checkpoints
+        run: |
+          git fetch --depth=1 origin dictionary artifact-data
+          git worktree add /tmp/package-universe-dictionary origin/dictionary
+          mkdir -p data/production/package-universe-state reports/package-universe
+          if git cat-file -e origin/artifact-data:data/production/package-universe-state 2>/dev/null; then
+            git archive origin/artifact-data data/production/package-universe-state \
+              | tar -x -C .
+          fi
+      - name: Derive provider package queues
+        run: |
+          python tools/package_metadata_crawl.py catalog \
+            --root /tmp/package-universe-dictionary \
+            --output-dir data/production/package-universe-catalogs
+      - name: Run bounded resumable collection
+        env:
+          PACKAGE_BUDGET: ${{ inputs.package_budget || '100' }}
+        run: |
+          for source in pypi npm rubygems crates; do
+            test -s "data/production/package-universe-catalogs/${source}.txt"
+            python tools/package_metadata_crawl.py run "${source}" \
+              --packages "data/production/package-universe-catalogs/${source}.txt" \
+              --state "data/production/package-universe-state/${source}.json" \
+              --root /tmp/package-universe-dictionary \
+              --report "reports/package-universe/${source}.json" \
+              --budget "${PACKAGE_BUDGET}" \
+              --reconcile-queue --refresh-complete --prune
+          done
+      - name: Validate package records with the dictionary
+        run: |
+          python tools/validate_dictionary.py \
+            --root /tmp/package-universe-dictionary \
+            --schema-root "$GITHUB_WORKSPACE"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: package-universe-reports
+          path: reports/package-universe/*.json
+      - name: Publish package records to the dictionary
+        run: |
+          git -C /tmp/package-universe-dictionary config user.name github-actions[bot]
+          git -C /tmp/package-universe-dictionary config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git -C /tmp/package-universe-dictionary add -A data/packages
+          if git -C /tmp/package-universe-dictionary diff --cached --quiet; then
+            echo "Package records are unchanged."
+            exit 0
+          fi
+          git -C /tmp/package-universe-dictionary commit -m "Refresh package universe metadata"
+          for attempt in 1 2 3; do
+            git -C /tmp/package-universe-dictionary fetch origin dictionary
+            git -C /tmp/package-universe-dictionary rebase origin/dictionary
+            python tools/validate_dictionary.py \
+              --root /tmp/package-universe-dictionary \
+              --schema-root "$GITHUB_WORKSPACE"
+            if git -C /tmp/package-universe-dictionary push origin HEAD:dictionary; then
+              break
+            fi
+            if test "${attempt}" = 3; then
+              echo "::error::Unable to publish package records after three attempts"
+              exit 1
+            fi
+          done
+      - name: Publish checkpoints after dictionary success
+        run: |
+          git worktree add --no-checkout /tmp/package-universe-state origin/artifact-data
+          git -C /tmp/package-universe-state sparse-checkout set --cone \
+            data/production/package-universe-state reports/package-universe
+          git -C /tmp/package-universe-state reset --hard HEAD
+          mkdir -p \
+            /tmp/package-universe-state/data/production/package-universe-state \
+            /tmp/package-universe-state/reports/package-universe
+          cp data/production/package-universe-state/*.json \
+            /tmp/package-universe-state/data/production/package-universe-state/
+          cp reports/package-universe/*.json \
+            /tmp/package-universe-state/reports/package-universe/
+          git -C /tmp/package-universe-state config user.name github-actions[bot]
+          git -C /tmp/package-universe-state config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git -C /tmp/package-universe-state add \
+            data/production/package-universe-state reports/package-universe
+          if git -C /tmp/package-universe-state diff --cached --quiet; then
+            echo "Package checkpoints are unchanged."
+            exit 0
+          fi
+          git -C /tmp/package-universe-state commit -m "Checkpoint package universe collection"
+          for attempt in 1 2 3; do
+            git -C /tmp/package-universe-state fetch origin artifact-data
+            git -C /tmp/package-universe-state rebase origin/artifact-data
+            if git -C /tmp/package-universe-state push origin HEAD:artifact-data; then
+              break
+            fi
+            if test "${attempt}" = 3; then
+              echo "::error::Unable to publish package checkpoints after three attempts"
+              exit 1
+            fi
+          done

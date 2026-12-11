@@ -1,8 +1,9 @@
 # Package universe: release dates and dependency edges
 
 Issue [#191](https://github.com/asopitech-labs/global-executables/issues/191)
-tracks this work. This document defines the first implementation phase; it does
-not authorize a production-wide crawl.
+tracks this work. This document defines the package metadata contract and the
+bounded production collection added in Phase 2. It does not authorize a
+full-registry crawl.
 
 ## Purpose and identity
 
@@ -79,12 +80,28 @@ It checkpoints every package verdict atomically. Successful names are skipped
 on restart; failed names remain pending with bounded diagnostic text. The caller
 sets a package budget per pass.
 
+The Phase 2 daily job derives the four provider-package queues from the current
+`dictionary` branch and owns them under one non-cancelling Actions concurrency
+group. Each package receives at most one verdict per refresh cycle. A cycle may
+therefore advance after recording failures; a permanently removed provider does
+not freeze successful package records at their previous collection time. Queue
+changes retain verdicts only for package keys still referenced by the dictionary.
+
+The default bound is 100 provider packages per ecosystem per daily pass. PyPI,
+npm, and RubyGems use the Phase 1 HTTP collectors. The crates.io job remains a
+bounded provider subset and uses the one-request-per-second API path; a future
+full-registry crates collection must use the official database dump. The job
+publishes validated `data/packages/**` records to `dictionary` first, then writes
+its per-ecosystem checkpoint and yield report to `artifact-data`. That order can
+repeat work after a checkpoint publication failure, but it cannot advance a
+checkpoint past an unpublished dictionary record.
+
 Requests reuse the registry crawler's identifying User-Agent, bounded retries,
 `Retry-After` handling, timeouts, and per-host token buckets. RubyGems is paced
-at no more than 10 API requests/second. The crates collector uses the bulk dump
-recommended by crates.io instead of a package loop. A later distributed rollout
-must assign queue/hash ranges through the existing work ledger so CI and boosters
-cannot own the same unit.
+at no more than 10 API requests/second. The full-registry crates collector uses
+the bulk dump recommended by crates.io instead of a package loop. A later
+distributed rollout must assign queue/hash ranges through the existing work ledger
+so CI and boosters cannot own the same unit.
 
 ## Bounded pilot
 
@@ -106,6 +123,26 @@ from this single run, not throughput promises. No package records or queue state
 from the pilot are committed to `main`. A HEAD request measured the 2026-12-11
 official crates.io dump at 2,473,759,697 bytes, so the five-crate pilot used the
 paced API path rather than transferring the full bulk snapshot.
+
+## Phase 2 bounded provider run
+
+Phase 2 exercised the scheduled code path at `2026-12-11T10:25:43Z` with five
+provider keys per ecosystem selected from the `dictionary` branch. This run used
+fresh temporary checkpoints and did not publish its records. The population is a
+functional sample, not an estimate of the full provider catalogue's yield.
+
+| Source | Provider packages | Requests | Records with both dates | Direct dependency edges | Run failures | Final 429 / timeout failures | Elapsed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PyPI (`flake8`, `isort`, `mypy`, `tox`, `twine`) | 5 | 5 | 5 | 42 | 0 | 0 / 0 | 1.285 s |
+| npm (`npm`, `rollup`, `ts-node`, `webpack`, `yarn`) | 5 | 5 | 5 | 371 | 0 | 0 / 0 | 4.210 s |
+| RubyGems (`capistrano`, `cocoapods`, `jekyll`, `pry`, `thor`) | 5 | 10 | 5 | 45 | 0 | 0 / 0 | 4.975 s |
+| crates.io API (`fd-find`, `hyperfine`, `just`, `starship`, `wasm-pack`) | 5 | 10 | 5 | 176 | 0 | 0 / 0 | 9.836 s |
+
+The run collected 20/20 dated records and 634 direct dependency edges in 30
+endpoint requests over 20.306 source-seconds. All 20 generated records passed the
+package metadata schema. The elapsed sum is not wall-clock throughput guidance;
+the production workflow runs the four sources sequentially and also pays checkout,
+catalogue, validation, commit, and publication costs.
 
 ## Remaining ecosystems
 
@@ -140,6 +177,9 @@ policy; then run a bounded pilot.
   package-universe support can be evaluated separately only after the star identity
   and direct-dependency contract are defined.
 
-Production rollout is a separate PR: it must add publication manifests/counts,
-dictionary validation, work-ledger ownership, and a retention/update policy before
-the generated `data/packages/**` tree becomes part of scheduled refreshes.
+Phase 2 supplies the bounded single-writer production rollout for the four Phase 1
+ecosystems. Its per-ecosystem reports are the publication counts, dictionary
+validation gates every record publication, and records whose provider foreign key
+disappears are pruned. Distributed workers and work-ledger ownership remain out of
+scope while this workflow is the sole owner; any later parallel rollout must add
+package-universe ledger units before another worker can share these queues.
