@@ -69,8 +69,9 @@ dump collector in the preceding row.
 The collectors preserve an unknown instead of borrowing project creation dates,
 repository commit dates, package archive mtimes, or semantic-version ordering as
 a timestamp. PyPI release time is the earliest upload for that release because a
-release can contain several files uploaded seconds apart. crates.io selection
-uses publication order from the dump; it does not infer recency from semver.
+release can contain several files uploaded seconds apart. The crates.io bulk
+collector uses SemVer only to choose the dependency-bearing version; publication
+timestamps independently establish the first and last release facts.
 
 ## Bounded queue, politeness, and recovery
 
@@ -244,6 +245,71 @@ The dump-based one-day estimates intentionally exclude an unmeasured parsing and
 publication duration; a benchmark can falsify them. The next implementation step
 is therefore source-specific proof-of-concept runs, not an immediate increase to
 the scheduled production budget.
+
+## Bulk acquisition start measurements
+
+The 2026-12-12 implementation adds
+`tools/package_metadata_bulk.py` for official crates.io and RubyGems snapshots.
+The table's benchmark parsed every package and selected-version dependency
+without publishing package records. A separate temporary-worktree publication
+trial follows below. Neither run changed production branches or checkpoints.
+Download and parse elapsed values are single wall-clock observations on the same
+host.
+
+| Source | Compressed bytes | Download elapsed | Parse elapsed | Records with both dates | Selected-version dependency edges |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| crates.io daily DB dump (2026-12-12) | 2,481,345,943 | 155.794 s | 242.505 s | 397,527 | 3,256,531 |
+| RubyGems weekly PostgreSQL dump (2026-12-07) | 711,645,696 | 62.944 s | 309.727 s | 197,149 | 752,283 |
+| RubyGems compact `/versions` | 24,523,869 | 1.665 s | 0.229 s | 199,797 checksum entries | n/a |
+
+The crates parser found no invalid SemVer values. It selected the maximum stable
+non-yanked SemVer and used a prerelease only for the 11,686 crates with no stable
+non-yanked version. Publication time, rather than SemVer, still establishes the
+first and last release facts. The RubyGems parser used the dump's official
+`latest` flag without a fallback for all 197,149 selected records. It unioned
+runtime/development dependencies across platform rows of the same canonical
+version for 957 records. The compact-index baseline stores the last `/info`
+checksum for each gem; later runs fetch only changed `/info/<gem>` objects. Compact
+info supplies runtime dependencies only, so the next weekly dump re-establishes
+the complete runtime/development union. A failed compact fetch exits nonzero and
+reports the failed names; the caller must not advance the checksum state until all
+changed names succeed. A live compact ingestion of `rake` completed 1/1 request
+with 0 current dependency edges and 0 failures in 0.164 seconds.
+
+A T1 publication trial used the 91,756 crates and 39,433 RubyGems provider names
+from the dictionary branch. The current snapshots contained and atomically wrote
+91,734 crates records in 408.138 seconds (parse plus publication) and 38,979
+RubyGems records in 328.933 seconds. The resulting JSON content totalled
+188,039,504 and 60,367,379 bytes respectively. The trial changed only a temporary
+dictionary worktree; it did not publish a branch or advance a production state.
+
+The current npm feed probe observed `https://replicate.npmjs.com/` with 4,718,255
+documents and update sequence 151,964,976. A 100-change page was 10,297 bytes and
+took 0.260 seconds. Both `_changes?include_docs=true` and
+`_all_docs?include_docs=true` returned HTTP 400 with a 13-byte body. The supported
+workaround is therefore change IDs plus direct
+`https://registry.npmjs.org/<package>` packuments, as npm's
+[replication migration notice](https://github.com/orgs/community/discussions/152515)
+specifies.
+
+The npm size probe fetched gzip packuments for 50 distinct names from the latest
+100 changes. All 50 succeeded in 23.958 source-seconds. Compressed transfer was
+2,039,704 bytes total: mean 40,794 bytes, median 8,328 bytes, and p95 340,038
+bytes; the uncompressed total was 14,168,122 bytes. Multiplying the update-biased
+sample mean by the document count gives an estimated initial 192,476,871,930
+compressed bytes. The same sequential sample rate gives 2,260,775 seconds
+(26.17 days); one request per second would take 4,718,255 seconds (54.61 days).
+These are estimates from an update-biased sample, not a placement decision or a
+promise of full-population throughput. The removed full-document replication
+surface means npm's older 1--2 hour replication statement is not an observed
+current-host result.
+
+PyPI remains dry-run-only. `tools/pypi_distribution_metadata.sql` projects only
+`name`, `version`, `upload_time`, and `requires_dist`; the importer must apply PEP
+440 ordering locally and intersect names with the live Simple API before
+publication. The dry run must use GCP project number `477960187501`, report bytes
+processed and list-price cost at $6.25/TiB, and must not execute a production query
+when the scan exceeds the expected 1 TiB free-tier allowance.
 
 ## Remaining ecosystems
 

@@ -247,7 +247,7 @@ def crates_dump_records(tables: dict[str, bytes], source_url: str,
         dependencies = []
         for raw in dependencies_by_version.get(selected_row["id"], []):
             target_crate = crates.get(raw.get("crate_id", ""), {})
-            name = raw.get("explicit_name") or target_crate.get("name")
+            name = target_crate.get("name") or raw.get("explicit_name")
             dependencies.append(_dependency(name, raw.get("req"), kind_names.get(raw.get("kind", ""), "unknown"),
                                             optional=str(raw.get("optional", "")).lower() in {"t", "true", "1"},
                                             target=raw.get("target")))
@@ -282,7 +282,7 @@ def crates_api_package(value: dict[str, Any], dependency_value: dict[str, Any],
         for raw in raw_dependencies:
             if isinstance(raw, dict):
                 dependencies.append(_dependency(
-                    raw.get("explicit_name") or raw.get("crate_id"), raw.get("req"),
+                    raw.get("crate_id") or raw.get("explicit_name"), raw.get("req"),
                     kind_names.get(raw.get("kind"), "unknown"),
                     optional=raw.get("optional") is True, target=raw.get("target")))
     return _record(

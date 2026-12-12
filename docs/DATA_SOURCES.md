@@ -59,11 +59,11 @@ or a point could not be confirmed.
 | Source | Hosts | What we take | Data license | Terms and usage policy | Attribution required | Status |
 |---|---|---|---|---|---|---|
 | npm registry | registry.npmjs.org, api.npmjs.org, replicate.npmjs.com | Monthly-download-ranked high-value seed from registry search, abbreviated/full packuments, downloads API, `bin`, version publication times and current direct dependencies; change feed and package-name index | Not stated for metadata; package contents under each package's license | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
-| PyPI | pypi.org, files.pythonhosted.org | Project list, JSON metadata including release upload times and current `requires_dist`, entry points read from wheels and sdists | Not stated for metadata; files under each project's license | PyPI Terms of Service, API policies | No | OK |
+| PyPI | pypi.org, files.pythonhosted.org; BigQuery `bigquery-public-data.pypi.distribution_metadata` | Project list, JSON metadata including release upload times and current `requires_dist`, entry points read from wheels and sdists; dry-run-only bulk metadata projection | HTTP metadata license not stated; files under each project's license; BigQuery table and data under CC BY 4.0 | PyPI Terms of Service, API policies; Google Cloud terms for BigQuery | BigQuery-derived data requires attribution, license link, and change notice | OK; BigQuery production query not yet run |
 | crates.io | static.crates.io, index.crates.io, crates.io | `bin_names`, version publication times and current direct dependencies from the daily database dump | Not stated in the dump | crates.io Data Access Policy | No | OK |
 | Go module mirror and index | proxy.golang.org, index.golang.org | Module list, versions, `.mod` files, module zips (`package main` directories) | Each module's own license | Go module services page; `/cached-only` for bulk use | No | OK |
 | pkg.go.dev API | pkg.go.dev | `name == "main"` packages of a module | Not stated | API documentation: 45 queries per second per IP block | No | OK; terms of service **unverified** |
-| RubyGems.org | rubygems.org | Gem metadata JSON and `.gem` files (`executables`), versions/creation times and current runtime/development dependencies | Not stated for metadata; gems under each gem's license | RubyGems.org Terms of Service; 10 requests per second for API | No | OK |
+| RubyGems.org | rubygems.org, s3-us-west-2.amazonaws.com/rubygems-dumps (S3 XML namespace: s3.amazonaws.com) | Gem metadata JSON and `.gem` files (`executables`), weekly sanitized PostgreSQL dump, compact index checksums, versions/creation times and current runtime/development dependencies | Not stated for metadata; gems under each gem's license | RubyGems.org Terms of Service; 10 requests per second for API; public data-dump guidance | No | OK |
 | Packagist | repo.packagist.org, packagist.org | Composer v2 metadata (`bin`), metadata change feed | Not stated | Packagist API best practices: `mailto` in User-Agent, at most 10 (or 20 for static files) concurrent requests | No | **Accepted risk** (repository URL identifies the client; no e-mail is disclosed) |
 | NuGet | api.nuget.org, azuresearch-usnc.nuget.org | Search results, `.nupkg` files (tool commands), catalog | Not stated for metadata; packages under each package's license | NuGet.org Terms of Use; rate limits page | No | OK |
 | ConanCenter | center2.conan.io, codeload.github.com (conan-io/conan-center-index), api.github.com | Recipe index, package manifests, recipe change feed | Recipes: MIT; manifests not stated | conan.io Terms and Conditions (website); GitHub terms | No | OK; center2 terms **unverified** |
@@ -108,7 +108,9 @@ or a point could not be confirmed.
   `internal/registryinspect/feeds.go` reads
   `https://replicate.npmjs.com/_changes`, and
   `src/global_executables/live_sources.py` reads one package for a smoke test.
-  No package tarball is downloaded.
+  No package tarball is downloaded. The current replication service no longer
+  returns documents through `include_docs`; clients read change IDs and fetch
+  the corresponding packument from `registry.npmjs.org`.
 - Terms: npm Open-Source Terms (https://docs.npmjs.com/policies/open-source-terms).
   Permission 2 allows searching and downloading packages "via application
   programming interfaces that npm publicly documents or makes available for
@@ -140,6 +142,8 @@ or a point could not be confirmed.
   `src/global_executables/production.py` uses `https://pypi.org/simple/`.
   Actions identifies the public repository in the User-Agent. A local booster
   may add a contact value explicitly through `CONTACT`.
+  `tools/pypi_distribution_metadata.sql` is a dry-run projection of the public
+  BigQuery metadata table. No BigQuery-derived rows have been published.
 - Terms: PyPI Terms of Service, effective 2025-02-25
   (https://policies.python.org/pypi.org/Terms-of-Service/), API Terms:
   abuse or excessively frequent requests may lead to suspension. API policies
@@ -148,7 +152,10 @@ or a point could not be confirmed.
   use the XML-RPC APIs as they are planned for deprecation."
 - Data license: uploaded content keeps its own license; the terms grant PSF
   and users a license to reproduce and distribute content uploaded without a
-  license. No separate license is stated for metadata.
+  license. No separate license is stated for HTTP metadata. PyPI documents the
+  BigQuery tables and their data as Creative Commons licensed; derived records
+  must carry CC BY 4.0 attribution, a license link, and a change notice rather
+  than being presented as MIT-only project data.
 - Status: OK. The crawler uses the JSON and Simple APIs plus artifact files;
   it does not use the deprecated XML-RPC API. Its Actions User-Agent uniquely
   identifies the public repository; PyPI describes contact information as
@@ -189,7 +196,11 @@ or a point could not be confirmed.
 
 - Code: `internal/registryinspect/rubygems.go` reads
   `/api/v1/gems/<name>.json` and downloads `/gems/<name>-<version>.gem` to read
-  `executables`.
+  `executables`. `tools/package_metadata_bulk.py` reads the official weekly
+  sanitized PostgreSQL dump from the RubyGems-owned `rubygems-dumps` S3 bucket
+  for release dates and scoped dependency rows. It uses the compact index
+  `/versions` checksum as the incremental change signal; the dump remains the
+  full-snapshot source.
 - Terms: RubyGems.org Terms of Service (https://rubygems.org/policies/terms-of-service),
   section 3(d): users of the service get a license "to download and reproduce"
   content; other use follows each gem's license. Rate limits
