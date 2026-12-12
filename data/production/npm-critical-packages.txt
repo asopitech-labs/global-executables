@@ -12,7 +12,6 @@
 @allurereport/core-api
 @allurereport/plugin-allure2
 @allurereport/plugin-api
-@angular-devkit/schematics
 @angular/cdk
 @angular/common
 @angular/core
@@ -218,8 +217,6 @@
 @codemirror/view
 @commander-js/extra-typings
 @commitlint/lint
-@compodoc/compodoc
-@cspell/cspell-bundled-dicts
 @cspell/cspell-types
 @cspell/dict-cpp
 @cspell/dict-csharp
@@ -336,17 +333,14 @@
 @fullcalendar/interaction
 @gar/promise-retry
 @gerrit0/mini-shiki
-@google-cloud/bigquery
 @google-cloud/common
 @google-cloud/firestore
 @google-cloud/paginator
-@google-cloud/precise-date
 @google-cloud/projectify
 @google-cloud/promisify
 @google-cloud/storage
 @google/genai
 @googleapis/calendar
-@googleapis/docs
 @googleapis/drive
 @googleapis/gmail
 @googleapis/sheets
@@ -371,6 +365,7 @@
 @headlessui/tailwindcss
 @headlessui/vue
 @heroicons/react
+@heroui/shared-utils
 @hono/zod-openapi
 @hotwired/stimulus-webpack-helpers
 @humanwhocodes/retry
@@ -649,6 +644,7 @@
 @shikijs/themes
 @shikijs/types
 @shikijs/vscode-textmate
+@shopify/graphql-codegen
 @shopify/polaris-icons
 @simple-libs/stream-utils
 @sinclair/typebox
@@ -746,6 +742,7 @@
 @stdlib/utils-native-class
 @stdlib/utils-regexp-from-string
 @stdlib/utils-type-of
+@stoplight/json-schema-sampler
 @storybook/builder-vite
 @storybook/vue3
 @sveltejs/kit
@@ -971,7 +968,6 @@ antd
 antlr4ts
 any-promise
 anymatch
-apache-arrow
 apache-crypt
 apexcharts
 app-builder-bin
@@ -1000,12 +996,16 @@ aws4
 aws4fetch
 axios
 babel-helper-evaluate-path
+babel-helper-is-void-0
 babel-loader
 babel-plugin-istanbul
 babel-plugin-polyfill-corejs2
 babel-plugin-polyfill-corejs3
 babel-plugin-polyfill-regenerator
 babel-plugin-transform-es2015-literals
+babel-plugin-transform-minify-booleans
+babel-plugin-transform-undefined-to-void
+babel-runtime
 babylon
 backslash
 bail
@@ -1030,7 +1030,6 @@ blob-to-buffer
 bloom-filters
 bluebird
 bmp-js
-body-parser
 bole
 bonjour-service
 bootstrap
@@ -1078,7 +1077,6 @@ cbor-extract
 cbor-x
 ccount
 ce-la-react
-chain-function
 chalk
 change-case
 changelog-filename-regex
@@ -1110,14 +1108,12 @@ codem-isoboxer
 codemirror
 codemirror-formatting
 collapse-white-space
-color
 color-name
 color-parse
 colord
 colorette
 colorjs.io
 colors
-colorspace
 combined-stream
 commander
 common-ancestor-path
@@ -1152,7 +1148,6 @@ crc-32
 crc32-stream
 create-jest
 crelt
-cron-parser
 cross-spawn
 crossws
 crypto-random-string
@@ -1171,6 +1166,7 @@ cssnano-utils
 csstype
 csv-parse
 csv-writer
+culori
 cypress
 cytoscape-fcose
 d
@@ -1336,6 +1332,7 @@ fast-unique-numbers
 fast-uri
 fast-xml-builder
 fast-xml-parser
+fast-xml-validator
 fastestsmallesttextencoderdecoder
 fastify-type-provider-zod
 fastparse
@@ -1364,10 +1361,12 @@ flatstr
 flatted
 flow-enums-runtime
 flow-parser
+flush-write-stream
 focus-lock
 focus-trap
 font-atlas
 fontkit
+fontkitten
 for-each
 form-data
 formdata-node
@@ -1418,7 +1417,6 @@ got
 gpt-tokenizer
 graceful-fs
 graceful-readlink
-graphlib
 graphmatch
 graphology-layout-forceatlas2
 graphology-types
@@ -1460,6 +1458,7 @@ hastscript
 he
 headers-polyfill
 heap-js
+helmet-crossdomain
 hermes-parser
 hermes-profile-transformer
 hi-base32
@@ -1472,6 +1471,7 @@ html5parser
 htmlparser2
 http-errors
 http-parser-js
+http-proxy-3
 http-proxy-agent
 http-shutdown
 http-terminator
@@ -1611,6 +1611,7 @@ js-cookie
 js-md4
 js-md5
 js-sdsl
+js-sha1
 js-sha256
 js-sha3
 js-sha512
@@ -1691,7 +1692,6 @@ lodash.truncate
 lodash.union
 lodash.uniq
 logform
-loglevel
 long
 long-timeout
 longest-streak
@@ -1738,7 +1738,6 @@ memoize-one
 memory-fs
 mensch
 merge-deep
-merge-refs
 merge-stream
 mermaid
 meshline
@@ -2113,6 +2112,7 @@ rollup
 rollup-plugin-esbuild
 rollup-pluginutils
 rope-sequence
+rotating-file-stream
 rou3
 rslog
 runes2
@@ -2209,6 +2209,7 @@ streamx
 strict-uri-encode
 string-byte-length
 string-natural-compare
+string-replace-loader
 string-to-stream
 string-width
 string.fromcodepoint
@@ -2216,7 +2217,6 @@ string.prototype.codepointat
 string.prototype.includes
 string.prototype.repeat
 string.prototype.trim
-string.prototype.trimend
 string_decoder
 strip-ansi
 strip-bom
@@ -2253,9 +2253,9 @@ tailwindcss
 tailwindcss-animate
 tapable
 tar
+tarjan-graph
 tcp-port-used
 tdigest
-teeny-request
 teex
 temporal-polyfill
 temporal-spec
@@ -2317,7 +2317,6 @@ ts-api-utils
 ts-deepmerge
 ts-easing
 ts-mixer
-ts-morph
 ts-proto
 ts-toolbelt
 ts-tqdm
@@ -2440,6 +2439,7 @@ web3-providers-ws
 web3-utils
 webextension-polyfill
 webgl-context
+webmcp-types
 webpack
 webpack-dev-middleware
 websocket-driver
