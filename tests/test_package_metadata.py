@@ -315,6 +315,85 @@ def test_provider_catalog_and_pruning_follow_dictionary_foreign_keys(tmp_path):
         prune_package_records(tmp_path, "npm", [])
 
 
+def test_provider_catalog_prioritizes_collisions_then_command_coverage(tmp_path):
+    records = {
+        "collision": [
+            {"ecosystem": "npm", "package": "collision-npm"},
+            {"ecosystem": "pypi", "package": "collision-py"},
+        ],
+        "wide-a": [{"ecosystem": "npm", "package": "wide"}],
+        "wide-b": [{"ecosystem": "npm", "package": "wide"}],
+        "solo": [{"ecosystem": "npm", "package": "aaa-solo"}],
+    }
+    for command, providers in records.items():
+        path = tmp_path / "data/executables" / command[:2] / f"{command}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"command": command, "providers": providers}))
+
+    assert provider_package_catalog(tmp_path, ["npm", "pypi"]) == {
+        "npm": ["collision-npm", "wide", "aaa-solo"],
+        "pypi": ["collision-py"],
+    }
+
+
+def test_provider_catalog_does_not_treat_duplicate_routes_as_collisions(tmp_path):
+    records = {
+        "duplicate-route": [
+            {"ecosystem": "npm", "package": "z-duplicate"},
+            {"ecosystem": "npm", "package": "z-duplicate"},
+        ],
+        "wide-a": [{"ecosystem": "npm", "package": "wide"}],
+        "wide-b": [{"ecosystem": "npm", "package": "wide"}],
+    }
+    for command, providers in records.items():
+        path = tmp_path / "data/executables" / command[:2] / f"{command}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"command": command, "providers": providers}))
+
+    assert provider_package_catalog(tmp_path, ["npm"]) == {
+        "npm": ["wide", "z-duplicate"],
+    }
+
+
+def test_queue_uses_supplied_priority_order_and_resumes_at_first_unvisited(tmp_path):
+    calls = []
+
+    def fetch(url):
+        name = url.rsplit("/", 1)[-1]
+        calls.append(name)
+        return {"name": name, "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+                "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}}}
+
+    state = tmp_path / "state.json"
+    run_http_queue("npm", ["priority", "alphabetical"], state, tmp_path,
+                   fetch, OBSERVED, 1)
+    run_http_queue("npm", ["priority", "alphabetical"], state, tmp_path,
+                   fetch, OBSERVED, 1)
+
+    assert calls == ["priority", "alphabetical"]
+
+
+@pytest.mark.parametrize("fail_first", [False, True])
+def test_queue_reorder_resets_cursor_to_new_priority(tmp_path, fail_first):
+    calls = []
+
+    def fetch(url):
+        name = url.rsplit("/", 1)[-1]
+        calls.append(name)
+        if fail_first and name == "a":
+            raise TimeoutError("fixture timeout")
+        return {"name": name, "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+                "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}}}
+
+    state = tmp_path / "state.json"
+    run_http_queue("npm", ["a", "b", "c"], state, tmp_path,
+                   fetch, OBSERVED, 1)
+    run_http_queue("npm", ["c", "b", "a"], state, tmp_path,
+                   fetch, OBSERVED, 1)
+
+    assert calls == ["a", "c"]
+
+
 def test_unknown_dates_and_dependencies_are_not_invented():
     record = pypi_package({"info": {"name": "empty", "version": "1", "requires_dist": None},
                            "releases": {"1": []}},

@@ -14,6 +14,12 @@
   executable provider's existing ecosystem/package key, is available through local
   and remote `Dataset` readers, and is validated by a strict bundled JSON Schema.
 
+- Package universe collection boost (#191): prioritize provider packages involved
+  in executable-name collisions and packages covering more commands, while keeping
+  resumable queue fairness when priority order changes. Document measured registry
+  populations, current multi-year ETAs, official bulk paths, access-policy gates,
+  parallelization boundaries, and target `T1`/`T2` coverage ETAs.
+
 - Dictionary: Go names that `go install` can never produce (not a valid import path
   element, e.g. `" 01_facade"`, `"Zadatak 1"`, `"01_选择排序"`) are dropped. The Go
   walk stopped extracting them in #120, but 8,852 names published by earlier walks

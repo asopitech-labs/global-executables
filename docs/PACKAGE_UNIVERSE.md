@@ -144,6 +144,107 @@ package metadata schema. The elapsed sum is not wall-clock throughput guidance;
 the production workflow runs the four sources sequentially and also pays checkout,
 catalogue, validation, commit, and publication costs.
 
+## Universe collection boost research and design
+
+This section records the 2026-12-12 investigation for issue #191. The research
+question was: **which official acquisition path can bring executable-provider
+packages, then the public registry population, into the package universe in days
+rather than years without exceeding a registry's published access policy?**
+
+The population unit is one registry project/package/crate/gem name. `T0` is a
+provider package that claims a command also claimed by a different
+`(ecosystem, package)` identity; `T1` is every provider package referenced by the
+dictionary; `T2` is every name in the registry's public index. Deleted names that
+are absent from the live public index are excluded. Registry aliases and renamed
+projects are not deduplicated across ecosystems. Live endpoint sizes and counts
+below are one observation, with no outlier exclusion and no estimate of temporal
+variation. The production timing is also one workflow run, so it is evidence about
+that run rather than a throughput guarantee.
+
+The working hypothesis was that a bulk snapshot or replication feed can make npm,
+RubyGems, and crates.io `T2` coverage a one-day ingestion problem, while PyPI needs
+a paced multi-day lane. A falsifying result would be an official source without the
+dates or dependency declarations required by the canonical record, or a measured
+transfer/parse/publication time longer than the proposed window. One counterexample
+was already observed: the npm custom replication endpoint returned HTTP 400 for
+`_changes?...&include_docs=true`, so a CouchDB replication proof of concept remains
+a rollout gate even though npm documents replication as the bulk path.
+
+### Measured denominators and current production rate
+
+The public counts came from the official [PyPI Simple API](https://docs.pypi.org/api/index-api/),
+[npm replication database](https://docs.npmjs.com/cli/v10/using-npm/registry/),
+[RubyGems names endpoint](https://rubygems.org/names), and
+[crates.io API](https://crates.io/api/v1/crates?page=1&per_page=1). The `T1`
+counts and timing came from the first successful scheduled production
+[run 48905694732](https://github.com/asopitech-labs/global-executables/actions/runs/48905694732).
+
+| Source | Live `T2` names | Measured index/snapshot size | Run `T1` names | Current 100/day `T1` ETA | Current 100/day `T2` ETA |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PyPI | 964,627 | `/simple/` JSON: 47,365,867 bytes | 287,401 | 2,875 days | 9,647 days |
+| npm | 4,718,048 | `_changes` 100-ID sample: 10,415 bytes | 71,487 | 715 days | 47,181 days |
+| RubyGems | 199,802 | `/versions`: 24,520,441 bytes; public PostgreSQL dump: 711,645,696 bytes | 39,433 | 395 days | 1,999 days |
+| crates.io | 406,551 | daily database dump: 2,481,345,943 bytes | 91,756 | 918 days | 4,066 days |
+
+The production run processed 100 packages per source without a final failure,
+HTTP 429, or timeout. PyPI used 100 requests in 6.775 seconds, npm 100 in 17.667
+seconds, RubyGems 200 in 32.593 seconds, and crates.io 200 in 199.060 seconds.
+The four collectors yielded 400 dated records and 1,590 direct dependency edges.
+The workflow spent 4 minutes 23 seconds collecting, but approximately 14 minutes
+in dictionary restore, validation, and publication. Running the four current
+collectors concurrently would therefore save only about 57 seconds at the present
+budget (`sum(source elapsed) - max(source elapsed)`); larger batches are necessary
+to amortize the single-writer publication cost.
+
+### Official bulk paths and rollout gates
+
+| Source | Preferred acquisition path | Published policy / observed constraint | Decision and gate |
+| --- | --- | --- | --- |
+| PyPI | Use `/simple/` to enumerate names and the existing per-project JSON API for release times and current dependency metadata. Evaluate the public BigQuery `distribution_metadata` table as the only documented bulk metadata source. | PyPI asks clients to cache, identify themselves, avoid thousands of requests in minutes, and prefer serial access over a longer period; it publishes no fixed edge rate limit. The [BigQuery dataset](https://docs.pypi.org/api/bigquery/) contains metadata from every release, including deleted releases. | Keep paced HTTP for `T0/T1`. Do not adopt BigQuery until a proof validates its schema against the canonical dependency/date fields, live-name denominator, query bytes, billing, and deleted-release handling. |
+| npm | CouchDB replication for an initial full copy and its changes feed thereafter. | npm's [crawler policy](https://docs.npmjs.com/policies/crawlers/) says a full replication normally takes 1–2 hours and then remains in sync. Direct website crawling is limited to one request/second. The tested custom mirror rejected `include_docs=true`. | Prototype a real replication client and compare a sample with packuments before rollout. Keep the existing packument collector as the bounded fallback; do not infer full-document support from the ID-only changes response. |
+| RubyGems | Weekly sanitized PostgreSQL dump for `T2`; compact index `/versions` plus `/info/{gem}` for fresher `T0/T1` deltas. | RubyGems explicitly recommends [public data dumps](https://rubygems.org/pages/data) for collecting all gem information. The [compact index](https://guides.rubygems.org/rubygems-org-compact-index-api/) supports Range/ETag and dependencies; v2 entries add `created_at`, while older historical entries can lack timestamps. The [API limit](https://guides.rubygems.org/rubygems-org-rate-limits/) is 10 requests/second. | Validate dump columns against the record schema and retain the compact index/API lane for changes newer than the weekly dump. Never exceed a shared 10-request/second token bucket. |
+| crates.io | Official daily database dump, which the existing normalizer already understands. | crates.io directs bulk users to its [database dumps](https://crates.io/data-access); the named-crate API fallback remains one request/second with an identifying User-Agent. | Wire a download/parse benchmark before changing production. Use API calls only for the bounded priority queue until CI transfer, parse, output, and publication costs are measured. |
+
+Rights and terms remain those recorded in `docs/DATA_SOURCES.md`. A new host,
+credential, paid BigQuery query, or changed request ceiling requires that review to
+be updated before production use.
+
+### Priority, parallelization, and ETA
+
+The collector processes `T0` first, then orders the remaining `T1` packages by the
+number of commands they provide, with package name as a deterministic tie-breaker.
+Multiple install routes for the same package do not create a collision. An
+order-sensitive checkpoint digest moves the cursor to a newly promoted package;
+an unchanged order retains cursor rotation so one failed high-priority package
+cannot consume every pass. This priority change is the implementation in this PR.
+
+Acquisition may later run as four independent, host-scoped jobs, but one final job
+must validate and publish the combined records so the dictionary remains a single
+writer. Within a source, parallel workers may only fill that source's shared token
+bucket: no intra-source fan-out is proposed for crates.io or PyPI, RubyGems stays
+at or below 10 requests/second, and npm replication owns its own concurrency and
+checkpoint. The workflow must not publish a checkpoint before its records.
+
+The following targets are planning estimates, not measured commitments. `T1` is
+the first meaningful-coverage milestone because it covers every package that can
+currently answer an executable query; `T0` arrives before the rest of `T1` because
+of the implemented priority order. All lanes can run in parallel, so the proposed
+conditional overall `T1` ETA is 15 days and the `T2` ETA is 49 days, both
+dominated by PyPI. Those overall figures apply only if each source-specific proof
+passes its gate; the fallback ETAs remain visible in the table.
+
+| Source | Proposed bounded lane | `T1` ETA | `T2` ETA | Required evidence before raising the bound |
+| --- | --- | ---: | ---: | --- |
+| PyPI | 20,000 projects/day, serial at no more than one request/second over at least 5.6 hours | 15 days | 49 days | A one-day dry run must report cache hits, bytes, 429s, timeouts, and Retry-After; the one-request/second cap is a conservative project choice, not a published PyPI limit. |
+| npm | Replication; fallback 10,000 packuments/day | <1 day after a valid 1–2 hour initial sync; fallback 8 days | <1 day after sync; fallback 472 days | Replication must return full documents, resume from a sequence, and match sampled packuments. |
+| RubyGems | Weekly dump plus compact-index delta; fallback 10,000 gems/day | estimated 1 processing day; fallback 4 days | estimated 1 processing day with up to 7 days snapshot lag; fallback 20 days | Benchmark dump parse/publication and verify dates/dependencies; the fallback uses at most 20,000 requests/day. |
+| crates.io | Daily database dump; fallback 2,000 crates/day at one request/second | estimated 1 processing day; fallback 46 days | estimated 1 processing day; fallback 204 days | Measure the 2.48 GB transfer, parse, generated record volume, validation, and publication in a non-publishing run. |
+
+The dump-based one-day estimates intentionally exclude an unmeasured parsing and
+publication duration; a benchmark can falsify them. The next implementation step
+is therefore source-specific proof-of-concept runs, not an immediate increase to
+the scheduled production budget.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
