@@ -3,18 +3,24 @@
   "ecosystem": "rubygems",
   "package": "metanorma-iso",
   "first_version": {
-    "version": "1",
-    "published_at": "2018-08-14T23:46:08.667382Z",
-    "source_url": "https://s3-us-west-2.amazonaws.com/rubygems-dumps/production/public_postgresql/2026.12.07.21.21.02/public_postgresql.tar"
+    "version": "1.0.0",
+    "published_at": "2018-08-14T23:46:08Z",
+    "source_url": "https://rubygems.org/info/metanorma-iso"
   },
   "last_version": {
-    "version": "3.5.54",
-    "published_at": "2026-12-06T16:20:50.078914Z",
-    "source_url": "https://s3-us-west-2.amazonaws.com/rubygems-dumps/production/public_postgresql/2026.12.07.21.21.02/public_postgresql.tar"
+    "version": "3.5.58",
+    "published_at": "2026-12-12T11:17:41Z",
+    "source_url": "https://rubygems.org/info/metanorma-iso"
   },
-  "dependency_version": "3.5.54",
+  "dependency_version": "3.5.58",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "asciidoctor",
+      "requirement": ">= 0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "base64",
       "requirement": ">= 0",
@@ -22,44 +28,38 @@
       "optional": false
     },
     {
-      "name": "benchmark",
+      "name": "base_convert",
       "requirement": ">= 0",
-      "kind": "development",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "canon",
+      "name": "html2doc",
+      "requirement": "~> 1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "htmlentities",
       "requirement": ">= 0",
-      "kind": "development",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "debug",
+      "name": "isodoc-i18n",
       "requirement": ">= 0",
-      "kind": "development",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "guard",
-      "requirement": "~> 2.14",
-      "kind": "development",
+      "name": "lutaml",
+      "requirement": "~> 0.12.0",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "guard-rspec",
-      "requirement": "~> 4.7",
-      "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "iev",
-      "requirement": "~> 0.3.0",
-      "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "isodoc",
-      "requirement": "~> 3.7, >= 3.7.21",
+      "name": "metanorma",
+      "requirement": "~> 3.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -70,8 +70,32 @@
       "optional": false
     },
     {
-      "name": "metanorma-standoc",
-      "requirement": "~> 3.5.42",
+      "name": "metanorma-mirror",
+      "requirement": "~> 1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metanorma-plugin-glossarist",
+      "requirement": "~> 0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metanorma-plugin-lutaml",
+      "requirement": ">= 0.7.74, ~> 0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metanorma-plugin-plantuml",
+      "requirement": "~> 1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mn-requirements",
+      "requirement": ">= 0",
       "kind": "runtime",
       "optional": false
     },
@@ -82,9 +106,21 @@
       "optional": false
     },
     {
-      "name": "openssl",
+      "name": "moxml",
       "requirement": ">= 0",
-      "kind": "development",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "omml",
+      "requirement": "~> 0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plurimath",
+      "requirement": ">= 0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -94,39 +130,15 @@
       "optional": false
     },
     {
-      "name": "rake",
-      "requirement": "~> 13.0",
-      "kind": "development",
+      "name": "relaton",
+      "requirement": "~> 3.1.30",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rspec",
-      "requirement": "~> 3.6",
-      "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "rubocop",
-      "requirement": "~> 1",
-      "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "rubocop-performance",
+      "name": "rubyzip",
       "requirement": ">= 0",
-      "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "sassc-embedded",
-      "requirement": "~> 1",
-      "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "simplecov",
-      "requirement": "~> 0.15",
-      "kind": "development",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -136,9 +148,9 @@
       "optional": false
     },
     {
-      "name": "timecop",
-      "requirement": "~> 0.9",
-      "kind": "development",
+      "name": "thor",
+      "requirement": ">= 0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -158,20 +170,14 @@
       "requirement": "~> 1.7.6",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "webmock",
-      "requirement": ">= 0",
-      "kind": "development",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://s3-us-west-2.amazonaws.com/rubygems-dumps/production/public_postgresql/2026.12.07.21.21.02/public_postgresql.tar",
-      "collected_at": "2026-12-12T10:55:17.318718Z",
-      "method": "rubygems-weekly-postgresql-dump"
+      "source_url": "https://rubygems.org/info/metanorma-iso",
+      "collected_at": "2026-12-12T21:06:15.268310Z",
+      "method": "rubygems-compact-index-v2-runtime"
     }
   ]
 }

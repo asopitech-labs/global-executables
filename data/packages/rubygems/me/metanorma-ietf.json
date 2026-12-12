@@ -3,18 +3,24 @@
   "ecosystem": "rubygems",
   "package": "metanorma-ietf",
   "first_version": {
-    "version": "1",
-    "published_at": "2018-12-07T08:06:08.393567Z",
-    "source_url": "https://s3-us-west-2.amazonaws.com/rubygems-dumps/production/public_postgresql/2026.12.07.21.21.02/public_postgresql.tar"
+    "version": "1.0.0",
+    "published_at": "2018-12-07T08:06:08Z",
+    "source_url": "https://rubygems.org/info/metanorma-ietf"
   },
   "last_version": {
-    "version": "3.7.28",
-    "published_at": "2026-12-04T04:08:55.542808Z",
-    "source_url": "https://s3-us-west-2.amazonaws.com/rubygems-dumps/production/public_postgresql/2026.12.07.21.21.02/public_postgresql.tar"
+    "version": "3.7.29",
+    "published_at": "2026-12-12T16:30:24Z",
+    "source_url": "https://rubygems.org/info/metanorma-ietf"
   },
-  "dependency_version": "3.7.28",
+  "dependency_version": "3.7.29",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "asciidoctor",
+      "requirement": ">= 0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "base64",
       "requirement": ">= 0",
@@ -22,8 +28,8 @@
       "optional": false
     },
     {
-      "name": "isodoc",
-      "requirement": "~> 3.7",
+      "name": "htmlentities",
+      "requirement": ">= 0",
       "kind": "runtime",
       "optional": false
     },
@@ -34,8 +40,20 @@
       "optional": false
     },
     {
+      "name": "lutaml",
+      "requirement": "!= 0.8.215, ~> 0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metanorma",
+      "requirement": "~> 3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "metanorma-document",
-      "requirement": ">= 0",
+      "requirement": "~> 0.5.15",
       "kind": "runtime",
       "optional": false
     },
@@ -46,14 +64,56 @@
       "optional": false
     },
     {
-      "name": "metanorma-standoc",
-      "requirement": "~> 3.5.42",
+      "name": "metanorma-plugin-glossarist",
+      "requirement": "~> 0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metanorma-plugin-lutaml",
+      "requirement": ">= 0.7.74, ~> 0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metanorma-plugin-plantuml",
+      "requirement": "~> 1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nokogiri",
+      "requirement": ">= 0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plurimath",
+      "requirement": ">= 0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "relaton",
-      "requirement": "~> 3.1.1",
+      "requirement": "~> 3.1.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rfcxml",
+      "requirement": ">= 0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sterile",
+      "requirement": ">= 0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vectory",
+      "requirement": ">= 0",
       "kind": "runtime",
       "optional": false
     }
@@ -61,9 +121,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://s3-us-west-2.amazonaws.com/rubygems-dumps/production/public_postgresql/2026.12.07.21.21.02/public_postgresql.tar",
-      "collected_at": "2026-12-12T10:55:17.318718Z",
-      "method": "rubygems-weekly-postgresql-dump"
+      "source_url": "https://rubygems.org/info/metanorma-ietf",
+      "collected_at": "2026-12-12T21:06:15.268310Z",
+      "method": "rubygems-compact-index-v2-runtime"
     }
   ]
 }
