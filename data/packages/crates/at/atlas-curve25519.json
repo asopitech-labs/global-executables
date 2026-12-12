@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "atlas-curve25519",
+  "first_version": {
+    "version": "3.0.0",
+    "published_at": "2025-09-03T07:41:30.195119Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.0",
+    "published_at": "2025-09-03T07:41:30.195119Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "atlas-define-syscall",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"atlas\")"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.23.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck_derive",
+      "requirement": "^1.10.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "curve25519-dalek",
+      "requirement": "^4.1.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.16",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

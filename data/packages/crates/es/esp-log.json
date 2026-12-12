@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "esp-log",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-08T11:35:32.219135Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-08T11:35:32.219135Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "critical-section",
+      "requirement": "^1.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "defmt",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "document-features",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embedded-io",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

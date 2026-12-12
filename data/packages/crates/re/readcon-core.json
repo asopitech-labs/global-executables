@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "readcon-core",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-07-19T02:09:50.785011Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.26.1",
+    "published_at": "2026-12-09T01:37:43.543817Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.26.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "capnp",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "capnp-rpc",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "capnpc",
+      "requirement": "^0.20",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "cc",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "chemfiles",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chemfiles-sys",
+      "requirement": "^0.10.41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cog",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cudarc",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dlpk",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fast-float2",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(miri), not(windows)))"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(miri, windows))"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "half",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "^0.46.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metatensor",
+      "requirement": "^0.3.0-rc2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "metatensor-sys",
+      "requirement": "^0.2.0-rc4",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "metrology",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1.43",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mpi",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pest",
+      "requirement": "^2.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pest",
+      "requirement": "^2.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pest_derive",
+      "requirement": "^2.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pest_derive",
+      "requirement": "^2.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pyo3",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ryu",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

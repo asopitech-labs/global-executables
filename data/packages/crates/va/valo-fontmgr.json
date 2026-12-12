@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "valo-fontmgr",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-09-06T05:31:38.216051Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.27.0",
+    "published_at": "2026-11-29T07:32:38.805923Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.27.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "core-foundation",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "core-foundation-sys",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "core-text",
+      "requirement": "^21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "fontdb",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "skrifa",
+      "requirement": "^0.42",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "maia",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2022-06-24T20:09:25.405713Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.1",
+    "published_at": "2022-07-11T07:53:24.248332Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bitflags",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bumpalo",
+      "requirement": "^3.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "libdd-common",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2025-11-17T14:43:33.165902Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "10.0.0",
+    "published_at": "2026-10-29T10:23:14.230105Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "10.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arc-swap",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "const_format",
+      "requirement": "^0.2.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "httparse",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hyper-rustls",
+      "requirement": "^0.27.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "maplit",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "pin-project",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex-lite",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-webpki",
+      "requirement": ">=0.103.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "static_assertions",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower-service",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "webpki-root-certs",
+      "requirement": "^1.0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1.0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.52",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "loko",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-06-16T00:24:33.011687Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-10-22T00:24:49.731316Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "loko-clock",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loko-console",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loko-env",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loko-macros",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loko-object-store",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "loko-random",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loko-store",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

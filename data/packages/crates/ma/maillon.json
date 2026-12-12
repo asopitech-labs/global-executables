@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "maillon",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-30T14:22:11.182642Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-30T14:22:11.182642Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-channel",
+      "requirement": "^2.5.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "async-event",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "asyncband",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "atomic-backoff",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atomic-wait",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"macos\", target_os = \"ios\", target_os = \"watchos\", windows))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "concurrent-queue",
+      "requirement": "^2.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "const_fn",
+      "requirement": "^0.4.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "divan",
+      "requirement": "^0.1.21",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "event-listener",
+      "requirement": "^5.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.32",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-intrusive",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "lock_api",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot_core",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "saa",
+      "requirement": "^5.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-test",
+      "requirement": "^0.4.5",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

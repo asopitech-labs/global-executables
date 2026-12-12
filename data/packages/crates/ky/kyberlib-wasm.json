@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kyberlib-wasm",
+  "first_version": {
+    "version": "0.0.7",
+    "published_at": "2026-05-23T12:14:49.808557Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.24",
+    "published_at": "2026-12-08T21:29:02.615498Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.24",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "kyberlib",
+      "requirement": "^0.0.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.6.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.122",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.50",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

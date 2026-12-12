@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "linera-jemallocator-global",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2026-04-24T04:23:30.908440Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.0",
+    "published_at": "2026-04-24T04:23:30.908440Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg-if",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "linera-jemallocator",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "linera-jemallocator",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

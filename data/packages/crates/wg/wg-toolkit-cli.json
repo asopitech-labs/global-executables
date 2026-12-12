@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wg-toolkit-cli",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-10-25T13:27:05.850165Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.0",
+    "published_at": "2026-11-05T00:12:28.148889Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dokan",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "dokan-sys",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "fuser",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "wg-toolkit",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "widestring",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

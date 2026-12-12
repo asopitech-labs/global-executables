@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rws-tower",
+  "first_version": {
+    "version": "18.26.0",
+    "published_at": "2026-11-03T10:29:48.056283Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "18.40.0",
+    "published_at": "2026-12-02T20:49:44.970648Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "18.40.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rws-server",
+      "requirement": "=18.40.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rws-server",
+      "requirement": "=18.40.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tonic-health",
+      "requirement": "=0.14.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.7.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower-layer",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower-service",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

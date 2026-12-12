@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kayactl",
+  "first_version": {
+    "version": "0.1.22",
+    "published_at": "2026-06-10T00:53:38.407803Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2026-09-25T16:32:38.278001Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "kaya-core",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaya-ebpf",
+      "requirement": "^0.2.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "kaya-ebpf",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kaya-ebpf",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "kaya-engine",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaya-io",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaya-lsm",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaya-net",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaya-wal",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rlx-sparse",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-05-27T21:16:37.863133Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.19",
+    "published_at": "2026-10-25T23:02:24.318768Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.19",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-cpu",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-ir",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-metal",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
+    },
+    {
+      "name": "rlx-mlx",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

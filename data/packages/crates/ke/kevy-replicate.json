@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kevy-replicate",
+  "first_version": {
+    "version": "1.18.0",
+    "published_at": "2026-06-18T15:14:40.348865Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "7.0.0",
+    "published_at": "2026-10-01T02:09:13.440583Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "7.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "kevy-noise",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kevy-resp",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kevy-sys",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

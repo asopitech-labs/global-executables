@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tet-libp2p",
+  "first_version": {
+    "version": "0.34.0",
+    "published_at": "2021-03-15T09:22:36.751877Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.34.0",
+    "published_at": "2021-03-15T09:22:36.751877Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.34.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-std",
+      "requirement": "^1.6.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "atomic",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "floodsub",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gossipsub",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mplex",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pin-project",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plaintext",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "request-response",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tet-libp2p-core",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tet-libp2p-core-derive",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tet-libp2p-deflate",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"wasi\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tet-libp2p-dns",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"wasi\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tet-libp2p-identify",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-kad",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-mdns",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"wasi\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tet-libp2p-noise",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-ping",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-pnet",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-remux",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-swarm",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tet-libp2p-tcp",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"wasi\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tet-libp2p-uds",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-wasm-ext",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tet-libp2p-websocket",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"wasi\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tet-multiaddr",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-timer",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

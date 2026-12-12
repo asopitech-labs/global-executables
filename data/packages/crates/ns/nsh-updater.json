@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "nsh-updater",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-11-11T09:37:25.089985Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.0",
+    "published_at": "2026-12-09T01:41:55.355737Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

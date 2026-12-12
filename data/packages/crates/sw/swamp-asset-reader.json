@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "swamp-asset-reader",
+  "first_version": {
+    "version": "0.0.9",
+    "published_at": "2024-11-08T18:50:19.610209Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.9",
+    "published_at": "2024-11-08T18:50:19.610209Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.83",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.72",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.41.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.95",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.45",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.72",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

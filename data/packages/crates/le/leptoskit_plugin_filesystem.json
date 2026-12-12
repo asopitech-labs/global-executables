@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "leptoskit_plugin_filesystem",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-10-24T10:14:35.331448Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2026-12-03T08:09:31.879552Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cap-std",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "fs4",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "leptoskit_bridge",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

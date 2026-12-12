@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "redb-32bit",
+  "first_version": {
+    "version": "1.5.0",
+    "published_at": "2024-01-28T05:25:40.940768Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.5.1",
+    "published_at": "2024-03-18T08:17:53.923674Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.5.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "comfy-table",
+      "requirement": "^7.0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "ctrlc",
+      "requirement": "=3.2.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "fastrand",
+      "requirement": "^2.0.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "io-uring",
+      "requirement": "^0.6.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.99",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.104",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "lmdb-rkv",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_has_atomic = \"64\"))"
+    },
+    {
+      "name": "pyo3",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pyo3-build-config",
+      "requirement": "^0.20.0",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "redb",
+      "requirement": "=1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rocksdb",
+      "requirement": "^0.21.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "sanakirja",
+      "requirement": "^1.3.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "sled",
+      "requirement": "^0.34.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.5.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

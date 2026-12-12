@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "add-rsi",
+  "first_version": {
+    "version": "1.0.2",
+    "published_at": "2026-06-06T17:12:35.004136Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.1.2",
+    "published_at": "2026-10-30T09:44:52.297706Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.1.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "duckdb",
+      "requirement": "~1.20000.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "duckdb",
+      "requirement": "~1.20000.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.18.6",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

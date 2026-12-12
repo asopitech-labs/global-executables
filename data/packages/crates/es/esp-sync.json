@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "esp-sync",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-10-13T16:52:56.139852Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2026-12-08T11:35:39.306792Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "defmt",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "document-features",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embassy-sync",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "esp-hal-procmacros",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esp-metadata-generated",
+      "requirement": "^0.7.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mutex-traits",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "riscv",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"riscv32\")"
+    },
+    {
+      "name": "xtensa-lx",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"xtensa\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

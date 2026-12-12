@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bela",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-07-27T12:42:31.493659Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.0",
+    "published_at": "2026-09-11T22:59:39.421113Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bela-sys",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"aarch64\", target_os = \"linux\"))"
+    },
+    {
+      "name": "realfft",
+      "requirement": "^3.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"aarch64\", target_os = \"linux\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

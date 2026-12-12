@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-rpc",
+  "first_version": {
+    "version": "1.7.0",
+    "published_at": "2021-06-02T06:46:42.831218Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.5.0",
+    "published_at": "2026-12-08T23:03:53.703009Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "agave-feature-set",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "agave-math-utils",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "agave-snapshots",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "agave-transaction-view",
+      "requirement": "^10.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "agave-votor-messages",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bs58",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonrpc-core",
+      "requirement": "^18.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonrpc-core-client",
+      "requirement": "^18.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonrpc-derive",
+      "requirement": "^18.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonrpc-http-server",
+      "requirement": "^18.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonrpc-pubsub",
+      "requirement": "^18.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^4.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "soketto",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-account",
+      "requirement": "^5.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-account",
+      "requirement": "^5.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-account-decoder",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-accounts-db",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-address-lookup-table-interface",
+      "requirement": "^4.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-bls-signatures",
+      "requirement": "^4.0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-cli-output",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-clock",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-cluster-type",
+      "requirement": "^3.2.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-commitment-config",
+      "requirement": "^3.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-compute-budget-interface",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-entry",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-epoch-info",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-epoch-rewards-hasher",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-epoch-schedule",
+      "requirement": "^3.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-faucet",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-feature-gate-interface",
+      "requirement": "^5.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-fee-calculator",
+      "requirement": "^3.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-fee-structure",
+      "requirement": "^4.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-genesis-config",
+      "requirement": "^5.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-gossip",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-hash",
+      "requirement": "^4.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-instruction",
+      "requirement": "^4.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-instruction-error",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-keypair",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-leader-schedule",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-ledger",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-measure",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-message",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-metrics",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-net-utils",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-nonce",
+      "requirement": "^3.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-nonce-account",
+      "requirement": "^5.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-perf",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-poh-config",
+      "requirement": "^3.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-program-option",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-program-pack",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-pubkey",
+      "requirement": "^4.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-rent",
+      "requirement": "^4.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-rpc-client-api",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-runtime",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-runtime-transaction",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sdk-ids",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-send-transaction-service",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sha256-hasher",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-signature",
+      "requirement": "^3.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-signer",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-slot-hashes",
+      "requirement": "^4.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-slot-history",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-stake-interface",
+      "requirement": "^5.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-storage-bigtable",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-svm",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-svm-transaction",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-system-interface",
+      "requirement": "^3.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-system-transaction",
+      "requirement": "^6.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sysvar",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-time-utils",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-tls-utils",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-transaction",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-transaction-context",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-transaction-error",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-transaction-status",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-unified-scheduler-pool",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "solana-validator-exit",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-version",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-vote",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-vote-interface",
+      "requirement": "^7.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-vote-program",
+      "requirement": "=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spl-generic-token",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spl-token-2022-interface",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spl-token-interface",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stream-cancel",
+      "requirement": "^0.8.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "test-case",
+      "requirement": "^3.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wincode",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

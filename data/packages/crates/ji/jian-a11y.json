@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "jian-a11y",
+  "first_version": {
+    "version": "0.1.1",
+    "published_at": "2026-12-09T09:20:29.039618Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.4",
+    "published_at": "2026-12-11T04:21:57.842335Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "accesskit_android",
+      "requirement": "^0.7.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "accesskit_macos",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "accesskit_unix",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\", target_env = \"ohos\"))))"
+    },
+    {
+      "name": "accesskit_windows",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "jian-core",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jian-ops-schema",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

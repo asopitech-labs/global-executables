@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "get_sys_info",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-04-12T12:47:50.427557Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.21",
+    "published_at": "2022-08-17T09:33:49.511238Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.21",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nom",
+      "requirement": "^7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "readable_byte",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-feature-hack",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

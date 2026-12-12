@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rlx-onnx",
+  "first_version": {
+    "version": "0.2.4",
+    "published_at": "2026-06-09T05:06:04.890565Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.19",
+    "published_at": "2026-10-25T23:19:29.523107Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.19",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\")))"
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "rlx-ir",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-onnx-import",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-runtime",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

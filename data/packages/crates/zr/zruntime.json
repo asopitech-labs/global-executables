@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "zruntime",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-13T13:25:54.960147Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.5",
+    "published_at": "2026-12-11T23:36:24.323160Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "codspeed-criterion-compat",
+      "requirement": "^6.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "errno",
+      "requirement": "^0.3.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.34",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-io",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(unix, target_os = \"wasi\"))"
+    },
+    {
+      "name": "ntest",
+      "requirement": "^0.9.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uds_windows",
+      "requirement": "^1.2.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zocket",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_os = \"wasi\", target_env = \"p1\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

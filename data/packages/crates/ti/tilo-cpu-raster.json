@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tilo-cpu-raster",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-11-26T10:58:59.850391Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.5",
+    "published_at": "2026-11-29T02:50:35.329601Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "png",
+      "requirement": "^0.18.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "skrifa",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-font-catalog",
+      "requirement": "=0.5.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tilo-vello",
+      "requirement": "=0.5.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tilo-vello-encoding",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vello_cpu",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vello_cpu",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "workspace-hack",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

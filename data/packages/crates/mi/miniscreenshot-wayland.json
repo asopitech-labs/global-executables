@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "miniscreenshot-wayland",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-04-29T16:56:53.858135Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.1",
+    "published_at": "2026-10-15T20:11:28.328559Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miniscreenshot",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"linux\"))"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wayland-protocols-wlr",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

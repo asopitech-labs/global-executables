@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "executor-core",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-06-09T15:29:16.595913Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.3",
+    "published_at": "2026-12-08T22:06:59.799952Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-channel",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-executor",
+      "requirement": "^1.13.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-task",
+      "requirement": "^4.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "compio",
+      "requirement": "^0.20.0-beta.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "smol",
+      "requirement": "^2.0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.45",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.45",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

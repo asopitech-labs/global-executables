@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "allblue-usb",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-02T13:06:34.576513Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2026-12-11T16:16:26.208586Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "allblue-core",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "allblue-core",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "allblue-pal",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "allblue-pal",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"android\"))"
+    },
+    {
+      "name": "allblue-pal",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"ohos\")"
+    },
+    {
+      "name": "allblue-pal",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "futures-timer",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"android\"))"
+    },
+    {
+      "name": "nusb",
+      "requirement": "^0.1.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "rusb",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"macos\", windows))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.59",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

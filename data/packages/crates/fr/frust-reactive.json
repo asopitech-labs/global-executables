@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "frust-reactive",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-10-03T14:02:25.579904Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.8",
+    "published_at": "2026-12-05T10:26:50.626573Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "any_spawner",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "any_spawner",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.104",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"linux\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reactive_graph",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.50",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.104",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

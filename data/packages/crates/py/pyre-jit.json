@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pyre-jit",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-04-01T08:41:48.920513Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.1",
+    "published_at": "2026-04-01T08:41:48.920513Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "majit-backend",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "majit-backend-cranelift",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "majit-backend-wasm",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "majit-gc",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "majit-ir",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "majit-metainterp",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "majit-trace",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyre-interpreter",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyre-jit-trace",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyre-object",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cha-plugin-sdk",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-04-10T03:14:27.307074Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.20.0",
+    "published_at": "2026-06-04T19:50:38.430839Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.20.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "cha-core",
+      "requirement": "^1.20.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "cha-parser",
+      "requirement": "^1.20.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "cha-plugin-sdk-macros",
+      "requirement": "^1.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

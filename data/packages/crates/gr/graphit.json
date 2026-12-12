@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "graphit",
+  "first_version": {
+    "version": "0.0.5",
+    "published_at": "2026-04-21T17:52:13.853393Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.8",
+    "published_at": "2026-04-28T15:11:38.805626Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "graphit-core",
+      "requirement": "^0.0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.117",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "emurgo-cardano-message-signing",
+  "first_version": {
+    "version": "1.1.0",
+    "published_at": "2025-12-04T14:39:25.364893Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.1.0",
+    "published_at": "2025-12-04T14:39:25.364893Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base64-url",
+      "requirement": "^1.4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "byteorder",
+      "requirement": "^1.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cbor_event",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptoxide",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "linked-hash-map",
+      "requirement": "^0.5.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "noop_proc_macro",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "pruefung",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-wasm-bindgen",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.92",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

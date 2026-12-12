@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "nativeview-http-wasip2",
+  "first_version": {
+    "version": "0.1.0-rc.1",
+    "published_at": "2026-12-06T15:35:11.581738Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-09T22:16:51.674802Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "minicbor",
+      "requirement": "^2.3.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nativeview-rpc",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nativeview-server",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasip2",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"wasi\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

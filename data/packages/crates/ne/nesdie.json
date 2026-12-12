@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "nesdie",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2021-07-16T15:06:45.239613Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2022-10-06T23:32:37.024975Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "near-primitives-core",
+      "requirement": "=0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "near-sys",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-vm-logic",
+      "requirement": "=4.0.0-pre.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wee_alloc",
+      "requirement": "^0.4.5",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

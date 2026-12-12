@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "callbag",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2021-11-03T19:26:32.878199Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.14.0",
+    "published_at": "2022-01-14T15:48:22.960117Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.14.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arc-swap",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "assert_matches",
+      "requirement": "^1.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-std",
+      "requirement": "^1.10.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"wasi\")))"
+    },
+    {
+      "name": "async_executors",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"wasi\")))"
+    },
+    {
+      "name": "async_executors",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"wasi\")))"
+    },
+    {
+      "name": "async_executors",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async_nursery",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"wasi\")))"
+    },
+    {
+      "name": "async_nursery",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossbeam-queue",
+      "requirement": "^0.3.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "never",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "paste",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "test-log",
+      "requirement": "^0.2.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.29",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-futures",
+      "requirement": "^0.2.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.28",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"wasi\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

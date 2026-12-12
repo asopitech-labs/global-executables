@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tokio-tls-api",
+  "first_version": {
+    "version": "0.1.2",
+    "published_at": "2017-06-03T07:22:31.335656Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2020-01-01T02:18:04.553316Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "advapi32-sys",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crypt32-sys",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kernel32-sys",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10.20",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(target_os = \"macos\"), not(windows), not(target_os = \"ios\")))"
+    },
+    {
+      "name": "schannel",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "tls-api",
+      "requirement": "= 0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-io",
+      "requirement": "^0.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-proto",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-tcp",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

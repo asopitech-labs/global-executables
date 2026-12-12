@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bevy_mod_lockdown",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-04-21T13:50:23.233673Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.0",
+    "published_at": "2025-04-27T16:09:57.004529Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bevy",
+      "requirement": "^0.16.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bevy",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bevy_egui",
+      "requirement": "^0.34.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "egui",
+      "requirement": "^0.31.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "landlock",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"android\", target_os = \"ios\", target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.61.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

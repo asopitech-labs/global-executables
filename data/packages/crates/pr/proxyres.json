@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "proxyres",
+  "first_version": {
+    "version": "1.5.5",
+    "published_at": "2026-10-18T04:29:00.399316Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.5.7",
+    "published_at": "2026-10-20T01:21:45.195083Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.5.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "core-foundation-sys",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rquickjs",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"macos\", target_os = \"ios\")))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

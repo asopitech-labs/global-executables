@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "lingcore",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-08-17T13:53:35.550156Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-09-12T18:41:48.602303Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "acpi_tables",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kvm-bindings",
+      "requirement": "^0.14.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "kvm-ioctls",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.180",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "linux-loader",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "seccompiler",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.149",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smoltcp",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vm-fdt",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"riscv64\"))"
+    },
+    {
+      "name": "vm-memory",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vmm-sys-util",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

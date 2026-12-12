@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "macroonz-harness",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-08-28T22:05:01.697976Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-09-05T18:18:11.218591Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arbitrary",
+      "requirement": "=1.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "=1.8.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "=0.7.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(all(unix, any(target_arch = \"aarch64\", target_arch = \"arm\", target_arch = \"x86_64\", target_arch = \"loongarch64\", target_arch = \"riscv64\", all(target_arch = \"powerpc64\", target_endian = \"little\"))), all(windows, any(target_arch = \"x86_64\", target_arch = \"aarch64\"))))"
+    },
+    {
+      "name": "macroonz-compiler",
+      "requirement": "=0.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "syn",
+      "requirement": "=3.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "trybuild",
+      "requirement": "=1.0.120",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

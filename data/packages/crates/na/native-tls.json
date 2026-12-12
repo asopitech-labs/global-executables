@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "native-tls",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2016-11-09T21:07:37.761548Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.18",
+    "published_at": "2026-02-18T17:46:54.517554Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.18",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2.170",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.27",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_vendor = \"apple\")))"
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10.75",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_vendor = \"apple\")))"
+    },
+    {
+      "name": "openssl-probe",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_vendor = \"apple\")))"
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9.111",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_vendor = \"apple\")))"
+    },
+    {
+      "name": "schannel",
+      "requirement": "^0.1.28",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^3.5.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "security-framework-sys",
+      "requirement": "^2.15.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "test-cert-gen",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

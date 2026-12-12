@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reifydb-remote-proxy",
+  "first_version": {
+    "version": "0.4.10",
+    "published_at": "2026-04-11T09:35:59.592223Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.6",
+    "published_at": "2026-12-10T17:24:30.498158Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.6",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "reifydb-build",
+      "requirement": "^0.10.6",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "reifydb-client",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-workspace-hack",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"wasm32\", fuzzing)))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.53.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

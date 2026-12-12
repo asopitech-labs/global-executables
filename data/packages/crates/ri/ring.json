@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ring",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2016-08-15T22:39:18.912891Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.17.14",
+    "published_at": "2025-03-11T19:42:03.889273Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.17.14",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1.2.8",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.148",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(unix, windows, target_os = \"wasi\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.148",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(all(target_arch = \"aarch64\", target_endian = \"little\"), all(target_arch = \"arm\", target_endian = \"little\")), any(target_os = \"android\", target_os = \"linux\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.155",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(all(target_arch = \"aarch64\", target_endian = \"little\"), target_vendor = \"apple\", any(target_os = \"ios\", target_os = \"macos\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\")))"
+    },
+    {
+      "name": "untrusted",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.37",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.52",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(all(target_arch = \"aarch64\", target_endian = \"little\"), target_os = \"windows\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "honggfuzz",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2018-02-06T21:09:32.205481Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.63",
+    "published_at": "2026-11-22T21:39:28.092671Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.63",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arbitrary",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fuzzing)"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fuzzing_debug)"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand_chacha",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustc_version",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

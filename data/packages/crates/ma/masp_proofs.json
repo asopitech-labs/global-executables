@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "masp_proofs",
+  "first_version": {
+    "version": "1.2.0",
+    "published_at": "2025-01-13T17:42:37.476756Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.2.1",
+    "published_at": "2026-08-07T08:42:10.531812Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "blake2b_simd",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "byteorder",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "directories",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ff",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "group",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "masp_primitives",
+      "requirement": "^3.0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "minreq",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nam-bellperson",
+      "requirement": "^0.26.6-nam.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(masp_proof_backend_cuda), not(masp_proof_backend_opencl)))"
+    },
+    {
+      "name": "nam-bellperson",
+      "requirement": "^0.26.6-nam.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(masp_proof_backend_cuda)"
+    },
+    {
+      "name": "nam-bellperson",
+      "requirement": "^0.26.6-nam.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(masp_proof_backend_opencl)"
+    },
+    {
+      "name": "nam-blstrs",
+      "requirement": "^0.7.1-nam.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nam-jubjub",
+      "requirement": "^1.10.1-nam.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nam-redjubjub",
+      "requirement": "^0.7.1-nam.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pairing",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_xorshift",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

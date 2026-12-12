@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "uefi_corosensei",
+  "first_version": {
+    "version": "0.1.4",
+    "published_at": "2025-10-11T22:38:58.060206Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.4",
+    "published_at": "2025-10-11T22:38:58.060206Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "autocfg",
+      "requirement": "^1.1.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "backtrace",
+      "requirement": "^0.3.64",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.3.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion-cycles-per-byte",
+      "requirement": "^0.1.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"x86\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.119",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

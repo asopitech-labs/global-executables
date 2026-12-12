@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "aws-smithy-observability-otel",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2025-02-15T11:05:49.672561Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.3",
+    "published_at": "2026-10-19T19:37:04.907588Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-global-executor",
+      "requirement": "^2.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-task",
+      "requirement": "=4.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-smithy-observability",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"powerpc\"))"
+    },
+    {
+      "name": "stats_alloc",
+      "requirement": "^0.1.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "value-bag",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

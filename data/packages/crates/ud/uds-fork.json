@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "uds-fork",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-01-17T01:17:57.599003Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.11.1",
+    "published_at": "2026-11-15T01:25:04.237715Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.11.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "mio",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "~0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "zlob",
+  "first_version": {
+    "version": "1.1.0",
+    "published_at": "2026-02-07T04:29:02.144068Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.8.3",
+    "published_at": "2026-11-27T22:24:07.230873Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.8.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bindgen",
+      "requirement": "^0.72",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ignore",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zlob-prebuilt-android",
+      "requirement": "=1.8.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "zlob-prebuilt-apple",
+      "requirement": "=1.8.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "zlob-prebuilt-bsd",
+      "requirement": "=1.8.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"freebsd\", target_os = \"netbsd\"))"
+    },
+    {
+      "name": "zlob-prebuilt-linux",
+      "requirement": "=1.8.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "zlob-prebuilt-windows",
+      "requirement": "=1.8.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

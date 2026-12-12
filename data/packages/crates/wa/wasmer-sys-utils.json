@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasmer-sys-utils",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2023-03-23T17:35:56.988226Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.705.0",
+    "published_at": "2026-10-01T08:58:59.410416Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.705.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2.178",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "region",
+      "requirement": "^4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasmer",
+      "requirement": "=7.5.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "wasmer",
+      "requirement": "=7.5.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "wasmer",
+      "requirement": "=7.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmer-types",
+      "requirement": "=7.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmer-vm",
+      "requirement": "=7.5.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "skathi-gpui-ztracing",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-11-16T18:17:34.031081Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.0",
+    "published_at": "2026-12-08T17:42:25.150949Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-channel",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "skathi-gpui-zlog",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "skathi-gpui-ztracing-macro",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-tracy",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tracy-client",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.120",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

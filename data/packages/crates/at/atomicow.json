@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "atomicow",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2024-08-29T20:11:36.193025Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.2.0",
+    "published_at": "2026-04-08T18:08:17.878383Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "portable-atomic",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_has_atomic = \"ptr\"))"
+    },
+    {
+      "name": "portable-atomic-util",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_has_atomic = \"ptr\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

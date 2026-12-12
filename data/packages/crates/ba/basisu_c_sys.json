@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "basisu_c_sys",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-04-01T07:40:44.088030Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.1",
+    "published_at": "2026-09-21T11:42:03.575277Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "basisu_wasm_libcxx",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", any(target_os = \"unknown\", target_os = \"none\")))"
+    },
+    {
+      "name": "bindgen",
+      "requirement": "^0.72",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cc",
+      "requirement": "^1.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.47.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_has_atomic = \"8\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

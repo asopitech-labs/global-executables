@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "memory-budget",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-08-20T20:50:37.282356Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.28",
+    "published_at": "2026-12-11T17:57:34.533628Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.28",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "rhusky",
+      "requirement": "^2.0.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tikv-jemalloc-ctl",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

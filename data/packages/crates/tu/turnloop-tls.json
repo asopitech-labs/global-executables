@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "turnloop-tls",
+  "first_version": {
+    "version": "0.1.0-alpha.1",
+    "published_at": "2026-09-14T20:02:34.283415Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0-beta.2",
+    "published_at": "2026-11-08T20:22:35.750198Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-beta.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "turnloop-io",
+      "requirement": "^0.1.0-beta.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "turnloop-io",
+      "requirement": "^0.1.0-beta.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"wasi\", target_env = \"p3\"))"
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

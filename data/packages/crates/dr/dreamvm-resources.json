@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "dreamvm-resources",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-09T08:54:16.843460Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-09T08:54:16.843460Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dreamvm-core-heap",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dreamvm-core-word",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "erly-symbols",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "inventory",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

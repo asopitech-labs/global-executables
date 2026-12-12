@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cardbox-target",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-02-22T16:41:55.871783Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.0",
+    "published_at": "2026-02-22T16:41:55.871783Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "compact_str",
+      "requirement": "^0.9",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.182",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"aarch64\", target_arch = \"arm\", target_arch = \"riscv64\", target_arch = \"x86_64\")))"
+    },
+    {
+      "name": "syscalls",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"aarch64\", target_arch = \"arm\", target_arch = \"riscv64\", target_arch = \"x86_64\")))"
+    },
+    {
+      "name": "testutils",
+      "requirement": "^0.0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "testutils",
+      "requirement": "^0.0.12",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

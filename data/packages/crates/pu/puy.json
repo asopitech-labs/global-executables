@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "puy",
+  "first_version": {
+    "version": "0.0.2",
+    "published_at": "2026-11-07T14:56:05.967264Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.9",
+    "published_at": "2026-12-08T08:04:40.847651Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "puy-core",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-fmt",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-host",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-po",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-runtime-native",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "puy-runtime-wasi",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

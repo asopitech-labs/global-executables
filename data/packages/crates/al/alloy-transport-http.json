@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "alloy-transport-http",
+  "first_version": {
+    "version": "0.0.0-reserved",
+    "published_at": "2023-11-15T21:29:35.240044Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.8.0",
+    "published_at": "2026-12-08T09:09:31.985672Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.8.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "alloy-json-rpc",
+      "requirement": "^2.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "alloy-rpc-types-engine",
+      "requirement": "^2.8.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "alloy-transport",
+      "requirement": "^2.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "hyper-tls",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "itertools",
+      "requirement": ">=0.13, <=0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonwebtoken",
+      "requirement": "^10.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "opentelemetry-http",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_os = \"wasi\", target_env = \"p1\")))"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

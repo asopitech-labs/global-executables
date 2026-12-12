@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "candela-lang",
+  "first_version": {
+    "version": "0.0.5",
+    "published_at": "2026-08-22T13:25:13.979636Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.1",
+    "published_at": "2026-12-03T01:04:56.934419Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ariadne",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "candela-vm",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranelift-codegen",
+      "requirement": "^0.137.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "cranelift-frontend",
+      "requirement": "^0.137.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "lexical-core",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libffi",
+      "requirement": "^5.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "logos",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.8.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1.52",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smol_strc",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "target-lexicon",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "toml_edit",
+      "requirement": "^0.25.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.126",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

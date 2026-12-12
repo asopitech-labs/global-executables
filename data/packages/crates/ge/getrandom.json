@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "getrandom",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2019-01-19T12:56:49.379182Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.4",
+    "published_at": "2026-12-07T06:38:24.287606Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.77",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\"), target_feature = \"atomics\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), not(any(all(target_os = \"linux\", target_env = \"\"), getrandom_backend = \"custom\", getrandom_backend = \"linux_raw\", getrandom_backend = \"rdrand\", getrandom_backend = \"rndr\"))))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"hurd\", target_os = \"illumos\", target_os = \"cygwin\", target_os = \"nuttx\", all(target_os = \"horizon\", target_arch = \"arm\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"haiku\", target_os = \"nto\", target_os = \"aix\", target_os = \"qnx\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"tvos\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"openbsd\", target_os = \"vita\", target_os = \"emscripten\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"netbsd\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solaris\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.176",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"vxworks\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.190",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"redox\")"
+    },
+    {
+      "name": "r-efi",
+      "requirement": "^7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"uefi\", getrandom_backend = \"efi_rng\"))"
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.98",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

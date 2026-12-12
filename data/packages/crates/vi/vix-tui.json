@@ -1,0 +1,1105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "vix-tui",
+  "first_version": {
+    "version": "1.8.0",
+    "published_at": "2026-10-25T07:10:10.323732Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.2.0",
+    "published_at": "2026-12-05T22:53:06.116607Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "apple-native-keyring-store",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_mangen",
+      "requirement": "^0.3.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "confy",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dunce",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "include_dir",
+      "requirement": "^0.7.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "keyring-core",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", windows))"
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"musl\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratatui",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratatui-image",
+      "requirement": "^11.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ropey",
+      "requirement": "^1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-i18n",
+      "requirement": "^4.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_norway",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-acp",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-action-catalog",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-affix",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-ai-agents",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-ai-core",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-ai-diff",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-ai-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-align",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-ascii-character-picker",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-authority",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-base-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-base16",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-base64-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-bottom-dock",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-byte-size",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-calculator-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-calendar-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-case",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-checksum-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-choice-list",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-clipboard",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-clock-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-color-converter-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-column-view",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-conflict-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-contact-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-csv-into-json-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-csv-into-tsv-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-html-into-markdown-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-json-into-csv-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-json-into-toml-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-json-into-tsv-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-json-into-yaml-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-markdown-into-html-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-toml-into-json-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-tsv-into-csv-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-tsv-into-json-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-from-yaml-into-json-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-convert-tabular",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-coverage",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-cowork",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-cowork-net",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-dap",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-db",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-diff-view",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-doctor",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-edit-bytes",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-edit-outline",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-edit-plan",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-edit-sql",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-edit-table",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-edit-value",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-editor",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-editor-core",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-editorconfig",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-emmet",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-encoding",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-fhir",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-file-browser-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-file-information-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-fileops",
+      "requirement": "^3.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vix-fileops",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-find-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-format-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-git",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-git-graph",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-hl7",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-html-character-picker",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-http-client",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-i18n",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-im",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-im-irc",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-im-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-input",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-jupyter",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-jupyter-core",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-jwt-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-keybinding-editor-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-keybindings",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-keyboard-shortcut-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-keymap-model",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-large-file",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-left-dock",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-list-state",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-locale-model",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-lorem",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-lsp",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-lsp-core",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-macros",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-markdown-preview",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-matrix-protocol",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-mcp-server",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-media-type",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-menu",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-modal",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-nerd-font-picker",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-oci",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-oci-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-org",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-org-capture",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-org-contacts",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-org-table",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-outline-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-palette",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-pomodoro-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-project-env",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-qr-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-regex-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-review",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-right-dock",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-roam",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-script",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-session",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-settings",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-settings-bundle",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-snippet-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-snippets",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-spellcheck",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-status-bar-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-structural-replace",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-system-information-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-tags",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-tasks",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-terminal",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vix-test-runner",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-text-information-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-textops",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-theme",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-theme-editor-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-theme-model",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-time-zone-model",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-todo-tree",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-tutor",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-undo-store",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-undo-tree-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-unit-converter-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-url-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-uuid-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-vcard-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-vcard-parser",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-welcome-panel",
+      "requirement": "^3.2.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "vix-welcome-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-workspace",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-workspace-dashboard-panel",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-workspace-search",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-x11-color-picker",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vix-zid-tool",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vt100",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows-native-keyring-store",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zeromq",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

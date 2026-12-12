@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "maplibre-native-ffi-sys",
+  "first_version": {
+    "version": "0.202610.2",
+    "published_at": "2026-10-22T23:41:44.615974Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.202611.0",
+    "published_at": "2026-11-07T09:48:11.633061Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.202611.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "flate2",
+      "requirement": "^1.1.9",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "maplibre-native-ffi-platform",
+      "requirement": "=0.202611.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", not(target_env = \"ohos\")), target_os = \"freebsd\", target_os = \"windows\", target_os = \"emscripten\", target_os = \"android\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.145",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.44",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3.3.0",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

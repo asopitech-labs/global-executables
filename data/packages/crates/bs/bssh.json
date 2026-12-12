@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bssh",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2025-08-22T14:16:47.762379Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.3.0",
+    "published_at": "2026-12-09T10:36:33.913437Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.105",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-compression",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.92",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bcrypt",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cbc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hickory-resolver",
+      "requirement": "^0.26.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hidapi",
+      "requirement": "^2.6.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "hidapi",
+      "requirement": "^2.6.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "hkdf",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.18.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.49",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ipnetwork",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.19.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockall",
+      "requirement": "^0.15.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mockito",
+      "requirement": "^1.7.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-otlp",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratatui",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.13.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rpassword",
+      "requirement": "^7.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "russh",
+      "requirement": "^0.66.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "russh-sftp",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustyline",
+      "requirement": "^19.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "secrecy",
+      "requirement": "^0.10.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^3.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-saphyr",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^4.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shell-words",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.16.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ssh-key",
+      "requirement": "=0.7.0-rc.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surge-ping",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "terminal_size",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-test",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.29.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "whoami",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "x509-cert",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9.2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

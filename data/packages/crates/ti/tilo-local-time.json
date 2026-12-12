@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tilo-local-time",
+  "first_version": {
+    "version": "0.5.3",
+    "published_at": "2026-11-28T05:46:40.320585Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.5",
+    "published_at": "2026-11-29T02:04:35.500825Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "jiff",
+      "requirement": "^0.2.37",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", not(tilo_no_js)))"
+    },
+    {
+      "name": "tilo-clock",
+      "requirement": "=0.5.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tilo-clock",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", not(tilo_no_js)))"
+    },
+    {
+      "name": "workspace-hack",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

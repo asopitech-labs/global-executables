@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reflow_network",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-04-22T18:40:22.194827Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2026-04-26T19:42:51.108468Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.94",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.88",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "bitcode",
+      "requirement": "^0.6.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "brotli",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0.35",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flume",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "foreach",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gloo-events",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "gloo-utils",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "hostname",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.77",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ordered-float",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prometheus",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "redis",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "reflow_actor",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reflow_actor_macro",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reflow_graph",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reflow_tracing_protocol",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.20",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rusty_pool",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1.0.26",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.215",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-wasm-bindgen",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.133",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_with",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "shared_memory",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tsify",
+      "requirement": "^0.4.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tween",
+      "requirement": "^2.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "undo",
+      "requirement": "^0.52.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.17.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.86",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.42",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.50",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.50",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.77",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

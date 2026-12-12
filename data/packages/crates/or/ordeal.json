@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ordeal",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-07-02T16:20:41.347439Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.38.2",
+    "published_at": "2026-12-10T07:35:49.709236Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.38.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cadical-sys",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ordeal-cert",
+      "requirement": "=0.38.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ordeal-lrat",
+      "requirement": "=0.38.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "z3",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

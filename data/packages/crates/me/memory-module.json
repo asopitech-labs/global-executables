@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "memory-module",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2026-11-29T14:37:26.910195Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.1",
+    "published_at": "2026-11-30T07:53:20.301622Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "iced-x86",
+      "requirement": "^1.22.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"x86\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.41.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "yaxpeax-arch",
+      "requirement": "^0.3.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "yaxpeax-arch",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "yaxpeax-arm",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "yaxpeax-arm",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"aarch64\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

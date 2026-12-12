@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bald-input-copy-hash",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2026-12-09T08:00:02.088248Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.0",
+    "published_at": "2026-12-09T08:00:02.088248Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bald-ar",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-binary-read",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-elf-types",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-elf64-view",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-archive-copy-proof",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"linux\", target_arch = \"x86_64\"), all(target_os = \"macos\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "bald-input-fingerprint",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-copy-shape",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9.11",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "twox-hash",
+      "requirement": "^2.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "twox-hash",
+      "requirement": "^2.1.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tilo-rt",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-11-25T19:58:54.186959Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.5",
+    "published_at": "2026-11-29T01:32:35.329239Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "js-sys",
+      "requirement": "=0.3.85",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-clock",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-lock",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-platform-caps",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-wake",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.108",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "=0.4.58",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "workspace-hack",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

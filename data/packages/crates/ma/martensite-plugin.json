@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "martensite-plugin",
+  "first_version": {
+    "version": "0.10.0",
+    "published_at": "2026-09-08T14:45:03.474752Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.22.0",
+    "published_at": "2026-10-11T15:51:54.654985Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.22.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "martensite-core",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "martensite-reactive",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "martensite-render",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "=48.0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "wasmtime-wasi",
+      "requirement": "=48.0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "wat",
+      "requirement": "^1.219",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

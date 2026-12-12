@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sylphx-keel-app",
+  "first_version": {
+    "version": "0.1.5880",
+    "published_at": "2026-10-29T10:10:13.479138Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.7448",
+    "published_at": "2026-12-05T14:00:00.532802Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.7448",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "accesskit_android",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "accesskit_consumer",
+      "requirement": "^0.39",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "accesskit_ios",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "accesskit_winit",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "inventory",
+      "requirement": "^0.3.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jni",
+      "requirement": "^0.21",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"macos\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-ui-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "stats_alloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sylphx-keel-assets",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-audio",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-commerce",
+      "requirement": "=0.1.7448",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-contracts",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-ecs",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-gpu-test",
+      "requirement": "=0.1.7448",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-hotpatch",
+      "requirement": "=0.1.7448",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-hotpatch",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sylphx-keel-input",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-locale",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sylphx-keel-math",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-net",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-paint",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-platform",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-render",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-render-wgpu",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sylphx-keel-scene",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-sequence",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-storage",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sylphx-keel-tasks",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-term",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sylphx-keel-text",
+      "requirement": "=0.1.7448",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-text",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-time",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-ui",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-ui-macros",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-visual",
+      "requirement": "=0.1.7448",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "sylphx-keel-web",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tray-icon",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\"))))"
+    },
+    {
+      "name": "tray-icon",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "tray-icon",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.126",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\"))))"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

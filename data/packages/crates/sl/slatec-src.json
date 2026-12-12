@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "slatec-src",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-23T07:35:25.213264Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-23T07:35:25.213264Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "slatec-bundled-x86_64-pc-windows-gnu",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"windows\", target_env = \"gnu\"))"
+    },
+    {
+      "name": "slatec-bundled-x86_64-unknown-linux-gnu",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"linux\", target_env = \"gnu\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

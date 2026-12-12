@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-invoke",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-05-09T02:31:38.285128Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.1",
+    "published_at": "2026-10-20T02:32:05.926723Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "solana-account-info",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-cpi",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-define-syscall",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solana\")"
+    },
+    {
+      "name": "solana-instruction",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-program-entrypoint",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-pubkey",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-stable-layout",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-system-interface",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-sysvar",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

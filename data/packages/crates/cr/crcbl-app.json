@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "crcbl-app",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-10-18T05:37:58.018072Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.22.0",
+    "published_at": "2026-11-28T17:46:57.226784Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.22.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "crcbl-core",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crcbl-dx12",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "crcbl-error",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crcbl-hal",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crcbl-mtl",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "crcbl-shell",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crcbl-ui",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crcbl-vk",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "crcbl-webgpu",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "glam",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

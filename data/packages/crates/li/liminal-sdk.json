@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "liminal-sdk",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-06-29T05:52:33.362677Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.26.1",
+    "published_at": "2026-11-11T01:34:11.357516Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.26.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.102",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "liminal-bus-protocol",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "liminal-protocol",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "liminal-server",
+      "requirement": "^0.38.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rcgen",
+      "requirement": "=0.13.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustls",
+      "requirement": "=0.23.46",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.105",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.102",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

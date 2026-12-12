@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "PHASEXave",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2023-10-26T10:38:14.199527Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.8.2",
+    "published_at": "2024-03-26T21:34:26.814935Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.8.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "core-foundation",
+      "requirement": "^0.9.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "core-foundation",
+      "requirement": "^0.9.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.153",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(target_vendor = \"apple\"), target_family = \"unix\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.153",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.153",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_vendor = \"apple\"), target_family = \"unix\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.153",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3.9",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_family = \"windows\")"
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

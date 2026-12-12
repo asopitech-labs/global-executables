@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "fltk2-sys",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-04-15T09:23:01.559294Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.7",
+    "published_at": "2025-10-17T22:41:05.445244Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "cmake",
+      "requirement": "^0.1.51",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"android\")))"
+    },
+    {
+      "name": "cmk",
+      "requirement": "^0.1.2",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(any(target_os = \"emscripten\", target_os = \"android\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

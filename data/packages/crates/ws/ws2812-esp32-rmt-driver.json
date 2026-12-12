@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ws2812-esp32-rmt-driver",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-02-17T15:31:05.439031Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.15.0",
+    "published_at": "2026-10-20T15:29:53.267747Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.15.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "embedded-graphics",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embedded-graphics-core",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embuild",
+      "requirement": "^0.33",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "esp-idf-hal",
+      "requirement": "^0.47",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"espressif\")"
+    },
+    {
+      "name": "esp-idf-sys",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"espressif\")"
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "paste",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_vendor = \"espressif\"))"
+    },
+    {
+      "name": "smart-leds",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "smart-leds-trait",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

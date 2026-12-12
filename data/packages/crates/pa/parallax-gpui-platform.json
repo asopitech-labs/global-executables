@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "parallax-gpui-platform",
+  "first_version": {
+    "version": "0.3.14-parallax.3",
+    "published_at": "2026-11-26T18:50:00.203906Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.1-parallax.0.gpui.20261209.4.g322df1c",
+    "published_at": "2026-12-11T05:48:12.430725Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.16-parallax.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.86",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "parallax-gpui",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parallax-gpui",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "parallax-gpui-ios",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "parallax-gpui-linux",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_os = \"linux\", target_os = \"freebsd\"), not(target_env = \"ohos\")))"
+    },
+    {
+      "name": "parallax-gpui-macos",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "parallax-gpui-web",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "parallax-gpui-wgpu",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "parallax-gpui-windows",
+      "requirement": "=0.3.16-parallax.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

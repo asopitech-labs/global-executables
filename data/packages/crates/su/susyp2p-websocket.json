@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "susyp2p-websocket",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2019-05-04T19:58:09.641719Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.0",
+    "published_at": "2019-05-04T21:05:57.928231Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rw-stream-sink",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stdweb",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"emscripten\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "susy-multiaddr",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "susyp2p-core",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "susyp2p-tcp",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tokio-io",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.42",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"emscripten\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "websocket",
+      "requirement": "^0.22.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"emscripten\", target_os = \"unknown\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

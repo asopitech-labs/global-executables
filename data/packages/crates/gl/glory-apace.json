@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "glory-apace",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2026-10-29T12:00:13.406715Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.11.0",
+    "published_at": "2026-12-10T04:53:52.032153Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.11.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "=0.25.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "accesskit_consumer",
+      "requirement": "=0.39.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "anyrender",
+      "requirement": "=0.14.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "anyrender_vello_cpu",
+      "requirement": "=0.18.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "anyrender_vello_hybrid",
+      "requirement": "=0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "apace-accesskit-adapter",
+      "requirement": "=0.2.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "apace-dom",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "apace-paint",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "apace-shell",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "apace-traits",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "cap-fs-ext",
+      "requirement": "=4.0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "cap-std",
+      "requirement": "=4.0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "fontique",
+      "requirement": "=0.12.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "futures-timer",
+      "requirement": "^3.0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-core",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-core",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-html",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-native-io",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-render",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-render",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-routing",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-ui",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-ui",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glory-web",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "jni",
+      "requirement": "=0.22.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "keyboard-types",
+      "requirement": "^0.8.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "kurbo",
+      "requirement": "=0.13.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ndk",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "peniko",
+      "requirement": "=0.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "png",
+      "requirement": "^0.18.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.48",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "softbuffer_window_renderer",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "stylo",
+      "requirement": "=0.23.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wingy",
+      "requirement": "=0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\", target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

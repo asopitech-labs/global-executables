@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cap-directories",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2020-08-07T17:26:37.005997Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.4.6",
+    "published_at": "2026-08-20T15:13:12.560857Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.0.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cap-std",
+      "requirement": "^4.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "directories",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": ">=0.60, <0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

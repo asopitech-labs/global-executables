@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "flm-cpu-kernels",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-01T23:18:15.538470Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2026-12-11T03:25:14.887318Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fast_rands",
+      "requirement": "^0.16.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"x86\", target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "wide",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

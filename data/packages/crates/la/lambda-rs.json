@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "lambda-rs",
+  "first_version": {
+    "version": "2023.1.27",
+    "published_at": "2023-01-28T02:27:31.323318Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2023.1.30",
+    "published_at": "2023-01-31T01:25:20.886053Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2023.1.30",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cargo-audit",
+      "requirement": "^0.16.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cargo-tarpaulin",
+      "requirement": "=0.19.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"macos\")))"
+    },
+    {
+      "name": "lambda-rs-logging",
+      "requirement": "^2023.1.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lambda-rs-platform",
+      "requirement": "^2023.1.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockall",
+      "requirement": "^0.11.3",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

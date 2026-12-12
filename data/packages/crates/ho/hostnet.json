@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hostnet",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-11-28T02:37:56.698803Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.3",
+    "published_at": "2026-12-11T13:27:46.804806Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "core-foundation",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "dhcproto",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "etherparse",
+      "requirement": "^0.21",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"freebsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "etherparse",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ipnet",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.180",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.180",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "netlink-packet-core",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "netlink-packet-netfilter",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "netlink-packet-route",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "netlink-packet-sock-diag",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "netlink-sys",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "resolv-conf",
+      "requirement": "^0.7.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_vendor = \"apple\")))"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "system-configuration",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "xtun",
+      "requirement": "^0.1.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5.19",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

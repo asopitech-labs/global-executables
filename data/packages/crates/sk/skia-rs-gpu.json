@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "skia-rs-gpu",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-01-02T20:50:26.236713Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.0",
+    "published_at": "2026-12-06T01:03:32.745658Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "metal",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "naga",
+      "requirement": "^23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "skia-rs-codec",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "skia-rs-core",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "skia-rs-paint",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "skia-rs-path",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^23.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

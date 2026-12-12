@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "clia_masonry_imaging",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-09-27T16:10:46.970983Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2026-09-27T16:10:46.970983Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "imaging",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "imaging_skia",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "imaging_vello",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "imaging_vello_cpu",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "imaging_vello_hybrid",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "imaging_wgpu",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "kurbo",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "peniko",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^28.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

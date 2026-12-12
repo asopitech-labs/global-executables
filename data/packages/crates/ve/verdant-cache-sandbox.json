@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "verdant-cache-sandbox",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-05-29T04:53:50.252647Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.1",
+    "published_at": "2026-11-13T08:48:52.338528Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "filetime",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "seccompiler",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

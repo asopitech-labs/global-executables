@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "forgedb-storage",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-10-17T00:12:26.725151Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-08-12T07:06:56.730612Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "forgedb-storage-native",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "forgedb-storage-web",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

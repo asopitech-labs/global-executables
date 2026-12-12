@@ -1,0 +1,366 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "iroh-dns-server",
+  "first_version": {
+    "version": "0.14.0",
+    "published_at": "2024-04-15T17:16:14.619826Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.7.0",
+    "published_at": "2026-12-10T19:53:34.363259Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.77",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum-server",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64-url",
+      "requirement": "^4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ctor",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "data-encoding",
+      "requirement": "^2.3.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "derive_more",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs-next",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "governor",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hickory-server",
+      "requirement": "^0.26.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "humantime",
+      "requirement": "^2.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "humantime-serde",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iroh-base",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iroh-dns",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iroh-metrics",
+      "requirement": "^1.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "n0-error",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "n0-error",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "n0-future",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "n0-mainline",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "n0-tracing-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "noq-proto",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "patchbay",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand_chacha",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "redb",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.145",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "simple-dns",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.23.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "testdir",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls-acme",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower_governor",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ttl_cache",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

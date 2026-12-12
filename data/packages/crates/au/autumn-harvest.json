@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "autumn-harvest",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-04-19T17:23:24.460723Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.11.0",
+    "published_at": "2026-11-21T18:24:22.594135Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.11.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.9.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arbitrary",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "autumn-harvest-macros",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(harvest_light))"
+    },
+    {
+      "name": "croner",
+      "requirement": "^4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deadpool",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "diesel",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "diesel-async",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "diesel_migrations",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "foldhash",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghash",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff-diesel",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metrics",
+      "requirement": "^0.24.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polyval",
+      "requirement": "^0.7.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.42",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "seahash",
+      "requirement": "^4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuttle",
+      "requirement": "^0.9.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(shuttle)"
+    },
+    {
+      "name": "shuttle-tokio",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(shuttle)"
+    },
+    {
+      "name": "shuttle-tokio-util",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(shuttle)"
+    },
+    {
+      "name": "stateright",
+      "requirement": "^0.31.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(loom, shuttle, harvest_light)))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "testcontainers",
+      "requirement": "^0.27",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(loom, harvest_light)))"
+    },
+    {
+      "name": "testcontainers-modules",
+      "requirement": "^0.15",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(loom, harvest_light)))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-postgres",
+      "requirement": "^0.7.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-postgres-rustls",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^50.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wat",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wat",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

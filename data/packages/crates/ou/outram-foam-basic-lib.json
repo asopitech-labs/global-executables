@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "outram-foam-basic-lib",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-16T00:53:43.368080Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.10",
+    "published_at": "2026-11-27T09:23:26.976152Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.10",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "approx",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "miniz_oxide",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.17.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ndarray-linalg",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "ndarray-linalg",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "ndarray-linalg",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "petir",
+      "requirement": "^0.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uom",
+      "requirement": "^0.38.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

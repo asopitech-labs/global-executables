@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "superui_boa_engine",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2026-07-26T18:30:23.697112Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.3",
+    "published_at": "2026-08-14T20:29:01.513315Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aligned-vec",
+      "requirement": "^0.6.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.9.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boa_ast",
+      "requirement": "~0.21.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boa_gc",
+      "requirement": "~0.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boa_interner",
+      "requirement": "~0.21.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boa_macros",
+      "requirement": "~0.21.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boa_string",
+      "requirement": "~0.21.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cow-utils",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynify",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "either",
+      "requirement": "^1.15.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fast-float2",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fixed_decimal",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "float-cmp",
+      "requirement": "^0.10.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "float16",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-concurrency",
+      "requirement": "^7.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", not(any(target_os = \"emscripten\", target_os = \"wasi\"))))"
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iana-time-zone",
+      "requirement": "^0.1.64",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_normalizer",
+      "requirement": ">=2.0.0, <3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.11.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indoc",
+      "requirement": "^2.0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "intrusive-collections",
+      "requirement": "^0.9.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jemallocator",
+      "requirement": "^0.5.4",
+      "kind": "build",
+      "optional": false,
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.11.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-integer",
+      "requirement": "^0.1.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num_enum",
+      "requirement": "^0.7.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "paste",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regress",
+      "requirement": "^0.10.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ryu-js",
+      "requirement": "^1.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.219",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.145",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "small_btree",
+      "requirement": "~0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "static_assertions",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "superui_boa_parser",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sys-locale",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tag_ptr",
+      "requirement": "~0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tap",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "temporal_rs",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "test-case",
+      "requirement": "^3.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "textwrap",
+      "requirement": "^0.16.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thin-vec",
+      "requirement": "^0.2.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "timezone_provider",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tinystr",
+      "requirement": "~0.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", not(any(target_os = \"emscripten\", target_os = \"wasi\"))))"
+    },
+    {
+      "name": "writeable",
+      "requirement": "~0.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xsum",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "yoke",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zerofrom",
+      "requirement": "~0.1.6",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

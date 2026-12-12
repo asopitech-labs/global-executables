@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tts-candle-platform",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-11T13:28:42.088984Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-11T13:28:42.088984Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "candle-metal-kernels",
+      "requirement": "=0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "candle-nn",
+      "requirement": "=0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "candle-transformers",
+      "requirement": "=0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

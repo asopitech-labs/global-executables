@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pasts",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2019-12-19T06:14:20.800518Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.14.3",
+    "published_at": "2023-06-02T19:07:37.775075Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.14.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-std",
+      "requirement": "^1.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async_main",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "whisk",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

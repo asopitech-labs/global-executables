@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "native-tls-gmssl",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2023-04-16T05:42:21.231567Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2023-04-16T05:42:21.231567Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "gmssl",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_os = \"macos\", target_os = \"ios\")))"
+    },
+    {
+      "name": "gmssl-sys",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_os = \"macos\", target_os = \"ios\")))"
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_os = \"macos\", target_os = \"ios\")))"
+    },
+    {
+      "name": "openssl-probe",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"windows\", target_os = \"macos\", target_os = \"ios\")))"
+    },
+    {
+      "name": "schannel",
+      "requirement": "^0.1.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "security-framework-sys",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "test-cert-gen",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

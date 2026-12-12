@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "puy-runtime-native",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-11-07T07:15:45.117010Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.9",
+    "published_at": "2026-12-08T08:03:03.140741Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "mio",
+      "requirement": "^1.2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "puy-core",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-host",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-stdlib-ext",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-stdlib-ext",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "puy-tls-roots",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "^1.16.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, target_os = \"macos\"))"
+    },
+    {
+      "name": "rustls-webpki",
+      "requirement": "^0.103.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "=1.0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

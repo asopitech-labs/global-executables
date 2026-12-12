@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasmdev_server",
+  "first_version": {
+    "version": "0.1.1",
+    "published_at": "2023-02-23T22:52:36.940827Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.7",
+    "published_at": "2023-07-07T09:42:57.040174Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.21.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "notify",
+      "requirement": "^6.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.10.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasmdev_core",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

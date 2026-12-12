@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "embedded-tfluna",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-09-30T19:33:50.628999Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2025-10-08T09:54:02.002016Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bisync",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "defmt",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-hal",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embedded-hal-async",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-hal-mock",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"riscv32\"))"
+    },
+    {
+      "name": "embedded-test",
+      "requirement": "^0.6.2",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "esp-hal",
+      "requirement": "=1.0.0-rc.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "esp-println",
+      "requirement": "^0.15.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.28",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.26.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"riscv32\"))"
+    },
+    {
+      "name": "rtt-target",
+      "requirement": "^0.6.1",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"riscv32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

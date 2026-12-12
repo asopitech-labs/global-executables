@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "liblzma",
+  "first_version": {
+    "version": "0.1.7",
+    "published_at": "2023-09-24T02:08:59.813994Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.9",
+    "published_at": "2026-10-19T03:16:48.213488Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "liblzma-sys",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quickcheck",
+      "requirement": "^1.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "atomic-blob-store",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-28T00:54:33.799714Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.3",
+    "published_at": "2026-12-06T21:08:59.541091Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "atomic-write-file",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32c",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flume",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.40",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

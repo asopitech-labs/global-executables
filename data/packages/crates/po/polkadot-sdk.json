@@ -1,0 +1,2409 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "polkadot-sdk",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-05-15T15:43:52.861074Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2606.7.0",
+    "published_at": "2026-12-10T14:42:40.702576Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2611.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "asset-test-utils",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "assets-common",
+      "requirement": "^0.43.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "binary-merkle-tree",
+      "requirement": "^16.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-header-chain",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-messages",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-parachains",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-polkadot-core",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-relayers",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-runtime",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-test-utils",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-xcm-bridge-hub",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bp-xcm-bridge-hub-router",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bridge-hub-common",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bridge-hub-test-utils",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bridge-runtime-common",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-bootnodes",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-cli",
+      "requirement": "^0.36.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-collator",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-collator-discovery",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-consensus-aura",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-consensus-common",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-consensus-relay-chain",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-network",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-parachain-inherent",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-pov-recovery",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-proof-size-recording",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-resubmission-store",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-client-service",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-aura-ext",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-parachain-system",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-parachain-system-proc-macro",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-session-benchmarking",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-solo-to-para",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-weight-reclaim",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-xcm",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-pallet-xcmp-queue",
+      "requirement": "^0.36.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-ping",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-aura",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-core",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-parachain-inherent",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-proof-size-hostfunction",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-spec-messaging",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-storage-weight-reclaim",
+      "requirement": "^22.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-timestamp",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-primitives-utility",
+      "requirement": "^0.36.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-relay-chain-inprocess-interface",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-relay-chain-interface",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-relay-chain-minimal-node",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-relay-chain-rpc-interface",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-relay-chain-streams",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cumulus-test-relay-sproof-builder",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "emulated-integration-tests-common",
+      "requirement": "^44.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ethereum-standards",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fork-tree",
+      "requirement": "^13.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fp-coretime",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-benchmarking",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-benchmarking-cli",
+      "requirement": "^65.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-benchmarking-pallet-pov",
+      "requirement": "^41.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-election-provider-solution-type",
+      "requirement": "^16.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-election-provider-support",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-executive",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-metadata-hash-extension",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-remote-externalities",
+      "requirement": "^0.64.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-support",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-support-procedural",
+      "requirement": "^42.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-support-procedural-tools",
+      "requirement": "^13.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-support-procedural-tools-derive",
+      "requirement": "^12.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-system",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-system-benchmarking",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-system-rpc-runtime-api",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frame-try-runtime",
+      "requirement": "^0.56.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "generate-bags",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mmr-gadget",
+      "requirement": "^57.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mmr-rpc",
+      "requirement": "^49.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-accumulate-and-forward",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-alliance",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-asset-conversion",
+      "requirement": "^34.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-asset-conversion-ops",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-asset-conversion-precompiles",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-asset-conversion-tx-payment",
+      "requirement": "^34.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-asset-rate",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-asset-rewards",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-asset-tx-payment",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-assets",
+      "requirement": "^55.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-assets-freezer",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-assets-holder",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-assets-precompiles",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-atomic-swap",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-aura",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-authority-discovery",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-authorship",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-babe",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-bags-list",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-balances",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-beefy",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-beefy-mmr",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-bounties",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-bridge-grandpa",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-bridge-messages",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-bridge-parachains",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-bridge-relayers",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-broker",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-child-bounties",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-collator-selection",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-collective",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-collective-content",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-contracts",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-contracts-mock-network",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-contracts-proc-macro",
+      "requirement": "^23.0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-contracts-uapi",
+      "requirement": "^14.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-conviction-voting",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-core-fellowship",
+      "requirement": "^35.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-dap",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-delegated-staking",
+      "requirement": "^17.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-democracy",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-derivatives",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-dev-mode",
+      "requirement": "^33.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-election-provider-multi-block",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-election-provider-multi-phase",
+      "requirement": "^53.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-election-provider-support-benchmarking",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-elections-phragmen",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-fast-unstake",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-glutton",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-grandpa",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-identity",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-im-online",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-indices",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-insecure-randomness-collective-flip",
+      "requirement": "^39.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-lottery",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-membership",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-message-queue",
+      "requirement": "^54.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-meta-tx",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-migrations",
+      "requirement": "^21.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-mixnet",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-mmr",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-multi-asset-bounties",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-multisig",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-nft-fractionalization",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-nfts",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-nfts-runtime-api",
+      "requirement": "^35.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-nis",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-node-authorization",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-nomination-pools",
+      "requirement": "^49.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-nomination-pools-benchmarking",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-nomination-pools-runtime-api",
+      "requirement": "^47.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-offences",
+      "requirement": "^49.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-offences-benchmarking",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-on-demand-para",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-oracle",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-oracle-runtime-api",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-paged-list",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-parameters",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-pgas-allowance",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-preimage",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-proxy",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-psm",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-ranked-collective",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-recovery",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-referenda",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-remark",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-revive",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-revive-proc-macro",
+      "requirement": "^0.10.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-revive-types",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-revive-uapi",
+      "requirement": "^0.15.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-root-offences",
+      "requirement": "^49.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-root-testing",
+      "requirement": "^26.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-safe-mode",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-salary",
+      "requirement": "^36.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-scheduler",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-session",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-session-benchmarking",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-skip-feeless-payment",
+      "requirement": "^25.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-society",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-async",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-async-ah-client",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-async-points-converter",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-async-rc-client",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-async-runtime-api",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-reward-curve",
+      "requirement": "^12.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-reward-fn",
+      "requirement": "^25.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-staking-runtime-api",
+      "requirement": "^35.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-state-trie-migration",
+      "requirement": "^59.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-statement",
+      "requirement": "^33.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-sudo",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-timestamp",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-tips",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-transaction-payment",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-transaction-payment-rpc",
+      "requirement": "^54.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-transaction-payment-rpc-runtime-api",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-treasury",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-tx-pause",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-uniques",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-utility",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-validator-collators",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-validator-set-announcer",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-verify-signature",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-vesting",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-vesting-precompiles",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-whitelist",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-xcm",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-xcm-benchmarks",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-xcm-bridge-hub",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-xcm-bridge-hub-router",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pallet-xcm-precompiles",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parachains-common",
+      "requirement": "^40.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parachains-common-types",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parachains-runtimes-test-utils",
+      "requirement": "^41.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-approval-distribution",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-availability-bitfield-distribution",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-availability-distribution",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-availability-recovery",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-cli",
+      "requirement": "^44.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-collator-protocol",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-core-primitives",
+      "requirement": "^26.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-dispute-distribution",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-erasure-coding",
+      "requirement": "^29.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-gossip-support",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-network-bridge",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-clock",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-collation-generation",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-approval-voting",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-approval-voting-parallel",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-av-store",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-backing",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-bitfield-signing",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-candidate-validation",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-chain-api",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-chain-selection",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-dispute-coordinator",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-parachains-inherent",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-prospective-parachains",
+      "requirement": "^36.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-provisioner",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-pvf",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-pvf-checker",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-pvf-common",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-core-runtime-api",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-metrics",
+      "requirement": "^36.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-network-protocol",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-primitives",
+      "requirement": "^29.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-subsystem",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-subsystem-types",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-node-subsystem-util",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-omni-node-lib",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-overseer",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-parachain-primitives",
+      "requirement": "^25.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-primitives",
+      "requirement": "^27.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-primitives-test-helpers",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-rpc",
+      "requirement": "^38.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-runtime-common",
+      "requirement": "^35.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-runtime-metrics",
+      "requirement": "^31.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-runtime-parachains",
+      "requirement": "^31.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-sdk-frame",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-service",
+      "requirement": "^44.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-statement-distribution",
+      "requirement": "^37.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "polkadot-statement-table",
+      "requirement": "^28.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-allocator",
+      "requirement": "^40.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-authority-discovery",
+      "requirement": "^0.63.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-basic-authorship",
+      "requirement": "^0.59.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-block-builder",
+      "requirement": "^0.53.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-chain-spec",
+      "requirement": "^55.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-chain-spec-derive",
+      "requirement": "^12.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-cli",
+      "requirement": "^0.65.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-client-api",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-client-db",
+      "requirement": "^0.57.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-aura",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-babe",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-babe-rpc",
+      "requirement": "^0.63.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-beefy",
+      "requirement": "^41.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-beefy-rpc",
+      "requirement": "^42.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-epochs",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-grandpa",
+      "requirement": "^0.47.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-grandpa-rpc",
+      "requirement": "^0.48.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-manual-seal",
+      "requirement": "^0.63.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-pow",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-consensus-slots",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-executor",
+      "requirement": "^0.52.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-executor-common",
+      "requirement": "^0.48.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-executor-polkavm",
+      "requirement": "^0.45.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-executor-wasmtime",
+      "requirement": "^0.48.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-hop",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-informant",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-keystore",
+      "requirement": "^44.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-mixnet",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-bitswap",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-common",
+      "requirement": "^0.57.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-gossip",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-light",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-statement",
+      "requirement": "^0.45.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-sync",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-transactions",
+      "requirement": "^0.61.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-network-types",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-offchain",
+      "requirement": "^57.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-proposer-metrics",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-rpc",
+      "requirement": "^58.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-rpc-api",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-rpc-server",
+      "requirement": "^35.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-rpc-spec-v2",
+      "requirement": "^0.63.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-runtime-utilities",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-service",
+      "requirement": "^0.64.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-state-db",
+      "requirement": "^0.46.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-statement-store",
+      "requirement": "^34.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-storage-chain-sync",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-storage-monitor",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-sync-state-rpc",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-sysinfo",
+      "requirement": "^52.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-telemetry",
+      "requirement": "^34.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-tracing",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-tracing-proc-macro",
+      "requirement": "^11.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-transaction-pool",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-transaction-pool-api",
+      "requirement": "^49.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-utils",
+      "requirement": "^24.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sc-virtualization",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "slot-range-helper",
+      "requirement": "^26.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-api",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-api-proc-macro",
+      "requirement": "^29.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-application-crypto",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-arithmetic",
+      "requirement": "^29.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-authority-discovery",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-block-builder",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-blockchain",
+      "requirement": "^48.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-consensus",
+      "requirement": "^0.51.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-consensus-aura",
+      "requirement": "^0.51.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-consensus-babe",
+      "requirement": "^0.51.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-consensus-beefy",
+      "requirement": "^33.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-consensus-grandpa",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-consensus-pow",
+      "requirement": "^0.51.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-consensus-slots",
+      "requirement": "^0.51.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-core",
+      "requirement": "^44.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-core-hashing",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-core-hashing-proc-macro",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-crypto-ec-utils",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-crypto-hashing",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-crypto-hashing-proc-macro",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-dap",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-database",
+      "requirement": "^10.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-debug-derive",
+      "requirement": "^15.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-externalities",
+      "requirement": "^0.35.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-genesis-builder",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-hop",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-inherents",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-io",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-keyring",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-keystore",
+      "requirement": "^0.50.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-maybe-compressed-blob",
+      "requirement": "^11.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-metadata-ir",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-mixnet",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-mmr-primitives",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-npos-elections",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-offchain",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-panic-handler",
+      "requirement": "^13.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-rpc",
+      "requirement": "^42.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-runtime",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-runtime-interface",
+      "requirement": "^38.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-runtime-interface-proc-macro",
+      "requirement": "^21.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-session",
+      "requirement": "^47.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-staking",
+      "requirement": "^47.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-state-machine",
+      "requirement": "^0.55.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-statement-store",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-std",
+      "requirement": "^14.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-storage",
+      "requirement": "^25.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-timestamp",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-tracing",
+      "requirement": "^19.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-transaction-pool",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-transaction-storage-proof",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-trie",
+      "requirement": "^48.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-version",
+      "requirement": "^48.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-version-proc-macro",
+      "requirement": "^15.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-virtualization",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-virtualization-test-fixture",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-wasm-interface",
+      "requirement": "^27.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp-weights",
+      "requirement": "^37.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "staging-chain-spec-builder",
+      "requirement": "^23.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "staging-node-inspect",
+      "requirement": "^0.41.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "staging-parachain-info",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "staging-tracking-allocator",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "staging-xcm",
+      "requirement": "^26.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "staging-xcm-builder",
+      "requirement": "^32.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "staging-xcm-executor",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "subkey",
+      "requirement": "^38.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-bip39",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-build-script-utils",
+      "requirement": "^11.0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-frame-rpc-support",
+      "requirement": "^58.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-frame-rpc-system",
+      "requirement": "^57.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-prometheus-endpoint",
+      "requirement": "^0.17.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-rpc-client",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-state-trie-migration-rpc",
+      "requirement": "^56.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "substrate-wasm-builder",
+      "requirement": "^36.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "testnet-parachains-constants",
+      "requirement": "^29.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-gum",
+      "requirement": "^28.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-gum-proc-macro",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xcm-emulator",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xcm-procedural",
+      "requirement": "^11.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xcm-runtime-apis",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xcm-simulator",
+      "requirement": "^33.0.0",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "xgpui-gamut",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-10-29T01:16:25.240620Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.0",
+    "published_at": "2026-12-03T17:19:25.024705Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "xgpui",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xgpui-apple",
+      "requirement": "^7.0.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "xgpui-apple",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "xgpui-color",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xgpui-shader",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "xgpui-shader",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xgpui-windows",
+      "requirement": "^5.0.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "xgpui-windows",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ponko",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-11-08T21:19:47.205754Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-07T13:02:16.975343Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.25.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "accesskit_macos",
+      "requirement": "^0.27.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "accesskit_unix",
+      "requirement": "^0.24.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "accesskit_windows",
+      "requirement": "^0.35.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"ios\", target_os = \"android\")))"
+    },
+    {
+      "name": "async-io",
+      "requirement": "^2.6.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "atspi-proxies",
+      "requirement": "^0.13.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "backtrace",
+      "requirement": "^0.3.76",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "basis-universal",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dioxus-devtools",
+      "requirement": "^0.7.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "egui",
+      "requirement": "^0.37",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "egui-wgpu",
+      "requirement": "^0.37",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "egui-winit",
+      "requirement": "^0.37",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "epaint_default_fonts",
+      "requirement": "^0.37.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fontdb",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "fontdue",
+      "requirement": "^0.9.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glam",
+      "requirement": "^0.34.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gltf",
+      "requirement": "^1.4.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "harfrust",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jni",
+      "requirement": "^0.22.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "kira",
+      "requirement": "^0.12.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kira",
+      "requirement": "^0.12.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ktx2",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matroska-demuxer",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "md-5",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "meshopt",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "naga",
+      "requirement": "^30.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "navmesh-rs",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.5.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-avf-audio",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-ui-kit",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "orx-parallel-wasm-allocator",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_feature = \"atomics\", ponko_web_thread_heaps))"
+    },
+    {
+      "name": "png",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ponko_aseprite",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ponko_ecs",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ponko_image_diff",
+      "requirement": "^0.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ponko_macros",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puffin",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "puffin_http",
+      "requirement": "^0.17.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quick-xml",
+      "requirement": "^0.41.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rapier2d",
+      "requirement": "^0.36.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rapier3d",
+      "requirement": "^0.36.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "re_rav1d",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "re_rav1d",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "read-fonts",
+      "requirement": "^0.41.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "renet",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rfd",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"linux\"))"
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfft",
+      "requirement": "^6.4.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sdl3-sys",
+      "requirement": "^0.7.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.10.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "siphasher",
+      "requirement": "^1.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.16.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "steamworks",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "str0m",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "subsecond",
+      "requirement": "^0.7.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "symphonia",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "taffy",
+      "requirement": "^0.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "texture2ddecoder",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "unicode-bidi",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-linebreak",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-script",
+      "requirement": "^0.5.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.130",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.80",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasmi",
+      "requirement": "^2.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wat",
+      "requirement": "=1.228.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wayland-backend",
+      "requirement": "^0.3.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.107",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "xkeysym",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5.19.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

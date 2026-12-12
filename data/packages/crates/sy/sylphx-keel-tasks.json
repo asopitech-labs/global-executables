@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sylphx-keel-tasks",
+  "first_version": {
+    "version": "0.1.5880",
+    "published_at": "2026-10-29T01:00:17.397879Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.7448",
+    "published_at": "2026-12-05T13:56:39.193751Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.7448",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "rayon",
+      "requirement": "=1.12.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "stats_alloc",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.126",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

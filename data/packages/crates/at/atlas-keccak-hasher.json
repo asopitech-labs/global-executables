@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "atlas-keccak-hasher",
+  "first_version": {
+    "version": "3.0.0",
+    "published_at": "2025-09-01T06:19:04.045326Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.1.0",
+    "published_at": "2025-12-03T15:35:49.168772Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "atlas-define-syscall",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"atlas\", target_arch = \"bpf\"))"
+    },
+    {
+      "name": "atlas-hash",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha3",
+      "requirement": "^0.10.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"atlas\", target_arch = \"bpf\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

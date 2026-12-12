@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "oxionnx-gpu",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-03-26T07:30:47.530866Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.7",
+    "published_at": "2026-08-13T18:02:35.439515Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxionnx-core",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^29",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

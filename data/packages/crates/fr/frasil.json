@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "frasil",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-11-17T04:03:40.983602Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-04T16:52:26.211749Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "diesel",
+      "requirement": "=2.4.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "diesel",
+      "requirement": "=2.4.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "diesel",
+      "requirement": "=2.4.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "frasil-adapter",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-adapter-blobs",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-adapter-loro",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-adapter-records",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-admission",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-app-requests",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-base",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-crypto",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-deposit-tokens",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-drive",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-ephemeral",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-events",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-identity",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-index-derive",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-iroh",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-keys",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-libraries",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-peers",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-space",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-space-file",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "frasil-store",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-transport",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frasil-units",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "=0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "=0.4.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "=0.4.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "=0.3.107",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "=0.3.107",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "loro",
+      "requirement": "=1.17.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "=1.12.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "=0.13.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "=0.42.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "=0.42.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "=0.23.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "=1.0.229",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "=1.0.154",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "=1.0.154",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "=0.11.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sqlite-wasm-rs",
+      "requirement": "=0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "sqlite-wasm-vfs",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.54.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.54.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "=0.30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.130",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "=0.4.80",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "=0.3.80",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "=0.3.107",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "=1.9.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

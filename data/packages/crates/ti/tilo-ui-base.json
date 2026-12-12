@@ -1,0 +1,757 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tilo-ui-base",
+  "first_version": {
+    "version": "0.5.1",
+    "published_at": "2026-11-27T05:42:40.953088Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.5",
+    "published_at": "2026-11-29T03:00:36.625735Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "accesskit_android",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fluent",
+      "requirement": "^0.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fnv",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "form_urlencoded",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hypher",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hypher",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "icu_segmenter",
+      "requirement": "^2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2.37",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jni",
+      "requirement": "^0.21.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "naga",
+      "requirement": "^29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ndk-context",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "postcard",
+      "requirement": "^1.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qrcode",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_bytes",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^3.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "skrifa",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-accesskit-winit",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tilo-action-types",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-actions",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-advisory-lock",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-appearance",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tilo-automerge-fork",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-clipboard",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-clock",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-collab-types",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tilo-cosmic-text",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-cpu-raster",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-dialogs",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-emoji",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-face",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-failure",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-files",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-font-catalog",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-formats",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-headless-schema",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-highlight",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-highlight-grammars",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-history",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-image-codec",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-local-identity",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-local-time",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-lock",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-member-types",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-mime",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-notify",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-paths",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-permissions",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tilo-platform-caps",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-presence",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-presentation",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-process",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-reference",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tilo-render-protocol",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-resource",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tilo-rt",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-search",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-secrets",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-settings-model",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-sort",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-spellcheck",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-startup-metrics",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-taffy",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-text-layout",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-theme-painter-wasm",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-theme-sdk",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-tts",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-ui-graph",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-ui-macros",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-ui-paint",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-vello",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-vello-encoding",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-wgpu",
+      "requirement": "=0.5.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tilo-wgpu",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-wgpu",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "tilo-winit",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-winit",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "tilo-winit-x11",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unic-langid",
+      "requirement": "^0.9.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-bidi",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-linebreak",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-properties",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-script",
+      "requirement": "=0.5.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wat",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wgpu-hal",
+      "requirement": "^29",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "workspace-hack",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

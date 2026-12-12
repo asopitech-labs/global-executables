@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hipdf",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2025-09-05T01:45:17.229237Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.3.8",
+    "published_at": "2026-08-21T16:23:53.190406Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.3.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jpeg-decoder",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lopdf",
+      "requirement": "=0.42.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "lopdf",
+      "requirement": "=0.42.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "miniz_oxide",
+      "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "png",
+      "requirement": "^0.18.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "png",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ttf-parser",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

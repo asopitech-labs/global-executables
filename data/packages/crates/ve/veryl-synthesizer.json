@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "veryl-synthesizer",
+  "first_version": {
+    "version": "0.20.0",
+    "published_at": "2026-05-01T00:51:22.532899Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.23.0",
+    "published_at": "2026-12-02T02:17:03.166932Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.23.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "fxhash",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indent",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miette",
+      "requirement": "^7.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_family = \"wasm\"), not(kani)))"
+    },
+    {
+      "name": "miette",
+      "requirement": "^7.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_family = \"wasm\", kani))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "veryl-analyzer",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "veryl-metadata",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "veryl-parser",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

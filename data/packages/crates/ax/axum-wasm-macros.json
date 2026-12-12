@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "axum-wasm-macros",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2023-07-19T02:13:23.668446Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.2",
+    "published_at": "2023-09-09T01:42:36.425596Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "axum",
+      "requirement": "^0.6.19",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "oneshot",
+      "requirement": "^0.1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quote",
+      "requirement": "^1.0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.11.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "syn",
+      "requirement": "^2.0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower-service",
+      "requirement": "^0.3.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.84",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.34",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.34",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

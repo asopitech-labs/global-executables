@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cranelift-assembler-x64",
+  "first_version": {
+    "version": "0.117.0",
+    "published_at": "2025-02-20T02:50:32.425423Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.139.0-rc.1",
+    "published_at": "2026-12-05T01:19:10.127913Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.138.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arbitrary",
+      "requirement": "^1.4.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arbitrary",
+      "requirement": "^1.4.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arbtest",
+      "requirement": "^0.3.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "capstone",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "capstone",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cranelift-assembler-x64-meta",
+      "requirement": "^0.138.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "xed-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"linux\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

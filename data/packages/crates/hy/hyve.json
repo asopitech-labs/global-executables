@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hyve",
+  "first_version": {
+    "version": "0.0.1-alpha.0",
+    "published_at": "2026-11-19T02:45:21.133184Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.4",
+    "published_at": "2026-12-06T04:54:39.974647Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "hyve-api",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-cli",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hyve-config",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-core",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-diagnostics",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-macros",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-parser",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-serde",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-state",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-trace",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyve-update",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hyve-validate",
+      "requirement": "=0.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "=1.1.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "=0.61.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

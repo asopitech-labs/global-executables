@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hdf5-metno-sys",
+  "first_version": {
+    "version": "0.9.0",
+    "published_at": "2024-08-08T12:57:02.870839Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.8",
+    "published_at": "2026-12-08T15:55:46.739743Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "hdf5-metno-src",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "libz-sys",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mpi-sys",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pkg-config",
+      "requirement": "^0.3",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(any(all(unix, not(target_os = \"macos\")), windows))"
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "serde_derive",
+      "requirement": "^1.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winreg",
+      "requirement": "^0.56",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

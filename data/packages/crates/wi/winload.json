@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "winload",
+  "first_version": {
+    "version": "0.1.7-beta.4",
+    "published_at": "2026-02-28T06:15:17.909393Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.5-rc.1",
+    "published_at": "2026-12-11T10:22:17.822877Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"linux\"))"
+    },
+    {
+      "name": "pcap",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "ratatui",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

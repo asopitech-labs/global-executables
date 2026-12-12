@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "superboring",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2023-12-17T14:15:27.808854Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.19",
+    "published_at": "2026-12-09T15:26:06.069331Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.19",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aes-keywrap",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fn-dsa",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_arch = \"wasm32\", target_arch = \"wasm64\"), target_os = \"unknown\"))"
+    },
+    {
+      "name": "hmac-sha1-compact",
+      "requirement": "^1.1.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hmac-sha256",
+      "requirement": "^1.1.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hmac-sha512",
+      "requirement": "^1.1.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ml-dsa",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsa",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasi-crypto-guest",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"wasi\", target_env = \"p1\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

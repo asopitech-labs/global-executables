@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wirefeather",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-08-10T11:55:08.882348Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-11-03T23:54:36.455673Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "blake2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), target_endian = \"little\", any(target_family = \"unix\", target_family = \"windows\")))"
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "x25519-dalek",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ppvm-pauli-word",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-22T10:18:01.730632Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.0",
+    "published_at": "2026-12-10T18:53:30.629272Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.100",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bincode",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bitvec",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fxhash",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gxhash",
+      "requirement": "^3.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_feature = \"aes\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ppvm-traits",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

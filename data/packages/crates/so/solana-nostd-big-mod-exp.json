@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-nostd-big-mod-exp",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-10-21T18:47:06.264243Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.3",
+    "published_at": "2024-11-15T22:46:53.185465Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "dashu",
+      "requirement": "^0.4.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dashu",
+      "requirement": "^0.4.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(target_os = \"solana\"), feature = \"no-syscall\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

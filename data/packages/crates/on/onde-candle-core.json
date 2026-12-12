@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "onde-candle-core",
+  "first_version": {
+    "version": "0.11.0",
+    "published_at": "2026-07-20T05:29:12.693451Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.11.2",
+    "published_at": "2026-11-05T21:42:59.885906Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.11.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate-src",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "byteorder",
+      "requirement": "^1.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "candle-kernels",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "candle-metal-kernels",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "candle-ug",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"ios\")))"
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.2.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cudarc",
+      "requirement": "^0.19.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "float8",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gemm",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "intel-mkl-src",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.147",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_distr",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "safetensors",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "yoke",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zerocopy",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^8.6.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

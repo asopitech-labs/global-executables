@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "media-codec",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2024-12-20T11:44:44.271030Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.1",
+    "published_at": "2026-04-02T14:03:56.836174Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ctor",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "media-codec-h264",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "media-codec-h265",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "media-codec-types",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "media-codec-video-toolbox",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "media-core",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

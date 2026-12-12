@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "jacques",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-10-13T02:14:14.335935Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.3",
+    "published_at": "2026-01-31T23:42:53.424140Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-utils",
+      "requirement": "^0.8.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pprof",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_env = \"msvc\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47.1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

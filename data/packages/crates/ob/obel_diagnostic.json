@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "obel_diagnostic",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2024-12-24T06:49:46.854859Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.9",
+    "published_at": "2025-02-01T04:21:56.267600Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "const-fnv1a-hash",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "obel_platform",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os=\"macos\"))"
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"windows\", target_os = \"android\", target_os = \"freebsd\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

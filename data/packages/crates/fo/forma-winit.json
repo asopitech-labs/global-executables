@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "forma-winit",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-02T17:51:30.897753Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.0",
+    "published_at": "2026-11-13T01:15:28.089737Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit_winit",
+      "requirement": "^0.34.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "fluent-bundle",
+      "requirement": "^0.16.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "forma-app",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "forma-ui",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "forma-wgpu",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "forma-wgpu",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "global-hotkey",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "ksni",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "muda",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "notify-rust",
+      "requirement": "^4.18.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "opener",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rfd",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "roxmltree",
+      "requirement": "^0.21.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.151",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "smithay-clipboard",
+      "requirement": ">=0.7.2, <0.7.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tray-icon",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "uds_windows",
+      "requirement": "^1.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "unic-langid",
+      "requirement": "^0.9.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.129",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.79",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.32.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.106",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wl-clipboard-rs",
+      "requirement": "^0.9.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5.19.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5.19.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

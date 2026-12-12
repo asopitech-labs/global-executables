@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bloomfilter",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2014-11-26T03:03:29.630812Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.2",
+    "published_at": "2026-09-25T09:12:35.601353Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"wasm32\", target_arch = \"wasm64\"), target_os = \"unknown\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(any(target_arch = \"wasm32\", target_arch = \"wasm64\"), target_os = \"unknown\")))"
+    },
+    {
+      "name": "siphasher",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

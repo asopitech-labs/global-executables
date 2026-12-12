@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ufmt-stdio",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2020-01-03T22:07:00.874355Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2023-06-21T13:51:05.207729Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "critical-section",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"riscv32\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", all(target_arch = \"wasm32\", target_os = \"unknown\"), target_arch = \"mos\")))"
+    },
+    {
+      "name": "ufmt",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

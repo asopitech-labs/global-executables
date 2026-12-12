@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "teaql-provider-linux",
+  "first_version": {
+    "version": "4.1.1",
+    "published_at": "2026-07-10T02:52:33.998422Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.3.5",
+    "published_at": "2026-09-11T15:02:54.511793Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.3.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "procfs",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "teaql-core",
+      "requirement": "^4.3.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "teaql-data-service",
+      "requirement": "^4.3.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "teaql-runtime",
+      "requirement": "^4.3.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

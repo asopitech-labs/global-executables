@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "aprender-train",
+  "first_version": {
+    "version": "0.29.0",
+    "published_at": "2026-04-07T16:35:47.682106Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.76.1",
+    "published_at": "2026-12-07T19:35:14.388240Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.76.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "approx",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aprender-common",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-compute",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-contracts",
+      "requirement": "^0.76.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aprender-contracts",
+      "requirement": "^0.76.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "aprender-contracts-macros",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-core",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-data",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "aprender-db",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-gpu",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-present-core",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-present-terminal",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-profile",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-rag",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-serve",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-viz",
+      "requirement": "^0.76.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow",
+      "requirement": "^60",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arrow",
+      "requirement": "^60",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ctrlc",
+      "requirement": "^3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dhat",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fs4",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "half",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hf-hub",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hostname",
+      "requirement": "^0.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.42",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parquet",
+      "requirement": "^60",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "safetensors",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-saphyr",
+      "requirement": "^1.3",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_norway",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "validator",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

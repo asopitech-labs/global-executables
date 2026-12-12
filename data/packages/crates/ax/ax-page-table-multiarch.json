@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ax-page-table-multiarch",
+  "first_version": {
+    "version": "0.8.1",
+    "published_at": "2026-04-14T02:52:16.679081Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.15",
+    "published_at": "2026-08-09T11:07:11.142161Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.15",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-errno",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ax-memory-addr",
+      "requirement": "^0.6.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-page-table-entry",
+      "requirement": "^0.8.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitmaps",
+      "requirement": "^3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "riscv",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"riscv32\", target_arch = \"riscv64\", doc, docsrs))"
+    },
+    {
+      "name": "x86",
+      "requirement": "^0.52",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"x86_64\", doc, docsrs))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

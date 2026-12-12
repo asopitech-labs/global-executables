@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "libdd-trace-utils",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2025-11-18T11:20:12.718072Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "16.0.0",
+    "published_at": "2026-10-29T10:25:10.018867Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "16.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "allocator-api2",
+      "requirement": "^0.2.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bolero",
+      "requirement": "^0.13.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cargo-platform",
+      "requirement": "=0.1.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cargo_metadata",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpmock",
+      "requirement": "^0.8.0-alpha.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "httpmock",
+      "requirement": "^0.8.0-alpha.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itoa",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-capabilities",
+      "requirement": "^4.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-capabilities-impl",
+      "requirement": "^9.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libdd-capabilities-impl",
+      "requirement": "^9.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "libdd-common",
+      "requirement": "^10.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-tinybytes",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-trace-model",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-trace-normalization",
+      "requirement": "^4.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-trace-protobuf",
+      "requirement": "^5.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.14.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rmp",
+      "requirement": "^0.8.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rmpv",
+      "requirement": "^1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-transcode",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thin-vec",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thread_local",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urlencoding",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zrip",
+      "requirement": "=0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

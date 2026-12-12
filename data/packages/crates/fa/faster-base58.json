@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "faster-base58",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-11-15T08:13:16.535831Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2026-12-02T15:10:53.424307Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "basexx",
+      "requirement": "^0.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bs58",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cpufeatures",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "five8",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "malachite-base",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "malachite-nz",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.9.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.9.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "rand_xoshiro",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

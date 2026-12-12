@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "gamepads",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2023-09-15T22:47:23.553244Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.7",
+    "published_at": "2025-02-25T21:54:41.732240Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "android_logger",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"android\", target_family = \"wasm\")))"
+    },
+    {
+      "name": "jni",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "ndk-context",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

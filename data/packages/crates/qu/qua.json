@@ -1,0 +1,629 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "qua",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-16T21:25:22.711900Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.78.0",
+    "published_at": "2026-12-09T09:36:26.130846Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.78.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "duckdb",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "kaiv",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "quarb",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quarb-age",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-arangodb",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-archive",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-athena",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-atrep",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-azlogs",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-bigquery",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-cbor",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-cflogs",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-code",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-compose",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-cosmos",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-csv",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-cwlogs",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-datastore",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-ddlogs",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-duckdb",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-dynamodb",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-falkordb",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-firebase",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-firestore",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-fs",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-gcplogs",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-git",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-github",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-gitlab",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-gsheet",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-html",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-imap",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-jq",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-json",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-kafka",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-kaiv",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-kubernetes",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-kuzu",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-ldap",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-lib-morph",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-lib-numpy",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-lib-pandas",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-lib-scipy",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-lib-sklearn",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-lines",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-maildir",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-markdown",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-memgraph",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-metatheca",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "quarb-model",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quarb-mongodb",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-mount",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-mssql",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-mysql",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-neo4j",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-neptune",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-objstore",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-open",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-oracle",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-pdf",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-postgres",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-pyvalue",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-redis",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-relational",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-serve",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-sparql",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-sql",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-sqlite",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-djvu",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-doc",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-docx",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-epub",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-html",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-hwpx",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-koine",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-latex",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-markdown",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-odt",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-ofd",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-pdf",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-rtf",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-text-uof",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-toml",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-tree-sitter",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-web",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-xlsx",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-xml",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-xpath",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quarb-yaml",
+      "requirement": "^0.78.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syndesmos",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

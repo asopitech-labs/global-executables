@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "livekit-wakeword",
+  "first_version": {
+    "version": "0.1.1",
+    "published_at": "2026-03-13T16:25:49.978686Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-11-13T19:47:33.689738Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "hound",
+      "requirement": "^3.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ort",
+      "requirement": "^2.0.0-rc.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ort",
+      "requirement": "^2.0.0-rc.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"aarch64\", target_os = \"windows\", target_env = \"msvc\")))"
+    },
+    {
+      "name": "ort-tract",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"aarch64\", target_os = \"windows\", target_env = \"msvc\")))"
+    },
+    {
+      "name": "resampler",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

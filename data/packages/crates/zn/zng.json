@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "zng",
+  "first_version": {
+    "version": "0.2.2",
+    "published_at": "2024-04-08T05:14:05.040126Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.26.2",
+    "published_at": "2026-12-07T08:17:58.248113Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.26.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg_aliases",
+      "requirement": "^0.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "zng-app",
+      "requirement": "^0.27.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-app-context",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-clone-move",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-color",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-env",
+      "requirement": "^0.14.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-ext-audio",
+      "requirement": "^0.7.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-clipboard",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-config",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-font",
+      "requirement": "^0.18.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-ext-fs-watcher",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-hot-reload",
+      "requirement": "^0.15.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-image",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-input",
+      "requirement": "^0.19.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-ext-l10n",
+      "requirement": "^0.19.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-ext-setup",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-single-instance",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-svg",
+      "requirement": "^0.15.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-undo",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-ext-window",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-layout",
+      "requirement": "^0.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-state-map",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-task",
+      "requirement": "^0.17.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-txt",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-unique-id",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-var",
+      "requirement": "^0.17.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-view",
+      "requirement": "^0.21.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "zng-view-api",
+      "requirement": "^0.24.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-view-prebuilt",
+      "requirement": "^0.26.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "zng-wgt",
+      "requirement": "^0.19.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-access",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-ansi-text",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-button",
+      "requirement": "^0.18.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-checkerboard",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-container",
+      "requirement": "^0.18.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-data",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-data-view",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-dialog",
+      "requirement": "^0.15.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-fill",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-filter",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-grid",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-image",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-input",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-inspector",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-layer",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-markdown",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-material-icons",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-menu",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-panel",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-progress",
+      "requirement": "^0.15.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-rule-line",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-scroll",
+      "requirement": "^0.18.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-settings",
+      "requirement": "^0.15.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-setup",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-shortcut",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-size-offset",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-slider",
+      "requirement": "^0.15.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-stack",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-style",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-text",
+      "requirement": "^0.18.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-text-input",
+      "requirement": "^0.18.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-toggle",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-tooltip",
+      "requirement": "^0.18.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-transform",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zng-wgt-undo",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-undo-history",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-window",
+      "requirement": "^0.20.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-wizard",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zng-wgt-wrap",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kitchen-threads",
+  "first_version": {
+    "version": "0.0.16",
+    "published_at": "2026-12-09T22:47:46.127171Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.17",
+    "published_at": "2026-12-10T15:35:49.204736Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.17",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_feature = \"atomics\"))"
+    },
+    {
+      "name": "wasm_thread",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_feature = \"atomics\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

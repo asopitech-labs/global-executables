@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "char-device",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2021-01-19T17:42:24.859796Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.16.5",
+    "published_at": "2025-03-07T01:36:55.779948Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.16.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-std",
+      "requirement": "^1.13.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-std",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "io-extras",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "io-lifetimes",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winx",
+      "requirement": "^0.36.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

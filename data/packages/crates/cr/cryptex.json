@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cryptex",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2021-04-13T22:55:01.639316Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.0",
+    "published_at": "2026-12-02T17:03:46.412626Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bindgen",
+      "requirement": "^0.72",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "colored",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "core-foundation",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "core-foundation-sys",
+      "requirement": "^0.8.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "ctap-hid-fido2",
+      "requirement": "^3.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "pbkdf2",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "postcard",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rpassword",
+      "requirement": "^7.5.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.43",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "secret-service",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "security-framework-sys",
+      "requirement": "^2.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sqlite-plugin",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "turso",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "turso",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "turso_core",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "turso_ext",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "turso_macros",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "turso_parser",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "turso_sdk_kit",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "turso_sdk_kit_macros",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "turso_sqlite",
+      "requirement": "=0.9.0-pre.8",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "uzers",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.130",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "whoami",
+      "requirement": "^2.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "yubihsm",
+      "requirement": "^0.42",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

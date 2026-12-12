@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sb_solana_stage",
+  "first_version": {
+    "version": "0.29.102",
+    "published_at": "2024-03-07T05:06:11.523815Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.29.104",
+    "published_at": "2024-03-07T05:12:31.058763Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.29.104",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.10.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "anchor-client",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "anchor-lang",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solana\")"
+    },
+    {
+      "name": "anchor-spl",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arc-swap",
+      "requirement": "^1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.21.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "bincode",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.25",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "cron",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^5.5.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "dirs",
+      "requirement": "^5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dotenvy",
+      "requirement": "^0.15",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "json_env_logger",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "kv-log-macro",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libsecp256k1",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pretty_assertions",
+      "requirement": "^1.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "rsa",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "rust_decimal",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "sgx-quote",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "solana-account-decoder",
+      "requirement": "^1.17.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "solana-address-lookup-table-program",
+      "requirement": ">=1.16, <1.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-client",
+      "requirement": "^1.17.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "solana-program",
+      "requirement": ">=1.16, <1.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "superslice",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "switchboard-common",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "switchboard-common",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solana\")"
+    },
+    {
+      "name": "switchboard-solana-macros",
+      "requirement": "=0.2.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "url",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

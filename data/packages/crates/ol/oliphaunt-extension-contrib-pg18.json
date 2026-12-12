@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "oliphaunt-extension-contrib-pg18",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-30T12:40:23.301909Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.3",
+    "published_at": "2026-10-09T12:27:54.899101Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "liboliphaunt-native-bindings",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "oliphaunt-build",
+      "requirement": "^0.3.2",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "oliphaunt-extension-contrib-pg18-linux-arm64-gnu",
+      "requirement": "=0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"aarch64\", target_env = \"gnu\"))"
+    },
+    {
+      "name": "oliphaunt-extension-contrib-pg18-linux-x64-gnu",
+      "requirement": "=0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\", target_env = \"gnu\"))"
+    },
+    {
+      "name": "oliphaunt-extension-contrib-pg18-macos-arm64",
+      "requirement": "=0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "oliphaunt-extension-contrib-pg18-windows-x64-msvc",
+      "requirement": "=0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"windows\", target_arch = \"x86_64\", target_env = \"msvc\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

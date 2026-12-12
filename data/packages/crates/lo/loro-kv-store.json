@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "loro-kv-store",
+  "first_version": {
+    "version": "1.0.0-beta.5",
+    "published_at": "2024-10-22T15:14:44.618380Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.20.0",
+    "published_at": "2026-12-04T17:40:45.360559Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.20.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ctor",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ensure-cov",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loro-common",
+      "requirement": "^1.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quick_cache",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "quick_cache",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xxhash-rust",
+      "requirement": "^0.8.12",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

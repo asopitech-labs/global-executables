@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "datagrid-export",
+  "first_version": {
+    "version": "0.12.0",
+    "published_at": "2026-10-16T19:13:30.483018Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.1",
+    "published_at": "2026-10-19T16:28:06.969009Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "chrono",
+      "requirement": "^0.4.45",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "datagrid-core",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust_xlsxwriter",
+      "requirement": "^0.100",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rust_xlsxwriter",
+      "requirement": "^0.100",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

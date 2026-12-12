@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wapm-cli",
+  "first_version": {
+    "version": "0.5.1",
+    "published_at": "2021-04-01T17:59:56.965250Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.9",
+    "published_at": "2022-11-16T10:55:04.631159Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atty",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "billboard",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blake3",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "colored",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "console",
+      "requirement": "^0.15.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dialoguer",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fern",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "graphql_client",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.17.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "license-exprs",
+      "requirement": "^1.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "maplit",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "minisign",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prettytable-rs",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "rpassword-wasi",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "semver",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentry",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_derive",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "structopt",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sublime_fuzzy",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "tar-wasi",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.5.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wapm-toml",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bus-process",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "wasm-bus-reqwest",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "wasmer-wasm-interface",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.51.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "whoami",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "whoami",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,745 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "opendal",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2022-02-14T05:24:59.438981Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.60.0",
+    "published_at": "2026-12-08T06:54:04.900367Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.60.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crc-fast",
+      "requirement": "^1.9.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ctor",
+      "requirement": "^1.0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "divan",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libtest-mimic",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.32",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "logforth",
+      "requirement": "^0.31.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opendal-core",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opendal-executor-tokio",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-http-transport-reqwest",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-aimd",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-async-backtrace",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-await-tree",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-cache",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-chaos",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-checksum",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-concurrent-limit",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-dtrace",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "opendal-layer-fastmetrics",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-fastrace",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-foyer",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-hedge",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-hotpath",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-immutable-index",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-logging",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-metrics",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-mime-guess",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-observe-metrics-common",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-otelmetrics",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-oteltrace",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-prometheus",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-prometheus-client",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-retry",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-route",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-sanity-check",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-tail-cut",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-throttle",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-timeout",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-layer-tracing",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-aliyun-drive",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-azblob",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-azdls",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-azfile",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-b2",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-baidu-netdisk",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-cacache",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-cloudflare-kv",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-compfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-cos",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-d1",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-dashmap",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-dbfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-dropbox",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-etcd",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-foundationdb",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-foyer",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-fs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-ftp",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-gcs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-gcs-grpc",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-gdrive",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-ghac",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-git",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-github",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-goosefs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-gridfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-hdfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-hdfs-native",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-hf",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-hf3fs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-http",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-ipfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-ipmfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-koofr",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-lakefs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-memcached",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-mini-moka",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-moka",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-mongodb",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-monoiofs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-mysql",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-obs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-onedrive",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-opfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "opendal-service-oss",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-pcloud",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-persy",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-postgresql",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-redb",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-redis",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-remotestorage",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-rocksdb",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-s3",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-seafile",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-sftp",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-sled",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-sqlite",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-surrealdb",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-swift",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-tikv",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-tos",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-upyun",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-vercel-artifacts",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-vercel-blob",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-webdav",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-webhdfs",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-service-yandex-disk",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal-testkit",
+      "requirement": "^0.60.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "size",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

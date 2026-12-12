@@ -1,0 +1,826 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "dynamo-llm",
+  "first_version": {
+    "version": "0.0.0-prerelease.0",
+    "published_at": "2025-03-12T14:09:09.049849Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.7.1",
+    "published_at": "2026-12-04T04:51:01.469019Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.7.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aligned-vec",
+      "requirement": "^0.6.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "approx",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arc-swap",
+      "requirement": "^1.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "assert_matches",
+      "requirement": "^1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-nats",
+      "requirement": "^0.49.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-stream",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-config",
+      "requirement": "^1.8.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-credential-types",
+      "requirement": "^1.2.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-types",
+      "requirement": "^1.3.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "=0.8.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bincode",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bs62",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5.49",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cudarc",
+      "requirement": "=0.19.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "derive-getters",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "derive_builder",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dialoguer",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-bench",
+      "requirement": "^1.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dynamo-decisions",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-global-discovery-client",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-kv-router",
+      "requirement": "^1.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dynamo-kv-router",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-memory",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-mocker",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-parsers",
+      "requirement": "=10.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-parsers-v2",
+      "requirement": "=0.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-protocols",
+      "requirement": "=8.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-renderer",
+      "requirement": "=8.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-rl",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-router-policies",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-runtime",
+      "requirement": "^1.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dynamo-runtime",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-tokenizers",
+      "requirement": "=3.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dynamo-tokens",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "either",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ffmpeg-next",
+      "requirement": "^9.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "galil-seiferas",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hf-hub",
+      "requirement": "^0.4.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hf-hub",
+      "requirement": "^0.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.41",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ipnet",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "json-five",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "llm-multimodal",
+      "requirement": "=1.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "llm-tokenizer",
+      "requirement": "=1.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memfile",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mime",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "minijinja",
+      "requirement": "^2.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockito",
+      "requirement": "^1.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "modelexpress-client",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "modelexpress-client",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "modelexpress-common",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "modelexpress-common",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moka",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nixl-sys",
+      "requirement": "=1.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "object_store",
+      "requirement": "^0.12.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "offset-allocator",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oneshot",
+      "requirement": "^0.1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-otlp",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prometheus",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.24",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.18.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.39.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "temp-env",
+      "requirement": "^0.3.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.17.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tmq",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "^0.21.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.54.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rayon",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tonic-build",
+      "requirement": "^0.13.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tonic-health",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tonic-reflection",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "utoipa",
+      "requirement": "^5.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "utoipa-swagger-ui",
+      "requirement": "^10.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.18.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "validator",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "video-rs",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xxhash-rust",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zmq",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

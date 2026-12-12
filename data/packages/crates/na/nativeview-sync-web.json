@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "nativeview-sync-web",
+  "first_version": {
+    "version": "0.1.0-rc.1",
+    "published_at": "2026-12-07T00:05:12.013754Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0-rc.1",
+    "published_at": "2026-12-07T00:05:12.013754Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-rc.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "nativeview-sync",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nativeview-sync-view",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nativeview-wire-core",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.130",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

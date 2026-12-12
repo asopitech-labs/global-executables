@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "glurep-gui",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-05-20T16:49:36.050693Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.1",
+    "published_at": "2026-05-20T16:54:00.148585Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.102",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glurep_core",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rfd",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\")))"
+    },
+    {
+      "name": "rfd",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_family = \"wasm\", target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xilem",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
+      "name": "xilem",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_family = \"wasm\", target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "xilem_web",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

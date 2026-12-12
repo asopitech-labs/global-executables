@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tract-transformers",
+  "first_version": {
+    "version": "0.21.13",
+    "published_at": "2025-05-15T13:58:31.978862Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.23.11",
+    "published_at": "2026-11-27T13:48:32.760405Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.23.11",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "float-ord",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tract-data",
+      "requirement": "=0.23.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tract-nnef",
+      "requirement": "=0.23.11",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

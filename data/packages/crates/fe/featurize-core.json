@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "featurize-core",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-08-30T10:19:29.441024Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-08-30T10:19:29.441024Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "burn",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "candle-core",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

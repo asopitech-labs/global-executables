@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ps-st3",
+  "first_version": {
+    "version": "0.4.2",
+    "published_at": "2026-09-05T17:15:43.396346Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.4",
+    "published_at": "2026-11-12T02:07:17.599096Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "atomic-wait",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-deque",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(st3_loom)"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "oorandom",
+      "requirement": "^11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "orx-parallel",
+      "requirement": "^3.4",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

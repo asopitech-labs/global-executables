@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wonfy-tools",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-05-18T12:20:55.414177Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2026-08-11T17:19:26.026549Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5.38",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.77",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-wasm",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.100",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.76",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

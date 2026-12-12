@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "portable-network-archive",
+  "first_version": {
+    "version": "0.0.0-alpha.0",
+    "published_at": "2023-03-06T06:28:31.053544Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.41.2",
+    "published_at": "2026-12-06T06:45:15.619513Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.41.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anstream",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.102",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "assert_cmd",
+      "requirement": "^2.2.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bstr",
+      "requirement": "^1.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bugreport",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytesize",
+      "requirement": "^2.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4.6.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "const-hex",
+      "requirement": "^1.19.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "csv",
+      "requirement": "^1.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "exacl",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"macos\"))"
+    },
+    {
+      "name": "fern",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "field-offset",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "filetime",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(target_family = \"wasm\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "gix-prompt",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hooq",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ignore",
+      "requirement": "^0.4.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "maplit",
+      "requirement": "^1.0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mtree2",
+      "requirement": "^0.6.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"dragonfly\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"macos\"))"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "nom",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parse_datetime",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "path-slash",
+      "requirement": "^0.2.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "path-slash",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pna",
+      "requirement": "^0.41.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "predicates",
+      "requirement": "^3.1.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-embed",
+      "requirement": "^8.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "same-file",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.150",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tabled",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "termtree",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typed-path",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasi",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"wasi\", target_env = \"p2\"))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.101.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "xattr",
+      "requirement": "^1.6.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rsql_drivers",
+  "first_version": {
+    "version": "0.9.0",
+    "published_at": "2024-04-03T23:50:11.134818Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.21.0",
+    "published_at": "2026-09-28T15:28:08.920215Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.21.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "file_type",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "indoc",
+      "requirement": "^2.0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rsql_driver",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsql_driver_arrow",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_avro",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_brotli",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_bzip2",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_clickhouse",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_cockroachdb",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_cratedb",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_csv",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_delimited",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_duckdb",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_dynamodb",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_excel",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_file",
+      "requirement": "^0.21.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rsql_driver_file",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_flightsql",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_fwf",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_gzip",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_h2",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_http",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_https",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_jdbc",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_json",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_jsonl",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_lz4",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_mariadb",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_mysql",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_ods",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_orc",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_parquet",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_postgres",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_postgresql",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_redshift",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_rusqlite",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_s3",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_scylladb",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_snowflake",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_sqlite",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_sqlserver",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_test_utils",
+      "requirement": "^0.21.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rsql_driver_tsv",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_xml",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_xz",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_yaml",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsql_driver_zstd",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

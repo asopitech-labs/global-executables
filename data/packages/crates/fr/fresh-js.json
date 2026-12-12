@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "fresh-js",
+  "first_version": {
+    "version": "0.5.4",
+    "published_at": "2026-10-20T19:19:17.749290Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.11",
+    "published_at": "2026-12-09T20:11:34.473328Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.11",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "fresh-js-macros",
+      "requirement": "^0.5.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fresh_js_system)"
+    },
+    {
+      "name": "fresh-quickjs-sys",
+      "requirement": "^0.5.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fresh_js_system)"
+    },
+    {
+      "name": "rquickjs",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(fresh_js_system), target_os = \"freebsd\"))"
+    },
+    {
+      "name": "rquickjs",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(fresh_js_system), target_os = \"netbsd\"))"
+    },
+    {
+      "name": "rquickjs",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(fresh_js_system))"
+    },
+    {
+      "name": "rquickjs-serde",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(fresh_js_system))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fresh_js_system)"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(fresh_js_system))"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fresh_js_system)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

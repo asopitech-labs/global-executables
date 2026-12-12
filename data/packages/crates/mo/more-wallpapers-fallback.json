@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "more-wallpapers-fallback",
+  "first_version": {
+    "version": "4.0.0",
+    "published_at": "2022-12-06T18:07:55.055212Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "5.0.0",
+    "published_at": "2024-03-29T12:46:18.634628Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "5.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "dirs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"macos\")))"
+    },
+    {
+      "name": "enquote",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rust-ini",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"macos\")))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winreg",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

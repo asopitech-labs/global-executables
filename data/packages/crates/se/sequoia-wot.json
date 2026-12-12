@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sequoia-wot",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2021-10-28T12:57:33.069055Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.15.4",
+    "published_at": "2026-12-02T08:12:46.565709Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.15.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quickcheck",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sequoia-cert-store",
+      "requirement": "^0.7.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sequoia-openpgp",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(windows), not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "sequoia-openpgp",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "sequoia-openpgp",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "sequoia-openpgp",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": ">=1, <3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test-alias",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "glow",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2019-03-20T18:27:03.121785Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.18.0",
+    "published_at": "2026-07-09T03:15:20.938802Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.18.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "js-sys",
+      "requirement": "~0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "~0.3.100",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm64\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "slotmap",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "~0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "~0.2.123",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm64\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "~0.3.100",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm64\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "~0.3.60",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

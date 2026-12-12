@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "flawless-slack",
+  "first_version": {
+    "version": "1.0.0-alpha.11+croatian-pine-marten",
+    "published_at": "2024-02-22T11:12:06.623560Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.0-alpha.16+croatian-pine-marten",
+    "published_at": "2024-02-26T10:39:56.610107Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.0-alpha.16+croatian-pine-marten",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "flawless-http",
+      "requirement": "^1.0.0-alpha.16",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

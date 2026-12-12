@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "embed-resource",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2017-01-30T23:39:58.376378Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.12",
+    "published_at": "2026-10-06T12:06:05.571834Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.12",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"windows\", not(target_env = \"msvc\")))"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "rustc_version",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vswhom",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"windows\", target_env = \"msvc\"))"
+    },
+    {
+      "name": "winreg",
+      "requirement": "^0.56",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"windows\", target_env = \"msvc\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

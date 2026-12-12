@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hiraku-media",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-04T19:32:50.368397Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-04T19:32:50.368397Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hiraku-opus",
+      "requirement": "^0.1.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hiraku-rav1d",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.104",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "symphonia",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.127",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.77",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.104",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

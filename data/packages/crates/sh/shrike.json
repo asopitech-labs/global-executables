@@ -1,0 +1,398 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "shrike",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-04-14T12:16:31.801531Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.1",
+    "published_at": "2026-12-02T19:36:58.865941Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "brotli",
+      "requirement": "^8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "brotli-decompressor",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bs58",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bumpalo",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "data-encoding",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "data-encoding",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "gloo-net",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "hickory-resolver",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "js-sys",
+      "requirement": "=0.3.104",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "k256",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "secp256k1",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "simdutf8",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "twox-hash",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.127",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "=0.4.77",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "=0.3.104",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

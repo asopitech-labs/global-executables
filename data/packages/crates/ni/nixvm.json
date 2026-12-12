@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "nixvm",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-07-12T06:10:40.179130Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.14",
+    "published_at": "2026-12-10T13:21:44.186695Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.14",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "apkg",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "compcol",
+      "requirement": "^0.7.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "fstool",
+      "requirement": "^0.5.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "oscall",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "pktkit",
+      "requirement": "^0.1.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "purecrypto",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "purecrypto",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rsemu",
+      "requirement": "^0.0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsurl",
+      "requirement": "^0.1.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

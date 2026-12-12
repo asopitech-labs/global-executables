@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "softbuffer",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-01-20T04:02:00.094079Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.8",
+    "published_at": "2025-12-13T22:00:22.125107Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "android-activity",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "as-raw-xcb-connection",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.12.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "colorous",
+      "requirement": "^1.0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "drm",
+      "requirement": "^0.14.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "fastrand",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.63",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "ndk",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.5.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "redox_syscall",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"redox\")"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "tiny-xlib",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.86",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wayland-backend",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.55",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_os = \"redox\", target_family = \"wasm\", target_os = \"windows\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

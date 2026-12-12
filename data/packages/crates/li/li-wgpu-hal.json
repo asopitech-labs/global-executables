@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "li-wgpu-hal",
+  "first_version": {
+    "version": "0.18.1",
+    "published_at": "2024-08-29T12:26:20.897417Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.18.1",
+    "published_at": "2024-08-29T12:26:20.897417Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.18.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ash",
+      "requirement": "^0.37.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "bit-set",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "block",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os=\"macos\", target_os=\"ios\"))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "core-graphics-types",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os=\"macos\", target_os=\"ios\"))"
+    },
+    {
+      "name": "d3d12",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "glutin",
+      "requirement": "^0.29.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "gpu-alloc",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "gpu-allocator",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "gpu-descriptor",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hassle-rs",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.65",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"emscripten\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libloading",
+      "requirement": ">=0.7, <0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": ">=0.7, <0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"emscripten\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metal",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os=\"macos\", target_os=\"ios\"))"
+    },
+    {
+      "name": "naga",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "naga",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "objc",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os=\"macos\", target_os=\"ios\"))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": ">=0.11, <0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "range-alloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "renderdoc-sys",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.87",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.65",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "wgpu-types",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.28.7",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

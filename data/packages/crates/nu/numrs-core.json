@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "numrs-core",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-12-13T22:26:46.090601Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.19",
+    "published_at": "2025-12-14T14:28:54.698099Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.19",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate-src",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blas",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blis-src",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"x86_64\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cblas",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"x86_64\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "cblas",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"x86_64\", not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "intel-mkl-src",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"x86_64\", not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "metal",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "objc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"x86_64\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vcpkg",
+      "requirement": "^0.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^23",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"x86_64\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^23",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^23",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

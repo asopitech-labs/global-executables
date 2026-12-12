@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sighook",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-02-07T11:39:59.377378Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.0",
+    "published_at": "2026-03-28T22:31:18.827313Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "iced-x86",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", any(target_os = \"linux\", target_os = \"macos\")))"
+    },
+    {
+      "name": "keystone-engine",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(all(target_os = \"macos\", target_arch = \"aarch64\"), all(target_os = \"macos\", target_arch = \"x86_64\"), all(target_os = \"linux\", target_arch = \"aarch64\"), all(target_os = \"linux\", target_arch = \"x86_64\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

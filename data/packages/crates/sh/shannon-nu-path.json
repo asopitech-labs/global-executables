@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "shannon-nu-path",
+  "first_version": {
+    "version": "0.111.1",
+    "published_at": "2026-03-24T14:03:08.301063Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.111.4",
+    "published_at": "2026-03-30T22:39:11.038127Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.111.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "dirs",
+      "requirement": "^6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "omnipath",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "pwd",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"android\")))"
+    },
+    {
+      "name": "ref-cast",
+      "requirement": "^1.0.25",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

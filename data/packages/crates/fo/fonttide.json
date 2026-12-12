@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "fonttide",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-06T01:54:43.725258Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2026-12-09T03:48:55.090195Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "harfrust",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_family = \"wasm\"), any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"android\")))"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "objc2-core-text",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "read-fonts",
+      "requirement": "^0.46.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ttf-parser",
+      "requirement": "^0.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicase",
+      "requirement": "^2.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-bidi-mirroring",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-general-category",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

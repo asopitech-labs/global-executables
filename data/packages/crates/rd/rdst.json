@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rdst",
+  "first_version": {
+    "version": "0.2.1",
+    "published_at": "2021-07-25T14:14:49.459142Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.20.14",
+    "published_at": "2024-02-02T16:39:49.158314Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.20.14",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arbitrary-chunks",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "block-pseudorand",
+      "requirement": "^0.1.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "block-pseudorand",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(bench, tuning))"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(bench, tuning))"
+    },
+    {
+      "name": "partition",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.5.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_env = \"msvc\"), tuning))"
+    },
+    {
+      "name": "voracious_radix_sort",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(bench, tuning))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

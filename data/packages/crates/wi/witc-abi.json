@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "witc-abi",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2023-03-05T22:21:45.280682Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.1",
+    "published_at": "2023-05-17T07:21:16.083192Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "once_cell",
+      "requirement": "^1.17.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasmedge-sdk",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "txc",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2026-09-01T11:50:08.049886Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.0",
+    "published_at": "2026-10-01T12:30:17.552582Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "age",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "age-core",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bech32",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bs58",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "csv",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "data-encoding",
+      "requirement": "^2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "digest",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hkdf",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hpke",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "html-escape",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "keyring",
+      "requirement": "^4.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "landlock",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "md-5",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ml-dsa",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ml-kem",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pbkdf2",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ratatui",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rpassword",
+      "requirement": "^7.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "seccompiler",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml_ng",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha3",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha3",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ssh-key",
+      "requirement": "^0.6.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "textwrap",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urlencoding",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "x25519-dalek",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

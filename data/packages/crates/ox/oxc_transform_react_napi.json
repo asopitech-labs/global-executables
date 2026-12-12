@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "oxc_transform_react_napi",
+  "first_version": {
+    "version": "0.143.0",
+    "published_at": "2026-12-03T03:54:17.101141Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.162.0",
+    "published_at": "2026-12-07T10:13:40.850605Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.162.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"arm\"), not(target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "napi",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "napi-build",
+      "requirement": "^2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "napi-derive",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_napi",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_react_compiler",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_sourcemap",
+      "requirement": "^11.0.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "fuc_engine",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2023-01-05T21:26:35.668253Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.2.1",
+    "published_at": "2026-10-04T11:09:41.522674Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bon",
+      "requirement": "^3.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ftzz",
+      "requirement": "^4.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "io-adapters",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"linux\"))"
+    },
+    {
+      "name": "remove_dir_all",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "supercilex-tests",
+      "requirement": "^0.4.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

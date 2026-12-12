@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-sha256-hasher",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2024-09-04T13:46:35.000525Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.1.0",
+    "published_at": "2025-11-06T22:32:36.731680Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "sha2",
+      "requirement": "^0.10.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"solana\", target_arch = \"bpf\")))"
+    },
+    {
+      "name": "solana-define-syscall",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"solana\", target_arch = \"bpf\"))"
+    },
+    {
+      "name": "solana-hash",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

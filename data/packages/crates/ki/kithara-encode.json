@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kithara-encode",
+  "first_version": {
+    "version": "0.0.1-alpha5",
+    "published_at": "2026-09-26T00:30:13.213307Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.1-alpha5",
+    "published_at": "2026-09-26T00:30:13.213307Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.1-alpha5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bon",
+      "requirement": "^3.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "derive_more",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fdk-aac-sys",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ffmpeg-next",
+      "requirement": "^8.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"android\")))"
+    },
+    {
+      "name": "ffmpeg-next",
+      "requirement": "^8.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "kithara-bufpool",
+      "requirement": "^0.0.1-alpha5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kithara-stream",
+      "requirement": "^0.0.1-alpha5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "=0.3.70",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

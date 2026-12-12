@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "letmeinfwd",
+  "first_version": {
+    "version": "3.0.0",
+    "published_at": "2024-07-30T19:03:00.005537Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "12.6.2",
+    "published_at": "2026-10-23T19:21:31.449038Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "12.6.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "letmein-conf",
+      "requirement": "^12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "letmein-fwproto",
+      "requirement": "^12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "letmein-proto",
+      "requirement": "^12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "letmein-seccomp",
+      "requirement": "^12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os=\"linux\", target_os=\"android\"))"
+    },
+    {
+      "name": "letmein-systemd",
+      "requirement": "^12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os=\"linux\", target_os=\"android\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nftables",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

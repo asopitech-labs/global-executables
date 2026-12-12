@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pounce-nl",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-06-06T15:17:07.674441Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.20.0",
+    "published_at": "2026-12-02T20:33:45.934756Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.20.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pounce-common",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pounce-nlp",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

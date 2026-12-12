@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "gemmkit",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-25T00:36:11.692487Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.2",
+    "published_at": "2026-07-30T04:11:42.822240Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(miri), not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "gemm",
+      "requirement": "^0.19",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(miri), not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "half",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "matrixmultiply",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(miri), not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "num-complex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(miri), not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "raw-cpuid",
+      "requirement": "^11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"x86\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "outram-park-fork-liggghts",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-10-07T09:46:04.202538Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.5",
+    "published_at": "2026-11-27T09:24:10.274578Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "approx",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "burn",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "petir",
+      "requirement": "^0.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "raffles",
+      "requirement": "^0.0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uom",
+      "requirement": "^0.38.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

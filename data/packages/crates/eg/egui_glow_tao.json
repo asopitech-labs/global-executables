@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "egui_glow_tao",
+  "first_version": {
+    "version": "0.19.0",
+    "published_at": "2022-08-23T10:37:03.189941Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.23.0",
+    "published_at": "2023-06-15T07:37:35.788417Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.23.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "document-features",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "egui",
+      "requirement": "^0.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "egui-tao",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glutin",
+      "requirement": "^0.30",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "glutin_tao",
+      "requirement": "^0.33.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memoffset",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puffin",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

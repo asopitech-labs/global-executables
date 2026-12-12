@@ -1,0 +1,721 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "surrealdb-core-nightly",
+  "first_version": {
+    "version": "1.3.20240206",
+    "published_at": "2024-02-05T23:55:52.407341Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.20250822172951",
+    "published_at": "2025-08-23T01:14:36.951965Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.20250822172951",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "addr",
+      "requirement": "^0.15.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "affinitypool",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ahash",
+      "requirement": "^0.8.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ammonia",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.97",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arbitrary",
+      "requirement": "^1.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.5.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-executor",
+      "requirement": "^1.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-graphql",
+      "requirement": "^7.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.88",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.21.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bcrypt",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bincode",
+      "requirement": "^1.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.5.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.38",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ciborium",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deunicode",
+      "requirement": "^1.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dmp",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ext-sort",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fastnum",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flatbuffers",
+      "requirement": "^25.2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "foundationdb",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fst",
+      "requirement": "^0.4.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fuzzy-matcher",
+      "requirement": "^0.3.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "geo",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "geo-types",
+      "requirement": "^0.7.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indxdb",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ipnet",
+      "requirement": "^2.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonwebtoken",
+      "requirement": "^9.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lexicmp",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "linfa-linalg",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "md-5",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1.43",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "nanoid",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ndarray",
+      "requirement": "=0.15.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ndarray-stats",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "object_store",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "path-clean",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pbkdf2",
+      "requirement": "^0.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pharos",
+      "requirement": "^0.5.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "phf",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pin-project-lite",
+      "requirement": "^0.2.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pprof",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quick_cache",
+      "requirement": "^0.6.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "radix_trie",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reblessive",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex-syntax",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "revision",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "roaring",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rocksdb",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rquickjs",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.25.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rust-s3",
+      "requirement": "^0.35.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rust-stemmers",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust_decimal",
+      "requirement": "^1.37.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scrypt",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1.0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.209",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.127",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^2.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snap",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "storekey",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strsim",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-protocol",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "surrealdb-protocol",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "surrealdb-tikv-client",
+      "requirement": "^0.3.0-surreal.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "surrealkv",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "surrealml-core",
+      "requirement": "^0.1.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "temp-dir",
+      "requirement": "^0.1.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.10.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "test-log",
+      "requirement": "^0.2.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0.63",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.36",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.44.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.44.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.44.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "trice",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ulid",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicase",
+      "requirement": "^2.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.17.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.17.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "vart",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.39",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wasmtimer",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wiremock",
+      "requirement": "^0.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ws_stream_wasm",
+      "requirement": "^0.7.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

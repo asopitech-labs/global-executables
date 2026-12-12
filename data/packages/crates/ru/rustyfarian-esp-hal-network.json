@@ -1,0 +1,363 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rustyfarian-esp-hal-network",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-06-21T11:53:53.886041Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.0",
+    "published_at": "2026-12-09T08:14:52.595144Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embassy-executor",
+      "requirement": "=0.10.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embassy-executor",
+      "requirement": "=0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-net",
+      "requirement": "=0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-sync",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "=0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "=0.5.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"none\", target_os = \"espidf\")))"
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-hal",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embedded-hal-bus",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-io-async",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embedded-io-async",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-storage",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "esp-alloc",
+      "requirement": "=0.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esp-backtrace",
+      "requirement": "=0.20.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imac-unknown-none-elf"
+    },
+    {
+      "name": "esp-backtrace",
+      "requirement": "=0.20.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "esp-backtrace",
+      "requirement": "=0.20.0",
+      "kind": "build",
+      "optional": false,
+      "target": "xtensa-esp32-none-elf"
+    },
+    {
+      "name": "esp-backtrace",
+      "requirement": "=0.20.0",
+      "kind": "build",
+      "optional": false,
+      "target": "xtensa-esp32s3-none-elf"
+    },
+    {
+      "name": "esp-bootloader-esp-idf",
+      "requirement": "=0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esp-hal",
+      "requirement": "=1.2.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esp-nvs",
+      "requirement": "=0.6.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "esp-nvs",
+      "requirement": "=0.6.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esp-println",
+      "requirement": "=0.18.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imac-unknown-none-elf"
+    },
+    {
+      "name": "esp-println",
+      "requirement": "=0.18.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "esp-println",
+      "requirement": "=0.18.0",
+      "kind": "build",
+      "optional": false,
+      "target": "xtensa-esp32-none-elf"
+    },
+    {
+      "name": "esp-println",
+      "requirement": "=0.18.0",
+      "kind": "build",
+      "optional": false,
+      "target": "xtensa-esp32s3-none-elf"
+    },
+    {
+      "name": "esp-radio",
+      "requirement": "=1.0.0-beta.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esp-rtos",
+      "requirement": "=0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esp-storage",
+      "requirement": "=0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "juggler",
+      "requirement": "^0.10.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "juggler",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mbedtls-rs",
+      "requirement": "=0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "minimq",
+      "requirement": "=0.13.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nb",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pennant",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rgb",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustyfarian-esp-hal-ws2812",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smoltcp",
+      "requirement": "=0.13.1",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imac-unknown-none-elf"
+    },
+    {
+      "name": "smoltcp",
+      "requirement": "=0.13.1",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "smoltcp",
+      "requirement": "=0.13.1",
+      "kind": "build",
+      "optional": false,
+      "target": "xtensa-esp32s3-none-elf"
+    },
+    {
+      "name": "sntpc",
+      "requirement": "=0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imac-unknown-none-elf"
+    },
+    {
+      "name": "sntpc",
+      "requirement": "=0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "sntpc",
+      "requirement": "=0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "xtensa-esp32s3-none-elf"
+    },
+    {
+      "name": "sntpc-net-embassy",
+      "requirement": "=0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imac-unknown-none-elf"
+    },
+    {
+      "name": "sntpc-net-embassy",
+      "requirement": "=0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "riscv32imc-unknown-none-elf"
+    },
+    {
+      "name": "sntpc-net-embassy",
+      "requirement": "=0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "xtensa-esp32s3-none-elf"
+    },
+    {
+      "name": "static_cell",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

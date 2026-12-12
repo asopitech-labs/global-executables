@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "coreutils",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2019-09-28T00:17:32.619933Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.0",
+    "published_at": "2026-11-20T08:57:28.621642Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytecount",
+      "requirement": "^0.6.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap_mangen",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ctor",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "filetime",
+      "requirement": "^0.2.29",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "fluent-syntax",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hex-literal",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "num-prime",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "phf",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "phf_codegen",
+      "requirement": "^0.14.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "pretty_assertions",
+      "requirement": "^1.4.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlimit",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"fuchsia\")))"
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.28.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rstest_reuse",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_os = \"linux\", all(target_os = \"android\", target_pointer_width = \"64\")), not(target_env = \"musl\")))"
+    },
+    {
+      "name": "selinux",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.15.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "textwrap",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.36",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "unindent",
+      "requirement": "^0.2.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uu_arch",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_b2sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_base32",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_base64",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_basename",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_basenc",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_cat",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_chcon",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "uu_chgrp",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_chmod",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_chown",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_chroot",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_cksum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_comm",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_cp",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_csplit",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_cut",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_date",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_dd",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_df",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_dir",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_dircolors",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_dirname",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_du",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_echo",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_env",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_expand",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_expr",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_factor",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_false",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_fmt",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_fold",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_groups",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_head",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_hostid",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_hostname",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_id",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_install",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_join",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_kill",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_link",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_ln",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_logname",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_ls",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_md5sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_mkdir",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_mkfifo",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_mknod",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_mktemp",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_more",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_mv",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_nice",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_nl",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_nohup",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_nproc",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_numfmt",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_od",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_paste",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_pathchk",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_pinky",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_pr",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_printenv",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_printf",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_ptx",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_pwd",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_readlink",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_realpath",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_rm",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_rmdir",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_runcon",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "uu_seq",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sha1sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sha224sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sha256sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sha384sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sha512sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_shred",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_shuf",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sleep",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sort",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_split",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_stat",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_stdbuf",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_stty",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sum",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_sync",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_tac",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_tail",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_tee",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_test",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_timeout",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_touch",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_tr",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_true",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_truncate",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_tsort",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_tty",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_uname",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_unexpand",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_uniq",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_unlink",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_uptime",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_users",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_vdir",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_wc",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_who",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_whoami",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uu_yes",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uucore",
+      "requirement": "^0.13.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uucore",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uutests",
+      "requirement": "^0.13.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.0.0",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

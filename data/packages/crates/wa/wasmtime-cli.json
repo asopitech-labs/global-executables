@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasmtime-cli",
+  "first_version": {
+    "version": "0.13.0",
+    "published_at": "2020-03-27T00:16:28.797369Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "52.0.0-rc.1",
+    "published_at": "2026-12-05T01:21:40.173988Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "51.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.100",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.89",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.89",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "backtrace",
+      "requirement": "^0.3.76",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bstr",
+      "requirement": "^1.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytesize",
+      "requirement": "^2.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "capstone",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "capstone",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5.48",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4.5.58",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cranelift-codegen",
+      "requirement": "^0.138.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cranelift-codegen",
+      "requirement": "^0.138.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cranelift-native",
+      "requirement": "^0.138.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cranelift-reader",
+      "requirement": "^0.138.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "filecheck",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gimli",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.190",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libtest-mimic",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.17.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.40.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.40.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pin-project-lite",
+      "requirement": "^0.2.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pulley-interpreter",
+      "requirement": "=51.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pulley-interpreter",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_derive",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.80",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.80",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "similar",
+      "requirement": "^3.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "target-lexicon",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "termcolor",
+      "requirement": "^1.4.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "termcolor",
+      "requirement": "^1.4.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.51.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.51.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-encoder",
+      "requirement": "^0.263.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.263.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmprinter",
+      "requirement": "^0.263.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^51.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime-cli-flags",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime-environ",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime-internal-cache",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-internal-component-util",
+      "requirement": "=51.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasmtime-internal-cranelift",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-internal-debugger",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-internal-explorer",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-internal-gdbstub-component-artifact",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-internal-unwinder",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime-wasi",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi-config",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi-http",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi-keyvalue",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi-nn",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi-tls",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wast",
+      "requirement": "=51.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasmtime-wast",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wizer",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wast",
+      "requirement": "^263.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wat",
+      "requirement": "^1.263.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wat",
+      "requirement": "^1.263.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "wit-component",
+      "requirement": "^0.263.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

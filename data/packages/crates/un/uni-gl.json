@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "uni-gl",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2018-08-03T18:13:22.702068Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2022-10-11T08:45:36.196227Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "gl",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.60",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "uni-app",
+      "requirement": "0.2.*",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.83",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.60",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

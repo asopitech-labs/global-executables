@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "open-chess-centaur",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-13T09:18:26.073746Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.8",
+    "published_at": "2026-10-25T23:06:48.674844Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "embedded-graphics",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gpiocdev",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "open-chess-core",
+      "requirement": "^0.1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "open-chess-dgt",
+      "requirement": "^0.1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spidev",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

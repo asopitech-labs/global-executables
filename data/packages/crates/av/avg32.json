@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "avg32",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-08T07:02:17.756022Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-08T07:02:17.756022Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ab_glyph",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"horizon\"))"
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"horizon\"))"
+    },
+    {
+      "name": "cpal",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "encoding_rs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "engine-detect",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "game_fs",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kira",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"horizon\"))"
+    },
+    {
+      "name": "oxideav-cinepak",
+      "requirement": "^0.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"horizon\"))"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"horizon\"))"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"horizon\"))"
+    },
+    {
+      "name": "winit",
+      "requirement": "=0.31.0-beta.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"horizon\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "iron-platform-detect",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-12-03T17:47:29.624584Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2026-12-08T16:32:09.393587Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.25.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "accesskit_unix",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "accesskit_windows",
+      "requirement": "^0.35.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "iron-platform",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iron-platform-android",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "iron-platform-ios",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "iron-platform-linux",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "iron-platform-macos",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "iron-platform-unix",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "iron-platform-unix",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "iron-platform-web",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "iron-platform-windows",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "=0.3.79",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

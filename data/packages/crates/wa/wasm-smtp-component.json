@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasm-smtp-component",
+  "first_version": {
+    "version": "0.14.0",
+    "published_at": "2026-05-10T15:04:00.195513Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.18.0",
+    "published_at": "2026-09-13T01:59:39.534739Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.18.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasi",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-smtp",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-smtp-wasi",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wit-bindgen",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

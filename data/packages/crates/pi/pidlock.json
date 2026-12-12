@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pidlock",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2018-05-19T02:05:37.050743Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2025-10-17T21:18:16.292245Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.30.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.21.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

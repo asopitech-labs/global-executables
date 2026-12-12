@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "lucky_commit",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2018-02-03T04:12:48.122809Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.2.5",
+    "published_at": "2025-05-02T03:22:15.272121Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.2.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "num_cpus",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ocl",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha-1",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "sha-1",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

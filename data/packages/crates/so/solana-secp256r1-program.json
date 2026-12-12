@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-secp256r1-program",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2024-11-15T05:17:28.603656Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.0",
+    "published_at": "2025-08-07T12:04:24.825985Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10.72",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"solana\")))"
+    },
+    {
+      "name": "solana-instruction",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"solana\")))"
+    },
+    {
+      "name": "solana-sdk-ids",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

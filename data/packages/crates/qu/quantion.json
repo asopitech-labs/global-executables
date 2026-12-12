@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "quantion",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-10-30T06:55:40.912479Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.10",
+    "published_at": "2026-11-23T06:17:14.047337Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.10",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "^1.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cbindgen",
+      "requirement": "^0.29.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "ionic-rs",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", not(target_os = \"wasi\"))))"
+    },
+    {
+      "name": "runnet",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3.5.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_arch = \"wasm32\", not(target_os = \"wasi\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

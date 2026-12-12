@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rav1d-disjoint-mut",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-02-08T22:40:40.345296Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2026-12-09T16:48:24.266827Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aligned",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(disjoint_mut_loom)"
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zerocopy",
+      "requirement": "^0.8.56",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

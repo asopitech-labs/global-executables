@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "y901-extras",
+  "first_version": {
+    "version": "0.2.5",
+    "published_at": "2026-11-20T13:10:57.238532Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.1",
+    "published_at": "2026-12-08T14:06:20.227654Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "portable-pty",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "y901-core",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "y901-render",
+      "requirement": "^0.13.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "y901-ui",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "y901-widgets",
+      "requirement": "^0.13.1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

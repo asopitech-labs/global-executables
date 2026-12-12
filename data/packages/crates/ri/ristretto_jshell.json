@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ristretto_jshell",
+  "first_version": {
+    "version": "0.36.0",
+    "published_at": "2026-12-06T20:17:34.385138Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.36.0",
+    "published_at": "2026-12-06T20:17:34.385138Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.36.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "ristretto_javac",
+      "requirement": "^0.36.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ristretto_vm",
+      "requirement": "^0.36.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_family = \"wasm\"), any(target_endian = \"big\", target_os = \"dragonfly\", target_arch = \"mips\", target_arch = \"mips64\")))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_family = \"wasm\"), target_endian = \"little\", not(target_os = \"dragonfly\"), not(any(target_arch = \"mips\", target_arch = \"mips64\"))))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

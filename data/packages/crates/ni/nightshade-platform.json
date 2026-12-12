@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "nightshade-platform",
+  "first_version": {
+    "version": "0.57.0",
+    "published_at": "2026-08-04T14:21:33.156914Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.57.0",
+    "published_at": "2026-08-04T14:21:33.156914Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.57.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"android\")))"
+    },
+    {
+      "name": "accesskit_winit",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"android\")))"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nalgebra-glm",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nightshade-ecs",
+      "requirement": "^0.57.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "webbrowser",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

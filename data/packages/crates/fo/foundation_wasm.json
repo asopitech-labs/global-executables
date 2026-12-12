@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "foundation_wasm",
+  "first_version": {
+    "version": "0.0.2",
+    "published_at": "2025-07-05T16:30:57.685058Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.12",
+    "published_at": "2026-12-03T21:34:20.577772Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.12",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "concurrent-queue",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "foundation_codegen",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "foundation_macros",
+      "requirement": "^0.0.27",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "foundation_nostd",
+      "requirement": "^0.0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "toml_edit",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

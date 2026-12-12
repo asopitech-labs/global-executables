@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bmux_clipboard",
+  "first_version": {
+    "version": "0.0.1-alpha.1",
+    "published_at": "2026-05-21T19:57:32.707280Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.1-alpha.4",
+    "published_at": "2026-10-17T13:33:11.493496Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.1-alpha.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arboard",
+      "requirement": "^3.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.32.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "wayland-protocols-wlr",
+      "requirement": "^0.3.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"emscripten\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

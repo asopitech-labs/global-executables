@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reloaded-memory-buffers",
+  "first_version": {
+    "version": "3.0.4",
+    "published_at": "2023-07-24T03:03:55.250379Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.1.0",
+    "published_at": "2023-12-30T13:31:10.093654Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "clf",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^5.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "errno",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itoa",
+      "requirement": "^1.0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.146",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "mach",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "memoffset",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mmap-rs-with-map-from-existing",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "pprof",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"android\")))"
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.18.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.9.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.52.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

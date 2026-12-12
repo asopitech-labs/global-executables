@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "trezm-temp-tokio-tls",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2019-09-18T13:29:10.120183Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.1",
+    "published_at": "2019-09-18T13:29:10.120183Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg-if",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-preview",
+      "requirement": "= 0.3.0-alpha.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "native-tls",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(target_os = \"macos\"), not(windows), not(target_os = \"ios\")))"
+    },
+    {
+      "name": "schannel",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "= 0.2.0-alpha.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-io",
+      "requirement": "= 0.2.0-alpha.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-net",
+      "requirement": "= 0.2.0-alpha.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

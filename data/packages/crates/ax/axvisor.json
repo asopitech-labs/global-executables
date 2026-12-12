@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "axvisor",
+  "first_version": {
+    "version": "0.1.0-preview.1",
+    "published_at": "2026-02-08T13:46:19.056211Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.2",
+    "published_at": "2026-09-22T15:16:54.142649Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.104",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.104",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.104",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, all(unix, not(target_env = \"musl\"))))"
+    },
+    {
+      "name": "ax-api",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "ax-driver",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "ax-std",
+      "requirement": "^0.7.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "axbuild",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, all(unix, not(target_env = \"musl\"))))"
+    },
+    {
+      "name": "axtest",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "axvm",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "axvm-types",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "axvmconfig",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, all(unix, not(target_env = \"musl\"))))"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "prettyplease",
+      "requirement": "^0.3.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1.0.107",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "quote",
+      "requirement": "^1.0.47",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "shlex",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syn",
+      "requirement": "^3.0.3",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(any(windows, unix)), target_env = \"musl\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, all(unix, not(target_env = \"musl\"))))"
+    },
+    {
+      "name": "toml",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

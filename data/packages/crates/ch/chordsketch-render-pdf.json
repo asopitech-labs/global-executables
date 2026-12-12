@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "chordsketch-render-pdf",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-04-04T21:16:53.454363Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.0",
+    "published_at": "2026-12-11T05:17:22.742406Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "chordsketch-chordpro",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "lopdf",
+      "requirement": "^0.42",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pdf-extract",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ttf-parser",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

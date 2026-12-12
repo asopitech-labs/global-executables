@@ -1,0 +1,778 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pmat",
+  "first_version": {
+    "version": "0.27.0",
+    "published_at": "2025-07-03T14:05:27.924010Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.48.0",
+    "published_at": "2026-12-11T20:28:11.978329Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.48.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "actix",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "actix-rt",
+      "requirement": "^2.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-compute",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-contracts",
+      "requirement": "^0.72",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aprender-contracts-macros",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-db",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-graph",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-present-core",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-rag",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-update",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aprender-viz",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aprender-zram-core",
+      "requirement": "^0.75",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow",
+      "requirement": "^60",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "assert_cmd",
+      "requirement": "^2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "batuta-common",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.38",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "csv",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dhat",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fs2",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gimli",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "git2",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ignore",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "minijinja",
+      "requirement": "^2.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "notify",
+      "requirement": "^8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "octocrab",
+      "requirement": "^0.54",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pdf-extract",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pmcp",
+      "requirement": "^2.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "predicates",
+      "requirement": "^3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "prettyplease",
+      "requirement": "^0.2.37",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "prometheus",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pulldown-cmark",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quote",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "roaring",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "semver",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml_ng",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shell-words",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sourcemap",
+      "requirement": "^9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_common",
+      "requirement": "^27.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_ast",
+      "requirement": "^30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_parser",
+      "requirement": "^47.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_visit",
+      "requirement": "^30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "syn",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syntect",
+      "requirement": "^5.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sys-info",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.20",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.48",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-test",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-c",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-cpp",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-go",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-javascript",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-kotlin-ng",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-lua",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-python",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-rust",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-typescript",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "warp",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.264",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "which",
+      "requirement": "^8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "xxhash-rust",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

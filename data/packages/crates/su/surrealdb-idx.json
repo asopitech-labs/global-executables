@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "surrealdb-idx",
+  "first_version": {
+    "version": "3.3.0-beta.1",
+    "published_at": "2026-08-14T12:33:42.975930Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.1.0",
+    "published_at": "2026-12-08T21:36:29.238160Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ahash",
+      "requirement": "^0.8.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.104",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deunicode",
+      "requirement": "^1.6.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "diskann-utils",
+      "requirement": "=0.61.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_family = \"wasm\", target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "diskann-vector",
+      "requirement": "=0.61.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_family = \"wasm\", target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "fst",
+      "requirement": "^0.4.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "geo",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lindera",
+      "requirement": "^6.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ndarray-stats",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quick_cache",
+      "requirement": "^0.6.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "roaring",
+      "requirement": "^0.11.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rust-stemmers",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rust_decimal",
+      "requirement": "^1.43.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^4.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "storekey",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-catalog",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-cnf",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-common",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-common",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "surrealdb-datastore",
+      "requirement": "^4.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-datastore",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-diskann",
+      "requirement": "=0.61.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_family = \"wasm\", target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "surrealdb-expr",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-kvs",
+      "requirement": "^4.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-kvs",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-kvs-any",
+      "requirement": "^4.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-observe",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-runtime",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-strand",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "surrealdb-types",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "temp-dir",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "test-log",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.28.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

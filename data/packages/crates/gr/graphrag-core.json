@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "graphrag-core",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-03-12T11:04:32.585727Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-05-31T14:33:46.896907Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arrow",
+      "requirement": "^57",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-array",
+      "requirement": "^57",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-schema",
+      "requirement": "^57",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bincode",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "candle-core",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "candle-nn",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "candle-transformers",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.38",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "composable",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "csv",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "derive_more",
+      "requirement": "^0.99",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "figment",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "gline-rs",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hf-hub",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "instant-distance",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "json",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "json5",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jsonfixer",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lancedb",
+      "requirement": "^0.26.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "moka",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nalgebra",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ollama-rs",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "orp",
+      "requirement": "^0.9.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "oxrdf",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "oxttl",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parquet",
+      "requirement": "^57",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "petgraph",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pretty_assertions",
+      "requirement": "^1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "qdrant-client",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quick-xml",
+      "requirement": "^0.36",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-wasm-bindgen",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sprs",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tap",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "text-splitter",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-rust",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ureq",
+      "requirement": "^2.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bolero",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2019-09-09T21:29:32.070545Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.7",
+    "published_at": "2026-10-03T02:16:35.636296Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bolero-afl",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fuzzing_afl)"
+    },
+    {
+      "name": "bolero-engine",
+      "requirement": "^0.13.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bolero-engine",
+      "requirement": "^0.13.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fuzzing_random)"
+    },
+    {
+      "name": "bolero-engine",
+      "requirement": "^0.13.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(fuzzing, kani)))"
+    },
+    {
+      "name": "bolero-generator",
+      "requirement": "^0.13.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bolero-honggfuzz",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fuzzing_honggfuzz)"
+    },
+    {
+      "name": "bolero-kani",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(kani)"
+    },
+    {
+      "name": "bolero-libfuzzer",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fuzzing_libfuzzer)"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(fuzzing_random)"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(fuzzing, kani)))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

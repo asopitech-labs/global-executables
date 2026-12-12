@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "octara-kit",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-11-25T21:15:55.489875Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.0",
+    "published_at": "2026-12-06T01:56:28.586543Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "kurbo",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "octara",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "octara-core",
+      "requirement": "^0.7.0",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "octara-core",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "octara-inspect",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "octara-inspect",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "octara-pipeline",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "octara-render",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "octara-render-metal",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "octara-render-vulkan",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"windows\", target_os = \"android\"))"
+    },
+    {
+      "name": "png",
+      "requirement": "^0.18.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "roxmltree",
+      "requirement": "^0.21.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

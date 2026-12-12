@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasm-bindgen-x",
+  "first_version": {
+    "version": "0.2.106-alpha.0",
+    "published_at": "2026-01-14T01:48:42.929858Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.123-alpha.10",
+    "published_at": "2026-06-11T17:00:18.194606Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.123-alpha.10",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.123",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-macro-x",
+      "requirement": "=0.2.123-alpha.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wry-bindgen",
+      "requirement": "=0.2.123-alpha.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wry-bindgen",
+      "requirement": "=0.2.123-alpha.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

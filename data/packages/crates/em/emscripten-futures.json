@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "emscripten-futures",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-26T23:36:29.374498Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.12",
+    "published_at": "2026-10-01T21:27:04.472943Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.12",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "emscripten-futures-macros",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"emscripten\")"
+    },
+    {
+      "name": "emscripten_rs_sys",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"emscripten\")"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"emscripten\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.189",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"emscripten\")"
+    },
+    {
+      "name": "local-waker",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"emscripten\")"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "tiny_http",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"emscripten\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rsasync",
+  "first_version": {
+    "version": "0.1.0-alpha.1",
+    "published_at": "2026-11-03T05:36:31.837462Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0-alpha.2",
+    "published_at": "2026-11-12T05:23:10.724128Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-alpha.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "rsnetwork-udp",
+      "requirement": "=0.1.0-alpha.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "rstypes",
+      "requirement": "=0.1.0-alpha.2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

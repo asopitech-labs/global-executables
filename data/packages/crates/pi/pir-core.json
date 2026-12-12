@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pir-core",
+  "first_version": {
+    "version": "0.3.3",
+    "published_at": "2026-11-27T13:17:33.606816Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.5-rc.1",
+    "published_at": "2026-12-11T07:39:09.132750Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "brotli",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "brush-builtins",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "brush-core",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cm-memory",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "derive_more",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "encoding_rs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grep-regex",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "grep-searcher",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ignore",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "md-5",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "notify",
+      "requirement": "^8.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"musl\")"
+    },
+    {
+      "name": "pbkdf2",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-ai-types",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pir-builtin-codemode",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-context-mode",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-mcp",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-memory",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-mode",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-phone",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-subagent",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-todo",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-tool-repair",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtin-tool-search",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-builtins",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pir-durable",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pir-plugin-api",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pir-protocol",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pir-telemetry",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rmcp",
+      "requirement": "^3.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rquickjs",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsa",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "scrypt",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha3",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "similar",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "swc_common",
+      "requirement": "^26.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_ast",
+      "requirement": "^29.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_codegen",
+      "requirement": "^32.0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_parser",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_transforms_base",
+      "requirement": "^50.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swc_ecma_transforms_typescript",
+      "requirement": "^56.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.52",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

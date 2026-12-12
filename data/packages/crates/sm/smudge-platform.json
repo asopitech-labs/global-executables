@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "smudge-platform",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-10-23T12:55:54.725669Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.0",
+    "published_at": "2026-12-09T08:03:22.129824Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.25.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "accesskit_winit",
+      "requirement": "^0.34.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-executor",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "smudge-a11y",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "smudge-core",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smudge-cpu",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smudge-devtools",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smudge-gpu",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subsecond",
+      "requirement": "=0.7.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.129",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.32.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "wayland-protocols-wlr",
+      "requirement": "^0.3.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.106",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "deft-clipboard",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2025-05-22T16:19:54.834896Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.1",
+    "published_at": "2025-05-22T16:30:21.625746Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "clipboard-win",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "objc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc-foundation",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc_id",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "x11-clipboard",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os=\"macos\", target_os=\"android\", target_env = \"ohos\", target_os=\"emscripten\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

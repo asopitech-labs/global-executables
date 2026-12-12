@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "proxy-sdk",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2024-02-27T17:26:01.517176Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.1.0",
+    "published_at": "2024-09-13T17:38:12.348725Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "derive_builder",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dlmalloc",
+      "requirement": "^0.2.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost-build",
+      "requirement": "^0.11",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "prost-types",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasi",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

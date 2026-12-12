@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ziskos",
+  "first_version": {
+    "version": "1.1.0-alpha",
+    "published_at": "2026-08-14T05:28:17.246160Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.4.0-alpha",
+    "published_at": "2026-10-28T14:39:27.435957Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.4.0-alpha",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))), any(zisk_hints, zisk_hints_debug)))"
+    },
+    {
+      "name": "ark-bn254",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "ark-ec",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "ark-ff",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "ark-serialize",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "aurora-engine-modexp",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "bincode",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\")))"
+    },
+    {
+      "name": "bincode",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "blst",
+      "requirement": "^0.3.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))), any(zisk_hints, zisk_hints_debug)))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ctor",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))), zisk_hints_metrics))"
+    },
+    {
+      "name": "dlmalloc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-alloc",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "num-integer",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))), any(zisk_hints, zisk_hints_debug)))"
+    },
+    {
+      "name": "paste",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))), any(zisk_hints, zisk_hints_debug)))"
+    },
+    {
+      "name": "proofman-fields",
+      "requirement": "^1.4.0-alpha",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\")))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "ripemd",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "secp256k1",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\")))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^3.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "talc",
+      "requirement": "^4.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tiny-keccak",
+      "requirement": "^2.0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))), any(zisk_hints, zisk_hints_debug)))"
+    },
+    {
+      "name": "zisk-definitions",
+      "requirement": "^1.4.0-alpha",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zisk-lib-c",
+      "requirement": "^1.4.0-alpha",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "zisk-precomp-helpers",
+      "requirement": "^1.4.0-alpha",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))))"
+    },
+    {
+      "name": "zisk-stream",
+      "requirement": "^1.4.0-alpha",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(any(all(target_os = \"zkvm\", target_vendor = \"zisk\"), all(target_arch = \"riscv64\", target_os = \"none\"))), any(zisk_hints, zisk_hints_debug)))"
+    },
+    {
+      "name": "zisk-verifier",
+      "requirement": "^1.4.0-alpha",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zisk-zkvm-interface",
+      "requirement": "^1.4.0-alpha",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

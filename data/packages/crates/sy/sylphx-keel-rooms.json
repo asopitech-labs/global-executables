@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sylphx-keel-rooms",
+  "first_version": {
+    "version": "0.1.5880",
+    "published_at": "2026-10-29T11:21:10.363694Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.7448",
+    "published_at": "2026-12-05T14:00:38.471026Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.7448",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "sylphx-keel-contracts",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-ecs",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-net",
+      "requirement": "=0.1.7448",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sylphx-keel-replicate",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sylphx-keel-transport",
+      "requirement": "=0.1.7448",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sylphx-keel-transport",
+      "requirement": "=0.1.7448",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

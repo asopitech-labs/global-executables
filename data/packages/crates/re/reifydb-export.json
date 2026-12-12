@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reifydb-export",
+  "first_version": {
+    "version": "0.7.0",
+    "published_at": "2026-07-02T13:43:18.053077Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.6",
+    "published_at": "2026-12-10T17:23:18.109775Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.6",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "reifydb-core",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-value",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-workspace-hack",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"wasm32\", fuzzing)))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "=2.0.21",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "jarust_rt",
+  "first_version": {
+    "version": "0.2.9",
+    "published_at": "2024-05-11T08:16:03.532112Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.10.0",
+    "published_at": "2026-09-25T22:30:20.148932Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.10.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

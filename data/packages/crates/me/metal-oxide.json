@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "metal-oxide",
+  "first_version": {
+    "version": "0.1.0-alpha0",
+    "published_at": "2026-10-19T15:05:54.611501Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0-alpha.2",
+    "published_at": "2026-11-17T20:51:02.915296Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-alpha.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "block2",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "dispatch2",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "metal-oxide-artifact",
+      "requirement": "=0.1.0-alpha.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metal-oxide-device",
+      "requirement": "=0.1.0-alpha.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metal-oxide-kernels",
+      "requirement": "=0.1.0-alpha.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miniz_oxide",
+      "requirement": "^0.9.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1.0.121",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

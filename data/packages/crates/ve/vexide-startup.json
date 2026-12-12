@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "vexide-startup",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-05-11T02:43:43.582554Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.0-beta.1",
+    "published_at": "2026-11-08T21:55:44.733164Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bitflags",
+      "requirement": "^2.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "compile-time",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "talc",
+      "requirement": "^4.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vex-libunwind",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"vexos\")"
+    },
+    {
+      "name": "vex-libunwind-sys",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"vexos\")"
+    },
+    {
+      "name": "vex-sdk",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vex-sdk-jumptable",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"vexos\")"
+    },
+    {
+      "name": "vex-sdk-mock",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"vexos\"))"
+    },
+    {
+      "name": "vex-sdk-pros",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"vexos\")"
+    },
+    {
+      "name": "vex-sdk-vexcode",
+      "requirement": "^0.0.1",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "vexide-core",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vexide-devices",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "phantom-quic-btls",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-17T14:27:43.485153Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.1",
+    "published_at": "2026-12-07T19:30:19.175098Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "=1.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "foreign-types",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "phantom-btls",
+      "requirement": "=0.5.6-phantom.19",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", target_os = \"windows\"))"
+    },
+    {
+      "name": "phantom-btls",
+      "requirement": "=0.5.6-phantom.19",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", target_os = \"windows\")))"
+    },
+    {
+      "name": "phantom-btls-sys",
+      "requirement": "=0.5.6-phantom.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", target_os = \"windows\"))"
+    },
+    {
+      "name": "phantom-btls-sys",
+      "requirement": "=0.5.6-phantom.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", target_os = \"windows\")))"
+    },
+    {
+      "name": "phantom-profile",
+      "requirement": "=0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "phantom-quinn",
+      "requirement": "=0.11.12-phantom.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "phantom-quinn-proto",
+      "requirement": "=0.11.18-phantom.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "phantom-testkit",
+      "requirement": "=0.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "=1.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "=1.9.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

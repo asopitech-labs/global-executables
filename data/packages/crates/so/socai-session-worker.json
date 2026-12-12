@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "socai-session-worker",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-06T10:01:13.791154Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-06T10:01:13.791154Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oar-ocr",
+      "requirement": "=0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_os = \"macos\", target_arch = \"x86_64\")))"
+    },
+    {
+      "name": "oar-ocr-core",
+      "requirement": "=0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_os = \"macos\", target_arch = \"x86_64\")))"
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_os = \"macos\", target_arch = \"x86_64\")))"
+    },
+    {
+      "name": "pretty_assertions",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socai-core",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

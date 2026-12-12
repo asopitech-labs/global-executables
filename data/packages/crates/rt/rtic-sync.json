@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rtic-sync",
+  "first_version": {
+    "version": "1.0.0-alpha.0",
+    "published_at": "2023-04-05T19:17:47.249144Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.6.1",
+    "published_at": "2026-11-11T19:59:31.758872Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.6.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cassette",
+      "requirement": "^0.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "defmt",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-hal",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embedded-hal-async",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embedded-hal-bus",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rtic-common",
+      "requirement": "^1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "static_cell",
+      "requirement": "^2.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

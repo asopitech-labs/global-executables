@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "oxc_minify_napi",
+  "first_version": {
+    "version": "0.79.1",
+    "published_at": "2025-07-31T08:34:43.645224Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.162.0",
+    "published_at": "2026-12-07T10:12:33.473382Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.162.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "lazy-regex",
+      "requirement": "^3.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"arm\"), not(target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "napi",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "napi-build",
+      "requirement": "^2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "napi-derive",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_codegen",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_compat",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_minifier",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_napi",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_sourcemap",
+      "requirement": "^11.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_span",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_str",
+      "requirement": "^0.162.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

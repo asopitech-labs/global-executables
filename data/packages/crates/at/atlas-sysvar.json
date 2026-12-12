@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "atlas-sysvar",
+  "first_version": {
+    "version": "3.0.0",
+    "published_at": "2025-09-01T18:05:50.521810Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.1.1",
+    "published_at": "2025-12-03T15:38:57.148725Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.96",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "atlas-account-info",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-clock",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-define-syscall",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"atlas\")"
+    },
+    {
+      "name": "atlas-epoch-rewards",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-epoch-schedule",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-fee-calculator",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-frozen-abi",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "atlas-frozen-abi-macro",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "atlas-hash",
+      "requirement": "^4.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "atlas-hash",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-instruction",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"atlas\"))"
+    },
+    {
+      "name": "atlas-last-restart-slot",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-msg",
+      "requirement": "^3.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "atlas-program-entrypoint",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-program-error",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-program-memory",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"atlas\"))"
+    },
+    {
+      "name": "atlas-pubkey",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-rent",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-sdk-ids",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-sdk-macro",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-sha256-hasher",
+      "requirement": "^3.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "atlas-slot-hashes",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-slot-history",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atlas-sysvar-id",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"atlas\"))"
+    },
+    {
+      "name": "bincode",
+      "requirement": "^1.3.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck_derive",
+      "requirement": "^1.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.226",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_derive",
+      "requirement": "^1.0.226",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^2.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "test-case",
+      "requirement": "^3.3.1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

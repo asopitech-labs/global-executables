@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "drm-sys",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2017-03-01T00:23:58.289285Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.1",
+    "published_at": "2026-02-25T14:09:12.926711Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bindgen",
+      "requirement": "^0.70",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"android\", target_os = \"linux\")))"
+    },
+    {
+      "name": "linux-raw-sys",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"linux\"))"
+    },
+    {
+      "name": "pkg-config",
+      "requirement": "^0.3.19",
+      "kind": "development",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

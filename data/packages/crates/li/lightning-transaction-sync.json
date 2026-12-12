@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "lightning-transaction-sync",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2023-02-15T17:37:37.006598Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0-rc5",
+    "published_at": "2026-12-08T20:41:58.866303Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bitcoin",
+      "requirement": "^0.32.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "corepc-node",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "electrsd",
+      "requirement": "^0.35.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "electrum-client",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "esplora-client",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lightning",
+      "requirement": "^0.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lightning",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lightning-macros",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.35.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

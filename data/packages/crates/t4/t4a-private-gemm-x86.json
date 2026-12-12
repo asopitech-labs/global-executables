@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "t4a-private-gemm-x86",
+  "first_version": {
+    "version": "0.1.23",
+    "published_at": "2026-10-19T02:13:51.761982Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.31",
+    "published_at": "2026-12-11T21:26:26.536524Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.31",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aligned-vec",
+      "requirement": "^0.6.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "defer",
+      "requirement": "^0.2.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "gemm",
+      "requirement": "^0.19.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "interpol",
+      "requirement": "^0.2.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "raw-cpuid",
+      "requirement": "^11.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "spindle",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sysctl",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

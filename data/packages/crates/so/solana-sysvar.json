@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-sysvar",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2024-10-25T11:16:52.478575Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "5.0.0",
+    "published_at": "2026-09-10T21:26:15.038454Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "5.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.96",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck_derive",
+      "requirement": "^1.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.226",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_derive",
+      "requirement": "^1.0.226",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^2.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-account-info",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-clock",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-define-syscall",
+      "requirement": "^5.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solana\")"
+    },
+    {
+      "name": "solana-epoch-rewards",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-epoch-schedule",
+      "requirement": "^3.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-fee-calculator",
+      "requirement": "^3.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-frozen-abi",
+      "requirement": "^3.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "solana-frozen-abi-macro",
+      "requirement": "^3.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "solana-get-sysvar",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-hash",
+      "requirement": "^4.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-hash",
+      "requirement": "^4.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-instruction",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "solana-instruction-error",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "solana-last-restart-slot",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-msg",
+      "requirement": "^3.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-program-entrypoint",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-program-error",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-program-memory",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "solana-pubkey",
+      "requirement": "^4.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-rent",
+      "requirement": "^4.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sdk-ids",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sdk-macro",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sha256-hasher",
+      "requirement": "^3.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-slot-hashes",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-slot-history",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-stake-history",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sysvar-id",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "test-case",
+      "requirement": "^3.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wincode",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "stein-io",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-09T08:09:31.290021Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-09T08:09:31.290021Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "io-uring",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\", target_arch = \"riscv64\", target_arch = \"loongarch64\", target_arch = \"powerpc64\", io_uring_skip_arch_check)))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stein-arena",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "stein-core",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

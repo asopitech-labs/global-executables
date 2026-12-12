@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "servo-allocator",
+  "first_version": {
+    "version": "0.1.0-rc1",
+    "published_at": "2026-04-02T16:43:05.731852Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.0",
+    "published_at": "2026-12-10T16:16:19.925539Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "backtrace",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(windows, target_env = \"ohos\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"ohos\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tikv-jemalloc-sys",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(windows, target_env = \"ohos\", sanitizer = \"address\", sanitizer = \"memory\", sanitizer = \"thread\")))"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(windows, target_env = \"ohos\", sanitizer = \"address\", sanitizer = \"memory\", sanitizer = \"thread\")))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

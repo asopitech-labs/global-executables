@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sgx_backtrace",
+  "first_version": {
+    "version": "1.0.9",
+    "published_at": "2019-09-16T20:39:47.754314Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.1.1",
+    "published_at": "2020-04-03T00:02:27.130606Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "sgx_backtrace_sys",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    },
+    {
+      "name": "sgx_demangle",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    },
+    {
+      "name": "sgx_libc",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    },
+    {
+      "name": "sgx_serialize",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    },
+    {
+      "name": "sgx_serialize_derive",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sgx_trts",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    },
+    {
+      "name": "sgx_tstd",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    },
+    {
+      "name": "sgx_types",
+      "requirement": "= 1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    },
+    {
+      "name": "sgx_unwind",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"sgx\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

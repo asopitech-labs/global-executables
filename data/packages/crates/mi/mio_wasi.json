@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mio_wasi",
+  "first_version": {
+    "version": "0.8.4",
+    "published_at": "2022-09-30T06:50:49.147214Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.9",
+    "published_at": "2023-10-10T02:26:30.322474Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "env_logger",
+      "requirement": "^0.9.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.121",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.121",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasi",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "wasmedge_wasi_socket",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.48",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

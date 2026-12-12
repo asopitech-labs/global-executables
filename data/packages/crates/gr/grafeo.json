@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "grafeo",
+  "first_version": {
+    "version": "0.1.1",
+    "published_at": "2026-01-29T09:22:13.519396Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.3",
+    "published_at": "2026-11-15T19:58:48.144282Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "grafeo-common",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grafeo-core",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grafeo-engine",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_os = \"windows\"), not(target_os = \"openbsd\"), not(target_env = \"musl\"), any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

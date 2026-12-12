@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rustpython-stdlib",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2023-09-06T08:50:52.022194Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.0",
+    "published_at": "2026-10-02T01:30:06.178624Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "adler32",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ascii",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "constant_time_eq",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-utils",
+      "requirement": "^0.8.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flame",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "foreign-types-shared",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.47",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libsqlite3-sys",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "malachite-bigint",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mt19937",
+      "requirement": "^3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-complex",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num_enum",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10.80",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9.110",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "paste",
+      "requirement": "^1.0.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "pem-rfc7468",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(target_arch = \"wasm32\"), target_os = \"wasi\"))"
+    },
+    {
+      "name": "phf",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pymath",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rapidhash",
+      "requirement": "^4.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.39",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.39",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(target_arch = \"wasm32\"), target_os = \"wasi\"))"
+    },
+    {
+      "name": "rustls-pemfile",
+      "requirement": "^2.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(target_arch = \"wasm32\"), target_os = \"wasi\"))"
+    },
+    {
+      "name": "rustpython-common",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-derive",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-host_env",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-pylib",
+      "requirement": "^0.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustpython-ruff_python_ast",
+      "requirement": "^0.16.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-ruff_python_parser",
+      "requirement": "^0.16.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-ruff_source_file",
+      "requirement": "^0.16.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-ruff_text_size",
+      "requirement": "^0.16.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-unicode",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustpython-vm",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\", target_os = \"windows\", target_arch = \"wasm32\", target_os = \"redox\")))"
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(target_arch = \"wasm32\"), target_os = \"wasi\"))"
+    },
+    {
+      "name": "widestring",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "x509-parser",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(target_arch = \"wasm32\"), target_os = \"wasi\"))"
+    },
+    {
+      "name": "xml",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

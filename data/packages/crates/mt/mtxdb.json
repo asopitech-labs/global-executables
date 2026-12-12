@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mtxdb",
+  "first_version": {
+    "version": "0.1.0-beta.2",
+    "published_at": "2026-11-05T04:37:40.300922Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0-beta.3",
+    "published_at": "2026-11-05T04:44:05.815911Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-beta.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arc-swap",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fs2",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rezzy-recon",
+      "requirement": "^0.6.0-rc.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"x86\"))"
+    },
+    {
+      "name": "rezzy-recon",
+      "requirement": "^0.6.0-rc.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"x86\")"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zstd-sys",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "zstd-sys",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

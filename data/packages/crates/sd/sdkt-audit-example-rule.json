@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sdkt-audit-example-rule",
+  "first_version": {
+    "version": "2.0.0",
+    "published_at": "2026-08-06T11:37:36.998503Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.7.0",
+    "published_at": "2026-10-06T04:42:47.034697Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "extism-pdk",
+      "requirement": "^1.4.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sdkt-audit",
+      "requirement": "^2.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

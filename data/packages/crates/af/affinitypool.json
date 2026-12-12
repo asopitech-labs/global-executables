@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "affinitypool",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-01-06T16:16:56.777681Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.0",
+    "published_at": "2026-08-11T12:18:49.619783Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arc-swap",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-task",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blocking",
+      "requirement": "^1.6.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "crossbeam-deque",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-utils",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "threadpool",
+      "requirement": "^1.8.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

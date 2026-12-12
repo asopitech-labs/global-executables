@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sew-noise",
+  "first_version": {
+    "version": "0.10.2",
+    "published_at": "2026-11-16T05:04:53.915318Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.11.8",
+    "published_at": "2026-12-11T14:52:56.966553Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.11.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "nnnoiseless",
+      "requirement": "=0.5.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "realfft",
+      "requirement": "^3.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

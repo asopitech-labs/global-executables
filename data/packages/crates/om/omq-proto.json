@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "omq-proto",
+  "first_version": {
+    "version": "0.2.2",
+    "published_at": "2026-05-04T18:49:28.250479Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.44.3",
+    "published_at": "2026-12-12T01:16:32.734639Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.44.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "^1.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "concurrent-queue",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "concurrent-queue",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_pointer_width = \"64\")"
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(loom, target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "lz4rip",
+      "requirement": "^0.12.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "patricia_tree",
+      "requirement": "^0.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "salsabox",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.16.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "x25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zrip",
+      "requirement": "^0.8.35",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

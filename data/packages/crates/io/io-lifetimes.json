@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "io-lifetimes",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2021-06-12T18:57:46.951916Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.2",
+    "published_at": "2026-12-01T17:10:33.205362Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-std",
+      "requirement": "^1.13.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "hermit-abi",
+      "requirement": ">=0.3, <=0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"hermit\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.96",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "mio",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "os_pipe",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": ">=0.52, <0.102",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

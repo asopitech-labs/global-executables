@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "atlas-secp256k1-recover",
+  "first_version": {
+    "version": "3.0.0",
+    "published_at": "2025-09-01T10:26:42.479387Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.1.1",
+    "published_at": "2025-12-03T17:40:23.907457Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.96",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "atlas-define-syscall",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"atlas\", target_arch = \"bpf\"))"
+    },
+    {
+      "name": "atlas-frozen-abi",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "atlas-frozen-abi-macro",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "borsh",
+      "requirement": "^1.5.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "borsh",
+      "requirement": "^1.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "k256",
+      "requirement": "^0.13.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"atlas\"))"
+    },
+    {
+      "name": "k256",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"atlas\", target_arch = \"bpf\")))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.11",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

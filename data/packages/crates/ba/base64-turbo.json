@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "base64-turbo",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-01-20T17:33:02.516693Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.2",
+    "published_at": "2026-12-03T21:16:56.634521Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64-ng",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64-simd",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cpu-dispatch",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_feature = \"sse2\", all(target_arch = \"aarch64\", target_feature = \"neon\")))"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "encodify",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

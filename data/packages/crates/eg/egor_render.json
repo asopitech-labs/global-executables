@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "egor_render",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2025-06-20T17:33:50.145086Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.0",
+    "published_at": "2026-12-07T19:19:39.004242Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.27",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.12",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

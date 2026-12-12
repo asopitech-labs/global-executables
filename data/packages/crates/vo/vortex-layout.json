@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "vortex-layout",
+  "first_version": {
+    "version": "0.22.1",
+    "published_at": "2025-01-21T12:50:08.958398Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.97.0",
+    "published_at": "2026-12-09T05:02:07.502077Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.97.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.100",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arcref",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-array",
+      "requirement": "^60.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arrow-array",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-schema",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-lock",
+      "requirement": "^3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-stream",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.89",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bit-vec",
+      "requirement": "^0.10.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "codspeed-divan-compat",
+      "requirement": "^6.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flatbuffers",
+      "requirement": "^25.2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "goldenfile",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.43",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1.42",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "moka",
+      "requirement": "^0.12.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "object_store",
+      "requirement": "^0.14.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "paste",
+      "requirement": "^1.0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pin-project-lite",
+      "requirement": "^0.2.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "roaring",
+      "requirement": "^0.11.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.26.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.15.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "temp-env",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "termtree",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "twox-hash",
+      "requirement": "^2.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "vortex-aggregates",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-array",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-arrow",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-btrblocks",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-buffer",
+      "requirement": "^0.97.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vortex-buffer",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-decimal-byte-parts",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-edition",
+      "requirement": "^0.97.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vortex-error",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-expr",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-functions",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-io",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-mask",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-metrics",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-scan",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-sequence",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-session",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-temporal",
+      "requirement": "^0.97.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vortex-utils",
+      "requirement": "^0.97.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vortex-zstd",
+      "requirement": "^0.97.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

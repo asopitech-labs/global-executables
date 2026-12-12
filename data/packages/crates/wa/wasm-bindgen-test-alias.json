@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasm-bindgen-test-alias",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2026-11-09T17:04:03.626036Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.2",
+    "published_at": "2026-11-29T10:35:26.491300Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\"))))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.70",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", any(target_os = \"unknown\", target_os = \"none\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

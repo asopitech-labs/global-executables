@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "starry-kernel",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-03-06T14:56:51.190398Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.1",
+    "published_at": "2026-09-22T15:16:31.629024Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ax-alloc",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-cgroup",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-cpu",
+      "requirement": "^0.10.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-cpu",
+      "requirement": "^0.10.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "ax-display",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-driver",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-fs-ng",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-hal",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-hal",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "ax-input",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-io",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-lazyinit",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-log",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-memory-addr",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-memory-set",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-mm",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-net",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-percpu",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-runtime",
+      "requirement": "^0.13.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "ax-runtime",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-std",
+      "requirement": "^0.7.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-tracepoint",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axbacktrace",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axfs-ng-vfs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axhvc",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axivc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axklib",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axplat-dyn",
+      "requirement": "^0.10.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axpoll",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axpoll-set",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitmaps",
+      "requirement": "^3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crab-usb",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cvi-vdec-uapi",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ddebug",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dma-api",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "downcast-rs",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "event-listener",
+      "requirement": "^5.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flatten_objects",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indoc",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "inherit-methods-macro",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "k230-kpu",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kbpf-basic",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kernel-elf-parser",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kmod-loader",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kmod-tools",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kprobe",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ksym",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "linux-raw-sys",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lock_api",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "lwprintf-rs",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num_enum",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ouroboros",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rbpf",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rdif-block",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rdif-pinctrl",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rdif-pwm",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rdrive",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ringbuf",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "riscv",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"riscv32\", target_arch = \"riscv64\"))"
+    },
+    {
+      "name": "rockchip-rga",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "scope-local",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sg2002-tpu",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sg200x-bsp",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sg200x-jpu",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "slab",
+      "requirement": "^0.4.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "some-serial",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "somehal",
+      "requirement": "^0.11.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"loongarch64\")"
+    },
+    {
+      "name": "starry-signal",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "starry-vm",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "static-keys",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syscalls",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tock-registers",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uluru",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "usb-serial",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "x86",
+      "requirement": "^0.52",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "xmas-elf",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zerocopy",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

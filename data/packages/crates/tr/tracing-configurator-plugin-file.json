@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tracing-configurator-plugin-file",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-12T18:17:25.326320Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-12T18:17:25.326320Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.50",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-configurator-appender",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tracing-configurator-core",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.76",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "twine-models",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-03-02T17:52:45.298015Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2026-03-05T13:30:47.467613Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "approx",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cmake",
+      "requirement": "^0.1",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "coolprop-sys-linux-x86-64",
+      "requirement": "^7.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "coolprop-sys-macos-aarch64",
+      "requirement": "^7.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "coolprop-sys-macos-x86-64",
+      "requirement": "^7.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "coolprop-sys-windows-aarch64",
+      "requirement": "^7.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"windows\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "coolprop-sys-windows-x86-64",
+      "requirement": "^7.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"windows\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "twine-core",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "twine-observers",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "twine-solvers",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uom",
+      "requirement": "^0.36",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

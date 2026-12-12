@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "diesel-sqlite-session",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-11-13T11:00:36.823398Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-11-13T11:00:36.823398Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "diesel",
+      "requirement": "^2.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "diesel",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libsqlite3-sys",
+      "requirement": ">=0.37, <0.41",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.42",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sqlite-wasm-rs",
+      "requirement": ">=0.5, <0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

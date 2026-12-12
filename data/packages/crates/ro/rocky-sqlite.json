@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rocky-sqlite",
+  "first_version": {
+    "version": "0.1.0-alpha.3",
+    "published_at": "2026-11-04T12:33:08.904517Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0-beta.39",
+    "published_at": "2026-12-11T00:09:53.806357Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-nightly.20261210",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "libsqlite3-sys",
+      "requirement": "=0.40.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "rsqlite-vfs",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "=0.43.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "=0.43.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "=0.43.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.130",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

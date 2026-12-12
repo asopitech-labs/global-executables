@@ -1,0 +1,734 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "adabraka-gpui",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2026-02-05T23:38:42.437870Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.1",
+    "published_at": "2026-02-17T10:34:51.415787Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "adabraka-gpui-macros",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "adabraka_collections",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "adabraka_collections",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "adabraka_http_client",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "adabraka_http_client",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "adabraka_media",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "adabraka_refineable",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "adabraka_semantic_version",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "adabraka_sum_tree",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "adabraka_util",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "adabraka_util",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "adabraka_util_macros",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.86",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "as-raw-xcb-connection",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "ashpd",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "async-task",
+      "requirement": "^4.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "backtrace",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "backtrace",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bindgen",
+      "requirement": "^0.71",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "blade-graphics",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blade-graphics",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "blade-macros",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blade-macros",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "blade-util",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blade-util",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "block",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "calloop",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "calloop-wayland-source",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "cbindgen",
+      "requirement": "^0.28.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "cocoa",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "core-foundation",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "core-foundation-sys",
+      "requirement": "^0.8.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "core-graphics",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "core-text",
+      "requirement": "=21.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "core-video",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "cosmic-text",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "ctor",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "derive_more",
+      "requirement": "^0.99.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embed-resource",
+      "requirement": "^3.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "etagere",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filedescriptor",
+      "requirement": "^0.8.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "flume",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "flume",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "foreign-types",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "inventory",
+      "requirement": "^0.3.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ksni",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "lyon",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lyon",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metal",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "naga",
+      "requirement": "^25.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "naga",
+      "requirement": "^25.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "notify-rust",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "objc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "oo7",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "open",
+      "requirement": "^5.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "parking",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pathfinder_geometry",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"macos\"))"
+    },
+    {
+      "name": "postage",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pretty_assertions",
+      "requirement": "^1.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "resvg",
+      "requirement": "^0.45.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "seahash",
+      "requirement": "^4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.221",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.144",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "slotmap",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smol",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stacksafe",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "taffy",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "usvg",
+      "requirement": "^0.45.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waker-fn",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wayland-backend",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "wayland-cursor",
+      "requirement": "^0.31.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.31.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "wayland-protocols-plasma",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows-numerics",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows-registry",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "x11-clipboard",
+      "requirement": "^0.9.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "xkbcommon",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "zed-font-kit",
+      "requirement": "^0.14.1-zed",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "zed-font-kit",
+      "requirement": "^0.14.1-zed",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "zed-scap",
+      "requirement": "^0.0.8-zed",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"windows\"))"
+    },
+    {
+      "name": "zed-xim",
+      "requirement": "^0.4.0-zed",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

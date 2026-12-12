@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rustfs-obs",
+  "first_version": {
+    "version": "0.0.3",
+    "published_at": "2025-07-04T23:58:11.619343Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.1",
+    "published_at": "2026-10-03T16:35:11.834351Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "chrono",
+      "requirement": "^0.4.45",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-deque",
+      "requirement": "^0.8.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-utils",
+      "requirement": "^0.8.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dial9",
+      "requirement": "^0.5.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hotpath",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2.37",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.189",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "metrics",
+      "requirement": "^0.24.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metrics-util",
+      "requirement": "^0.20",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-appender-tracing",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-otlp",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-stdout",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyroscope",
+      "requirement": "^2.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", all(target_os = \"linux\", target_env = \"gnu\", target_arch = \"x86_64\")))"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-audit",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-common",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-config",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-ecstore",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-heal-contracts",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-iam",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-io-metrics",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-notify",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-scanner-metrics",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-security-governance",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-storage-api",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustfs-utils",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.45",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "^1.15.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.151",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.39.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "temp-env",
+      "requirement": "^0.3.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-appender",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-error",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

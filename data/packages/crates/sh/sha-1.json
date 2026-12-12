@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sha-1",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2017-04-06T15:22:59.179268Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.1",
+    "published_at": "2022-11-28T15:23:38.331317Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cpufeatures",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "digest",
+      "requirement": "^0.10.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "digest",
+      "requirement": "^0.10.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex-literal",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha1-asm",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86\", target_arch = \"x86_64\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

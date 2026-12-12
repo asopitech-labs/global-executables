@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasmtime-internal-jit-debug",
+  "first_version": {
+    "version": "35.0.0",
+    "published_at": "2025-07-22T19:47:52.611805Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "52.0.0-rc.1",
+    "published_at": "2026-12-05T01:20:25.475704Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "51.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1.2.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.40.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "wasmtime-internal-versioned-export-macros",
+      "requirement": "=51.0.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "wasmtime-internal-versioned-export-macros",
+      "requirement": "=51.0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "interrupt",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-01-28T09:15:59.658564Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.5",
+    "published_at": "2026-05-29T05:11:58.716298Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bare-metal",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cortex-m",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"arm\", target_os = \"none\"))"
+    },
+    {
+      "name": "msp430",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"msp430\", target_os = \"none\"))"
+    },
+    {
+      "name": "riscv",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_arch = \"riscv32\", target_arch = \"riscv64\"), target_os = \"none\"))"
+    },
+    {
+      "name": "xtensa-lx",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"xtensa\", target_os = \"none\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

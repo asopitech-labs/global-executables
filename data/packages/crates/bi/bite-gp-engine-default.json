@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bite-gp-engine-default",
+  "first_version": {
+    "version": "1.20.203",
+    "published_at": "2026-09-24T16:44:59.368552Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.25.203",
+    "published_at": "2026-11-03T13:15:55.841286Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.25.203",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.86",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "bite-gp-collections",
+      "requirement": "^1.25.203",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bite-gp-engine",
+      "requirement": "^1.25.203",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bite-gp-shared-string",
+      "requirement": "^1.25.203",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bite-gp-types",
+      "requirement": "^1.25.203",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.34",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stacksafe",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "taffy",
+      "requirement": "=0.13.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

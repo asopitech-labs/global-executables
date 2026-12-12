@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "freertos-next",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2025-12-14T03:26:05.376000Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.0",
+    "published_at": "2026-01-23T00:56:24.331535Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cortex-m",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"arm\", target_os = \"none\", any(target_abi = \"eabi\", target_abi = \"eabihf\")))"
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mutex-traits",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "os-trait",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

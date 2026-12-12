@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tokise",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-12-13T08:27:55.802639Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-04-05T22:09:08.762087Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gloo",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"wasi\")))"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "pin-project",
+      "requirement": "^1.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pinned",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.35",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(target_arch = \"wasm32\"), target_os = \"wasi\"))"
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(target_arch = \"wasm32\"), target_os = \"wasi\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"wasi\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rlx-onnx-conformance",
+  "first_version": {
+    "version": "0.2.4",
+    "published_at": "2026-06-09T05:04:26.455256Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.19",
+    "published_at": "2026-10-25T23:13:45.754658Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.19",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"android\", all(target_vendor = \"apple\", not(target_os = \"macos\")))))"
+    },
+    {
+      "name": "rlx-compile",
+      "requirement": "^0.2.19",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-ir",
+      "requirement": "^0.2.19",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-ir",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-onnx-import",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-opt",
+      "requirement": "^0.2.19",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

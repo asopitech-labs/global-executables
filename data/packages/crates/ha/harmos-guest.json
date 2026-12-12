@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "harmos-guest",
+  "first_version": {
+    "version": "0.1.2",
+    "published_at": "2026-10-21T15:45:46.222295Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.14",
+    "published_at": "2026-11-10T18:21:15.329470Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.14",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "harmos-domain",
+      "requirement": "=0.1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "harmos-macros",
+      "requirement": "=0.1.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "harmos-operations",
+      "requirement": "=0.1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "harmos-sdk",
+      "requirement": "=0.1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-perfetto-file",
+      "requirement": "^0.1.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "=49.0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wit-bindgen",
+      "requirement": "=0.61.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wit-component",
+      "requirement": "=0.258.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

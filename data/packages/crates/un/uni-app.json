@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "uni-app",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2018-08-03T10:15:47.875346Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.0",
+    "published_at": "2023-03-30T15:42:52.963318Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "1.*",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "glutin",
+      "requirement": "^0.29.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.60",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "time",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.83",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.60",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "metrics-process",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2022-08-20T16:20:07.495155Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.4.3",
+    "published_at": "2026-02-03T10:56:45.580328Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.4.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "assert_matches",
+      "requirement": "^1.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.159",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"freebsd\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.159",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"openbsd\")"
+    },
+    {
+      "name": "libproc",
+      "requirement": "^0.14.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "mach2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "metrics",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "metrics-exporter-prometheus",
+      "requirement": "^0.18.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.13.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.13.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "procfs",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "rlimit",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.20.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

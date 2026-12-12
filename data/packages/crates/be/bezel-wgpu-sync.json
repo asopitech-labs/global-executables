@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bezel-wgpu-sync",
+  "first_version": {
+    "version": "30.0.0-bezel.rcddb2f5d80dc0009b2ef6767635140cacf90a007",
+    "published_at": "2026-11-15T19:23:01.659067Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.34+zed.e4a373",
+    "published_at": "2026-11-29T05:08:16.835608Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.34+zed.e4a373",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lock_api",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(not(target_has_atomic = \"ptr\"), not(target_has_atomic = \"64\"), not(target_has_atomic = \"32\"), not(target_has_atomic = \"16\"), not(target_has_atomic = \"8\")))"
+    },
+    {
+      "name": "portable-atomic-util",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_has_atomic = \"ptr\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

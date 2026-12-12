@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "msb_krun_vmm",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-03-01T10:15:37.342508Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.47",
+    "published_at": "2026-12-03T22:09:23.390887Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.47",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bincode",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitfield",
+      "requirement": "^0.19.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bzip2",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": ">=0.5.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0.35",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iocuddle",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kbs-types",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kvm-bindings",
+      "requirement": ">=0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "kvm-ioctls",
+      "requirement": ">=0.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": ">=0.2.39",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msb-vm-memory",
+      "requirement": "=0.18.0-msb.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msb_krun_arch",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msb_krun_arch_gen",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msb_krun_cpuid",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"linux\"))"
+    },
+    {
+      "name": "msb_krun_devices",
+      "requirement": "^0.1.47",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "msb_krun_devices",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msb_krun_display",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "msb_krun_hvf",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "msb_krun_input",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "msb_krun_kernel",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msb_krun_polly",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msb_krun_utils",
+      "requirement": "^0.1.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.30.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.125",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.64",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tdx",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

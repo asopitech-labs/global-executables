@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mango-boot",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2024-08-11T06:29:46.444438Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2024-08-16T07:42:20.548831Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aarch64-cpu",
+      "requirement": "9.*",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "bootloader",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mango-hal",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mango_aarch64",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "tock-registers",
+      "requirement": "0.8.*",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

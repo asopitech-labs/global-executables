@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tparquet-parquet",
+  "first_version": {
+    "version": "60.1.0",
+    "published_at": "2026-11-12T14:33:27.934721Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "59.3.2",
+    "published_at": "2026-11-20T11:00:34.188658Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "60.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ahash",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ahash",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "arrow",
+      "requirement": "^60.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arrow-array",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-buffer",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-cast",
+      "requirement": "^60.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arrow-csv",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-data",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-ipc",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-schema",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-select",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "brotli",
+      "requirement": "^9.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "brotli",
+      "requirement": "^9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1.4.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "half",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.46.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-integer",
+      "requirement": "^0.1.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "object_store",
+      "requirement": "^0.14.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "object_store",
+      "requirement": "^0.14.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opendal",
+      "requirement": "^0.59.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "parquet-geospatial",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parquet-variant",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parquet-variant-compute",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "seq-macro",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "simdutf8",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "snap",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "snap",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.39.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tparquet-core",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tparquet-core",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "twox-hash",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

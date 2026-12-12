@@ -1,0 +1,525 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "litesvm",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2024-02-08T22:28:05.800446Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.18.4",
+    "published_at": "2026-12-10T06:55:31.496864Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.18.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "agave-feature-set",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "agave-precompiles",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "agave-reserved-account-keys",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ansi_term",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libsecp256k1",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nom",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "qualifier_attr",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "solana-account",
+      "requirement": "^4.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-address",
+      "requirement": ">=2.7.0, <2.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-address",
+      "requirement": ">=2.7.0, <2.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-address-lookup-table-interface",
+      "requirement": "~3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-builtins",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-clock",
+      "requirement": "~3.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-clock",
+      "requirement": "~3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-compute-budget",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-compute-budget-instruction",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-compute-budget-interface",
+      "requirement": "~3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-ed25519-program",
+      "requirement": "^3.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-epoch-rewards",
+      "requirement": "~3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-epoch-schedule",
+      "requirement": "~3.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-feature-gate-interface",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-fee",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-fee-calculator",
+      "requirement": "~3.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-fee-structure",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-hash",
+      "requirement": "~4.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-instruction",
+      "requirement": "~3.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-instruction-error",
+      "requirement": "~2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-instructions-sysvar",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-keypair",
+      "requirement": "^3.1.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-keypair",
+      "requirement": "^3.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-last-restart-slot",
+      "requirement": "~3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-loader-v3-interface",
+      "requirement": "^8.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-loader-v4-interface",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-message",
+      "requirement": "^4.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-native-token",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-nonce",
+      "requirement": "~3.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-nonce-account",
+      "requirement": "~4.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-precompile-error",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-program-error",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-program-option",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-program-pack",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-program-runtime",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-rent",
+      "requirement": "~4.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-runtime-transaction",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sdk-ids",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-secp256k1-program",
+      "requirement": "^3.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-sha256-hasher",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-signature",
+      "requirement": ">=3.5.2, <3.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-signer",
+      "requirement": "^3.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-signer",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-slot-hashes",
+      "requirement": "~3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-slot-history",
+      "requirement": "~3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-stake-history",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-stake-interface",
+      "requirement": "~4.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-svm-callback",
+      "requirement": "~4.3.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-svm-callback",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-svm-log-collector",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-svm-timings",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-svm-transaction",
+      "requirement": "~5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-syscalls",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-system-interface",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-system-program",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sysvar",
+      "requirement": "~4.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sysvar-id",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-transaction",
+      "requirement": "^4.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-transaction-context",
+      "requirement": "~4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-transaction-error",
+      "requirement": "~3.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-vote-interface",
+      "requirement": "^6.0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "spl-associated-token-account-interface",
+      "requirement": "^2.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "spl-token-interface",
+      "requirement": "^3.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "test-log",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wincode",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

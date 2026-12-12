@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sim-cli-loaders",
+  "first_version": {
+    "version": "0.1.0-rc.1",
+    "published_at": "2026-07-02T08:08:04.283053Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-03T15:18:32.798586Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-rc.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sim-codec",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sim-codec-binary",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sim-kernel",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sim-wasm-abi",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sim-wasm-abi",
+      "requirement": "^0.1.0-rc.1",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "notan_backend",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-02-20T22:06:58.365666Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.14.0",
+    "published_at": "2026-01-17T12:13:59.739027Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.14.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "notan_web",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "notan_winit",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

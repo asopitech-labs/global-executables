@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "meerkat-tools",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-02-11T16:06:55.122310Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.22",
+    "published_at": "2026-12-10T03:55:52.869065Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.22",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ciborium",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "humantime",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "inventory",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-capabilities",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-comms",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "meerkat-contracts",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-core",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-jobs",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-llm-core",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-mcp",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "meerkat-runtime",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-sandbox",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "meerkat-skills",
+      "requirement": "=0.9.22",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "meerkat-skills",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "meerkat-sqlite",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "meerkat-store",
+      "requirement": "=0.9.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.41.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shlex",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.43",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.43",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio_with_wasm",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "which",
+      "requirement": "^7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

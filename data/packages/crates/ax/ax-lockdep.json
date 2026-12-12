@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ax-lockdep",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-05-08T07:10:22.170447Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2026-08-09T09:54:43.190411Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ax-crate-interface",
+      "requirement": "^0.5.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ax-kernel-guard",
+      "requirement": "^0.3.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axpanic",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sbi-rt",
+      "requirement": "^0.0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"riscv64\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

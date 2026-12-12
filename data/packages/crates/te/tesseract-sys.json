@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tesseract-sys",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2017-02-25T19:31:37.836358Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.3",
+    "published_at": "2025-06-14T19:28:31.370236Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.6.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bindgen",
+      "requirement": "^0.64",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "leptonica-sys",
+      "requirement": "~0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pkg-config",
+      "requirement": "^0.3.19",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(any(target_os=\"macos\", target_os=\"linux\", target_os=\"freebsd\"))"
+    },
+    {
+      "name": "vcpkg",
+      "requirement": "^0.2.8",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

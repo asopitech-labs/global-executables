@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "clone-solana-secp256r1-program",
+  "first_version": {
+    "version": "2.2.2",
+    "published_at": "2025-04-30T10:43:11.015381Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.2.2",
+    "published_at": "2025-04-30T10:43:11.015381Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clone-solana-feature-set",
+      "requirement": "^2.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clone-solana-instruction",
+      "requirement": "^2.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"solana\")))"
+    },
+    {
+      "name": "clone-solana-logger",
+      "requirement": "^2.2.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "clone-solana-precompile-error",
+      "requirement": "^2.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clone-solana-sdk-ids",
+      "requirement": "^2.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"solana\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

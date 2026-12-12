@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "copypasta-ext",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2020-05-28T17:20:29.703448Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.4",
+    "published_at": "2023-02-23T09:00:02.302381Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "copypasta",
+      "requirement": "=0.8.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "which",
+      "requirement": "^4.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "x11-clipboard",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"emscripten\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

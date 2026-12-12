@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "auv-driver-overlay",
+  "first_version": {
+    "version": "0.0.22",
+    "published_at": "2026-09-28T15:50:46.121078Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.44",
+    "published_at": "2026-11-27T15:01:04.575121Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.44",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "auv-driver-overlay-common",
+      "requirement": "^0.0.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "auv-driver-overlay-macos",
+      "requirement": "^0.0.44",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "auv-driver-overlay-windows",
+      "requirement": "^0.0.44",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

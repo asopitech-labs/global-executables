@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "encoding_rs",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2016-07-09T12:27:23.194308Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.44",
+    "published_at": "2026-10-30T14:56:20.787583Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.44",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "any_all_workaround",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bincode",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "core_detect",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"x86_64\", target_arch = \"x86\"))"
+    },
+    {
+      "name": "multiversion",
+      "requirement": ">=0.8.0, <0.10.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"x86\"), not(all(target_feature = \"avx2\", target_feature = \"bmi1\"))))"
+    },
+    {
+      "name": "multiversion_no_op",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustversion",
+      "requirement": "^1.0.19",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "rustversion",
+      "requirement": "^1.0.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_derive",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "simdutf8",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"x86_64\", target_arch = \"x86\", target_arch = \"aarch64\", all(target_arch = \"wasm32\", target_feature = \"simd128\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

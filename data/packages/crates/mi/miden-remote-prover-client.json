@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "miden-remote-prover-client",
+  "first_version": {
+    "version": "0.10.0",
+    "published_at": "2025-07-10T21:25:44.351883Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.15.2",
+    "published_at": "2026-07-24T09:42:54.865595Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.15.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "build-rs",
+      "requirement": "^0.3",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "fs-err",
+      "requirement": "^3",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "miden-node-proto-build",
+      "requirement": "^0.15.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "miden-protocol",
+      "requirement": "^0.15.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "miden-tx",
+      "requirement": "^0.15.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "miette",
+      "requirement": "^7.6",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "=0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tonic-prost",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tonic-prost-build",
+      "requirement": "^0.14",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tonic-web-wasm-client",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

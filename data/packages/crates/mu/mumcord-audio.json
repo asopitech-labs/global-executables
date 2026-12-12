@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mumcord-audio",
+  "first_version": {
+    "version": "0.4.2",
+    "published_at": "2026-10-27T19:07:39.738301Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.1",
+    "published_at": "2026-12-09T03:52:23.870515Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "audio_thread_priority",
+      "requirement": "^0.35",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "cpal",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "cpal",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"freebsd\", target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "dasp_sample",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "hound",
+      "requirement": "^3.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hound",
+      "requirement": "^3.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "mumcord-codec",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "pipewire",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "pulseaudio",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "rtrb",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rubato",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "effective-limits",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2020-02-22T00:37:26.595855Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.0",
+    "published_at": "2026-10-04T17:48:33.390786Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.137",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "similar-asserts",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sys-info",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, target_os=\"macos\", target_os=\"linux\", target_os=\"freebsd\", target_os=\"illumos\", target_os=\"solaris\", target_os=\"netbsd\", target_os=\"openbsd\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-bindgen",
+      "requirement": "^0.100",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-link",
+      "requirement": "^0.100",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

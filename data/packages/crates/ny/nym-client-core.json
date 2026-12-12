@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "nym-client-core",
+  "first_version": {
+    "version": "1.20.4",
+    "published_at": "2026-01-21T17:01:00.626513Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.1",
+    "published_at": "2026-11-26T02:32:32.144549Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arc-swap",
+      "requirement": "^1.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.92",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bs58",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5.38",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "comfy-table",
+      "requirement": "^7.1.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^5.5.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "humantime",
+      "requirement": "^2.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nym-bandwidth-controller",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-bandwidth-fetcher",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-client-core-config-types",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-client-core-gateways-storage",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-client-core-surb-storage",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-credential-storage",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-credentials-interface",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-crypto",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-ecash-time",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-gateway-client",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-gateway-requests",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-http-api-client",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-id",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-lp",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nym-lp-data",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-lp-gateway-client",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nym-mixnet-client",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nym-mixnet-contract-common",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-network-defaults",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-nonexhaustive-delayqueue",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-pemstore",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-pemstore",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nym-sphinx",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-sqlcipher",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nym-statistics-common",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-task",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-topology",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-validator-client",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nym-wasm-utils",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.219",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.140",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "si-scale",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.41",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio_with_wasm",
+      "requirement": "^0.9.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.99",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.49",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasmtimer",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

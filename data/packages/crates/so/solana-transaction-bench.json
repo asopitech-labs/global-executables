@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-transaction-bench",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-05-27T12:58:34.884321Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-05-28T18:19:46.712472Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "agave-logger",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "agave-logger",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.89",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.42",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.15",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.27",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.149",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-clap-v3-utils",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-cli-config",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-clock",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-commitment-config",
+      "requirement": "^3.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-compute-budget-interface",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-faucet",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-fee-calculator",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-hash",
+      "requirement": "^4.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-instruction",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-keypair",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-measure",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-message",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-metrics",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-native-token",
+      "requirement": "^3.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-net-utils",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-pubkey",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-pubsub-client",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-quic-definitions",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-rent",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-rpc",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-rpc-client",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-rpc-client-api",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-sdk-ids",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-sha256-hasher",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-signature",
+      "requirement": "^3.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-signer",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-streamer",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-streamer",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-system-interface",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-test-validator",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-time-utils",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-tpu-client-next",
+      "requirement": "^4.0.0-rc.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-tpu-tools-common",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "solana-transaction",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "spl-instruction-padding-interface",
+      "requirement": "=1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.50.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_env = \"msvc\", target_os = \"freebsd\")))"
+    },
+    {
+      "name": "wincode",
+      "requirement": "=0.4.9",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

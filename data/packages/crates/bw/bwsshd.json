@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bwsshd",
+  "first_version": {
+    "version": "1.0.1",
+    "published_at": "2026-11-24T10:46:33.246251Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.1",
+    "published_at": "2026-11-24T10:46:33.246251Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "humantime",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ksni",
+      "requirement": "^0.3.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tao",
+      "requirement": "^0.37.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, target_os = \"macos\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tray-icon",
+      "requirement": "^0.24.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, target_os = \"macos\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "wry",
+      "requirement": "^0.57.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, target_os = \"macos\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

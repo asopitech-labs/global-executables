@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ristretto_jit",
+  "first_version": {
+    "version": "0.17.0",
+    "published_at": "2025-04-10T03:19:10.674054Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.36.0",
+    "published_at": "2026-12-06T19:34:02.596089Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.36.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ahash",
+      "requirement": "^0.8.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranelift",
+      "requirement": "^0.138.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_family = \"wasm\"), target_endian = \"little\", target_pointer_width = \"64\", not(any(target_arch = \"mips\", target_arch = \"mips64\", target_os = \"dragonfly\", target_os = \"solaris\"))))"
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.14.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ristretto_classfile",
+      "requirement": "^0.36.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

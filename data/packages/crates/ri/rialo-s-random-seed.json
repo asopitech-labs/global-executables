@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rialo-s-random-seed",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-11-27T18:48:23.399545Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.27.0",
+    "published_at": "2026-11-25T11:28:31.065156Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.27.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "rialo-s-define-syscall",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solana\")"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0.69",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

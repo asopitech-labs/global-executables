@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pinray",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-06-22T11:56:05.127137Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.9",
+    "published_at": "2026-11-01T20:12:41.206640Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "pinray-core",
+      "requirement": "^0.2.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pinray-platform-linux",
+      "requirement": "^0.2.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "pinray-platform-macos",
+      "requirement": "^0.2.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "pinray-platform-windows",
+      "requirement": "^0.2.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

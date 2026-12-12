@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tokio_wasi",
+  "first_version": {
+    "version": "1.21.2",
+    "published_at": "2022-09-30T15:29:36.601170Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.25.2",
+    "published_at": "2023-06-06T15:41:11.997715Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.25.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-stream",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "autocfg",
+      "requirement": "^1.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.42",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.42",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.5.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mio-aio",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"freebsd\")"
+    },
+    {
+      "name": "mio_wasi",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockall",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "ntapi",
+      "requirement": "^0.3.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pin-project-lite",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(any(target_arch = \"wasm32\", target_arch = \"wasm64\"), target_os = \"unknown\")))"
+    },
+    {
+      "name": "signal-hook-registry",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_arch = \"wasm64\")))"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_arch = \"wasm64\")))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-macros",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-test",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.25",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(tokio_unstable)"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(any(target_arch = \"wasm32\", target_arch = \"wasm64\"), not(target_os = \"wasi\")))"
+    },
+    {
+      "name": "wasmedge_wasi_socket",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.45",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(docsrs)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.45",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

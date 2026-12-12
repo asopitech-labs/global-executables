@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ghostty-vt-sys",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-10-08T04:09:50.119678Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.0+ghostty-vt.1.0.1",
+    "published_at": "2026-11-14T08:33:13.376145Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.0+ghostty-vt.1.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bindgen",
+      "requirement": "^0.72",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "heck",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pkg-config",
+      "requirement": "^0.3",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", windows))"
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"macos\", windows)))"
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

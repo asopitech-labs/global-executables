@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pglite-rs-sys",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-06-13T04:21:24.501807Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.7",
+    "published_at": "2026-06-29T04:53:47.738340Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pglite-rs-lib-aarch64-apple-darwin",
+      "requirement": "=0.2.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "pglite-rs-lib-aarch64-unknown-linux-gnu",
+      "requirement": "=0.2.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"aarch64\", target_env = \"gnu\"))"
+    },
+    {
+      "name": "pglite-rs-lib-x86_64-apple-darwin",
+      "requirement": "=0.2.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "pglite-rs-lib-x86_64-pc-windows-gnu",
+      "requirement": "=0.2.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"windows\", target_env = \"gnu\"))"
+    },
+    {
+      "name": "pglite-rs-lib-x86_64-unknown-linux-gnu",
+      "requirement": "=0.2.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\", target_env = \"gnu\"))"
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.8",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

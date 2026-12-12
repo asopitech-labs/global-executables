@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "risc0-zeroio",
+  "first_version": {
+    "version": "1.0.0-rc.1",
+    "published_at": "2022-12-03T00:32:16.711553Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.14.0",
+    "published_at": "2023-03-29T22:36:09.964067Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.14.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "impl-trait-for-tuples",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "risc0-zeroio-derive",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "risc0-zkvm-platform",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "test-log",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

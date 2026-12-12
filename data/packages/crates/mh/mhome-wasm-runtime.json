@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mhome-wasm-runtime",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-10-24T02:36:01.928868Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.1",
+    "published_at": "2026-10-30T15:48:37.886646Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mhome-script-sdk",
+      "requirement": "=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^48.0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"ios\"))"
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^48.0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "wat",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

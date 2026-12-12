@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reifydb-allocator-jemalloc",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2026-05-29T05:01:04.555544Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.6",
+    "published_at": "2026-12-10T16:58:38.826924Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.6",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "reifydb-build",
+      "requirement": "^0.10.6",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "reifydb-workspace-hack",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"wasm32\", fuzzing)))"
+    },
+    {
+      "name": "tikv-jemalloc-ctl",
+      "requirement": "=0.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"msvc\"))"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "=0.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"msvc\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

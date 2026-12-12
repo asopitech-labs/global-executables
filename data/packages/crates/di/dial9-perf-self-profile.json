@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "dial9-perf-self-profile",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-03-01T17:40:29.412940Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.9",
+    "published_at": "2026-12-08T19:38:27.711951Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "blazesym",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "bon",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-queue",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossbeam-utils",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "dial9-core",
+      "requirement": "^0.5.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dial9-core",
+      "requirement": "^0.5.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dial9-trace-format",
+      "requirement": "^0.5.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dial9-trace-format",
+      "requirement": "^0.5.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_os = \"linux\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "netlink-packet-core",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "netlink-packet-sock-diag",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "netlink-sys",
+      "requirement": "^0.8.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "perf-event-data",
+      "requirement": "^0.1.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "perf-event-open-sys2",
+      "requirement": "^5.0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", all(target_os = \"android\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.27",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "scc",
+      "requirement": "^3.8.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

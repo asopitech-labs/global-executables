@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hyperlight-host",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2024-10-09T13:04:22.504616Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.20.0",
+    "published_at": "2026-12-09T00:29:29.459211Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.20.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.102",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bindgen",
+      "requirement": "^0.73",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "built",
+      "requirement": "^0.9",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cc",
+      "requirement": "^1.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfg_aliases",
+      "requirement": "^0.2.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-queue",
+      "requirement": "^0.3.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "elfcore",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "fallible-iterator",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "framehop",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gdbstub",
+      "requirement": "^0.7.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gdbstub_arch",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "goblin",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyperlight-common",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyperlight-component-macro",
+      "requirement": "^0.20.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyperlight-guest-tracing",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "iced-x86",
+      "requirement": "^1.21",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kvm-bindings",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "kvm-ioctls",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libtest-mimic",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metrics",
+      "requirement": "^0.24.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metrics-exporter-prometheus",
+      "requirement": "^0.18.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "metrics-util",
+      "requirement": "^0.20.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mshv-bindings",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "mshv-ioctls",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "oci-spec",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.33.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.33.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-otlp",
+      "requirement": "^0.33.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "requirement": "^0.33",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.33.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "page_size",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proc-maps",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-embed",
+      "requirement": "^8.11.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^4.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "termcolor",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-chrome",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-core",
+      "requirement": "^0.1.36",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-forest",
+      "requirement": "^0.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.34.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.34.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-serde",
+      "requirement": "^0.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vmm-sys-util",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-version",
+      "requirement": "^0.100",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

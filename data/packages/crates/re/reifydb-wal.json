@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reifydb-wal",
+  "first_version": {
+    "version": "0.10.0",
+    "published_at": "2026-10-26T08:22:36.996893Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.6",
+    "published_at": "2026-12-10T17:03:22.204641Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.6",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "reifydb-build",
+      "requirement": "^0.10.6",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "reifydb-codec",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-runtime",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-store-log",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-value",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-workspace-hack",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"wasm32\", fuzzing)))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

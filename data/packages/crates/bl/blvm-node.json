@@ -1,0 +1,490 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "blvm-node",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-05-06T18:29:57.855976Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.8",
+    "published_at": "2026-12-11T21:27:59.506472Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "=0.10.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "=1.0.104",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "=0.1.75",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bincode",
+      "requirement": "=1.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blvm-consensus",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "blvm-consensus",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blvm-muhash",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blvm-protocol",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "blvm-protocol",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blvm-secp256k1",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blvm-storage-fence",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "=1.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "=0.4.45",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "=4.4.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "constant_time_eq",
+      "requirement": "=0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "=0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cron",
+      "requirement": "=0.17.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "=0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "=6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dhat",
+      "requirement": "=0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "=0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "=0.2.17",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "h2",
+      "requirement": ">=0.4.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "h3",
+      "requirement": "=0.0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "h3-quinn",
+      "requirement": "=0.0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex",
+      "requirement": "=0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hkdf",
+      "requirement": "=0.12.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http",
+      "requirement": "=1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "=0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "=1.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper-rustls",
+      "requirement": "=0.27.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "=0.1.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "io-uring",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "iroh",
+      "requirement": "=1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "=0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "libmimalloc-sys",
+      "requirement": "=0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "lru",
+      "requirement": "=0.18.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "=0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "nix",
+      "requirement": "=0.28",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "notify",
+      "requirement": "=6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "=0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "=1.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quinn",
+      "requirement": "=0.11.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quinn-proto",
+      "requirement": "=0.11.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "=0.8.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rcgen",
+      "requirement": "=0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "=0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ripemd",
+      "requirement": "=0.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rkyv",
+      "requirement": "=0.8.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "=2.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": ">=0.23.46, <0.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusty-leveldb",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "=1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_bytes",
+      "requirement": "=0.11.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "=1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "=3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "=0.10.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "siphasher",
+      "requirement": "=0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smallvec",
+      "requirement": "=1.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "=0.30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "=3.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "=1.0.69",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "time",
+      "requirement": ">=0.3.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.54.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "=0.7.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "=0.8.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "=0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "=0.3.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "=0.59",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "=1.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "=0.14",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

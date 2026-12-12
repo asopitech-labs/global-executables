@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "day-part-push",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-11-08T23:13:42.459478Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2026-11-17T10:30:55.115343Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "day-bridge",
+      "requirement": "0.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "day-part-http",
+      "requirement": "0.*",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "day-part-permissions",
+      "requirement": "0.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "day-part-push-android-fcm",
+      "requirement": "0.*",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "day-part-push-ios-apns",
+      "requirement": "0.*",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "day-process",
+      "requirement": "0.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "corundum-framework-service",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-10-31T02:16:30.519186Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.2",
+    "published_at": "2026-12-05T05:24:14.504624Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\")))"
+    },
+    {
+      "name": "corundum-framework-platform",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\")))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\")))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "t4a-cubecl-monitoring",
+  "first_version": {
+    "version": "0.11.0",
+    "published_at": "2026-10-12T21:55:46.395794Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.11.0",
+    "published_at": "2026-10-12T21:55:46.395794Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.11.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg_aliases",
+      "requirement": "^0.2.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-io-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "t4a-cubecl-ir",
+      "requirement": "=0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.20",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

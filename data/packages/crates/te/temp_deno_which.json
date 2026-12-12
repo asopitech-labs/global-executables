@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "temp_deno_which",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-05-28T15:51:21.140494Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2025-05-28T15:51:21.140494Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "either",
+      "requirement": "^1.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "env_home",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(windows, unix, target_os = \"redox\"))"
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(unix, target_os = \"wasi\", target_os = \"redox\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.9.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.40",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winsafe",
+      "requirement": "^0.0.19",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

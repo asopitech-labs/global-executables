@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "napi-async-runtime",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-07-21T12:11:10.687599Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-12-07T15:54:45.625305Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arc-swap",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-task",
+      "requirement": "^4.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-deque",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "crossbeam-deque",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-wasip1-threads"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "napi",
+      "requirement": "^3.17.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "napi",
+      "requirement": "^3.17.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "napi-derive",
+      "requirement": "^3.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "napi-sys",
+      "requirement": "^3.4.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-wasip1-threads"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-wasip1-threads"
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

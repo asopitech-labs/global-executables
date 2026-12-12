@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "risc0-circuit-rv32im",
+  "first_version": {
+    "version": "1.0.0-rc.1",
+    "published_at": "2022-12-03T01:56:09.453720Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.1.0",
+    "published_at": "2026-11-10T23:35:26.281583Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bit-vec",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "byteorder",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "derive_more",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "enum-map",
+      "requirement": "^2.7.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "gdbstub",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gdbstub_arch",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "malachite",
+      "requirement": "^0.4.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "num-derive",
+      "requirement": "^0.4.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "paste",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "postcard",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "ringbuffer",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "risc0-binfmt",
+      "requirement": "^3.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "risc0-circuit-rv32im-sys",
+      "requirement": "^4.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "risc0-core",
+      "requirement": "^3.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "risc0-sys",
+      "requirement": "^1.5.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "risc0-zkp",
+      "requirement": "^3.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "test-log",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wide",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

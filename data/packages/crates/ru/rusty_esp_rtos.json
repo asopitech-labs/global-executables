@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rusty_esp_rtos",
+  "first_version": {
+    "version": "0.1.1",
+    "published_at": "2026-09-20T21:30:24.199236Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.5",
+    "published_at": "2026-11-23T06:44:27.326673Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "rusty_rtos_core",
+      "requirement": "^0.2.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusty_rtos_kernel-core",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusty_rtos_port-riscv",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"riscv32\")"
+    },
+    {
+      "name": "rusty_rtos_port-xtensa",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"xtensa\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

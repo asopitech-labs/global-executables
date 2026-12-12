@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wallpape-rs",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2022-11-22T18:40:52.950129Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.0.0",
+    "published_at": "2022-11-23T11:12:46.296483Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "attohttpc",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"macos\")))"
+    },
+    {
+      "name": "enquote",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rust-ini",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"macos\")))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.43.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "toboggan-kv",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2021-02-23T05:36:50.448445Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.2",
+    "published_at": "2021-02-23T05:39:25.021962Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sled",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "oxc_resolver_napi",
+  "first_version": {
+    "version": "9.0.0",
+    "published_at": "2025-05-09T14:40:31.388384Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "11.25.0",
+    "published_at": "2026-12-03T08:48:02.127022Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "11.25.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "indexmap",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.1.56",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"arm\"), not(target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.1.56",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"aarch64\"))"
+    },
+    {
+      "name": "mimalloc-safe",
+      "requirement": "^0.1.56",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"linux\", target_os = \"freebsd\", target_arch = \"arm\", target_family = \"wasm\")))"
+    },
+    {
+      "name": "napi",
+      "requirement": "^3.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "napi-build",
+      "requirement": "^2.3.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "napi-derive",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_resolver",
+      "requirement": "^11.25.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regress",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

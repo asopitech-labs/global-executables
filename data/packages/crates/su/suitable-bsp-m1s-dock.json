@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "suitable-bsp-m1s-dock",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2026-10-17T20:14:23.803994Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.0",
+    "published_at": "2026-10-17T20:14:23.803994Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "critical-section",
+      "requirement": "^1.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"riscv64\")))"
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embedded-graphics-core",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-hal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embedded-hal-nb",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nb",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "panic-halt",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"riscv32\", target_arch = \"riscv64\"))"
+    },
+    {
+      "name": "riscv",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "riscv-rt",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "suitable-hal-bl808",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"riscv64\")))"
+    },
+    {
+      "name": "suitable-hal-bl808",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "suitable-pac-bl808",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

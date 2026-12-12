@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "changi",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-10-20T05:18:05.388772Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.5",
+    "published_at": "2026-11-27T09:23:47.159015Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "approx",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "petir",
+      "requirement": "^0.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "raffles",
+      "requirement": "^0.0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "uom",
+      "requirement": "^0.38.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,2237 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "jadix_wgpu",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-31T04:48:19.312672Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-31T04:48:19.312672Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_os = \"android\"))"
+    },
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"android\"))"
+    },
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"android\", target_os = \"emscripten\"))"
+    },
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"android\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"android\", target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"android\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "arrayvec",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bit-set",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bit-set",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "bit-set",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "bit-set",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), windows))"
+    },
+    {
+      "name": "bit-set",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "bit-set",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "bit-vec",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bit-vec",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "bit-vec",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "codespan-reporting",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "codespan-reporting",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "codespan-reporting",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "diff",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "document-features",
+      "requirement": "^0.2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "document-features",
+      "requirement": "^0.2.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "document-features",
+      "requirement": "^0.2.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "drm",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(unix, not(target_vendor = \"apple\"), not(target_family = \"wasm\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "drm",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(unix, not(target_vendor = \"apple\"), not(target_family = \"wasm\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "drm",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(unix, not(target_vendor = \"apple\"), not(target_family = \"wasm\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "exhaust",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "exhaust",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "glutin_wgl_sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(windows))"
+    },
+    {
+      "name": "gpu-allocator",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "gpu-allocator",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "half",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "half",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "half",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.11.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.11.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.11.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_arch = \"wasm32\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"emscripten\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.183",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), unix))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.183",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", unix))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.183",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), unix))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.183",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\", unix))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.183",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\", unix))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.183",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", unix))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.29",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.29",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "mach-dxcompiler-rs",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(windows, not(target_arch = \"aarch64\"), target_env = \"msvc\")))"
+    },
+    {
+      "name": "mach-dxcompiler-rs",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(windows, not(target_arch = \"aarch64\"), target_env = \"msvc\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "mach-dxcompiler-rs",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(windows, not(target_arch = \"aarch64\"), target_env = \"msvc\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "macro_rules_attribute",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "macro_rules_attribute",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "macro_rules_attribute",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "naga-types",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "naga-types",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "naga-types",
+      "requirement": "^30.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"android\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_os = \"android\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"android\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"android\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_os = \"android\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"android\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"android\", target_os = \"emscripten\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"android\", target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"android\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), windows))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "ordered-float",
+      "requirement": ">=3, <6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "ordered-float",
+      "requirement": ">=3, <6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "ordered-float",
+      "requirement": ">=3, <6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "ordered-float",
+      "requirement": ">=3, <6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "ordered-float",
+      "requirement": ">=3, <6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "ordered-float",
+      "requirement": ">=3, <6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "petgraph",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(not(target_has_atomic = \"64\"), not(target_has_atomic = \"ptr\")), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_has_atomic = \"64\")))"
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_has_atomic = \"64\")))"
+    },
+    {
+      "name": "portable-atomic-util",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_has_atomic = \"ptr\")))"
+    },
+    {
+      "name": "pp-rs",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "profiling",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "range-alloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "range-alloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "range-alloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), windows))"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "renderdoc-sys",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "renderdoc-sys",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "ron",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ron",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "ron",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.225",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.225",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.225",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.225",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.143",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "spirv",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "spirv",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "spirv",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "spirv",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "spirv",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "spirv",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "spirv",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "static_assertions",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "static_assertions",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "static_assertions",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "unicode-ident",
+      "requirement": "^1.0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-ident",
+      "requirement": "^1.0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "unicode-ident",
+      "requirement": "^1.0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.58",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\", unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\", unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", unix))"
+    },
+    {
+      "name": "wayland-sys",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), not(target_arch = \"wasm32\"), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_arch = \"wasm32\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"emscripten\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"emscripten\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(windows))"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")), windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"), any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"), windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"emscripten\", windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "windows-result",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(windows))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

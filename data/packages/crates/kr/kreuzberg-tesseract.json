@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kreuzberg-tesseract",
+  "first_version": {
+    "version": "1.0.0-rc.1",
+    "published_at": "2025-11-15T08:28:00.057882Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.10.4",
+    "published_at": "2026-09-21T05:57:32.873046Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.10.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1.4.7",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "cmake",
+      "requirement": "^0.1.58",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "development",
+      "optional": true,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "development",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": ">=7.0.0",
+      "kind": "development",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

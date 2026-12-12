@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana-curve25519",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2024-06-17T07:45:28.558688Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.0.1",
+    "published_at": "2026-05-19T17:51:27.939385Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck_derive",
+      "requirement": "^1.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "curve25519-dalek",
+      "requirement": "^4.1.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "solana-define-syscall",
+      "requirement": "^5.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solana\")"
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"solana\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

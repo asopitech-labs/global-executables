@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hd_wasm",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-11-20T08:44:24.261881Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.11",
+    "published_at": "2026-12-07T17:58:32.086658Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.11",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "hd_base",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hd_host_abi",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hd_layout",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hd_mono",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hd_opt",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hd_sched",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hd_tir",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hd_types",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-encoder",
+      "requirement": "^0.261.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.261.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kernix-ops",
+  "first_version": {
+    "version": "0.1.1",
+    "published_at": "2026-10-19T14:29:39.067165Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.1",
+    "published_at": "2026-11-04T11:21:15.288319Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1.2",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "gemm-common",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"x86_64\", all(target_arch = \"aarch64\", not(target_os = \"macos\"))))"
+    },
+    {
+      "name": "gemm-f32",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"x86_64\", all(target_arch = \"aarch64\", not(target_os = \"macos\"))))"
+    },
+    {
+      "name": "gemm-f64",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"x86_64\", all(target_arch = \"aarch64\", not(target_os = \"macos\"))))"
+    },
+    {
+      "name": "kernix-core",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matrixmultiply",
+      "requirement": "^0.3.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nalgebra",
+      "requirement": "^0.35",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.17.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

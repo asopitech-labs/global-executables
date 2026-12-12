@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "basic-pitch-rs",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-17T17:28:29.607045Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-11-16T01:26:24.551238Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hound",
+      "requirement": "^3.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "midly",
+      "requirement": "^0.5.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tract-onnx",
+      "requirement": "^0.23.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tract-onnx",
+      "requirement": "^0.23.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\", not(any(getrandom_backend = \"unsupported\", getrandom_backend = \"custom\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

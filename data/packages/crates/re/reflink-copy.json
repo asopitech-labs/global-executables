@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reflink-copy",
+  "first_version": {
+    "version": "0.1.4",
+    "published_at": "2023-07-10T06:23:26.092502Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.34",
+    "published_at": "2026-12-05T00:48:07.844032Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.34",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cap-std",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.169",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"ios\", target_os = \"tvos\", target_os = \"watchos\"))"
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.12.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.37",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-attributes",
+      "requirement": "^0.1.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": ">=0.59.0, <0.102.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

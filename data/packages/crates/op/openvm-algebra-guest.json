@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "openvm-algebra-guest",
+  "first_version": {
+    "version": "0.0.0-reserved",
+    "published_at": "2024-12-14T05:30:52.097686Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.1.0",
+    "published_at": "2026-11-04T19:29:50.338665Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "halo2curves-axiom",
+      "requirement": "^0.7.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"zkvm\"))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openvm-algebra-complex-macros",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openvm-algebra-moduli-macros",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openvm-custom-insn",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openvm-rv32im-guest",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-big-array",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strum_macros",
+      "requirement": "^0.26.4",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

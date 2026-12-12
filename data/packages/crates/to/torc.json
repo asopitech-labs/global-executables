@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "torc",
+  "first_version": {
+    "version": "0.12.0",
+    "published_at": "2026-02-08T18:31:27.855429Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.3.0",
+    "published_at": "2026-12-03T20:24:25.084060Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-stream",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axoupdater",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bcrypt",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cargo-husky",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "config",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "csv",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "daemonize",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "dirs",
+      "requirement": "^7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dotenvy",
+      "requirement": "^0.15.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "file-rotate",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hdrhistogram",
+      "requirement": "^7.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hostname",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-openssl",
+      "requirement": "^0.10.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"macos\", target_os = \"windows\", target_os = \"ios\")))"
+    },
+    {
+      "name": "hyper-tls",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"ios\"))"
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "iso8601",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "json5",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kdl",
+      "requirement": "^6.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "maud",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mime",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mime_guess",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "native-tls",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"ios\"))"
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"macos\", target_os = \"windows\", target_os = \"ios\")))"
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"macos\", target_os = \"windows\", target_os = \"ios\")))"
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"musl\")"
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "petgraph",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "plotly",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pulldown-cmark",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ratatui",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rmcp",
+      "requirement": "^3.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rpassword",
+      "requirement": "^7.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.29",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rust-embed",
+      "requirement": "^8.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rust-sugiyama",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_repr",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_with",
+      "requirement": "^3.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^4.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "service-manager",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shlex",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "^0.39",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tabled",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.22.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-openssl",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"macos\", target_os = \"windows\", target_os = \"ios\")))"
+    },
+    {
+      "name": "tokio-openssl",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"macos\", target_os = \"windows\", target_os = \"ios\")))"
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-appender",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-timing",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "utoipa",
+      "requirement": "^6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zxcvbn",
+      "requirement": "^3.1",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

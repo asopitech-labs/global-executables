@@ -1,0 +1,574 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "zlayer-agent",
+  "first_version": {
+    "version": "0.11.1",
+    "published_at": "2026-04-25T20:36:40.146718Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.14.3",
+    "published_at": "2026-07-07T05:41:24.817274Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.14.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "bollard",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cron",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "dispatch2",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ipnet",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ipnet",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ipnetwork",
+      "requirement": "^0.21.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonwebtoken",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "netlink-packet-route",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-virtualization",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "oci-client",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oci-spec",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost-types",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rtnetlink",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^3.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.24.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.24.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.49",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ulid",
+      "requirement": "^1.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi",
+      "requirement": "^41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi-http",
+      "requirement": "^41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wat",
+      "requirement": "^1.244.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows-registry",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "wmi",
+      "requirement": "^0.18.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zlayer-cluster-rpc",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-core",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-gcs",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zlayer-hcs",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zlayer-hns",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zlayer-init-actions",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-libcontainer",
+      "requirement": "^0.6.1-zlayer.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "zlayer-observability",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-overlay",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-overlayd",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-paths",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-proxy",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-registry",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-scheduler",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-secrets",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-spec",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-storage",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zlayer-toolchain",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-types",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-vzagent",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlayer-wsl",
+      "requirement": "^0.14.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

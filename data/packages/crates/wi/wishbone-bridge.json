@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wishbone-bridge",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2020-07-06T13:26:57.413621Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.1.0",
+    "published_at": "2020-11-05T00:59:46.176875Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "byteorder",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libusb-sys-wishbone-tool",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libusb-wishbone-tool",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memmap",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rppal",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"arm\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "serialport",
+      "requirement": "^3.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "spin_sleep",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"arm\", target_arch = \"aarch64\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

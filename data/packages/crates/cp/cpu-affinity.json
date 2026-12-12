@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cpu-affinity",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2018-12-03T15:18:48.822169Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.4",
+    "published_at": "2019-02-04T11:23:35.158213Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "dpdk-unix",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"linux\"))"
+    },
+    {
+      "name": "kernel32-sys",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.44",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "likely",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mach",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"ios\", target_os = \"macos\"))"
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

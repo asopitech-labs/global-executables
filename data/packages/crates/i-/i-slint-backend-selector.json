@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "i-slint-backend-selector",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2022-02-10T07:54:57.297269Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.19.1",
+    "published_at": "2026-11-24T09:28:58.029311Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.19.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg_aliases",
+      "requirement": "^0.2.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "i-slint-backend-android-activity",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "i-slint-backend-linuxkms",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "i-slint-backend-qt",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "i-slint-backend-testing",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "i-slint-backend-winit",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
+    },
+    {
+      "name": "i-slint-common",
+      "requirement": "=1.19.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "i-slint-core",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "i-slint-core-macros",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "i-slint-renderer-femtovg",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
+    },
+    {
+      "name": "i-slint-renderer-skia",
+      "requirement": "=1.19.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "input",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "briny_ai",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-07-08T16:46:21.903206Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.0",
+    "published_at": "2026-08-14T23:38:44.193273Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "box_closure",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "briny",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lazy_simd",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lazy_static",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand_distr",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tensor_optim",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^26.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_arch = \"wasm32\", target_arch = \"wasm64\", target_os = \"wasi\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^26.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_arch = \"wasm64\", target_os = \"wasi\", target_os = \"linux\", target_os = \"macos\", target_family = \"windows\")))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^26.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"windows\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^26.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^26.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

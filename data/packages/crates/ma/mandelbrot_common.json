@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mandelbrot_common",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2020-06-14T15:58:48.354668Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.2",
+    "published_at": "2020-06-16T19:40:31.613309Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ndarray",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-complex",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", not(target_os = \"emscripten\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

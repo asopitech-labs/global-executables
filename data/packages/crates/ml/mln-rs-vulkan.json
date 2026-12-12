@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mln-rs-vulkan",
+  "first_version": {
+    "version": "0.0.11",
+    "published_at": "2026-11-12T23:06:58.834867Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.26",
+    "published_at": "2026-12-10T17:52:32.999229Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.26",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ash",
+      "requirement": "^0.38.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "gpu-allocator",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\"))))"
+    },
+    {
+      "name": "mln-rs-gfx",
+      "requirement": "=0.0.26",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "mln-rs-glsl",
+      "requirement": "=0.0.26",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "mln-rs-glsl",
+      "requirement": "=0.0.26",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "naga",
+      "requirement": "^30.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

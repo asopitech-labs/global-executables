@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "uni-core",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2025-10-18T18:33:48.855127Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.12",
+    "published_at": "2025-10-25T13:47:28.899059Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.12",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "cortex-m",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"arm\", target_os = \"none\"))"
+    },
+    {
+      "name": "cortex-m-rt",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"arm\", target_os = \"none\"))"
+    },
+    {
+      "name": "defmt",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "defmt-rtt",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "editline",
+      "requirement": "^0.0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-executor",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-stm32",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-usb",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-hal",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"arm\", target_os = \"none\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "microbit-v2",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "thumbv7em-none-eabihf"
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-complex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "num-rational",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "panic-probe",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rp235x-hal",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

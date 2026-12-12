@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "lobo_batchers",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-11T00:52:16.452411Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.1",
+    "published_at": "2026-09-11T07:04:41.479441Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arrow-array",
+      "requirement": "^59.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-data",
+      "requirement": "^59.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-ipc",
+      "requirement": "^59.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-schema",
+      "requirement": "^59.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lobo_events",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lobo_models",
+      "requirement": "^0.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lobo_primitives",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.24.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

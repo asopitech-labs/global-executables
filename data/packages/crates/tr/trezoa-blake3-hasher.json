@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "trezoa-blake3-hasher",
+  "first_version": {
+    "version": "3.1.1",
+    "published_at": "2025-11-02T23:38:21.920455Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.2.2",
+    "published_at": "2025-11-07T06:01:34.348046Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "blake3",
+      "requirement": "^1.5.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"trezoa\", target_arch = \"bpf\")))"
+    },
+    {
+      "name": "trezoa-define-syscall",
+      "requirement": "^3.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"trezoa\", target_arch = \"bpf\"))"
+    },
+    {
+      "name": "trezoa-hash",
+      "requirement": "^3.2.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

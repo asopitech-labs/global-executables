@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ikigai-cli",
+  "first_version": {
+    "version": "0.1.5",
+    "published_at": "2026-06-23T05:50:07.440924Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.0",
+    "published_at": "2026-12-04T05:21:25.093790Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "age",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "dirs",
+      "requirement": "^6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "icu_casemap",
+      "requirement": "^2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "icu_normalizer",
+      "requirement": "^2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "icu_properties",
+      "requirement": "^2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ikigai-core",
+      "requirement": "^0.5.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ikigai-discovery",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ikigai-embedded",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ikigai-engine",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ikigai-fn",
+      "requirement": "^0.13.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ikigai-fs",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ikigai-http",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ikigai-intake",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ikigai-ipc",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ikigai-layers",
+      "requirement": "^0.13.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ikigai-mcp",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ikigai-quic",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ikigai-resolve",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ikigai-sparql",
+      "requirement": "^0.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ikigai-ui",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ikigai-web",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ikigai-wire",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "mime_guess",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxrdf",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxttl",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratatui",
+      "requirement": "^0.30.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

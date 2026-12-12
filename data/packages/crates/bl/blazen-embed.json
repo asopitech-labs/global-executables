@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "blazen-embed",
+  "first_version": {
+    "version": "0.1.137",
+    "published_at": "2026-04-16T00:27:05.280730Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.0",
+    "published_at": "2026-07-25T14:56:22.438970Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blazen-embed-fastembed",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blazen-embed-fastembed",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_family = \"wasm\"), not(target_env = \"musl\"), any(all(target_arch = \"x86_64\", target_os = \"linux\"), all(target_arch = \"x86_64\", target_os = \"windows\"), all(target_arch = \"aarch64\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "blazen-embed-tract",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blazen-embed-tract",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_family = \"wasm\", target_env = \"musl\", all(target_arch = \"aarch64\", target_os = \"linux\"), all(target_arch = \"aarch64\", target_os = \"windows\"), all(target_arch = \"x86_64\", target_os = \"macos\")))"
+    },
+    {
+      "name": "blazen-llm-core",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

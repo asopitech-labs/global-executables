@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "uqa-fdw",
+  "first_version": {
+    "version": "0.1.6",
+    "published_at": "2026-08-21T13:24:05.996897Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.5",
+    "published_at": "2026-12-11T05:48:09.125455Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.7.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arrow-array",
+      "requirement": "^58.4.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "arrow-ipc",
+      "requirement": "^58.4.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "arrow-schema",
+      "requirement": "^58.4.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uqa-core",
+      "requirement": "^0.7.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uqa-duckdb",
+      "requirement": "=1.10505.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

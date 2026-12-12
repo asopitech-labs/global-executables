@@ -1,0 +1,781 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kernal-api",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-08-25T03:33:57.877925Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.48",
+    "published_at": "2026-12-09T21:06:55.240837Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.48",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "addr2line",
+      "requirement": "=0.26.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "addr2line",
+      "requirement": "=0.26.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "blake3",
+      "requirement": "=1.8.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "block2",
+      "requirement": "=0.6.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "bytes",
+      "requirement": "=1.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bzip2",
+      "requirement": "=0.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cairo-rs",
+      "requirement": "=0.18.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "cap-std",
+      "requirement": "=4.0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "=4.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "console-api",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "console-subscriber",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cpal",
+      "requirement": "=0.18.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crash-handler",
+      "requirement": "=0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "eframe",
+      "requirement": "=0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "egui",
+      "requirement": "=0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "egui-wgpu",
+      "requirement": "=0.37.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embed-resource",
+      "requirement": "=3.0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "=1.1.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "framehop",
+      "requirement": "=0.16.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-core",
+      "requirement": "=0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-util",
+      "requirement": "=0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "=0.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gio",
+      "requirement": "=0.18.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gtk",
+      "requirement": "=0.18.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "=0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "=1.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-rustls",
+      "requirement": "=0.27.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-tls",
+      "requirement": "=0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "=0.1.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "interprocess",
+      "requirement": "=2.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "iroh",
+      "requirement": "=1.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jwalk",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ksni",
+      "requirement": "=0.3.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "=0.2.190",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libc",
+      "requirement": "=0.2.190",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "lzma-rs",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "lzma-rs",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "lzma-rust2",
+      "requirement": "=0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mach2",
+      "requirement": "=0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "=0.9.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "mimalloc-pprof",
+      "requirement": "=1.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "native-tls",
+      "requirement": "=0.2.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "native-tls",
+      "requirement": "=0.2.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "notify",
+      "requirement": "=8.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "=0.6.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-image-io",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-web-kit",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "object",
+      "requirement": "=0.39.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "object",
+      "requirement": "=0.39.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "openssl",
+      "requirement": "=0.10.81",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pdb-addr2line",
+      "requirement": "=0.12.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "png",
+      "requirement": "=0.18.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "portable-pty",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "prost",
+      "requirement": "=0.14.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "prost-types",
+      "requirement": "=0.14.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "=0.6.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "reflink-copy",
+      "requirement": "=0.1.30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "running-process",
+      "requirement": "=4.10.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "=0.40.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "=0.23.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "=0.8.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "=1.0.229",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "=1.0.151",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "=0.10.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shell-words",
+      "requirement": "=1.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "signal-hook-registry",
+      "requirement": "=1.4.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "smithay-client-toolkit",
+      "requirement": "=0.19.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "strsim",
+      "requirement": "=0.11.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sysinfo",
+      "requirement": "=0.39.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tar",
+      "requirement": "=0.4.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tauri-runtime",
+      "requirement": "=2.12.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "tauri-runtime-wry",
+      "requirement": "=2.12.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "tauri-utils",
+      "requirement": "=2.10.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "=3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "thiserror",
+      "requirement": "=2.0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.53.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.53.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "=0.26.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "=0.1.19",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "=0.1.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "=0.28.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "=1.1.8",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "=1.1.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tonic",
+      "requirement": "=0.14.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower-service",
+      "requirement": "=0.3.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "=0.1.44",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "=0.3.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "=0.26.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-cpp",
+      "requirement": "=0.23.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ureq",
+      "requirement": "=2.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "url",
+      "requirement": "=2.5.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "=0.248.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "=45.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "webkit2gtk",
+      "requirement": "=2.0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "=1.0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "webview2-com",
+      "requirement": "=0.39.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "=30.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "widestring",
+      "requirement": "=1.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winapi",
+      "requirement": "=0.3.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "=0.62.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "=0.62.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "=0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "winit",
+      "requirement": "=0.30.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wit-bindgen",
+      "requirement": "=0.58.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wry",
+      "requirement": "=0.57.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "=0.13.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "xkbcommon-dl",
+      "requirement": "=0.4.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "zbus",
+      "requirement": "=5.19.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "=1.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "=9.0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zstd",
+      "requirement": "=0.14.2",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

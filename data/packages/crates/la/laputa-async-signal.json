@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "laputa-async-signal",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-10-29T18:36:43.702593Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-10-30T03:27:02.723248Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures-core",
+      "requirement": "^0.3.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-io",
+      "requirement": "^0.3.26",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "laputa-async-io",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.139",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "signal-hook-registry",
+      "requirement": "^1.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

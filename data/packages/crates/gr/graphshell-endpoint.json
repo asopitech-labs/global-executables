@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "graphshell-endpoint",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-08-23T22:58:46.598310Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.4",
+    "published_at": "2026-11-11T06:45:16.225045Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "chirograph",
+      "requirement": "^0.0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ciborium",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ipc-channel",
+      "requirement": "^0.23.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sceno",
+      "requirement": "^0.0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sceno",
+      "requirement": "^0.0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "scenotime",
+      "requirement": "^0.0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "script-wire",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "script-witgen",
+      "requirement": "^0.0.1",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), any(unix, windows)))"
+    },
+    {
+      "name": "vector-sheet",
+      "requirement": "^0.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wit-parser",
+      "requirement": "=0.263.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

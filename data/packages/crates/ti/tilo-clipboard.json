@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tilo-clipboard",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-11-25T23:38:54.206033Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.5",
+    "published_at": "2026-11-29T01:54:35.277079Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arboard",
+      "requirement": "^3.6.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", windows))"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "=0.3.85",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "tilo-platform-caps",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-rt",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilo-socket",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tilo-wire-frame",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.108",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "workspace-hack",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

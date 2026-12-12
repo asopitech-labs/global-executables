@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "diatomic-waker",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-10-12T00:32:31.237515Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.3",
+    "published_at": "2024-09-08T20:15:19.632878Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(diatomic_waker_loom)"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "waker-fn",
+      "requirement": "^1.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(diatomic_waker_loom)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

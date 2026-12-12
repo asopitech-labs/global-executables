@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "solana_kit_wasi",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-10-23T11:43:15.777790Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.3",
+    "published_at": "2026-12-11T09:44:04.700787Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "rustls",
+      "requirement": "=0.23.46",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"wasi\", target_env = \"p2\"))"
+    },
+    {
+      "name": "solana_kit_client",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "=0.29.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"wasi\", target_env = \"p2\"))"
+    },
+    {
+      "name": "wasip2",
+      "requirement": "=1.0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"wasi\", target_env = \"p2\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

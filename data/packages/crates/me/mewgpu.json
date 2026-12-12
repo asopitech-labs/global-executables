@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mewgpu",
+  "first_version": {
+    "version": "3.7.1",
+    "published_at": "2026-07-25T12:53:09.633564Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.7.5",
+    "published_at": "2026-09-04T06:21:38.427735Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.7.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cgmath",
+      "requirement": "^0.18.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(target_family = \"wasm\"), docs))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_family = \"wasm\", docs))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^29",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

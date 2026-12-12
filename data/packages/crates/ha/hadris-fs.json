@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hadris-fs",
+  "first_version": {
+    "version": "3.0.0-rc.1",
+    "published_at": "2026-10-06T15:12:25.760645Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "3.0.0-rc.4",
+    "published_at": "2026-11-22T05:11:14.546894Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "3.0.0-rc.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-lock",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_has_atomic = \"ptr\")"
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hadris-io",
+      "requirement": "^3.0.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hadris-macros",
+      "requirement": "^3.0.0-rc.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hadris-macros",
+      "requirement": "^3.0.0-rc.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hadris-storage",
+      "requirement": "^3.0.0-rc.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_has_atomic = \"ptr\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

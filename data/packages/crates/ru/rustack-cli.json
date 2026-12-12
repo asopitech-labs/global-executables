@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rustack-cli",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2026-04-14T11:02:20.261243Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.2",
+    "published_at": "2026-11-20T20:09:53.512534Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-config",
+      "requirement": "^1.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aws-credential-types",
+      "requirement": "^1.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aws-sdk-dynamodb",
+      "requirement": "^1.124",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aws-sdk-lambda",
+      "requirement": "^1.143",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aws-sdk-s3",
+      "requirement": "^1.145",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aws-sdk-sfn",
+      "requirement": "^1.123",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aws-sdk-sqs",
+      "requirement": "^1.109",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aws-smithy-runtime-api",
+      "requirement": "^1.16",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ciborium",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustack-apigatewayv2-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-apigatewayv2-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-auth",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustack-cloudfront-core",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-cloudfront-dataplane",
+      "requirement": "^0.12.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-cloudfront-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-cloudfront-model",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-cloudwatch-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-cloudwatch-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-core",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustack-dynamodb-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-dynamodb-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-dynamodbstreams-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-dynamodbstreams-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-events-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-events-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-iam-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-iam-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-kinesis-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-kinesis-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-kms-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-kms-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-lambda-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-lambda-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-lambda-model",
+      "requirement": "^0.10.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustack-logs-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-logs-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-s3-core",
+      "requirement": "^0.12.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-s3-http",
+      "requirement": "^0.12.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-s3-model",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-secretsmanager-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-secretsmanager-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-ses-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-ses-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-sns-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-sns-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-sqs-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-sqs-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-sqs-model",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-ssm-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-ssm-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-stepfunctions-core",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-stepfunctions-http",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-stepfunctions-model",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-sts-core",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustack-sts-http",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.46",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-test",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "yaml-rust2",
+      "requirement": "~0.11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "~0.14.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

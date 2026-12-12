@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kevy-persist",
+  "first_version": {
+    "version": "1.0.4",
+    "published_at": "2026-06-03T07:51:31.221355Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "7.0.0",
+    "published_at": "2026-10-01T02:18:53.193870Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "7.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "kevy-replicate",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kevy-resp",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kevy-store",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kevy-sys",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "kevy-tmpdir",
+      "requirement": "^7.0.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

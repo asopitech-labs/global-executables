@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "baozi-export-usd",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-02T18:24:32.338640Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2026-12-10T11:33:57.387001Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "baozi-core",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "baozi-eval",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "baozi-export",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "baozi-export",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "baozi-export-gltf",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "baozi-format-usd",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "baozi-import",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "baozi-postprocess",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glam",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rawzip",
+      "requirement": "^0.5.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

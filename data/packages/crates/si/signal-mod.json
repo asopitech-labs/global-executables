@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "signal-mod",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2026-05-19T08:45:30.984144Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.2.1",
+    "published_at": "2026-11-12T08:29:49.982723Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.155",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(unix, not(loom)))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.155",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(unix, not(loom)))"
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "smol",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.47",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(windows, not(loom)))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

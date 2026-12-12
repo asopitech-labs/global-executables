@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rust_widgets",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-03-01T08:39:46.332164Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "4.5.0",
+    "published_at": "2026-12-06T23:47:44.452188Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "4.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cbc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cocoa",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "cpal",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dirs",
+      "requirement": "^7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ffmpeg-next",
+      "requirement": "^9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "font8x8",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "gtk",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"unix\", not(target_arch = \"wasm32\"), not(target_env = \"ohos\"), not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"android\", target_os = \"redox\"))))"
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jni",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jpeg-decoder",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"unix\", not(target_arch = \"wasm32\"), not(target_env = \"ohos\"), not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"android\", target_os = \"redox\"))))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "minimp3_fixed",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "miniz_oxide",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "notify",
+      "requirement": "^8.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "objc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-text",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))"
+    },
+    {
+      "name": "objc2-core-text",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-ui-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"macos\")))"
+    },
+    {
+      "name": "orbclient",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"redox\")"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "resvg",
+      "requirement": "^0.50.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rust-widgets-font",
+      "requirement": "^4.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rust-widgets-icons",
+      "requirement": "^4.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustybuzz",
+      "requirement": "^0.20.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "symphonia",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ttf-parser",
+      "requirement": "^0.25.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-bidi",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"unix\", not(target_arch = \"wasm32\"), not(target_env = \"ohos\"), not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"android\", target_os = \"redox\"))))"
+    },
+    {
+      "name": "wayland-cursor",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"unix\", not(target_arch = \"wasm32\"), not(target_env = \"ohos\"), not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"android\", target_os = \"redox\"))))"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"unix\", not(target_arch = \"wasm32\"), not(target_env = \"ohos\"), not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"android\", target_os = \"redox\"))))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"unix\", not(target_arch = \"wasm32\"), not(target_env = \"ohos\"), not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"tvos\", target_os = \"visionos\", target_os = \"watchos\", target_os = \"android\", target_os = \"redox\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

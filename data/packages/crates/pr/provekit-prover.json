@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "provekit-prover",
+  "first_version": {
+    "version": "0.1.1",
+    "published_at": "2026-04-09T22:36:04.109905Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.3",
+    "published_at": "2026-10-27T20:28:52.896394Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.93",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ark-ff",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ark-std",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "postcard",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "provekit-common",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "provekit-whir",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "provekit_acir",
+      "requirement": "=1.0.0-beta.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "provekit_bn254_blackbox_solver",
+      "requirement": "=1.0.0-beta.26",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "provekit_nargo",
+      "requirement": "=1.0.0-beta.26",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "provekit_noir_artifact_cli",
+      "requirement": "=1.0.0-beta.26",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "provekit_noirc_abi",
+      "requirement": "=1.0.0-beta.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

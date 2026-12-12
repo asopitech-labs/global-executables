@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "newton-prover-core",
+  "first_version": {
+    "version": "0.1.2",
+    "published_at": "2025-11-14T07:42:27.751863Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.38",
+    "published_at": "2026-03-20T16:14:57.878957Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.38",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "alloy",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"riscv32\"))"
+    },
+    {
+      "name": "alloy",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"riscv32\")"
+    },
+    {
+      "name": "alloy-json-abi",
+      "requirement": "^1.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "alloy-primitives",
+      "requirement": "^1.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "alloy-signer-local",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "alloy-sol-types",
+      "requirement": "^1.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ark-bn254",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ark-ec",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ark-ff",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.88",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bincode",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "byteorder",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cid",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "config",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "confy",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "const-hex",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deadpool-postgres",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "directories",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dotenvy",
+      "requirement": "^0.15.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "eigen-common",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "eigen-crypto-bls",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "eigen-crypto-bn254",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "eigen-utils",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "eigensdk",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "eyre",
+      "requirement": "^0.6.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hkdf",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hpke",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moka",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "newton-regorus",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "^1.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parity-scale-codec",
+      "requirement": "^3.6.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "risc0-ethereum-contracts",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "risc0-zkvm",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ruint",
+      "requirement": "^1.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-bls-bn254",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "scale-info",
+      "requirement": "^2.11.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.217",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_with",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp1-prover",
+      "requirement": "^5.2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sp1-sdk",
+      "requirement": "^5.2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strum_macros",
+      "requirement": "^0.27.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-postgres",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "x25519-dalek",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "x509-parser",
+      "requirement": "^0.17.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

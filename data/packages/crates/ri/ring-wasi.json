@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "ring-wasi",
+  "first_version": {
+    "version": "0.16.20",
+    "published_at": "2023-06-12T15:39:27.423085Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.16.25",
+    "published_at": "2023-06-12T17:07:38.410200Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.16.25",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cc",
+      "requirement": "^1.0.66",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"wasi\", target_os = \"wasix\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.84",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.84",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"linux\"))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.5.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"android\", target_os = \"linux\"))"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.5.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"illumos\", target_os = \"netbsd\", target_os = \"openbsd\", target_os = \"solaris\"))"
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.5.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"x86\", target_arch = \"x86_64\", all(any(target_arch = \"aarch64\", target_arch = \"arm\"), any(target_os = \"android\", target_os = \"fuchsia\", target_os = \"linux\"))))"
+    },
+    {
+      "name": "untrusted",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.18",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.37",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_vendor = \"unknown\", target_os = \"unknown\", target_env = \"\"))"
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

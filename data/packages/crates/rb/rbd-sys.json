@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rbd-sys",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-10-05T10:48:40.043265Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-10-05T16:03:33.503360Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bindgen",
+      "requirement": "^0.73.2",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(not(ceph_sys_bundled))"
+    },
+    {
+      "name": "ceph-bindings-gen",
+      "requirement": "^0.1.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(not(ceph_sys_bundled))"
+    },
+    {
+      "name": "regex-lite",
+      "requirement": "^0.1.9",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(not(ceph_sys_bundled))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

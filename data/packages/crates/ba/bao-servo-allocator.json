@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bao-servo-allocator",
+  "first_version": {
+    "version": "0.5.0",
+    "published_at": "2026-08-17T22:14:22.272864Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.5",
+    "published_at": "2026-10-28T16:04:02.996236Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "backtrace",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(windows, target_env = \"ohos\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"ohos\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tikv-jemalloc-sys",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(windows, target_env = \"ohos\")))"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(windows, target_env = \"ohos\")))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

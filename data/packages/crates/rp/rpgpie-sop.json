@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rpgpie-sop",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-02-26T13:07:51.927465Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.13.0",
+    "published_at": "2026-12-07T17:11:38.852601Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.13.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pgp",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(windows), any(target_arch = \"x86_64\", target_arch = \"x86\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "pgp",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(not(windows), any(target_arch = \"x86_64\", target_arch = \"x86\", target_arch = \"aarch64\"))))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rpgpie",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sop",
+      "requirement": "^0.8.2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

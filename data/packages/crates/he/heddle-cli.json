@@ -1,0 +1,498 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "heddle-cli",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-05-13T15:34:46.018924Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.23.0",
+    "published_at": "2026-09-09T21:00:59.046556Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.23.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "biscuit-auth",
+      "requirement": "^6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-agent-relay",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-api",
+      "requirement": "=0.30.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-ci-config",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "heddle-ci-engine",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "heddle-cli-args",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-cli-contract",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-cli-render",
+      "requirement": "^0.23.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "heddle-cli-render",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-config",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-crypto",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-env-store",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-format",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-git-projection",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-hosted-client",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-ingest",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-merge",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-mount",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "heddle-mount",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "heddle-mount",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "heddle-objects",
+      "requirement": "^0.23.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "heddle-objects",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-oplog",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-perf-contract",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-refs",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-repo",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-semantic",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "heddle-verbs",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddle-wire",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heddleco-iroh",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ignore",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iroh-relay",
+      "requirement": "=1.0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "notify",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ntest",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-otlp",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost-reflect",
+      "requirement": "^0.16",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "prost-types",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serial_test",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sley",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sley-core",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sley-refs",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sley-worktree",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.29",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "soccer-rs",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-04-23T23:47:09.257162Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-11-24T16:39:15.891735Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "csv",
+      "requirement": "^1.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.17.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.21.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(windows, target_env = \"gnu\"))"
+    },
+    {
+      "name": "ort",
+      "requirement": "=2.0.0-rc.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(windows, target_env = \"gnu\")))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.149",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "soccer-cache",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "^0.22.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

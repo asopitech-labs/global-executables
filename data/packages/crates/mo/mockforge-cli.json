@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "mockforge-cli",
+  "first_version": {
+    "version": "0.1.2",
+    "published_at": "2025-10-21T20:12:06.351872Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.254",
+    "published_at": "2026-12-10T00:23:37.798859Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.254",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "assert_cmd",
+      "requirement": "^2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_complete",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "colored",
+      "requirement": "^2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "console",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cpal",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dialoguer",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hound",
+      "requirement": "^3.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lapin",
+      "requirement": "^2.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-ai-core",
+      "requirement": "^0.3.254",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-amqp",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-analytics",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-bench",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-chaos",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-contracts",
+      "requirement": "^0.3.254",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-core",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-data",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-federation",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-foundation",
+      "requirement": "^0.3.254",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-ftp",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-graphql",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-grpc",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-http",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-import",
+      "requirement": "^0.3.254",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-kafka",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-mqtt",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-observability",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-openapi",
+      "requirement": "^0.3.254",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-pipelines",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-plugin-core",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-plugin-loader",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-proxy",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-recorder",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-scenarios",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-smtp",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-tcp",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-tracing",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-tui",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-tunnel",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-ui",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-vbr",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mockforge-workspace",
+      "requirement": "^0.3.254",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mockforge-ws",
+      "requirement": "^0.3.239",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "openapiv3",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "predicates",
+      "requirement": "^3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rdkafka",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rumqttc",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "schemars",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urlencoding",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vosk",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.0.4",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

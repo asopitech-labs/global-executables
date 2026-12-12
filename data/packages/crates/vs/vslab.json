@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "vslab",
+  "first_version": {
+    "version": "2.0.0-beta.2",
+    "published_at": "2025-09-22T07:31:05.135502Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.0.0",
+    "published_at": "2025-09-22T08:29:47.555606Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.100",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.50",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.77",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reinhardt-query-sqlx",
+  "first_version": {
+    "version": "0.4.0-alpha.20",
+    "published_at": "2026-10-07T00:46:11.805598Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0-alpha.23",
+    "published_at": "2026-12-06T03:10:57.229047Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0-alpha.23",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "reinhardt-query",
+      "requirement": "^0.4.0-alpha.23",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.26.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "testcontainers",
+      "requirement": "^0.27.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "testcontainers-modules",
+      "requirement": "^0.15.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.51.0",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

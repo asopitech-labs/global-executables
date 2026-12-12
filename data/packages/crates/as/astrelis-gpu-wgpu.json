@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "astrelis-gpu-wgpu",
+  "first_version": {
+    "version": "0.3.0-rc.1",
+    "published_at": "2026-07-20T12:59:57.810400Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0-rc.1",
+    "published_at": "2026-07-20T12:59:57.810400Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0-rc.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "astrelis-gpu",
+      "requirement": "=0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "astrelis-platform",
+      "requirement": "=0.3.0-rc.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "astrelis-profiling",
+      "requirement": "=0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "=29.0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "=29.0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wgpu-profiler",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

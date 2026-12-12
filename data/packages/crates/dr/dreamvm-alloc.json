@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "dreamvm-alloc",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-09T06:40:26.781339Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-09T06:40:26.781339Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "allocator-api2",
+      "requirement": "^0.2.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.9.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tikv-jemalloc-sys",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, target_pointer_width = \"64\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

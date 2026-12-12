@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "imxrt-rt",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-12-02T17:26:28.996370Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.9",
+    "published_at": "2026-11-27T11:55:02.412441Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cortex-m-rt",
+      "requirement": "^0.7.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"arm\", target_os = \"none\"))"
+    },
+    {
+      "name": "cortex-m-rtic",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"arm\", target_os = \"none\"))"
+    },
+    {
+      "name": "goblin",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"arm\", target_os = \"none\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

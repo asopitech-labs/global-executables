@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "obel",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2024-12-24T06:51:49.164739Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.9",
+    "published_at": "2025-02-01T04:24:14.511399Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "obel_api",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "obel_dylib",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

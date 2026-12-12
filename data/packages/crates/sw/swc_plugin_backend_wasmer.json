@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "swc_plugin_backend_wasmer",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-08-01T06:57:04.451721Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "19.0.0",
+    "published_at": "2026-11-20T06:43:15.788572Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "19.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.98",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "enumset",
+      "requirement": "^1.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "swc_common",
+      "requirement": "^28.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "swc_plugin_runner",
+      "requirement": "^36.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasmer",
+      "requirement": "^6.1.0-rc.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmer-compiler-cranelift",
+      "requirement": "^6.1.0-rc.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasmer-wasix",
+      "requirement": "^0.601.0-rc.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

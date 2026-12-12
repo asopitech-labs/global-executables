@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "photon-messenger",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2025-11-07T17:16:36.283151Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.39",
+    "published_at": "2025-12-20T05:17:19.302378Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.39",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11.0-rc.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "android_logger",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"redox\", target_os = \"android\")))"
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bincode",
+      "requirement": "^2.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitvec",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.11.0-rc.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.42",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "classic-mceliece-rust",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cosmic-text",
+      "requirement": "^0.14.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "curve25519-dalek",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "falcon-rust",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frodo-kem-rs",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "i256",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "icc-profile",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "if-watch",
+      "requirement": "^3.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"redox\", target_os = \"android\")))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "img-parts",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jni",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "k256",
+      "requirement": "^0.14.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.178",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ndk",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "ndk-sys",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.14.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "p384",
+      "requirement": "^0.14.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pqc_dilithium",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pqcrypto-hqc",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pqcrypto-ntru",
+      "requirement": "^0.5.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pqcrypto-traits",
+      "requirement": "^0.3.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_chacha",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.9.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_pcg",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rav1d",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rav1e",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "resize",
+      "requirement": "^0.8.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rgb",
+      "requirement": "^0.8.52",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha3",
+      "requirement": "^0.11.0-rc.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"redox\", target_os = \"android\")))"
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"redox\")"
+    },
+    {
+      "name": "spirix",
+      "requirement": "^0.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thread-priority",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"redox\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vsf",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.58",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"redox\", target_os = \"android\")))"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"redox\")"
+    },
+    {
+      "name": "x11",
+      "requirement": "^2.21.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "x25519-dalek",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

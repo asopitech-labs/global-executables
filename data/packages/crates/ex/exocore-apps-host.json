@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "exocore-apps-host",
+  "first_version": {
+    "version": "0.1.4",
+    "published_at": "2021-04-12T01:21:13.731712Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.26",
+    "published_at": "2024-09-06T14:38:49.753051Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.26",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.86",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "exocore-core",
+      "requirement": "^0.1.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "exocore-core",
+      "requirement": "^0.1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "exocore-protos",
+      "requirement": "^0.1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "exocore-store",
+      "requirement": "^0.1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0.63",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^4.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any( all(target_arch = \"x86_64\", any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\")), all(target_arch = \"aarch64\", any(target_os = \"linux\", target_os = \"macos\")) ))"
+    },
+    {
+      "name": "wasmtime-wasi",
+      "requirement": "^4.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any( all(target_arch = \"x86_64\", any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\")), all(target_arch = \"aarch64\", any(target_os = \"linux\", target_os = \"macos\")) ))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "qemu-test",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-13T14:53:14.067151Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-06T18:25:12.239293Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cortex-m",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"none\", target_arch = \"arm\"))"
+    },
+    {
+      "name": "cortex-m-rt",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"none\", target_arch = \"arm\"))"
+    },
+    {
+      "name": "embedded-test",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"none\", not(target_arch = \"xtensa\")))"
+    },
+    {
+      "name": "embedded-test",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"none\", target_arch = \"xtensa\"))"
+    },
+    {
+      "name": "libtest-mimic",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "qemu-test-macros",
+      "requirement": "=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xtensa-lx-rt",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"none\", target_arch = \"xtensa\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

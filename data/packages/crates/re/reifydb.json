@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reifydb",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-11-17T09:39:27.421682Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.6",
+    "published_at": "2026-12-10T17:52:30.682730Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.6",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "arrow-arith",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-array",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-buffer",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-data",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-ord",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-row",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-schema",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-select",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-string",
+      "requirement": "=59.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datafusion-common",
+      "requirement": "=55.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datafusion-expr",
+      "requirement": "=55.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datafusion-expr-common",
+      "requirement": "=55.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datafusion-optimizer",
+      "requirement": "=55.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datafusion-physical-expr",
+      "requirement": "=55.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datafusion-physical-expr-common",
+      "requirement": "=55.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "=0.2.191",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num_cpus",
+      "requirement": "=1.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "=0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "=1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-allocator",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-auth",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-build",
+      "requirement": "^0.10.6",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "reifydb-catalog",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-codec",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-core",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-derive",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-engine",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-export",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-extension",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-flow",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-flow-async",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-macro",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-policy",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-profiler",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-remote-proxy",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-routine",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-routine-abi",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-rql",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-rql-frontend",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-runtime",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sdk",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sqlite",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-store",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-store-column",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-store-commit",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-store-multi",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-store-operator",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-store-single",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sub-api",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sub-console",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-core",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sub-flow",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-lifecycle",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sub-metrics",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sub-server",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-server-admin",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-server-grpc",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-server-http",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-server-otel",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-server-ws",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-store",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sub-subscription-ephemeral",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-sub-task",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-sub-tracing",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-subscription",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-test-harness",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-testing",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-testing-chaos",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-testing-flow",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-testing-sdk",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reifydb-transaction",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-value",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-wal",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reifydb-workspace-hack",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"wasm32\", fuzzing)))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.53.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "=0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "=0.34.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "=0.3.23",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

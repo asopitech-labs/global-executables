@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pinocchio",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2024-07-28T09:04:57.915537Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.0",
+    "published_at": "2026-10-28T14:32:56.163524Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "solana-account-view",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-address",
+      "requirement": "^2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-address",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-define-syscall",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"solana\", target_arch = \"bpf\"))"
+    },
+    {
+      "name": "solana-instruction-view",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "solana-program-error",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

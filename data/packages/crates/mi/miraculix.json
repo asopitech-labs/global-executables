@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "miraculix",
+  "first_version": {
+    "version": "0.1.5-alpha",
+    "published_at": "2026-08-20T22:09:13.674887Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.4",
+    "published_at": "2026-12-09T00:24:24.341649Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.8.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_vendor = \"apple\", all(target_os = \"freebsd\", not(any(target_arch = \"x86\", target_arch = \"x86_64\")))))"
+    },
+    {
+      "name": "raw-cpuid",
+      "requirement": "^11.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"x86\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": ">=0.59, <=0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

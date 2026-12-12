@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "yozuk-helper-platform",
+  "first_version": {
+    "version": "0.17.2",
+    "published_at": "2022-05-28T11:41:48.955914Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.20.2",
+    "published_at": "2022-07-14T08:54:12.658027Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.20.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "sys-locale",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time-tz",
+      "requirement": "^1.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time-tz",
+      "requirement": "^1.0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.80",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "embassy-supervisor",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-06-29T21:01:56.351898Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.15.0",
+    "published_at": "2026-11-25T16:19:32.554102Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.15.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "defmt",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-executor",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "embassy-executor",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embassy-supervisor-macros",
+      "requirement": "=0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-supervisor-observe",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-sync",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.33",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pin-project-lite",
+      "requirement": "^0.2.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.15.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

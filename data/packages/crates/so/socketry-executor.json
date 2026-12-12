@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "socketry-executor",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-09-30T00:29:08.043272Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-10-06T00:34:28.524805Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-io",
+      "requirement": "^2.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-task",
+      "requirement": "^4.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blocking",
+      "requirement": "^1.6.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossbeam-deque",
+      "requirement": "^0.8.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "event-listener",
+      "requirement": "^5.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "io-uring",
+      "requirement": "^0.7.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.189",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pin-project-lite",
+      "requirement": "^0.2.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "polling",
+      "requirement": "^3.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "faier",
+  "first_version": {
+    "version": "0.25.0",
+    "published_at": "2026-10-07T23:46:23.617265Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.25.2",
+    "published_at": "2026-10-08T02:31:56.723612Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.25.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aligned-vec",
+      "requirement": "^0.6.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "amd",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "approx",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "assert_approx_eq",
+      "requirement": "^1.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "blis-src",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(blis)"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "curl",
+      "requirement": "^0.4.49",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "diol",
+      "requirement": "^0.13.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dyn-stack",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "equator",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faier-traits",
+      "requirement": "^0.24.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "gemm",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "generativity",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "intel-mkl-src",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(mkl)"
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lapack-src",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(blis)"
+    },
+    {
+      "name": "lapack-src",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(mkl)"
+    },
+    {
+      "name": "lapack-src",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(openblas)"
+    },
+    {
+      "name": "lapack-sys",
+      "requirement": "^0.15.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(openblas, mkl, blis))"
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.29",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "matrix-market-rs",
+      "requirement": "^0.1.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nalgebra",
+      "requirement": "^0.33",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nano-gemm",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "netlib-src",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(blis)"
+    },
+    {
+      "name": "npyz",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "num-complex",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openblas-src",
+      "requirement": "^0.10.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(openblas)"
+    },
+    {
+      "name": "openmp-sys",
+      "requirement": "^1.3.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(openblas, mkl, blis))"
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9.114",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "private-gemm-x86",
+      "requirement": "^0.1.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "pulp",
+      "requirement": "^0.22.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.9.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand_distr",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reborrow",
+      "requirement": "^0.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.145",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_test",
+      "requirement": "^1.0.177",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "simba",
+      "requirement": "^0.9.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "spindle",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "suitesparse_sys",
+      "requirement": "^0.1.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(suitesparse)"
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.44",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.9.8",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "raven-riscv-engine",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-07-22T21:11:12.716812Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.1",
+    "published_at": "2026-07-22T21:16:53.558627Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "dynasm",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dynasmrt",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "minifb",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_os = \"linux\", target_env = \"musl\")))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

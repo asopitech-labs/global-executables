@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rlx-models",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-05-29T07:58:53.378318Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.11",
+    "published_at": "2026-07-06T06:10:29.957793Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.11",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "candle-core",
+      "requirement": "^0.10.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "candle-nn",
+      "requirement": "^0.10.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "candle-transformers",
+      "requirement": "^0.10.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hf-hub",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hound",
+      "requirement": "^3.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "llama-cpp-2",
+      "requirement": "^0.1.146",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.16",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-aec",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-bert",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-bioclip2",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-bonsai",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-cli",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-clinicalbert",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-cohere",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-cpu",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-diamond",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-diarize",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-dinov2",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-embed",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-florence2",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-flow",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-flux2",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-gemma",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-gguf",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-granite",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-ir",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-kittentts",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-kyutai-tts",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-lfm",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-lfm-vl",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-llada2",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-llama-base",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-llama32",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-locateanything",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-metal",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-mimi",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-minicpm5",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-mistral",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-mlx",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-models-core",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-moshi",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-nemotron-omni",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-neutts",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-nomic",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-ocr",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-omnicoder",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-opt",
+      "requirement": "=0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-opt",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-orpheus",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-phi",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-qwen25-vl",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-qwen25-vl",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-qwen3",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-qwen3-asr",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-qwen3-tts",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-qwen3-vl",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-qwen35",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-runtime",
+      "requirement": "=0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rlx-sam",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-sam-ir",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-sam2",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-sam3",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-ssm",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-tinyllama",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-tsac",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-vad",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-vad",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-vision",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-vjepa2",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-vlm-base",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-voxtral",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-voxtral-tts",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-wav2vec2-asr",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-wav2vec2-bert",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rlx-whisper",
+      "requirement": "^0.2.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlx-whisper",
+      "requirement": "^0.2.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

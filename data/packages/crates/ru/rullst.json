@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rullst",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-05-25T04:39:48.253414Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "13.0.0",
+    "published_at": "2026-12-04T09:00:06.604641Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "13.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "actix-web",
+      "requirement": "^4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.89",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.32",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.41",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-otlp",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.33.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rullst-ai",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-auth",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-capital",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-connect",
+      "requirement": "=13.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rullst-connect",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rullst-core",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rullst-iot",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rullst-macros",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rullst-mail",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-messaging",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-nexus",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-orm",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-privacy",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-security",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rullst-studio",
+      "requirement": "=13.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.150",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower-layer",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower-service",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tower-sessions",
+      "requirement": "^0.15",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing-core",
+      "requirement": "^0.1.36",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.34.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "urlencoding",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.26.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "validator",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

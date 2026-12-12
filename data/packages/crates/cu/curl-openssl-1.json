@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "curl-openssl-1",
+  "first_version": {
+    "version": "0.4.49",
+    "published_at": "2026-01-23T10:05:56.015773Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.49",
+    "published_at": "2026-01-23T10:05:56.015773Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.49",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.31",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "curl-sys-openssl-1",
+      "requirement": "^0.4.84",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.42",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mio",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mio-extras",
+      "requirement": "^2.0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "openssl-probe",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix))"
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9.64",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix))"
+    },
+    {
+      "name": "schannel",
+      "requirement": "^0.1.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"msvc\")"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.59",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"msvc\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

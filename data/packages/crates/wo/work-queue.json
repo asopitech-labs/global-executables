@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "work-queue",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2021-03-04T11:23:22.745660Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.4",
+    "published_at": "2023-07-25T16:34:11.107714Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "array-init",
+      "requirement": "^2.1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "cobb",
+      "requirement": "^0.0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "concurrent-queue",
+      "requirement": "^2.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(loom))"
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "libkrun",
+  "first_version": {
+    "version": "1.18.0",
+    "published_at": "2026-04-28T07:59:33.376316Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.19.8",
+    "published_at": "2026-11-06T12:23:47.693247Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.19.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "crossbeam-channel",
+      "requirement": ">=0.5.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "krun-aws-nitro",
+      "requirement": "=0.1.0-1.19.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "krun-devices",
+      "requirement": "=0.1.0-1.19.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "krun-display",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "krun-hvf",
+      "requirement": "=0.1.0-1.19.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "krun-init-blob",
+      "requirement": "=0.1.0-1.19.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "krun-input",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "krun-polly",
+      "requirement": "=0.1.0-1.19.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "krun-utils",
+      "requirement": "=0.1.0-1.19.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "krun-vmm",
+      "requirement": "=0.1.0-1.19.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kvm-bindings",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "kvm-ioctls",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": ">=0.2.39",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nitro-enclaves",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vm-memory",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

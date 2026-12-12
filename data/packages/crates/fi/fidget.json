@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "fidget",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2022-11-03T12:11:55.440260Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.1",
+    "published_at": "2026-09-27T13:43:49.105430Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.5.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "document-features",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fidget-bytecode",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fidget-core",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fidget-gui",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fidget-jit",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "fidget-mesh",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fidget-raster",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fidget-rhai",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fidget-shapes",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fidget-solver",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fidget-wgpu",
+      "requirement": "=0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nalgebra",
+      "requirement": "^0.35",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "workspace-hack",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

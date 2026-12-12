@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "monedero-signer-sender",
+  "first_version": {
+    "version": "0.1.1-rc.1",
+    "published_at": "2025-02-18T18:03:56.278116Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.2",
+    "published_at": "2025-03-28T16:40:43.312966Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-pubkey",
+      "requirement": ">=2.1, <2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-sdk",
+      "requirement": ">=2.1, <2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "solana-sdk",
+      "requirement": ">=2.1, <2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "solana-signature",
+      "requirement": ">=2.1, <2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasm_client_solana",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm_client_solana",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

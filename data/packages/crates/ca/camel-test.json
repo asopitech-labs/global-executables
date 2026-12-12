@@ -1,0 +1,628 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "camel-test",
+  "first_version": {
+    "version": "0.3.0",
+    "published_at": "2026-03-08T00:41:15.716413Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.72.0",
+    "published_at": "2026-12-04T09:21:54.164423Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.72.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bollard",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-api",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-auth",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-bean",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-bridge",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-builder",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-api",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-container",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-component-container",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-controlbus",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-cron",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-component-cxf",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-direct",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-file",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-grpc",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-http",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-jms",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-kafka",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-llm",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-log",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-mcp",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-component-mock",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-mqtt",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-opensearch",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-component-opensearch",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-redis",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-seda",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-sql",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-component-sql",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-surrealdb",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-timer",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-component-validator",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-component-validator",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-wasm",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-component-ws",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-config",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-config",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-core",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-dsl",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-endpoint",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-function",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-language-api",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-language-js",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-language-jsonpath",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-language-rhai",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-language-xpath",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-master",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-master",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-matchers",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-otel",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-platform-kubernetes",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-processor",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "camel-prometheus",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-redis-repo",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-template",
+      "requirement": "=0.72.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "camel-xj",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "camel-xslt",
+      "requirement": "=0.72.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ctor",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "jsonwebtoken",
+      "requirement": "^11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "k8s-openapi",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kube",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "noyalib",
+      "requirement": "=0.0.54",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.33",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.33",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "p12-keystore",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quick-xml",
+      "requirement": "^0.42",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "surrealdb",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "testcontainers",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "testcontainers-modules",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.30",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wiremock",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

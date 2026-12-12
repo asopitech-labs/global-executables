@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cargo-wasi",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2019-10-10T16:23:18.672128Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.28",
+    "published_at": "2023-06-12T20:17:14.179766Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.28",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cargo-wasi-exe-x86_64-apple-darwin",
+      "requirement": "=0.1.28",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"macos\"))"
+    },
+    {
+      "name": "cargo-wasi-exe-x86_64-pc-windows-msvc",
+      "requirement": "=0.1.28",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"windows\"))"
+    },
+    {
+      "name": "cargo-wasi-exe-x86_64-unknown-linux-musl",
+      "requirement": "=0.1.28",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"linux\"))"
+    },
+    {
+      "name": "cargo-wasi-src",
+      "requirement": "=0.1.28",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(all(target_arch = \"x86_64\", target_os = \"macos\"), all(target_arch = \"x86_64\", target_os = \"windows\"), all(target_arch = \"x86_64\", target_os = \"linux\"))))"
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

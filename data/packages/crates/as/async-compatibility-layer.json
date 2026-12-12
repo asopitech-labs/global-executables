@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "async-compatibility-layer",
+  "first_version": {
+    "version": "1.1.0",
+    "published_at": "2024-04-02T15:54:51.829861Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.2.1",
+    "published_at": "2024-07-10T17:35:29.349812Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-lock",
+      "requirement": "^3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-std",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(async_channel_impl = \"tokio\", async_channel_impl = \"flume\")))"
+    },
+    {
+      "name": "async-std",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(async_executor_impl = \"tokio\"))"
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.79",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "color-eyre",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "console-subscriber",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(async_executor_impl = \"tokio\")"
+    },
+    {
+      "name": "flume",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(async_channel_impl = \"flume\"))"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-aws",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-jaeger",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(async_channel_impl = \"tokio\")"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(async_executor_impl = \"tokio\")"
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(async_channel_impl = \"tokio\")"
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(async_executor_impl = \"tokio\")"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-error",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.17",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

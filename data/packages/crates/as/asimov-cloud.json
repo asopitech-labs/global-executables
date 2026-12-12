@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "asimov-cloud",
+  "first_version": {
+    "version": "25.0.2",
+    "published_at": "2026-01-04T12:33:04.684390Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "25.9.1",
+    "published_at": "2026-11-16T09:42:06.260105Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "25.9.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "asimov-core",
+      "requirement": "^25.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "asimov-credit",
+      "requirement": "^25.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "asimov-http",
+      "requirement": "^25.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "asimov-id",
+      "requirement": "^25.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "asimov-kb",
+      "requirement": "^25.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "asimov-nexus",
+      "requirement": "^25.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "derive_more",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "tokio_with_wasm",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

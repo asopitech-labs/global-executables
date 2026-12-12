@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "wasix-runtime",
+  "first_version": {
+    "version": "0.800.0-alpha.1",
+    "published_at": "2026-12-11T09:01:45.817843Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.800.0-alpha.1",
+    "published_at": "2026-12-11T09:01:45.817843Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.800.0-alpha.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.68",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.31",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.77",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shared-buffer",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasix-dylink",
+      "requirement": "=0.800.0-alpha.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasix-exec",
+      "requirement": "=0.800.0-alpha.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasix-load",
+      "requirement": "=0.800.0-alpha.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasix-v1-adapter",
+      "requirement": "=0.800.0-alpha.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.120",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.70",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.70",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasmer-config",
+      "requirement": "=0.800.0-alpha.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmer-engine",
+      "requirement": "=8.0.0-alpha.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"windows\")))"
+    },
+    {
+      "name": "wasmer-engine",
+      "requirement": "=8.0.0-alpha.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "wasmer-engine",
+      "requirement": "=8.0.0-alpha.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmer-module-cache",
+      "requirement": "=8.0.0-alpha.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmer-package",
+      "requirement": "=0.800.0-alpha.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmer-types",
+      "requirement": "=8.0.0-alpha.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wasmer-types",
+      "requirement": "=8.0.0-alpha.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.264.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wat",
+      "requirement": "^1.263.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "webc",
+      "requirement": "=12.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-abi",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-checkpoint",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-host",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-kernel",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-pages",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-policy",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-record",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-stdio-web",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wlk-syscalls",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-trace",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vfs",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vfs-host",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vfs-mem",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vfs-overlay",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vfs-package",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vfs-web",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wlk-vnet",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vnet-host",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wlk-vnet-switch",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wlk-vnet-web",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wlk-wait",
+      "requirement": "^0.0.2",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

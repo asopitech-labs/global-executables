@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "stylist-macros",
+  "first_version": {
+    "version": "0.9.0",
+    "published_at": "2021-09-15T12:25:22.404544Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.15.1",
+    "published_at": "2026-03-18T09:30:26.919591Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.15.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "env_logger",
+      "requirement": "^0.10.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "litrs",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nom",
+      "requirement": "^7.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proc-macro-error",
+      "requirement": "^1.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1.0.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quote",
+      "requirement": "^1.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stylist-core",
+      "requirement": "^0.15.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "stylist-core",
+      "requirement": "^0.15.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "syn",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

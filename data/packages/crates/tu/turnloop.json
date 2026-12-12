@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "turnloop",
+  "first_version": {
+    "version": "0.1.0-alpha.1",
+    "published_at": "2026-09-14T20:02:32.628340Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0-beta.2",
+    "published_at": "2026-11-08T20:22:30.130908Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0-beta.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures-io",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.85",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.175",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "loom",
+      "requirement": "=0.7.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "wasip2",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"wasi\", target_env = \"p2\"))"
+    },
+    {
+      "name": "wasip3",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"wasi\", target_env = \"p3\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.108",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

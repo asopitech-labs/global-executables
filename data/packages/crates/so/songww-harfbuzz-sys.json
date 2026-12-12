@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "songww-harfbuzz-sys",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-06-25T12:54:31.924468Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2022-06-28T07:46:05.545974Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bindgen",
+      "requirement": "^0.60",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "cc",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "core-graphics",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "core-text",
+      "requirement": "^19",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "foreign-types",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "freetype-sys",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", all(unix, not(target_vendor = \"apple\"))))"
+    },
+    {
+      "name": "pkg-config",
+      "requirement": "^0.3",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "which",
+      "requirement": "^4.2",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

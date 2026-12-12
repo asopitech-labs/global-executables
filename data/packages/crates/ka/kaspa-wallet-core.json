@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kaspa-wallet-core",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2023-03-23T15:54:32.141412Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.1.0",
+    "published_at": "2026-10-04T20:04:04.114062Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.8.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ahash",
+      "requirement": "^0.8.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.5.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-lock",
+      "requirement": "^3.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.88",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "borsh",
+      "requirement": "^1.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfb-mode",
+      "requirement": "^0.8.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cfg-if",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.10.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "convert_case",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crypto_box",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dashmap",
+      "requirement": "^6.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "downcast",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "evpkdf",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faster-hex",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fixedstr",
+      "requirement": "^0.5.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex-literal",
+      "requirement": "^0.4.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "home",
+      "requirement": "^0.5.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "indexed_db_futures",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "itertools",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "=0.3.77",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-addresses",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-bip32",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-build-info",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kaspa-consensus-client",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-consensus-core",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-consensus-wasm",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-core",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-hashes",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-metrics-core",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-notify",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-rpc-core",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-txscript",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-txscript-errors",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-utils",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-wallet-keys",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-wallet-macros",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-wallet-pskt",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-wasm-core",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-wrpc-client",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kaspa-wrpc-wasm",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "md-5",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pad",
+      "requirement": "^0.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pbkdf2",
+      "requirement": "^0.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ripemd",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "secp256k1",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "separator",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.190",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-wasm-bindgen",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.107",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_repr",
+      "requirement": "^0.1.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "slugify-rs",
+      "requirement": "^0.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sorted-insert",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.42.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.100",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "=0.4.50",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "web-sys",
+      "requirement": "=0.3.77",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "workflow-core",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "workflow-log",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "workflow-node",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "workflow-rpc",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "workflow-store",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "workflow-wasm",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xxhash-rust",
+      "requirement": "^0.8.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.6.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

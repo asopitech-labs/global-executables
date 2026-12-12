@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "near-sdk",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2020-03-20T00:53:17.086691Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "5.32.1",
+    "published_at": "2026-12-09T23:15:29.354707Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "5.32.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arbitrary",
+      "requirement": "^1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arbitrary",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "borsh",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bs58",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "derive_arbitrary",
+      "requirement": "^1.2.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex-literal",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "insta",
+      "requirement": "^1.39.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "near-abi",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "near-abi",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "near-account-id",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-crypto",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "near-digest",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "near-gas",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-global-contracts",
+      "requirement": "~0.3.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-parameters",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "near-primitives",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "near-primitives-core",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "near-rng",
+      "requirement": "^0.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "near-sdk-core",
+      "requirement": "~4.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-sdk-env",
+      "requirement": "~0.1.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-sdk-macros",
+      "requirement": "~5.32.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-sys",
+      "requirement": "~0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-token",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "near-vm-runner",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "near-workspaces",
+      "requirement": "^0.24.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.40",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "once_cell",
+      "requirement": "^1.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "quickcheck",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand_chacha",
+      "requirement": "^0.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand_xorshift",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustversion",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^0.8.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_with",
+      "requirement": "^3.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strum",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "strum_macros",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.243",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wee_alloc",
+      "requirement": "^0.4.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

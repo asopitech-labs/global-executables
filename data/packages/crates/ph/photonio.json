@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "photonio",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2022-06-10T12:10:58.694560Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.5",
+    "published_at": "2022-11-08T03:24:15.903132Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.0.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "env_logger",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.25",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.17",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "photonio-macros",
+      "requirement": "^0.0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "photonio-tokio",
+      "requirement": "^0.0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"linux\"))"
+    },
+    {
+      "name": "photonio-tokio",
+      "requirement": "^0.0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "photonio-uring",
+      "requirement": "^0.0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-12T10:48:40.843692Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}
