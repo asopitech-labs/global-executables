@@ -70,6 +70,27 @@ def test_daily_ci_owns_the_bounded_npm_critical_population():
     assert "ALLOW_CI_OWNED_NPM=1" in npm_job
 
 
+def test_daily_package_universe_run_is_bounded_resumable_and_single_writer():
+    universe = workflow("package-universe.yml")
+    triggers = trigger_block(universe)
+
+    assert 'cron: "23 5 * * *"' in triggers
+    assert 'default: "100"' in triggers
+    assert "group: package-universe-metadata" in universe
+    assert "cancel-in-progress: false" in universe
+    assert "tools/package_metadata_crawl.py catalog" in universe
+    assert "for source in pypi npm rubygems crates" in universe
+    assert "--reconcile-queue --refresh-complete --prune" in universe
+    assert "data/production/package-universe-state/${source}.json" in universe
+    assert "reports/package-universe/${source}.json" in universe
+    assert "tools/validate_dictionary.py" in universe
+    assert "push origin HEAD:dictionary" in universe
+    assert "push origin HEAD:artifact-data" in universe
+    assert universe.index("push origin HEAD:dictionary") < universe.index(
+        "Publish checkpoints after dictionary success"
+    )
+
+
 def test_broad_npm_crawl_keeps_a_separate_source_and_dictionary_input():
     broad = workflow("npm-registry.yml")
     worker = (ROOT / "tools/npm_distributed_worker.sh").read_text()

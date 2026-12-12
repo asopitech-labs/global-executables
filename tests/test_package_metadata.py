@@ -6,10 +6,13 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from global_executables.package_metadata import (
     CRATES_DUMP,
+    collect_http_package,
     crates_api_package,
     crates_dump_records,
     npm_package,
     package_record_path,
+    provider_package_catalog,
+    prune_package_records,
     publish_package_records,
     pypi_package,
     queue_digest,
@@ -159,6 +162,24 @@ def test_dictionary_foreign_key_handles_scoped_names_and_remote_reader_shape(tmp
         package_record_path("../private", "demo")
 
 
+def test_pypi_collection_preserves_the_provider_foreign_key():
+    def equivalent(_url):
+        return {"info": {"name": "Some_Project", "version": "1.0"}, "releases": {
+            "1.0": [{"upload_time_iso_8601": "2020-01-01T00:00:00Z"}],
+        }}
+
+    record, requests = collect_http_package(
+        "pypi", "some-project", equivalent, OBSERVED
+    )
+    assert requests == 1
+    assert record["package"] == "some-project"
+
+    with pytest.raises(ValueError, match="does not match provider"):
+        collect_http_package(
+            "pypi", "different", equivalent, OBSERVED
+        )
+
+
 def test_queue_checkpoints_success_and_retries_only_failure(tmp_path):
     calls = []
 
@@ -171,18 +192,127 @@ def test_queue_checkpoints_success_and_retries_only_failure(tmp_path):
                 "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}}}
 
     state = tmp_path / "state.json"
-    first = run_http_queue("npm", ["good", "broken"], state, tmp_path, fetch, OBSERVED, 2)
+    first_clock = iter([10.0, 11.25])
+    first = run_http_queue(
+        "npm", ["good", "broken"], state, tmp_path, fetch, OBSERVED, 2,
+        clock=lambda: next(first_clock),
+    )
     assert first == {
         "ecosystem": "npm", "queue_digest": queue_digest("npm", ["good", "broken"]),
-        "catalog_packages": 2, "processed": 2, "succeeded": 1, "requests": 2,
+        "catalog_packages": 2, "processed": 2, "succeeded": 1, "run_failures": 1,
+        "requests": 2, "dated_records": 1, "dependency_edges": 0,
+        "final_429_failures": 0, "timeout_failures": 1, "elapsed_seconds": 1.25,
+        "cycle": 1, "attempted": 2, "cycle_complete": True,
         "completed": 1, "pending": 1, "failures": 1, "complete": False,
     }
     assert Dataset(tmp_path).get_package("npm", "good") is not None
     calls.clear()
-    second = run_http_queue("npm", ["broken", "good"], state, tmp_path, fetch, OBSERVED, 2)
+    second_clock = iter([20.0, 21.0])
+    second = run_http_queue(
+        "npm", ["broken", "good"], state, tmp_path, fetch, OBSERVED, 2,
+        clock=lambda: next(second_clock),
+    )
     assert second["processed"] == 1 and calls == ["https://registry.npmjs.org/broken"]
     with pytest.raises(ValueError, match="queue changed"):
         run_http_queue("npm", ["good", "new"], state, tmp_path, fetch, OBSERVED, 2)
+
+
+def test_scheduled_queue_rotates_past_failure_reconciles_and_refreshes(tmp_path):
+    calls = []
+
+    def fetch(url):
+        name = url.rsplit("/", 1)[-1]
+        calls.append(name)
+        if name == "a-broken":
+            raise TimeoutError("fixture timeout")
+        return {"name": name, "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+                "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}}}
+
+    state = tmp_path / "state.json"
+    run_http_queue("npm", ["a-broken", "b-good"], state, tmp_path, fetch, OBSERVED, 1)
+    run_http_queue("npm", ["a-broken", "b-good"], state, tmp_path, fetch, OBSERVED, 1)
+    assert calls == ["a-broken", "b-good"]
+
+    calls.clear()
+    report = run_http_queue(
+        "npm", ["b-good", "c-new"], state, tmp_path, fetch, OBSERVED, 2,
+        reconcile_queue=True, refresh_complete=True,
+    )
+    assert calls == ["c-new"]
+    assert report["complete"] is True and report["completed"] == 2
+
+    calls.clear()
+    next_cycle = run_http_queue(
+        "npm", ["b-good", "c-new"], state, tmp_path, fetch, OBSERVED, 1,
+        reconcile_queue=True, refresh_complete=True,
+    )
+    assert calls == ["b-good"]
+    assert next_cycle["cycle"] == 2 and next_cycle["complete"] is False
+
+
+def test_scheduled_queue_starts_next_cycle_after_failures(tmp_path):
+    calls = []
+
+    def fetch(url):
+        name = url.rsplit("/", 1)[-1]
+        calls.append(name)
+        if name == "a-missing":
+            raise TimeoutError("fixture timeout")
+        return {"name": name, "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+                "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}}}
+
+    state = tmp_path / "state.json"
+    first = run_http_queue(
+        "npm", ["a-missing", "b-good"], state, tmp_path, fetch, OBSERVED, 2,
+        refresh_complete=True,
+    )
+    assert first["cycle_complete"] is True
+    assert first["complete"] is False
+
+    second = run_http_queue(
+        "npm", ["a-missing", "b-good"], state, tmp_path, fetch, OBSERVED, 1,
+        refresh_complete=True,
+    )
+    third = run_http_queue(
+        "npm", ["a-missing", "b-good"], state, tmp_path, fetch, OBSERVED, 1,
+        refresh_complete=True,
+    )
+    assert calls == ["a-missing", "b-good", "a-missing", "b-good"]
+    assert second["cycle"] == third["cycle"] == 2
+    assert third["cycle_complete"] is True
+    assert third["completed"] == 1 and third["failures"] == 1
+
+
+def test_provider_catalog_and_pruning_follow_dictionary_foreign_keys(tmp_path):
+    executable = tmp_path / "data/executables/de/demo.json"
+    executable.parent.mkdir(parents=True)
+    executable.write_text(json.dumps({
+        "command": "demo",
+        "providers": [
+            {"ecosystem": "npm", "package": "demo"},
+            {"ecosystem": "npm", "package": "demo"},
+            {"ecosystem": "pypi", "package": "demo-py"},
+            {"ecosystem": "go", "package": "example.test/demo"},
+        ],
+    }))
+    assert provider_package_catalog(tmp_path, ["npm", "pypi", "rubygems"]) == {
+        "npm": ["demo"], "pypi": ["demo-py"], "rubygems": [],
+    }
+
+    keep = npm_package({
+        "name": "demo", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+        "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+    }, "https://registry.npmjs.org/demo", OBSERVED)
+    stale = npm_package({
+        "name": "stale", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+        "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+    }, "https://registry.npmjs.org/stale", OBSERVED)
+    publish_package_records(tmp_path, [keep, stale])
+    assert prune_package_records(tmp_path, "npm", ["demo"]) == 1
+    assert Dataset(tmp_path).get_package("npm", "demo") == keep
+    assert Dataset(tmp_path).get_package("npm", "stale") is None
+    with pytest.raises(ValueError, match="refusing to prune"):
+        prune_package_records(tmp_path, "npm", [])
 
 
 def test_unknown_dates_and_dependencies_are_not_invented():
