@@ -34,7 +34,7 @@
       "commands": 108,
       "coverage_kind": "exhaustive",
       "downloaded_bytes": 47515,
-      "duration_seconds": 0.111,
+      "duration_seconds": 0.164,
       "final_url": "https://raw.githubusercontent.com/coursier/apps/main/listings/apps-contrib.json",
       "graalvm_native_image_commands": 12,
       "index_count": 2,
@@ -44,7 +44,7 @@
           "commands": 37,
           "coverage_kind": "exhaustive",
           "downloaded_bytes": 24993,
-          "duration_seconds": 0.049,
+          "duration_seconds": 0.05,
           "final_url": "https://raw.githubusercontent.com/coursier/apps/main/listings/apps.json",
           "graalvm_native_image_commands": 7,
           "prebuilt_commands": 6,
@@ -59,7 +59,7 @@
           "commands": 71,
           "coverage_kind": "exhaustive",
           "downloaded_bytes": 22522,
-          "duration_seconds": 0.062,
+          "duration_seconds": 0.114,
           "final_url": "https://raw.githubusercontent.com/coursier/apps/main/listings/apps-contrib.json",
           "graalvm_native_image_commands": 5,
           "prebuilt_commands": 12,
@@ -86,7 +86,7 @@
       "commands": 20,
       "coverage_kind": "exhaustive",
       "downloaded_bytes": 5461,
-      "duration_seconds": 0.084,
+      "duration_seconds": 0.114,
       "final_url": "https://raw.githubusercontent.com/jbangdev/jbang-catalog/main/jbang-catalog.json",
       "index_count": 1,
       "indexes": [
@@ -94,7 +94,7 @@
           "aliases": 20,
           "coverage_kind": "exhaustive",
           "downloaded_bytes": 5461,
-          "duration_seconds": 0.084,
+          "duration_seconds": 0.114,
           "final_url": "https://raw.githubusercontent.com/jbangdev/jbang-catalog/main/jbang-catalog.json",
           "records": 20,
           "source": "https://raw.githubusercontent.com/jbangdev/jbang-catalog/main/jbang-catalog.json",
@@ -115,28 +115,32 @@
       "url": "https://raw.githubusercontent.com/jbangdev/jbang-catalog/main/jbang-catalog.json"
     },
     "sdkman": {
-      "artifacts_checked": 3,
-      "artifacts_reused": 75,
+      "artifacts_checked": 0,
+      "artifacts_reused": 78,
       "candidates_checked": 80,
       "candidates_discovered": 80,
       "commands": 259,
       "coverage_kind": "partial",
-      "downloaded_bytes": 125325711,
-      "duration_seconds": 20.812,
-      "failed_candidates": [],
+      "downloaded_bytes": 29844,
+      "duration_seconds": 38.419,
+      "failed_candidates": [
+        "jarcart"
+      ],
       "final_url": null,
       "index_count": 1,
       "indexes": [
         {
-          "artifacts_checked": 3,
-          "artifacts_reused": 75,
+          "artifacts_checked": 0,
+          "artifacts_reused": 78,
           "candidates_checked": 80,
           "candidates_discovered": 80,
           "commands": 259,
           "coverage_kind": "partial",
-          "downloaded_bytes": 125325711,
-          "duration_seconds": 20.812,
-          "failed_candidates": [],
+          "downloaded_bytes": 29844,
+          "duration_seconds": 38.419,
+          "failed_candidates": [
+            "jarcart"
+          ],
           "indexes": [
             {
               "archive_kind": "zip",
@@ -159,12 +163,10 @@
             {
               "archive_kind": "zip",
               "artifact_digest": "sha256:d9d654a18060c556afff4cd56cd3d199e6668c862e6d30b48d382a6be87f0fc3",
-              "artifact_url": "https://repo1.maven.org/maven2/org/asciidoctor/asciidoctorj/3.1.0/asciidoctorj-3.1.0-bin.zip",
               "candidate": "asciidoctorj",
               "commands": 1,
-              "downloaded_bytes": 76719621,
               "source": "https://broker.sdkman.io/download/asciidoctorj/3.1.0/linuxx64",
-              "status": "inspected",
+              "status": "reused",
               "version": "3.1.0"
             },
             {
@@ -385,8 +387,10 @@
             },
             {
               "candidate": "jarcart",
-              "source": "https://api.sdkman.io/2/candidates/default/jarcart",
-              "status": "no-stable-default"
+              "error": "artifact download failed: https://broker.sdkman.io/download/jarcart/0.6.1/linuxx64: HTTP Error 404: Not Found",
+              "source": "https://broker.sdkman.io/download/jarcart/0.6.1/linuxx64",
+              "status": "artifact-failed",
+              "version": "0.6.1"
             },
             {
               "archive_kind": "zip",
@@ -622,12 +626,10 @@
             {
               "archive_kind": "zip",
               "artifact_digest": "sha256:2de8fb0ea3128cf57d070602a2aa05821647943e1e09bd36f29eb1f7b2bd935d",
-              "artifact_url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.zip",
               "candidate": "maven",
               "commands": 3,
-              "downloaded_bytes": 9439663,
               "source": "https://broker.sdkman.io/download/maven/3.10.3/linuxx64",
-              "status": "inspected",
+              "status": "reused",
               "version": "3.10.3"
             },
             {
@@ -642,12 +644,10 @@
             {
               "archive_kind": "zip",
               "artifact_digest": "sha256:d83a70a5cd6a86fc865cb38023e008882c162920c94de7926d420308b2c838c4",
-              "artifact_url": "https://release-assets.githubusercontent.com/github-production-release-asset/250556269/99ddd4f6-1319-4755-8c93-c635b2f029ae",
               "candidate": "micronaut",
               "commands": 1,
-              "downloaded_bytes": 39136859,
               "source": "https://broker.sdkman.io/download/micronaut/5.2.9/linuxx64",
-              "status": "inspected",
+              "status": "reused",
               "version": "5.2.9"
             },
             {
@@ -862,9 +862,7 @@
           "records": 261,
           "source": "https://api.sdkman.io/2/candidates/all",
           "status": "success",
-          "unavailable_candidates": [
-            "jarcart"
-          ],
+          "unavailable_candidates": [],
           "unsupported_candidates": [
             "jmc"
           ]
@@ -878,9 +876,7 @@
       "source": "https://api.sdkman.io/2/candidates/all",
       "status": "success",
       "status_code": null,
-      "unavailable_candidates": [
-        "jarcart"
-      ],
+      "unavailable_candidates": [],
       "unsupported_candidates": [
         "jmc"
       ],
