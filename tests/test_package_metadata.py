@@ -120,7 +120,7 @@ def test_crates_dump_joins_latest_non_yanked_version_and_dependencies():
     assert demo["last_version"]["version"] == "3.0.0"
     assert demo["dependency_version"] == "2.0.0"
     assert demo["dependencies"] == [
-        {"name": "serde_alias", "requirement": "^1", "kind": "runtime", "optional": False},
+        {"name": "serde", "requirement": "^1", "kind": "runtime", "optional": False},
         {"name": "tempfile", "requirement": ">=3", "kind": "development", "optional": True,
          "target": "cfg(unix)"},
     ]
@@ -137,7 +137,7 @@ def test_bounded_crates_api_pilot_has_the_same_record_contract():
         ],
     }, {"dependencies": [{
         "crate_id": "serde", "req": "^1", "kind": "normal", "optional": False,
-        "target": None,
+        "target": None, "explicit_name": "serde_alias",
     }]}, versions_url, dependencies_url, OBSERVED)
     validate(record)
     assert record["first_version"]["version"] == "1.0.0"

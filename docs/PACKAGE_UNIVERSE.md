@@ -69,8 +69,9 @@ dump collector in the preceding row.
 The collectors preserve an unknown instead of borrowing project creation dates,
 repository commit dates, package archive mtimes, or semantic-version ordering as
 a timestamp. PyPI release time is the earliest upload for that release because a
-release can contain several files uploaded seconds apart. crates.io selection
-uses publication order from the dump; it does not infer recency from semver.
+release can contain several files uploaded seconds apart. The crates.io bulk
+collector uses SemVer only to choose the dependency-bearing version; publication
+timestamps independently establish the first and last release facts.
 
 ## Bounded queue, politeness, and recovery
 
@@ -240,10 +241,106 @@ passes its gate; the fallback ETAs remain visible in the table.
 | RubyGems | Weekly dump plus compact-index delta; fallback 10,000 gems/day | estimated 1 processing day; fallback 4 days | estimated 1 processing day with up to 7 days snapshot lag; fallback 20 days | Benchmark dump parse/publication and verify dates/dependencies; the fallback uses at most 20,000 requests/day. |
 | crates.io | Daily database dump; fallback 2,000 crates/day at one request/second | estimated 1 processing day; fallback 46 days | estimated 1 processing day; fallback 204 days | Measure the 2.48 GB transfer, parse, generated record volume, validation, and publication in a non-publishing run. |
 
-The dump-based one-day estimates intentionally exclude an unmeasured parsing and
-publication duration; a benchmark can falsify them. The next implementation step
-is therefore source-specific proof-of-concept runs, not an immediate increase to
-the scheduled production budget.
+The dump-based one-day estimates initially excluded parsing and publication.
+The measurements below supplied that missing evidence. Production scheduling is
+enabled only for the two measured bulk sources; PyPI and npm retain their
+separate gates.
+
+## Bulk acquisition start measurements
+
+The 2026-12-12 implementation adds
+`tools/package_metadata_bulk.py` for official crates.io and RubyGems snapshots.
+The table's benchmark parsed every package and selected-version dependency
+without publishing package records. A separate temporary-worktree publication
+trial follows below. Neither run changed production branches or checkpoints.
+Download and parse elapsed values are single wall-clock observations on the same
+host.
+
+| Source | Compressed bytes | Download elapsed | Parse elapsed | Records with both dates | Selected-version dependency edges |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| crates.io daily DB dump (2026-12-12) | 2,481,345,943 | 155.794 s | 242.505 s | 397,527 | 3,256,531 |
+| RubyGems weekly PostgreSQL dump (2026-12-07) | 711,645,696 | 62.944 s | 309.727 s | 197,149 | 752,283 |
+| RubyGems compact `/versions` | 24,523,869 | 1.665 s | 0.229 s | 199,797 checksum entries | n/a |
+
+The crates parser found no invalid SemVer values. It selected the maximum stable
+non-yanked SemVer and used a prerelease only for the 11,686 crates with no stable
+non-yanked version. Publication time, rather than SemVer, still establishes the
+first and last release facts. The RubyGems parser used the dump's official
+`latest` flag without a fallback for all 197,149 selected records. It unioned
+runtime/development dependencies across platform rows of the same canonical
+version for 957 records. The compact-index baseline stores the last `/info`
+checksum for each gem; later runs fetch only changed `/info/<gem>` objects. Compact
+info supplies runtime dependencies only, so the next weekly dump re-establishes
+the complete runtime/development union. A failed compact fetch exits nonzero and
+reports the failed names; the caller must not advance the checksum state until all
+changed names succeed. A live compact ingestion of `rake` completed 1/1 request
+with 0 current dependency edges and 0 failures in 0.164 seconds.
+
+A T1 publication trial used the 91,756 crates and 39,433 RubyGems provider names
+from the dictionary branch. The current snapshots contained and atomically wrote
+91,734 crates records in 408.138 seconds (parse plus publication) and 38,979
+RubyGems records in 328.933 seconds. The resulting JSON content totalled
+188,039,504 and 60,367,379 bytes respectively. The trial changed only a temporary
+dictionary worktree; it did not publish a branch or advance a production state.
+
+The production workflow uses the same `dictionary` branch and
+`data/packages/<ecosystem>/...` layout as Phase 2. At `23 5 * * *` it replaces
+the crates population from the daily dump and applies the RubyGems compact-index
+delta. At `53 5 * * 1` it replaces the RubyGems population from the weekly dump,
+then reapplies every compact-index change since the preceding weekly baseline.
+The separate daily and weekly compact checkpoints prevent a weekly snapshot from
+rolling back newer daily delta records. A manual dispatch can run all lanes or
+one named lane.
+
+Both full replacements are generated in staging directories. The workflow
+refuses an empty population and refuses a lower record count unless a manual
+dispatch supplies `allow_shrink_reason`. It validates the complete dictionary,
+then publishes the records in one Git commit/ref update. Only after that push
+succeeds does it publish compact checkpoints and reports to `artifact-data`.
+Failed or timed-out runs open or update the same kind of durable GitHub issue
+alert as the generated-dataset refresh. A compact name removed from `/versions`
+is reported but retained until the authoritative weekly replacement passes the
+population guard.
+
+Measured full-run estimates for the acquisition and record-writing portion are:
+
+| Source | Estimate | Arithmetic |
+| --- | ---: | --- |
+| crates.io full daily run | 1,116.065 s (18.60 min) | 155.794 s download + 242.505 s parse + `(408.138 - 242.505) * 397,527 / 91,734` s scaled record writing |
+| RubyGems full weekly run | 471.706 s (7.86 min), plus changed compact objects | 62.944 s download + 309.727 s parse + `(328.933 - 309.727) * 197,149 / 38,979` s scaled record writing + 1.665 s compact download + 0.229 s compact plan |
+
+The one live compact sample adds 0.164 seconds per changed gem if extrapolated,
+but one sample is not a stable throughput estimate. Both full-run estimates also
+exclude complete-dictionary validation and Git fetch/push time because those
+steps were not isolated in the measurements.
+
+The current npm feed probe observed `https://replicate.npmjs.com/` with 4,718,255
+documents and update sequence 151,964,976. A 100-change page was 10,297 bytes and
+took 0.260 seconds. Both `_changes?include_docs=true` and
+`_all_docs?include_docs=true` returned HTTP 400 with a 13-byte body. The supported
+workaround is therefore change IDs plus direct
+`https://registry.npmjs.org/<package>` packuments, as npm's
+[replication migration notice](https://github.com/orgs/community/discussions/152515)
+specifies.
+
+The npm size probe fetched gzip packuments for 50 distinct names from the latest
+100 changes. All 50 succeeded in 23.958 source-seconds. Compressed transfer was
+2,039,704 bytes total: mean 40,794 bytes, median 8,328 bytes, and p95 340,038
+bytes; the uncompressed total was 14,168,122 bytes. Multiplying the update-biased
+sample mean by the document count gives an estimated initial 192,476,871,930
+compressed bytes. The same sequential sample rate gives 2,260,775 seconds
+(26.17 days); one request per second would take 4,718,255 seconds (54.61 days).
+These are estimates from an update-biased sample, not a placement decision or a
+promise of full-population throughput. The removed full-document replication
+surface means npm's older 1--2 hour replication statement is not an observed
+current-host result.
+
+PyPI remains dry-run-only. `tools/pypi_distribution_metadata.sql` projects only
+`name`, `version`, `upload_time`, and `requires_dist`; the importer must apply PEP
+440 ordering locally and intersect names with the live Simple API before
+publication. The dry run must use GCP project number `477960187501`, report bytes
+processed and list-price cost at $6.25/TiB, and must not execute a production query
+when the scan exceeds the expected 1 TiB free-tier allowance.
 
 ## Remaining ecosystems
 
@@ -278,9 +375,14 @@ policy; then run a bounded pilot.
   package-universe support can be evaluated separately only after the star identity
   and direct-dependency contract are defined.
 
-Phase 2 supplies the bounded single-writer production rollout for the four Phase 1
-ecosystems. Its per-ecosystem reports are the publication counts, dictionary
-validation gates every record publication, and records whose provider foreign key
-disappears are pruned. Distributed workers and work-ledger ownership remain out of
-scope while this workflow is the sole owner; any later parallel rollout must add
-package-universe ledger units before another worker can share these queues.
+Phase 2 supplied the bounded single-writer publication path. The bulk rollout now
+uses that path for the measured crates.io and RubyGems populations. PyPI remains
+gated on an authenticated BigQuery dry-run, scan-size/cost evidence, PEP 440
+selection, live Simple API intersection, and CC BY 4.0 notices. npm remains gated
+on a placement decision and a viable current-host acquisition path; its probe
+estimate is not production authorization. The workflow contains neither source.
+Its per-ecosystem reports are the publication counts, and dictionary validation
+gates every record publication. Distributed workers and work-ledger ownership
+remain out of scope while this workflow is the sole owner; any later parallel
+rollout must add package-universe ledger units before another worker can share
+these queues.
