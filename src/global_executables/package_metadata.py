@@ -7,6 +7,7 @@ routes to the same package do not create another identity or a collision.
 from __future__ import annotations
 
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -16,6 +17,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable, Iterable
@@ -29,8 +31,32 @@ NPM_BASE = "https://registry.npmjs.org"
 RUBYGEMS_BASE = "https://rubygems.org/api/v1"
 CRATES_DUMP = "https://static.crates.io/db-dump.tar.gz"
 CRATES_API = "https://crates.io/api/v1/crates"
+GO_PROXY_BASE = "https://proxy.golang.org/cached-only"
+GO_INDEX_URL = "https://index.golang.org/index"
+GO_INDEX_PAGE_SIZE = 2_000
+_GO_SEMVER = re.compile(
+    r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+    r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
+)
 
 FetchJSON = Callable[[str], Any]
+
+
+def _payload_json(value: Any) -> Any:
+    if isinstance(value, bytes):
+        return json.loads(value)
+    if isinstance(value, str):
+        return json.loads(value)
+    return value
+
+
+def _payload_text(value: Any) -> str:
+    if isinstance(value, bytes):
+        return value.decode("utf-8")
+    if isinstance(value, str):
+        return value
+    raise TypeError(f"expected text response, got {type(value).__name__}")
 
 
 def _timestamp(value: Any) -> str | None:
@@ -183,6 +209,166 @@ def npm_package(value: dict[str, Any], source_url: str, collected_at: str) -> di
                    _npm_dependencies(selected_value) if isinstance(selected_value, dict) else [],
                    [("versions-and-dependencies", source_url, "npm-full-packument")], collected_at,
                    dependency_status=status)
+
+
+def _go_unquote(value: str) -> str:
+    if value.startswith("`"):
+        if not value.endswith("`"):
+            raise ValueError("unterminated raw string in go.mod")
+        return value[1:-1]
+    if not value.startswith('"') or not value.endswith('"'):
+        return value
+    source = value[1:-1]
+    output: list[str] = []
+    escapes = {"a": "\a", "b": "\b", "f": "\f", "n": "\n", "r": "\r",
+               "t": "\t", "v": "\v", "\\": "\\", '"': '"'}
+    index = 0
+    while index < len(source):
+        if source[index] != "\\":
+            output.append(source[index])
+            index += 1
+            continue
+        index += 1
+        if index >= len(source):
+            raise ValueError("unterminated escape in go.mod string")
+        marker = source[index]
+        if marker in escapes:
+            output.append(escapes[marker])
+            index += 1
+            continue
+        if marker in "01234567":
+            raw = source[index:index + 3]
+            if len(raw) != 3 or any(item not in "01234567" for item in raw):
+                raise ValueError("invalid octal escape in go.mod string")
+            output.append(chr(int(raw, 8)))
+            index += 3
+            continue
+        widths = {"x": 2, "u": 4, "U": 8}
+        width = widths.get(marker)
+        if width is None:
+            raise ValueError(f"invalid escape \\{marker} in go.mod string")
+        raw = source[index + 1:index + 1 + width]
+        if len(raw) != width or any(item not in "0123456789abcdefABCDEF" for item in raw):
+            raise ValueError(f"invalid \\{marker} escape in go.mod string")
+        output.append(chr(int(raw, 16)))
+        index += width + 1
+    return "".join(output)
+
+
+def _go_mod_tokens(body: str) -> list[str]:
+    tokens: list[str] = []
+    index = 0
+    while index < len(body):
+        if body[index].isspace():
+            index += 1
+            continue
+        if body.startswith("//", index):
+            newline = body.find("\n", index + 2)
+            index = len(body) if newline < 0 else newline + 1
+            continue
+        if body[index] in "()":
+            tokens.append(body[index])
+            index += 1
+            continue
+        if body[index] in {'"', "`"}:
+            quote = body[index]
+            start = index
+            index += 1
+            while index < len(body):
+                if quote == '"' and body[index] == "\\":
+                    index += 2
+                    continue
+                if body[index] == quote:
+                    index += 1
+                    break
+                index += 1
+            else:
+                raise ValueError("unterminated string in go.mod")
+            tokens.append(_go_unquote(body[start:index]))
+            continue
+        start = index
+        while (index < len(body) and not body[index].isspace()
+               and body[index] not in "()"):
+            if body.startswith("//", index):
+                break
+            index += 1
+        if start == index:
+            raise ValueError(f"invalid token in go.mod at byte {index}")
+        tokens.append(body[start:index])
+    return tokens
+
+
+def go_mod_dependencies(body: str) -> list[dict[str, Any] | None]:
+    """Return module requirements declared by one go.mod file.
+
+    Each ``require`` is a graph edge carrying a minimum version. ``replace`` and
+    ``exclude`` are intentionally ignored because directives in dependency
+    modules do not apply when another module consumes them.
+    """
+    tokens = _go_mod_tokens(body)
+    dependencies: list[dict[str, Any] | None] = []
+    index = 0
+    while index < len(tokens):
+        if tokens[index] != "require":
+            index += 1
+            continue
+        index += 1
+        if index >= len(tokens):
+            raise ValueError("go.mod require directive has no arguments")
+        if tokens[index] != "(":
+            if index + 1 >= len(tokens):
+                raise ValueError("go.mod require directive lacks a version")
+            dependencies.append(_dependency(tokens[index], tokens[index + 1]))
+            index += 2
+            continue
+        index += 1
+        while index < len(tokens) and tokens[index] != ")":
+            if index + 1 >= len(tokens) or tokens[index + 1] == ")":
+                raise ValueError("go.mod require block has an incomplete entry")
+            dependencies.append(_dependency(tokens[index], tokens[index + 1]))
+            index += 2
+        if index >= len(tokens):
+            raise ValueError("go.mod require block is not closed")
+        index += 1
+    return dependencies
+
+
+def _go_proxy_escape(value: str, *, path: bool) -> str:
+    escaped = "".join("!" + item.lower() if "A" <= item <= "Z" else item
+                      for item in value)
+    safe = "/!$&'()*+,-.=@_~" if path else "!$&'()*+,-.=@_~"
+    return urllib.parse.quote(escaped, safe=safe)
+
+
+def go_module_package(package: str, history: dict[str, Any], mod_body: str,
+                      mod_url: str, collected_at: str) -> dict[str, Any]:
+    """Normalize Go index first-cache events and one selected go.mod.
+
+    The index timestamps say when proxy.golang.org first cached a version. They
+    are deliberately not presented as upstream repository release timestamps.
+    The selected dependency version is the last event in that chronological
+    feed, which keeps collection to one cached-only ``.mod`` request per module.
+    """
+    first_event = history.get("first")
+    last_event = history.get("last")
+    if not isinstance(first_event, dict) or not isinstance(last_event, dict):
+        raise ValueError("Go module has no complete index history")
+    selected_version = last_event.get("version")
+    if not isinstance(selected_version, str) or not selected_version:
+        raise ValueError("Go module index history has no selected version")
+    first = _release(first_event.get("version"), first_event.get("timestamp"), GO_INDEX_URL)
+    last = _release(last_event.get("version"), last_event.get("timestamp"), GO_INDEX_URL)
+    if first is None or last is None:
+        raise ValueError("Go module index history has an invalid event")
+    return _record(
+        "go", package,
+        first,
+        last,
+        selected_version, go_mod_dependencies(mod_body),
+        [("versions", GO_INDEX_URL, "go-module-index-first-cache-feed"),
+         ("dependencies", mod_url, "go-module-proxy-go-mod")],
+        collected_at,
+    )
 
 
 def rubygems_package(versions: list[dict[str, Any]], latest: dict[str, Any],
@@ -372,6 +558,113 @@ def provider_package_catalog(root: Path, ecosystems: Iterable[str]) -> dict[str,
     }
 
 
+def _go_semver_parts(value: str) -> tuple[tuple[int, int, int], tuple[str, ...] | None] | None:
+    match = _GO_SEMVER.fullmatch(value)
+    if match is None:
+        return None
+    prerelease = tuple(match.group(4).split(".")) if match.group(4) else None
+    return (int(match.group(1)), int(match.group(2)), int(match.group(3))), prerelease
+
+
+def _compare_go_versions(left: str, right: str) -> int:
+    left_parts = _go_semver_parts(left)
+    right_parts = _go_semver_parts(right)
+    if left_parts is None or right_parts is None:
+        return (left > right) - (left < right)
+    if left_parts[0] != right_parts[0]:
+        return (left_parts[0] > right_parts[0]) - (left_parts[0] < right_parts[0])
+    left_pre, right_pre = left_parts[1], right_parts[1]
+    if left_pre is None or right_pre is None:
+        return (left_pre is None) - (right_pre is None)
+    for left_item, right_item in zip(left_pre, right_pre):
+        if left_item == right_item:
+            continue
+        left_numeric = left_item.isdigit()
+        right_numeric = right_item.isdigit()
+        if left_numeric and right_numeric:
+            return (int(left_item) > int(right_item)) - (int(left_item) < int(right_item))
+        if left_numeric != right_numeric:
+            return -1 if left_numeric else 1
+        return (left_item > right_item) - (left_item < right_item)
+    return (len(left_pre) > len(right_pre)) - (len(left_pre) < len(right_pre))
+
+
+def provider_package_versions(root: Path, packages: Iterable[str]) -> dict[str, str]:
+    """Return the dictionary-observed selected version for requested Go modules."""
+    wanted = set(packages)
+    versions: dict[str, str] = {}
+    for path in sorted((root / "data/executables").glob("**/*.json")):
+        value = json.loads(path.read_text(encoding="utf-8"))
+        for provider in value.get("providers", []):
+            if not isinstance(provider, dict) or provider.get("ecosystem") != "go":
+                continue
+            package = provider.get("package")
+            if package not in wanted:
+                continue
+            version = provider.get("latest_version") or provider.get("version")
+            if not isinstance(version, str) or not version:
+                continue
+            previous = versions.get(package)
+            if previous is None or _compare_go_versions(version, previous) > 0:
+                versions[package] = version
+    return versions
+
+
+def run_go_mod_pilot(selections: dict[str, str], fetch_text: FetchJSON, *, workers: int,
+                     clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+    """Measure one cached-only selected ``.mod`` request per priority module."""
+    started = clock()
+    items = list(selections.items())
+    worker_count = max(1, workers)
+    succeeded = requests = dependency_edges = failures = 0
+    final_429_failures = timeout_failures = 0
+
+    def collect(package: str, version: str) -> tuple[int, Exception | None]:
+        escaped_path = _go_proxy_escape(package, path=True)
+        escaped_version = _go_proxy_escape(version, path=False)
+        url = f"{GO_PROXY_BASE}/{escaped_path}/@v/{escaped_version}.mod"
+        try:
+            dependencies = go_mod_dependencies(_payload_text(fetch_text(url)))
+            return len(_sort_dependencies(dependencies)), None
+        except Exception as error:
+            return 0, error
+
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
+        batch_size = worker_count * 4
+        for offset in range(0, len(items), batch_size):
+            futures = [
+                executor.submit(collect, package, version)
+                for package, version in items[offset:offset + batch_size]
+            ]
+            for future in as_completed(futures):
+                requests += 1
+                edges, error = future.result()
+                if error is None:
+                    succeeded += 1
+                    dependency_edges += edges
+                    continue
+                failures += 1
+                details = _failure_details(error)
+                final_429_failures += int(details.get("status_code") == 429)
+                timeout_failures += int(details.get("category") == "timeout")
+    elapsed = round(clock() - started, 3)
+    return {
+        "priority_modules": len(items),
+        "processed": len(items),
+        "succeeded": succeeded,
+        "failures": failures,
+        "requests": requests,
+        "dependency_edges": dependency_edges,
+        "final_429_failures": final_429_failures,
+        "timeout_failures": timeout_failures,
+        "elapsed_seconds": elapsed,
+        "throughput_modules_per_second": (
+            round(len(items) / elapsed, 3) if elapsed > 0 else None
+        ),
+        "workers": worker_count,
+    }
+
+
 def prune_package_records(root: Path, ecosystem: str, packages: Iterable[str]) -> int:
     """Remove records no longer referenced by the current provider catalog."""
     names = {package for package in packages if isinstance(package, str) and package}
@@ -390,9 +683,216 @@ def prune_package_records(root: Path, ecosystem: str, packages: Iterable[str]) -
     return removed
 
 
+def _load_gzip_json(path: Path) -> dict[str, Any]:
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        value = json.load(handle)
+    if not isinstance(value, dict):
+        raise ValueError(f"compressed JSON state is not an object: {path}")
+    return value
+
+
+def _atomic_gzip_json(path: Path, value: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".tmp-")
+    try:
+        with os.fdopen(fd, "wb") as raw:
+            with gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as compressed:
+                compressed.write(dumps(value).encode("utf-8"))
+            raw.flush()
+            os.fsync(raw.fileno())
+        os.replace(temporary, path)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
+
+
+def _go_index_page(body: Any) -> list[dict[str, str]]:
+    entries: list[dict[str, str]] = []
+    previous: datetime | None = None
+    for line_number, raw in enumerate(_payload_text(body).splitlines(), 1):
+        if not raw.strip():
+            continue
+        try:
+            value = json.loads(raw)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"invalid Go index JSON on line {line_number}") from error
+        if not isinstance(value, dict):
+            raise ValueError(f"Go index line {line_number} is not an object")
+        path = value.get("Path")
+        version = value.get("Version")
+        timestamp = _timestamp(value.get("Timestamp"))
+        if not isinstance(path, str) or not path or not isinstance(version, str) or not version:
+            raise ValueError(f"Go index line {line_number} lacks Path or Version")
+        if timestamp is None:
+            raise ValueError(f"Go index line {line_number} has an invalid Timestamp")
+        parsed = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        if previous is not None and parsed < previous:
+            raise ValueError("Go index timestamps regressed within a page")
+        previous = parsed
+        entries.append({"path": path, "version": version, "timestamp": timestamp})
+    return entries
+
+
+def refresh_go_index(packages: Iterable[str], state_path: Path, fetch_text: FetchJSON,
+                     collected_at: str, *, page_size: int = GO_INDEX_PAGE_SIZE,
+                     max_pages: int = 500,
+                     clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+    """Refresh first/last index events for a fixed provider population.
+
+    ``since`` includes its boundary. The checkpoint therefore remembers every
+    path/version already consumed at the cursor timestamp and removes those
+    duplicates on resume. Only target-module summaries are retained, not the
+    tens of millions of feed rows.
+    """
+    if page_size <= 0 or page_size > GO_INDEX_PAGE_SIZE:
+        raise ValueError(f"Go index page size must be in 1..{GO_INDEX_PAGE_SIZE}")
+    names = sorted(set(
+        name.strip() for name in packages if isinstance(name, str) and name.strip()
+    ))
+    if not names:
+        raise ValueError("Go index target catalog is empty")
+    targets = set(names)
+    digest = queue_digest("go", names)
+    started = clock()
+    reset = False
+    if state_path.is_file():
+        state = _load_gzip_json(state_path)
+        if state.get("version") != 1 or state.get("index_url") != GO_INDEX_URL:
+            raise ValueError("Go index state has a different format or source")
+        if state.get("catalog_digest") != digest:
+            state = {}
+            reset = True
+    else:
+        state = {}
+    if not state:
+        state = {
+            "version": 1,
+            "index_url": GO_INDEX_URL,
+            "catalog_digest": digest,
+            "cursor": "",
+            "cursor_seen": [],
+            "complete": False,
+            "histories": {},
+        }
+    histories = state.get("histories")
+    if not isinstance(histories, dict):
+        raise ValueError("Go index state histories are not an object")
+    histories = {path: value for path, value in histories.items() if path in targets}
+    state["histories"] = histories
+    cursor = state.get("cursor") if isinstance(state.get("cursor"), str) else ""
+    cursor_seen = {
+        (item[0], item[1]) for item in state.get("cursor_seen", [])
+        if isinstance(item, list) and len(item) == 2
+        and isinstance(item[0], str) and isinstance(item[1], str)
+    }
+    pages = requests = downloaded_bytes = entries_read = new_entries = matched_events = 0
+    complete = False
+    while max_pages <= 0 or pages < max_pages:
+        query = {"limit": str(page_size)}
+        if cursor:
+            query["since"] = cursor
+        url = f"{GO_INDEX_URL}?{urllib.parse.urlencode(query)}"
+        body = fetch_text(url)
+        requests += 1
+        downloaded_bytes += len(body) if isinstance(body, (bytes, str)) else 0
+        entries = _go_index_page(body)
+        entries_read += len(entries)
+        page_new = [
+            entry for entry in entries
+            if not (entry["timestamp"] == cursor
+                    and (entry["path"], entry["version"]) in cursor_seen)
+        ]
+        new_entries += len(page_new)
+        for entry in page_new:
+            if entry["path"] not in targets:
+                continue
+            matched_events += 1
+            history = histories.setdefault(entry["path"], {})
+            event = {"version": entry["version"], "timestamp": entry["timestamp"]}
+            if not isinstance(history.get("first"), dict):
+                history["first"] = event
+            history["last"] = event
+        if entries:
+            last_timestamp = entries[-1]["timestamp"]
+            next_seen = {
+                (entry["path"], entry["version"])
+                for entry in entries if entry["timestamp"] == last_timestamp
+            }
+            if last_timestamp == cursor:
+                next_seen.update(cursor_seen)
+            if len(entries) >= page_size and not page_new:
+                raise ValueError("Go index pagination made no progress at its since boundary")
+            cursor = last_timestamp
+            cursor_seen = next_seen
+        pages += 1
+        complete = len(entries) < page_size
+        state.update({
+            "cursor": cursor,
+            "cursor_seen": [list(item) for item in sorted(cursor_seen)],
+            "complete": complete,
+            "histories": histories,
+            "updated_at": collected_at,
+        })
+        if pages % 500 == 0 or complete:
+            _atomic_gzip_json(state_path, state)
+        if complete:
+            break
+    if pages and not complete:
+        _atomic_gzip_json(state_path, state)
+    elapsed = round(clock() - started, 3)
+    return {
+        "index_url": GO_INDEX_URL,
+        "catalog_packages": len(names),
+        "catalog_digest": digest,
+        "state_reset": reset,
+        "pages": pages,
+        "requests": requests,
+        "downloaded_bytes": downloaded_bytes,
+        "entries_read": entries_read,
+        "new_entries": new_entries,
+        "matched_events": matched_events,
+        "histories": len(histories),
+        "cursor": cursor,
+        "complete": complete,
+        "elapsed_seconds": elapsed,
+    }
+
+
+def load_go_index_history(state_path: Path, packages: Iterable[str]) -> dict[str, Any]:
+    names = [name.strip() for name in packages if isinstance(name, str) and name.strip()]
+    state = _load_gzip_json(state_path)
+    if state.get("version") != 1 or state.get("index_url") != GO_INDEX_URL:
+        raise ValueError("Go index state has a different format or source")
+    if state.get("catalog_digest") != queue_digest("go", names):
+        raise ValueError("Go index state belongs to a different provider catalog")
+    if state.get("complete") is not True:
+        raise ValueError("Go index state has not reached the end of the feed")
+    histories = state.get("histories")
+    if not isinstance(histories, dict):
+        raise ValueError("Go index state histories are not an object")
+    return histories
+
+
 def collect_http_package(ecosystem: str, package: str, fetch_json: FetchJSON,
-                         collected_at: str) -> tuple[dict[str, Any], int]:
+                         collected_at: str, *,
+                         go_index: dict[str, Any] | None = None) -> tuple[dict[str, Any], int]:
     """Collect one package through official HTTP metadata; return record and requests."""
+    if ecosystem == "go":
+        if go_index is None:
+            raise ValueError("Go collection requires a complete module-index history")
+        history = go_index.get(package)
+        if not isinstance(history, dict):
+            raise ValueError("Go module is absent from the cached module-index feed")
+        last = history.get("last")
+        selected_version = last.get("version") if isinstance(last, dict) else None
+        if not isinstance(selected_version, str) or not selected_version:
+            raise ValueError("Go module index history has no selected version")
+        escaped_path = _go_proxy_escape(package, path=True)
+        base = f"{GO_PROXY_BASE}/{escaped_path}"
+        escaped_selected = _go_proxy_escape(selected_version, path=False)
+        mod_url = f"{base}/@v/{escaped_selected}.mod"
+        mod_body = _payload_text(fetch_json(mod_url))
+        return go_module_package(package, history, mod_body, mod_url, collected_at), 1
     quoted = urllib.parse.quote(package, safe="" if ecosystem != "npm" else "@")
     if ecosystem == "pypi":
         url = f"{PYPI_BASE}/{quoted}/json"
@@ -464,13 +964,15 @@ def _failure_details(error: Exception) -> dict[str, Any]:
 def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, root: Path,
                    fetch_json: FetchJSON, collected_at: str, budget: int, *,
                    reconcile_queue: bool = False, refresh_complete: bool = False,
+                   go_index: dict[str, Any] | None = None, workers: int = 1,
                    clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
-    """Run a fixed, resumable package queue and checkpoint after every verdict.
+    """Run a fixed, resumable package queue and checkpoint bounded verdict groups.
 
     The queue digest prevents a cursor from being reused with a different population.
     Failed packages stay pending and record bounded diagnostic text. Scheduled refresh
     cycles give every package one verdict before starting the next cycle, so one
     permanently unavailable package cannot prevent successful records from refreshing.
+    Production publishes the final queue checkpoint only after package records publish.
     """
     names = list(dict.fromkeys(
         name.strip() for name in packages if isinstance(name, str) and name.strip()
@@ -529,19 +1031,24 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
         state_changed = True
     if state_changed:
         _atomic_json(state_path, state)
-    processed = requests = succeeded = dated_records = dependency_edges = 0
+    requests = succeeded = dated_records = dependency_edges = 0
     run_failures = final_429_failures = timeout_failures = 0
     # Resetting the cursor when priority order changes puts a new collision at the
     # front.  Within a stable order, rotation keeps a failed high-priority package
     # from consuming every bounded pass.
     start_index = int(state.get("cursor", 0)) % len(names) if names else 0
     order = list(range(start_index, len(names))) + list(range(0, start_index))
+    candidates: list[tuple[int, str]] = []
+    already_visited = attempted if refresh_complete else completed
     for index in order:
         package = names[index]
-        already_visited = attempted if refresh_complete else completed
-        if processed >= max(0, budget) or package in already_visited:
+        if len(candidates) >= max(0, budget):
+            break
+        if package in already_visited:
             continue
-        processed += 1
+        candidates.append((index, package))
+
+    def collect(index: int, package: str) -> tuple[int, str, int, dict[str, Any] | None, Exception | None]:
         package_requests = 0
 
         def counted_fetch(url: str):
@@ -551,38 +1058,67 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
 
         try:
             record, request_count = collect_http_package(
-                ecosystem, package, counted_fetch, collected_at)
+                ecosystem, package, counted_fetch, collected_at, go_index=go_index)
             assert request_count == package_requests
-            publish_package_records(root, [record])
-            completed.add(package)
-            attempted.add(package)
-            failures.pop(package, None)
-            succeeded += 1
-            dated_records += int(record["first_version"] is not None and record["last_version"] is not None)
-            dependency_edges += len(record["dependencies"])
+            return index, package, package_requests, record, None
         except Exception as error:  # each package is an independent durable queue item
-            prior = failures.get(package, {})
-            details = _failure_details(error)
-            failures[package] = {
-                "attempts": int(prior.get("attempts", 0)) + 1,
-                **details,
-            }
-            attempted.add(package)
-            run_failures += 1
-            final_429_failures += int(details.get("status_code") == 429)
-            timeout_failures += int(details.get("category") == "timeout")
-        requests += package_requests
-        state["cursor"] = (index + 1) % len(names) if names else 0
+            return index, package, package_requests, None, error
+
+    worker_count = max(1, workers)
+
+    def checkpoint_queue() -> None:
         state["completed"] = sorted(completed)
         state["attempted"] = sorted(attempted)
         state["failures"] = dict(sorted(failures.items()))
         _atomic_json(state_path, state)
+
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
+        verdict_number = 0
+        batch_size = worker_count * 4
+        for offset in range(0, len(candidates), batch_size):
+            futures = [
+                executor.submit(collect, index, package)
+                for index, package in candidates[offset:offset + batch_size]
+            ]
+            for future in as_completed(futures):
+                verdict_number += 1
+                index, package, package_requests, record, error = future.result()
+                if error is None:
+                    assert record is not None
+                    publish_package_records(root, [record])
+                    completed.add(package)
+                    attempted.add(package)
+                    failures.pop(package, None)
+                    succeeded += 1
+                    dated_records += int(
+                        record["first_version"] is not None
+                        and record["last_version"] is not None
+                    )
+                    dependency_edges += len(record["dependencies"])
+                else:
+                    prior = failures.get(package, {})
+                    details = _failure_details(error)
+                    failures[package] = {
+                        "attempts": int(prior.get("attempts", 0)) + 1,
+                        **details,
+                    }
+                    attempted.add(package)
+                    run_failures += 1
+                    final_429_failures += int(details.get("status_code") == 429)
+                    timeout_failures += int(details.get("category") == "timeout")
+                requests += package_requests
+                state["cursor"] = (index + 1) % len(names) if names else 0
+                if verdict_number % 250 == 0:
+                    checkpoint_queue()
+    if candidates:
+        checkpoint_queue()
     pending = [package for package in names if package not in completed]
+    elapsed = round(clock() - started, 3)
     return {
         "ecosystem": ecosystem,
         "queue_digest": digest,
         "catalog_packages": len(names),
-        "processed": processed,
+        "processed": len(candidates),
         "succeeded": succeeded,
         "run_failures": run_failures,
         "requests": requests,
@@ -590,7 +1126,11 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
         "dependency_edges": dependency_edges,
         "final_429_failures": final_429_failures,
         "timeout_failures": timeout_failures,
-        "elapsed_seconds": round(clock() - started, 3),
+        "elapsed_seconds": elapsed,
+        "throughput_modules_per_second": (
+            round(len(candidates) / elapsed, 3) if elapsed > 0 else None
+        ),
+        "workers": worker_count,
         "cycle": int(state.get("cycle", 1)),
         "attempted": len(attempted),
         "cycle_complete": attempted == set(names),
