@@ -1,16 +1,18 @@
-name: Publish bulk package universe metadata
+name: Publish package universe metadata
 
 # This workflow is the only writer for package-universe records and checkpoints.
 # The daily lane follows the crates.io dump cadence and applies RubyGems compact
 # deltas. The weekly lane follows the sanitized RubyGems PostgreSQL dump cadence.
+# A separate daily Go lane advances the priority-ordered provider queue.
 on:
   schedule:
     - cron: "23 5 * * *"
     - cron: "53 5 * * 1"
+    - cron: "17 7 * * *"
   workflow_dispatch:
     inputs:
       lane:
-        description: "Bulk ingestion lane to run"
+        description: "Package-universe ingestion lane to run"
         required: true
         default: all
         type: choice
@@ -19,6 +21,12 @@ on:
           - crates-full
           - rubygems-full
           - rubygems-delta
+          - go-refresh
+      go_budget:
+        description: "Maximum priority-ordered Go modules collected in this run"
+        required: false
+        default: "500"
+        type: string
       allow_shrink_reason:
         description: "Explicit reason for intentionally publishing fewer package records"
         required: false
@@ -55,6 +63,7 @@ jobs:
           run_crates=false
           run_rubygems_full=false
           run_rubygems_delta=false
+          run_go=false
           if test "$EVENT_NAME" = schedule; then
             case "$EVENT_SCHEDULE" in
               "23 5 * * *")
@@ -65,6 +74,7 @@ jobs:
                 run_rubygems_full=true
                 run_rubygems_delta=true
                 ;;
+              "17 7 * * *") run_go=true ;;
               *)
                 echo "::error::Unknown package-universe schedule: $EVENT_SCHEDULE"
                 exit 1
@@ -76,6 +86,7 @@ jobs:
                 run_crates=true
                 run_rubygems_full=true
                 run_rubygems_delta=true
+                run_go=true
                 ;;
               crates-full) run_crates=true ;;
               rubygems-full)
@@ -83,6 +94,7 @@ jobs:
                 run_rubygems_delta=true
                 ;;
               rubygems-delta) run_rubygems_delta=true ;;
+              go-refresh) run_go=true ;;
               *)
                 echo "::error::Unknown package-universe lane: $REQUESTED_LANE"
                 exit 1
@@ -92,7 +104,8 @@ jobs:
           echo "RUN_CRATES=$run_crates" >> "$GITHUB_ENV"
           echo "RUN_RUBYGEMS_FULL=$run_rubygems_full" >> "$GITHUB_ENV"
           echo "RUN_RUBYGEMS_DELTA=$run_rubygems_delta" >> "$GITHUB_ENV"
-      - name: Restore dictionary and compact-index checkpoints
+          echo "RUN_GO=$run_go" >> "$GITHUB_ENV"
+      - name: Restore dictionary and package-universe checkpoints
         run: |
           git fetch --depth=1 origin dictionary artifact-data
           git worktree add /tmp/package-universe-dictionary origin/dictionary
@@ -101,7 +114,7 @@ jobs:
             data/production/package-universe-state reports/package-universe
           git -C /tmp/package-universe-state reset --hard HEAD
           mkdir -p data/production/package-universe-state reports/package-universe
-          for checkpoint in rubygems-compact.json rubygems-compact-full-baseline.json; do
+          for checkpoint in go.json rubygems-compact.json rubygems-compact-full-baseline.json; do
             source="/tmp/package-universe-state/data/production/package-universe-state/$checkpoint"
             if test -f "$source"; then
               cp "$source" "data/production/package-universe-state/$checkpoint"
@@ -205,6 +218,35 @@ jobs:
             cp data/production/package-universe-state/rubygems-compact.next.json \
               data/production/package-universe-state/rubygems-compact-full-baseline.json
           fi
+      - name: Refresh priority-ordered Go module metadata
+        if: env.RUN_GO == 'true'
+        env:
+          ALLOW_SHRINK_REASON: ${{ inputs.allow_shrink_reason }}
+          GO_BUDGET: ${{ inputs.go_budget || '500' }}
+        run: |
+          old_count=$(find /tmp/package-universe-dictionary/data/packages/go \
+            -type f -name '*.json' 2>/dev/null | wc -l)
+          python tools/package_metadata_crawl.py catalog \
+            --root /tmp/package-universe-dictionary \
+            --output-dir /tmp/package-universe-catalogs
+          test -s /tmp/package-universe-catalogs/go.txt
+          python tools/package_metadata_crawl.py run go \
+            --packages /tmp/package-universe-catalogs/go.txt \
+            --state data/production/package-universe-state/go.json \
+            --root /tmp/package-universe-dictionary \
+            --report reports/package-universe/go.json \
+            --budget "$GO_BUDGET" \
+            --reconcile-queue --refresh-complete --prune
+          new_count=$(find /tmp/package-universe-dictionary/data/packages/go \
+            -type f -name '*.json' | wc -l)
+          test "$new_count" -gt 0
+          if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
+            echo "::error::Refusing unexplained Go package shrink: $old_count -> $new_count"
+            exit 1
+          fi
+          if test "$new_count" -lt "$old_count"; then
+            echo "::notice::Authorized Go package shrink: $old_count -> $new_count ($ALLOW_SHRINK_REASON)"
+          fi
       - name: Validate the complete dictionary before publication
         run: |
           python tools/validate_dictionary.py \
@@ -213,7 +255,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
-          name: package-universe-bulk-reports
+          name: package-universe-reports
           path: reports/package-universe/*.json
       - name: Atomically publish package records to the dictionary
         run: |
@@ -224,7 +266,7 @@ jobs:
             echo "Package records are unchanged."
             exit 0
           fi
-          git -C /tmp/package-universe-dictionary commit -m "Refresh bulk package universe metadata"
+          git -C /tmp/package-universe-dictionary commit -m "Refresh package universe metadata"
           for attempt in 1 2 3; do
             git -C /tmp/package-universe-dictionary fetch origin dictionary
             git -C /tmp/package-universe-dictionary rebase origin/dictionary
@@ -235,11 +277,11 @@ jobs:
               break
             fi
             if test "$attempt" = 3; then
-              echo "::error::Unable to publish bulk package records after three attempts"
+              echo "::error::Unable to publish package records after three attempts"
               exit 1
             fi
           done
-      - name: Publish reports and compact checkpoints after dictionary success
+      - name: Publish reports and checkpoints after dictionary success
         run: |
           mkdir -p \
             /tmp/package-universe-state/data/production/package-universe-state \
@@ -252,6 +294,10 @@ jobs:
             cp data/production/package-universe-state/rubygems-compact-full-baseline.json \
               /tmp/package-universe-state/data/production/package-universe-state/
           fi
+          if test -f data/production/package-universe-state/go.json; then
+            cp data/production/package-universe-state/go.json \
+              /tmp/package-universe-state/data/production/package-universe-state/
+          fi
           cp reports/package-universe/*.json \
             /tmp/package-universe-state/reports/package-universe/
           git -C /tmp/package-universe-state config user.name github-actions[bot]
@@ -262,7 +308,7 @@ jobs:
             echo "Package-universe reports and checkpoints are unchanged."
             exit 0
           fi
-          git -C /tmp/package-universe-state commit -m "Checkpoint bulk package universe ingestion"
+          git -C /tmp/package-universe-state commit -m "Checkpoint package universe ingestion"
           for attempt in 1 2 3; do
             git -C /tmp/package-universe-state fetch origin artifact-data
             git -C /tmp/package-universe-state rebase origin/artifact-data
@@ -286,7 +332,7 @@ jobs:
         run: |
           title="Alert: bulk package universe ingestion failed"
           run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          body="The bulk package-universe ingestion did not complete (${{ needs.publish.result }}): ${run_url}"
+          body="The package-universe ingestion did not complete (${{ needs.publish.result }}): ${run_url}"
           issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
             --search "$title in:title" --json number --jq '.[0].number // empty')
           if test -n "$issue"; then

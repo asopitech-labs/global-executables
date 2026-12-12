@@ -29,8 +29,26 @@ NPM_BASE = "https://registry.npmjs.org"
 RUBYGEMS_BASE = "https://rubygems.org/api/v1"
 CRATES_DUMP = "https://static.crates.io/db-dump.tar.gz"
 CRATES_API = "https://crates.io/api/v1/crates"
+GO_PROXY_BASE = "https://proxy.golang.org/cached-only"
+GO_MAX_VERSIONS = 2_000
 
 FetchJSON = Callable[[str], Any]
+
+
+def _payload_json(value: Any) -> Any:
+    if isinstance(value, bytes):
+        return json.loads(value)
+    if isinstance(value, str):
+        return json.loads(value)
+    return value
+
+
+def _payload_text(value: Any) -> str:
+    if isinstance(value, bytes):
+        return value.decode("utf-8")
+    if isinstance(value, str):
+        return value
+    raise TypeError(f"expected text response, got {type(value).__name__}")
 
 
 def _timestamp(value: Any) -> str | None:
@@ -183,6 +201,158 @@ def npm_package(value: dict[str, Any], source_url: str, collected_at: str) -> di
                    _npm_dependencies(selected_value) if isinstance(selected_value, dict) else [],
                    [("versions-and-dependencies", source_url, "npm-full-packument")], collected_at,
                    dependency_status=status)
+
+
+def _go_unquote(value: str) -> str:
+    if value.startswith("`"):
+        if not value.endswith("`"):
+            raise ValueError("unterminated raw string in go.mod")
+        return value[1:-1]
+    if not value.startswith('"') or not value.endswith('"'):
+        return value
+    source = value[1:-1]
+    output: list[str] = []
+    escapes = {"a": "\a", "b": "\b", "f": "\f", "n": "\n", "r": "\r",
+               "t": "\t", "v": "\v", "\\": "\\", '"': '"'}
+    index = 0
+    while index < len(source):
+        if source[index] != "\\":
+            output.append(source[index])
+            index += 1
+            continue
+        index += 1
+        if index >= len(source):
+            raise ValueError("unterminated escape in go.mod string")
+        marker = source[index]
+        if marker in escapes:
+            output.append(escapes[marker])
+            index += 1
+            continue
+        if marker in "01234567":
+            raw = source[index:index + 3]
+            if len(raw) != 3 or any(item not in "01234567" for item in raw):
+                raise ValueError("invalid octal escape in go.mod string")
+            output.append(chr(int(raw, 8)))
+            index += 3
+            continue
+        widths = {"x": 2, "u": 4, "U": 8}
+        width = widths.get(marker)
+        if width is None:
+            raise ValueError(f"invalid escape \\{marker} in go.mod string")
+        raw = source[index + 1:index + 1 + width]
+        if len(raw) != width or any(item not in "0123456789abcdefABCDEF" for item in raw):
+            raise ValueError(f"invalid \\{marker} escape in go.mod string")
+        output.append(chr(int(raw, 16)))
+        index += width + 1
+    return "".join(output)
+
+
+def _go_mod_tokens(body: str) -> list[str]:
+    tokens: list[str] = []
+    index = 0
+    while index < len(body):
+        if body[index].isspace():
+            index += 1
+            continue
+        if body.startswith("//", index):
+            newline = body.find("\n", index + 2)
+            index = len(body) if newline < 0 else newline + 1
+            continue
+        if body[index] in "()":
+            tokens.append(body[index])
+            index += 1
+            continue
+        if body[index] in {'"', "`"}:
+            quote = body[index]
+            start = index
+            index += 1
+            while index < len(body):
+                if quote == '"' and body[index] == "\\":
+                    index += 2
+                    continue
+                if body[index] == quote:
+                    index += 1
+                    break
+                index += 1
+            else:
+                raise ValueError("unterminated string in go.mod")
+            tokens.append(_go_unquote(body[start:index]))
+            continue
+        start = index
+        while (index < len(body) and not body[index].isspace()
+               and body[index] not in "()"):
+            if body.startswith("//", index):
+                break
+            index += 1
+        if start == index:
+            raise ValueError(f"invalid token in go.mod at byte {index}")
+        tokens.append(body[start:index])
+    return tokens
+
+
+def go_mod_dependencies(body: str) -> list[dict[str, Any] | None]:
+    """Return module requirements declared by one go.mod file.
+
+    Each ``require`` is a graph edge carrying a minimum version. ``replace`` and
+    ``exclude`` are intentionally ignored because directives in dependency
+    modules do not apply when another module consumes them.
+    """
+    tokens = _go_mod_tokens(body)
+    dependencies: list[dict[str, Any] | None] = []
+    index = 0
+    while index < len(tokens):
+        if tokens[index] != "require":
+            index += 1
+            continue
+        index += 1
+        if index >= len(tokens):
+            raise ValueError("go.mod require directive has no arguments")
+        if tokens[index] != "(":
+            if index + 1 >= len(tokens):
+                raise ValueError("go.mod require directive lacks a version")
+            dependencies.append(_dependency(tokens[index], tokens[index + 1]))
+            index += 2
+            continue
+        index += 1
+        while index < len(tokens) and tokens[index] != ")":
+            if index + 1 >= len(tokens) or tokens[index + 1] == ")":
+                raise ValueError("go.mod require block has an incomplete entry")
+            dependencies.append(_dependency(tokens[index], tokens[index + 1]))
+            index += 2
+        if index >= len(tokens):
+            raise ValueError("go.mod require block is not closed")
+        index += 1
+    return dependencies
+
+
+def _go_proxy_escape(value: str, *, path: bool) -> str:
+    escaped = "".join("!" + item.lower() if "A" <= item <= "Z" else item
+                      for item in value)
+    safe = "/!$&'()*+,-.=@_~" if path else "!$&'()*+,-.=@_~"
+    return urllib.parse.quote(escaped, safe=safe)
+
+
+def go_module_package(package: str, version_infos: list[tuple[str, dict[str, Any], str]],
+                      selected: dict[str, Any], latest_url: str, mod_body: str,
+                      mod_url: str, collected_at: str) -> dict[str, Any]:
+    """Normalize official Go proxy version records and the selected go.mod."""
+    selected_version = selected.get("Version")
+    if not isinstance(selected_version, str) or not selected_version:
+        raise ValueError("Go proxy @latest response has no Version")
+    dated = sorted(
+        (timestamp, version, source_url)
+        for version, info, source_url in version_infos
+        if (timestamp := _timestamp(info.get("Time"))) is not None
+    )
+    return _record(
+        "go", package,
+        _release(dated[0][1], dated[0][0], dated[0][2]) if dated else None,
+        _release(dated[-1][1], dated[-1][0], dated[-1][2]) if dated else None,
+        selected_version, go_mod_dependencies(mod_body),
+        [("versions", latest_url, "go-module-proxy-version-info"),
+         ("dependencies", mod_url, "go-module-proxy-go-mod")],
+        collected_at,
+    )
 
 
 def rubygems_package(versions: list[dict[str, Any]], latest: dict[str, Any],
@@ -393,6 +563,50 @@ def prune_package_records(root: Path, ecosystem: str, packages: Iterable[str]) -
 def collect_http_package(ecosystem: str, package: str, fetch_json: FetchJSON,
                          collected_at: str) -> tuple[dict[str, Any], int]:
     """Collect one package through official HTTP metadata; return record and requests."""
+    if ecosystem == "go":
+        escaped_path = _go_proxy_escape(package, path=True)
+        base = f"{GO_PROXY_BASE}/{escaped_path}"
+        list_url = f"{base}/@v/list"
+        versions = sorted(set(_payload_text(fetch_json(list_url)).splitlines()))
+        latest_url = f"{base}/@latest"
+        selected = _payload_json(fetch_json(latest_url))
+        if not isinstance(selected, dict):
+            raise ValueError("Go proxy @latest response is not an object")
+        selected_version = selected.get("Version")
+        if not isinstance(selected_version, str) or not selected_version:
+            raise ValueError("Go proxy @latest response has no Version")
+        if selected_version not in versions:
+            versions.append(selected_version)
+        if len(versions) > GO_MAX_VERSIONS:
+            raise ValueError(
+                f"Go module has {len(versions)} versions; limit is {GO_MAX_VERSIONS}"
+            )
+        version_infos = []
+        for version in versions:
+            escaped_version = _go_proxy_escape(version, path=False)
+            info_url = f"{base}/@v/{escaped_version}.info"
+            try:
+                info = (selected if version == selected_version
+                        else _payload_json(fetch_json(info_url)))
+            except Exception as error:
+                # A cached list can retain a historical version whose content is
+                # no longer served. Preserve the available history instead of
+                # inventing a timestamp or losing the whole module record.
+                if version != selected_version and getattr(error, "status_code", None) in {
+                    404, 410, 451,
+                }:
+                    continue
+                raise
+            if not isinstance(info, dict):
+                raise ValueError(f"Go proxy version response is not an object: {version}")
+            source_url = latest_url if version == selected_version else info_url
+            version_infos.append((version, info, source_url))
+        escaped_selected = _go_proxy_escape(selected_version, path=False)
+        mod_url = f"{base}/@v/{escaped_selected}.mod"
+        mod_body = _payload_text(fetch_json(mod_url))
+        return go_module_package(
+            package, version_infos, selected, latest_url, mod_body, mod_url, collected_at,
+        ), len(versions) + 2
     quoted = urllib.parse.quote(package, safe="" if ecosystem != "npm" else "@")
     if ecosystem == "pypi":
         url = f"{PYPI_BASE}/{quoted}/json"

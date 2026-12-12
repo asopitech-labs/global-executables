@@ -9,6 +9,8 @@ from global_executables.package_metadata import (
     collect_http_package,
     crates_api_package,
     crates_dump_records,
+    go_mod_dependencies,
+    go_module_package,
     npm_package,
     package_record_path,
     provider_package_catalog,
@@ -80,6 +82,99 @@ def test_npm_uses_latest_tag_and_keeps_dependency_kinds():
         ("alpha", "optional", True), ("native", "optional", True),
         ("host", "peer", True), ("test-only", "development", False),
     }
+
+
+def test_go_module_uses_proxy_times_and_selected_mod_requirements():
+    latest_url = "https://proxy.golang.org/cached-only/example.com/demo/@latest"
+    old_url = "https://proxy.golang.org/cached-only/example.com/demo/@v/v1.0.0.info"
+    mod_url = "https://proxy.golang.org/cached-only/example.com/demo/@v/v1.2.0.mod"
+    record = go_module_package(
+        "example.com/demo",
+        [("v1.0.0", {"Version": "v1.0.0", "Time": "2020-01-01T00:00:00Z"}, old_url),
+         ("v1.2.0", {"Version": "v1.2.0", "Time": "2024-01-01T00:00:00Z"}, latest_url)],
+        {"Version": "v1.2.0", "Time": "2024-01-01T00:00:00Z"}, latest_url,
+        """module example.com/demo
+
+require example.com/direct v1.2.3
+require (
+    example.com/indirect v0.4.0 // indirect
+    `example.com/raw` "v2.0.0"
+)
+replace example.com/direct => example.com/fork v1.2.4
+exclude example.com/indirect v0.3.0
+""",
+        mod_url, OBSERVED,
+    )
+
+    validate(record)
+    assert record["first_version"] == {
+        "version": "v1.0.0", "published_at": "2020-01-01T00:00:00Z",
+        "source_url": old_url,
+    }
+    assert record["last_version"]["version"] == record["dependency_version"] == "v1.2.0"
+    assert record["dependencies"] == [
+        {"name": "example.com/direct", "requirement": "v1.2.3",
+         "kind": "runtime", "optional": False},
+        {"name": "example.com/indirect", "requirement": "v0.4.0",
+         "kind": "runtime", "optional": False},
+        {"name": "example.com/raw", "requirement": "v2.0.0",
+         "kind": "runtime", "optional": False},
+    ]
+
+
+def test_go_mod_parser_rejects_incomplete_require_blocks():
+    with pytest.raises(ValueError, match="not closed"):
+        go_mod_dependencies("require (\nexample.com/demo v1.0.0\n")
+
+
+def test_go_collection_escapes_module_path_and_reuses_latest_info():
+    base = "https://proxy.golang.org/cached-only/example.com/!owner/!tool/v2"
+    responses = {
+        f"{base}/@v/list": b"v2.0.0\nv2.1.0\n",
+        f"{base}/@latest": b'{"Version":"v2.1.0","Time":"2024-01-01T00:00:00Z"}',
+        f"{base}/@v/v2.0.0.info": b'{"Version":"v2.0.0","Time":"2020-01-01T00:00:00Z"}',
+        f"{base}/@v/v2.1.0.mod": b"module example.com/Owner/Tool/v2\nrequire example.com/dep v1.0.0\n",
+    }
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        return responses[url]
+
+    record, requests = collect_http_package(
+        "go", "example.com/Owner/Tool/v2", fetch, OBSERVED,
+    )
+
+    validate(record)
+    assert requests == len(calls) == 4
+    assert f"{base}/@v/v2.1.0.info" not in calls
+    assert record["first_version"]["version"] == "v2.0.0"
+    assert record["last_version"]["version"] == "v2.1.0"
+
+
+def test_go_collection_preserves_available_history_when_old_info_is_gone():
+    class MissingVersion(Exception):
+        status_code = 404
+
+    base = "https://proxy.golang.org/cached-only/example.com/demo"
+
+    def fetch(url):
+        if url.endswith("/@v/list"):
+            return b"v1.0.0\nv1.1.0\n"
+        if url.endswith("/@latest"):
+            return b'{"Version":"v1.1.0","Time":"2024-01-01T00:00:00Z"}'
+        if url.endswith("/v1.0.0.info"):
+            raise MissingVersion("historical version is no longer cached")
+        if url.endswith("/v1.1.0.mod"):
+            return b"module example.com/demo\n"
+        raise AssertionError(url)
+
+    record, requests = collect_http_package("go", "example.com/demo", fetch, OBSERVED)
+
+    validate(record)
+    assert requests == 4
+    assert record["first_version"] == record["last_version"]
+    assert record["first_version"]["version"] == "v1.1.0"
 
 
 def test_rubygems_joins_history_to_current_dependencies():

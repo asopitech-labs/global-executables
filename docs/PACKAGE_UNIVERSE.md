@@ -342,15 +342,83 @@ publication. The dry run must use GCP project number `477960187501`, report byte
 processed and list-price cost at $6.25/TiB, and must not execute a production query
 when the scan exceeds the expected 1 TiB free-tier allowance.
 
+## Go module phase
+
+The first remaining-ecosystem phase adds Go provider modules without changing the
+crates.io or RubyGems bulk lanes. A Go star is one exact module path. A `/vN`
+module and a nested module with its own `go.mod` are separate identities, even when
+they share a source repository. Package paths inside a module do not create more
+stars.
+
+The record semantics are deliberately narrower than the word "release" may imply:
+
+- **Birth** is the earliest available `Time` from the official
+  [module proxy](https://go.dev/ref/mod#goproxy-protocol)'s
+  `.info` objects for the versions currently returned by `@v/list`, plus the
+  selected `@latest` version. It is a proxy version time, not repository creation
+  time. If no served version has a valid time, birth is unknown. The separate
+  module-index timestamp is not substituted because the
+  [Go module services page](https://index.golang.org/) defines it as the time
+  proxy.golang.org first cached the version.
+- **Last release** is the latest available proxy `.info` `Time` in that same
+  history. A historical list entry whose `.info` object is no longer served is
+  omitted rather than assigned a guessed time. The record's source URL shows
+  whether the fact came from `@latest` or a version `.info` object.
+- **Selected version** is the official proxy's `@latest` result. The
+  [Go version query](https://go.dev/ref/mod#version-queries)
+  excludes retracted versions when resolving `latest`; retracted versions
+  may remain in historical availability.
+- **Dependencies** are every `require` edge in the selected version's `.mod`
+  file. Its requirement is a minimum module version, not a solved lock graph and
+  not proof of a direct source-code import. `// indirect` requirements remain
+  graph edges. A dependency module's `replace` and `exclude` directives are not
+  applied by consumers, so the collector does not rewrite these edges. A `tool`
+  directive contributes through its corresponding `require`, if present.
+
+The collector uses `https://proxy.golang.org/cached-only`, the endpoint the Go
+service recommends for bulk analysis, with the existing identifying User-Agent,
+bounded retries, and `Retry-After` handling. One module costs one `@v/list`, one
+`@latest`, one `.info` request for every other listed version, and one selected
+`.mod` request. The selected `@latest` response doubles as its `.info` response.
+A 2,000-version per-module ceiling prevents one pathological history from consuming
+the whole workflow timeout.
+
+The 2026-12-12 dictionary contains 552,498 Go T1 provider modules. The production
+queue reuses the implemented T0-first, command-coverage-second order, checkpoints
+every verdict to `artifact-data`, and publishes records under `data/packages/go/`.
+The daily default is 500 modules. The workflow prunes providers that leave the
+current dictionary but refuses a lower Go record count without a manual
+`allow_shrink_reason`. It validates and publishes the dictionary before advancing
+the queue checkpoint; a failed or cancelled run opens or updates the durable
+package-universe alert.
+
+A live non-publishing pilot used the first 20 priority-ordered modules. The original
+run produced 19 dated records and 334 selected-version dependency edges in 589
+requests over 166.335 seconds, with no HTTP 429 or timeout. One module failed because
+a version in `@v/list` returned HTTP 404 for its cached `.info`; the final collector
+keeps the available history for that case, and a fixture locks that behavior. A
+separate live rerun of that module with the final code produced one dated record and
+35 edges in 293 requests over 82.586 seconds with no failure, 429, or timeout. The
+conservative combined evidence is therefore 20 dated records, 369 edges, 882 requests,
+and 248.921 seconds; it includes the first failed partial attempt and is not a stable
+throughput distribution.
+
+At 500 modules/day, the initial T1 ETA is `ceil(552,498 / 500) = 1,105` days. A
+linear projection of the conservative combined source time is 6,223.025 seconds
+(103.717 minutes) per 500-module run, excluding dictionary restore, complete
+validation, Git publication, and run-to-run variance. The full 2,145,565-module index
+would take 4,292 days at the same bound, so this phase intentionally targets the
+meaningful T1 population and does not claim a T2 rollout. Raising the default requires
+a full scheduled-run measurement inside the 180-minute workflow limit.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
 latest release, selected version, and direct dependency; review rights and API
 policy; then run a bounded pilot.
 
-- Go: use the module index/proxy timestamps for versions and `.mod` requirements
-  for the selected version. Module paths, `/vN` identities, replacements, excludes,
-  retracts, and tool submodules require explicit handling.
+- Go is implemented in the preceding phase; its T2 expansion remains gated on a
+  faster official-history acquisition path or a measured higher bounded budget.
 - Packagist: Composer v2 metadata exposes version times and `require`/
   `require-dev`; reuse the static-file concurrency ceiling and current feed/rotation
   ownership.

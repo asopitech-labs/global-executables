@@ -23,7 +23,12 @@ def fetch_json(url: str):
     return json.loads(body)
 
 
-ECOSYSTEMS = ("crates", "npm", "pypi", "rubygems")
+def fetch_bytes(url: str):
+    body, _ = fetch(url)
+    return body
+
+
+ECOSYSTEMS = ("crates", "go", "npm", "pypi", "rubygems")
 
 
 def _write_json(path: Path, value: dict) -> None:
@@ -75,7 +80,7 @@ def main(argv: list[str] | None = None) -> None:
         packages,
         args.state,
         args.root,
-        fetch_json,
+        fetch_bytes if args.ecosystem == "go" else fetch_json,
         args.collected_at,
         args.budget,
         reconcile_queue=args.reconcile_queue,
