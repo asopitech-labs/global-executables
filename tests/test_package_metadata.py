@@ -1,4 +1,6 @@
 import json
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -6,19 +8,24 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from global_executables.package_metadata import (
     CRATES_DUMP,
+    GO_INDEX_URL,
     collect_http_package,
     crates_api_package,
     crates_dump_records,
     go_mod_dependencies,
     go_module_package,
+    load_go_index_history,
     npm_package,
     package_record_path,
     provider_package_catalog,
+    provider_package_versions,
     prune_package_records,
     publish_package_records,
     pypi_package,
     queue_digest,
+    refresh_go_index,
     rubygems_package,
+    run_go_mod_pilot,
     run_http_queue,
 )
 from global_executables.search import Dataset
@@ -85,14 +92,11 @@ def test_npm_uses_latest_tag_and_keeps_dependency_kinds():
 
 
 def test_go_module_uses_proxy_times_and_selected_mod_requirements():
-    latest_url = "https://proxy.golang.org/cached-only/example.com/demo/@latest"
-    old_url = "https://proxy.golang.org/cached-only/example.com/demo/@v/v1.0.0.info"
     mod_url = "https://proxy.golang.org/cached-only/example.com/demo/@v/v1.2.0.mod"
     record = go_module_package(
         "example.com/demo",
-        [("v1.0.0", {"Version": "v1.0.0", "Time": "2020-01-01T00:00:00Z"}, old_url),
-         ("v1.2.0", {"Version": "v1.2.0", "Time": "2024-01-01T00:00:00Z"}, latest_url)],
-        {"Version": "v1.2.0", "Time": "2024-01-01T00:00:00Z"}, latest_url,
+        {"first": {"version": "v1.0.0", "timestamp": "2020-01-01T00:00:00Z"},
+         "last": {"version": "v1.2.0", "timestamp": "2024-01-01T00:00:00Z"}},
         """module example.com/demo
 
 require example.com/direct v1.2.3
@@ -109,7 +113,7 @@ exclude example.com/indirect v0.3.0
     validate(record)
     assert record["first_version"] == {
         "version": "v1.0.0", "published_at": "2020-01-01T00:00:00Z",
-        "source_url": old_url,
+        "source_url": GO_INDEX_URL,
     }
     assert record["last_version"]["version"] == record["dependency_version"] == "v1.2.0"
     assert record["dependencies"] == [
@@ -127,12 +131,9 @@ def test_go_mod_parser_rejects_incomplete_require_blocks():
         go_mod_dependencies("require (\nexample.com/demo v1.0.0\n")
 
 
-def test_go_collection_escapes_module_path_and_reuses_latest_info():
+def test_go_collection_escapes_module_path_and_fetches_only_selected_mod():
     base = "https://proxy.golang.org/cached-only/example.com/!owner/!tool/v2"
     responses = {
-        f"{base}/@v/list": b"v2.0.0\nv2.1.0\n",
-        f"{base}/@latest": b'{"Version":"v2.1.0","Time":"2024-01-01T00:00:00Z"}',
-        f"{base}/@v/v2.0.0.info": b'{"Version":"v2.0.0","Time":"2020-01-01T00:00:00Z"}',
         f"{base}/@v/v2.1.0.mod": b"module example.com/Owner/Tool/v2\nrequire example.com/dep v1.0.0\n",
     }
     calls = []
@@ -143,38 +144,60 @@ def test_go_collection_escapes_module_path_and_reuses_latest_info():
 
     record, requests = collect_http_package(
         "go", "example.com/Owner/Tool/v2", fetch, OBSERVED,
+        go_index={"example.com/Owner/Tool/v2": {
+            "first": {"version": "v2.0.0", "timestamp": "2020-01-01T00:00:00Z"},
+            "last": {"version": "v2.1.0", "timestamp": "2024-01-01T00:00:00Z"},
+        }},
     )
 
     validate(record)
-    assert requests == len(calls) == 4
-    assert f"{base}/@v/v2.1.0.info" not in calls
+    assert requests == len(calls) == 1
     assert record["first_version"]["version"] == "v2.0.0"
     assert record["last_version"]["version"] == "v2.1.0"
 
 
-def test_go_collection_preserves_available_history_when_old_info_is_gone():
-    class MissingVersion(Exception):
-        status_code = 404
-
-    base = "https://proxy.golang.org/cached-only/example.com/demo"
+def test_go_index_refresh_resumes_inclusive_boundary_and_filters_targets(tmp_path):
+    pages = [
+        (
+            '{"Path":"example.com/demo","Version":"v1.0.0",'
+            '"Timestamp":"2020-01-01T00:00:00Z"}\n'
+            '{"Path":"example.com/other","Version":"v1.0.0",'
+            '"Timestamp":"2020-01-02T00:00:00Z"}\n'
+        ).encode(),
+        (
+            '{"Path":"example.com/other","Version":"v1.0.0",'
+            '"Timestamp":"2020-01-02T00:00:00Z"}\n'
+            '{"Path":"example.com/demo","Version":"v1.1.0",'
+            '"Timestamp":"2020-01-03T00:00:00Z"}\n'
+        ).encode(),
+        (
+            '{"Path":"example.com/demo","Version":"v1.1.0",'
+            '"Timestamp":"2020-01-03T00:00:00Z"}\n'
+        ).encode(),
+    ]
+    calls = []
 
     def fetch(url):
-        if url.endswith("/@v/list"):
-            return b"v1.0.0\nv1.1.0\n"
-        if url.endswith("/@latest"):
-            return b'{"Version":"v1.1.0","Time":"2024-01-01T00:00:00Z"}'
-        if url.endswith("/v1.0.0.info"):
-            raise MissingVersion("historical version is no longer cached")
-        if url.endswith("/v1.1.0.mod"):
-            return b"module example.com/demo\n"
-        raise AssertionError(url)
+        calls.append(url)
+        return pages[len(calls) - 1]
 
-    record, requests = collect_http_package("go", "example.com/demo", fetch, OBSERVED)
+    state = tmp_path / "go-index.json.gz"
+    clock = iter([10.0, 11.5])
+    report = refresh_go_index(
+        ["example.com/demo"], state, fetch, OBSERVED, page_size=2,
+        clock=lambda: next(clock),
+    )
 
-    validate(record)
-    assert requests == 4
-    assert record["first_version"] == record["last_version"]
-    assert record["first_version"]["version"] == "v1.1.0"
+    assert report["complete"] is True
+    assert report["pages"] == report["requests"] == 3
+    assert report["new_entries"] == 3 and report["matched_events"] == 2
+    history = load_go_index_history(state, ["example.com/demo"])
+    assert history == {"example.com/demo": {
+        "first": {"version": "v1.0.0", "timestamp": "2020-01-01T00:00:00Z"},
+        "last": {"version": "v1.1.0", "timestamp": "2020-01-03T00:00:00Z"},
+    }}
+    assert "since=2020-01-02T00%3A00%3A00Z" in calls[1]
+    assert "since=2020-01-03T00%3A00%3A00Z" in calls[2]
 
 
 def test_rubygems_joins_history_to_current_dependencies():
@@ -297,6 +320,7 @@ def test_queue_checkpoints_success_and_retries_only_failure(tmp_path):
         "catalog_packages": 2, "processed": 2, "succeeded": 1, "run_failures": 1,
         "requests": 2, "dated_records": 1, "dependency_edges": 0,
         "final_429_failures": 0, "timeout_failures": 1, "elapsed_seconds": 1.25,
+        "throughput_modules_per_second": 1.6, "workers": 1,
         "cycle": 1, "attempted": 2, "cycle_complete": True,
         "completed": 1, "pending": 1, "failures": 1, "complete": False,
     }
@@ -310,6 +334,38 @@ def test_queue_checkpoints_success_and_retries_only_failure(tmp_path):
     assert second["processed"] == 1 and calls == ["https://registry.npmjs.org/broken"]
     with pytest.raises(ValueError, match="queue changed"):
         run_http_queue("npm", ["good", "new"], state, tmp_path, fetch, OBSERVED, 2)
+
+
+def test_go_queue_bounds_parallel_mod_fetches_and_serializes_publication(tmp_path):
+    packages = [f"example.com/mod-{index}" for index in range(8)]
+    histories = {
+        package: {
+            "first": {"version": "v1.0.0", "timestamp": "2020-01-01T00:00:00Z"},
+            "last": {"version": "v1.0.0", "timestamp": "2020-01-01T00:00:00Z"},
+        }
+        for package in packages
+    }
+    lock = threading.Lock()
+    active = maximum = 0
+
+    def fetch(_url):
+        nonlocal active, maximum
+        with lock:
+            active += 1
+            maximum = max(maximum, active)
+        time.sleep(0.01)
+        with lock:
+            active -= 1
+        return b"module example.com/demo\n"
+
+    report = run_http_queue(
+        "go", packages, tmp_path / "state.json", tmp_path, fetch, OBSERVED, 8,
+        go_index=histories, workers=4,
+    )
+
+    assert report["succeeded"] == report["requests"] == 8
+    assert report["workers"] == 4 and 1 < maximum <= 4
+    assert len(list((tmp_path / "data/packages/go").glob("**/*.json"))) == 8
 
 
 def test_scheduled_queue_rotates_past_failure_reconciles_and_refreshes(tmp_path):
@@ -448,6 +504,40 @@ def test_provider_catalog_does_not_treat_duplicate_routes_as_collisions(tmp_path
     assert provider_package_catalog(tmp_path, ["npm"]) == {
         "npm": ["wide", "z-duplicate"],
     }
+
+
+def test_go_mod_pilot_uses_dictionary_versions_and_one_request_per_module(tmp_path):
+    for index in range(4):
+        path = tmp_path / "data/executables" / f"m{index}" / "command.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"providers": [{
+            "ecosystem": "go", "package": f"example.com/mod-{index}",
+            "version": "v0.9.0", "latest_version": "v1.0.0",
+        }]}))
+    newer = tmp_path / "data/executables/zz/command.json"
+    newer.parent.mkdir(parents=True, exist_ok=True)
+    newer.write_text(json.dumps({"providers": [{
+        "ecosystem": "go", "package": "example.com/mod-0",
+        "version": "v1.10.0", "latest_version": "v1.10.0",
+    }]}))
+    packages = [f"example.com/mod-{index}" for index in range(4)]
+    versions = provider_package_versions(tmp_path, packages)
+    calls = []
+
+    def fetch(url):
+        calls.append(url)
+        return b"module example.com/demo\nrequire example.com/dep v1.2.3\n"
+
+    clock = iter([10.0, 12.0])
+    report = run_go_mod_pilot(
+        versions, fetch, workers=2, clock=lambda: next(clock),
+    )
+
+    assert len(calls) == report["requests"] == report["succeeded"] == 4
+    assert sum(url.endswith("/@v/v1.0.0.mod") for url in calls) == 3
+    assert sum(url.endswith("/@v/v1.10.0.mod") for url in calls) == 1
+    assert report["dependency_edges"] == 4
+    assert report["throughput_modules_per_second"] == 2.0
 
 
 def test_queue_uses_supplied_priority_order_and_resumes_at_first_unvisited(tmp_path):

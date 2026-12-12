@@ -350,24 +350,19 @@ module and a nested module with its own `go.mod` are separate identities, even w
 they share a source repository. Package paths inside a module do not create more
 stars.
 
-The record semantics are deliberately narrower than the word "release" may imply:
+The record semantics are deliberately narrower than the word "release" may imply.
+The official [Go module services page](https://index.golang.org/) defines each index
+`Timestamp` as the time proxy.golang.org first cached that version, not the author's
+release time or the repository creation time:
 
-- **Birth** is the earliest available `Time` from the official
-  [module proxy](https://go.dev/ref/mod#goproxy-protocol)'s
-  `.info` objects for the versions currently returned by `@v/list`, plus the
-  selected `@latest` version. It is a proxy version time, not repository creation
-  time. If no served version has a valid time, birth is unknown. The separate
-  module-index timestamp is not substituted because the
-  [Go module services page](https://index.golang.org/) defines it as the time
-  proxy.golang.org first cached the version.
-- **Last release** is the latest available proxy `.info` `Time` in that same
-  history. A historical list entry whose `.info` object is no longer served is
-  omitted rather than assigned a guessed time. The record's source URL shows
-  whether the fact came from `@latest` or a version `.info` object.
-- **Selected version** is the official proxy's `@latest` result. The
-  [Go version query](https://go.dev/ref/mod#version-queries)
-  excludes retracted versions when resolving `latest`; retracted versions
-  may remain in historical availability.
+- **Birth** is the first chronological index event for the exact module path.
+- **Last release** is the last chronological index event for that path. In this
+  dataset the field therefore means "last first-seen by the public proxy index";
+  consumers must not interpret it as an upstream tag or commit time.
+- **Selected version** is the version carried by that last index event. It is not
+  the proxy's `@latest` version query and it does not apply retractions. Choosing it
+  makes the dependency snapshot agree with the recorded last first-seen event while
+  avoiding another per-module metadata request.
 - **Dependencies** are every `require` edge in the selected version's `.mod`
   file. Its requirement is a minimum module version, not a solved lock graph and
   not proof of a direct source-code import. `// indirect` requirements remain
@@ -375,41 +370,55 @@ The record semantics are deliberately narrower than the word "release" may imply
   applied by consumers, so the collector does not rewrite these edges. A `tool`
   directive contributes through its corresponding `require`, if present.
 
-The collector uses `https://proxy.golang.org/cached-only`, the endpoint the Go
-service recommends for bulk analysis, with the existing identifying User-Agent,
-bounded retries, and `Retry-After` handling. One module costs one `@v/list`, one
-`@latest`, one `.info` request for every other listed version, and one selected
-`.mod` request. The selected `@latest` response doubles as its `.info` response.
-A 2,000-version per-module ceiling prevents one pathological history from consuming
-the whole workflow timeout.
+The collector streams `https://index.golang.org/index` as newline-delimited JSON in
+2,000-event pages. Each production run reads at most 500 pages serially; the four
+daily runs publish a partial backfill checkpoint without starting module requests,
+then switch to incremental reads after reaching the current end. Its gzip checkpoint
+stores the inclusive `since` cursor, the
+path/version keys already consumed at that boundary, and only the first/last event
+for the current provider catalog. A changed catalog restarts the feed scan so
+new providers receive their complete history. Subsequent runs read only events after
+the saved cursor. The dependency phase uses `https://proxy.golang.org/cached-only`,
+the endpoint the Go service recommends for bulk analysis, with the identifying
+User-Agent, bounded retries, and `Retry-After` handling. It uses 32 workers and costs
+exactly one selected `.mod` request per attempted module; network work is concurrent,
+while record writes and queue checkpoints remain serialized.
 
 The 2026-12-12 dictionary contains 552,498 Go T1 provider modules. The production
-queue reuses the implemented T0-first, command-coverage-second order, checkpoints
-every verdict to `artifact-data`, and publishes records under `data/packages/go/`.
-The daily default is 500 modules. The workflow prunes providers that leave the
+queue reuses the implemented T0-first, command-coverage-second order and publishes
+records under `data/packages/go/`. The workflow prunes providers that leave the
 current dictionary but refuses a lower Go record count without a manual
 `allow_shrink_reason`. It validates and publishes the dictionary before advancing
-the queue checkpoint; a failed or cancelled run opens or updates the durable
-package-universe alert.
+the queue and index checkpoints on `artifact-data`; a failed or cancelled run opens
+or updates the durable package-universe alert. This publish ordering means a cursor
+cannot claim records that the dictionary push did not make visible.
 
-A live non-publishing pilot used the first 20 priority-ordered modules. The original
-run produced 19 dated records and 334 selected-version dependency edges in 589
-requests over 166.335 seconds, with no HTTP 429 or timeout. One module failed because
-a version in `@v/list` returned HTTP 404 for its cached `.info`; the final collector
-keeps the available history for that case, and a fixture locks that behavior. A
-separate live rerun of that module with the final code produced one dated record and
-35 edges in 293 requests over 82.586 seconds with no failure, 429, or timeout. The
-conservative combined evidence is therefore 20 dated records, 369 edges, 882 requests,
-and 248.921 seconds; it includes the first failed partial attempt and is not a stable
-throughput distribution.
+A 2026-12-13 non-publishing dependency pilot used the first 2,000 modules in that
+priority order. To isolate the `.mod` workload before the historical index backfill
+was complete, the pilot selected each module's highest dictionary-observed
+`latest_version`; production instead selects the last complete index event described
+above. The pilot made exactly 2,000 logical HTTP requests and 2,000 network attempts
+in 21.146 seconds with 32 workers: 1,987 succeeded, 13 failed, 157,725 dependency
+edges were parsed, and there were zero HTTP 429 responses and zero timeouts. Thus the
+measured dependency throughput was 94.581 attempted modules/second. This measurement
+does not establish upstream release times or measure complete-workflow Git and
+validation time.
 
-At 500 modules/day, the initial T1 ETA is `ceil(552,498 / 500) = 1,105` days. A
-linear projection of the conservative combined source time is 6,223.025 seconds
-(103.717 minutes) per 500-module run, excluding dictionary restore, complete
-validation, Git publication, and run-to-run variance. The full 2,145,565-module index
-would take 4,292 days at the same bound, so this phase intentionally targets the
-meaningful T1 population and does not claim a T2 rollout. Raising the default requires
-a full scheduled-run measurement inside the 180-minute workflow limit.
+Production runs the Go lane four times per day with a default 25,000-module budget.
+The direct linear projection of the measured dependency phase is
+`25,000 / 94.581 = 264.3 seconds` (4.41 minutes) per run. The four runs provide a
+100,000-module daily budget, so the 552,498-module T1 queue's initial pass takes
+`ceil(552,498 / 100,000) = 6 days` after index backfill. Durable failures remain
+pending for later passes; the pilot's 13 failures therefore prevent a claim that
+every selected version will succeed on its first attempt. The first backfill advances
+by at most 500 index pages, or 1,000,000 feed events, per run and publishes that
+partial cursor after the unchanged dictionary publication step. Four runs therefore
+budget up to 4,000,000 feed events per day (25 days per 100,000,000 events), keeping
+even a large initial scan in a days-to-weeks operating range without claiming an
+unpublished total feed size. Catalog derivation,
+index acquisition, complete dictionary validation, Git commit/rebase/push, and
+run-to-run variance consume the rest of the 180-minute timeout margin; the 4.41-minute
+dependency projection is not presented as an end-to-end runtime.
 
 ## Remaining ecosystems
 

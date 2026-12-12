@@ -3,12 +3,12 @@ name: Publish package universe metadata
 # This workflow is the only writer for package-universe records and checkpoints.
 # The daily lane follows the crates.io dump cadence and applies RubyGems compact
 # deltas. The weekly lane follows the sanitized RubyGems PostgreSQL dump cadence.
-# A separate daily Go lane advances the priority-ordered provider queue.
+# A separate four-times-daily Go lane advances the priority-ordered provider queue.
 on:
   schedule:
     - cron: "23 5 * * *"
     - cron: "53 5 * * 1"
-    - cron: "17 7 * * *"
+    - cron: "17 1,7,13,19 * * *"
   workflow_dispatch:
     inputs:
       lane:
@@ -25,7 +25,7 @@ on:
       go_budget:
         description: "Maximum priority-ordered Go modules collected in this run"
         required: false
-        default: "500"
+        default: "25000"
         type: string
       allow_shrink_reason:
         description: "Explicit reason for intentionally publishing fewer package records"
@@ -74,7 +74,7 @@ jobs:
                 run_rubygems_full=true
                 run_rubygems_delta=true
                 ;;
-              "17 7 * * *") run_go=true ;;
+              "17 1,7,13,19 * * *") run_go=true ;;
               *)
                 echo "::error::Unknown package-universe schedule: $EVENT_SCHEDULE"
                 exit 1
@@ -114,7 +114,7 @@ jobs:
             data/production/package-universe-state reports/package-universe
           git -C /tmp/package-universe-state reset --hard HEAD
           mkdir -p data/production/package-universe-state reports/package-universe
-          for checkpoint in go.json rubygems-compact.json rubygems-compact-full-baseline.json; do
+          for checkpoint in go.json go-index.json.gz rubygems-compact.json rubygems-compact-full-baseline.json; do
             source="/tmp/package-universe-state/data/production/package-universe-state/$checkpoint"
             if test -f "$source"; then
               cp "$source" "data/production/package-universe-state/$checkpoint"
@@ -222,7 +222,7 @@ jobs:
         if: env.RUN_GO == 'true'
         env:
           ALLOW_SHRINK_REASON: ${{ inputs.allow_shrink_reason }}
-          GO_BUDGET: ${{ inputs.go_budget || '500' }}
+          GO_BUDGET: ${{ inputs.go_budget || '25000' }}
         run: |
           old_count=$(find /tmp/package-universe-dictionary/data/packages/go \
             -type f -name '*.json' 2>/dev/null | wc -l)
@@ -230,22 +230,33 @@ jobs:
             --root /tmp/package-universe-dictionary \
             --output-dir /tmp/package-universe-catalogs
           test -s /tmp/package-universe-catalogs/go.txt
-          python tools/package_metadata_crawl.py run go \
+          python tools/package_metadata_crawl.py go-index \
             --packages /tmp/package-universe-catalogs/go.txt \
-            --state data/production/package-universe-state/go.json \
-            --root /tmp/package-universe-dictionary \
-            --report reports/package-universe/go.json \
-            --budget "$GO_BUDGET" \
-            --reconcile-queue --refresh-complete --prune
-          new_count=$(find /tmp/package-universe-dictionary/data/packages/go \
-            -type f -name '*.json' | wc -l)
-          test "$new_count" -gt 0
-          if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
-            echo "::error::Refusing unexplained Go package shrink: $old_count -> $new_count"
-            exit 1
-          fi
-          if test "$new_count" -lt "$old_count"; then
-            echo "::notice::Authorized Go package shrink: $old_count -> $new_count ($ALLOW_SHRINK_REASON)"
+            --state data/production/package-universe-state/go-index.json.gz \
+            --report reports/package-universe/go-index.json \
+            --max-pages 500 --allow-incomplete
+          if python -c 'import json,sys; sys.exit(json.load(open("reports/package-universe/go-index.json"))["complete"] is not True)'; then
+            python tools/package_metadata_crawl.py run go \
+              --packages /tmp/package-universe-catalogs/go.txt \
+              --state data/production/package-universe-state/go.json \
+              --go-index-state data/production/package-universe-state/go-index.json.gz \
+              --root /tmp/package-universe-dictionary \
+              --report reports/package-universe/go.json \
+              --budget "$GO_BUDGET" \
+              --workers 32 \
+              --reconcile-queue --refresh-complete --prune
+            new_count=$(find /tmp/package-universe-dictionary/data/packages/go \
+              -type f -name '*.json' | wc -l)
+            test "$new_count" -gt 0
+            if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
+              echo "::error::Refusing unexplained Go package shrink: $old_count -> $new_count"
+              exit 1
+            fi
+            if test "$new_count" -lt "$old_count"; then
+              echo "::notice::Authorized Go package shrink: $old_count -> $new_count ($ALLOW_SHRINK_REASON)"
+            fi
+          else
+            echo "::notice::Go module index backfill is incomplete; checkpointing without module requests"
           fi
       - name: Validate the complete dictionary before publication
         run: |
@@ -296,6 +307,10 @@ jobs:
           fi
           if test -f data/production/package-universe-state/go.json; then
             cp data/production/package-universe-state/go.json \
+              /tmp/package-universe-state/data/production/package-universe-state/
+          fi
+          if test -f data/production/package-universe-state/go-index.json.gz; then
+            cp data/production/package-universe-state/go-index.json.gz \
               /tmp/package-universe-state/data/production/package-universe-state/
           fi
           cp reports/package-universe/*.json \

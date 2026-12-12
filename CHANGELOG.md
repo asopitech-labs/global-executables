@@ -3,10 +3,13 @@
 ## Unreleased
 
 - Add bounded Go module package-universe collection for 552,498 current provider
-  modules, using official proxy version times, `@latest`, and selected `.mod`
-  requirements. A daily T0/T1-prioritized production lane publishes to
-  `data/packages/go/`, checkpoints only after dictionary success, rejects
-  unexplained shrinkage, and shares the durable package-universe failure alert.
+  modules. A resumable scan of the official module index records first/last proxy
+  first-cache events without per-version `.info` requests; 32 bounded workers fetch
+  only the last event's `.mod` requirements. A 2,000-module pilot measured 94.581
+  attempted modules/second with zero 429s and zero timeouts. Four daily
+  T0/T1-prioritized runs of 25,000 modules publish to `data/packages/go/`, checkpoint
+  only after dictionary success, reject unexplained shrinkage, and share the durable
+  package-universe failure alert.
 
 - Add measured crates.io and RubyGems bulk package-metadata ingestion, RubyGems
   compact-index deltas, and a single-writer production workflow with daily/weekly

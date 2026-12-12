@@ -76,7 +76,7 @@ def test_package_universe_runs_bulk_and_bounded_go_lanes_as_a_single_writer():
 
     assert 'cron: "23 5 * * *"' in triggers
     assert 'cron: "53 5 * * 1"' in triggers
-    assert 'cron: "17 7 * * *"' in triggers
+    assert 'cron: "17 1,7,13,19 * * *"' in triggers
     assert "workflow_dispatch:" in triggers
     assert "crates-full" in triggers
     assert "rubygems-full" in triggers
@@ -88,7 +88,12 @@ def test_package_universe_runs_bulk_and_bounded_go_lanes_as_a_single_writer():
     assert "package_metadata_bulk.py download rubygems" in universe
     assert "package_metadata_bulk.py download rubygems-compact" in universe
     assert "package_metadata_crawl.py run go" in universe
+    assert "package_metadata_crawl.py go-index" in universe
     assert "package_metadata_crawl.py catalog" in universe
+    assert "go-index.json.gz" in universe
+    assert "--max-pages 500 --allow-incomplete" in universe
+    assert "--workers 32" in universe
+    assert "inputs.go_budget || '25000'" in universe
     assert " pypi" not in universe.lower()
     assert " npm" not in universe.lower()
     assert "tools/validate_dictionary.py" in universe
