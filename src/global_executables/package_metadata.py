@@ -329,22 +329,47 @@ def publish_package_records(root: Path, records: Iterable[dict[str, Any]]) -> in
 
 
 def provider_package_catalog(root: Path, ecosystems: Iterable[str]) -> dict[str, list[str]]:
-    """Return package identities referenced by the materialized executable dictionary."""
+    """Return provider packages in deterministic user-impact order.
+
+    Packages claiming a command that has another provider package are collected
+    first, followed by packages that cover the most commands.  This makes a
+    bounded pass improve collision answers before filling the long tail.
+    """
     selected = set(ecosystems)
     invalid = sorted(ecosystem for ecosystem in selected if not ECOSYSTEM.fullmatch(ecosystem))
     if invalid:
         raise ValueError(f"invalid package ecosystems: {invalid!r}")
-    catalog: dict[str, set[str]] = {ecosystem: set() for ecosystem in sorted(selected)}
+    scores: dict[str, dict[str, list[int]]] = {
+        ecosystem: {} for ecosystem in sorted(selected)
+    }
     for path in sorted((root / "data/executables").glob("**/*.json")):
         value = json.loads(path.read_text(encoding="utf-8"))
-        for provider in value.get("providers", []):
-            if not isinstance(provider, dict):
-                continue
-            ecosystem = provider.get("ecosystem")
-            package = provider.get("package")
-            if ecosystem in catalog and isinstance(package, str) and package.strip():
-                catalog[ecosystem].add(package.strip())
-    return {ecosystem: sorted(packages) for ecosystem, packages in catalog.items()}
+        identities = {
+            (provider.get("ecosystem"), provider.get("package").strip())
+            for provider in value.get("providers", [])
+            if isinstance(provider, dict)
+            and isinstance(provider.get("ecosystem"), str)
+            and isinstance(provider.get("package"), str)
+            and provider.get("package").strip()
+        }
+        collision = len(identities) > 1
+        for ecosystem, package in identities:
+            if ecosystem in scores:
+                score = scores[ecosystem].setdefault(package, [0, 0])
+                score[0] += int(collision)
+                score[1] += 1
+    return {
+        ecosystem: sorted(
+            packages,
+            key=lambda package: (
+                -packages[package][0],
+                -packages[package][1],
+                package.casefold(),
+                package,
+            ),
+        )
+        for ecosystem, packages in scores.items()
+    }
 
 
 def prune_package_records(root: Path, ecosystem: str, packages: Iterable[str]) -> int:
@@ -404,6 +429,11 @@ def queue_digest(ecosystem: str, packages: Iterable[str]) -> str:
     return "sha256:" + hashlib.sha256(payload.encode()).hexdigest()
 
 
+def _queue_order_digest(ecosystem: str, packages: Iterable[str]) -> str:
+    payload = json.dumps([ecosystem, list(packages)], separators=(",", ":"), ensure_ascii=False)
+    return "sha256:" + hashlib.sha256(payload.encode()).hexdigest()
+
+
 def _atomic_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(dir=path.parent, prefix=".tmp-")
@@ -442,8 +472,11 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
     cycles give every package one verdict before starting the next cycle, so one
     permanently unavailable package cannot prevent successful records from refreshing.
     """
-    names = sorted({name.strip() for name in packages if isinstance(name, str) and name.strip()})
+    names = list(dict.fromkeys(
+        name.strip() for name in packages if isinstance(name, str) and name.strip()
+    ))
     digest = queue_digest(ecosystem, names)
+    order_digest = _queue_order_digest(ecosystem, names)
     started = clock()
     state_changed = False
     if state_path.is_file():
@@ -467,8 +500,13 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
             state_changed = True
     else:
         state = {"version": 1, "ecosystem": ecosystem, "queue_digest": digest,
+                 "queue_order_digest": order_digest,
                  "completed": [], "failures": {}, "attempted": [], "cursor": 0,
                  "cycle": 1, "cycle_started_at": collected_at}
+        state_changed = True
+    if state.get("queue_order_digest") != order_digest:
+        state["queue_order_digest"] = order_digest
+        state["cursor"] = 0
         state_changed = True
     completed = set(state.get("completed", []))
     failures = state.get("failures", {}) if isinstance(state.get("failures"), dict) else {}
@@ -493,6 +531,9 @@ def run_http_queue(ecosystem: str, packages: Iterable[str], state_path: Path, ro
         _atomic_json(state_path, state)
     processed = requests = succeeded = dated_records = dependency_edges = 0
     run_failures = final_429_failures = timeout_failures = 0
+    # Resetting the cursor when priority order changes puts a new collision at the
+    # front.  Within a stable order, rotation keeps a failed high-priority package
+    # from consuming every bounded pass.
     start_index = int(state.get("cursor", 0)) % len(names) if names else 0
     order = list(range(start_index, len(names))) + list(range(0, start_index))
     for index in order:
