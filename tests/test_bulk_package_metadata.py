@@ -132,6 +132,32 @@ def test_rubygems_compact_index_detects_latest_checksum_and_yank():
     assert rubygems_changed_checksums(previous, current) == ["demo", "removed"]
 
 
+def test_rubygems_compact_plan_reports_removal_without_fetching_missing_info(tmp_path):
+    versions = tmp_path / "versions"
+    previous = tmp_path / "previous.json"
+    state = tmp_path / "state.json"
+    changed = tmp_path / "changed.txt"
+    removed = tmp_path / "removed.txt"
+    report = tmp_path / "report.json"
+    versions.write_text("created_at: now\n---\ndemo 1.1 ccc\n", encoding="utf-8")
+    previous.write_text(json.dumps({"demo": "aaa", "gone": "bbb"}), encoding="utf-8")
+
+    bulk_cli.main([
+        "rubygems-compact-plan",
+        "--versions", str(versions),
+        "--previous-state", str(previous),
+        "--state", str(state),
+        "--changed", str(changed),
+        "--removed", str(removed),
+        "--report", str(report),
+    ])
+
+    assert changed.read_text(encoding="utf-8") == "demo\n"
+    assert removed.read_text(encoding="utf-8") == "gone\n"
+    assert json.loads(state.read_text(encoding="utf-8")) == {"demo": "ccc"}
+    assert json.loads(report.read_text(encoding="utf-8"))["removed_gems"] == 1
+
+
 def test_rubygems_compact_info_uses_latest_stable_and_unions_platforms():
     body = """\
 ---

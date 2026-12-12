@@ -91,7 +91,7 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
 
     download = commands.add_parser("download")
-    download.add_argument("source", choices=("crates", "rubygems"))
+    download.add_argument("source", choices=("crates", "rubygems", "rubygems-compact"))
     download.add_argument("--output", type=Path, required=True)
     download.add_argument("--report", type=Path)
 
@@ -103,6 +103,7 @@ def main(argv: list[str] | None = None) -> None:
     compact.add_argument("--previous-state", type=Path)
     compact.add_argument("--state", type=Path, required=True)
     compact.add_argument("--changed", type=Path, required=True)
+    compact.add_argument("--removed", type=Path)
     compact.add_argument("--report", type=Path)
 
     compact_run = commands.add_parser("rubygems-compact-run")
@@ -115,8 +116,10 @@ def main(argv: list[str] | None = None) -> None:
     if args.command == "download":
         if args.source == "crates":
             url, advertised_size = CRATES_DUMP, None
-        else:
+        elif args.source == "rubygems":
             url, advertised_size = _latest_rubygems_dump()
+        else:
+            url, advertised_size = RUBYGEMS_COMPACT_VERSIONS, None
         report = _download(url, args.output)
         report.update({"source": args.source, "advertised_bytes": advertised_size})
     elif args.command in {"crates", "rubygems-dump"}:
@@ -129,6 +132,7 @@ def main(argv: list[str] | None = None) -> None:
         started = time.monotonic()
         body = args.versions.read_text(encoding="utf-8")
         current = rubygems_compact_checksums(body)
+        previous: dict[str, str] = {}
         if args.previous_state and args.previous_state.is_file():
             previous = json.loads(args.previous_state.read_text(encoding="utf-8"))
             changed = rubygems_changed_checksums(previous, current)
@@ -136,12 +140,21 @@ def main(argv: list[str] | None = None) -> None:
         else:
             changed = []
             baseline = True
+        removed = sorted(set(previous) - set(current))
+        # A removed compact-index name has no /info object to ingest. Keep its
+        # published record until the next authoritative weekly dump replacement;
+        # that replacement is guarded against unexplained population shrinkage.
+        changed = [name for name in changed if name in current]
         _write_json(args.state, current)
         args.changed.parent.mkdir(parents=True, exist_ok=True)
         args.changed.write_text("".join(f"{name}\n" for name in changed), encoding="utf-8")
+        if args.removed:
+            args.removed.parent.mkdir(parents=True, exist_ok=True)
+            args.removed.write_text("".join(f"{name}\n" for name in removed), encoding="utf-8")
         report = {"ecosystem": "rubygems", "source_url": RUBYGEMS_COMPACT_VERSIONS,
                   "index_bytes": len(body.encode()), "gems": len(current),
                   "changed_gems": len(changed), "baseline": baseline,
+                  "removed_gems": len(removed),
                   "elapsed_seconds": round(time.monotonic() - started, 3)}
     else:
         started = time.monotonic()

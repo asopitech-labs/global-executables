@@ -241,10 +241,10 @@ passes its gate; the fallback ETAs remain visible in the table.
 | RubyGems | Weekly dump plus compact-index delta; fallback 10,000 gems/day | estimated 1 processing day; fallback 4 days | estimated 1 processing day with up to 7 days snapshot lag; fallback 20 days | Benchmark dump parse/publication and verify dates/dependencies; the fallback uses at most 20,000 requests/day. |
 | crates.io | Daily database dump; fallback 2,000 crates/day at one request/second | estimated 1 processing day; fallback 46 days | estimated 1 processing day; fallback 204 days | Measure the 2.48 GB transfer, parse, generated record volume, validation, and publication in a non-publishing run. |
 
-The dump-based one-day estimates intentionally exclude an unmeasured parsing and
-publication duration; a benchmark can falsify them. The next implementation step
-is therefore source-specific proof-of-concept runs, not an immediate increase to
-the scheduled production budget.
+The dump-based one-day estimates initially excluded parsing and publication.
+The measurements below supplied that missing evidence. Production scheduling is
+enabled only for the two measured bulk sources; PyPI and npm retain their
+separate gates.
 
 ## Bulk acquisition start measurements
 
@@ -282,6 +282,37 @@ from the dictionary branch. The current snapshots contained and atomically wrote
 RubyGems records in 328.933 seconds. The resulting JSON content totalled
 188,039,504 and 60,367,379 bytes respectively. The trial changed only a temporary
 dictionary worktree; it did not publish a branch or advance a production state.
+
+The production workflow uses the same `dictionary` branch and
+`data/packages/<ecosystem>/...` layout as Phase 2. At `23 5 * * *` it replaces
+the crates population from the daily dump and applies the RubyGems compact-index
+delta. At `53 5 * * 1` it replaces the RubyGems population from the weekly dump,
+then reapplies every compact-index change since the preceding weekly baseline.
+The separate daily and weekly compact checkpoints prevent a weekly snapshot from
+rolling back newer daily delta records. A manual dispatch can run all lanes or
+one named lane.
+
+Both full replacements are generated in staging directories. The workflow
+refuses an empty population and refuses a lower record count unless a manual
+dispatch supplies `allow_shrink_reason`. It validates the complete dictionary,
+then publishes the records in one Git commit/ref update. Only after that push
+succeeds does it publish compact checkpoints and reports to `artifact-data`.
+Failed or timed-out runs open or update the same kind of durable GitHub issue
+alert as the generated-dataset refresh. A compact name removed from `/versions`
+is reported but retained until the authoritative weekly replacement passes the
+population guard.
+
+Measured full-run estimates for the acquisition and record-writing portion are:
+
+| Source | Estimate | Arithmetic |
+| --- | ---: | --- |
+| crates.io full daily run | 1,116.065 s (18.60 min) | 155.794 s download + 242.505 s parse + `(408.138 - 242.505) * 397,527 / 91,734` s scaled record writing |
+| RubyGems full weekly run | 471.706 s (7.86 min), plus changed compact objects | 62.944 s download + 309.727 s parse + `(328.933 - 309.727) * 197,149 / 38,979` s scaled record writing + 1.665 s compact download + 0.229 s compact plan |
+
+The one live compact sample adds 0.164 seconds per changed gem if extrapolated,
+but one sample is not a stable throughput estimate. Both full-run estimates also
+exclude complete-dictionary validation and Git fetch/push time because those
+steps were not isolated in the measurements.
 
 The current npm feed probe observed `https://replicate.npmjs.com/` with 4,718,255
 documents and update sequence 151,964,976. A 100-change page was 10,297 bytes and
@@ -344,9 +375,14 @@ policy; then run a bounded pilot.
   package-universe support can be evaluated separately only after the star identity
   and direct-dependency contract are defined.
 
-Phase 2 supplies the bounded single-writer production rollout for the four Phase 1
-ecosystems. Its per-ecosystem reports are the publication counts, dictionary
-validation gates every record publication, and records whose provider foreign key
-disappears are pruned. Distributed workers and work-ledger ownership remain out of
-scope while this workflow is the sole owner; any later parallel rollout must add
-package-universe ledger units before another worker can share these queues.
+Phase 2 supplied the bounded single-writer publication path. The bulk rollout now
+uses that path for the measured crates.io and RubyGems populations. PyPI remains
+gated on an authenticated BigQuery dry-run, scan-size/cost evidence, PEP 440
+selection, live Simple API intersection, and CC BY 4.0 notices. npm remains gated
+on a placement decision and a viable current-host acquisition path; its probe
+estimate is not production authorization. The workflow contains neither source.
+Its per-ecosystem reports are the publication counts, and dictionary validation
+gates every record publication. Distributed workers and work-ledger ownership
+remain out of scope while this workflow is the sole owner; any later parallel
+rollout must add package-universe ledger units before another worker can share
+these queues.

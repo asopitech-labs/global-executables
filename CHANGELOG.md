@@ -3,7 +3,10 @@
 ## Unreleased
 
 - Add measured crates.io and RubyGems bulk package-metadata ingestion, RubyGems
-  compact-index deltas, and documented PyPI/npm bulk-path probes for #191.
+  compact-index deltas, and a single-writer production workflow with daily/weekly
+  source cadence, unexplained-shrink guards, validated atomic dictionary publication,
+  post-publication checkpoints, and durable failure alerts. PyPI/npm bulk-path probes
+  and their unpassed rollout gates remain documented for #191.
 
 - Go toolchain: 1.26.11 to 1.26.12 in `go.mod` and the digest-pinned crawler
   and booster images, fixing the reachable standard-library vulnerabilities
