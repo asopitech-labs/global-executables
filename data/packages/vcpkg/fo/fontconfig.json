@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "fontconfig",
+  "first_version": null,
+  "last_version": {
+    "version": "2.17.1#2",
+    "published_at": "2026-03-14T10:40:00Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/29e572cd279fd2dbfec8aaaded8b69c81f7dd9a1"
+  },
+  "dependency_version": "2.17.1#2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "dirent",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "expat",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "freetype",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "default-features=false"
+    },
+    {
+      "name": "gperf",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libiconv",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=iconv;feature-platform=iconv:!windows"
+    },
+    {
+      "name": "libuuid",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=!osx & !windows"
+    },
+    {
+      "name": "pthread",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=!emscripten & !windows"
+    },
+    {
+      "name": "vcpkg-tool-meson",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/f-/fontconfig.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/3fa0bd9f5d65076541c4eb936b17926a9bc741a3",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

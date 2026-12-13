@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "matio",
+  "first_version": null,
+  "last_version": {
+    "version": "1.5.30",
+    "published_at": "2026-03-23T18:11:36Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/2c23826152529d1082689eac20b68b4a70a4d49e"
+  },
+  "dependency_version": "1.5.30",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "hdf5",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=mat73;default-features=false"
+    },
+    {
+      "name": "matio",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=mat73;features=zlib;default-features=false"
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zlib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=zlib"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/m-/matio.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/de9b9dbaecf731a5881865069ca03e3a5e209f08",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

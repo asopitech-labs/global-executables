@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "curl",
+  "first_version": null,
+  "last_version": {
+    "version": "8.24.0",
+    "published_at": "2026-12-10T07:49:56Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/d1d642fb45e8203675384f5c4863feecca0244d9"
+  },
+  "dependency_version": "8.24.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "curl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=ssl;platform=uwp | !windows;features=openssl;default-features=false"
+    },
+    {
+      "name": "curl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=ssl;platform=windows & !uwp;features=sspi;default-features=false"
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zlib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/c-/curl.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/b9060f5bfd524d0191878728499dd0161f14b57d",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

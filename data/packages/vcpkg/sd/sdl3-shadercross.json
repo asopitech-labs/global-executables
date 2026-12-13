@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "sdl3-shadercross",
+  "first_version": {
+    "version": "3.0.0-preview1",
+    "published_at": "2026-02-03T02:34:31Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/fea1f05b904fc9e319f6509b74b0dbbeb56870a8"
+  },
+  "last_version": {
+    "version": "3.0.0-preview2",
+    "published_at": "2026-04-08T19:46:21Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/f7805f1a46ba696714b74479ac358305cb087fd4"
+  },
+  "dependency_version": "3.0.0-preview2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "directx-dxc",
+      "requirement": ">=2026-02-20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sdl3",
+      "requirement": ">=3.2.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "features=vulkan;default-features=false"
+    },
+    {
+      "name": "spirv-cross",
+      "requirement": ">=1.4.309.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/s-/sdl3-shadercross.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/50bcb42fe8f4356bcd5987cca2ec50c83b8d5132",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

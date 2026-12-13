@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "netcdf-c",
+  "first_version": null,
+  "last_version": {
+    "version": "4.10.1",
+    "published_at": "2026-12-07T14:43:21Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/085a2c3559229d0f0828d8eabc5d8acecefef2ba"
+  },
+  "dependency_version": "4.10.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "curl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=dap;default-features=false"
+    },
+    {
+      "name": "curl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=nczarr;feature-platform=nczarr:!uwp;default-features=false"
+    },
+    {
+      "name": "hdf5",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=netcdf-4;feature-platform=netcdf-4:!uwp;features=hl,zlib;default-features=false"
+    },
+    {
+      "name": "netcdf-c",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=nczarr;feature-platform=nczarr:!uwp;features=netcdf-4;default-features=false"
+    },
+    {
+      "name": "tinyxml2",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zlib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/n-/netcdf-c.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/516eb5f506c465460c2bda9f3bce4ed23f3d57b3",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

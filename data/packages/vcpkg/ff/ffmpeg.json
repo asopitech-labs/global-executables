@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "ffmpeg",
+  "first_version": null,
+  "last_version": {
+    "version": "9.1#3",
+    "published_at": "2026-12-04T11:09:44Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/e847a87ca2cf996c461f2c9d58f7ed0c53872649"
+  },
+  "dependency_version": "9.1#3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ffmpeg",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=avdevice;features=avcodec,avformat;default-features=false"
+    },
+    {
+      "name": "ffmpeg",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=avformat;features=avcodec;default-features=false"
+    },
+    {
+      "name": "ffmpeg-bin2c",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-get-vars",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-pkgconfig-get-modules",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/f-/ffmpeg.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/fca880ab3e7f6c7b134a78e0c4afe5c6b422632b",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

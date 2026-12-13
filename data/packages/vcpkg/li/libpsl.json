@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "libpsl",
+  "first_version": {
+    "version": "0.21.5",
+    "published_at": "2024-02-29T02:02:23Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/002c5b065927a6142dd7858813f25a10947094d8"
+  },
+  "last_version": {
+    "version": "0.21.5#1",
+    "published_at": "2024-06-11T00:26:53Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/795f2f137e6cf6d985fcc927bffcaf9c0a96e4ac"
+  },
+  "dependency_version": "0.21.5#1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "icu",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=libicu;feature-platform=libicu:windows"
+    },
+    {
+      "name": "libidn2",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=libidn2;feature-platform=libidn2:!windows"
+    },
+    {
+      "name": "vcpkg-tool-meson",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/l-/libpsl.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/1f1ba362bcb9a330a5882ff668eb7fc3a2c2b6c3",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "sentry-native",
+  "first_version": null,
+  "last_version": {
+    "version": "0.17.8",
+    "published_at": "2026-12-11T20:55:58Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/711c5c79f2a67c1de8f67b2efa8306b44566c4be"
+  },
+  "dependency_version": "0.17.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "curl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=transport;platform=!windows;default-features=false"
+    },
+    {
+      "name": "libunwind",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=linux"
+    },
+    {
+      "name": "sentry-native",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=backend;platform=!android & !ios & !windows;features=transport"
+    },
+    {
+      "name": "sentry-native",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=wer;feature-platform=wer:windows & !static;features=backend"
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zlib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=backend;platform=!android & !ios"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/s-/sentry-native.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/4b4a3d8eb29d002cd5d581efaff9d5d06f7db3a4",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

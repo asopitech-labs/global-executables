@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "srpc",
+  "first_version": {
+    "version": "0.9.3",
+    "published_at": "2021-08-27T19:50:41Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/646e573f8aaa9ca460632a8b7dfa271efe2df2d0"
+  },
+  "last_version": {
+    "version": "0.10.5#1",
+    "published_at": "2026-11-07T09:17:47Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/6fdd23fa0a9479a9f9a1c48178696f60cf39255d"
+  },
+  "dependency_version": "0.10.5#1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "lz4",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snappy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "workflow",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=!windows | mingw"
+    },
+    {
+      "name": "workflow-win",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=windows & !mingw"
+    },
+    {
+      "name": "zlib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/s-/srpc.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/9846b0e356c8ef346324d65e83e8da8056e91197",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

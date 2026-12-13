@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "glib-networking",
+  "first_version": {
+    "version": "2.78.0",
+    "published_at": "2024-02-29T02:02:23Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/002c5b065927a6142dd7858813f25a10947094d8"
+  },
+  "last_version": {
+    "version": "2.90.1#1",
+    "published_at": "2026-11-09T22:06:53Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/8ebb96dbd732ad77fb4f38cb2b77663c6e3f41a6"
+  },
+  "dependency_version": "2.90.1#1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "glib",
+      "requirement": ">=2.90.1#1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "glib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libgnutls",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=gnutls;feature-platform=gnutls:linux | mingw"
+    },
+    {
+      "name": "openssl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=openssl;feature-platform=openssl:!linux & !mingw"
+    },
+    {
+      "name": "vcpkg-tool-meson",
+      "requirement": ">=1.12.1#1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/g-/glib-networking.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/9c07c755768a8becfdbb68a898615d01f28f7bd5",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

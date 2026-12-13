@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "nss",
+  "first_version": {
+    "version": "3.75",
+    "published_at": "2022-03-22T00:49:12Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/b3c7e74cd2b8ba58738ab943599de7ab5cdc4229"
+  },
+  "last_version": {
+    "version": "3.113.1#4",
+    "published_at": "2026-12-07T19:50:56Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/5d8b9ba7eea5c283924332392af1a6b2194172d4"
+  },
+  "dependency_version": "3.113.1#4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "nspr",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlite3",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "default-features=false"
+    },
+    {
+      "name": "vcpkg-cmake-get-vars",
+      "requirement": null,
+      "kind": "build",
+      "optional": false,
+      "target": "platform=windows & !mingw"
+    },
+    {
+      "name": "vcpkg-get-python-packages",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-make",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-pkgconfig-get-modules",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zlib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/n-/nss.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/e284934e7d408c9ee27c37617ec88da2e48fb299",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

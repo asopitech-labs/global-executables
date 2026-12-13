@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "sonnet",
+  "first_version": {
+    "version": "6.31.0",
+    "published_at": "2026-11-03T09:13:43Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/e4f04e00d53af46193ea618a6366018b2c914e76"
+  },
+  "last_version": {
+    "version": "6.32.0",
+    "published_at": "2026-11-24T22:28:38Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/c0706c6ec04ffaa774f72da8d661935ae65848b3"
+  },
+  "dependency_version": "6.32.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ecm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hunspell",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "feature=hunspell;feature-platform=hunspell:!windows & !osx"
+    },
+    {
+      "name": "qtbase",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "features=widgets;default-features=false"
+    },
+    {
+      "name": "sonnet",
+      "requirement": null,
+      "kind": "build",
+      "optional": false,
+      "target": "default-features=false"
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/s-/sonnet.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/1e0f759a34f45ebe9e5e9754c317681bcdd25ff3",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

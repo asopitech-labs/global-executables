@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "luajit",
+  "first_version": null,
+  "last_version": {
+    "version": "2026-11-19",
+    "published_at": "2026-11-20T22:06:19Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/86980519fdba9d6ecfcdfcd998a405f9fb668051"
+  },
+  "dependency_version": "2026-11-19",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "luajit",
+      "requirement": null,
+      "kind": "build",
+      "optional": false,
+      "target": "platform=!native & (arm32 | x86) & (!windows | mingw);features=buildvm-32"
+    },
+    {
+      "name": "luajit",
+      "requirement": null,
+      "kind": "build",
+      "optional": false,
+      "target": "platform=!native & (arm64 | x64) & (!windows | mingw);features=buildvm-64"
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-get-vars",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/l-/luajit.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/2ffb8209a8de8fdfa2b4b8020ff3bbe23b378167",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

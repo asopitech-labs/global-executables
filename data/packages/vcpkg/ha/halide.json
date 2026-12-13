@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "halide",
+  "first_version": null,
+  "last_version": {
+    "version": "21.0.0",
+    "published_at": "2026-09-17T19:35:47Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/62f86d7f9e69832798f2db8db6930dfed7b81498"
+  },
+  "dependency_version": "21.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "halide",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=!x86 & !x64 & !arm;features=target-all"
+    },
+    {
+      "name": "halide",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=arm32;features=target-arm;default-features=false"
+    },
+    {
+      "name": "halide",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=arm64;features=target-aarch64;default-features=false"
+    },
+    {
+      "name": "halide",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=x86 | x64;features=target-x86;default-features=false"
+    },
+    {
+      "name": "llvm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "features=clang,enable-rtti,lld,target-webassembly,target-x86,tools;default-features=false"
+    },
+    {
+      "name": "spirv-headers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vulkan-headers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/h-/halide.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/aab6e37b19d5d0a2cca421fe57f1290508c600d1",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}

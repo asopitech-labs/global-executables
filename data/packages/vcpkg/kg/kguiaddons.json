@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "ecosystem": "vcpkg",
+  "package": "kguiaddons",
+  "first_version": {
+    "version": "6.25.0",
+    "published_at": "2026-04-23T22:08:17Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/b9d3455d248aeb1ccd03821bda465e1c017c927b"
+  },
+  "last_version": {
+    "version": "6.32.0",
+    "published_at": "2026-11-24T22:28:38Z",
+    "source_url": "https://github.com/microsoft/vcpkg/commit/c0706c6ec04ffaa774f72da8d661935ae65848b3"
+  },
+  "dependency_version": "6.32.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ecm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plasma-wayland-protocols",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=linux"
+    },
+    {
+      "name": "qtbase",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "features=gui;default-features=false"
+    },
+    {
+      "name": "qtbase",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=linux | bsd;features=dbus,xcb;default-features=false"
+    },
+    {
+      "name": "qtwayland",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=linux;default-features=false"
+    },
+    {
+      "name": "vcpkg-cmake",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "requirement": null,
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false,
+      "target": "platform=linux"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions",
+      "source_url": "https://github.com/microsoft/vcpkg/blob/d07e37a8b507a250a09696253b41e1a82df0240e/versions/k-/kguiaddons.json",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-git-registry-history-and-default-baseline"
+    },
+    {
+      "role": "dependencies",
+      "source_url": "https://api.github.com/repos/microsoft/vcpkg/git/trees/93f71010b56f716081c42715aa20bbda2129a728",
+      "collected_at": "2026-12-13T21:19:14.144482Z",
+      "method": "vcpkg-selected-git-tree-manifest"
+    }
+  ]
+}
