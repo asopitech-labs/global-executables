@@ -342,15 +342,92 @@ publication. The dry run must use GCP project number `477960187501`, report byte
 processed and list-price cost at $6.25/TiB, and must not execute a production query
 when the scan exceeds the expected 1 TiB free-tier allowance.
 
+## Go module phase
+
+The first remaining-ecosystem phase adds Go provider modules without changing the
+crates.io or RubyGems bulk lanes. A Go star is one exact module path. A `/vN`
+module and a nested module with its own `go.mod` are separate identities, even when
+they share a source repository. Package paths inside a module do not create more
+stars.
+
+The record semantics are deliberately narrower than the word "release" may imply.
+The official [Go module services page](https://index.golang.org/) defines each index
+`Timestamp` as the time proxy.golang.org first cached that version, not the author's
+release time or the repository creation time:
+
+- **Birth** is the first chronological index event for the exact module path.
+- **Last release** is the last chronological index event for that path. In this
+  dataset the field therefore means "last first-seen by the public proxy index";
+  consumers must not interpret it as an upstream tag or commit time.
+- **Selected version** is the version carried by that last index event. It is not
+  the proxy's `@latest` version query and it does not apply retractions. Choosing it
+  makes the dependency snapshot agree with the recorded last first-seen event while
+  avoiding another per-module metadata request.
+- **Dependencies** are every `require` edge in the selected version's `.mod`
+  file. Its requirement is a minimum module version, not a solved lock graph and
+  not proof of a direct source-code import. `// indirect` requirements remain
+  graph edges. A dependency module's `replace` and `exclude` directives are not
+  applied by consumers, so the collector does not rewrite these edges. A `tool`
+  directive contributes through its corresponding `require`, if present.
+
+The collector streams `https://index.golang.org/index` as newline-delimited JSON in
+2,000-event pages. Each production run reads at most 500 pages serially; the four
+daily runs publish a partial backfill checkpoint without starting module requests,
+then switch to incremental reads after reaching the current end. Its gzip checkpoint
+stores the inclusive `since` cursor, the
+path/version keys already consumed at that boundary, and only the first/last event
+for the current provider catalog. A changed catalog restarts the feed scan so
+new providers receive their complete history. Subsequent runs read only events after
+the saved cursor. The dependency phase uses `https://proxy.golang.org/cached-only`,
+the endpoint the Go service recommends for bulk analysis, with the identifying
+User-Agent, bounded retries, and `Retry-After` handling. It uses 32 workers and costs
+exactly one selected `.mod` request per attempted module; network work is concurrent,
+while record writes and queue checkpoints remain serialized.
+
+The 2026-12-12 dictionary contains 552,498 Go T1 provider modules. The production
+queue reuses the implemented T0-first, command-coverage-second order and publishes
+records under `data/packages/go/`. The workflow prunes providers that leave the
+current dictionary but refuses a lower Go record count without a manual
+`allow_shrink_reason`. It validates and publishes the dictionary before advancing
+the queue and index checkpoints on `artifact-data`; a failed or cancelled run opens
+or updates the durable package-universe alert. This publish ordering means a cursor
+cannot claim records that the dictionary push did not make visible.
+
+A 2026-12-13 non-publishing dependency pilot used the first 2,000 modules in that
+priority order. To isolate the `.mod` workload before the historical index backfill
+was complete, the pilot selected each module's highest dictionary-observed
+`latest_version`; production instead selects the last complete index event described
+above. The pilot made exactly 2,000 logical HTTP requests and 2,000 network attempts
+in 21.146 seconds with 32 workers: 1,987 succeeded, 13 failed, 157,725 dependency
+edges were parsed, and there were zero HTTP 429 responses and zero timeouts. Thus the
+measured dependency throughput was 94.581 attempted modules/second. This measurement
+does not establish upstream release times or measure complete-workflow Git and
+validation time.
+
+Production runs the Go lane four times per day with a default 25,000-module budget.
+The direct linear projection of the measured dependency phase is
+`25,000 / 94.581 = 264.3 seconds` (4.41 minutes) per run. The four runs provide a
+100,000-module daily budget, so the 552,498-module T1 queue's initial pass takes
+`ceil(552,498 / 100,000) = 6 days` after index backfill. Durable failures remain
+pending for later passes; the pilot's 13 failures therefore prevent a claim that
+every selected version will succeed on its first attempt. The first backfill advances
+by at most 500 index pages, or 1,000,000 feed events, per run and publishes that
+partial cursor after the unchanged dictionary publication step. Four runs therefore
+budget up to 4,000,000 feed events per day (25 days per 100,000,000 events), keeping
+even a large initial scan in a days-to-weeks operating range without claiming an
+unpublished total feed size. Catalog derivation,
+index acquisition, complete dictionary validation, Git commit/rebase/push, and
+run-to-run variance consume the rest of the 180-minute timeout margin; the 4.41-minute
+dependency projection is not presented as an end-to-end runtime.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
 latest release, selected version, and direct dependency; review rights and API
 policy; then run a bounded pilot.
 
-- Go: use the module index/proxy timestamps for versions and `.mod` requirements
-  for the selected version. Module paths, `/vN` identities, replacements, excludes,
-  retracts, and tool submodules require explicit handling.
+- Go is implemented in the preceding phase; its T2 expansion remains gated on a
+  faster official-history acquisition path or a measured higher bounded budget.
 - Packagist: Composer v2 metadata exposes version times and `require`/
   `require-dev`; reuse the static-file concurrency ceiling and current feed/rotation
   ownership.

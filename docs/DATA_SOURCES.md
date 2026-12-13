@@ -183,6 +183,11 @@ or a point could not be confirmed.
   reads `package main` declarations from the source files in the zip and
   publishes command names only. `internal/goproxy/package_index.go` calls
   `https://pkg.go.dev/v1/packages/<module>` with at least 25 ms between calls.
+- Package-universe code: `package_metadata.py` streams `index.golang.org/index`
+  with its `since` cursor and retains the first and last index event for each
+  provider module. It then reads only the last event's `.mod` through the
+  proxy's `/cached-only` endpoint. Index timestamps mean when proxy.golang.org
+  first cached a version; they are not upstream repository release times.
 - Terms: https://proxy.golang.org/ says users "downloading large numbers of
   modules (e.g. for bulk static analysis)" should use `/cached-only`, which we
   do. pkg.go.dev API documentation (https://pkg.go.dev/v1/api) sets 45 queries

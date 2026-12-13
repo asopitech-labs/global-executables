@@ -361,6 +361,7 @@ def test_fetch_backs_off_on_rate_limiting_instead_of_failing(monkeypatch):
     body, transfer = registry_artifact.fetch("https://crates.io/x", 120)
 
     assert body == b"ok" and transfer["status_code"] == 200
+    assert transfer["attempts"] == 2 and transfer["response_statuses"] == [429, 200]
     assert registry_artifact._retry_after_seconds(
         urllib.error.HTTPError("u", 429, "", {"Retry-After": "7"}, None), 1) == 7.0
     assert registry_artifact._retry_after_seconds(
@@ -389,6 +390,7 @@ def test_fetch_retries_transient_server_errors(monkeypatch):
     body, transfer = registry_artifact.fetch("https://center2.conan.io/x")
 
     assert body == b"ok" and transfer["status_code"] == 200
+    assert transfer["attempts"] == 3 and transfer["response_statuses"] == [503, 502, 200]
     assert sleeps == [2.0, 4.0]
 
 
@@ -406,6 +408,7 @@ def test_fetch_surfaces_rate_limiting_once_the_attempts_run_out(monkeypatch):
         registry_artifact.fetch("https://crates.io/x", 120, attempts=3)
     assert len(attempts) == 3
     assert raised.value.status_code == 429
+    assert raised.value.response_statuses == (429, 429, 429)
 
 
 def test_a_source_cannot_claim_exhaustive_with_nothing_on_file(tmp_path, monkeypatch):

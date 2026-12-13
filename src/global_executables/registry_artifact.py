@@ -142,7 +142,8 @@ class RegistryRequestError(RegistryCrawlError):
     """A bounded HTTP attempt set with enough context to diagnose its failure."""
 
     def __init__(self, url: str, category: str, attempts: int, elapsed: float,
-                 detail: str, status_code: int | None = None, operation: str = "http") -> None:
+                 detail: str, status_code: int | None = None, operation: str = "http",
+                 response_statuses: tuple[int, ...] = ()) -> None:
         self.url = url
         self.category = category
         self.attempts = attempts
@@ -150,6 +151,7 @@ class RegistryRequestError(RegistryCrawlError):
         self.detail = detail
         self.status_code = status_code
         self.operation = operation
+        self.response_statuses = response_statuses
         super().__init__(
             f"{operation} {category} after {attempts} attempts in {elapsed:.3f}s at {url}: {detail}"
         )
@@ -235,6 +237,7 @@ def _request_bytes(url: str, timeout: int, headers: dict[str, str] | None = None
                    method: str = "GET", attempts: int = REQUEST_ATTEMPTS) -> tuple[bytes, dict[str, Any]]:
     started = time.monotonic()
     limit = max(1, attempts)
+    response_statuses: list[int] = []
     for attempt in range(1, limit + 1):
         _throttle(url)
         request_headers = {"User-Agent": USER_AGENT, **(headers or {})}
@@ -243,21 +246,28 @@ def _request_bytes(url: str, timeout: int, headers: dict[str, str] | None = None
             with urllib.request.urlopen(request, timeout=timeout) as response:
                 body = b"" if method == "HEAD" else response.read()
                 response_headers = getattr(response, "headers", {})
+                status_code = getattr(response, "status", 200)
+                response_statuses.append(status_code)
                 return body, {"url": url, "status_code": getattr(response, "status", 200),
                               "headers": dict(response_headers.items()),
                               "downloaded_bytes": len(body),
-                              "duration_seconds": round(time.monotonic() - started, 3)}
+                              "duration_seconds": round(time.monotonic() - started, 3),
+                              "attempts": attempt,
+                              "response_statuses": response_statuses}
         except urllib.error.HTTPError as error:
+            response_statuses.append(error.code)
             # Back off on rate limiting and transient upstream failures rather than
             # turning a temporary registry outage into a package verdict.
             if error.code not in RETRYABLE_HTTP_CODES or attempt == limit:
                 raise RegistryRequestError(url, _request_category(error), attempt,
-                                           time.monotonic() - started, str(error), error.code) from error
+                                           time.monotonic() - started, str(error), error.code,
+                                           response_statuses=tuple(response_statuses)) from error
             time.sleep(_retry_after_seconds(error, attempt))
         except (OSError, http.client.HTTPException) as error:
             if attempt == limit:
                 raise RegistryRequestError(url, _request_category(error), attempt,
-                                           time.monotonic() - started, str(error)) from error
+                                           time.monotonic() - started, str(error),
+                                           response_statuses=tuple(response_statuses)) from error
             time.sleep(min(2.0 ** attempt, NETWORK_BACKOFF_CAP))
     raise RegistryCrawlError(f"unreachable retry loop: {url}")
 
@@ -996,7 +1006,8 @@ def _fetch_stage(url: str, timeout: int, operation: str) -> tuple[bytes, dict[st
         if error.operation == operation:
             raise
         raise RegistryRequestError(error.url, error.category, error.attempts, error.elapsed,
-                                   error.detail, error.status_code, operation=operation) from error
+                                   error.detail, error.status_code, operation=operation,
+                                   response_statuses=error.response_statuses) from error
 
 
 def _prepare_checks(state: dict[str, Any], output: Path, key_of: Callable[[dict[str, Any]], Any]) -> dict[str, Any]:
