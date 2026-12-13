@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-12-13T12:00:00Z",
+  "dictionary_revision": "36b995328253bafecb2e4d28ceaa073e43d2553f",
+  "measurement_plan": {
+    "unit": "one distinct dictionary provider package",
+    "primary_metric": "attempted provider packages per collector second",
+    "repetitions": 3,
+    "outlier_rule": "exclude no completed observation",
+    "scope": "local collector over an existing official vcpkg partial clone, including history parse and package-record generation; clone acquisition and production publication are separate"
+  },
+  "provider_populations": {
+    "arch": 6940,
+    "debian": 11885,
+    "macos": 1,
+    "msys2": 464,
+    "shell": 6,
+    "ubuntu": 15232,
+    "vcpkg": 301,
+    "windows": 2,
+    "xmake": 106
+  },
+  "vcpkg": {
+    "source_url": "https://github.com/microsoft/vcpkg",
+    "source_revision": "d07e37a8b507a250a09696253b41e1a82df0240e",
+    "acquisition": {
+      "method": "git clone --filter=blob:limit=128k --no-checkout --no-tags",
+      "elapsed_seconds_single_observation": 10.23,
+      "repository_disk_bytes_after_collection": 125047505,
+      "bytes_note": "repository disk use, not transferred bytes",
+      "variance": "not estimated"
+    },
+    "runs": [
+      {
+        "elapsed_seconds": 16.396,
+        "packages_per_second": 18.358,
+        "records": 300,
+        "dated_records": 172,
+        "dependency_edges": 1658,
+        "exclusions": 1,
+        "failures": 0
+      },
+      {
+        "elapsed_seconds": 15.475,
+        "packages_per_second": 19.45,
+        "records": 300,
+        "dated_records": 172,
+        "dependency_edges": 1658,
+        "exclusions": 1,
+        "failures": 0
+      },
+      {
+        "elapsed_seconds": 15.038,
+        "packages_per_second": 20.016,
+        "records": 300,
+        "dated_records": 172,
+        "dependency_edges": 1658,
+        "exclusions": 1,
+        "failures": 0
+      }
+    ],
+    "median_collector_seconds": 15.475,
+    "median_packages_per_second": 19.45,
+    "output_json_file_bytes": 527771,
+    "eta": {
+      "collector_seconds": 15.475,
+      "arithmetic": "301 attempted providers / 19.450 providers per second",
+      "cold_acquisition_plus_collector_seconds": 25.705,
+      "initial_pass_runs": 1
+    },
+    "known_unknowns": [
+      "rohit-singh-gautam-serializer has a retained versions file but no current default baseline, so it is explicitly excluded rather than assigned an arbitrary retained version.",
+      "Initial registration events containing multiple versions do not prove which version represents birth; those birth releases remain null.",
+      "The clone measurement is one observation; clone-time variance is not estimated.",
+      "Complete dictionary validation and Git publication were not part of the collector timing."
+    ]
+  },
+  "excluded": {
+    "debian": {"eligible_records_per_run": 0, "eta": null, "arithmetic": "11885 / 0 is undefined"},
+    "ubuntu": {
+      "status": "excluded: bounded official stream probe has no measurable total population or safe full-stream ETA",
+      "bounded_launchpad_probe": {
+        "pages": 3,
+        "entries": 225,
+        "page_elapsed_seconds": [2.249121, 2.459949, 2.193154],
+        "total_elapsed_seconds": 6.902224,
+        "entries_per_second": 32.598,
+        "median_page_entries_per_second": 33.346,
+        "total_size_query": "Launchpad server timeout"
+      },
+      "eta": null,
+      "arithmetic": "the 15232 dictionary providers are not the Launchpad publication-entry denominator; total population was unavailable"
+    },
+    "arch": {"eligible_records_per_run": 0, "eta": null, "arithmetic": "6940 / 0 is undefined"},
+    "msys2": {"eligible_records_per_run": 0, "eta": null, "arithmetic": "464 / 0 is undefined"},
+    "macos": {"eligible_records_per_run": 0, "eta": null, "arithmetic": "1 / 0 is undefined"},
+    "windows": {"eligible_records_per_run": 0, "eta": null, "arithmetic": "2 / 0 is undefined"},
+    "shell": {"eligible_records_per_run": 0, "eta": null, "arithmetic": "6 / 0 is undefined"},
+    "xmake": {"eligible_records_per_run": 0, "eta": null, "arithmetic": "106 / 0 is undefined"}
+  }
+}

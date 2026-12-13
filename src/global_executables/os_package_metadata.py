@@ -29,6 +29,8 @@ WINGET_SOURCE_MSIX = "https://cdn.winget.microsoft.com/cache/source.msix"
 WINGET_REPOSITORY_ARCHIVE = (
     "https://codeload.github.com/microsoft/winget-pkgs/tar.gz/refs/heads/master"
 )
+VCPKG_REPOSITORY = "https://github.com/microsoft/vcpkg"
+_VCPKG_VERSION_KEYS = ("version", "version-semver", "version-date", "version-string")
 
 
 @dataclass(frozen=True)
@@ -37,6 +39,408 @@ class ScoopRepository:
 
     path: Path
     source_url: str
+
+
+def _vcpkg_version(entry: dict[str, Any]) -> str | None:
+    for key in _VCPKG_VERSION_KEYS:
+        value = entry.get(key)
+        if isinstance(value, str) and value:
+            return value
+    return None
+
+
+def _vcpkg_display_version(version: str, port_version: Any) -> str:
+    return f"{version}#{port_version}" if isinstance(port_version, int) and port_version else version
+
+
+def _vcpkg_version_path(package: str) -> str:
+    return f"versions/{package[0].casefold()}-/{package}.json"
+
+
+def _git_json(repository: Path, specifier: str) -> dict[str, Any]:
+    value = json.loads(_git(repository, "show", specifier))
+    if not isinstance(value, dict):
+        raise ValueError(f"Git object is not a JSON object: {specifier}")
+    return value
+
+
+def _git_batch(repository: Path, specifiers: Iterable[str]) -> dict[str, bytes | None]:
+    """Read many Git objects through one local batch process."""
+    ordered = list(specifiers)
+    process = subprocess.Popen(
+        ["git", "-C", str(repository), "cat-file", "--batch"],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+    )
+    assert process.stdin is not None and process.stdout is not None
+    process.stdin.write("".join(f"{specifier}\n" for specifier in ordered).encode())
+    process.stdin.close()
+    values: dict[str, bytes | None] = {}
+    for specifier in ordered:
+        header = process.stdout.readline().decode("utf-8", "replace").rstrip("\n")
+        if header.endswith(" missing"):
+            values[specifier] = None
+            continue
+        fields = header.rsplit(" ", 2)
+        if len(fields) != 3 or not fields[2].isdigit():
+            process.kill()
+            raise ValueError(f"unexpected git cat-file response: {header}")
+        size = int(fields[2])
+        values[specifier] = process.stdout.read(size)
+        if process.stdout.read(1) != b"\n":
+            process.kill()
+            raise ValueError("git cat-file object was not newline terminated")
+    returncode = process.wait()
+    if returncode:
+        raise subprocess.CalledProcessError(returncode, process.args)
+    return values
+
+
+def _vcpkg_feature_values(value: Any) -> list[tuple[str, str | None]]:
+    if not isinstance(value, list):
+        return []
+    features = []
+    for item in value:
+        if isinstance(item, str) and item:
+            features.append((item, None))
+        elif isinstance(item, dict) and isinstance(item.get("name"), str):
+            platform = item.get("platform")
+            features.append((
+                item["name"], platform.strip()
+                if isinstance(platform, str) and platform.strip() else None,
+            ))
+    return features
+
+
+def _vcpkg_dependencies(value: dict[str, Any], *, feature: str | None = None,
+                         feature_platform: str | None = None) -> list[
+                             dict[str, Any] | None]:
+    dependencies: list[dict[str, Any] | None] = []
+    raw_dependencies = value.get("dependencies")
+    if not isinstance(raw_dependencies, list):
+        return dependencies
+    for raw in raw_dependencies:
+        if isinstance(raw, str):
+            name = raw
+            requirement = None
+            kind = "runtime"
+            optional = False
+            targets = []
+        elif isinstance(raw, dict):
+            name = raw.get("name")
+            minimum = raw.get("version>=")
+            requirement = f">={minimum}" if isinstance(minimum, str) and minimum else None
+            kind = "build" if raw.get("host") is True else "runtime"
+            optional = raw.get("optional") is True
+            targets = []
+            if isinstance(raw.get("platform"), str) and raw["platform"].strip():
+                targets.append(f"platform={raw['platform'].strip()}")
+            features = _vcpkg_feature_values(raw.get("features"))
+            if features:
+                targets.append("features=" + ",".join(name for name, _ in features))
+                targets.extend(
+                    f"feature-platform={name}:{platform}"
+                    for name, platform in features if platform
+                )
+            if raw.get("default-features") is False:
+                targets.append("default-features=false")
+        else:
+            continue
+        if feature:
+            targets.insert(0, f"feature={feature}")
+        if feature_platform:
+            targets.insert(1, f"feature-platform={feature}:{feature_platform}")
+        dependencies.append(_dependency(
+            name, requirement, kind, optional=optional,
+            target=";".join(item for item in targets if item),
+        ))
+    return dependencies
+
+
+def _vcpkg_manifest_dependencies(value: dict[str, Any]) -> list[dict[str, Any] | None]:
+    dependencies = _vcpkg_dependencies(value)
+    default_features = _vcpkg_feature_values(value.get("default-features"))
+    features = value.get("features")
+    if not default_features or not isinstance(features, dict):
+        return dependencies
+    for feature, platform in default_features:
+        definition = features.get(feature)
+        if isinstance(definition, dict):
+            dependencies.extend(_vcpkg_dependencies(
+                definition, feature=feature, feature_platform=platform))
+    return dependencies
+
+
+def _vcpkg_control_paragraph(body: str) -> dict[str, str]:
+    fields: dict[str, str] = {}
+    current = ""
+    for line in body.splitlines():
+        if line[:1].isspace() and current:
+            fields[current] += " " + line.strip()
+        elif ":" in line:
+            current, value = line.split(":", 1)
+            current = current.strip()
+            fields[current] = value.strip()
+    return fields
+
+
+def _vcpkg_control_dependency(raw: str, feature: str | None) -> dict[str, Any] | None:
+    match = re.match(
+        r"\s*([A-Za-z0-9][A-Za-z0-9._+-]*)(?:\[([^]]+)\])?(?:\s*\(([^)]+)\))?\s*$",
+        raw,
+    )
+    if match is None:
+        return None
+    targets = []
+    if feature:
+        targets.append(f"feature={feature}")
+    if match.group(2):
+        targets.append(f"features={match.group(2).strip()}")
+    if match.group(3):
+        targets.append(f"platform={match.group(3).strip()}")
+    return _dependency(match.group(1), None, "build", target=";".join(targets))
+
+
+def _vcpkg_control_dependencies(body: str) -> list[dict[str, Any] | None]:
+    paragraphs = [
+        _vcpkg_control_paragraph(value)
+        for value in re.split(r"\n\s*\n", body)
+        if value.strip()
+    ]
+    core = next((value for value in paragraphs if "Feature" not in value), {})
+    default_features = {
+        item.strip() for item in core.get("Default-Features", "").split(",") if item.strip()
+    }
+    dependencies: list[dict[str, Any] | None] = []
+    for paragraph in paragraphs:
+        feature = paragraph.get("Feature")
+        if feature and feature not in default_features:
+            continue
+        dependencies.extend(
+            _vcpkg_control_dependency(raw, feature)
+            for raw in paragraph.get("Build-Depends", "").split(",") if raw.strip()
+        )
+    return dependencies
+
+
+def _vcpkg_history_events(repository: Path, packages: Iterable[str],
+                           version_trees: dict[str, dict[str, str]]) -> tuple[
+                               dict[str, tuple[str, str]],
+                               dict[str, dict[str, tuple[str, str]]]]:
+    """Read registry-add and every retained version event in one Git history stream."""
+    paths = {_vcpkg_version_path(package): package for package in packages}
+    process = subprocess.Popen(
+        [
+            "git", "-C", str(repository), "log", "--format=@@@COMMIT %H%x09%cI",
+            "--patch", "--unified=0", "--no-renames", "--", *sorted(paths),
+        ],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+    )
+    assert process.stdout is not None
+    revision = timestamp = ""
+    package: str | None = None
+    new_file = False
+    births: dict[str, tuple[str, str]] = {}
+    events: dict[str, dict[str, tuple[str, str]]] = {}
+    tree_packages = {
+        tree: package for package, trees in version_trees.items() for tree in trees
+    }
+    for line in process.stdout:
+        if line.startswith("@@@COMMIT "):
+            revision, timestamp = line[10:].rstrip("\n").split("\t", 1)
+            package = None
+            new_file = False
+        elif line.startswith("diff --git "):
+            package = None
+            new_file = False
+        elif line.startswith("new file mode "):
+            new_file = True
+        elif line.startswith("+++ b/"):
+            package = paths.get(line[6:].strip())
+        elif package is not None and line.startswith("+"):
+            if new_file:
+                # Git emits newest commits first.  Reassigning retains the oldest
+                # add event if a versions file was ever removed and restored.
+                births[package] = (revision, timestamp)
+            for tree in re.findall(r"[0-9a-f]{40}", line):
+                if tree_packages.get(tree) == package:
+                    # The stream is newest first.  Reassignment retains the
+                    # first registration if a tree was removed and re-added.
+                    events.setdefault(package, {})[tree] = (revision, timestamp)
+    returncode = process.wait()
+    if returncode:
+        stderr = process.stderr.read() if process.stderr is not None else ""
+        raise subprocess.CalledProcessError(returncode, process.args, stderr=stderr)
+    return births, events
+
+
+def collect_vcpkg_registry(repository: Path, packages: Iterable[str], root: Path,
+                            collected_at: str,
+                            source_url: str = VCPKG_REPOSITORY) -> dict[str, Any]:
+    """Collect official curated-registry versions and selected direct dependencies."""
+    started = time.monotonic()
+    requested = list(dict.fromkeys(package for package in packages if package))
+    revision = _git(repository, "rev-parse", "HEAD")
+    baseline = _git_json(repository, f"{revision}:versions/baseline.json").get("default")
+    if not isinstance(baseline, dict):
+        raise ValueError("vcpkg default baseline is missing")
+
+    version_specs = {package: f"{revision}:{_vcpkg_version_path(package)}"
+                     for package in requested}
+    version_bodies = _git_batch(repository, version_specs.values())
+    selected_entries: dict[str, dict[str, Any]] = {}
+    version_entries: dict[str, list[dict[str, Any]]] = {}
+    failures: list[dict[str, str]] = []
+    exclusions: list[dict[str, str]] = []
+    for package in requested:
+        body = version_bodies[version_specs[package]]
+        try:
+            value = json.loads(body) if body is not None else None
+            versions = value.get("versions") if isinstance(value, dict) else None
+            if not isinstance(versions, list) or not versions:
+                raise ValueError("official versions file is absent or empty")
+            version_entries[package] = [entry for entry in versions if isinstance(entry, dict)]
+            target = baseline.get(package)
+            if isinstance(target, dict):
+                target_version = target.get("baseline")
+                target_port = target.get("port-version", 0)
+                matches = [entry for entry in versions if isinstance(entry, dict)
+                           and _vcpkg_version(entry) == target_version
+                           and entry.get("port-version", 0) == target_port]
+                if len(matches) != 1:
+                    raise ValueError("default baseline does not resolve to one version entry")
+                selected_entries[package] = matches[0]
+            else:
+                exclusions.append({
+                    "package": package,
+                    "reason": "provider has no current default baseline",
+                })
+        except Exception as error:
+            failures.append({"package": package, "error": f"{type(error).__name__}: {error}"})
+
+    selected_trees = {
+        package: entry["git-tree"] for package, entry in selected_entries.items()
+        if isinstance(entry.get("git-tree"), str) and entry["git-tree"]
+    }
+    for package in sorted(set(selected_entries) - set(selected_trees)):
+        failures.append({"package": package, "error": "selected version has no git-tree"})
+        selected_entries.pop(package)
+    version_trees = {
+        package: {
+            entry["git-tree"]: _vcpkg_display_version(
+                version, entry.get("port-version", 0))
+            for entry in version_entries[package]
+            if isinstance(entry.get("git-tree"), str)
+            and (version := _vcpkg_version(entry)) is not None
+        }
+        for package in selected_entries
+    }
+    births, releases = _vcpkg_history_events(repository, selected_entries, version_trees)
+
+    manifest_specs = [
+        specifier for package, tree in selected_trees.items()
+        for specifier in (f"{tree}:vcpkg.json", f"{tree}:CONTROL")
+        if package in selected_entries
+    ]
+    manifest_bodies = _git_batch(repository, manifest_specs)
+    birth_specs = {
+        package: f"{event[0]}:{_vcpkg_version_path(package)}"
+        for package, event in births.items() if package in selected_entries
+    }
+    birth_bodies = _git_batch(repository, birth_specs.values())
+    birth_versions: dict[str, str] = {}
+    for package, specifier in birth_specs.items():
+        body = birth_bodies[specifier]
+        if body is None:
+            continue
+        value = json.loads(body)
+        versions = value.get("versions") if isinstance(value, dict) else None
+        if not isinstance(versions, list):
+            continue
+        registered = [entry for entry in versions if isinstance(entry, dict)]
+        if len(registered) == 1:
+            birth_version = _vcpkg_version(registered[0])
+            if birth_version is not None:
+                birth_versions[package] = _vcpkg_display_version(
+                    birth_version, registered[0].get("port-version", 0))
+        for entry in registered:
+            tree = entry.get("git-tree") if isinstance(entry, dict) else None
+            if isinstance(tree, str) and tree in version_trees[package]:
+                releases.setdefault(package, {}).setdefault(tree, births[package])
+    records: list[dict[str, Any]] = []
+    for package, entry in selected_entries.items():
+        try:
+            version = _vcpkg_version(entry)
+            if version is None:
+                raise ValueError("selected version entry has no version")
+            selected_version = _vcpkg_display_version(version, entry.get("port-version", 0))
+            tree = selected_trees[package]
+            manifest_body = manifest_bodies[f"{tree}:vcpkg.json"]
+            control_body = manifest_bodies[f"{tree}:CONTROL"]
+            if manifest_body is not None:
+                manifest = json.loads(manifest_body)
+                if not isinstance(manifest, dict):
+                    raise ValueError("selected vcpkg.json is not an object")
+                dependencies = _vcpkg_manifest_dependencies(manifest)
+            elif control_body is not None:
+                dependencies = _vcpkg_control_dependencies(control_body.decode("utf-8"))
+            else:
+                raise ValueError("selected git-tree has neither vcpkg.json nor CONTROL")
+
+            first = None
+            birth_event = births.get(package)
+            if birth_event and package in birth_versions:
+                first = _release(
+                    birth_versions[package], birth_event[1],
+                    _commit_url(source_url, birth_event[0]))
+            package_releases = releases.get(package, {})
+            latest_tree, release_event = max(
+                package_releases.items(),
+                key=lambda item: (item[1][1], version_trees[package][item[0]]),
+                default=(None, None),
+            )
+            last = _release(
+                version_trees[package][latest_tree], release_event[1],
+                _commit_url(source_url, release_event[0]),
+            ) if release_event and latest_tree else None
+            dependency_url = (
+                "https://api.github.com/repos/microsoft/vcpkg/git/trees/" + tree
+            )
+            records.append(_record(
+                "vcpkg", package, first, last, selected_version, dependencies,
+                [
+                    ("versions", f"{source_url}/blob/{revision}/"
+                     f"{_vcpkg_version_path(package)}",
+                     "vcpkg-git-registry-history-and-default-baseline"),
+                    ("dependencies", dependency_url,
+                     "vcpkg-selected-git-tree-manifest"),
+                ],
+                collected_at,
+            ))
+        except Exception as error:
+            failures.append({"package": package, "error": f"{type(error).__name__}: {error}"})
+    publish_package_records(root, records)
+    elapsed = time.monotonic() - started
+    return {
+        "ecosystem": "vcpkg",
+        "provider_population": len(requested),
+        "records": len(records),
+        "dated_records": sum(
+            record["first_version"] is not None and record["last_version"] is not None
+            for record in records
+        ),
+        "dependency_edges": sum(len(record["dependencies"]) for record in records),
+        "exclusions": len(exclusions),
+        "excluded_packages": exclusions,
+        "failures": len(failures),
+        "failed_packages": failures,
+        "source_revision": revision,
+        "elapsed_seconds": round(elapsed, 3),
+        "packages_per_second": round(len(requested) / elapsed, 3) if elapsed else None,
+    }
 
 
 def _git(repository: Path, *arguments: str) -> str:

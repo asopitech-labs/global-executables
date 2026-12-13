@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 from global_executables.os_package_metadata import (  # noqa: E402
     ScoopRepository,
     collect_scoop_repositories,
+    collect_vcpkg_registry,
     collect_winget_snapshot,
 )
 
@@ -62,6 +63,14 @@ def main(argv: list[str] | None = None) -> None:
     winget.add_argument("--report", type=Path)
     winget.add_argument("--checkpoint-next", type=Path)
 
+    vcpkg = commands.add_parser("vcpkg")
+    vcpkg.add_argument("--repository", type=Path, required=True)
+    vcpkg.add_argument("--packages", type=Path, required=True)
+    vcpkg.add_argument("--root", type=Path, required=True)
+    vcpkg.add_argument("--collected-at", default=_utc_now())
+    vcpkg.add_argument("--report", type=Path)
+    vcpkg.add_argument("--checkpoint-next", type=Path)
+
     args = parser.parse_args(argv)
     if args.command == "scoop":
         report = collect_scoop_repositories(
@@ -75,7 +84,7 @@ def main(argv: list[str] | None = None) -> None:
             "provider_population": report["provider_population"],
             "records": report["records"],
         }
-    else:
+    elif args.command == "winget":
         report = collect_winget_snapshot(
             args.archive, args.source_msix, _packages(args.packages),
             args.root, args.collected_at,
@@ -84,6 +93,18 @@ def main(argv: list[str] | None = None) -> None:
             "schema_version": 1,
             "ecosystem": "winget",
             "collected_at": args.collected_at,
+            "provider_population": report["provider_population"],
+            "records": report["records"],
+        }
+    else:
+        report = collect_vcpkg_registry(
+            args.repository, _packages(args.packages), args.root, args.collected_at,
+        )
+        checkpoint = {
+            "schema_version": 1,
+            "ecosystem": "vcpkg",
+            "collected_at": args.collected_at,
+            "source_revision": report["source_revision"],
             "provider_population": report["provider_population"],
             "records": report["records"],
         }

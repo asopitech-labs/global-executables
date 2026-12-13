@@ -79,6 +79,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert 'cron: "17 1,7,13,19 * * *"' in triggers
     assert 'cron: "47 2 * * *"' in triggers
     assert 'cron: "37 3 * * *"' in triggers
+    assert 'cron: "7 4 * * 0"' in triggers
     assert "workflow_dispatch:" in triggers
     assert "crates-full" in triggers
     assert "rubygems-full" in triggers
@@ -87,6 +88,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "packagist-refresh" in triggers
     assert "nuget-refresh" in triggers
     assert "desktop-manifests" in triggers
+    assert "vcpkg-registry" in triggers
     assert "group: package-universe-metadata" in universe
     assert "cancel-in-progress: false" in universe
     assert "package_metadata_bulk.py download crates" in universe
@@ -97,6 +99,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "package_metadata_crawl.py run nuget" in universe
     assert "os_package_metadata.py scoop" in universe
     assert "os_package_metadata.py winget" in universe
+    assert "os_package_metadata.py vcpkg" in universe
     assert "package_metadata_bulk.py download winget-repository" in universe
     assert "package_metadata_bulk.py download winget-source" in universe
     assert "package_metadata_crawl.py go-index" in universe
@@ -119,6 +122,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "Refusing unexplained NuGet package shrink" in universe
     assert "Refusing unexplained Scoop package shrink" in universe
     assert "Refusing unexplained winget package shrink" in universe
+    assert "Refusing unexplained vcpkg package shrink" in universe
     assert "inputs.allow_shrink_reason" in universe
     assert "push origin HEAD:dictionary" in universe
     assert "push origin HEAD:artifact-data" in universe
@@ -131,8 +135,9 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "data/production/package-universe-state/nuget.json" in universe
     assert "data/production/package-universe-state/scoop.next.json" in universe
     assert "data/production/package-universe-state/winget.next.json" in universe
+    assert "data/production/package-universe-state/vcpkg.next.json" in universe
     assert universe.index("push origin HEAD:dictionary") < universe.index(
-        'for checkpoint in scoop winget; do'
+        'for checkpoint in scoop winget vcpkg; do'
     )
     assert "needs.publish.result == 'failure'" in universe
 
