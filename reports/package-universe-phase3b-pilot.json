@@ -1,0 +1,56 @@
+{
+  "observed_at": "2026-12-13T10:41:50+09:00",
+  "environment": {
+    "host": "hayabusa-dbook",
+    "kernel": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+    "load_after_runs": [2.54, 3.8, 3.11]
+  },
+  "plan": {
+    "primary_metric": "attempted provider packages per elapsed second",
+    "repetitions": 3,
+    "order": "Packagist and NuGet runs interleaved",
+    "outlier_exclusion": "none",
+    "sample": "first 20 package names for each ecosystem in the 2026-12-13 dictionary provider order"
+  },
+  "provider_population": {
+    "packagist": 11375,
+    "nuget": 9161,
+    "conan": 337
+  },
+  "runs": {
+    "packagist": [
+      {"elapsed_seconds": 0.57, "packages": 20, "requests": 20, "dated_records": 20,
+       "dependency_edges": 150, "failures": 0, "http_429_responses": 0,
+       "timeouts": 0, "packages_per_second": 35.088},
+      {"elapsed_seconds": 0.293, "packages": 20, "requests": 20, "dated_records": 20,
+       "dependency_edges": 150, "failures": 0, "http_429_responses": 0,
+       "timeouts": 0, "packages_per_second": 68.259},
+      {"elapsed_seconds": 0.334, "packages": 20, "requests": 20, "dated_records": 20,
+       "dependency_edges": 150, "failures": 0, "http_429_responses": 0,
+       "timeouts": 0, "packages_per_second": 59.88}
+    ],
+    "nuget": [
+      {"elapsed_seconds": 0.946, "packages": 20, "requests": 22, "dated_records": 20,
+       "dependency_edges": 0, "failures": 0, "http_429_responses": 0,
+       "timeouts": 0, "packages_per_second": 21.142},
+      {"elapsed_seconds": 0.924, "packages": 20, "requests": 22, "dated_records": 20,
+       "dependency_edges": 0, "failures": 0, "http_429_responses": 0,
+       "timeouts": 0, "packages_per_second": 21.645},
+      {"elapsed_seconds": 1.04, "packages": 20, "requests": 22, "dated_records": 20,
+       "dependency_edges": 0, "failures": 0, "http_429_responses": 0,
+       "timeouts": 0, "packages_per_second": 19.231}
+    ],
+    "conan_index_only": [
+      {"elapsed_seconds": 2.2, "declared_recipes": 1982, "downloaded_bytes": 4530623},
+      {"elapsed_seconds": 2.211, "declared_recipes": 1982, "downloaded_bytes": 4530623},
+      {"elapsed_seconds": 2.566, "declared_recipes": 1982, "downloaded_bytes": 4530623}
+    ]
+  },
+  "discarded_preflight": [{
+    "ecosystem": "nuget",
+    "packages": 20,
+    "elapsed_seconds": 0.52,
+    "failures": 20,
+    "reason": "the first implementation did not decompress the RegistrationBaseUrl/3.6.0 gzip representation; the client was fixed before the three reported runs"
+  }]
+}

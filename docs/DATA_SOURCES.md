@@ -230,6 +230,10 @@ or a point could not be confirmed.
   The schedule (`17 */6 * * *`) avoids the top of the hour. CI forwards its configured
   registry contact in the User-Agent, and the local booster refuses to start without
   `CONTACT`; both User-Agents also identify the public repository.
+- Package universe: the production provider lane reads the same official Composer
+  v2 P2 static files with 20 workers, refuses to start without `REGISTRY_CONTACT`,
+  and records Packagist `published-time`/`time` plus selected-version `require` and
+  `require-dev` metadata.
 
 ### NuGet
 
@@ -248,6 +252,9 @@ or a point could not be confirmed.
 - Status: OK. The search URL is hard-coded rather than read from the service
   index; reading it from the index would follow NuGet's documented client
   behaviour if the host changes.
+- Package universe: the production provider lane reads the official SemVer 2
+  RegistrationBaseUrl and its page objects. It preserves dependency target
+  frameworks and treats the documented 1900 unlisting sentinel as an unknown date.
 
 ### ConanCenter
 
@@ -261,6 +268,10 @@ or a point could not be confirmed.
 - Terms: https://conan.io/terms-conditions covers the conan.io website; we
   found no terms specific to the center2 remote (**unverified**).
 - Status: OK; center2 terms unverified.
+- Package universe: excluded. The bulk index has recipes and requirements but no
+  version publication timestamp. Recipe-repository commit time and crawl time are
+  not release records, and the center2 API does not document a bulk source joining
+  version registration history to option/settings-dependent dependencies.
 
 ### vcpkg and xmake-repo
 

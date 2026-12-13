@@ -70,36 +70,47 @@ def test_daily_ci_owns_the_bounded_npm_critical_population():
     assert "ALLOW_CI_OWNED_NPM=1" in npm_job
 
 
-def test_package_universe_runs_bulk_and_bounded_go_lanes_as_a_single_writer():
+def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_writer():
     universe = workflow("package-universe.yml")
     triggers = trigger_block(universe)
 
     assert 'cron: "23 5 * * *"' in triggers
     assert 'cron: "53 5 * * 1"' in triggers
     assert 'cron: "17 1,7,13,19 * * *"' in triggers
+    assert 'cron: "47 2 * * *"' in triggers
     assert "workflow_dispatch:" in triggers
     assert "crates-full" in triggers
     assert "rubygems-full" in triggers
     assert "rubygems-delta" in triggers
     assert "go-refresh" in triggers
+    assert "packagist-refresh" in triggers
+    assert "nuget-refresh" in triggers
     assert "group: package-universe-metadata" in universe
     assert "cancel-in-progress: false" in universe
     assert "package_metadata_bulk.py download crates" in universe
     assert "package_metadata_bulk.py download rubygems" in universe
     assert "package_metadata_bulk.py download rubygems-compact" in universe
     assert "package_metadata_crawl.py run go" in universe
+    assert "package_metadata_crawl.py run packagist" in universe
+    assert "package_metadata_crawl.py run nuget" in universe
     assert "package_metadata_crawl.py go-index" in universe
     assert "package_metadata_crawl.py catalog" in universe
     assert "go-index.json.gz" in universe
     assert "--max-pages 500 --allow-incomplete" in universe
     assert "--workers 32" in universe
     assert "inputs.go_budget || '25000'" in universe
+    assert "inputs.packagist_budget || '20000'" in universe
+    assert "inputs.nuget_budget || '2000'" in universe
+    assert "--workers 20" in universe
+    assert "REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}" in universe
     assert " pypi" not in universe.lower()
     assert " npm" not in universe.lower()
     assert "tools/validate_dictionary.py" in universe
     assert "Refusing unexplained crates package shrink" in universe
     assert "Refusing unexplained RubyGems package shrink" in universe
     assert "Refusing unexplained Go package shrink" in universe
+    assert "Refusing unexplained Packagist package shrink" in universe
+    assert "Refusing unexplained NuGet package shrink" in universe
     assert "inputs.allow_shrink_reason" in universe
     assert "push origin HEAD:dictionary" in universe
     assert "push origin HEAD:artifact-data" in universe
@@ -108,6 +119,8 @@ def test_package_universe_runs_bulk_and_bounded_go_lanes_as_a_single_writer():
     )
     assert "rubygems-compact-full-baseline.json" in universe
     assert "data/production/package-universe-state/go.json" in universe
+    assert "data/production/package-universe-state/packagist.json" in universe
+    assert "data/production/package-universe-state/nuget.json" in universe
     assert "needs.publish.result == 'failure'" in universe
 
 

@@ -1,3 +1,5 @@
+import gzip
+import importlib.util
 import json
 import threading
 import time
@@ -16,7 +18,9 @@ from global_executables.package_metadata import (
     go_module_package,
     load_go_index_history,
     npm_package,
+    nuget_registration_package,
     package_record_path,
+    packagist_package,
     provider_package_catalog,
     provider_package_versions,
     prune_package_records,
@@ -32,6 +36,11 @@ from global_executables.search import Dataset
 
 ROOT = Path(__file__).parents[1]
 OBSERVED = "2026-12-11T08:00:00Z"
+CRAWL_SCRIPT = ROOT / "tools/package_metadata_crawl.py"
+CRAWL_SPEC = importlib.util.spec_from_file_location("package_metadata_crawl", CRAWL_SCRIPT)
+assert CRAWL_SPEC and CRAWL_SPEC.loader
+crawl_cli = importlib.util.module_from_spec(CRAWL_SPEC)
+CRAWL_SPEC.loader.exec_module(crawl_cli)
 
 
 def validate(record):
@@ -124,6 +133,134 @@ exclude example.com/indirect v0.3.0
         {"name": "example.com/raw", "requirement": "v2.0.0",
          "kind": "runtime", "optional": False},
     ]
+
+
+def test_packagist_expands_minified_versions_and_uses_registry_publication_time():
+    url = "https://repo.packagist.org/p2/acme/demo.json"
+    record = packagist_package({
+        "minified": "composer/2.0",
+        "packages": {"acme/demo": [
+            {
+                "name": "acme/demo", "version": "2.0.0",
+                "version_normalized": "2.0.0.0",
+                "time": "2024-01-01T00:00:00+00:00",
+                "published-time": "2024-01-01T00:05:00+00:00",
+                "require": {"php": "^8.2", "acme/runtime": "^2"},
+                "require-dev": {"phpunit/phpunit": "^11"},
+            },
+            {
+                "version": "1.0.0", "version_normalized": "1.0.0.0",
+                "time": "2020-01-01T00:00:00+00:00",
+                "published-time": "2020-01-01T00:03:00+00:00",
+                "require-dev": "__unset",
+            },
+        ]},
+    }, "acme/demo", url, OBSERVED)
+
+    validate(record)
+    assert record["first_version"] == {
+        "version": "1.0.0", "published_at": "2020-01-01T00:03:00Z", "source_url": url,
+    }
+    assert record["last_version"]["version"] == record["dependency_version"] == "2.0.0"
+    assert record["dependencies"] == [
+        {"name": "acme/runtime", "requirement": "^2", "kind": "runtime", "optional": False},
+        {"name": "php", "requirement": "^8.2", "kind": "runtime", "optional": False},
+        {"name": "phpunit/phpunit", "requirement": "^11", "kind": "development",
+         "optional": False},
+    ]
+
+
+def test_nuget_registration_selects_highest_stable_and_unions_target_dependencies():
+    url = "https://api.nuget.org/v3/registration5-gz-semver2/acme.tool/index.json"
+    page_url = url + "#page"
+    pages = {
+        page_url: {"items": [
+            {"catalogEntry": {
+                "@id": "https://api.nuget.org/v3/catalog0/acme.tool.1.0.0.json",
+                "id": "Acme.Tool", "version": "1.0.0", "listed": True,
+                "published": "2020-01-01T00:00:00Z",
+            }},
+            {"catalogEntry": {
+                "@id": "https://api.nuget.org/v3/catalog0/acme.tool.2.0.0-beta.1.json",
+                "id": "Acme.Tool", "version": "2.0.0-beta.1", "listed": True,
+                "published": "2024-02-01T00:00:00Z",
+            }},
+            {"catalogEntry": {
+                "@id": "https://api.nuget.org/v3/catalog0/acme.tool.1.5.0.json",
+                "id": "Acme.Tool", "version": "1.5.0", "listed": True,
+                "published": "2024-01-01T00:00:00Z",
+                "dependencyGroups": [
+                    {"targetFramework": "net8.0", "dependencies": [
+                        {"id": "Runtime", "range": "[2.0.0, )"},
+                    ]},
+                    {"targetFramework": "netstandard2.0", "dependencies": [
+                        {"id": "Runtime", "range": "[1.0.0, )"},
+                    ]},
+                ],
+            }},
+        ]},
+    }
+    record = nuget_registration_package(
+        {"items": [{"@id": page_url}]}, "Acme.Tool", url, OBSERVED,
+        lambda request_url: pages[request_url],
+    )
+
+    validate(record)
+    assert record["first_version"]["version"] == "1.0.0"
+    assert record["last_version"]["version"] == "2.0.0-beta.1"
+    assert record["dependency_version"] == "1.5.0"
+    assert record["dependencies"] == [
+        {"name": "Runtime", "requirement": "[1.0.0, )", "kind": "runtime",
+         "optional": False, "target": "netstandard2.0"},
+        {"name": "Runtime", "requirement": "[2.0.0, )", "kind": "runtime",
+         "optional": False, "target": "net8.0"},
+    ]
+
+
+def test_nuget_does_not_turn_unlisting_sentinel_into_partial_history_dates():
+    url = "https://api.nuget.org/v3/registration5-gz-semver2/acme.tool/index.json"
+    record = nuget_registration_package({"items": [{"items": [
+        {"catalogEntry": {"id": "Acme.Tool", "version": "1.0.0", "listed": False,
+                          "published": "1900-01-01T00:00:00Z"}},
+        {"catalogEntry": {"id": "Acme.Tool", "version": "2.0.0", "listed": True,
+                          "published": "2024-01-01T00:00:00Z"}},
+    ]}]}, "Acme.Tool", url, OBSERVED, lambda _url: None)
+
+    validate(record)
+    assert record["first_version"] is None and record["last_version"] is None
+    assert record["dependency_version"] == "2.0.0"
+    assert record["dependency_status"] == "known"
+
+
+def test_measured_fetcher_decodes_nuget_registration_gzip(monkeypatch):
+    transfer = {"attempts": 1, "response_statuses": [200]}
+    monkeypatch.setattr(
+        crawl_cli, "fetch",
+        lambda _url, headers=None: (gzip.compress(b'{"items": []}'), transfer),
+    )
+
+    measured = crawl_cli.MeasuredFetcher("nuget")
+    assert measured.json("https://api.nuget.org/registration") == {"items": []}
+    assert measured.report() == {
+        "logical_http_requests": 1, "network_attempts": 1, "http_429_responses": 0,
+    }
+
+
+def test_packagist_fetcher_requires_and_sends_contact(monkeypatch):
+    monkeypatch.delenv("REGISTRY_CONTACT", raising=False)
+    with pytest.raises(ValueError, match="REGISTRY_CONTACT"):
+        crawl_cli.MeasuredFetcher("packagist")
+
+    seen = {}
+    monkeypatch.setenv("REGISTRY_CONTACT", "registry@example.test")
+
+    def fake_fetch(_url, headers=None):
+        seen.update(headers or {})
+        return b"{}", {"attempts": 1, "response_statuses": [200]}
+
+    monkeypatch.setattr(crawl_cli, "fetch", fake_fetch)
+    assert crawl_cli.MeasuredFetcher("packagist").json("https://repo.packagist.org/p2/x/y.json") == {}
+    assert "mailto=registry@example.test" in seen["User-Agent"]
 
 
 def test_go_mod_parser_rejects_incomplete_require_blocks():
