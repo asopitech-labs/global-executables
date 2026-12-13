@@ -376,9 +376,14 @@ daily runs publish a partial backfill checkpoint without starting module request
 then switch to incremental reads after reaching the current end. Its gzip checkpoint
 stores the inclusive `since` cursor, the
 path/version keys already consumed at that boundary, and only the first/last event
-for the current provider catalog. A changed catalog restarts the feed scan so
-new providers receive their complete history. Subsequent runs read only events after
-the saved cursor. The dependency phase uses `https://proxy.golang.org/cached-only`,
+accumulated for modules encountered in any provider catalog. A changed catalog updates
+the checkpoint's catalog digest without resetting its cursor or retained histories;
+publication filters those histories and derives records against the current catalog.
+Newly added catalog modules accumulate events only as the feed passes them after the
+saved cursor. If their earlier events predate that cursor, their birth history is
+partial and the true first-cache event remains unknown rather than triggering an
+unbounded rescan. Subsequent runs read only events after the saved cursor. The
+dependency phase uses `https://proxy.golang.org/cached-only`,
 the endpoint the Go service recommends for bulk analysis, with the identifying
 User-Agent, bounded retries, and `Retry-After` handling. It uses 32 workers and costs
 exactly one selected `.mod` request per attempted module; network work is concurrent,

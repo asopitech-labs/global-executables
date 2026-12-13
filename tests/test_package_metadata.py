@@ -200,6 +200,68 @@ def test_go_index_refresh_resumes_inclusive_boundary_and_filters_targets(tmp_pat
     assert "since=2020-01-03T00%3A00%3A00Z" in calls[2]
 
 
+def test_go_index_catalog_change_preserves_cursor_and_histories(tmp_path):
+    state = tmp_path / "go-index.json.gz"
+    first_pages = [(
+        '{"Path":"example.com/demo","Version":"v1.0.0",'
+        '"Timestamp":"2020-01-01T00:00:00Z"}\n'
+        '{"Path":"example.com/demo","Version":"v1.1.0",'
+        '"Timestamp":"2020-01-02T00:00:00Z"}\n'
+        '{"Path":"example.com/retired","Version":"v1.0.0",'
+        '"Timestamp":"2020-01-02T00:00:00Z"}\n'
+    ).encode()]
+
+    first_report = refresh_go_index(
+        ["example.com/demo", "example.com/retired"], state,
+        lambda _url: first_pages.pop(0), OBSERVED, page_size=3, max_pages=1,
+    )
+    assert first_report["complete"] is False
+    assert first_report["cursor"] == "2020-01-02T00:00:00Z"
+
+    calls = []
+    resumed_pages = [
+        (
+            '{"Path":"example.com/demo","Version":"v1.1.0",'
+            '"Timestamp":"2020-01-02T00:00:00Z"}\n'
+            '{"Path":"example.com/retired","Version":"v1.0.0",'
+            '"Timestamp":"2020-01-02T00:00:00Z"}\n'
+            '{"Path":"example.com/new","Version":"v1.0.0",'
+            '"Timestamp":"2020-01-03T00:00:00Z"}\n'
+        ).encode(),
+        (
+            '{"Path":"example.com/new","Version":"v1.0.0",'
+            '"Timestamp":"2020-01-03T00:00:00Z"}\n'
+        ).encode(),
+    ]
+
+    def fetch(url):
+        calls.append(url)
+        return resumed_pages.pop(0)
+
+    report = refresh_go_index(
+        ["example.com/demo", "example.com/new"], state, fetch, OBSERVED,
+        page_size=3,
+    )
+
+    assert report["catalog_changed"] is True
+    assert report["state_reset"] is False
+    assert report["complete"] is True
+    assert report["histories"] == 3
+    assert "since=2020-01-02T00%3A00%3A00Z" in calls[0]
+    assert load_go_index_history(
+        state, ["example.com/demo", "example.com/new"]
+    ) == {
+        "example.com/demo": {
+            "first": {"version": "v1.0.0", "timestamp": "2020-01-01T00:00:00Z"},
+            "last": {"version": "v1.1.0", "timestamp": "2020-01-02T00:00:00Z"},
+        },
+        "example.com/new": {
+            "first": {"version": "v1.0.0", "timestamp": "2020-01-03T00:00:00Z"},
+            "last": {"version": "v1.0.0", "timestamp": "2020-01-03T00:00:00Z"},
+        },
+    }
+
+
 def test_rubygems_joins_history_to_current_dependencies():
     versions_url = "https://rubygems.org/api/v1/versions/demo.json"
     latest_url = "https://rubygems.org/api/v1/gems/demo.json"
