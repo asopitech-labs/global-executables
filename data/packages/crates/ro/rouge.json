@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.2",
-    "published_at": "2026-12-09T22:14:23.735654Z",
+    "version": "0.14.0",
+    "published_at": "2026-12-12T14:09:52.428636Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.2",
+  "dependency_version": "0.14.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -93,6 +93,13 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "mac-usernotifications",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "muda",
       "requirement": "^0.22.1",
       "kind": "runtime",
@@ -112,13 +119,6 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
-    },
-    {
-      "name": "notify-rust",
-      "requirement": "^4.19",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "objc2",
@@ -219,8 +219,15 @@
       "target": "cfg(target_os = \"android\")"
     },
     {
+      "name": "rfd",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"ios\", target_os = \"android\")))"
+    },
+    {
       "name": "rouge-core",
-      "requirement": "^0.20.1",
+      "requirement": "^0.21.0",
       "kind": "runtime",
       "optional": false
     },
@@ -232,7 +239,7 @@
     },
     {
       "name": "rouge-markdown",
-      "requirement": "^0.11.7",
+      "requirement": "^0.11.8",
       "kind": "runtime",
       "optional": true
     },
@@ -244,13 +251,13 @@
     },
     {
       "name": "rouge-render",
-      "requirement": "^0.12.2",
+      "requirement": "^0.12.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rouge-syntax",
-      "requirement": "^0.9.9",
+      "requirement": "^0.9.10",
       "kind": "runtime",
       "optional": true
     },
@@ -276,13 +283,13 @@
     },
     {
       "name": "rouge-webview",
-      "requirement": "^0.12.1",
+      "requirement": "^0.12.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rouge-widgets",
-      "requirement": "^0.16.2",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
@@ -423,7 +430,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

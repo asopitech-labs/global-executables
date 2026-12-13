@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "cx-query",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-12T06:56:25.396469Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.1",
+    "published_at": "2026-12-12T07:32:47.866772Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-executor",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "async-io",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "event-listener",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

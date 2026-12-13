@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.2",
-    "published_at": "2026-09-28T06:42:22.826718Z",
+    "version": "0.2.3",
+    "published_at": "2026-12-12T06:40:13.545242Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.2.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -38,6 +38,13 @@
       "requirement": "^6",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"android\"))"
     },
     {
       "name": "ratatui",
@@ -68,7 +75,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

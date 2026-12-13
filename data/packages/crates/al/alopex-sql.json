@@ -8,40 +8,40 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.16",
-    "published_at": "2026-10-19T11:04:00.299491Z",
+    "version": "0.8.17",
+    "published_at": "2026-12-12T07:17:47.270000Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.16",
+  "dependency_version": "0.8.17",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "alopex-core",
-      "requirement": "=0.8.16",
+      "requirement": "=0.8.17",
       "kind": "build",
       "optional": false
     },
     {
       "name": "alopex-core",
-      "requirement": "=0.8.16",
+      "requirement": "=0.8.17",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "arrow-array",
-      "requirement": "^53",
+      "requirement": "^60.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "arrow-ipc",
-      "requirement": "^53",
+      "requirement": "^60.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "arrow-schema",
-      "requirement": "^53",
+      "requirement": "^60.1",
       "kind": "runtime",
       "optional": false
     },
@@ -130,6 +130,13 @@
       "optional": false
     },
     {
+      "name": "libloading",
+      "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "md-5",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -137,7 +144,7 @@
     },
     {
       "name": "parquet",
-      "requirement": "^53",
+      "requirement": "^60.1",
       "kind": "runtime",
       "optional": false
     },
@@ -167,7 +174,7 @@
     },
     {
       "name": "rusqlite",
-      "requirement": "^0.31",
+      "requirement": "^0.41",
       "kind": "build",
       "optional": false
     },
@@ -227,7 +234,7 @@
     },
     {
       "name": "thrift",
-      "requirement": "=0.17.0",
+      "requirement": "=0.24.0",
       "kind": "runtime",
       "optional": false
     },
@@ -238,6 +245,18 @@
       "optional": true
     },
     {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "uuid",
       "requirement": "^1.19",
       "kind": "runtime",
@@ -245,7 +264,7 @@
     },
     {
       "name": "zstd",
-      "requirement": "=0.13.3",
+      "requirement": "=0.14.3",
       "kind": "runtime",
       "optional": false
     }
@@ -254,7 +273,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

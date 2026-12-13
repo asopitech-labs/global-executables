@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-03T08:10:31.210788Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-13T00:46:52.215013Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -70,48 +70,48 @@
       "optional": true
     },
     {
-      "name": "leptos",
-      "requirement": "^0.9.0-rc0",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "leptos",
-      "requirement": "^0.9.0-rc0",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(target_arch = \"wasm32\")"
-    },
-    {
       "name": "leptoskit",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "leptoskit_apm",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "leptoskit_config",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "leptoskit_reactive",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "leptoskit_testing",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "reactive_graph",
-      "requirement": "^0.3.0-rc0",
+      "name": "leptoskit_web",
+      "requirement": "^0.5.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "leptoskit_web",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "reqwest",
@@ -203,7 +203,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

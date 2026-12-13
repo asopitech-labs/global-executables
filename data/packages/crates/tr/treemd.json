@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-11-29T23:06:34.191498Z",
+    "version": "0.13.0",
+    "published_at": "2026-12-13T01:59:20.820290Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "0.13.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,6 +49,12 @@
       "name": "color-eyre",
       "requirement": "^0.6",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.7",
+      "kind": "build",
       "optional": false
     },
     {
@@ -145,7 +151,7 @@
     },
     {
       "name": "ratatui-image",
-      "requirement": "^11.1",
+      "requirement": "^12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -163,8 +169,20 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "same-file",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_ignored",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -180,6 +198,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "siphasher",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "strum",
@@ -246,13 +270,20 @@
       "requirement": "^3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "xattr",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

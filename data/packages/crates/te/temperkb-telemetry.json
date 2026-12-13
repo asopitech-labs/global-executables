@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.5",
-    "published_at": "2026-11-16T23:29:03.879648Z",
+    "version": "0.6.6",
+    "published_at": "2026-12-12T11:08:57.895991Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.5",
+  "dependency_version": "0.6.6",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "axum",
       "requirement": "^0.8",
@@ -29,6 +35,12 @@
     },
     {
       "name": "opentelemetry",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-http",
       "requirement": "^0.33",
       "kind": "runtime",
       "optional": false
@@ -106,6 +118,12 @@
       "optional": false
     },
     {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -128,13 +146,19 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "vercel_runtime",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

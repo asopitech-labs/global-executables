@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.66",
-    "published_at": "2026-11-02T12:22:27.884578Z",
+    "version": "0.0.68",
+    "published_at": "2026-12-12T07:48:01.126468Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.66",
+  "dependency_version": "0.0.68",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -38,7 +38,7 @@
     {
       "name": "chacha20poly1305",
       "requirement": "^0.11",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -67,15 +67,9 @@
       "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
-      "name": "hkdf",
-      "requirement": "^0.13",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "hmac",
       "requirement": "^0.13",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -87,13 +81,13 @@
     },
     {
       "name": "ml-dsa",
-      "requirement": "^0.1",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ml-kem",
-      "requirement": "^0.3.2",
+      "requirement": "^0.3.4",
       "kind": "runtime",
       "optional": false
     },
@@ -111,7 +105,13 @@
     },
     {
       "name": "revault_secure_memory",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rind",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -119,6 +119,12 @@
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
       "optional": false
     },
     {
@@ -149,7 +155,7 @@
     {
       "name": "x25519-dalek",
       "requirement": "^3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -175,7 +181,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

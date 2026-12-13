@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.1",
-    "published_at": "2026-12-05T18:47:06.604601Z",
+    "version": "0.17.0",
+    "published_at": "2026-12-12T18:49:02.272981Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.1",
+  "dependency_version": "0.17.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -125,7 +125,7 @@
     },
     {
       "name": "rayon",
-      "requirement": "^1",
+      "requirement": "^1.7",
       "kind": "runtime",
       "optional": true
     },
@@ -153,7 +153,8 @@
       "name": "same-file",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "serde",
@@ -165,7 +166,7 @@
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "serde_json",
@@ -187,15 +188,10 @@
     },
     {
       "name": "tempfile",
-      "requirement": "^3.3.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tempfile",
-      "requirement": "^3.3.0",
+      "requirement": "^3.18",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "thiserror",
@@ -227,7 +223,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-09-20T05:47:41.581512Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-12T11:24:55.998168Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,12 +24,6 @@
     {
       "name": "image",
       "requirement": "^0.25.10",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "kurbo",
-      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -46,9 +40,9 @@
       "optional": false
     },
     {
-      "name": "peniko",
-      "requirement": "^0.6",
-      "kind": "runtime",
+      "name": "palette",
+      "requirement": "^0.7.7",
+      "kind": "build",
       "optional": false
     },
     {
@@ -58,26 +52,52 @@
       "optional": false
     },
     {
-      "name": "waterkit-codec",
-      "requirement": "^0.1.2",
+      "name": "thiserror",
+      "requirement": "^2.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "waterkit-codec",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_vendor = \"apple\", target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "waterkit-codec",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\", target_arch = \"wasm32\")))"
+    },
+    {
       "name": "waterui-core",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-graphics",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "waterui-graphics",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-layout",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-signal",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     }
@@ -86,7 +106,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

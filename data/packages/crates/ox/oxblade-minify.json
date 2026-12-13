@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-11T12:03:08.029005Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-12T09:00:45.404007Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,22 @@
       "optional": false
     },
     {
+      "name": "cap-fs-ext",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "cap-std",
       "requirement": "^4",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "entities",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "futures-util",
@@ -50,6 +62,13 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
     },
     {
       "name": "oxblade",
@@ -104,7 +123,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

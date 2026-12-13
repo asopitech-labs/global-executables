@@ -8,16 +8,41 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.1",
-    "published_at": "2026-09-13T11:33:33.602940Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-12T08:24:30.159187Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.1",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "blocking",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "bytemuck",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cherenkov-shader",
+      "requirement": "^0.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cherenkov-shader",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cherenkov-simd",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -28,14 +53,32 @@
       "optional": false
     },
     {
+      "name": "fearless_simd",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "filtrate-core",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "filtrate-derive",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
       "kind": "runtime",
       "optional": false
     },
@@ -46,38 +89,45 @@
       "optional": false
     },
     {
-      "name": "num-traits",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "pollster",
       "requirement": "^1.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "shaderloom",
-      "requirement": "^0.1.0",
-      "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "shaderloom",
-      "requirement": "^0.1.0",
+      "name": "pollster",
+      "requirement": "^1.0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "thiserror",
-      "requirement": "^2.0.19",
+      "requirement": "^2.0.21",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing",
       "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterkit-video-core",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterkit-video-processing",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterui-contract",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -85,21 +135,42 @@
       "name": "web-time",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "wgpu",
-      "requirement": "^29.0.4",
+      "requirement": "^31.0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

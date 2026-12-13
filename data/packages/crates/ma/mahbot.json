@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.3",
-    "published_at": "2026-11-26T13:18:52.112990Z",
+    "version": "0.12.1",
+    "published_at": "2026-12-12T16:09:56.142151Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.3",
+  "dependency_version": "0.12.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -46,6 +46,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "base64",
@@ -90,6 +96,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "document-engine",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "earshot",
@@ -141,12 +153,6 @@
       "optional": false
     },
     {
-      "name": "hayro",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "http",
       "requirement": "^1.5",
       "kind": "build",
@@ -167,12 +173,6 @@
     {
       "name": "iced_fonts",
       "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "iced_term",
-      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -222,7 +222,7 @@
     },
     {
       "name": "mahbot-inference",
-      "requirement": "=0.2.18-mahbot.5",
+      "requirement": "=0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -289,12 +289,6 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
-      "name": "office_oxide",
-      "requirement": "=0.1.17",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "ogg",
       "requirement": "^0.9",
       "kind": "runtime",
@@ -313,12 +307,6 @@
       "optional": false
     },
     {
-      "name": "pdf-extract",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "percent-encoding",
       "requirement": "^2.3",
       "kind": "runtime",
@@ -327,12 +315,6 @@
     {
       "name": "pulldown-cmark",
       "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "quick-xml",
-      "requirement": "^0.42",
       "kind": "runtime",
       "optional": false
     },
@@ -367,8 +349,8 @@
       "optional": false
     },
     {
-      "name": "ring",
-      "requirement": "^0.17",
+      "name": "rmcp",
+      "requirement": "=3.12.1",
       "kind": "runtime",
       "optional": false
     },
@@ -652,7 +634,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

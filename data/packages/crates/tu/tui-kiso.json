@@ -8,13 +8,37 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-11-28T03:43:28.024772Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-13T01:12:06.307809Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "chrono-tz",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "kiso-core",
       "requirement": "^0.1.0",
@@ -23,7 +47,7 @@
     },
     {
       "name": "kiso-tokens",
-      "requirement": "^0.8.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
@@ -38,6 +62,39 @@
       "requirement": "^0.30.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "resvg",
+      "requirement": "^0.47",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustybuzz",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "termina",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
     },
     {
       "name": "unicode-segmentation",
@@ -56,7 +113,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

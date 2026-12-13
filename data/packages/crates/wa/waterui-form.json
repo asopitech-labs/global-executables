@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.1",
-    "published_at": "2026-09-22T01:32:16.708292Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-12T08:28:29.200245Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.1",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,13 +30,13 @@
     },
     {
       "name": "jiff",
-      "requirement": "^0.2",
+      "requirement": "^1.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "nami",
-      "requirement": "^0.11.2",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": false
     },
@@ -50,81 +50,93 @@
       "name": "tracing",
       "requirement": "^0.1.44",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "waterkit-dialog",
-      "requirement": "^0.1.4",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(any(target_os = \"espidf\", target_arch = \"wasm32\")))"
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "waterui-accessibility",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "waterui-controls",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-core",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-graphics",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "waterui-interaction",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "waterui-layout",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "waterui-locale",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "waterui-macros",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "waterui-shape",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "waterui-text",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "waterui-url",
-      "requirement": "^0.5.1",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "zeroize",
-      "requirement": "^1.9.0",
+      "requirement": "^1.9.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,34 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "5.0.0",
-    "published_at": "2026-11-21T08:51:43.922046Z",
+    "version": "5.1.0",
+    "published_at": "2026-12-12T23:45:23.431468Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "5.0.0",
+  "dependency_version": "5.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aes-gcm",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "anyhow",
-      "requirement": "^1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "async-stream",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "async-trait",
-      "requirement": "^0.1",
+      "name": "aws-lc-rs",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +41,7 @@
     },
     {
       "name": "chacha20poly1305",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -73,7 +61,7 @@
       "name": "crypto-bigint",
       "requirement": "^0.7.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "dotenvy",
@@ -88,8 +76,20 @@
       "optional": false
     },
     {
-      "name": "futures",
+      "name": "futures-core",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -101,7 +101,7 @@
     },
     {
       "name": "hkdf",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -115,7 +115,7 @@
       "name": "p256",
       "requirement": "^0.14",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "percent-encoding",
@@ -124,32 +124,14 @@
       "optional": false
     },
     {
-      "name": "pin-project",
-      "requirement": "^1.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pretty_assertions",
-      "requirement": "^1.4",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "rand_core",
-      "requirement": "^0.6.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "reqwest",
-      "requirement": "^0.12.23",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "ring",
-      "requirement": "^0.17",
+      "name": "rustls",
+      "requirement": "^0.23.27",
       "kind": "runtime",
       "optional": false
     },
@@ -167,7 +149,25 @@
     },
     {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sigstore-trust-root",
+      "requirement": "=0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sigstore-types",
+      "requirement": "=0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sigstore-verify",
+      "requirement": "=0.18.0",
       "kind": "runtime",
       "optional": false
     },
@@ -186,13 +186,13 @@
     {
       "name": "tokio",
       "requirement": "^1.41",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "tokio-test",
-      "requirement": "^0.4",
-      "kind": "build",
+      "name": "tokio",
+      "requirement": "^1.41",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -210,6 +210,18 @@
     {
       "name": "uuid",
       "requirement": "^1.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -221,20 +233,20 @@
     },
     {
       "name": "x25519-dalek",
-      "requirement": "^2.0",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "x509-parser",
-      "requirement": "^0.16",
+      "requirement": "^0.18",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "yasna",
       "requirement": "^0.5",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -248,7 +260,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

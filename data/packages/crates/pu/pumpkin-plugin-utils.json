@@ -8,30 +8,42 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-dev+26.2-26.45",
-    "published_at": "2026-09-04T20:19:39.864286Z",
+    "version": "0.3.0+26.4-26.70",
+    "published_at": "2026-12-12T20:03:48.145620Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-dev+26.2-26.45",
+  "dependency_version": "0.3.0+26.4-26.70",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "ed25519-dalek",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "pumpkin-plugin-api",
-      "requirement": "^0.1.0-dev",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reqwest",
-      "requirement": "^0.13.4",
+      "requirement": "^0.13.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rustls",
-      "requirement": "^0.23",
+      "requirement": "^0.23.49",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde",
@@ -44,6 +56,12 @@
       "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -65,16 +83,17 @@
     },
     {
       "name": "webpki-root-certs",
-      "requirement": "^1.0.8",
+      "requirement": "^1.0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

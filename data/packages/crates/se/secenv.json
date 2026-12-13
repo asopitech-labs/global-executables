@@ -8,13 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.5",
-    "published_at": "2026-10-13T02:37:52.648817Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-12T23:11:17.440572Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.5",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "age",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "age-core",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "anyhow",
       "requirement": "^1.0.103",
@@ -71,6 +83,12 @@
       "optional": false
     },
     {
+      "name": "cryptoki",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hocon",
       "requirement": "^0.9",
       "kind": "runtime",
@@ -82,6 +100,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(target_os = \"linux\", not(target_env = \"musl\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "libloading",
@@ -112,12 +137,6 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
-      "name": "openssl-sys",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "path-clean",
       "requirement": "^1.0.1",
       "kind": "runtime",
@@ -142,14 +161,15 @@
       "optional": false
     },
     {
-      "name": "semver",
-      "requirement": "^1.0",
+      "name": "rustix",
+      "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
-      "name": "sequoia-openpgp",
-      "requirement": "=2.1.0",
+      "name": "semver",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -162,6 +182,18 @@
     {
       "name": "serde_json",
       "requirement": "^1.0.145",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ssh-key",
+      "requirement": "^0.6",
       "kind": "runtime",
       "optional": false
     },
@@ -195,7 +227,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

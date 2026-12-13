@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-03T08:10:17.447748Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-13T00:46:36.047185Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -45,20 +45,34 @@
     },
     {
       "name": "leptoskit_bridge",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "leptoskit_plugin_filesystem",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "leptoskit_reactive",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "leptoskit_reactive",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "leptoskit_use",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
@@ -67,20 +81,6 @@
       "requirement": "^0.12",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "reactive_graph",
-      "requirement": "^0.3.0-rc0",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
-    },
-    {
-      "name": "reactive_graph",
-      "requirement": "^0.3.0-rc0",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "serde",
@@ -133,7 +133,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

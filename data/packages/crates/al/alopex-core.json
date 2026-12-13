@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.16",
-    "published_at": "2026-10-19T11:03:57.769546Z",
+    "version": "0.8.17",
+    "published_at": "2026-12-12T07:17:41.557951Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.16",
+  "dependency_version": "0.8.17",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arrow",
-      "requirement": "^53",
+      "requirement": "^60.1",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -180,6 +180,13 @@
       "optional": false
     },
     {
+      "name": "same-file",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -258,6 +265,13 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "xxhash-rust",
       "requirement": "^0.8",
       "kind": "runtime",
@@ -265,7 +279,7 @@
     },
     {
       "name": "zstd",
-      "requirement": "^0.13",
+      "requirement": "^0.14.3",
       "kind": "runtime",
       "optional": true
     }
@@ -274,7 +288,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

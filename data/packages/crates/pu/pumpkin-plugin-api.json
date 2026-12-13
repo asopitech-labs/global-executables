@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.1+26.3-26.51",
-    "published_at": "2026-10-25T16:26:59.508150Z",
+    "version": "0.3.0+26.4-26.70",
+    "published_at": "2026-12-12T20:03:27.067773Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.1+26.3-26.51",
+  "dependency_version": "0.3.0+26.4-26.70",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "postcard",
-      "requirement": "^1.1",
+      "requirement": "^1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -26,6 +26,13 @@
       "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "tracing",
@@ -40,8 +47,15 @@
       "optional": false
     },
     {
+      "name": "wasmtime",
+      "requirement": "^51.0.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "wit-bindgen",
-      "requirement": "^0.63",
+      "requirement": "^0.64.1",
       "kind": "runtime",
       "optional": false
     }
@@ -50,7 +64,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

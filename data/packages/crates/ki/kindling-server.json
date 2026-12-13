@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2026-11-10T09:16:15.916419Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-12T07:44:08.373304Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "axum",
       "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -53,28 +59,33 @@
     },
     {
       "name": "kindling-service",
-      "requirement": "^0.4.1",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kindling-store",
-      "requirement": "^0.4.1",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kindling-types",
-      "requirement": "^0.4.1",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nix",
-      "requirement": "^0.31",
+      "name": "mime",
+      "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(unix)"
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "serde",
@@ -84,14 +95,20 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_path_to_error",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -113,6 +130,12 @@
       "optional": false
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tower",
       "requirement": "^0.5",
       "kind": "runtime",
@@ -123,7 +146,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

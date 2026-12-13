@@ -8,28 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.1",
-    "published_at": "2026-09-22T01:24:57.455048Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-12T07:03:13.796601Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.1",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "cherenkov-record",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "heck",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "icu_locale_core",
-      "requirement": "^2.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "icu_locid",
-      "requirement": "^2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "icu_locid_transform",
-      "requirement": "^2.0",
+      "requirement": "^2.4",
       "kind": "runtime",
       "optional": false
     },
@@ -52,14 +52,20 @@
       "optional": false
     },
     {
-      "name": "syn",
-      "requirement": "^3.0",
+      "name": "serde_json",
+      "requirement": "^1.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "toml",
-      "requirement": "^1.1",
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "syn",
+      "requirement": "^3.0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -68,13 +74,25 @@
       "requirement": "^1.0",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "unicode-ident",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-locale-parser",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

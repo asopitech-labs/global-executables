@@ -8,16 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.3",
-    "published_at": "2026-11-17T13:22:04.132531Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-12T07:52:27.627266Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.3",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "arcform-sqlparser",
-      "requirement": "=0.55.0",
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "brush-builtins",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "brush-core",
+      "requirement": "=0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "brush-parser",
+      "requirement": "=0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -41,7 +59,7 @@
     },
     {
       "name": "duckdb",
-      "requirement": "=1.20000.0",
+      "requirement": "=1.20001.0",
       "kind": "runtime",
       "optional": false
     },
@@ -58,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "humantime",
       "requirement": "^2",
       "kind": "runtime",
@@ -68,6 +92,13 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "opendal",
@@ -96,6 +127,12 @@
     {
       "name": "reqwest",
       "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusty-s3",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": true
     },
@@ -136,6 +173,18 @@
       "optional": false
     },
     {
+      "name": "sqlparser",
+      "requirement": "^0.64",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "standardwebhooks",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tar",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -169,7 +218,7 @@
       "name": "url",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "yamlpath",
@@ -188,7 +237,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-11T08:35:56.674707Z",
+    "version": "0.1.1",
+    "published_at": "2026-12-12T11:57:05.214563Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.1.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -21,6 +21,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", all(target_os = \"linux\", not(target_env = \"ohos\"))))"
+    },
+    {
+      "name": "dunce",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "freedesktop-desktop-entry",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", not(target_env = \"ohos\")))"
     },
     {
       "name": "nsh-core",
@@ -43,7 +57,20 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "same-file",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", all(target_os = \"linux\", not(target_env = \"ohos\"))))"
+    },
+    {
       "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
@@ -54,13 +81,27 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", all(target_os = \"linux\", not(target_env = \"ohos\"))))"
+    },
+    {
+      "name": "which",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", not(target_env = \"ohos\")))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

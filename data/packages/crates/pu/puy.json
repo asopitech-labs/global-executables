@@ -8,50 +8,68 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.9",
-    "published_at": "2026-12-08T08:04:40.847651Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-12T05:17:40.077542Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.9",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "puy-core",
-      "requirement": "^0.0.9",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "puy-fmt",
-      "requirement": "^0.0.9",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "puy-host",
-      "requirement": "^0.0.9",
+      "requirement": "^0.1.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "puy-host",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "puy-po",
-      "requirement": "^0.0.9",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "puy-runtime-native",
-      "requirement": "^0.0.9",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_os = \"wasi\"))"
     },
     {
       "name": "puy-runtime-wasi",
-      "requirement": "^0.0.9",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"wasi\")"
+    },
+    {
+      "name": "puy-stdlib-ext",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "puy-toml",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "rcgen",
@@ -61,18 +79,30 @@
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rustls",
       "requirement": "^0.23.46",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "shiguredo_zstd",
+      "requirement": "^2026.1.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

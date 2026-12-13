@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.39",
-    "published_at": "2025-05-03T07:57:06.377933Z",
+    "version": "0.0.41",
+    "published_at": "2026-12-12T07:13:48.111858Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.39",
+  "dependency_version": "0.0.41",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-trait",
       "requirement": "^0.1.85",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
       "kind": "runtime",
       "optional": false
     },
@@ -34,12 +40,6 @@
       "optional": false
     },
     {
-      "name": "csv",
-      "requirement": "^1.3.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "flate2",
       "requirement": "^1.0.35",
       "kind": "runtime",
@@ -52,14 +52,14 @@
       "optional": false
     },
     {
-      "name": "headers",
-      "requirement": "^0.4.0",
+      "name": "html_parser",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "html_parser",
-      "requirement": "^0.7.0",
+      "name": "image",
+      "requirement": "^0.25.5",
       "kind": "runtime",
       "optional": false
     },
@@ -77,61 +77,85 @@
     },
     {
       "name": "product-os-capabilities",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.31",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-configuration",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "product-os-log-trace",
+      "requirement": "^0.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-proxy",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.22",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-random",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.33",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-request",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.58",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-router",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.46",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-security",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.69",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-server",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.60",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-store",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.39",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "product-os-urlencoding",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-utilities",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.33",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "product-os-vpn",
+      "requirement": "^0.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": false
     },
@@ -178,14 +202,14 @@
       "optional": true
     },
     {
-      "name": "tokio",
-      "requirement": "^1.43.0",
+      "name": "tao",
+      "requirement": "^0.33.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "tracing",
-      "requirement": "^0.1.41",
+      "name": "tokio",
+      "requirement": "^1.43.0",
       "kind": "runtime",
       "optional": false
     },
@@ -196,26 +220,20 @@
       "optional": false
     },
     {
-      "name": "urlencoding",
-      "requirement": "^2.1.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "uuid",
       "requirement": "^1.12.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "winit",
-      "requirement": "^0.30.10",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "wry",
       "requirement": "^0.51.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     }
@@ -224,7 +242,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

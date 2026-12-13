@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.6",
-    "published_at": "2026-07-14T13:14:18.521622Z",
+    "version": "0.0.8",
+    "published_at": "2026-12-12T12:14:04.461813Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.6",
+  "dependency_version": "0.0.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,18 +49,11 @@
       "name": "espeak-rs",
       "requirement": "^0.1.9",
       "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_os = \"macos\"))"
+      "optional": true
     },
     {
       "name": "futures-util",
       "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "hf-hub",
-      "requirement": "^0.4.1",
       "kind": "runtime",
       "optional": true
     },
@@ -79,32 +72,26 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
-      "name": "ort-sys",
-      "requirement": "=2.0.0-rc.9",
+      "name": "product-os-log-trace",
+      "requirement": "^0.0.2",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "product-os-request",
-      "requirement": "^0.0.55",
+      "requirement": "^0.0.59",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "product-os-store",
-      "requirement": ">=0.0.1",
+      "requirement": "^0.0.39",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rand",
       "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "reqwest",
-      "requirement": "^0.12",
       "kind": "runtime",
       "optional": true
     },
@@ -121,9 +108,21 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -155,7 +154,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

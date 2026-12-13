@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.15.0",
-    "published_at": "2026-11-02T10:11:31.452691Z",
+    "version": "1.16.0",
+    "published_at": "2026-12-12T09:52:44.842555Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.15.0",
+  "dependency_version": "1.16.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,13 @@
     },
     {
       "name": "cfb",
-      "requirement": "^0.15",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -64,14 +70,8 @@
       "optional": false
     },
     {
-      "name": "fontdue",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "icu_collator",
-      "requirement": "=2.4.0",
+      "requirement": "=2.4.1",
       "kind": "runtime",
       "optional": false
     },
@@ -107,13 +107,13 @@
     },
     {
       "name": "lofty",
-      "requirement": "^0.25",
+      "requirement": "^0.26",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "notify",
-      "requirement": "^8.2",
+      "requirement": "^9.0",
       "kind": "runtime",
       "optional": false
     },
@@ -164,7 +164,7 @@
     },
     {
       "name": "rusqlite",
-      "requirement": "^0.41",
+      "requirement": "^0.44",
       "kind": "runtime",
       "optional": false
     },
@@ -182,13 +182,26 @@
     },
     {
       "name": "sevenz-rust2",
-      "requirement": "^0.24.0",
+      "requirement": "^0.28.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "sevenz-rust2",
-      "requirement": "^0.24.0",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "swash",
+      "requirement": "^0.2.10",
       "kind": "runtime",
       "optional": false
     },
@@ -235,6 +248,12 @@
       "optional": false
     },
     {
+      "name": "ttf-parser",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "unicode-width",
       "requirement": "^0.2",
       "kind": "runtime",
@@ -263,14 +282,14 @@
     },
     {
       "name": "windows",
-      "requirement": "^0.62",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -303,13 +322,13 @@
     },
     {
       "name": "zip",
-      "requirement": "^9.0.1",
+      "requirement": "^9.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zstd",
-      "requirement": "^0.14",
+      "requirement": "^0.14.5",
       "kind": "runtime",
       "optional": false
     }
@@ -318,7 +337,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

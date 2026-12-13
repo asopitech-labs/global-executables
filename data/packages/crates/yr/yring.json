@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.23",
-    "published_at": "2026-12-12T00:28:30.404719Z",
+    "version": "0.3.24",
+    "published_at": "2026-12-12T13:05:21.932315Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.23",
+  "dependency_version": "0.3.24",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -54,16 +54,9 @@
     {
       "name": "loom",
       "requirement": "^0.7",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(all(loom, target_pointer_width = \"64\"))"
-    },
-    {
-      "name": "loom",
-      "requirement": "^0.7",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(all(loom, target_pointer_width = \"64\"))"
+      "optional": true,
+      "target": "cfg(target_pointer_width = \"64\")"
     },
     {
       "name": "rtrb",
@@ -82,7 +75,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

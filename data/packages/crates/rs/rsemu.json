@@ -8,47 +8,275 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.33",
-    "published_at": "2026-12-10T13:17:54.900248Z",
+    "version": "0.0.34",
+    "published_at": "2026-12-12T22:13:50.485469Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.33",
+  "dependency_version": "0.0.34",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "fstool",
-      "requirement": ">=0.4.26, <0.4.28",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "minifb",
-      "requirement": "^0.28",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "oscall",
-      "requirement": "^0.1",
+      "name": "rsemu-accel",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\"))"
     },
     {
-      "name": "oxideav-png",
-      "requirement": "^0.1.12",
+      "name": "rsemu-bus",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-core",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-cpu-arm",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-cpu-m68k",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "pktkit",
-      "requirement": "^0.1.3",
+      "name": "rsemu-cpu-mips",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "purecrypto",
-      "requirement": "^0.10",
+      "name": "rsemu-cpu-mos6502",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-riscv",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-sh4a",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-sm83",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-spc700",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-w65c816",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-x86",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-xtensa",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-cpu-z80",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-amiga",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-apple",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-dev-bcm2835",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-display",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-dev-esp32",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-gb",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-k210",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-mac",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-nes",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-nrf52",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-pc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-periph",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-dev-platform",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-dev-rcar",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-rp2",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-samd51",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-secure",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-dev-sms",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-snes",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-stm32",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-dev-storage",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-dev-usb",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-ffi",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-float",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-fw-pcbios",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-host",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsemu-ir",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-jit",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rsemu-usermode",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     }
@@ -57,7 +285,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

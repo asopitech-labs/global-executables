@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.7",
-    "published_at": "2026-12-09T00:12:28.375539Z",
+    "version": "0.3.8",
+    "published_at": "2026-12-12T16:45:04.081404Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.7",
+  "dependency_version": "0.3.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,13 @@
       "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "cpufeatures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_arch = \"x86\", target_arch = \"x86_64\"), target_feature = \"sse2\"))"
     },
     {
       "name": "criterion",
@@ -52,6 +59,12 @@
       "optional": false
     },
     {
+      "name": "keccak",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "kem",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -59,7 +72,7 @@
     },
     {
       "name": "module-lattice",
-      "requirement": "^0.2.6",
+      "requirement": "^0.2.7",
       "kind": "runtime",
       "optional": false
     },
@@ -116,7 +129,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]

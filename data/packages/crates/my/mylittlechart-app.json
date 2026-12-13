@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.4",
-    "published_at": "2026-12-10T17:52:45.983148Z",
+    "version": "0.1.6",
+    "published_at": "2026-12-12T20:40:32.986841Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.4",
+  "dependency_version": "0.1.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,13 @@
     },
     {
       "name": "digdigdig3",
-      "requirement": "=0.3.34",
+      "requirement": "=0.3.37",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "digdigdig3-station",
-      "requirement": "=0.3.34",
+      "requirement": "=0.3.35",
       "kind": "build",
       "optional": false
     },
@@ -75,7 +75,7 @@
     },
     {
       "name": "mylittlechart-app-layout",
-      "requirement": "^0.5.667",
+      "requirement": "^0.5.669",
       "kind": "runtime",
       "optional": false
     },
@@ -87,25 +87,25 @@
     },
     {
       "name": "mylittlechart-app-sidebar-content",
-      "requirement": "^0.1.2",
+      "requirement": "^0.1.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mylittlechart-backend",
-      "requirement": "^0.5.667",
+      "requirement": "^0.5.670",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mylittlechart-backend-data-bridge",
-      "requirement": "^0.5.667",
+      "requirement": "^0.5.670",
       "kind": "build",
       "optional": false
     },
     {
       "name": "mylittlechart-backend-data-bridge",
-      "requirement": "^0.5.667",
+      "requirement": "^0.5.670",
       "kind": "runtime",
       "optional": false
     },
@@ -117,7 +117,7 @@
     },
     {
       "name": "mylittlechart-backend-trading-engine",
-      "requirement": "^0.5.667",
+      "requirement": "^0.5.670",
       "kind": "runtime",
       "optional": false
     },
@@ -129,7 +129,7 @@
     },
     {
       "name": "mylittlechart-core",
-      "requirement": "^0.5.667",
+      "requirement": "^0.5.669",
       "kind": "runtime",
       "optional": false
     },
@@ -177,6 +177,13 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "uuid",
       "requirement": "^1",
       "kind": "runtime",
@@ -184,7 +191,7 @@
     },
     {
       "name": "uzor",
-      "requirement": "=1.5.57",
+      "requirement": "=1.5.59",
       "kind": "runtime",
       "optional": false
     },
@@ -199,6 +206,13 @@
       "name": "wasm-bindgen-futures",
       "requirement": "^0.4",
       "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
     },
@@ -234,7 +248,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-12T20:59:14.340436Z",
+      "collected_at": "2026-12-13T20:12:16.013463Z",
       "method": "crates-io-database-dump"
     }
   ]
