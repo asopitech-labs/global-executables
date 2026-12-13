@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Add daily and manually dispatchable Scoop and winget package-universe
+  collection from official bulk sources. Scoop streams full bucket Git histories;
+  winget combines the official source index with the `winget-pkgs` snapshot.
+  Complete staged replacements publish to `data/packages/<ecosystem>/` behind
+  shrink guards, full validation, post-dictionary checkpoints, and the existing
+  durable failure alert. A measured provider pass produced 4,220 Scoop records in
+  77.16 minutes and 1,900 winget records in 3.24 minutes. Homebrew remains an
+  evidence-backed exclusion because its official bulk API/history does not expose
+  package-level version-event times; no dates are inferred from API generation or
+  generic Git-touch time.
+
 - Fix Go module-index backfill checkpoints so daily provider-catalog digest
   changes preserve the feed cursor and accumulated histories. Publication now
   filters the retained histories against the current catalog instead of restarting
