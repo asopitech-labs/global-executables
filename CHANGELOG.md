@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Fix Go module-index backfill checkpoints so daily provider-catalog digest
+  changes preserve the feed cursor and accumulated histories. Publication now
+  filters the retained histories against the current catalog instead of restarting
+  the feed scan, while the existing shrink guard and post-dictionary checkpoint
+  ordering remain unchanged.
+
 - Add bounded Go module package-universe collection for 552,498 current provider
   modules. A resumable scan of the official module index records first/last proxy
   first-cache events without per-version `.info` requests; 32 bounded workers fetch

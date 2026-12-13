@@ -754,14 +754,12 @@ def refresh_go_index(packages: Iterable[str], state_path: Path, fetch_text: Fetc
     targets = set(names)
     digest = queue_digest("go", names)
     started = clock()
-    reset = False
+    catalog_changed = False
     if state_path.is_file():
         state = _load_gzip_json(state_path)
         if state.get("version") != 1 or state.get("index_url") != GO_INDEX_URL:
             raise ValueError("Go index state has a different format or source")
-        if state.get("catalog_digest") != digest:
-            state = {}
-            reset = True
+        catalog_changed = state.get("catalog_digest") != digest
     else:
         state = {}
     if not state:
@@ -774,11 +772,10 @@ def refresh_go_index(packages: Iterable[str], state_path: Path, fetch_text: Fetc
             "complete": False,
             "histories": {},
         }
+    state["catalog_digest"] = digest
     histories = state.get("histories")
     if not isinstance(histories, dict):
         raise ValueError("Go index state histories are not an object")
-    histories = {path: value for path, value in histories.items() if path in targets}
-    state["histories"] = histories
     cursor = state.get("cursor") if isinstance(state.get("cursor"), str) else ""
     cursor_seen = {
         (item[0], item[1]) for item in state.get("cursor_seen", [])
@@ -844,7 +841,8 @@ def refresh_go_index(packages: Iterable[str], state_path: Path, fetch_text: Fetc
         "index_url": GO_INDEX_URL,
         "catalog_packages": len(names),
         "catalog_digest": digest,
-        "state_reset": reset,
+        "catalog_changed": catalog_changed,
+        "state_reset": False,
         "pages": pages,
         "requests": requests,
         "downloaded_bytes": downloaded_bytes,
@@ -860,6 +858,7 @@ def refresh_go_index(packages: Iterable[str], state_path: Path, fetch_text: Fetc
 
 def load_go_index_history(state_path: Path, packages: Iterable[str]) -> dict[str, Any]:
     names = [name.strip() for name in packages if isinstance(name, str) and name.strip()]
+    targets = set(names)
     state = _load_gzip_json(state_path)
     if state.get("version") != 1 or state.get("index_url") != GO_INDEX_URL:
         raise ValueError("Go index state has a different format or source")
@@ -870,7 +869,7 @@ def load_go_index_history(state_path: Path, packages: Iterable[str]) -> dict[str
     histories = state.get("histories")
     if not isinstance(histories, dict):
         raise ValueError("Go index state histories are not an object")
-    return histories
+    return {path: value for path, value in histories.items() if path in targets}
 
 
 def collect_http_package(ecosystem: str, package: str, fetch_json: FetchJSON,
