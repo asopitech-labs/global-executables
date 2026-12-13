@@ -622,6 +622,130 @@ checkpoint and report to `artifact-data`. A failed or timed-out run reuses the
 durable package-universe alert. No production workflow was dispatched for this
 phase.
 
+## OS repositories and vcpkg provider phase
+
+The Phase 3d question was whether each existing dictionary provider can obtain
+first registration, last registry release, selected version, and selected direct
+dependencies from an official bulk or streaming source. The unit is one distinct
+`(ecosystem, package)` dictionary provider. Generic file time, crawl time, build
+start time, and a source-package upload are not substituted for a binary-package
+publication.
+
+### Evidence-backed exclusions
+
+The 2026-12-13 dictionary contains 11,885 Debian, 15,232 Ubuntu, 6,940 Arch, and
+464 MSYS2 provider identities. None is published to `data/packages/**` in this
+phase:
+
+- Debian's official [`Packages` control records](https://manpages.debian.org/trixie/dpkg-dev/deb-control.5.en.html)
+  and [UDD schema](https://udd.debian.org/schema/udd.html) provide current binary
+  version, architecture, `Pre-Depends`, and `Depends`. UDD's dated
+  `upload_history`, however, is keyed by source package and version. A source can
+  add a new binary later, so source upload time is not binary birth. The Snapshot
+  [Service](https://snapshot.debian.org/) exposes accurate per-package/version
+  queries, not an approved bulk binary-publication history stream.
+- Ubuntu archive indexes likewise provide selected binary facts. Launchpad's
+  [web service](https://ubuntu.com/docs/launchpad/user/explanation/launchpad-api/launchpad-web-service/)
+  `getPublishedBinaries` collection has binary `date_published`, but Launchpad's
+  own [large-collection guidance](https://ubuntu.com/docs/launchpad/user/explanation/launchpad-api/launchpadlib/)
+  warns that unbounded iteration may continue until the client is banned. A
+  bounded three-page probe returned 225 publication entries in 6.902 seconds
+  (median page throughput 33.346 entries/second), but the collection-size query
+  timed out and therefore supplied neither a denominator nor a safe full-stream
+  ETA. A provider-by-provider query would violate the bulk-only requirement, and
+  the [Ubuntu Snapshot Service](https://snapshot.ubuntu.com/) begins in 2023, so
+  neither route establishes full birth history at a measured acceptable bulk pace.
+- Arch's official [ALPM repository description](https://man.archlinux.org/man/extra/alpm-repo-db/alpm-repo-desc.5.en)
+  defines `BUILDDATE` as package build start, not repository publication. The
+  [Arch Linux Archive](https://wiki.archlinux.org/title/Arch_Linux_Archive)'s
+  full version-name index contains no publication dates,
+  and its historical offload does not retain repository snapshots that prove
+  birth. The current dictionary keys also retain versioned `.files` member
+  directory names, for example `netpbm-10.86.50-2`, rather than stable ALPM
+  `%NAME%` identities; silently guessing that join would corrupt foreign keys.
+- MSYS2's official [package repositories](https://www.msys2.org/docs/package-management/)
+  use ALPM databases with the same build-time limitation. Its official
+  [MINGW-packages workflow](https://github.com/msys2/MINGW-packages) and
+  [build queue](https://packages.msys2.org/queue) show that merged recipes are
+  built, signed, and uploaded later, so recipe Git time is not package publication
+  time. Current dictionary keys have the same versioned-member identity problem
+  as Arch.
+
+For Debian, Arch, and MSYS2, the source-contract audit found no eligible strict
+record stream, so their ETAs are undefined rather than multi-year promises:
+Debian `11,885 / 0`, Arch `6,940 / 0`, and MSYS2 `464 / 0`. Ubuntu's bounded
+Launchpad probe measured entry throughput but could not measure the publication
+collection's total population, so the 15,232 dictionary providers cannot be used
+as that denominator and a full-stream ETA remains uncomputable. Current
+version/dependency facts alone do not justify records that imply the requested
+release-history contract.
+
+The `macos`, `windows`, and `shell` routes are also excluded. Their populations
+are one installed macOS base system, two Windows container images, and six shell
+implementations. They are command-observation routes, not package registries, so
+their `1 / 0`, `2 / 0`, and `6 / 0` strict-record ETAs are undefined.
+
+xmake is a real package ecosystem with an [official repository](https://github.com/xmake-io/xmake-repo),
+but its official [package specification](https://xmake.io/guide/best-practices/package-spec.html)
+and [dependency API](https://xmake.io/api/description/package-dependencies)
+permit dependencies to be added dynamically in `on_load`
+according to version, platform, architecture, and configuration. Executing
+repository Lua in production or publishing literal-only `add_deps` matches as a
+complete graph would both violate this phase's safety/accuracy boundary. Its 106
+providers consequently have an undefined `106 / 0` ETA until an official static
+resolver output or a sandboxed, explicitly matrixed evaluator contract exists.
+
+### vcpkg semantics
+
+vcpkg is implemented because Microsoft's official
+[Git registry contract](https://learn.microsoft.com/vcpkg/concepts/registries)
+supplies immutable version registration and retrieval objects:
+
+- **Birth** is the committer time of the commit that first adds the port's
+  `versions/<prefix>/<port>.json`. The version is recorded only when that add
+  event contains exactly one registered version; simultaneous multi-version
+  imports and untraceable current-path history leave birth `null` rather than
+  relying on array order.
+- **Last release** is the committer time of the newest first-registration event
+  among every retained version `git-tree`, independently of the selected
+  baseline. This means registry registration, not the upstream project's release
+  date, a re-add of an old tree, or a generic port-file touch.
+- **Selected version** is the current `versions/baseline.json` default entry,
+  including `#port-version` when nonzero. A retained versions file does not prove
+  a current selection: the one dictionary provider absent from the current
+  baseline is explicitly excluded instead of choosing an arbitrary retained entry.
+- **Dependencies** come from `vcpkg.json` at the selected immutable `git-tree`,
+  with legacy `CONTROL` `Build-Depends` as a fallback. Minimum versions,
+  platform expressions, host/build edges, requested features, disabled default
+  features, and dependencies of default features are retained in the normalized
+  requirement/kind/target fields.
+
+The collector makes one small-blob complete-history partial clone of the official
+repository, streams all 301 target version-file patches through one Git process,
+and batch-reads version and manifest objects. It does not call a package detail
+API. A fresh clone observed 125,047,505 bytes of repository disk use and 10.23
+seconds once; repository disk use is not transferred-byte accounting and clone
+variance is not estimated.
+
+Three complete, non-publishing collector runs into empty output roots took
+16.396, 15.475, and 15.038 seconds. Every run attempted all 301 providers, wrote
+300 byte-identical records and 1,658 dependency edges with zero failures, and
+explicitly excluded `rohit-singh-gautam-serializer` because it has no current
+default baseline. Of the 300 records, 172 had both dates; the others retain an
+unknown birth rather than inventing one for a multi-version initial import.
+Median throughput was 19.450 attempted providers/second, so the provider-only ETA
+is `301 / 19.450 = 15.475 seconds`; the observed cold clone plus median collector
+is 25.705 seconds. The 300 JSON files total 527,771 bytes and passed the package
+schema. Raw observations and excluded-population arithmetic are in
+`reports/package-universe-phase3d-pilot.json`.
+
+The single-writer workflow runs this full replacement weekly at `7 4 * * 0` and
+through manual `vcpkg-registry` and `all` dispatch lanes. It stages
+`data/packages/vcpkg/**`, refuses an empty or unexplained smaller replacement,
+validates the complete dictionary, and pushes the dictionary before publishing
+`vcpkg.json` checkpoint/report state to `artifact-data`. The shared durable alert
+handles failure or cancellation. This phase did not dispatch production.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
@@ -638,13 +762,9 @@ policy; then run a bounded pilot.
 - Conan remains excluded until an official source supplies version registration
   times and dependency declarations with enough context to normalize them without
   executing recipes or substituting repository commit time.
-- Debian, Ubuntu, Arch, MSYS2 and other OS repositories: package indexes generally
-  expose current versions and dependencies but not first registration. Store birth
-  as unknown unless an official snapshot/history source establishes it; preserve
-  architecture, distribution release, alternatives and virtual-package semantics.
-- vcpkg and xmake: manifests/recipe repositories can supply current dependency
-  declarations. First registration needs an official history and must not be
-  guessed from a current file timestamp.
+- Debian, Ubuntu, Arch, and MSYS2 retain the exclusions above until official
+  binary-publication bulk histories and stable provider identities satisfy the
+  contract. vcpkg is implemented. xmake retains its dynamic-evaluation gate.
 - Hackage, pub.dev, Julia General, CPAN, Hex and SwiftPM: prefer their bulk index or
   versioned registry. Dynamic build files must not be executed merely to discover
   dependencies.

@@ -282,6 +282,18 @@ or a point could not be confirmed.
   `fixtures/collectors/` and ship in the source distribution. Their license
   notices were missing; this change adds them to `NOTICE` and adds
   `LICENSES/Apache-2.0.txt`.
+- Package universe: the production workflow reads Microsoft's official vcpkg
+  [Git registry](https://learn.microsoft.com/vcpkg/concepts/registries) with
+  complete commit history. Registry version-add commits establish first and last
+  registration events, the [default baseline](https://learn.microsoft.com/vcpkg/users/versioning)
+  selects the current version, and that version's immutable `git-tree` supplies
+  `vcpkg.json` or legacy `CONTROL` dependencies. A provider without a current
+  baseline is excluded instead of selecting an arbitrary retained version. xmake
+  is excluded: official [dependency APIs](https://xmake.io/api/description/package-dependencies)
+  allow version- and configuration-dependent edges from executable `on_load`
+  Lua, so a static bulk parser cannot claim a complete selected dependency graph
+  without executing repository code across a declared platform/configuration
+  matrix.
 - Status: OK after this change.
 
 ### Bounded JVM command channels

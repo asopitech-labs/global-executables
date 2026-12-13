@@ -76,7 +76,7 @@ class MeasuredFetcher:
 
 ECOSYSTEMS = (
     "crates", "go", "homebrew", "npm", "nuget", "packagist", "pypi",
-    "rubygems", "scoop", "winget",
+    "rubygems", "scoop", "vcpkg", "winget",
 )
 
 
