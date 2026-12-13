@@ -1,0 +1,103 @@
+{
+  "observed_at": "2026-12-13T16:54:05+09:00",
+  "environment": {
+    "host": "hayabusa-dbook",
+    "kernel": "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64",
+    "load_after_runs": [3.91, 3.91, 3.86]
+  },
+  "plan": {
+    "primary_metric": "attempted provider packages per collector elapsed second",
+    "repetitions": 3,
+    "order": "Scoop and initial winget runs interleaved after source acquisition; winget was repeated with the same snapshots after correcting selected-version ordering to match the official client",
+    "outlier_exclusion": "none",
+    "sample": "first 20 package names in each ecosystem's 2026-12-13 dictionary priority order",
+    "full_pass_rule": "one full-population run because repository scans have a large fixed cost; report it separately from the repeated bounded runs"
+  },
+  "provider_population": {
+    "homebrew": 7166,
+    "scoop": 4220,
+    "winget": 1900
+  },
+  "runs": {
+    "scoop": [
+      {"elapsed_seconds": 39.215, "packages": 20, "records": 20,
+       "dated_records": 20, "dependency_edges": 0, "failures": 0,
+       "packages_per_second": 0.510},
+      {"elapsed_seconds": 38.199, "packages": 20, "records": 20,
+       "dated_records": 20, "dependency_edges": 0, "failures": 0,
+       "packages_per_second": 0.524},
+      {"elapsed_seconds": 38.353, "packages": 20, "records": 20,
+       "dated_records": 20, "dependency_edges": 0, "failures": 0,
+       "packages_per_second": 0.521}
+    ],
+    "winget": [
+      {"elapsed_seconds": 40.876, "packages": 20, "records": 20,
+       "dated_records": 7, "dependency_edges": 1, "failures": 0,
+       "packages_per_second": 0.489},
+      {"elapsed_seconds": 39.789, "packages": 20, "records": 20,
+       "dated_records": 7, "dependency_edges": 1, "failures": 0,
+       "packages_per_second": 0.503},
+      {"elapsed_seconds": 39.997, "packages": 20, "records": 20,
+       "dated_records": 7, "dependency_edges": 1, "failures": 0,
+       "packages_per_second": 0.500}
+    ]
+  },
+  "full_population": {
+    "scoop": {
+      "elapsed_seconds": 4629.339,
+      "calculation": "4549.734-second current-manifest pass + 79.605-second historical-only fallback; the two-invocation total is conservative",
+      "packages": 4220,
+      "records": 4220,
+      "dated_records": 4220,
+      "historical_only_records": 8,
+      "dependency_edges": 105,
+      "failures": 0,
+      "packages_per_second": 0.912,
+      "eta_arithmetic": "4220 / 0.912 = 4627.193 seconds (77.12 minutes); observed conservative full pass was 77.16 minutes",
+      "variance": "one full-population value; run-to-run variance is not estimated"
+    },
+    "winget": {
+      "elapsed_seconds": 194.610,
+      "packages": 1900,
+      "records": 1900,
+      "dated_records": 1056,
+      "unavailable_records": 18,
+      "dependency_edges": 347,
+      "failures": 0,
+      "packages_per_second": 9.763,
+      "eta_arithmetic": "1900 / 9.763 = 194.613 seconds (3.24 minutes)",
+      "variance": "one full-population value; run-to-run variance is not estimated"
+    }
+  },
+  "acquisition": {
+    "scoop_full_clone": {
+      "repositories": 10,
+      "bytes_on_disk": 283860896,
+      "elapsed_seconds": 62.371,
+      "note": "one clone observation; transfer variance is not estimated"
+    },
+    "winget_repository_archive": {
+      "bytes": 153744077,
+      "elapsed_seconds": 26.693,
+      "bytes_per_second": 5759766
+    },
+    "winget_source_msix": {
+      "bytes": 23462079,
+      "elapsed_seconds": null,
+      "note": "the source was downloaded successfully, but transfer-only elapsed time was not recorded separately from inspection; no rate is claimed"
+    }
+  },
+  "homebrew_exclusion": {
+    "eligible_records": 0,
+    "eta_arithmetic": "7166 / 0 eligible records per run is undefined",
+    "reason": "the official bulk formula API supplies current version and dependencies but not package-level first/last version event times; the official public formula-history JSON is an annual aggregate and was incomplete at the observed revision",
+    "prohibited_substitutes": ["formula API generated_date", "crawl time", "generic Git file-touch time"],
+    "reconsider_when": "an official package-level bulk history exports exact version events, or the official Homebrew history generator exposes a stable package-level event contract"
+  },
+  "discarded_runs": [
+    {"ecosystem": "scoop", "packages": 20, "elapsed_seconds": 197.896,
+     "reason": "per-package lazy history lookups caused repeated partial-clone object fetches; replaced by one bulk diff stream per bucket"},
+    {"ecosystem": "scoop", "packages": 4220, "elapsed_seconds_lower_bound": 1080,
+     "reason": "sequential bucket history scan was intentionally interrupted after 18 minutes and replaced by a four-reader bulk scan; it is not counted as a completed result"}
+  ]
+}

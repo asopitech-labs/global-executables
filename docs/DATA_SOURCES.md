@@ -77,9 +77,9 @@ or a point could not be confirmed.
 | Ubuntu | archive.ubuntu.com | `Contents-amd64.gz` file list (noble) | Not stated for index files | Canonical IP rights policy (trademarks, redistribution of Ubuntu) | No | **Unverified** |
 | Arch Linux | geo.mirror.pkgbuild.com | `.files` databases (core, extra, multilib) | Not stated for index files | Arch Linux Terms of Service cover interactive services | No | **Unverified** |
 | MSYS2 | repo.msys2.org | `.files` databases (msys, mingw64, ucrt64, clang64) | Not stated for index files | No published usage terms found | No | **Unverified** |
-| Homebrew | formulae.brew.sh | `formula.json` (`executables`, aliases) | BSD-2-Clause (homebrew-core, formulae.brew.sh) | Public JSON API documentation | Only for copied content | OK |
-| Scoop buckets | codeload.github.com (10 bucket repositories) | Manifest `bin` and `shortcuts` | Unlicense, MIT or CC0-1.0, per bucket | GitHub terms | Only for copied content | OK |
-| winget | cdn.winget.microsoft.com | `source.msix` index (declared `Commands`) | Manifests in microsoft/winget-pkgs: MIT; the index file itself not stated | Not found for the CDN | No | **Unverified** |
+| Homebrew | formulae.brew.sh | `formula.json` (`executables`, aliases; current version/dependencies inspected but package-universe dates excluded) | BSD-2-Clause (homebrew-core, formulae.brew.sh) | Public JSON API documentation | Only for copied content | OK |
+| Scoop buckets | GitHub repositories / codeload.github.com (10 buckets) | Manifest `bin`, `shortcuts`, selected version/dependencies, and version-bearing Git publication events | Unlicense, MIT or CC0-1.0, per bucket | GitHub terms | Only for copied content | OK |
+| winget | cdn.winget.microsoft.com and microsoft/winget-pkgs | `source.msix` index (`Commands`, indexed versions) and manifest snapshot (`ReleaseDate`, package dependencies) | Manifests: MIT; CDN index file itself not stated | Not found for the CDN | No | **Unverified** |
 | Windows container images | mcr.microsoft.com | File names on the default PATH inside Server Core and Nano Server layers | Image provisioning: Microsoft Software Supplemental License; output: factual names only | Provisioning conditions are separate from inventory | No | OK (inventory and factual state publication) |
 | macOS base system | none (GitHub-hosted macOS runner) | File names in system directories of the runner | OS provisioning: Apple software license; output: factual names only | Runner provisioning is separate from inventory | No | OK (inventory and factual state publication) |
 | Shell built-ins | none (shells in debian, alpine, fedora images); pubs.opengroup.org and learn.microsoft.com cited | Built-in names from `compgen -b` and equivalents; embedded lists for `sh` and `cmd` | Names only; shells under their own licenses | Docker Hub terms for the images | No | OK |
@@ -374,6 +374,10 @@ or a point could not be confirmed.
 - License: Homebrew/homebrew-core and Homebrew/formulae.brew.sh are
   BSD-2-Clause. The API is documented for public use
   (https://formulae.brew.sh/docs/api/).
+- Package universe: excluded. The API has current version/dependency facts, but
+  `generated_date` is snapshot generation time. The public formula-history JSON
+  is an incomplete annual install aggregate, not package-level version events.
+  Generic formula Git touches are not substituted for release events.
 - Status: OK.
 
 ### Scoop buckets
@@ -382,6 +386,10 @@ or a point could not be confirmed.
   Extras, Versions, Nirsoft, PHP, Java and Nonportable,
   niheaven/scoop-sysinternals, matthewjberger/scoop-nerd-fonts and
   Calinou/scoop-games from codeload.github.com.
+- Package universe: `.github/workflows/package-universe.yml` makes full-history
+  clones of the same ten official bucket repositories. The collector streams
+  version-bearing Git diffs for registration times and reads selected version
+  and `depends` from the manifest; it does not call a per-app endpoint.
 - License: Unlicense (Main, Extras, Versions, Java, Nonportable,
   scoop-nerd-fonts), MIT (Nirsoft, PHP, scoop-sysinternals), CC0-1.0
   (scoop-games), as reported by GitHub.
@@ -391,6 +399,11 @@ or a point could not be confirmed.
 
 - Code: `production.py` downloads `https://cdn.winget.microsoft.com/cache/source.msix`
   and reads declared `Commands`.
+- Package universe: the production workflow downloads the same official source
+  MSIX plus a bulk snapshot of the official `microsoft/winget-pkgs` repository.
+  The source index establishes indexed versions; manifests supply optional
+  `ReleaseDate` and selected-version `PackageDependencies`. Missing dates stay
+  unknown rather than using archive or crawl time.
 - License: the manifests come from microsoft/winget-pkgs, which is MIT. We
   found no license or terms for the CDN index file itself (**unverified**).
 - Status: **Unverified.**

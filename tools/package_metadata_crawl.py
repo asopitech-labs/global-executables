@@ -74,7 +74,10 @@ class MeasuredFetcher:
             }
 
 
-ECOSYSTEMS = ("crates", "go", "npm", "nuget", "packagist", "pypi", "rubygems")
+ECOSYSTEMS = (
+    "crates", "go", "homebrew", "npm", "nuget", "packagist", "pypi",
+    "rubygems", "scoop", "winget",
+)
 
 
 def _write_json(path: Path, value: dict) -> None:

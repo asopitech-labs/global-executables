@@ -26,6 +26,10 @@ from global_executables.bulk_package_metadata import (  # noqa: E402
     rubygems_compact_info_record,
 )
 from global_executables.package_metadata import CRATES_DUMP, publish_package_records  # noqa: E402
+from global_executables.os_package_metadata import (  # noqa: E402
+    WINGET_REPOSITORY_ARCHIVE,
+    WINGET_SOURCE_MSIX,
+)
 from global_executables.registry_artifact import USER_AGENT, fetch  # noqa: E402
 
 
@@ -91,7 +95,13 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
 
     download = commands.add_parser("download")
-    download.add_argument("source", choices=("crates", "rubygems", "rubygems-compact"))
+    download.add_argument(
+        "source",
+        choices=(
+            "crates", "rubygems", "rubygems-compact",
+            "winget-repository", "winget-source",
+        ),
+    )
     download.add_argument("--output", type=Path, required=True)
     download.add_argument("--report", type=Path)
 
@@ -118,8 +128,12 @@ def main(argv: list[str] | None = None) -> None:
             url, advertised_size = CRATES_DUMP, None
         elif args.source == "rubygems":
             url, advertised_size = _latest_rubygems_dump()
-        else:
+        elif args.source == "rubygems-compact":
             url, advertised_size = RUBYGEMS_COMPACT_VERSIONS, None
+        elif args.source == "winget-repository":
+            url, advertised_size = WINGET_REPOSITORY_ARCHIVE, None
+        else:
+            url, advertised_size = WINGET_SOURCE_MSIX, None
         report = _download(url, args.output)
         report.update({"source": args.source, "advertised_bytes": advertised_size})
     elif args.command in {"crates", "rubygems-dump"}:

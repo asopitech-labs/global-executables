@@ -11,7 +11,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "asopitech-labs" }]
 requires-python = ">=3.11"
-dependencies = ["jsonschema>=4.20", "mcp>=1.9,<2", "zstandard>=0.22"]
+dependencies = ["jsonschema>=4.20", "mcp>=1.9,<2", "PyYAML>=6", "zstandard>=0.22"]
 keywords = ["mcp", "mcp-server", "model-context-protocol", "cli", "command-name", "executable",
             "naming", "package-registry", "npm", "pypi", "crates", "homebrew", "debian"]
 classifiers = [
@@ -38,7 +38,7 @@ Changelog = "https://github.com/asopitech-labs/global-executables/blob/main/CHAN
 Dataset = "https://github.com/asopitech-labs/global-executables/tree/dictionary"
 
 [project.optional-dependencies]
-test = ["pytest>=8", "pytest-asyncio>=0.23", "PyYAML>=6"]
+test = ["pytest>=8", "pytest-asyncio>=0.23"]
 
 [project.scripts]
 global-executables = "global_executables.cli:main"

@@ -514,6 +514,114 @@ because the required release dates are absent. Consequently Conan has no honest
 completion-rate or ETA arithmetic in this phase: `337 / 0 eligible records per
 run` is undefined. The workflow contains no Conan package-universe lane.
 
+## Homebrew, Scoop, and winget provider phase
+
+The 2026-12-13 dictionary snapshot contains 7,166 Homebrew, 4,220 Scoop, and
+1,900 winget provider packages. The population unit is the dictionary provider,
+not every package published by each upstream. The implementation consumes only
+official bulk artifacts: complete Scoop bucket Git histories, the official
+winget source MSIX, and a snapshot of the official `microsoft/winget-pkgs`
+repository. It does not loop over package detail APIs.
+
+Scoop bucket Git is the publication history. The official
+[manifest documentation](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
+defines `version` and `depends`, while Scoop updates buckets through Git. The
+collector uses these meanings:
+
+- **Birth** is the commit time of the new-file diff that first registered a
+  version-bearing manifest for that app.
+- **Last release** is the commit time of the diff that introduced the selected
+  manifest's exact `version` value. A checksum-only or other generic file edit
+  is not a release event.
+- **Selected version** and **dependencies** come from the current manifest. If a
+  dictionary provider was removed from every current bucket, they come from its
+  last available historical manifest instead of dropping the provider. Bucket
+  selectors such as `main/runtime` normalize to the package foreign key
+  `runtime`; Scoop does not attach a version constraint to `depends`.
+
+The implementation streams one version-bearing Git patch history per bucket and
+scans up to four buckets concurrently. It does not run one Git history request
+per provider. The production lane clones the ten dictionary bucket sources with
+full history because a partial clone made the bounded pilot issue repeated lazy
+object requests.
+
+winget separates selection from manifest facts. The official source MSIX
+establishes which versions are currently indexed. The collector chooses the
+maximum indexed version using the numeric-part and case-folded-suffix ordering
+implemented by Windows Package Manager's
+[`Utility::Version`](https://github.com/microsoft/winget-cli/blob/master/src/AppInstallerSharedLib/Public/AppInstallerVersions.h),
+not SQLite row order or lexical string order. The official
+[`winget-pkgs`](https://github.com/microsoft/winget-pkgs) snapshot supplies
+`ReleaseDate` and `PackageDependencies`:
+
+- **Birth** and **last release** are the earliest and latest declared
+  `ReleaseDate` values across the versions present in the source index.
+  `ReleaseDate` is optional. If even one indexed version lacks it, both bounds
+  are `null` rather than a partial history or an invented date.
+- **Selected version** is the source-index maximum described above.
+- **Dependencies** are the union of package dependencies declared at the
+  manifest and installer scopes for that selected version. `MinimumVersion` is
+  retained as the requirement.
+- A provider absent from the source index, or whose selected manifest is absent
+  from the repository snapshot, still receives a record with unknown dates and
+  `dependency_status: unavailable`. Snapshot skew is not presented as a failed
+  full-population collection.
+
+### Homebrew exclusion
+
+Homebrew is deliberately excluded from package-universe publication in this
+phase. The official [formula API](https://formulae.brew.sh/docs/api/) supplies
+current stable versions and dependencies, but its `generated_date` is the API
+generation time rather than a formula release event. The public
+[`formula-history/history.json`](https://formulae.brew.sh/api/analytics/formula-history/history.json)
+is an annual install-count aggregate and was marked incomplete when inspected;
+it is not a package-level version-event stream. A generic `homebrew-core` file
+commit can also be a bottle, checksum, patch, or formula-maintenance edit, so the
+collector cannot equate the last file touch with the last release.
+
+The eligible rate is therefore zero and the current provider ETA is honestly
+undefined: `7,166 / 0 eligible records per run`. The workflow contains no
+Homebrew package-universe lane. Reconsideration requires an official bulk
+package-level version-event source or a stable event contract from Homebrew's
+official history generator; crawl time, API generation time, and generic Git
+touch time remain prohibited substitutes.
+
+### Pace measurements, ETA, and production wiring
+
+The non-publishing plan fixed attempted dictionary providers per collector
+second as the primary metric. It used the first 20 priority-ordered providers,
+three interleaved repetitions per implemented source, and no outlier exclusion.
+The raw observations, acquisition sizes, discarded preflight, and arithmetic are
+in `reports/package-universe-phase3c-pilot.json`.
+
+| Source | Three elapsed observations | Median throughput | Records / dated / edges per run | Failures |
+| --- | --- | ---: | --- | ---: |
+| Scoop Git history | 39.215, 38.199, 38.353 s | 0.521 providers/s | 20 / 20 / 0 | 0 |
+| winget source + manifests | 40.876, 39.789, 39.997 s | 0.500 providers/s | 20 / 7 / 1 | 0 |
+
+Repository scans have large fixed costs, so one full-population observation is
+reported separately rather than extrapolating only the 20-provider samples.
+Scoop wrote 4,220/4,220 records, including eight historical-only providers,
+with 4,220 dated records, 105 dependency edges, and zero failures in a
+conservative 4,629.339 seconds (77.16 minutes). Its ten full clones occupied
+283,860,896 bytes and took 62.371 seconds in one acquisition observation.
+winget wrote 1,900/1,900 records, 1,056 with complete dates, 347 dependency
+edges, and 18 unavailable records with zero failures in 194.610 seconds
+(3.24 minutes). Its repository archive was 153,744,077 bytes and downloaded in
+26.693 seconds; the 23,462,079-byte MSIX download was successful but its
+transfer-only elapsed time was not isolated. These are single-host collection
+observations, not end-to-end workflow promises; full dictionary validation and
+Git publication are additional costs and full-run variance is not estimated.
+
+The production workflow runs Scoop and winget daily at `37 3 * * *` and through
+the manual `desktop-manifests` lane. Each collector writes a staged complete
+`data/packages/<ecosystem>/` population. The workflow refuses an empty or
+smaller replacement without `allow_shrink_reason`, validates the complete
+dictionary, and pushes the dictionary before copying the next source-revision
+checkpoint and report to `artifact-data`. A failed or timed-out run reuses the
+durable package-universe alert. No production workflow was dispatched for this
+phase.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
@@ -524,6 +632,9 @@ policy; then run a bounded pilot.
   faster official-history acquisition path or a measured higher bounded budget.
 - Packagist and NuGet are implemented in the preceding phase. Their full public
   T2 populations remain separate from the executable-provider T1 contract.
+- Scoop and winget are implemented in the preceding phase. Homebrew remains an
+  evidence-backed exclusion until an official package-level release-event source
+  can satisfy the date contract.
 - Conan remains excluded until an official source supplies version registration
   times and dependency declarations with enough context to normalize them without
   executing recipes or substituting repository commit time.
@@ -531,12 +642,9 @@ policy; then run a bounded pilot.
   expose current versions and dependencies but not first registration. Store birth
   as unknown unless an official snapshot/history source establishes it; preserve
   architecture, distribution release, alternatives and virtual-package semantics.
-- Homebrew: formula API/history can supply current version and dependencies, but
-  first appearance requires official repository history; bottles are routes, not
-  separate stars.
-- Scoop, winget, vcpkg and xmake: manifests/recipe repositories can supply current
-  dependency declarations. First registration needs repository history and must
-  not be guessed from a current file timestamp.
+- vcpkg and xmake: manifests/recipe repositories can supply current dependency
+  declarations. First registration needs an official history and must not be
+  guessed from a current file timestamp.
 - Hackage, pub.dev, Julia General, CPAN, Hex and SwiftPM: prefer their bulk index or
   versioned registry. Dynamic build files must not be executed merely to discover
   dependencies.
