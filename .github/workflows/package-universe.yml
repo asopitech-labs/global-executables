@@ -4,11 +4,13 @@ name: Publish package universe metadata
 # The daily lane follows the crates.io dump cadence and applies RubyGems compact
 # deltas. The weekly lane follows the sanitized RubyGems PostgreSQL dump cadence.
 # A separate four-times-daily Go lane advances the priority-ordered provider queue.
+# Packagist and NuGet refresh their complete provider queues at bulk pace each day.
 on:
   schedule:
     - cron: "23 5 * * *"
     - cron: "53 5 * * 1"
     - cron: "17 1,7,13,19 * * *"
+    - cron: "47 2 * * *"
   workflow_dispatch:
     inputs:
       lane:
@@ -22,10 +24,22 @@ on:
           - rubygems-full
           - rubygems-delta
           - go-refresh
+          - packagist-refresh
+          - nuget-refresh
       go_budget:
         description: "Maximum priority-ordered Go modules collected in this run"
         required: false
         default: "25000"
+        type: string
+      packagist_budget:
+        description: "Maximum Packagist provider packages collected in this run"
+        required: false
+        default: "20000"
+        type: string
+      nuget_budget:
+        description: "Maximum NuGet provider packages collected in this run"
+        required: false
+        default: "2000"
         type: string
       allow_shrink_reason:
         description: "Explicit reason for intentionally publishing fewer package records"
@@ -64,6 +78,8 @@ jobs:
           run_rubygems_full=false
           run_rubygems_delta=false
           run_go=false
+          run_packagist=false
+          run_nuget=false
           if test "$EVENT_NAME" = schedule; then
             case "$EVENT_SCHEDULE" in
               "23 5 * * *")
@@ -75,6 +91,10 @@ jobs:
                 run_rubygems_delta=true
                 ;;
               "17 1,7,13,19 * * *") run_go=true ;;
+              "47 2 * * *")
+                run_packagist=true
+                run_nuget=true
+                ;;
               *)
                 echo "::error::Unknown package-universe schedule: $EVENT_SCHEDULE"
                 exit 1
@@ -87,6 +107,8 @@ jobs:
                 run_rubygems_full=true
                 run_rubygems_delta=true
                 run_go=true
+                run_packagist=true
+                run_nuget=true
                 ;;
               crates-full) run_crates=true ;;
               rubygems-full)
@@ -95,6 +117,8 @@ jobs:
                 ;;
               rubygems-delta) run_rubygems_delta=true ;;
               go-refresh) run_go=true ;;
+              packagist-refresh) run_packagist=true ;;
+              nuget-refresh) run_nuget=true ;;
               *)
                 echo "::error::Unknown package-universe lane: $REQUESTED_LANE"
                 exit 1
@@ -105,6 +129,8 @@ jobs:
           echo "RUN_RUBYGEMS_FULL=$run_rubygems_full" >> "$GITHUB_ENV"
           echo "RUN_RUBYGEMS_DELTA=$run_rubygems_delta" >> "$GITHUB_ENV"
           echo "RUN_GO=$run_go" >> "$GITHUB_ENV"
+          echo "RUN_PACKAGIST=$run_packagist" >> "$GITHUB_ENV"
+          echo "RUN_NUGET=$run_nuget" >> "$GITHUB_ENV"
       - name: Restore dictionary and package-universe checkpoints
         run: |
           git fetch --depth=1 origin dictionary artifact-data
@@ -114,7 +140,7 @@ jobs:
             data/production/package-universe-state reports/package-universe
           git -C /tmp/package-universe-state reset --hard HEAD
           mkdir -p data/production/package-universe-state reports/package-universe
-          for checkpoint in go.json go-index.json.gz rubygems-compact.json rubygems-compact-full-baseline.json; do
+          for checkpoint in go.json go-index.json.gz packagist.json nuget.json rubygems-compact.json rubygems-compact-full-baseline.json; do
             source="/tmp/package-universe-state/data/production/package-universe-state/$checkpoint"
             if test -f "$source"; then
               cp "$source" "data/production/package-universe-state/$checkpoint"
@@ -258,6 +284,67 @@ jobs:
           else
             echo "::notice::Go module index backfill is incomplete; checkpointing without module requests"
           fi
+      - name: Refresh priority-ordered Packagist metadata
+        if: env.RUN_PACKAGIST == 'true'
+        env:
+          ALLOW_SHRINK_REASON: ${{ inputs.allow_shrink_reason }}
+          PACKAGIST_BUDGET: ${{ inputs.packagist_budget || '20000' }}
+          REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}
+        run: |
+          old_count=$(find /tmp/package-universe-dictionary/data/packages/packagist \
+            -type f -name '*.json' 2>/dev/null | wc -l)
+          python tools/package_metadata_crawl.py catalog \
+            --root /tmp/package-universe-dictionary \
+            --output-dir /tmp/package-universe-catalogs
+          test -s /tmp/package-universe-catalogs/packagist.txt
+          python tools/package_metadata_crawl.py run packagist \
+            --packages /tmp/package-universe-catalogs/packagist.txt \
+            --state data/production/package-universe-state/packagist.json \
+            --root /tmp/package-universe-dictionary \
+            --report reports/package-universe/packagist.json \
+            --budget "$PACKAGIST_BUDGET" \
+            --workers 20 \
+            --reconcile-queue --refresh-complete --prune
+          new_count=$(find /tmp/package-universe-dictionary/data/packages/packagist \
+            -type f -name '*.json' | wc -l)
+          test "$new_count" -gt 0
+          if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
+            echo "::error::Refusing unexplained Packagist package shrink: $old_count -> $new_count"
+            exit 1
+          fi
+          if test "$new_count" -lt "$old_count"; then
+            echo "::notice::Authorized Packagist package shrink: $old_count -> $new_count ($ALLOW_SHRINK_REASON)"
+          fi
+      - name: Refresh priority-ordered NuGet metadata
+        if: env.RUN_NUGET == 'true'
+        env:
+          ALLOW_SHRINK_REASON: ${{ inputs.allow_shrink_reason }}
+          NUGET_BUDGET: ${{ inputs.nuget_budget || '2000' }}
+        run: |
+          old_count=$(find /tmp/package-universe-dictionary/data/packages/nuget \
+            -type f -name '*.json' 2>/dev/null | wc -l)
+          python tools/package_metadata_crawl.py catalog \
+            --root /tmp/package-universe-dictionary \
+            --output-dir /tmp/package-universe-catalogs
+          test -s /tmp/package-universe-catalogs/nuget.txt
+          python tools/package_metadata_crawl.py run nuget \
+            --packages /tmp/package-universe-catalogs/nuget.txt \
+            --state data/production/package-universe-state/nuget.json \
+            --root /tmp/package-universe-dictionary \
+            --report reports/package-universe/nuget.json \
+            --budget "$NUGET_BUDGET" \
+            --workers 32 \
+            --reconcile-queue --refresh-complete --prune
+          new_count=$(find /tmp/package-universe-dictionary/data/packages/nuget \
+            -type f -name '*.json' | wc -l)
+          test "$new_count" -gt 0
+          if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
+            echo "::error::Refusing unexplained NuGet package shrink: $old_count -> $new_count"
+            exit 1
+          fi
+          if test "$new_count" -lt "$old_count"; then
+            echo "::notice::Authorized NuGet package shrink: $old_count -> $new_count ($ALLOW_SHRINK_REASON)"
+          fi
       - name: Validate the complete dictionary before publication
         run: |
           python tools/validate_dictionary.py \
@@ -313,6 +400,12 @@ jobs:
             cp data/production/package-universe-state/go-index.json.gz \
               /tmp/package-universe-state/data/production/package-universe-state/
           fi
+          for checkpoint in packagist.json nuget.json; do
+            if test -f "data/production/package-universe-state/$checkpoint"; then
+              cp "data/production/package-universe-state/$checkpoint" \
+                /tmp/package-universe-state/data/production/package-universe-state/
+            fi
+          done
           cp reports/package-universe/*.json \
             /tmp/package-universe-state/reports/package-universe/
           git -C /tmp/package-universe-state config user.name github-actions[bot]

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
+import os
 import sys
 import threading
 from datetime import datetime, timezone
@@ -25,15 +27,24 @@ from global_executables.registry_artifact import RegistryRequestError, fetch  # 
 
 
 class MeasuredFetcher:
-    def __init__(self) -> None:
+    def __init__(self, ecosystem: str = "") -> None:
         self._lock = threading.Lock()
         self.logical_requests = 0
         self.network_attempts = 0
         self.http_429_responses = 0
+        self.headers: dict[str, str] | None = None
+        if ecosystem == "packagist":
+            contact = os.environ.get("REGISTRY_CONTACT", "").strip()
+            if not contact:
+                raise ValueError("Packagist collection requires REGISTRY_CONTACT")
+            self.headers = {"User-Agent": (
+                "global-executables-package-universe/1.0 "
+                f"(+https://github.com/asopitech-labs/global-executables; mailto={contact})"
+            )}
 
     def bytes(self, url: str):
         try:
-            body, transfer = fetch(url)
+            body, transfer = fetch(url, headers=self.headers)
         except RegistryRequestError as error:
             statuses = error.response_statuses
             with self._lock:
@@ -49,7 +60,10 @@ class MeasuredFetcher:
         return body
 
     def json(self, url: str):
-        return json.loads(self.bytes(url))
+        body = self.bytes(url)
+        if body.startswith(b"\x1f\x8b"):
+            body = gzip.decompress(body)
+        return json.loads(body)
 
     def report(self) -> dict[str, int]:
         with self._lock:
@@ -60,7 +74,7 @@ class MeasuredFetcher:
             }
 
 
-ECOSYSTEMS = ("crates", "go", "npm", "pypi", "rubygems")
+ECOSYSTEMS = ("crates", "go", "npm", "nuget", "packagist", "pypi", "rubygems")
 
 
 def _write_json(path: Path, value: dict) -> None:
@@ -167,7 +181,7 @@ def main(argv: list[str] | None = None) -> None:
         if args.go_index_state is None:
             parser.error("run go requires --go-index-state")
         go_index = load_go_index_history(args.go_index_state, packages)
-    measured = MeasuredFetcher()
+    measured = MeasuredFetcher(args.ecosystem)
     report = run_http_queue(
         args.ecosystem,
         packages,

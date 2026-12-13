@@ -19,6 +19,7 @@ import urllib.error
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
+from functools import cmp_to_key
 from pathlib import Path
 from typing import Any, Callable, Iterable
 
@@ -34,6 +35,8 @@ CRATES_API = "https://crates.io/api/v1/crates"
 GO_PROXY_BASE = "https://proxy.golang.org/cached-only"
 GO_INDEX_URL = "https://index.golang.org/index"
 GO_INDEX_PAGE_SIZE = 2_000
+PACKAGIST_P2_BASE = "https://repo.packagist.org/p2"
+NUGET_REGISTRATION_BASE = "https://api.nuget.org/v3/registration5-gz-semver2"
 _GO_SEMVER = re.compile(
     r"^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
     r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
@@ -209,6 +212,170 @@ def npm_package(value: dict[str, Any], source_url: str, collected_at: str) -> di
                    _npm_dependencies(selected_value) if isinstance(selected_value, dict) else [],
                    [("versions-and-dependencies", source_url, "npm-full-packument")], collected_at,
                    dependency_status=status)
+
+
+def _composer_versions(value: dict[str, Any], package: str) -> list[dict[str, Any]]:
+    packages = value.get("packages") if isinstance(value.get("packages"), dict) else {}
+    raw_versions = next((versions for name, versions in packages.items()
+                         if isinstance(name, str) and name.casefold() == package.casefold()), None)
+    if not isinstance(raw_versions, list) or not raw_versions:
+        raise ValueError(f"Packagist metadata has no versions for {package}")
+    versions: list[dict[str, Any]] = []
+    previous: dict[str, Any] = {}
+    for raw in raw_versions:
+        if not isinstance(raw, dict):
+            continue
+        current = dict(previous) if value.get("minified") == "composer/2.0" else {}
+        for key, item in raw.items():
+            if item == "__unset":
+                current.pop(key, None)
+            else:
+                current[key] = item
+        versions.append(current)
+        previous = current
+    if not versions:
+        raise ValueError(f"Packagist metadata has no object versions for {package}")
+    return versions
+
+
+def packagist_package(value: dict[str, Any], package: str, source_url: str,
+                       collected_at: str) -> dict[str, Any]:
+    """Normalize Composer v2 P2 metadata, including its minified inheritance."""
+    versions = _composer_versions(value, package)
+    dated: list[tuple[str, str, str]] = []
+    for version in versions:
+        name = version.get("version")
+        timestamp = _timestamp(version.get("published-time") or version.get("time"))
+        if isinstance(name, str) and name and timestamp is not None:
+            dated.append((timestamp, name, source_url))
+    dated.sort()
+    stable = [version for version in versions
+              if "dev" not in str(version.get("version_normalized") or "").casefold()
+              and not str(version.get("version") or "").casefold().startswith("dev-")]
+    selected = (stable or versions)[0]
+    selected_name = selected.get("version")
+    dependencies: list[dict[str, Any] | None] = []
+    for field, kind in (("require", "runtime"), ("require-dev", "development")):
+        entries = selected.get(field)
+        if not isinstance(entries, dict):
+            continue
+        dependencies.extend(_dependency(name, requirement, kind)
+                            for name, requirement in entries.items())
+    return _record(
+        "packagist", package,
+        _release(dated[0][1], dated[0][0], dated[0][2]) if dated else None,
+        _release(dated[-1][1], dated[-1][0], dated[-1][2]) if dated else None,
+        selected_name if isinstance(selected_name, str) else None,
+        dependencies,
+        [("versions-and-dependencies", source_url, "packagist-composer-v2-p2")],
+        collected_at,
+    )
+
+
+def _nuget_version_parts(value: str) -> tuple[tuple[int, int, int, int], tuple[str, ...] | None]:
+    without_build = value.split("+", 1)[0]
+    core, separator, prerelease = without_build.partition("-")
+    numbers = core.split(".")
+    if not 1 <= len(numbers) <= 4 or any(not item.isdigit() for item in numbers):
+        raise ValueError(f"invalid normalized NuGet version: {value!r}")
+    padded = tuple(int(item) for item in numbers) + (0,) * (4 - len(numbers))
+    identifiers = tuple(prerelease.casefold().split(".")) if separator else None
+    return padded, identifiers
+
+
+def _compare_nuget_versions(left: str, right: str) -> int:
+    left_core, left_pre = _nuget_version_parts(left)
+    right_core, right_pre = _nuget_version_parts(right)
+    if left_core != right_core:
+        return (left_core > right_core) - (left_core < right_core)
+    if left_pre is None or right_pre is None:
+        return (left_pre is None) - (right_pre is None)
+    for left_item, right_item in zip(left_pre, right_pre):
+        if left_item == right_item:
+            continue
+        left_numeric = left_item.isdigit()
+        right_numeric = right_item.isdigit()
+        if left_numeric and right_numeric:
+            return (int(left_item) > int(right_item)) - (int(left_item) < int(right_item))
+        if left_numeric != right_numeric:
+            return -1 if left_numeric else 1
+        return (left_item > right_item) - (left_item < right_item)
+    return (len(left_pre) > len(right_pre)) - (len(left_pre) < len(right_pre))
+
+
+def _nuget_registration_entries(value: dict[str, Any], fetch_json: FetchJSON) -> list[dict[str, Any]]:
+    entries: list[dict[str, Any]] = []
+    for page in value.get("items") or []:
+        if not isinstance(page, dict):
+            continue
+        items = page.get("items")
+        if not isinstance(items, list):
+            page_url = page.get("@id")
+            if not isinstance(page_url, str) or not page_url:
+                raise ValueError("NuGet registration page has neither items nor an @id")
+            expanded = _payload_json(fetch_json(page_url))
+            items = expanded.get("items") if isinstance(expanded, dict) else None
+        if not isinstance(items, list):
+            raise ValueError("NuGet registration page has no item array")
+        entries.extend(item for item in items if isinstance(item, dict))
+    return entries
+
+
+def nuget_registration_package(value: dict[str, Any], package: str, source_url: str,
+                                collected_at: str, fetch_json: FetchJSON) -> dict[str, Any]:
+    """Normalize one official NuGet registration index and its paged entries."""
+    entries = _nuget_registration_entries(value, fetch_json)
+    versions: list[dict[str, Any]] = []
+    for entry in entries:
+        catalog = entry.get("catalogEntry")
+        if isinstance(catalog, str):
+            catalog = _payload_json(fetch_json(catalog))
+        if not isinstance(catalog, dict):
+            continue
+        identity = catalog.get("id")
+        version = catalog.get("version")
+        if not isinstance(identity, str) or identity.casefold() != package.casefold():
+            raise ValueError(f"NuGet registration id {identity!r} does not match provider {package!r}")
+        if not isinstance(version, str) or not version:
+            continue
+        published = _timestamp(catalog.get("published"))
+        if published is not None and published.startswith("1900-01-01T"):
+            published = None
+        versions.append({"version": version, "published": published,
+                         "listed": catalog.get("listed") is not False,
+                         "catalog": catalog})
+    if not versions:
+        raise ValueError(f"NuGet registration has no versions for {package}")
+    dated = sorted((item["published"], item["version"], item["catalog"].get("@id") or source_url)
+                   for item in versions if item["published"] is not None)
+    history_complete = len(dated) == len(versions)
+    listed = [item for item in versions if item["listed"]]
+    stable = [item for item in listed if _nuget_version_parts(item["version"])[1] is None]
+    candidates = stable or listed or versions
+    selected = max(candidates, key=cmp_to_key(
+        lambda left, right: _compare_nuget_versions(left["version"], right["version"])))
+    dependencies: list[dict[str, Any] | None] = []
+    groups = selected["catalog"].get("dependencyGroups")
+    if isinstance(groups, list):
+        for group in groups:
+            if not isinstance(group, dict):
+                continue
+            target = group.get("targetFramework")
+            for dependency in group.get("dependencies") or []:
+                if isinstance(dependency, dict):
+                    dependencies.append(_dependency(
+                        dependency.get("id"), dependency.get("range"), target=target))
+    selected_source = selected["catalog"].get("@id") or source_url
+    return _record(
+        "nuget", package,
+        _release(dated[0][1], dated[0][0], dated[0][2]) if history_complete else None,
+        _release(dated[-1][1], dated[-1][0], dated[-1][2]) if history_complete else None,
+        selected["version"], dependencies,
+        [("versions", source_url, "nuget-v3-registration"),
+         ("dependencies", selected_source, "nuget-v3-registration-catalog-entry")],
+        collected_at,
+        dependency_status="known",
+    )
 
 
 def _go_unquote(value: str) -> str:
@@ -906,6 +1073,22 @@ def collect_http_package(ecosystem: str, package: str, fetch_json: FetchJSON,
     if ecosystem == "npm":
         url = f"{NPM_BASE}/{quoted}"
         return npm_package(fetch_json(url), url, collected_at), 1
+    if ecosystem == "packagist":
+        package_path = urllib.parse.quote(package, safe="/")
+        url = f"{PACKAGIST_P2_BASE}/{package_path}.json"
+        return packagist_package(fetch_json(url), package, url, collected_at), 1
+    if ecosystem == "nuget":
+        url = f"{NUGET_REGISTRATION_BASE}/{urllib.parse.quote(package.casefold(), safe='')}/index.json"
+        request_count = 0
+
+        def fetch_registration(request_url: str) -> Any:
+            nonlocal request_count
+            request_count += 1
+            return fetch_json(request_url)
+
+        return nuget_registration_package(
+            fetch_registration(url), package, url, collected_at, fetch_registration
+        ), request_count
     if ecosystem == "rubygems":
         versions_url = f"{RUBYGEMS_BASE}/versions/{quoted}.json"
         latest_url = f"{RUBYGEMS_BASE}/gems/{quoted}.json"

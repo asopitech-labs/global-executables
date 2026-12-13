@@ -272,8 +272,9 @@ def _request_bytes(url: str, timeout: int, headers: dict[str, str] | None = None
     raise RegistryCrawlError(f"unreachable retry loop: {url}")
 
 
-def fetch(url: str, timeout: int = 120, attempts: int = REQUEST_ATTEMPTS) -> tuple[bytes, dict[str, Any]]:
-    return _request_bytes(url, timeout, attempts=attempts)
+def fetch(url: str, timeout: int = 120, attempts: int = REQUEST_ATTEMPTS,
+          headers: dict[str, str] | None = None) -> tuple[bytes, dict[str, Any]]:
+    return _request_bytes(url, timeout, headers=headers, attempts=attempts)
 
 
 def _open_stream(url: str, timeout: int, attempts: int = REQUEST_ATTEMPTS,

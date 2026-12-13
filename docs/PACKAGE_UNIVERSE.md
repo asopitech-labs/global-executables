@@ -420,6 +420,95 @@ index acquisition, complete dictionary validation, Git commit/rebase/push, and
 run-to-run variance consume the rest of the 180-minute timeout margin; the 4.41-minute
 dependency projection is not presented as an end-to-end runtime.
 
+## Packagist and NuGet provider phase
+
+The 2026-12-13 dictionary snapshot contains 11,375 Packagist and 9,161 NuGet
+provider packages. The production lanes use those exact T1 foreign keys; they do
+not mistake the 458,432-name Packagist public catalogue or NuGet's complete
+package population for executable providers.
+
+Packagist records use the official Composer v2 P2 object at
+`https://repo.packagist.org/p2/<vendor>/<package>.json`. The collector expands
+Composer's `composer/2.0` minified inheritance before interpreting a release.
+
+- **Birth** is the earliest registry `published-time` among versions, falling
+  back to that version's `time` only when Packagist omits `published-time`.
+- **Last release** is the most recent of the same version-record timestamps.
+- **Selected version** is the first non-development release in Packagist's P2
+  order, falling back to the first entry only when every entry is a development
+  version. This follows the repository's ordered Composer metadata instead of
+  sorting version strings locally.
+- **Dependencies** are `require` (runtime) and `require-dev` (development) from
+  the fully expanded selected version. Platform requirements such as `php` and
+  `ext-*` remain dependency names; `suggest`, `provide`, `replace`, and
+  `conflict` are not direct dependency edges.
+
+NuGet records use the official SemVer 2 registration base
+`https://api.nuget.org/v3/registration5-gz-semver2/<lower-id>/index.json` and
+follow any registration page links. The client decodes the endpoint's gzip
+representation before JSON parsing.
+
+- **Birth** is the earliest valid registration `catalogEntry.published` value.
+- **Last release** is the most recent valid value. NuGet's documented
+  `1900-01-01` sentinel for an unlisted version is unknown, not a real date. If
+  any registration version has that sentinel, both history boundaries remain
+  unknown rather than presenting a partial timeline as the package's birth/last.
+- **Selected version** is the highest listed stable normalized NuGet version;
+  if none exists, the collector falls back to the highest listed prerelease,
+  then the highest remaining version. Build metadata does not affect precedence.
+- **Dependencies** are every selected-version `dependencyGroups[].dependencies`
+  edge. The requirement range is retained and the target framework remains the
+  dependency `target`; framework groups are not flattened into an unqualified
+  edge.
+
+The non-publishing pilot plan fixed the primary metric as attempted provider
+packages per elapsed second, used the first 20 priority-ordered providers, ran
+each source three times in interleaved order with its production worker count,
+and excluded no successful observation. The raw runs and the failed gzip
+preflight are in `reports/package-universe-phase3b-pilot.json`.
+
+| Source | Workers | Three elapsed observations | Median throughput | Requests / dated / edges per run | Failures / 429 / timeouts |
+| --- | ---: | --- | ---: | --- | --- |
+| Packagist P2 | 20 | 0.570, 0.293, 0.334 s | 59.880 packages/s | 20 / 20 / 150 | 0 / 0 / 0 |
+| NuGet registration | 32 | 0.946, 0.924, 1.040 s | 21.142 packages/s | 22 / 20 / 0 | 0 / 0 / 0 |
+
+The 20-package samples measure the acquisition/parser path, not the complete
+workflow's validation and Git publication. Packagist's slowest observed run still
+projects `11,375 / 35.088 = 324.2 seconds` (5.40 minutes) for the current T1
+population; the configured once-daily 20,000-package budget completes its initial
+pass in `ceil(11,375 / 20,000) = 1 day`. NuGet's median projects
+`2,000 / 21.142 = 94.6 seconds` (1.58 minutes) of request work per daily run; its
+2,000-package daily budget completes the 9,161-package initial pass in
+`ceil(9,161 / 2,000) = 5 days`. These are initial-pass ETAs, not promises that a
+failed package will succeed immediately.
+
+Both lanes share the existing non-cancelling single-writer job. They publish under
+`data/packages/packagist/` and `data/packages/nuget/`, reject unexplained record
+shrinkage, validate and push the dictionary before publishing `packagist.json` or
+`nuget.json` checkpoints, and reuse the durable failure/cancellation alert. The
+Packagist lane requires `REGISTRY_CONTACT` and uses 20 workers, the documented
+static-file concurrency ceiling. No production workflow was dispatched for this
+phase.
+
+### Conan exclusion
+
+ConanCenter is deliberately not assigned package-universe records in this phase.
+The official `conan-center-index` snapshot is a valid bulk recipe catalogue, but
+its `config.yml` and `conanfile.py` files do not carry version publication times.
+Git commit time describes a recipe-repository edit, not a package release, and
+Conan documents that recipe revisions can change dependency resolution for the
+same version. The center2 revision API is used by the executable crawler but is
+not a documented bulk history that combines version registration timestamps with
+the option/settings-dependent direct dependency graph. Substituting either Git
+time or crawl time would violate the package-universe date contract.
+
+The dictionary has 337 Conan provider packages. Three index-only probes each
+enumerated 1,982 current recipes from a 4,530,623-byte snapshot in 2.200, 2.211,
+and 2.566 seconds. Those runs produced zero eligible package-universe records
+because the required release dates are absent. Consequently Conan has no honest
+completion-rate or ETA arithmetic in this phase: `337 / 0 eligible records per
+run` is undefined. The workflow contains no Conan package-universe lane.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
@@ -428,13 +517,11 @@ policy; then run a bounded pilot.
 
 - Go is implemented in the preceding phase; its T2 expansion remains gated on a
   faster official-history acquisition path or a measured higher bounded budget.
-- Packagist: Composer v2 metadata exposes version times and `require`/
-  `require-dev`; reuse the static-file concurrency ceiling and current feed/rotation
-  ownership.
-- NuGet: join catalog registration times and dependency groups for the selected
-  package version; retain target framework groups rather than flattening them.
-- Conan: recipe revisions and package binaries do not share one version timeline;
-  define the star as the recipe reference before collecting requirements.
+- Packagist and NuGet are implemented in the preceding phase. Their full public
+  T2 populations remain separate from the executable-provider T1 contract.
+- Conan remains excluded until an official source supplies version registration
+  times and dependency declarations with enough context to normalize them without
+  executing recipes or substituting repository commit time.
 - Debian, Ubuntu, Arch, MSYS2 and other OS repositories: package indexes generally
   expose current versions and dependencies but not first registration. Store birth
   as unknown unless an official snapshot/history source establishes it; preserve
