@@ -55,7 +55,7 @@ def test_metacpan_scroll_retries_transient_server_error(monkeypatch):
             },
         }),
         urllib.error.HTTPError(
-            "https://fastapi.metacpan.org/v1/_search/scroll",
+            "https://fastapi.metacpan.org/v1/_search/scroll?scroll=5m",
             500,
             "Internal Server Error",
             {},
@@ -70,7 +70,7 @@ def test_metacpan_scroll_retries_transient_server_error(monkeypatch):
     sleeps = []
 
     def fake_urlopen(request, timeout=None):
-        calls.append((request.full_url, timeout))
+        calls.append((request.full_url, json.loads(request.data), timeout))
         response = responses.pop(0)
         if isinstance(response, Exception):
             raise response
@@ -83,11 +83,15 @@ def test_metacpan_scroll_retries_transient_server_error(monkeypatch):
 
     assert releases == [{"distribution": "Demo", "version": "1.0"}]
     assert report["requests"] == 3
-    assert [url for url, _timeout in calls][-2:] == [
-        "https://fastapi.metacpan.org/v1/_search/scroll",
-        "https://fastapi.metacpan.org/v1/_search/scroll",
+    assert [url for url, _payload, _timeout in calls][-2:] == [
+        "https://fastapi.metacpan.org/v1/_search/scroll?scroll=5m",
+        "https://fastapi.metacpan.org/v1/_search/scroll?scroll=5m",
     ]
-    assert all(timeout == 300 for _url, timeout in calls)
+    assert [payload for _url, payload, _timeout in calls][-2:] == [
+        {"scroll_id": "scroll-1"},
+        {"scroll_id": "scroll-1"},
+    ]
+    assert all(timeout == 300 for _url, _payload, timeout in calls)
     assert sleeps == [2.0]
 
 

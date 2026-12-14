@@ -157,9 +157,12 @@ def _metacpan_releases(max_documents: int = 0) -> tuple[
     truncated = False
     release_documents_available: int | None = None
     while True:
-        request_url = url if scroll_id is None else "https://fastapi.metacpan.org/v1/_search/scroll"
+        request_url = (
+            url if scroll_id is None
+            else "https://fastapi.metacpan.org/v1/_search/scroll?scroll=5m"
+        )
         payload = query if scroll_id is None else json.dumps(
-            {"scroll": "5m", "scroll_id": scroll_id}).encode()
+            {"scroll_id": scroll_id}).encode()
         request = urllib.request.Request(
             request_url, data=payload,
             headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},

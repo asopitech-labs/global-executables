@@ -218,6 +218,7 @@ def test_cpan_groups_release_stream_by_distribution_and_selected_release():
     assert len(records) == 1
     assert records[0]["dependency_version"] == "2.0"
     assert records[0]["first_version"]["version"] == "1.0"
+    assert records[0]["last_version"]["version"] == "2.0"
     assert records[0]["dependencies"] == [{
         "kind": "runtime", "name": "Runtime::Dep", "optional": False,
         "requirement": "1.2", "target": "cpan-module",
