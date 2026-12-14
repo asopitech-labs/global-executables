@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "yi",
+  "first_version": {
+    "version": "0.2",
+    "published_at": "2007-05-18T07:37:35Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.19.3",
+    "published_at": "2024-11-01T13:06:18Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.19.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">= 4.8 && < 5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "microlens-platform",
+      "requirement": ">= 0.3.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": ">= 2.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "optparse-applicative",
+      "requirement": ">= 0.13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-core",
+      "requirement": ">= 0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-frontend-pango",
+      "requirement": ">= 0.19 if flag(vim) cpp-options: -DVIM",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-frontend-vty",
+      "requirement": ">= 0.19 if flag(pango) cpp-options: -DPANGO",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-keymap-emacs",
+      "requirement": ">= 0.19 default-language: Haskell2010",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-keymap-vim",
+      "requirement": ">= 0.19 if flag(emacs) cpp-options: -DEMACS",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-misc-modes",
+      "requirement": ">= 0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-mode-haskell",
+      "requirement": ">= 0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-mode-javascript",
+      "requirement": ">= 0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yi-rope",
+      "requirement": ">= 0.10 if flag(vty) cpp-options: -DVTY",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

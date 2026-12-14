@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "HFuse",
+  "first_version": {
+    "version": "0.1",
+    "published_at": "2008-02-09T18:13:38Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.5.0",
+    "published_at": "2018-01-15T19:41:45Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.2.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">= 4 && < 5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": "Exposed-Modules:        System.Fuse Default-Extensions:             ForeignFunctionInterface ScopedTypeVariables EmptyDataDecls Includes:               dirent.h",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": "else buildable: False main-is: HelloFS.hs hs-source-dirs: examples ghc-options: -threaded Default-Language: Haskell2010",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fcntl",
+      "requirement": ".h Include-Dirs:           /usr/include",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fuse",
+      "requirement": ".h",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "HFuse",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sys",
+      "requirement": "/mount.h CC-Options:           \"-Df_namelen=f_namemax\" else Includes:               sys/statfs.h",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unix",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

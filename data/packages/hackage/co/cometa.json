@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "cometa",
+  "first_version": {
+    "version": "0.2.0.0",
+    "published_at": "2026-11-26T19:25:26Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0.0",
+    "published_at": "2026-11-26T19:25:26Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.2.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aeson",
+      "requirement": ">=2.2 && <2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async",
+      "requirement": ">=2.2 && <2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">=4.18 && <4.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bech32",
+      "requirement": ">=1.1.10 && <1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">=0.11 && <0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cardano-c-clib",
+      "requirement": "==0.1.1.0 c-sources: cbits/cometa_provider.c cbits/cometa_cbor.c cbits/cometa_reencode.c cbits/cometa_transaction.c cbits/cometa_signing_key.c cbits/cometa_ed25519_values.c cbits/cometa_key_handler.c cbits/cometa_bip32.c cbits/cometa_bip39.c cbits/cometa_password_crypto.c cbits/cometa_script.c cbits/cometa_runtime.c cbits/cometa_provider_runtime.c cbits/cometa_parameters.c cbits/cometa_inspection.c cbits/cometa_cip8.c cbits/cometa_coin_selection.c cbits/cometa_evaluation.c cbits/cometa_native_evaluation.c cbits/cometa_building.c cbits/cometa_sub_transaction_builder.c cbits/cometa_contextual_transaction.c cbits/cometa_transaction_builder.c include-dirs: cbits includes: cometa_provider.h cc-options: -std=c11 -Wall -Wextra",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cborg",
+      "requirement": ">=0.2.10 && <0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cometa",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cometa",
+      "requirement": ":core",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": ">=0.6.7 && <0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crypton-x509",
+      "requirement": ">=1.8 && <1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crypton-x509-store",
+      "requirement": ">=1.8 && <1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crypton-x509-system",
+      "requirement": ">=1.8 && <1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "directory",
+      "requirement": ">=1.3 && <1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hedgehog",
+      "requirement": ">=1.2 && <1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-client",
+      "requirement": ">=0.7.19 && <0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-client-tls",
+      "requirement": ">=0.3.6 && <0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-types",
+      "requirement": ">=0.12.3 && <0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": ">=3.2.12 && <3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": ">=2.6.4 && <2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pthread",
+      "requirement": "else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scientific",
+      "requirement": ">=0.3.7 && <0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stm",
+      "requirement": ">=2.5 && <2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty",
+      "requirement": ">=1.4 && <1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty",
+      "requirement": ">=1.5 && <1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty-hedgehog",
+      "requirement": ">=1.4 && <1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty-hunit",
+      "requirement": ">=0.10 && <0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">=2.0 && <2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">=2.0 && <2.2 if flag(system-cardano-c) extra-libraries: cardano-c if os(linux) || os(osx) extra-libraries: m",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tls",
+      "requirement": ">=2.2 && <2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=0.6 && <0.7",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

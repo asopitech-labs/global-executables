@@ -1,0 +1,1563 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "qtah-generator",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2016-07-11T02:06:05Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.1",
+    "published_at": "2026-03-17T05:00:40Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.9.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">=4.10 && <5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">=0.10 && <0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": ">=0.5 && <0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "directory",
+      "requirement": ">=1.2 && <1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filepath",
+      "requirement": ">=1.3 && <1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Enum",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Flags",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QAbstractAnimation",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QAbstractItemModel",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QAbstractListModel",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QAbstractTableModel",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QAnimationGroup",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QBuffer",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QByteArray",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QChar",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QChildEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QCoreApplication",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QCryptographicHash",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QDate",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QDateTime",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QDebug",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QDebugStateSaver",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QDir",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QDirIterator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QFile",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QFileDevice",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QFileInfo",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QFileSelector",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QFileSystemWatcher",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QIODevice",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QItemSelection",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QItemSelectionModel",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QItemSelectionRange",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QLatin1Char",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QLatin1String",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QLibrary",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QLibraryInfo",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QList",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QLockFile",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QLoggingCategory",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMargins",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMarginsF",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMessageAuthenticationCode",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMessageLogContext",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMessageLogger",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMetaClassInfo",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMetaEnum",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMetaMethod",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMetaObject",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMetaObject.Connection",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMetaProperty",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QMimeData",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QModelIndex",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QObject",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QOperatingSystemVersion",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPair",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPalette",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QParallelAnimationGroup",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPauseAnimation",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPersistentModelIndex",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPluginLoader",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPoint",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPointF",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QProcess",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QProcessEnvironment",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QPropertyAnimation",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QRandomGenerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QRandomGenerator64",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QRect",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QRectF",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QResource",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QSaveFile",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QSequentialAnimationGroup",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QSettings",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QSize",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QSizeF",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QStandardPaths",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QStaticPlugin",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QString",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QStringList",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QStringListModel",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QSysInfo",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTextCodec",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTextDecoder",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTextEncoder",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QThread",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTime",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTimeZone",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTimer",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTimerEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QTranslator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QUrl",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QVariant",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QVariantAnimation",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QVector",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QVersionNumber",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamAttribute",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamAttributes",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamEntityDeclaration",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamEntityResolver",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamNamespaceDeclaration",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamNotationDeclaration",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamReader",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.QXmlStreamWriter",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Core.Types",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QActionEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QBackingStore",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QBitmap",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QBrush",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QClipboard",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QCloseEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QColor",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QContextMenuEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QCursor",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QDoubleValidator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QDragEnterEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QDragLeaveEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QDragMoveEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QDropEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QEnterEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QExposeEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QFileOpenEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QFocusEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QFont",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QFontDatabase",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QGradient",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QHelpEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QHideEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QHoverEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QIcon",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QIconDragEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QImage",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QInputEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QIntValidator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QKeyEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QMouseEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QOpenGLWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPaintDevice",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPaintDeviceWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPaintEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPainter",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPainterPath",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPen",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPixmap",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPolygon",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QPolygonF",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QRasterWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QRegion",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QShowEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QStandardItemModel",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QSurface",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QTextDocument",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QTransform",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QValidator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QWheelEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QtahOpenGLWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Gui.QtahRasterWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Imports",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Internal",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Internal.Callback",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Internal.EventListener",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Internal.Listener",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Internal.SceneEventListener",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAbstractButton",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAbstractGraphicsShapeItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAbstractItemDelegate",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAbstractItemView",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAbstractScrollArea",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAbstractSlider",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAbstractSpinBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QAction",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QActionGroup",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QApplication",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QBoxLayout",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QButtonGroup",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QCheckBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QComboBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QDateEdit",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QDateTimeEdit",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QDial",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QDialog",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QDialogButtonBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QDockWidget",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QDoubleSpinBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QFileDialog",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QFormLayout",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QFrame",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsEllipseItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsPixmapItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsPolygonItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsRectItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsScene",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsSceneEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsSceneMouseEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsSceneWheelEvent",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGraphicsView",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGridLayout",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QGroupBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QHBoxLayout",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QInputDialog",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QLCDNumber",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QLabel",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QLayout",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QLayoutItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QLineEdit",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QListView",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QMainWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QMdiArea",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QMdiSubWindow",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QMenu",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QMenuBar",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QMessageBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QOpenGLWidget",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QProgressBar",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QPushButton",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QRadioButton",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QRubberBand",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QScrollArea",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QScrollBar",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QSizePolicy",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QSlider",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QSpacerItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QSpinBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QSplitter",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QStackedLayout",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QStackedWidget",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QStatusBar",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QStyledItemDelegate",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QSystemTrayIcon",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QTabWidget",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QTextEdit",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QToolBar",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QToolBox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QToolButton",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QTreeView",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QTreeWidget",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QTreeWidgetItem",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QVBoxLayout",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Interface.Widgets.QWidget",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.ListenerGen",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Main other-modules: Graphics.UI.Qtah.Generator.Common",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Module",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Graphics",
+      "requirement": ".UI.Qtah.Generator.Types ghc-options: -W -fwarn-incomplete-patterns -fwarn-unused-do-bind default-language: Haskell2010 default-extensions: ScopedTypeVariables",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "haskell-src",
+      "requirement": ">=1.0 && <1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hoppy-generator",
+      "requirement": ">=0.9 && <0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hoppy-std",
+      "requirement": ">=0.9 && <0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": ">=2.2.1 && <2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "process",
+      "requirement": ">=1.2 && <1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qtah-generator",
+      "requirement": "hs-source-dirs: src-exe main-is: Main.hs ghc-options: -W -fwarn-incomplete-patterns -fwarn-unused-do-bind default-language: Haskell2010 default-extensions: ScopedTypeVariables",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=0.3 && <0.6 hs-source-dirs: src exposed-modules: Graphics.UI.Qtah.Generator.Config",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

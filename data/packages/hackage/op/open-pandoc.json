@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "open-pandoc",
+  "first_version": {
+    "version": "1.4",
+    "published_at": "2010-02-17T14:38:45Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "1.5.1.1",
+    "published_at": "2010-04-14T15:22:09Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "1.5.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">= 3 && < 4 if flag(highlighting)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4 && < 5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "citeproc-hs",
+      "requirement": ">= 0.2 cpp-options:   -D_CITEPROC if flag(executable) Buildable:      True else Buildable:      False",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "citeproc-hs",
+      "requirement": "Exposed-Modules: Text.Pandoc.Biblio cpp-options:   -D_CITEPROC Hs-Source-Dirs:  src Exposed-Modules: Text.Pandoc",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": ">= 0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "directory",
+      "requirement": ">= 1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "extensible-exceptions",
+      "requirement": "if impl(ghc >= 6.10)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filepath",
+      "requirement": ">= 1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "highlighting-kate",
+      "requirement": ">= 0.2.3 cpp-options:   -D_HIGHLIGHTING if flag(citeproc)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "HTTP",
+      "requirement": ">= 4000.0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": ">= 1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": ">= 2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "old-time",
+      "requirement": ">= 1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parsec",
+      "requirement": ">= 2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Paths",
+      "requirement": "_open_pandoc Extensions:      CPP if impl(ghc >= 6.12) Ghc-Options:   -O2 -Wall -fno-warn-unused-do-bind else Ghc-Options:     -O2 -Wall Ghc-Prof-Options: -auto-all -caf-all",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pretty",
+      "requirement": ">= 1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "process",
+      "requirement": ">= 1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syb",
+      "requirement": "else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "texmath",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Blocks",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.CharacterReferences",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Definition",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Highlighting",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.ODT",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Readers.HTML",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Readers.LaTeX",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Readers.Markdown",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Readers.RST",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Readers.TeXMath",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Shared",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Templates Other-Modules:   Text.Pandoc.XML",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.ConTeXt",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.Docbook",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.HTML",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.LaTeX",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.Man",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.Markdown",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.MediaWiki",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.OpenDocument",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.RST",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.RTF",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.S5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Text",
+      "requirement": ".Pandoc.Writers.Texinfo",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "utf8-string",
+      "requirement": ">= 0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xhtml",
+      "requirement": ">= 3000.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xml",
+      "requirement": ">= 1.3.5 && < 1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip-archive",
+      "requirement": ">= 0.1.1.4",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

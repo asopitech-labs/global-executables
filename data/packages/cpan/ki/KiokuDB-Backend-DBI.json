@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "ecosystem": "cpan",
+  "package": "KiokuDB-Backend-DBI",
+  "first_version": {
+    "version": "0.01",
+    "published_at": "2008-12-22T04:47:13Z",
+    "source_url": "https://fastapi.metacpan.org/v1/release/_search"
+  },
+  "last_version": {
+    "version": "1.23",
+    "published_at": "2014-03-31T20:06:52Z",
+    "source_url": "https://fastapi.metacpan.org/v1/release/_search"
+  },
+  "dependency_version": "1.23",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Carp",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Class::Accessor::Grouped",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Class::Load",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "constant",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Data::Stream::Bulk::DBI",
+      "requirement": "0.07",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBI",
+      "requirement": "1.607",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBIx::Class",
+      "requirement": "0.08127",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBIx::Class::Core",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBIx::Class::Optional::Dependencies",
+      "requirement": "0",
+      "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBIx::Class::Optional::Dependencies",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBIx::Class::ResultSource::Table",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBIx::Class::Schema",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "ExtUtils::MakeMaker",
+      "requirement": "6.30",
+      "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "File::Spec",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IO::Handle",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IPC::Open3",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "JSON",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB",
+      "requirement": "0.46",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Role::Clear",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Role::Concurrency::POSIX",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Role::GC",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Role::Query::GIN",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Role::Query::Simple",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Role::Scan",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Role::TXN",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Backend::Serialize::Delegate",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Entry",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::Test",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::TypeMap",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::TypeMap::Entry",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "KiokuDB::TypeMap::Entry::Naive",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "List::MoreUtils",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Moose",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Moose::Util::TypeConstraints",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "MooseX::Types",
+      "requirement": "0.08",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "MooseX::Types::Moose",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "namespace::autoclean",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "namespace::clean",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "perl",
+      "requirement": "5.006",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Coverage::TrustPod",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Scalar::Util",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Search::GIN",
+      "requirement": "0.07",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Search::GIN::Extract::Callback",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Search::GIN::Extract::Class",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Search::GIN::Extract::Delegate",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Search::GIN::Query::Manual",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Search::GIN::Query::Set",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "SQL::Abstract",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "SQL::Translator",
+      "requirement": "0.11016",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "strict",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Exception",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::More",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::More",
+      "requirement": "0.88",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::NoTabs",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Pod",
+      "requirement": "1.41",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Pod::Coverage",
+      "requirement": "1.08",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Requires",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::TempDir",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Try::Tiny",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "warnings",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "YAML::XS",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://fastapi.metacpan.org/v1/release/_search",
+      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "method": "metacpan-release-scroll"
+    }
+  ]
+}

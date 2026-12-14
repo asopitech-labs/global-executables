@@ -1,0 +1,944 @@
+{
+  "schema_version": 1,
+  "ecosystem": "cpan",
+  "package": "Dist-Zilla-Plugin-Test-Legal",
+  "first_version": {
+    "version": "0.01",
+    "published_at": "2012-01-04T03:18:18Z",
+    "source_url": "https://fastapi.metacpan.org/v1/release/_search"
+  },
+  "last_version": {
+    "version": "0.03",
+    "published_at": "2018-03-01T04:57:46Z",
+    "source_url": "https://fastapi.metacpan.org/v1/release/_search"
+  },
+  "dependency_version": "0.03",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "Carp",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla",
+      "requirement": "5",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::AutoPrereqs",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::CheckChangeLog",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::CheckChangesHasContent",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::CheckIssues",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::CheckMetaResources",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::CheckSelfDependency",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Clean",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ConfirmRelease",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ConsistentVersionTest",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::CPANFile",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ExecDir",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::FakeRelease",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::GatherDir",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::Check",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::Commit",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::CommitBuild",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::Contributors",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::ExcludeUntracked",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::NextVersion",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::Push",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Git::Tag",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::GitHub::Meta",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::HasVersionTests",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::if::ENV",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::if::not::ENV",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::InlineFiles",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::InstallGuide",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::License",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Manifest",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ManifestSkip",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::MetaJSON",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::MetaNoIndex",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::MetaTests",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::MetaYAML",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ModuleBuild",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::NextRelease",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::NoSmartCommentsTests",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::OurPkgVersion",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::PerlTidy",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::PodCoverageTests",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::PodSyntaxTests",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::PodWeaver",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Prereqs",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Prereqs::AuthorDeps",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::PromptIfStale",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::PruneCruft",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::PruneFiles",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ReadmeAnyFromPod",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ReportVersions",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::RunExtraTests",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::SchwartzRatio",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::ShareDir",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::ChangesHasContent",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::CheckDeps",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::CheckManifest",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::CleanNamespaces",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Compile",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Compile::PerFile",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::CPAN::Changes",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::CPAN::Meta::JSON",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::DistManifest",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::EOL",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Inline",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Kwalitee",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::MinimumVersion",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::NoTabs",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Perl::Critic",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Pod::LinkCheck",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Pod::No404s",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::PodSpelling",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::ReportPrereqs",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::UnusedVars",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::UseAllModules",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Test::Version",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::TestRelease",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::Twitter",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Plugin::UploadToCPAN",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Encode",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "ExtUtils::MakeMaker",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "File::Spec",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IO::Handle",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IPC::Open3",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Module::Build",
+      "requirement": "0.4208",
+      "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Module::Build::Version",
+      "requirement": "0",
+      "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Moose",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "namespace::autoclean",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "perl",
+      "requirement": "5.006",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Coverage::TrustPod",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Plugin::EnsureUniqueSections",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Plugin::StopWords",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Section::Changes",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Section::Installation",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Section::Requires",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Section::SeeAlso",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Section::Support",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Weaver::Section::WarrantyDisclaimer",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Pod::Wordlist",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Scalar::Util",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Software::License::Perl_5",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "strict",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::CheckDeps",
+      "requirement": "0.010",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::CheckManifest",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::CleanNamespaces",
+      "requirement": "0.15",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::ConsistentVersion",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::CPAN::Changes",
+      "requirement": "0.19",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::CPAN::Meta",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::CPAN::Meta::JSON",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::CPAN::Meta::JSON",
+      "requirement": "0.16",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::DistManifest",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::EOL",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::HasVersion",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Kwalitee",
+      "requirement": "1.21",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::MinimumVersion",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::More",
+      "requirement": "0.94",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::More",
+      "requirement": "0.96",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::NoSmartComments",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::NoTabs",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Perl::Critic",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Pod",
+      "requirement": "1.41",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Pod::Content",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Pod::Coverage",
+      "requirement": "1.08",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Pod::LinkCheck",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Pod::No404s",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Spelling",
+      "requirement": "0.12",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::UseAllModules",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Vars",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Version",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Version",
+      "requirement": "1",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "warnings",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://fastapi.metacpan.org/v1/release/_search",
+      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "method": "metacpan-release-scroll"
+    }
+  ]
+}

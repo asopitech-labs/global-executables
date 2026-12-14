@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "blink1",
+  "first_version": {
+    "version": "0.1",
+    "published_at": "2013-01-21T04:11:36Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4",
+    "published_at": "2014-12-04T19:00:35Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.6 && < 4.11 Exposed-Modules:    System.Hardware.Blink1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blink1",
+      "requirement": "if os(linux)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": "CPP-options: -DUSE_USB ghc-options: -Wall",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": "Exposed-Modules: System.Hardware.Blink1.USB",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "System",
+      "requirement": ".Hardware.Blink1.Class",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "System",
+      "requirement": ".Hardware.Blink1.Dummy ghc-options: -Wall",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "System",
+      "requirement": ".Hardware.Blink1.Types",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "System",
+      "requirement": ".Linux.HIDRaw",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": "< 1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unix",
+      "requirement": "CPP-options: -DUSE_LINUX if flag(usb)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unix",
+      "requirement": "Exposed-Modules: System.Hardware.Blink1.Linux",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "usb",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vector",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

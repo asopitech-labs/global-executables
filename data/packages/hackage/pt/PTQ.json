@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "PTQ",
+  "first_version": {
+    "version": "0.0.4",
+    "published_at": "2009-11-07T08:17:16Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.8",
+    "published_at": "2017-09-12T23:53:05Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.0.8",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">=4.4 && <5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": "if flag(UTF8Terminal) CPP-Options: \"-DUSE_UTF8\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": "< 2.6 if flag(UTF8CGI) CPP-Options: \"-DUSE_UTF8\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": ">= 2.6 else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": "< 2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": ">= 2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xml",
+      "requirement": "if flag(network-uri)",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

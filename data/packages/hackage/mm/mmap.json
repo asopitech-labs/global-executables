@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "mmap",
+  "first_version": {
+    "version": "0.1",
+    "published_at": "2008-03-12T15:44:10Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.5.9",
+    "published_at": "2013-09-05T16:17:54Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.5.9",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": "<5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": "Extensions: ForeignFunctionInterface Exposed-modules: System.IO.MMap Hs-source-dirs: . Include-dirs: cbits GHC-options: -Wall if os(mingw32) C-sources: cbits/win32.c else C-sources: cbits/posix.c",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "CPP",
+      "requirement": "Hs-source-dirs: . CC-options: -Wall -D_DEBUG Include-dirs: cbits if os(mingw32) cpp-options: -DWINDOWS C-sources: cbits/win32.c",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "directory",
+      "requirement": "else Buildable: False Extensions: ForeignFunctionInterface",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "HUnit",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ScopedTypeVariables",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Win32",
+      "requirement": "else C-sources: cbits/posix.c",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

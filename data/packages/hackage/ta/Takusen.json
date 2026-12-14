@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "Takusen",
+  "first_version": {
+    "version": "0.7",
+    "published_at": "2008-02-18T22:50:29Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.7",
+    "published_at": "2011-01-26T15:43:04Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.8.7",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": "<4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": "<4 if impl(ghc >= 6.10) -- doesn't work with Data.Time on older ghcs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">=4&&<5 else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Exception.Extensible",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Exception.Extensible -- Modules in Other-modules are passed to Haddock with --hide=<module-name>. Ghc-Prof-Options: -prof -auto-all",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Exception.MonadIO",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".InternalEnumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".ODBC.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".ODBC.OdbcFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".ODBC.Test.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".ODBC.Test.OdbcFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Oracle.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Oracle.OCIConstants",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Oracle.OCIFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Oracle.Test.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Oracle.Test.OCIFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".PostgreSQL.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".PostgreSQL.PGFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".PostgreSQL.Test.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".PostgreSQL.Test.PGFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Sqlite.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Sqlite.SqliteFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Sqlite.Test.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Sqlite.Test.SqliteFunctions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Test.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Test.Performance",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Test.Util",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Database",
+      "requirement": ".Util",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "due",
+      "requirement": "to some missing header file Ghc-Options: -O2 Other-modules: Database.InternalEnumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Foreign",
+      "requirement": ".C.Test.UTF8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Foreign",
+      "requirement": ".C.UTF8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": "Extensions: CPP DeriveDataTypeable ScopedTypeVariables if impl(ghc>=6.9) cpp-options: -DUSE_NEW_EXCEPTIONS",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "old-time",
+      "requirement": "-- Many modules use CPP to switch between new and old exceptions. -- DeriveDataTypeable is because we can't switch it on/off with #define; -- for ghc-6.6 it is rendered as -fglasgow-exts anyway. Extensions: CPP DeriveDataTypeable -- We need the USE_NEW_EXCEPTIONS flag as this is used in -- Control.Exception.Extensible is choose between defining our own -- extensible exceptions",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "old-time",
+      "requirement": "Extensions: CPP DeriveDataTypeable ScopedTypeVariables if impl(ghc>=6.9) cpp-options: -DUSE_NEW_EXCEPTIONS",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "or",
+      "requirement": "re-exporting what's in base-4. if impl(ghc>=6.9) cpp-options: -DUSE_NEW_EXCEPTIONS",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "QuickCheck",
+      "requirement": "==1.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "random",
+      "requirement": "Main-Is: Main.lhs Other-modules: Database.Enumerator",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Takusen",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Test",
+      "requirement": ".MiniUnit -- ghc-6.6 has System.Time in base. -- Later versions has it in a separate package. if impl(ghc >= 6.8)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "-- ghc-6.6 has System.Time in base. -- Later versions has it in a separate package. if impl(ghc >= 6.8)",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

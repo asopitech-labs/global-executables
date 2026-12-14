@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "Dish",
+  "first_version": {
+    "version": "0.0.0.1",
+    "published_at": "2014-01-17T23:16:20Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.0.0.6",
+    "published_at": "2017-11-29T13:15:29Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.0.0.6",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">= 4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.6.0 && <= 4.10.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.10.0 && <= 0.10.8.2 hs-source-dirs:   src",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Dish",
+      "requirement": "hs-source-dirs:  examples ghc-options:     -Wall -rtsopts c-sources:        cbits/murmur3.c include-dirs:     cbits main-is:         Main.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "examples",
+      "requirement": "c-sources:        cbits/murmur3.c include-dirs:     cbits extra-libraries: extensions:       ForeignFunctionInterface other-modules: exposed-modules:  Data.Dish.Murmur3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

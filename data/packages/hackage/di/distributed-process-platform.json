@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "distributed-process-platform",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2014-06-13T13:01:18Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2014-06-13T13:01:18Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ansi-terminal",
+      "requirement": ">= 0.5 && < 0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.4 && < 5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "binary",
+      "requirement": "> 0.6.2.0 && < 0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "binary",
+      "requirement": ">= 0.6.3.0 && < 0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.9 && < 0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": ">= 0.4 && < 0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Concurrent.Utils other-modules: Control.Distributed.Process.Platform.Internal.Containers.MultiMap",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Async",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Async.AsyncChan",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Async.AsyncSTM",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Async.Types",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Call",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Execution",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Execution.EventManager",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Execution.Exchange",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Execution.Exchange.Broadcast",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Execution.Exchange.Internal",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Execution.Exchange.Router",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Execution.Mailbox",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Internal.Primitives",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Internal.Queue.PriorityQ Control.Distributed.Process.Platform.Internal.Unsafe",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Internal.Queue.SeqQ",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Internal.Types",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess.Client",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess.Internal.GenProcess",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess.Internal.Types",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess.Server",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess.Server.Priority",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess.Server.Restricted",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.ManagedProcess.UnsafeClient",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Service",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Service.Monitoring",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Service.Registry",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Service.SystemLog",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Supervisor",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Supervisor.Types",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Task",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Task.Queue.BlockingQueue",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Test",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Time",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.Timer",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Control",
+      "requirement": ".Distributed.Process.Platform.UnsafePrimitives",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "data-accessor",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "data-accessor",
+      "requirement": ">= 0.2.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deepseq",
+      "requirement": ">= 1.3.0.1 && < 1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deepseq",
+      "requirement": ">= 1.3.0.1 && < 1.4 else buildable: False Main-Is:           regressions/LeakByteStrings.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "derive",
+      "requirement": "== 2.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "directory",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "distributed-process",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "distributed-process",
+      "requirement": ">= 0.5.0 && < 0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "distributed-process-platform",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "distributed-static",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fingertree",
+      "requirement": "== 0.0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "FlexibleInstances",
+      "requirement": "main-is:         TestTimer.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "extensions:      CPP hs-source-dirs:   src ghc-options:      -Wall exposed-modules: Control.Distributed.Process.Platform",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: src",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind -eventlog extensions:      CPP main-is:         TestExchange.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind -eventlog extensions:      CPP main-is:         TestLog.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind -eventlog extensions:      CPP main-is:         TestMailbox.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind -eventlog extensions:      CPP main-is:         TestRegistry.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind -eventlog extensions:      CPP main-is:         TestSupervisor.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind -eventlog extensions:      CPP main-is:         TestTaskQueues.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind extensions:      CPP main-is:         TestManagedProcess.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind extensions:      CPP main-is:         TestPrioritisedProcess.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashable",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashable",
+      "requirement": ">= 1.2.0.5 && < 1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "HUnit",
+      "requirement": ">= 1.2 && < 2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": ">= 2.3 && < 2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-transport",
+      "requirement": ">= 0.4 && < 0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-transport-tcp",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-transport-tcp",
+      "requirement": ">= 0.4 && < 0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "old-locale",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "QuickCheck",
+      "requirement": ">= 2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rematch",
+      "requirement": ">= 0.2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stm",
+      "requirement": ">= 2.3 && < 2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stm",
+      "requirement": ">= 2.4 && < 2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "template-haskell",
+      "requirement": "== 2.7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "test-framework",
+      "requirement": ">= 0.6 && < 0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "test-framework-hunit",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "test-framework-quickcheck2",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tests",
+      "requirement": "ghc-options:     -Wall -rtsopts extensions:      CPP main-is:         TestQueues.hs cpp-options:     -DTESTING",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "> 1.4 && < 1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind extensions:      CPP",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind extensions:      CPP main-is:         TestAsync.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "hs-source-dirs: tests ghc-options:     -Wall -threaded -rtsopts -with-rtsopts=-N -fno-warn-unused-do-bind extensions:      CPP main-is:         TestPrimitives.hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "if impl(ghc <= 7.5)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uniplate",
+      "requirement": "== 1.6.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unordered-containers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unordered-containers",
+      "requirement": ">= 0.2.3.0 && < 0.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

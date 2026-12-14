@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "interprocess",
+  "first_version": {
+    "version": "0.1.0.0",
+    "published_at": "2018-06-01T11:32:15Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1.0",
+    "published_at": "2022-07-02T15:51:55Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.2.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "async",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.8 && < 5 default-language:  Haskell2010 ghc-options:       -Wall include-dirs:      include c-sources:         cbits/common.c src/Control/Concurrent/Process/QSem.c src/Foreign/SharedPtr.c cmm-sources:       src/Control/Concurrent/Process/StoredMVarPrim.cmm if os(windows) c-sources:       src/Foreign/SharedPtrWin32.c src/Control/Concurrent/Process/StoredMVarWin32.c else c-sources:       src/Foreign/SharedPtrPosix.c src/Control/Concurrent/Process/StoredMVarPosix.c if flag(dev) ghc-options:   -O0 -debug -dcmm-lint cpp-options:   -DINTERPROCESS_DEBUG cc-options:    -DINTERPROCESS_DEBUG else cpp-options:   -DNDEBUG cc-options:    -DNDEBUG ghc-options:   -O2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "interprocess",
+      "requirement": "ghc-options:         -threaded -Wall",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "temporary",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typed-process",
+      "requirement": ">= 0.2.5",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "unicode-data-names",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-06-27T05:42:36Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.0",
+    "published_at": "2026-09-16T18:30:59Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.7   && < 4.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.11.2 && < 0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.11.2 && < 0.13 if flag(dev-has-icu) cpp-options: -DHAS_ICU",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.11.2 && < 0.13 if flag(dev-has-icu) cpp-options: -DHAS_ICU other-modules: ICU.NamesSpec",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deepseq",
+      "requirement": ">= 1.1   && < 1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": ">= 0.3.1 && < 1.0 if flag(has-text) exposed-modules: Unicode.Char.General.Names.Text",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hspec",
+      "requirement": ">= 2.0   && < 2.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "icu",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "icu",
+      "requirement": "-- [NOTE] Recommendation of tasty-bench to reduce garbage collection noisiness ghc-options: -O2 -fdicts-strict -rtsopts -with-rtsopts=-A32m -- [NOTE] Recommendation of tasty-bench for comparison against baseline if impl(ghc >= 8.6) ghc-options: -fproc-alignment=64",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty",
+      "requirement": ">= 1.4.1 && < 1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty-bench",
+      "requirement": ">= 0.2.5 && < 0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">= 2.0 && < 2.2 if flag(has-bytestring) cpp-options: -DHAS_BYTESTRING",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">= 2.0 && < 2.2 if flag(has-bytestring) cpp-options: -DHAS_BYTESTRING other-modules: Unicode.Char.General.Names.ByteStringSpec",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">= 2.0 && < 2.2 if flag(has-bytestring) exposed-modules: Unicode.Char.General.Names.ByteString",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-data",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-data",
+      "requirement": ">= 0.9   && < 0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-data",
+      "requirement": ">= 0.9   && < 0.10 -- Support for raw string literals unpacking is included in base ≥ 4.15 if impl(ghc < 9.0.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-data-names",
+      "requirement": "else buildable: False",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-data-names",
+      "requirement": "if flag(has-text) cpp-options: -DHAS_TEXT",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-data-names",
+      "requirement": "if flag(has-text) cpp-options: -DHAS_TEXT other-modules: Unicode.Char.General.Names.TextSpec",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

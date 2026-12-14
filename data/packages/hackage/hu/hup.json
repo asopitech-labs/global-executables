@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "hup",
+  "first_version": {
+    "version": "0.2.0.0",
+    "published_at": "2017-01-04T10:30:21Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0.3",
+    "published_at": "2022-01-05T20:47:35Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.3.0.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.8 && < 5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cmdargs",
+      "requirement": "ghc-options:    -threaded -rtsopts -with-rtsopts=-N if flag(ExtraGhcWarnings) if impl(ghc >= 8.0.1) -- -new-style warn options",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "directory",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Distribution",
+      "requirement": ".Hup.Parse.Test",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Distribution",
+      "requirement": ".Hup.ParseSpec",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Distribution",
+      "requirement": ".Hup.Upload.MockWebApp if flag(EnableWebTests)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Distribution",
+      "requirement": ".Hup.Upload.Test",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Distribution",
+      "requirement": ".Hup.UploadSpec",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "doctest",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "e",
+      "requirement": ".g. -- ghc 7.10.3. -- TODO: track down the problem sometime.",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filepath",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Glob",
+      "requirement": "ghc-options:         -threaded -rtsopts -with-rtsopts=-N default-language:    Haskell2010",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hspec",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hspec-core",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hspec-wai",
+      "requirement": "< 0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-client",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-client-tls",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-types",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hup",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lifted-base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": "-- avoid versions of shelly that don't -- build on Windows - see https://github.com/phlummox/hup/issues/7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": ">= 2.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": "ghc-options:      -threaded -rtsopts -with-rtsopts=-N if flag(ExtraGhcWarnings) if impl(ghc >= 8.0.1) -- -new-style warn options",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plus",
+      "requirement": "-- can use a few new warnings ghc-options:  -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wno-name-shadowing -Wno-orphans -Wno-type-defaults -fwarn-tabs else ghc-options:  -Wall -fno-warn-name-shadowing -fwarn-incomplete-record-updates -fwarn-incomplete-uni-patterns -fno-warn-type-defaults -fwarn-tabs if impl(ghc >= 8.4) ghc-options:  -Wmissing-export-lists -Wpartial-fields if impl(ghc >= 8.8) ghc-options:  -Wmissing-deriving-strategies",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plus",
+      "requirement": "-- can use a few new warnings ghc-options:  -Wall -Wcompat -Wincomplete-record-updates -Wincomplete-uni-patterns -Wredundant-constraints -Wno-name-shadowing -Wno-orphans -Wno-type-defaults -fwarn-tabs else ghc-options:  -Wall -fno-warn-name-shadowing -fwarn-incomplete-record-updates -fwarn-incomplete-uni-patterns -fno-warn-type-defaults -fwarn-tabs if impl(ghc >= 8.4) ghc-options:  -Wmissing-export-lists -Wpartial-fields if impl(ghc >= 8.8) ghc-options:  -Wmissing-deriving-strategies default-language:    Haskell2010 other-modules: Distribution.Hup.WebTest",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "QuickCheck",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scotty",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shelly",
+      "requirement": ">= 1.6.6 && < 1.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "split",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tagsoup",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "temporary",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": "< 2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vector",
+      "requirement": "-- ridiculous. With cabal 1.24 and ghc 8.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wai",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wai-extra",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "warp",
+      "requirement": "cpp-options:         -DWEB_TESTS",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zlib",
+      "requirement": "default-language:    Haskell2010 if flag(ExtraGhcWarnings) if impl(ghc >= 8.0.1) -- -new-style warn options",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

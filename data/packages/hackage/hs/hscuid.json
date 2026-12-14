@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "hscuid",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2015-05-30T02:53:23Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "1.2.0.1",
+    "published_at": "2017-04-28T01:16:34Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "1.2.0.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">= 4.6 && < 5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": "==0.5.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": ">= 1.1 && < 1.1.1 else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": ">= 1.1 ghc-options:         -Wall -rtsopts -O2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hostname",
+      "requirement": ">= 1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hscuid",
+      "requirement": "ghc-options:         -Wall -rtsopts -O2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hscuid",
+      "requirement": "if impl(ghc < 7.8) -- We cannot use criterion >= 1.1.1 with GHC 7.6 because of its dependency -- on js-jquery",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mwc-random",
+      "requirement": ">= 0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "random",
+      "requirement": ">= 1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">= 1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">= 1.2 if os(windows)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": ">= 1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">= 0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unix",
+      "requirement": ">= 2.6 ghc-options:         -Wall -O2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "which",
+      "requirement": "requires Cabal library >= 1.18. -- See https://github.com/crabmusket/hscuid/pull/5#issuecomment-294654898",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Win32",
+      "requirement": ">= 2.3 extra-libraries:   kernel32 else",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

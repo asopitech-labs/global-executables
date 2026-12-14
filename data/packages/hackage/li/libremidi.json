@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "libremidi",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-12-18T18:23:34Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.2",
+    "published_at": "2025-01-08T21:24:08Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.4.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": ">=4.12 && <5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": ">=0.6.7 && <0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "data-default",
+      "requirement": ">=0.7.1.1 && <0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libremidi",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": ">=2.3.1 && <2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stm",
+      "requirement": ">=2.5.1.0 && <2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tasty-hunit",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">=2.0.2 && <2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=0.6.1 && <0.7 default-language: GHC2021",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=0.6.1 && <0.7 default-language: GHC2021 if os(darwin) cxx-options: -std=c++20 -DLIBREMIDI_COREMIDI=1 frameworks: CoreMIDI CoreAudio CoreFoundation if os(linux) cxx-options: -std=c++20 -DLIBREMIDI_PIPEWIRE=1 -DLIBREMIDI_HAS_UDEV=1 pkgconfig-depends: libpipewire-0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "udev",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

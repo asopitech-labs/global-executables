@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "reflex-dom",
+  "first_version": {
+    "version": "0.1",
+    "published_at": "2015-05-06T00:16:00Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.6.3.4",
+    "published_at": "2025-04-05T19:21:33Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.6.3.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aeson",
+      "requirement": ">= 1.4 && < 2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "android-activity",
+      "requirement": "== 0.2.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.7 && < 4.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.10 && < 0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "data-default",
+      "requirement": ">= 0.7 && < 0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dependent-map",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dependent-sum",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghc-prim",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghcjs-dom",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle",
+      "requirement": ">= 0.9.6 && < 0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle",
+      "requirement": ">= 0.9.6 && < 0.10 c-sources: cbits/MainWidget.c include-dirs: cbits/include install-includes: MainWidget.h cpp-options: -DANDROID build-tools: hsc2hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle-warp",
+      "requirement": ">= 0.9.6 && < 0.10 else if os(osx) || os(ios)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle-wasm",
+      "requirement": ">= 0.1 && < 0.2 else if flag(webkit2gtk) && !os(android)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle-webkit2gtk",
+      "requirement": ">= 0.9.6 && < 0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle-wkwebview",
+      "requirement": ">= 0.9.6 && < 0.10 else if arch(wasm32)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lens",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mtl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "patch",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prim-uniq",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "random",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reflex",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reflex",
+      "requirement": ">= 0.8 && < 0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reflex-dom",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reflex-dom-core",
+      "requirement": ">= 0.8.1.0 && <0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">= 1.2 && < 2.2 if !impl(ghcjs) if flag(use-warp)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "hs-source-dirs: . main-is: benchmark.hs ghc-options: -O2 -fspecialise-aggressively if !impl(ghcjs) buildable: False default-language: Haskell2010",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "hs-source-dirs: examples main-is: sortableList.hs ghc-options: -Wall -fwarn-tabs -funbox-strict-fields -O2 -ferror-spans -fspecialise-aggressively if !flag(build-examples) buildable: False if flag(expose-all-unfoldings) ghc-options: -fexpose-all-unfoldings if flag(use-reflex-optimizer) ghc-options: -fplugin=Reflex.Optimizer default-language: Haskell2010 if arch(wasm32) ghc-options: -no-hs-main -optl-mexec-model=reactor \"-optl-Wl",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vector",
+      "requirement": "hs-source-dirs: benchmarks main-is: krausest.hs ghc-options: -O2 -fspecialise-aggressively if impl(ghcjs) ghcjs-options: -dedupe cpp-options: -DGHCJS_BROWSER -DGHCJS_GC_INTERVAL=60000 else buildable: False default-language: Haskell2010",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

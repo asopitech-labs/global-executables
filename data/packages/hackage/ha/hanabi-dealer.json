@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "hanabi-dealer",
+  "first_version": {
+    "version": "0.1.0.0",
+    "published_at": "2019-12-18T09:33:54Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.15.1.1",
+    "published_at": "2022-10-20T04:03:49Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.15.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "abstract-par",
+      "requirement": ">=0.3 && <0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aeson",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "array",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "array",
+      "requirement": "if !impl(ghcjs)  && !flag(jsaddle) buildable: False else ghcjs-options:      -dedupe -O cpp-options:        -DCABAL if flag(debug) cpp-options: -DDEBUG",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "array",
+      "requirement": "if flag(mhlmc) cpp-options: -DMHLMC exposed-modules: Game.Hanabi.Strategies.AppendDSL",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "array",
+      "requirement": "if impl(ghcjs) || !flag(server) buildable: False else ghc-options:      -O2 -threaded -Wall -rtsopts -- Not sure if -O2 is worthy",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": "<4.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">=4.12 && <4.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">=4.8 && <4.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">=4.9 && <4.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "but",
+      "requirement": "this should be OK because the server is not built by default. cpp-options:      -DCABAL",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": ">=0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Game",
+      "requirement": ".Hanabi.Strategies.AdaptiveLMC",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Game",
+      "requirement": ".Hanabi.Strategies.EndGameSearch",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Game",
+      "requirement": ".Hanabi.Strategies.LazyMC",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Game",
+      "requirement": ".Hanabi.Strategies.MCSearch",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Game",
+      "requirement": ".Hanabi.Strategies.SimpleStrategy",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Game",
+      "requirement": ".Hanabi.Strategies.StatefulStrategy",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Game",
+      "requirement": ".Hanabi.Strategies.Stateless",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hanabi-dealer",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hanabi-dealer",
+      "requirement": "default-language: Haskell2010 if flag(mhlmc) cpp-options: -DMHLMC other-modules: Game.Hanabi.Strategies.AppendDSL",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashable",
+      "requirement": ">=1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-types",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-types",
+      "requirement": "cpp-options:         -DWARP",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-types",
+      "requirement": "cpp-options:         -DWARP if impl(ghcjs) || flag(jsaddle) exposed-modules:     Game.Hanabi.Client",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle-warp",
+      "requirement": ">=0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsaddle-warp",
+      "requirement": "if flag(official) cpp-options:  -DWSURI=\"//nautilus.cs.miyazaki-u.ac.jp/wshanabi\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "MagicHaskeller",
+      "requirement": ">=0.9.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "MagicHaskeller",
+      "requirement": ">=0.9.7.0 if !flag(mhlmc) buildable: False else default-language: Haskell2010 ghc-options:   -threaded -Wall -rtsopts -- Maybe -O2 is desired? cpp-options:      -DCABAL -DMHLMC if flag(debug) cpp-options: -DDEBUG",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miso",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miso",
+      "requirement": "<1.8 else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miso",
+      "requirement": ">=1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miso",
+      "requirement": "default-language:   Haskell2010 if flag(mhlmc) cpp-options: -DMHLMC other-modules: Game.Hanabi.Strategies.AppendDSL",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miso",
+      "requirement": "else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "monad-par",
+      "requirement": ">=0.3 && <0.4 cpp-options:         -DSNAP else if flag(WARP)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network",
+      "requirement": ">=2.6 && <3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": ">=2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": ">=2.6 -- I am not sure but seemingly miso fails to build without servant.",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": ">=2.6 else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": ">=2.6 if flag(miso1710)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "network-uri",
+      "requirement": ">=2.6 other-modules:       Game.Hanabi.FFI ghcjs-options:      -dedupe -O if flag(miso1710)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parallel",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parallel",
+      "requirement": "if flag(debug) cpp-options: -DDEBUG",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parallel",
+      "requirement": "if flag(official)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parallel",
+      "requirement": "if impl(ghcjs) || flag(server) || flag(jsaddle) exposed-modules:     Game.Hanabi.VersionInfo other-modules:       Game.Hanabi.Msg -- cpp-options:      -DCABAL -- -DCABAL is used for detecting the version of hanabi-dealer",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "QuickCheck",
+      "requirement": "if !impl(ghcjs)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "QuickCheck",
+      "requirement": "if flag(TH)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "QuickCheck",
+      "requirement": "if flag(examples) || flag(mhlmc) || impl(ghcjs) exposed-modules:     Game.Hanabi.Strategies",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "random",
+      "requirement": ">=1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "random",
+      "requirement": ">=1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "servant",
+      "requirement": ">=0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "servant",
+      "requirement": ">=0.12 -- miso-1.7.1.0 fails to build without servant if impl(ghcjs)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snap-server",
+      "requirement": ">=1.1 && <1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "splitmix",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "template-haskell",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">=1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tf-random",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": ">=1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unix",
+      "requirement": ">=2.7 && <2.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "utf8-string",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wai",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wai-websockets",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "warp",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "websockets",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=0.12 && <0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "websockets-snap",
+      "requirement": ">=0.10 && <0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "which",
+      "requirement": "is impossible when building as the library. if flag(TH)",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

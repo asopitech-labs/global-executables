@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "mpi-hs",
+  "first_version": {
+    "version": "0.1.0.1",
+    "published_at": "2018-10-16T20:10:05Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.7.3.1",
+    "published_at": "2024-10-16T14:19:37Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.7.3.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": "==4.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "monad-loops",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "monad-loops",
+      "requirement": "default-language: Haskell2010 if flag(mpich) pkgconfig-depends: mpich if flag(openmpi) pkgconfig-depends: ompi if flag(mvapich) pkgconfig-depends: mvapich2 if !flag(mvapich) && !flag(mpich) && !flag(openmpi) extra-libraries: mpi",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mpi-hs",
+      "requirement": "default-language: Haskell2010 if flag(mpich) pkgconfig-depends: mpich if flag(openmpi) pkgconfig-depends: ompi if flag(mvapich) pkgconfig-depends: mvapich2 if !flag(mvapich) && !flag(mpich) && !flag(openmpi) extra-libraries: mpi",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}

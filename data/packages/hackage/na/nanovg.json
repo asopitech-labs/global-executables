@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "ecosystem": "hackage",
+  "package": "nanovg",
+  "first_version": {
+    "version": "0.1.0.0",
+    "published_at": "2016-04-07T19:42:59Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "last_version": {
+    "version": "0.8.1.0",
+    "published_at": "2022-08-15T17:00:27Z",
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "dependency_version": "0.8.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "base",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base",
+      "requirement": ">= 4.8 && <5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytestring",
+      "requirement": ">= 0.10 && < 0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "containers",
+      "requirement": ">= 0.5 && < 0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "freetype2",
+      "requirement": "else extra-libraries:   GLU",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "freetype2",
+      "requirement": "else if os(osx) frameworks:        OpenGL cc-options:        -Ddarwin_HOST_OS extra-libraries:   GLEW if flag(stb_truetype) pkgconfig-depends: glew else pkgconfig-depends: glew",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "freetype2",
+      "requirement": "if flag(gles3) cpp-options:       -DGLES_3 cc-options:        -DGLES_3 if flag(gl2) cpp-options:       -DGL_2 cc-options:        -DGL_2 build-tools:         c2hs",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "GL",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "GLEW",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glew32",
+      "requirement": "if flag(stb_truetype) pkgconfig-depends: glew else pkgconfig-depends: glew",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "GLFW-b",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hspec",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "inline-c",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "m",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "monad-loops",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nanovg",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "QuickCheck",
+      "requirement": "default-language:   Haskell2010 c-sources:          test/NanoVGSpec.c",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text",
+      "requirement": ">= 1.2 && < 2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vector",
+      "requirement": ">= 0.11 && < 0.14 hs-source-dirs:      src default-language:    Haskell2010 include-dirs:        nanovg/src cbits install-includes:    fontstash.h nanovg.h nanovg_gl.h nanovg_wrapper.h stb_image.h stb_truetype.h c-sources:           nanovg/src/nanovg.c cbits/nanovg_wrapper.c cbits/nanovg_gl.c if flag(stb_truetype) cc-options:          -DNDEBUG else cc-options:          -DNDEBUG -DFONS_USE_FREETYPE ghc-options:         -Wall if os(windows) extra-libraries:   freeglut",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vector",
+      "requirement": "else buildable:        False default-language:   Haskell2010 c-sources:          cbits/glew.c if os(osx) cc-options:          -Ddarwin_HOST_OS",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "X11",
+      "requirement": "if flag(stb_truetype) pkgconfig-depends: glew else pkgconfig-depends: glew",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://hackage.haskell.org/01-index.tar.gz",
+      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "method": "hackage-security-index"
+    }
+  ]
+}
