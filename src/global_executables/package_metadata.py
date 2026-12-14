@@ -62,6 +62,14 @@ def _payload_text(value: Any) -> str:
     raise TypeError(f"expected text response, got {type(value).__name__}")
 
 
+def _payload_bytes(value: Any) -> bytes:
+    if isinstance(value, bytes):
+        return value
+    if isinstance(value, str):
+        return value.encode("utf-8")
+    raise TypeError(f"expected byte response, got {type(value).__name__}")
+
+
 def _timestamp(value: Any) -> str | None:
     if not isinstance(value, str) or not value.strip():
         return None
@@ -1059,7 +1067,17 @@ def collect_http_package(ecosystem: str, package: str, fetch_json: FetchJSON,
         mod_url = f"{base}/@v/{escaped_selected}.mod"
         mod_body = _payload_text(fetch_json(mod_url))
         return go_module_package(package, history, mod_body, mod_url, collected_at), 1
+    if ecosystem == "hex":
+        from .remaining_package_metadata import HEX_REPOSITORY, hex_package
+
+        url = f"{HEX_REPOSITORY}/packages/{urllib.parse.quote(package, safe='')}"
+        return hex_package(_payload_bytes(fetch_json(url)), package, url, collected_at), 1
     quoted = urllib.parse.quote(package, safe="" if ecosystem != "npm" else "@")
+    if ecosystem == "pub":
+        from .remaining_package_metadata import PUB_API, pub_package
+
+        url = f"{PUB_API}/packages/{quoted}"
+        return pub_package(_payload_json(fetch_json(url)), url, collected_at), 1
     if ecosystem == "pypi":
         url = f"{PYPI_BASE}/{quoted}/json"
         record = pypi_package(fetch_json(url), url, collected_at)

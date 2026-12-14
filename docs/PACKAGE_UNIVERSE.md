@@ -746,6 +746,150 @@ validates the complete dictionary, and pushes the dictionary before publishing
 `vcpkg.json` checkpoint/report state to `artifact-data`. The shared durable alert
 handles failure or cancellation. This phase did not dispatch production.
 
+## Remaining official registries phase
+
+Phase 3e implements Hackage, pub.dev, Julia General, CPAN, and Hex from their
+official bulk or registry streams. SwiftPM is an evidence-backed exclusion. The
+implemented unit is a package in the official registry, except Hackage, where
+the unit remains one distinct provider package already referenced by the
+dictionary. No collector executes a package build or manifest program.
+
+### Hackage semantics
+
+Hackage's official [security index](https://github.com/haskell/hackage-security)
+contains every package version and the Cabal manifest used by the solver. A
+version can have later Cabal revisions, represented by repeated index members.
+
+- **Birth** is the earliest first-member time across retained versions. **Last
+  release** is the latest first-member time across retained versions. Later
+  revisions do not become new releases.
+- **Selected version** is the numerically greatest retained package version.
+- **Dependencies** are the union of `build-depends` declarations in the final
+  Cabal revision for that selected version. The collector does not run Cabal.
+
+The workflow intersects the complete index with the current dictionary's 4,840
+distinct Hackage provider packages. It still streams the index once, rather
+than issuing one request per package.
+
+### pub.dev semantics
+
+The official [Hosted Pub Repository Specification
+v2](https://github.com/dart-lang/pub/blob/main/doc/repository-spec-v2.md)
+defines the complete version response, its `published` timestamps, selected
+`latest` object, and selected pubspec.
+
+- **Birth** and **last release** are the earliest and latest
+  `versions[].published` events.
+- **Selected version** is `latest.version`.
+- **Dependencies** are the selected pubspec's `dependencies` and
+  `dev_dependencies`, retaining structured hosted, SDK, path, and Git
+  requirements as deterministic JSON instead of discarding them.
+
+The public `package-names` feed supplies the complete registry queue. Collection
+uses the shared identifying client, retry and `Retry-After` handling, a durable
+budgeted queue, and 32 bounded workers.
+
+### Julia General semantics
+
+Julia's official [registry format](https://pkgdocs.julialang.org/v1/registries/)
+defines `Package.toml`, `Versions.toml`, `Deps.toml`, and `Compat.toml`. The
+official [General registry](https://github.com/JuliaRegistries/General) is also
+the registration event stream.
+
+- **Birth** is the committer time of the first General commit that adds a
+  package version. **Last release** is the newest such first-registration time.
+  These are registry registration times, not upstream repository release times.
+- **Selected version** is the highest non-yanked SemVer, including General's
+  nested `jll/<letter>/<package>/` population.
+- **Dependencies** are the matching selected-version entries from `Deps.toml`;
+  matching `Compat.toml` requirements are retained. Registry files are parsed as
+  TOML and package source or build scripts are not executed.
+
+### CPAN semantics
+
+The official [MetaCPAN API](https://github.com/metacpan/metacpan-api/blob/master/docs/API-docs.md)
+exposes an Elasticsearch release stream with distribution, version, date,
+status, and prerequisite declarations.
+
+- The population is the exact number of `status:latest` distributions. The
+  history stream includes only `authorized:true`, `maturity:released` documents.
+- **Birth** and **last release** are the earliest and latest release `date` per
+  distribution. **Selected version** is the official `status:latest` release,
+  falling back only when an upstream history has no such marker.
+- **Dependencies** are selected-release `relationship:requires` prerequisites.
+  MetaCPAN names these by Perl module, not distribution. Records preserve that
+  upstream identifier with `target: cpan-module`; the collector does not invent
+  a module-to-distribution join.
+
+Production scrolls the complete official search in 5,000-document pages. The
+`--max-documents` option exists only to cap local pilots; the workflow leaves it
+at zero.
+
+### Hex semantics
+
+Hex's official [endpoint specification](https://github.com/hexpm/specifications/blob/main/endpoints.md)
+defines signed protobuf `/names` and `/packages/{package}` resources. The
+official [package schema](https://github.com/hexpm/hex_core/blob/main/proto/hex_pb_package.proto)
+defines release publication timestamps and direct dependencies.
+
+- **Birth** and **last release** are the earliest and latest protobuf
+  `published_at` values, retaining retired releases as history.
+- **Selected version** is the highest stable non-retired SemVer, or the highest
+  non-retired prerelease when no stable release exists.
+- **Dependencies** are the selected release's package, requirement, optional
+  flag, OTP application name, and alternate repository.
+
+The signed `/names` object supplies the complete public queue. The same bounded,
+resumable HTTP path used by pub.dev handles package objects.
+
+### SwiftPM exclusion
+
+SwiftPM is deliberately excluded. The official [Swift Package Registry Service
+Specification](https://github.com/swiftlang/swift-package-manager/blob/main/Documentation/PackageRegistry/Registry.md)
+has endpoints for a *known* scope and package, release, manifest, archive, and a
+source-URL identifier lookup; it has no endpoint that enumerates a registry's
+complete package population. SwiftPM's own [registry usage
+documentation](https://github.com/swiftlang/swift-package-manager/blob/main/Documentation/PackageRegistry/PackageRegistryUsage.md)
+requires fetching versioned manifests to compute dependencies.
+
+The third-party [Swift Package Index canonical
+list](https://github.com/SwiftPackageIndex/PackageList) contained 12,790
+repositories when measured, but it is not an official Swift registry history.
+Its inclusion contract requires `swift package dump-package`, which evaluates
+the package's Swift manifest. Generic Git tag or commit time is not an official
+registry publication event, and this phase forbids executing dynamic build
+files merely to discover dependencies. The eligible strict-record rate is
+therefore zero and the ETA is undefined: `12,790 / 0`. Reconsideration requires
+an official enumerable registry stream containing publication events and a
+non-executing selected-dependency representation.
+
+### Bounded pilot, ETA, and production wiring
+
+The 2026-12-14 local pilots capped generated records while still exercising
+each complete bulk/index acquisition shape. All 3,035 generated records passed
+the strict package schema. Raw observations, discarded preflight failures, disk
+use, and exact arithmetic are in
+`reports/package-universe-phase3e-pilot.json`.
+
+| Source | Population and sample | Result | Measured pace | Source-only ETA |
+| --- | --- | --- | ---: | ---: |
+| Hackage | 4,840 dictionary providers; 20 records | 20 dated, 421 edges, 0 failures | 1.119 records/s | `4,840 / 1.119 + 8.490s download = 72.225 min` |
+| pub.dev | 98,574 registry packages; 100 records | 100 dated, 686 edges, 0 failures/429s/timeouts | 56.529 records/s | `98,574 / 56.529 = 29.063 min` |
+| Julia General | 15,015 active packages; 20 and 100 records | 100 dated, 773 edges, 0 failures in the larger run | 1.887 records/s, conservatively including the full-history fixed scan | `15,015 / 1.887 + 80.150s clone = 133.921 min` |
+| CPAN | 42,643 distributions; 5,000 of 364,688 eligible release documents | 2,715 dated, 17,008 edges, 0 failures | 985.804 release documents/s | `max(document ETA, package ETA) = 6.166 min` |
+| Hex | 23,819 registry packages; 100 records | 100 dated, 205 edges, 0 failures/429s/timeouts | 76.511 records/s | `23,819 / 76.511 = 5.189 min` |
+| SwiftPM | no official registry population; 12,790 third-party index entries | excluded | 0 eligible records/run | undefined |
+
+The conservative sequential sum is about 246.6 minutes before full dictionary
+validation and Git publication, so the single-writer job timeout is 360 minutes.
+The workflow runs Saturdays at `41 6 * * 6` and through manual
+`remaining-registries` or `all` dispatch. It publishes staged
+`data/packages/{hackage,julia,cpan}/**` replacements and resumable
+`data/packages/{pub,hex}/**` queues, rejects empty or unexplained smaller
+populations, validates the complete dictionary, pushes `dictionary`, and only
+then advances source checkpoints on `artifact-data`. The shared durable failure
+or cancellation alert remains active. This phase did not dispatch production.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
@@ -765,9 +909,8 @@ policy; then run a bounded pilot.
 - Debian, Ubuntu, Arch, and MSYS2 retain the exclusions above until official
   binary-publication bulk histories and stable provider identities satisfy the
   contract. vcpkg is implemented. xmake retains its dynamic-evaluation gate.
-- Hackage, pub.dev, Julia General, CPAN, Hex and SwiftPM: prefer their bulk index or
-  versioned registry. Dynamic build files must not be executed merely to discover
-  dependencies.
+- Hackage, pub.dev, Julia General, CPAN, and Hex are implemented above. SwiftPM
+  retains the evidence-backed dynamic-manifest and enumeration exclusion above.
 - Maven Central/Gradle and CRAN remain deferred for executable-name coverage, but
   package-universe support can be evaluated separately only after the star identity
   and direct-dependency contract are defined.

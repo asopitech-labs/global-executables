@@ -73,6 +73,10 @@ or a point could not be confirmed.
 | JBang default catalog | raw.githubusercontent.com (jbangdev/jbang-catalog) | Installable alias names; templates excluded | Repository license not stated; factual names only | GitHub terms | No | **Unverified** (repository license not stated) |
 | SDKMAN candidates | api.sdkman.io, broker.sdkman.io, candidate vendor artifact hosts | Executable and symlink basenames in the stable linuxx64 distribution directory SDKMAN adds to PATH | SDKMAN CLI/API source is Apache-2.0; candidate artifacts retain their own licenses; factual names only | SDKMAN and candidate-host terms; no common artifact policy found | No | **Unverified** (candidate-host terms vary) |
 | Hackage | hackage.haskell.org | Public, potentially buildable executable component names from each latest Cabal manifest in `01-index.tar.gz` | Each package uses its declared open-source license; factual names only | Hackage's bulk security index is the package-manager update path; no numeric request limit found | No | OK |
+| pub.dev | pub.dev | Package-name catalog, hosted-package version history, publication times and selected-version direct dependencies | Not stated for registry metadata; packages retain their declared licenses | Public API used by the official Dart tooling; no numeric request limit found | No | **Unverified** (metadata terms not stated) |
+| Julia General registry | github.com (JuliaRegistries/General) | Registry package names, version entries, Git registration times, yanks and selected-version dependency/compatibility ranges | MIT | GitHub Terms of Service | Only for copied content; factual metadata only | OK |
+| MetaCPAN | fastapi.metacpan.org | Authorized released-distribution history, latest status, release dates and selected-release prerequisites | Not stated for API metadata; distributions retain their licenses | Public MetaCPAN API; no numeric request limit found | No | **Unverified** (metadata terms not stated) |
+| Hex | repo.hex.pm | Signed repository package-name index and per-package release metadata, publication times, retirements and selected-release dependencies | Not stated for repository metadata; packages retain their licenses | Repository protocol used by the official Hex client; no numeric request limit found | No | **Unverified** (metadata terms not stated) |
 | Debian | deb.debian.org | `Contents-amd64.gz` file lists | Not stated for index files | No published usage terms found | No | **Unverified** |
 | Ubuntu | archive.ubuntu.com | `Contents-amd64.gz` file list (noble) | Not stated for index files | Canonical IP rights policy (trademarks, redistribution of Ubuntu) | No | **Unverified** |
 | Arch Linux | geo.mirror.pkgbuild.com | `.files` databases (core, extra, multilib) | Not stated for index files | Arch Linux Terms of Service cover interactive services | No | **Unverified** |
@@ -356,6 +360,32 @@ or a point could not be confirmed.
   than Cabal files or package source. No numeric request limit was found; one bulk
   request per scheduled run follows the intended index access pattern.
 - Status: OK.
+
+### pub.dev, Julia General, MetaCPAN and Hex
+
+- Code: `remaining_package_metadata.py`, `package_metadata_bulk.py` and
+  `package_metadata_crawl.py` read the official bulk or streaming interfaces.
+  pub.dev supplies `/api/package-names` and hosted-package responses. Julia's
+  package manager reads the MIT-licensed `JuliaRegistries/General` Git registry;
+  the collector uses its version, dependency, compatibility and yank tables plus
+  the corresponding Git commit times. MetaCPAN supplies a bounded scroll over
+  `/v1/release/_search`, restricted to authorized, released distributions. Hex
+  supplies the signed protobuf `/names` index and `/packages/<name>` release
+  records from `repo.hex.pm`. The workflow downloads no package archives from
+  these four sources.
+- Scope: pub.dev and Hex use resumable package-name queues. Julia General and
+  MetaCPAN are full-snapshot inputs. The collectors publish factual provider,
+  version, release-time and direct-dependency metadata only; they do not copy
+  descriptions, READMEs, maintainer records or package source.
+- License and terms: Julia General declares MIT and is acquired under GitHub's
+  terms. The pub.dev API is the public interface used by Dart's official tooling,
+  MetaCPAN documents its public API, and Hex documents the repository protocol
+  used by its official client. We found no separate metadata license or numeric
+  request limit for pub.dev, MetaCPAN or Hex, so those three sources remain
+  **Unverified**. The production workflow uses the bulk endpoints where available,
+  bounded concurrency for per-package reads, and an identifying User-Agent.
+- Status: Julia General is OK. pub.dev, MetaCPAN and Hex are **Unverified** for
+  metadata license/terms; the workflow republishes only factual metadata.
 
 ### Debian and Ubuntu
 
