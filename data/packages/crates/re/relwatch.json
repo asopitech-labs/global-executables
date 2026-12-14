@@ -8,18 +8,24 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-11-15T03:49:17.684155Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-13T19:00:19.684283Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "chrono",
+      "requirement": "^0.4.45",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "clap",
       "requirement": "^4.6.7",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "dirs",
@@ -31,7 +37,8 @@
       "name": "notify-rust",
       "requirement": "^4.19.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "reqwest",
@@ -46,12 +53,6 @@
       "optional": false
     },
     {
-      "name": "serde_json",
-      "requirement": "^1.0.154",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "toml",
       "requirement": "^1.2.1",
       "kind": "runtime",
@@ -62,7 +63,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

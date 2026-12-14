@@ -8,22 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.6",
-    "published_at": "2026-12-08T16:40:17.247455Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-13T06:54:52.186665Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.6",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "memmap2",
       "requirement": "^0.9.11",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(unix)"
     },
     {
       "name": "neotales-keepass",
-      "requirement": "=0.0.0-alpha.6",
+      "requirement": "=0.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -31,14 +32,8 @@
       "name": "region",
       "requirement": "^4.0.1",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "windows-dpapi",
-      "requirement": "^0.2.0",
-      "kind": "runtime",
       "optional": true,
-      "target": "cfg(windows)"
+      "target": "cfg(unix)"
     },
     {
       "name": "zeroize",
@@ -51,7 +46,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

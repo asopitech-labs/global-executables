@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-09-21T21:53:00.992974Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-13T09:19:40.242949Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,26 +22,67 @@
       "optional": true
     },
     {
-      "name": "accesskit_winit",
-      "requirement": "^0.34.0",
+      "name": "accesskit_ios",
+      "requirement": "^0.2.2",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
     },
     {
-      "name": "aither-mcp",
-      "requirement": "^0.4",
+      "name": "accesskit_macos",
+      "requirement": "^0.27.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "accesskit_unix",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "accesskit_windows",
+      "requirement": "^0.35.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "android_logger",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "approx",
+      "requirement": "^0.5",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "askama",
+      "requirement": "^0.16",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "askama",
+      "requirement": "^0.16",
+      "kind": "development",
+      "optional": true
     },
     {
       "name": "async-task",
       "requirement": "^4.7",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "base64",
-      "requirement": "^0.22",
+      "requirement": "^0.23",
       "kind": "build",
       "optional": false
     },
@@ -59,6 +100,56 @@
       "optional": false
     },
     {
+      "name": "cherenkov",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cherenkov",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cherenkov-cpu",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cherenkov-gpu",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cherenkov-record",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cherenkov-record",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cocoa-ui",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "cookie",
       "requirement": "^0.18",
       "kind": "runtime",
@@ -66,11 +157,10 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
-      "name": "ctrlc",
-      "requirement": "^3.5",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(any(unix, windows))"
+      "name": "divan",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "executor-core",
@@ -96,17 +186,75 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
       "target": "cfg(target_os = \"macos\")"
     },
     {
-      "name": "futures-lite",
-      "requirement": "^2.6",
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "hydrolysis-m3",
-      "requirement": "^0.3.0",
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gungraun",
+      "requirement": "=0.20.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hydrolysis-style",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "icu_locale",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_properties",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_provider",
+      "requirement": "^2.4",
       "kind": "build",
       "optional": false
     },
@@ -117,10 +265,23 @@
       "optional": false
     },
     {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "jiff",
-      "requirement": "^0.2",
+      "requirement": "^1.0",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "jni",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "js-sys",
@@ -136,14 +297,67 @@
       "optional": false
     },
     {
-      "name": "lru",
-      "requirement": "^0.18",
+      "name": "kurbo",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"android\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_os = \"android\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libtest-mimic",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lru",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "nami",
-      "requirement": "^0.11.0",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nami",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": false
     },
@@ -151,7 +365,21 @@
       "name": "native-executor",
       "requirement": "^0.8.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "ndk",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "ndk-context",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "objc2",
@@ -168,11 +396,25 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
       "name": "objc2-core-graphics",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_os = \"macos\")"
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
     },
     {
       "name": "objc2-foundation",
@@ -182,11 +424,11 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
-      "name": "objc2-quartz-core",
+      "name": "objc2-ui-kit",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_os = \"macos\")"
+      "target": "cfg(target_os = \"ios\")"
     },
     {
       "name": "objc2-web-kit",
@@ -197,27 +439,47 @@
     },
     {
       "name": "parley",
-      "requirement": "^0.11",
+      "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "png",
-      "requirement": "^0.18",
+      "name": "peniko",
+      "requirement": "^0.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "polling",
+      "requirement": "^3.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "pollster",
       "requirement": "^1.0",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"freebsd\", target_os = \"dragonfly\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "read-fonts",
+      "requirement": "^0.45.1",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "rayon",
-      "requirement": "^1.12",
+      "name": "read-fonts",
+      "requirement": "^0.45.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rustc-hash",
@@ -228,39 +490,86 @@
     {
       "name": "serde",
       "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_os = \"macos\")"
+      "target": "cfg(target_os = \"android\")"
     },
     {
-      "name": "shaderloom",
-      "requirement": "^0.1.2",
-      "kind": "development",
+      "name": "signal-hook",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"android\")))"
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_os = \"android\")))"
+    },
+    {
+      "name": "skrifa",
+      "requirement": "^0.48",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "smithay-client-toolkit",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"freebsd\", target_os = \"dragonfly\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "shaderloom",
-      "requirement": "^0.1.2",
+      "name": "thiserror",
+      "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
     },
@@ -271,34 +580,56 @@
       "optional": false
     },
     {
+      "name": "toml",
+      "requirement": "^1.1.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1.44",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tracing-subscriber",
-      "requirement": "^0.3",
-      "kind": "runtime",
+      "name": "tracing-log",
+      "requirement": "^0.2",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "ui-events-winit",
-      "requirement": "^0.3.0",
+      "name": "tracing-log",
+      "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "tracing-panic",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "unicode-segmentation",
       "requirement": "^1.13",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "vello",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "wasm-bindgen",
@@ -316,135 +647,266 @@
     },
     {
       "name": "waterkit-clipboard",
-      "requirement": "^0.1.1",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterkit-deeplink",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterkit-menu",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "waterui-accessibility",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
+    },
+    {
+      "name": "waterui-accessibility",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "waterui-animation",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "waterui",
-      "requirement": "^0.5.0",
-      "kind": "build",
-      "optional": false
+      "name": "waterui-apple-menu",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
     },
     {
-      "name": "waterui",
-      "requirement": "^0.5.0",
+      "name": "waterui-assets-core",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "waterui-assets",
-      "requirement": "^0.5.0",
-      "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "waterui-backend-core",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_vendor = \"apple\")))"
     },
     {
-      "name": "waterui-canvas",
-      "requirement": "^0.2.0",
-      "kind": "build",
+      "name": "waterui-backend-core",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "waterui-backend-core",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "waterui-browser-cef",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\"))"
+    },
+    {
+      "name": "waterui-browser-wpe",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "waterui-capture",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterui-controls",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-controls",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "waterui-core",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-form",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterui-frame-rate",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-graphics",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-icon",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterui-image",
+      "requirement": "^0.6.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "waterui-inspector-protocol",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "waterui-interaction",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-layout",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-locale",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "waterui-map",
-      "requirement": "^0.5.0",
+      "name": "waterui-map-gpu",
+      "requirement": "^0.4.0",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "waterui-mcp",
-      "requirement": "^0.5.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "waterui-media",
-      "requirement": "^0.5.0",
-      "kind": "build",
-      "optional": false
+      "optional": true
     },
     {
       "name": "waterui-navigation",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "waterui-preview-host",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterui-preview-protocol",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "waterui-shape",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "waterui-testing",
+      "name": "waterui-signal",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-structural-transition",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "waterui-text",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-url",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-video",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "waterui-video-gpu",
       "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "waterui-watcher-set",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_vendor = \"apple\", target_os = \"android\", target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "waterui-webview",
+      "requirement": "^0.6.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "waterui-text",
-      "requirement": "^0.5.0",
+      "name": "wayland-client",
+      "requirement": "^0.31",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\", target_os = \"emscripten\", target_os = \"redox\"))))"
     },
     {
-      "name": "waterui-webview",
-      "requirement": "^0.5.0",
+      "name": "wayland-protocols",
+      "requirement": "^0.32",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\", target_os = \"emscripten\", target_os = \"redox\"))))"
     },
     {
       "name": "web-sys",
@@ -455,22 +917,72 @@
     },
     {
       "name": "wgpu",
-      "requirement": "^29.0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "winit",
-      "requirement": "^0.30",
+      "requirement": "^31.0.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\", target_os = \"emscripten\", target_os = \"redox\"))))"
+    },
+    {
+      "name": "xim",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "xkbcommon-dl",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5.19",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

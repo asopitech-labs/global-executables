@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-09T11:13:25.223334Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-13T23:29:59.482877Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,14 +28,33 @@
       "optional": false
     },
     {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "clap",
       "requirement": "^4",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "cpal",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "dirs",
-      "requirement": "^6",
+      "requirement": "^7",
       "kind": "runtime",
       "optional": false
     },
@@ -47,7 +66,7 @@
     },
     {
       "name": "govee-toolkit",
-      "requirement": "^1.21",
+      "requirement": "^1.22",
       "kind": "runtime",
       "optional": false
     },
@@ -55,6 +74,12 @@
       "name": "http-body-util",
       "requirement": "^0.1",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -70,10 +95,56 @@
       "optional": false
     },
     {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-av-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rodio",
       "requirement": "^0.23",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "screencapturekit",
+      "requirement": "^12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "serde",
@@ -90,6 +161,12 @@
     {
       "name": "serde_norway",
       "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -112,9 +189,21 @@
       "optional": false
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio-tungstenite",
       "requirement": "^0.29",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.29",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -130,6 +219,12 @@
       "optional": false
     },
     {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "trash",
       "requirement": "^5",
       "kind": "runtime",
@@ -138,7 +233,20 @@
     {
       "name": "uuid",
       "requirement": "^1",
-      "kind": "build",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "runtime",
       "optional": false
     }
   ],
@@ -146,7 +254,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

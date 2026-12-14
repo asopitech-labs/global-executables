@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "7.7.117",
-    "published_at": "2026-12-12T05:39:29.363628Z",
+    "version": "7.7.121",
+    "published_at": "2026-12-13T15:42:48.378641Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "7.7.117",
+  "dependency_version": "7.7.121",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-trait",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -36,6 +42,12 @@
     {
       "name": "bytes",
       "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2.2",
       "kind": "runtime",
       "optional": false
     },
@@ -64,8 +76,20 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "parking_lot",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "quinn-udp",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
     },
@@ -73,6 +97,12 @@
       "name": "rand",
       "requirement": "^0.8",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
       "optional": false
     },
     {
@@ -146,7 +176,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

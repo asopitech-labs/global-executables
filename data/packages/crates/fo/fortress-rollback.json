@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.0",
-    "published_at": "2026-12-06T22:05:39.289352Z",
+    "version": "0.15.0",
+    "published_at": "2026-12-13T09:39:05.279139Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.0",
+  "dependency_version": "0.15.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -27,6 +27,19 @@
       "kind": "build",
       "optional": false,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
     },
     {
       "name": "loom",
@@ -124,7 +137,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

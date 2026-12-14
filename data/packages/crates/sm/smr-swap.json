@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0",
-    "published_at": "2026-03-21T09:33:05.908283Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-13T22:06:23.614693Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,13 +31,21 @@
       "name": "loom",
       "requirement": "^0.7",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(swmr_loom)"
     },
     {
       "name": "swmr-cell",
-      "requirement": "^0.3.1",
+      "requirement": "^0.4.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "swmr-cell",
+      "requirement": "^0.4.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(swmr_loom)"
     },
     {
       "name": "tokio",
@@ -50,7 +58,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

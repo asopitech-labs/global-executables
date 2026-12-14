@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-11-12T02:14:15.376727Z",
+    "version": "0.9.1",
+    "published_at": "2026-12-13T19:44:39.329172Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.9.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,12 +52,6 @@
       "optional": false
     },
     {
-      "name": "chacha20poly1305",
-      "requirement": "^0.10",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "chardetng",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -88,12 +82,6 @@
       "optional": false
     },
     {
-      "name": "crossterm",
-      "requirement": "^0.29",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "dialoguer",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -115,12 +103,6 @@
       "name": "filetime",
       "requirement": "^0.2",
       "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "fluent",
-      "requirement": "^0.16",
-      "kind": "runtime",
       "optional": false
     },
     {
@@ -160,13 +142,6 @@
       "optional": false
     },
     {
-      "name": "landlock",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(target_os = \"linux\")"
-    },
-    {
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
@@ -192,30 +167,6 @@
       "optional": false
     },
     {
-      "name": "opentelemetry",
-      "requirement": "^0.33",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-otlp",
-      "requirement": "^0.33",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-proto",
-      "requirement": "^0.33",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "opentelemetry_sdk",
-      "requirement": "^0.33",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "parking_lot",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -233,18 +184,6 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
-    },
-    {
-      "name": "prometheus",
-      "requirement": "^0.14",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "prost",
-      "requirement": "^0.14",
-      "kind": "build",
-      "optional": false
     },
     {
       "name": "rand",
@@ -339,12 +278,6 @@
     {
       "name": "strum_macros",
       "requirement": "^0.28",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sys-locale",
-      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -465,115 +398,151 @@
     },
     {
       "name": "zeroclaw-api",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-commands",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-config",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeroclaw-config",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroclaw-i18n",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-infra",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-log",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-macros",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-memory",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroclaw-observability",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-plugins",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zeroclaw-providers",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-relay-proto",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-rpc-proto",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroclaw-security",
+      "requirement": "^0.9.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zeroclaw-security",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroclaw-service",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-sop-graph",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-spawn",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-tls",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeroclaw-tls",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-tool-call-parser",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-tools",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeroclaw-tools",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroclaw-tunnel",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
@@ -585,7 +554,7 @@
     },
     {
       "name": "zerorelay",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "build",
       "optional": false
     }
@@ -594,7 +563,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

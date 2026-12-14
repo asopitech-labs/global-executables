@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-11-15T13:06:15.530136Z",
+    "version": "0.1.1",
+    "published_at": "2026-12-13T13:46:06.019570Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.1.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "anyhow",
       "requirement": "^1.0",
@@ -35,9 +41,15 @@
     },
     {
       "name": "bytes",
-      "requirement": "^1",
+      "requirement": "^1.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "cipher",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "crc",
@@ -46,8 +58,20 @@
       "optional": false
     },
     {
+      "name": "ctr",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "futures-util",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -77,7 +101,7 @@
     },
     {
       "name": "jiff",
-      "requirement": "^0.2",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -106,6 +130,12 @@
       "optional": false
     },
     {
+      "name": "secrecy",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -125,15 +155,21 @@
     },
     {
       "name": "tencent-cloud-common",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tencent-cloud-cos-derive",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tencent-cloud-kms",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "thiserror",
@@ -173,7 +209,7 @@
     },
     {
       "name": "url",
-      "requirement": "^2",
+      "requirement": "^2.5",
       "kind": "runtime",
       "optional": false
     }
@@ -182,7 +218,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

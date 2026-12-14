@@ -8,16 +8,101 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-12-12T22:07:05.181363Z",
+    "version": "0.1.0-alpha.5",
+    "published_at": "2026-12-13T22:05:26.825494Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.1",
+  "dependency_version": "0.1.0-alpha.5",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "clap",
       "requirement": "^4.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "core-foundation",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "dbus-secret-service",
+      "requirement": "^4.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "ed25519-compact",
+      "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
+    },
+    {
+      "name": "iroh",
+      "requirement": "=1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "iroh-relay",
+      "requirement": "=1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
+    },
+    {
+      "name": "noq",
+      "requirement": "=1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.44",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "=0.23.49",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^3.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "serde-saphyr",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_core",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -28,17 +113,30 @@
       "optional": false
     },
     {
-      "name": "toml",
-      "requirement": "^1.2",
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

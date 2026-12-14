@@ -8,18 +8,30 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.70.0",
-    "published_at": "2026-12-12T22:14:46.976929Z",
+    "version": "0.72.0",
+    "published_at": "2026-12-13T22:30:34.028655Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.70.0",
+  "dependency_version": "0.72.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "directories",
       "requirement": "^6",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "healpix",
@@ -46,6 +58,12 @@
       "optional": false
     },
     {
+      "name": "parquet",
+      "requirement": "^57.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "postcard",
       "requirement": "^1",
       "kind": "runtime",
@@ -56,6 +74,12 @@
       "requirement": "^1.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rustc-hash",
@@ -77,7 +101,7 @@
     },
     {
       "name": "seiza-download",
-      "requirement": "^0.14.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": true
     },
@@ -124,10 +148,22 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "zstd",
@@ -140,7 +176,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

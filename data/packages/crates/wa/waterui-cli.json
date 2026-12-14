@@ -8,22 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.3",
-    "published_at": "2026-09-21T21:56:47.089182Z",
+    "version": "0.6.2",
+    "published_at": "2026-12-13T22:03:03.927111Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.3",
+  "dependency_version": "0.6.2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aither-core",
-      "requirement": "^0.4",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aither-mcp",
-      "requirement": "^0.4",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -38,6 +38,13 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ar",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "askama",
@@ -66,6 +73,12 @@
     {
       "name": "base64",
       "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cargo-config2",
+      "requirement": "^0.1.45",
       "kind": "runtime",
       "optional": false
     },
@@ -100,6 +113,13 @@
       "optional": false
     },
     {
+      "name": "cms",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "color-eyre",
       "requirement": "^0.6.5",
       "kind": "runtime",
@@ -126,26 +146,27 @@
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
+      "name": "crc32fast",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ctrlc",
       "requirement": "^3.5",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "der",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "dialoguer",
       "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "diffy",
-      "requirement": "=0.5.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "dirs",
-      "requirement": "^7",
       "kind": "runtime",
       "optional": false
     },
@@ -162,22 +183,16 @@
       "optional": false
     },
     {
-      "name": "fontcull-klippa",
-      "requirement": "^0.1.2",
+      "name": "filetime",
+      "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "fontcull-skrifa",
-      "requirement": "^0.39.2",
-      "kind": "build",
       "optional": false
     },
     {
-      "name": "fontcull-write-fonts",
-      "requirement": "^0.44.3",
+      "name": "flate2",
+      "requirement": "^1.1.10",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "fs4",
@@ -204,6 +219,18 @@
       "optional": false
     },
     {
+      "name": "glob",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "heck",
       "requirement": "^0.5",
       "kind": "runtime",
@@ -217,7 +244,7 @@
     },
     {
       "name": "icns",
-      "requirement": "^0.4",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
@@ -248,9 +275,23 @@
     },
     {
       "name": "jiff",
-      "requirement": "^0.2",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "nix",
@@ -260,14 +301,8 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "notify",
-      "requirement": "^8",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "object",
-      "requirement": "^0.37",
+      "requirement": "^0.40",
       "kind": "runtime",
       "optional": false
     },
@@ -284,8 +319,15 @@
       "optional": false
     },
     {
-      "name": "reflink",
-      "requirement": "^0.1.3",
+      "name": "rcgen",
+      "requirement": "=0.14.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "reflink-copy",
+      "requirement": "^0.1.30",
       "kind": "runtime",
       "optional": false
     },
@@ -304,12 +346,25 @@
     {
       "name": "roxmltree",
       "requirement": "^0.21",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rpm",
+      "requirement": "^0.30.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "rustc-demangle",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "same-file",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -338,14 +393,21 @@
       "optional": false
     },
     {
-      "name": "serialport",
-      "requirement": "^4",
+      "name": "sha1",
+      "requirement": "^0.11",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "sha2",
       "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shlex",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -356,10 +418,29 @@
       "optional": false
     },
     {
+      "name": "syn",
+      "requirement": "^3.0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "sysinfo",
       "requirement": "^0.39",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.46",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.46",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "target-lexicon",
@@ -375,25 +456,25 @@
     },
     {
       "name": "thiserror",
-      "requirement": "^2.0.20",
+      "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.48",
+      "requirement": "^1.54",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "toml",
-      "requirement": "^1.1.5",
+      "requirement": "^1.1.8",
       "kind": "development",
       "optional": false
     },
     {
       "name": "toml",
-      "requirement": "^1.1.5",
+      "requirement": "^1.1.8",
       "kind": "runtime",
       "optional": false
     },
@@ -410,6 +491,13 @@
       "optional": false
     },
     {
+      "name": "tracing-oslog",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "tracing-subscriber",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -422,8 +510,20 @@
       "optional": false
     },
     {
+      "name": "unicode-ident",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "url",
       "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.28.0",
       "kind": "runtime",
       "optional": false
     },
@@ -434,32 +534,74 @@
       "optional": false
     },
     {
+      "name": "waterkit-codec",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterkit-video-container",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterkit-video-core",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "waterui-assets-core",
-      "requirement": "^0.1.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-assets-planner",
-      "requirement": "^0.2.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "waterui-git-head",
+      "requirement": "^0.6.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
       "name": "waterui-inspector-protocol",
-      "requirement": "^0.1.2",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-mcp-protocol",
-      "requirement": "^0.1.0",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-meta",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "waterui-preview-protocol",
-      "requirement": "^0.1.2",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-testing",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waterui-widgets",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -483,22 +625,35 @@
       "target": "cfg(windows)"
     },
     {
+      "name": "x509-parser",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "yuv",
+      "requirement": "^0.8.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "zenwave",
-      "requirement": "^0.6.1",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_vendor = \"apple\"))"
     },
     {
       "name": "zenwave",
-      "requirement": "^0.6.1",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
       "name": "zip",
-      "requirement": "^8.6",
+      "requirement": "^9.0.5",
       "kind": "runtime",
       "optional": false
     }
@@ -507,7 +662,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

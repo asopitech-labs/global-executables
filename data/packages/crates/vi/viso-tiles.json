@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "viso-tiles",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-13T03:57:50.636568Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.1",
+    "published_at": "2026-12-13T07:12:57.163973Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "brotli",
+      "requirement": "^8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "brotli-decompressor",
+      "requirement": "^6.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miniz_oxide",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "viso-common",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "viso-dir",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "viso-net",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

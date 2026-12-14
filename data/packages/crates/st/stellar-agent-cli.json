@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0-alpha.1",
-    "published_at": "2026-11-24T20:05:10.120276Z",
+    "version": "0.2.0-alpha.2",
+    "published_at": "2026-12-13T23:18:14.965725Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0-alpha.1",
+  "dependency_version": "0.2.0-alpha.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,12 @@
       "optional": false
     },
     {
+      "name": "chromiumoxide",
+      "requirement": "=0.9.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "clap",
       "requirement": "=4.6.1",
       "kind": "runtime",
@@ -35,13 +41,19 @@
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "=2.2.0",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flate2",
       "requirement": "=1.1.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "=0.3.32",
       "kind": "build",
       "optional": false
     },
@@ -121,128 +133,134 @@
     },
     {
       "name": "stellar-agent-approval-remote",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-approval-ui",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-claimable",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-core",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-defi",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-defindex",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-dex",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-loopback-http",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-mcp",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-mpp",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-network",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-nonce",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-pool",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-sep5",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-smart-account",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-stablecoin",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-toolsets-install",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-toolsets-runtime",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-webauthn-bridge",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "stellar-agent-webauthn-bridge",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stellar-agent-windows-identity",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "stellar-agent-xdr-limits",
-      "requirement": "^0.2.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
@@ -365,7 +383,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

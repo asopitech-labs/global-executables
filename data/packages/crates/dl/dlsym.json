@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-11-28T03:11:28.882267Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-13T17:39:15.027850Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,11 +23,11 @@
       "target": "cfg(target_os = \"fullrust\")"
     },
     {
-      "name": "libc",
-      "requirement": "^0.2",
+      "name": "oscall",
+      "requirement": "^0.1.8",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(unix)"
+      "target": "cfg(any(target_os = \"macos\", target_os = \"fullrust\", all(target_os = \"linux\", target_endian = \"little\", any(target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"), target_arch = \"arm\", target_arch = \"aarch64\", target_arch = \"riscv32\", target_arch = \"riscv64\"))))"
     },
     {
       "name": "windows-sys",
@@ -41,7 +41,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

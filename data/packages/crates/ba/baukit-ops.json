@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.44.0",
-    "published_at": "2026-12-12T19:56:25.679741Z",
+    "version": "0.45.0",
+    "published_at": "2026-12-13T23:30:20.052801Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.44.0",
+  "dependency_version": "0.45.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,43 +23,55 @@
     },
     {
       "name": "baukit-audit",
-      "requirement": "=0.44.0",
+      "requirement": "=0.45.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "baukit-config",
-      "requirement": "=0.44.0",
+      "requirement": "=0.45.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "baukit-core",
-      "requirement": "=0.44.0",
+      "requirement": "=0.45.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "baukit-credential-vault",
+      "requirement": "=0.45.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "baukit-http",
-      "requirement": "=0.44.0",
+      "requirement": "=0.45.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "baukit-jobs",
-      "requirement": "=0.44.0",
+      "requirement": "=0.45.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "baukit-resilience",
-      "requirement": "=0.44.0",
+      "requirement": "=0.45.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "baukit-runtime",
+      "requirement": "=0.45.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "baukit-telemetry",
-      "requirement": "=0.44.0",
+      "requirement": "=0.45.0",
       "kind": "runtime",
       "optional": false
     },
@@ -70,10 +82,28 @@
       "optional": true
     },
     {
+      "name": "metrics",
+      "requirement": "^0.24.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "metrics-exporter-prometheus",
       "requirement": "^0.18.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.49",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -100,6 +130,12 @@
       "optional": true
     },
     {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "testcontainers",
       "requirement": "^0.28.0",
       "kind": "build",
@@ -115,6 +151,12 @@
       "name": "tokio",
       "requirement": "^1.53.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26.6",
+      "kind": "build",
       "optional": false
     },
     {
@@ -140,13 +182,19 @@
       "requirement": "^1.27.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "x509-parser",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

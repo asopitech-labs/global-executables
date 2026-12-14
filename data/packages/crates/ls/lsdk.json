@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-05T09:09:29.896212Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-13T08:34:42.212846Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -62,7 +62,7 @@
     },
     {
       "name": "outscript",
-      "requirement": "^0.2.7",
+      "requirement": "^0.4.2",
       "kind": "runtime",
       "optional": true
     },
@@ -113,6 +113,13 @@
       "optional": true
     },
     {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -130,6 +137,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "wasm-bindgen",
@@ -157,7 +170,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

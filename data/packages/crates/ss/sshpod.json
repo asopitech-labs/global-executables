@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-09T15:58:48.393278Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-13T18:30:07.655318Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,15 @@
       "optional": false
     },
     {
+      "name": "command-fds",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "indexmap",
-      "requirement": "^2.14",
+      "requirement": "^2.15",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +60,7 @@
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.65",
+      "requirement": "^0.66",
       "kind": "build",
       "optional": false
     },
@@ -96,6 +103,12 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "tar",
+      "requirement": "^0.4.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "unicode-width",
       "requirement": "^0.2",
       "kind": "runtime",
@@ -106,7 +119,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

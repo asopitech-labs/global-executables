@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "viso-rtc",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-13T03:27:11.486781Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-13T03:27:11.486781Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "ctr",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "ctr",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "dimpl",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "dimpl",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "graviola",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "if-addrs",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.35",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "mio",
+      "requirement": "^1.2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "opus1",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.27",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "rustls-graviola",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_arch = \"aarch64\", target_arch = \"x86_64\"), not(target_os = \"android\")))"
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", windows))"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "str0m",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_vendor = \"apple\", windows, target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "str0m",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "str0m",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "turn",
+      "requirement": "^0.17.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "turn-client-proto",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "viso-audio",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "viso-camera",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "viso-media",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "viso-screen-capture",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "viso-video",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.128",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "webrtc-util",
+      "requirement": "^0.17.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

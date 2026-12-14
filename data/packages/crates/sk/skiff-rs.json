@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.2",
-    "published_at": "2026-03-08T23:44:41.508862Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-14T01:16:23.000282Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.2",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -25,7 +25,7 @@
       "name": "prost",
       "requirement": "^0.13.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "protobuf-src",
@@ -55,7 +55,7 @@
       "name": "sled",
       "requirement": "^0.34.7",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "thiserror",
@@ -66,36 +66,36 @@
     {
       "name": "tokio",
       "requirement": "^1.39.2",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.39.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tokio-stream",
       "requirement": "^0.1.16",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tonic",
       "requirement": "^0.12.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tonic-build",
       "requirement": "^0.12",
       "kind": "development",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing",
       "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "uuid",
-      "requirement": "^1.11.0",
       "kind": "runtime",
       "optional": false
     }
@@ -104,7 +104,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

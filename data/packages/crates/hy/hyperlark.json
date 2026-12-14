@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-beta.4",
-    "published_at": "2026-12-04T00:39:51.084395Z",
+    "version": "0.1.0-beta.5",
+    "published_at": "2026-12-14T00:55:36.773287Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-beta.4",
+  "dependency_version": "0.1.0-beta.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,21 +23,56 @@
     },
     {
       "name": "hyperlark-prebuilt-aarch64-linux-gnu",
-      "requirement": "=0.1.0-beta.4",
+      "requirement": "=0.1.0-beta.5",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(target_arch = \"aarch64\", target_os = \"linux\", target_env = \"gnu\", target_pointer_width = \"64\", target_endian = \"little\"))"
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    {
+      "name": "hyperlark-prebuilt-aarch64-linux-musl",
+      "requirement": "=0.1.0-beta.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "aarch64-unknown-linux-musl"
+    },
+    {
+      "name": "hyperlark-prebuilt-aarch64-macos",
+      "requirement": "=0.1.0-beta.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "aarch64-apple-darwin"
     },
     {
       "name": "hyperlark-prebuilt-x86_64-linux-gnu",
-      "requirement": "=0.1.0-beta.4",
+      "requirement": "=0.1.0-beta.5",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"linux\", target_env = \"gnu\", target_pointer_width = \"64\", target_endian = \"little\"))"
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "name": "hyperlark-prebuilt-x86_64-linux-musl",
+      "requirement": "=0.1.0-beta.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "x86_64-unknown-linux-musl"
+    },
+    {
+      "name": "hyperlark-prebuilt-x86_64-macos",
+      "requirement": "=0.1.0-beta.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "x86_64-apple-darwin"
+    },
+    {
+      "name": "hyperlark-prebuilt-x86_64-windows-msvc",
+      "requirement": "=0.1.0-beta.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "x86_64-pc-windows-msvc"
     },
     {
       "name": "hyperlark-types",
-      "requirement": "=0.1.0-beta.4",
+      "requirement": "=0.1.0-beta.5",
       "kind": "runtime",
       "optional": false
     }
@@ -46,7 +81,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

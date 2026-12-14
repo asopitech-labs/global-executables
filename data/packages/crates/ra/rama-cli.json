@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-08-19T20:39:36.279935Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-13T16:23:07.217337Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "arc-swap",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "base64",
       "requirement": "^0.23",
@@ -40,14 +46,20 @@
       "optional": false
     },
     {
-      "name": "hex",
-      "requirement": "^0.4",
+      "name": "dial9",
+      "requirement": "^0.5.10",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "hickory-resolver",
-      "requirement": "^0.26.1",
+      "requirement": "^0.26.4",
       "kind": "runtime",
       "optional": false
     },
@@ -59,15 +71,9 @@
     },
     {
       "name": "jiff",
-      "requirement": "^0.2.35",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "mimalloc",
-      "requirement": "^0.1.52",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "mimalloc",
@@ -78,14 +84,20 @@
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12",
-      "kind": "build",
+      "requirement": "^0.13",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "rama",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "build",
       "optional": false
     },
     {
@@ -107,12 +119,6 @@
       "optional": false
     },
     {
-      "name": "tempfile",
-      "requirement": "^3.27",
-      "kind": "build",
-      "optional": false
-    },
-    {
       "name": "terminal-prompt",
       "requirement": "^0.2",
       "kind": "runtime",
@@ -120,14 +126,20 @@
     },
     {
       "name": "tikv-jemallocator",
-      "requirement": "^0.6",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_family = \"unix\")"
     },
     {
       "name": "tokio",
-      "requirement": "^1.53",
+      "requirement": "^1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
       "kind": "runtime",
       "optional": false
     },
@@ -145,7 +157,7 @@
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -155,7 +167,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

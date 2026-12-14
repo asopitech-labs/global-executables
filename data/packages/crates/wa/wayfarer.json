@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-01T06:34:14.941864Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-13T18:45:51.682772Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,19 @@
       "requirement": "^0.4",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "petgraph",
@@ -49,7 +62,7 @@
       "name": "rstar",
       "requirement": "^0.13",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "rustc-hash",
@@ -89,31 +102,31 @@
     },
     {
       "name": "wayfarer-costing",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wayfarer-package",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wayfarer-road-graph",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "wayfarer-road-graph",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wayfarer-terrain",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     }
@@ -122,7 +135,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

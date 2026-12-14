@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pgpui-platform",
+  "first_version": {
+    "version": "0.3.0-pled.1",
+    "published_at": "2026-12-13T20:05:14.131103Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0-pled.1",
+    "published_at": "2026-12-13T20:05:14.131103Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0-pled.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.86",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "console_error_panic_hook",
+      "requirement": "^0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pgpui",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pgpui",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "pgpui-bench-metrics",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pgpui-platform-android",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "pgpui-platform-ios",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "pgpui-platform-linux",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_os = \"linux\", target_os = \"freebsd\"), not(target_env = \"ohos\")))"
+    },
+    {
+      "name": "pgpui-platform-macos",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "pgpui-platform-web",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "pgpui-platform-windows",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "pgpui-renderer-wgpu",
+      "requirement": "=0.3.0-pled.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

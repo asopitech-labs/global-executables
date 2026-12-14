@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-08-19T20:30:22.275515Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-13T16:07:48.642417Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,19 +29,19 @@
     },
     {
       "name": "bytes",
-      "requirement": "^1",
+      "requirement": "^1.12.2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "dial9-tokio-telemetry",
-      "requirement": "^0.3.15",
+      "name": "dial9",
+      "requirement": "^0.5.10",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "dial9-trace-format",
-      "requirement": "^0.4",
+      "requirement": "^0.5.6",
       "kind": "runtime",
       "optional": true
     },
@@ -52,26 +52,51 @@
       "optional": false
     },
     {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(rama_loom)"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "metrique-writer-core",
+      "requirement": "^0.1.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "opentelemetry",
-      "requirement": "^0.32",
+      "requirement": "^0.33",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "opentelemetry-semantic-conventions",
-      "requirement": "^0.32",
+      "requirement": "^0.33",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "opentelemetry_sdk",
-      "requirement": "^0.32",
+      "requirement": "^0.33",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": true
     },
@@ -82,26 +107,44 @@
       "optional": false
     },
     {
+      "name": "quickcheck",
+      "requirement": "^1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "rama-error",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rama-macros",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rama-utils",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rand",
       "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustversion",
+      "requirement": "^1.0",
       "kind": "build",
       "optional": false
     },
@@ -118,26 +161,20 @@
       "optional": true
     },
     {
-      "name": "tempfile",
-      "requirement": "^3.27",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1.53",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1.53",
+      "name": "slab",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "tokio-graceful",
-      "requirement": "^0.2",
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
       "kind": "runtime",
       "optional": true
     },
@@ -172,17 +209,36 @@
       "optional": true
     },
     {
+      "name": "tracing-core",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tracing-opentelemetry",
-      "requirement": "^0.33",
+      "requirement": "^0.34",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

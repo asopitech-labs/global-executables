@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-08-19T20:31:05.402541Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-13T16:08:44.554464Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "arc-swap",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "async-compression",
@@ -41,7 +47,7 @@
     },
     {
       "name": "brotli",
-      "requirement": "^8",
+      "requirement": "^9",
       "kind": "build",
       "optional": false
     },
@@ -70,6 +76,18 @@
       "optional": false
     },
     {
+      "name": "dial9-trace-format",
+      "requirement": "^0.5.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "divan",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "flate2",
       "requirement": "^1.1",
       "kind": "build",
@@ -83,13 +101,7 @@
     },
     {
       "name": "http-range-header",
-      "requirement": "^0.4.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "httpdate",
-      "requirement": "^1.0",
+      "requirement": "^1.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -107,7 +119,7 @@
     },
     {
       "name": "jiff",
-      "requirement": "^0.2.35",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -115,7 +127,7 @@
       "name": "memchr",
       "requirement": "^2.8",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "mime_guess",
@@ -124,20 +136,20 @@
       "optional": true
     },
     {
-      "name": "multer",
-      "requirement": "^3.1",
+      "name": "moka",
+      "requirement": "^0.12",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "build",
       "optional": false
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -155,7 +167,7 @@
     },
     {
       "name": "quick-xml",
-      "requirement": "^0.41",
+      "requirement": "^0.42",
       "kind": "runtime",
       "optional": true
     },
@@ -173,49 +185,73 @@
     },
     {
       "name": "rama-core",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rama-core",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "rama-dns",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rama-http-headers",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rama-http-hyperium",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rama-http-macros",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rama-http-types",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "rama-inspect",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rama-json",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rama-net",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "rama-tls",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rama-utils",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -239,43 +275,31 @@
     },
     {
       "name": "serde_html_form",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "serde_json",
-      "requirement": "^1.0",
+      "requirement": "^0.4.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "serde_json",
       "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tempfile",
-      "requirement": "^3.27",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "time",
-      "requirement": "=0.3.47",
+      "name": "tokio",
+      "requirement": "^1.54.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.53",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1.53",
+      "requirement": "^1.54.1",
       "kind": "runtime",
       "optional": false
     },
@@ -299,13 +323,13 @@
     },
     {
       "name": "uuid",
-      "requirement": "^1.24",
+      "requirement": "^1.29",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zstd",
-      "requirement": "^0.13",
+      "requirement": "^0.14.5",
       "kind": "build",
       "optional": false
     }
@@ -314,7 +338,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

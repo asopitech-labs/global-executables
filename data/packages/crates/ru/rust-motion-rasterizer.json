@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.1.0",
-    "published_at": "2026-11-23T13:58:44.983712Z",
+    "version": "1.2.0",
+    "published_at": "2026-12-14T01:20:42.207133Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.1.0",
+  "dependency_version": "1.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,13 @@
     },
     {
       "name": "base64",
-      "requirement": "^0.22",
+      "requirement": "^0.23",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "criterion",
-      "requirement": "^0.5",
+      "requirement": "^0.8",
       "kind": "build",
       "optional": false
     },
@@ -46,6 +46,13 @@
       "optional": true
     },
     {
+      "name": "metal",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "pollster",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -53,7 +60,7 @@
     },
     {
       "name": "rasterlottie",
-      "requirement": "^0.2.2",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -70,86 +77,128 @@
       "optional": false
     },
     {
+      "name": "rust-motion-aacenc",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rust-motion-affinity",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-algo",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-color",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-dng",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-doc",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-geom",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-motion-h264dec",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-motion-h264enc",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-motion-hevc",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-inpaint",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-lensdb",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rust-motion-media-container",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-motion-media-core",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-motion-media-hwaccel",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-paint",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-plugins",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-psd",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-raster",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-tablet",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rust-motion-vector",
-      "requirement": "^1.1.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -242,7 +291,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

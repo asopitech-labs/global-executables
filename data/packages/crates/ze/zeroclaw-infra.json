@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-11-12T02:12:28.662346Z",
+    "version": "0.9.1",
+    "published_at": "2026-12-13T19:42:12.685486Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.9.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,29 @@
       "optional": false
     },
     {
+      "name": "chardetng",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "chrono",
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "encoding_rs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "parking_lot",
@@ -40,10 +59,28 @@
       "optional": false
     },
     {
+      "name": "proptest",
+      "requirement": "^1.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rusqlite",
       "requirement": "^0.40",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -88,20 +125,33 @@
       "optional": false
     },
     {
+      "name": "uuid",
+      "requirement": "^1.22",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "zeroclaw-api",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-log",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroclaw-spawn",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     }
@@ -110,7 +160,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,22 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.6.1",
-    "published_at": "2026-11-07T04:19:07.119335Z",
+    "version": "3.0.0",
+    "published_at": "2026-12-13T08:05:16.859585Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.6.1",
+  "dependency_version": "3.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "ahash",
-      "requirement": "^0.8.12",
+      "requirement": "^0.8.17",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "arc-swap",
-      "requirement": "^1.9.3",
+      "requirement": "^1.9.5",
       "kind": "runtime",
       "optional": true
     },
@@ -38,6 +38,12 @@
       "requirement": "^0.8.9",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "backon",
+      "requirement": "^1.6.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "base64-simd",
@@ -59,37 +65,49 @@
     },
     {
       "name": "boring",
-      "requirement": "^5.4.0",
+      "requirement": "^5.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "boring-sys",
+      "requirement": "^5.6.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "brotli",
-      "requirement": "^9.1.1",
+      "requirement": "^9.1.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "bytes",
-      "requirement": "^1.12.1",
+      "requirement": "^1.12.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "codspeed-criterion-compat",
-      "requirement": "^6.0.0",
+      "requirement": "^6.1.0",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "const-hex",
+      "requirement": "^1.20.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "const-oid",
-      "requirement": "^0.10.2",
+      "requirement": "^0.10.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "cookie",
-      "requirement": "^0.18.2",
+      "requirement": "^0.18.4",
       "kind": "runtime",
       "optional": true
     },
@@ -136,8 +154,14 @@
       "optional": false
     },
     {
+      "name": "governor",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "hickory-resolver",
-      "requirement": "^0.26.3",
+      "requirement": "^0.26.4",
       "kind": "runtime",
       "optional": true
     },
@@ -149,25 +173,31 @@
     },
     {
       "name": "hotpath",
-      "requirement": "^0.31.0",
+      "requirement": "^0.34.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "hpx-h3",
-      "requirement": "^2.6.1",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hpx-http2",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "hpx-yawc",
-      "requirement": "^2.6.1",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "http",
-      "requirement": "^1.5.0",
+      "requirement": "^1.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -184,12 +214,6 @@
       "optional": false
     },
     {
-      "name": "http2",
-      "requirement": "^0.5.20",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "httparse",
       "requirement": "^1.10.1",
       "kind": "runtime",
@@ -197,19 +221,25 @@
     },
     {
       "name": "hyper",
-      "requirement": "^1.12.0",
+      "requirement": "^1.13.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "hyper-util",
-      "requirement": "^0.1.21",
+      "requirement": "^0.1.22",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "interprocess",
+      "requirement": "^2.2.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ipnet",
-      "requirement": "^2.12.2",
+      "requirement": "^2.12.3",
       "kind": "runtime",
       "optional": false
     },
@@ -234,7 +264,7 @@
     },
     {
       "name": "memchr",
-      "requirement": "^2.8.3",
+      "requirement": "^2.8.4",
       "kind": "runtime",
       "optional": true
     },
@@ -257,6 +287,24 @@
       "optional": true
     },
     {
+      "name": "opentelemetry",
+      "requirement": "^0.33.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-otlp",
+      "requirement": "^0.33.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.33.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "parking_lot",
       "requirement": "^0.13.0",
       "kind": "runtime",
@@ -270,13 +318,13 @@
     },
     {
       "name": "pin-project-lite",
-      "requirement": "^0.2.17",
+      "requirement": "^0.2.19",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pkcs12",
-      "requirement": "^0.2.0-pre.0",
+      "requirement": "^0.2.0-rc.0",
       "kind": "runtime",
       "optional": true
     },
@@ -306,25 +354,25 @@
     },
     {
       "name": "rand",
-      "requirement": "^0.10.3",
+      "requirement": "^0.10.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rcgen",
-      "requirement": "^0.14.10",
+      "requirement": "^0.14.12",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rustls",
-      "requirement": "^0.23.46",
+      "requirement": "^0.23.47",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rustls",
-      "requirement": "^0.23.46",
+      "requirement": "^0.23.47",
       "kind": "runtime",
       "optional": true
     },
@@ -336,13 +384,13 @@
     },
     {
       "name": "rustls-pki-types",
-      "requirement": "^1.15.1",
+      "requirement": "^1.16.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "scc",
-      "requirement": "^3.8.8",
+      "requirement": "^3.9.4",
       "kind": "runtime",
       "optional": true
     },
@@ -360,7 +408,13 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.154",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_qs",
+      "requirement": "^1.1.3",
       "kind": "runtime",
       "optional": true
     },
@@ -384,7 +438,7 @@
     },
     {
       "name": "sha2",
-      "requirement": "^0.11.1",
+      "requirement": "^0.11.3",
       "kind": "runtime",
       "optional": false
     },
@@ -396,19 +450,19 @@
     },
     {
       "name": "smallvec",
-      "requirement": "^1.16.4",
+      "requirement": "^1.16.6",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "socket2",
-      "requirement": "^0.6.5",
+      "requirement": "^0.6.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sync_wrapper",
-      "requirement": "^1.0.2",
+      "requirement": "^1.0.3",
       "kind": "runtime",
       "optional": true
     },
@@ -418,6 +472,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tokio",
@@ -433,7 +493,7 @@
     },
     {
       "name": "tokio-boring",
-      "requirement": "^5.4.0",
+      "requirement": "^5.6.1",
       "kind": "runtime",
       "optional": true
     },
@@ -510,8 +570,14 @@
       "optional": false
     },
     {
+      "name": "ulid",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "url",
-      "requirement": "^2.5.8",
+      "requirement": "^2.5.9",
       "kind": "runtime",
       "optional": false
     },
@@ -523,20 +589,20 @@
     },
     {
       "name": "webpki-root-certs",
-      "requirement": "^1.0.11",
+      "requirement": "^1.0.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "windows-registry",
-      "requirement": "^0.100.0",
+      "requirement": "^0.101.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(windows)"
     },
     {
       "name": "zstd",
-      "requirement": "^0.14.3",
+      "requirement": "^0.14.5",
       "kind": "build",
       "optional": false
     }
@@ -545,7 +611,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-rc.3",
-    "published_at": "2026-12-12T22:06:24.915923Z",
+    "version": "1.0.1",
+    "published_at": "2026-12-13T23:30:41.747817Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.15.0",
+  "dependency_version": "1.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -43,7 +43,8 @@
       "name": "js-sys",
       "requirement": "^0.3.107",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "miette",
@@ -59,13 +60,13 @@
     },
     {
       "name": "serde-saphyr",
-      "requirement": "^2.1.1",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.154",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -97,7 +98,8 @@
       "name": "wasm-bindgen",
       "requirement": "^0.2.130",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "zip",
@@ -107,7 +109,7 @@
     },
     {
       "name": "zipcrawl",
-      "requirement": "^4.0.0",
+      "requirement": "^5.0.0",
       "kind": "runtime",
       "optional": false
     }
@@ -116,7 +118,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-13T20:12:16.013463Z",
+      "collected_at": "2026-12-14T23:06:15.402479Z",
       "method": "crates-io-database-dump"
     }
   ]
