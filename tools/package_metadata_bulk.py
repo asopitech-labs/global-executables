@@ -7,6 +7,7 @@ import json
 import shutil
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -41,6 +42,11 @@ from global_executables.remaining_package_metadata import (  # noqa: E402
 )
 
 
+REQUEST_ATTEMPTS = 3
+TRANSIENT_HTTP_CODES = frozenset({500, 502, 503, 504})
+RETRY_BACKOFF_CAP_SECONDS = 8.0
+
+
 def _utc_now() -> str:
     return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
 
@@ -53,6 +59,19 @@ def _write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                     encoding="utf-8")
+
+
+def _urlopen_with_retry(request: urllib.request.Request, timeout: int = 300):
+    """Open one HTTP request, absorbing a bounded transient server failure."""
+    for attempt in range(1, REQUEST_ATTEMPTS + 1):
+        try:
+            return urllib.request.urlopen(request, timeout=timeout)
+        except urllib.error.HTTPError as error:
+            if error.code not in TRANSIENT_HTTP_CODES or attempt == REQUEST_ATTEMPTS:
+                raise
+            error.close()
+            time.sleep(min(2.0 ** attempt, RETRY_BACKOFF_CAP_SECONDS))
+    raise RuntimeError("unreachable HTTP retry loop")
 
 
 def _latest_rubygems_dump() -> tuple[str, int]:
@@ -78,7 +97,7 @@ def _download(url: str, output: Path) -> dict[str, object]:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(f".{output.name}.partial")
-    with urllib.request.urlopen(request, timeout=300) as response, temporary.open("wb") as target:
+    with _urlopen_with_retry(request) as response, temporary.open("wb") as target:
         shutil.copyfileobj(response, target, length=1024 * 1024)
     temporary.replace(output)
     elapsed = time.monotonic() - started
@@ -112,7 +131,7 @@ def _metacpan_releases(max_documents: int = 0) -> tuple[
         headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
         method="POST",
     )
-    with urllib.request.urlopen(count_request, timeout=300) as response:
+    with _urlopen_with_retry(count_request) as response:
         count_body = response.read()
     count_value = json.loads(count_body)
     count_total = count_value.get("hits", {}).get("total")
@@ -146,7 +165,7 @@ def _metacpan_releases(max_documents: int = 0) -> tuple[
             headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
             method="POST",
         )
-        with urllib.request.urlopen(request, timeout=300) as response:
+        with _urlopen_with_retry(request) as response:
             body = response.read()
         requests += 1
         downloaded_bytes += len(body)

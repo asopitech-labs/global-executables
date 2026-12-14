@@ -543,6 +543,22 @@ jobs:
               "/tmp/package-universe-dictionary/data/packages/$ecosystem"
           }
 
+          clone_julia_registry() {
+            for attempt in 1 2 3; do
+              rm -rf /tmp/package-universe-julia-registry
+              if git clone --quiet --no-tags --filter=blob:limit=256k \
+                https://github.com/JuliaRegistries/General.git \
+                /tmp/package-universe-julia-registry; then
+                return 0
+              fi
+              if test "$attempt" = 3; then
+                echo "::error::Unable to clone Julia General after three attempts"
+                return 1
+              fi
+              sleep "$((2 ** attempt))"
+            done
+          }
+
           python tools/package_metadata_crawl.py catalog \
             --root /tmp/package-universe-dictionary \
             --output-dir /tmp/package-universe-catalogs
@@ -561,11 +577,9 @@ jobs:
             --checkpoint-next data/production/package-universe-state/hackage.next.json
           guard_and_replace hackage /tmp/package-universe-hackage
 
-          rm -rf /tmp/package-universe-julia /tmp/package-universe-julia-registry
+          rm -rf /tmp/package-universe-julia
           mkdir -p /tmp/package-universe-julia
-          git clone --quiet --no-tags --filter=blob:limit=256k \
-            https://github.com/JuliaRegistries/General.git \
-            /tmp/package-universe-julia-registry
+          clone_julia_registry
           python tools/package_metadata_bulk.py julia \
             --repository /tmp/package-universe-julia-registry \
             --root /tmp/package-universe-julia \

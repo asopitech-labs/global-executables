@@ -106,6 +106,11 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "package_metadata_bulk.py download hackage" in universe
     assert "package_metadata_bulk.py julia" in universe
     assert "package_metadata_bulk.py cpan" in universe
+    assert "clone_julia_registry()" in universe
+    assert "for attempt in 1 2 3" in universe.split(
+        "clone_julia_registry()", 1
+    )[1].split("}", 1)[0]
+    assert "clone_julia_registry\n" in universe
     assert "package_metadata_bulk.py swift" not in universe
     assert 'registry-catalog "$ecosystem"' in universe
     assert 'package_metadata_crawl.py run "$ecosystem"' in universe
