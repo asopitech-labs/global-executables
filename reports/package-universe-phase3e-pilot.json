@@ -1,0 +1,126 @@
+{
+  "collected_on": "2026-12-14",
+  "disk": {
+    "available_before_gib": 405,
+    "available_before_pilots_gib": 404,
+    "available_after_cleanup_gib": 403,
+    "filesystem_size_gib": 1007,
+    "temporary_peak_mib": 884
+  },
+  "hackage": {
+    "population": 4840,
+    "population_kind": "distinct dictionary providers",
+    "registry_packages_observed": 19885,
+    "sample_packages": 20,
+    "dated_records": 20,
+    "dependency_edges": 421,
+    "failures": 0,
+    "archive_bytes": 142396680,
+    "download_seconds": 8.49,
+    "collector_seconds": 17.872,
+    "packages_per_second": 1.119069,
+    "eta_arithmetic": "4840 / (20 / 17.872) + 8.490 = 4333.514 seconds",
+    "eta_seconds": 4333.514,
+    "source_url": "https://hackage.haskell.org/01-index.tar.gz"
+  },
+  "pub": {
+    "population": 98574,
+    "population_kind": "official registry package-name feed",
+    "sample_packages": 100,
+    "dated_records": 100,
+    "dependency_edges": 686,
+    "failures": 0,
+    "final_429_failures": 0,
+    "timeout_failures": 0,
+    "workers": 32,
+    "collector_seconds": 1.769,
+    "packages_per_second": 56.529,
+    "eta_arithmetic": "98574 / 56.529 = 1743.778 seconds",
+    "eta_seconds": 1743.778,
+    "catalog_url": "https://pub.dev/api/package-names",
+    "metadata_url_template": "https://pub.dev/api/packages/{package}"
+  },
+  "julia": {
+    "population": 15015,
+    "population_kind": "active packages in official General registry",
+    "registration_events": 190694,
+    "clone_apparent_bytes": 515665439,
+    "clone_elapsed_seconds_approx": 80.15,
+    "observations": [
+      {
+        "sample_packages": 20,
+        "dated_records": 20,
+        "dependency_edges": 181,
+        "collector_seconds": 53.913
+      },
+      {
+        "sample_packages": 100,
+        "dated_records": 100,
+        "dependency_edges": 773,
+        "collector_seconds": 52.981
+      }
+    ],
+    "failures": 0,
+    "conservative_packages_per_second": 1.887469,
+    "eta_arithmetic": "15015 / (100 / 52.981) + 80.150 = 8035.247 seconds",
+    "eta_seconds": 8035.247,
+    "source_url": "https://github.com/JuliaRegistries/General.git"
+  },
+  "cpan": {
+    "population": 42643,
+    "population_kind": "exact MetaCPAN status:latest distribution count",
+    "eligible_release_documents": 364688,
+    "sample_release_documents": 5000,
+    "sample_packages": 2715,
+    "dated_records": 2715,
+    "dependency_edges": 17008,
+    "failures": 0,
+    "requests": 2,
+    "downloaded_bytes": 4169757,
+    "collector_seconds": 5.072,
+    "release_documents_per_second": 985.804416,
+    "packages_per_second": 535.291798,
+    "eta_arithmetic": "max(364688 / (5000 / 5.072), 42643 / (2715 / 5.072)) = 369.940 seconds",
+    "eta_seconds": 369.94,
+    "source_url": "https://fastapi.metacpan.org/v1/release/_search"
+  },
+  "hex": {
+    "population": 23819,
+    "population_kind": "official signed registry names",
+    "sample_packages": 100,
+    "dated_records": 100,
+    "dependency_edges": 205,
+    "failures": 0,
+    "final_429_failures": 0,
+    "timeout_failures": 0,
+    "workers": 32,
+    "collector_seconds": 1.307,
+    "packages_per_second": 76.511,
+    "eta_arithmetic": "23819 / 76.511 = 311.315 seconds",
+    "eta_seconds": 311.315,
+    "catalog_url": "https://repo.hex.pm/names",
+    "metadata_url_template": "https://repo.hex.pm/packages/{package}"
+  },
+  "swiftpm": {
+    "official_registry_population": null,
+    "swift_package_index_canonical_list_repositories": 12790,
+    "eligible_records_per_run": 0,
+    "eta_arithmetic": "12790 / 0 eligible strict records; undefined",
+    "eta_seconds": null,
+    "exclusion": "The Swift registry specification has no all-package enumeration endpoint, and selected direct dependencies require evaluating versioned Package.swift manifests. The third-party Swift Package Index list does not supply official release registration history or static selected dependency declarations."
+  },
+  "discarded_preflight_failures": [
+    "The first Julia container run stopped before collection because Git rejected the root-owned container view as dubious ownership.",
+    "The first same-UID Julia data run exposed an unhandled +build version; the collector and regression fixture were corrected before the reported observations."
+  ],
+  "schema_validation": {
+    "records": 3035,
+    "errors": 0
+  },
+  "production": {
+    "schedule": "41 6 * * 6",
+    "manual_lane": "remaining-registries",
+    "job_timeout_minutes": 360,
+    "dispatched": false
+  }
+}

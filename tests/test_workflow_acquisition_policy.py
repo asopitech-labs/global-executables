@@ -80,6 +80,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert 'cron: "47 2 * * *"' in triggers
     assert 'cron: "37 3 * * *"' in triggers
     assert 'cron: "7 4 * * 0"' in triggers
+    assert 'cron: "41 6 * * 6"' in triggers
     assert "workflow_dispatch:" in triggers
     assert "crates-full" in triggers
     assert "rubygems-full" in triggers
@@ -89,8 +90,10 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "nuget-refresh" in triggers
     assert "desktop-manifests" in triggers
     assert "vcpkg-registry" in triggers
+    assert "remaining-registries" in triggers
     assert "group: package-universe-metadata" in universe
     assert "cancel-in-progress: false" in universe
+    assert "timeout-minutes: 360" in universe
     assert "package_metadata_bulk.py download crates" in universe
     assert "package_metadata_bulk.py download rubygems" in universe
     assert "package_metadata_bulk.py download rubygems-compact" in universe
@@ -100,6 +103,12 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "os_package_metadata.py scoop" in universe
     assert "os_package_metadata.py winget" in universe
     assert "os_package_metadata.py vcpkg" in universe
+    assert "package_metadata_bulk.py download hackage" in universe
+    assert "package_metadata_bulk.py julia" in universe
+    assert "package_metadata_bulk.py cpan" in universe
+    assert "package_metadata_bulk.py swift" not in universe
+    assert 'registry-catalog "$ecosystem"' in universe
+    assert 'package_metadata_crawl.py run "$ecosystem"' in universe
     assert "package_metadata_bulk.py download winget-repository" in universe
     assert "package_metadata_bulk.py download winget-source" in universe
     assert "package_metadata_crawl.py go-index" in universe
@@ -110,6 +119,8 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "inputs.go_budget || '25000'" in universe
     assert "inputs.packagist_budget || '20000'" in universe
     assert "inputs.nuget_budget || '2000'" in universe
+    assert "inputs.pub_budget || '100000'" in universe
+    assert "inputs.hex_budget || '50000'" in universe
     assert "--workers 20" in universe
     assert "REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}" in universe
     assert " pypi" not in universe.lower()
@@ -123,6 +134,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "Refusing unexplained Scoop package shrink" in universe
     assert "Refusing unexplained winget package shrink" in universe
     assert "Refusing unexplained vcpkg package shrink" in universe
+    assert "Refusing unexplained $ecosystem package shrink" in universe
     assert "inputs.allow_shrink_reason" in universe
     assert "push origin HEAD:dictionary" in universe
     assert "push origin HEAD:artifact-data" in universe
@@ -133,11 +145,16 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "data/production/package-universe-state/go.json" in universe
     assert "data/production/package-universe-state/packagist.json" in universe
     assert "data/production/package-universe-state/nuget.json" in universe
+    assert "data/production/package-universe-state/pub.json" in universe
+    assert "data/production/package-universe-state/hex.json" in universe
+    assert "data/production/package-universe-state/hackage.next.json" in universe
+    assert "data/production/package-universe-state/julia.next.json" in universe
+    assert "data/production/package-universe-state/cpan.next.json" in universe
     assert "data/production/package-universe-state/scoop.next.json" in universe
     assert "data/production/package-universe-state/winget.next.json" in universe
     assert "data/production/package-universe-state/vcpkg.next.json" in universe
     assert universe.index("push origin HEAD:dictionary") < universe.index(
-        'for checkpoint in scoop winget vcpkg; do'
+        'for checkpoint in hackage julia cpan scoop winget vcpkg; do'
     )
     assert "needs.publish.result == 'failure'" in universe
 

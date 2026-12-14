@@ -7,6 +7,7 @@ name: Publish package universe metadata
 # Packagist and NuGet refresh their complete provider queues at bulk pace each day.
 # Scoop and winget refresh from their official manifest repositories each day.
 # vcpkg refreshes from its official Git registry history each week.
+# The remaining official registries refresh in one Saturday bulk/streaming lane.
 on:
   schedule:
     - cron: "23 5 * * *"
@@ -15,6 +16,7 @@ on:
     - cron: "47 2 * * *"
     - cron: "37 3 * * *"
     - cron: "7 4 * * 0"
+    - cron: "41 6 * * 6"
   workflow_dispatch:
     inputs:
       lane:
@@ -32,6 +34,7 @@ on:
           - nuget-refresh
           - desktop-manifests
           - vcpkg-registry
+          - remaining-registries
       go_budget:
         description: "Maximum priority-ordered Go modules collected in this run"
         required: false
@@ -46,6 +49,16 @@ on:
         description: "Maximum NuGet provider packages collected in this run"
         required: false
         default: "2000"
+        type: string
+      pub_budget:
+        description: "Maximum pub.dev registry packages collected in this run"
+        required: false
+        default: "100000"
+        type: string
+      hex_budget:
+        description: "Maximum Hex registry packages collected in this run"
+        required: false
+        default: "50000"
         type: string
       allow_shrink_reason:
         description: "Explicit reason for intentionally publishing fewer package records"
@@ -64,7 +77,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,6 +102,7 @@ jobs:
           run_scoop=false
           run_winget=false
           run_vcpkg=false
+          run_remaining=false
           if test "$EVENT_NAME" = schedule; then
             case "$EVENT_SCHEDULE" in
               "23 5 * * *")
@@ -109,6 +123,7 @@ jobs:
                 run_winget=true
                 ;;
               "7 4 * * 0") run_vcpkg=true ;;
+              "41 6 * * 6") run_remaining=true ;;
               *)
                 echo "::error::Unknown package-universe schedule: $EVENT_SCHEDULE"
                 exit 1
@@ -126,6 +141,7 @@ jobs:
                 run_scoop=true
                 run_winget=true
                 run_vcpkg=true
+                run_remaining=true
                 ;;
               crates-full) run_crates=true ;;
               rubygems-full)
@@ -141,6 +157,7 @@ jobs:
                 run_winget=true
                 ;;
               vcpkg-registry) run_vcpkg=true ;;
+              remaining-registries) run_remaining=true ;;
               *)
                 echo "::error::Unknown package-universe lane: $REQUESTED_LANE"
                 exit 1
@@ -156,6 +173,7 @@ jobs:
           echo "RUN_SCOOP=$run_scoop" >> "$GITHUB_ENV"
           echo "RUN_WINGET=$run_winget" >> "$GITHUB_ENV"
           echo "RUN_VCPKG=$run_vcpkg" >> "$GITHUB_ENV"
+          echo "RUN_REMAINING=$run_remaining" >> "$GITHUB_ENV"
       - name: Restore dictionary and package-universe checkpoints
         run: |
           git fetch --depth=1 origin dictionary artifact-data
@@ -165,7 +183,7 @@ jobs:
             data/production/package-universe-state reports/package-universe
           git -C /tmp/package-universe-state reset --hard HEAD
           mkdir -p data/production/package-universe-state reports/package-universe
-          for checkpoint in go.json go-index.json.gz packagist.json nuget.json scoop.json winget.json vcpkg.json rubygems-compact.json rubygems-compact-full-baseline.json; do
+          for checkpoint in go.json go-index.json.gz packagist.json nuget.json pub.json hex.json hackage.json julia.json cpan.json scoop.json winget.json vcpkg.json rubygems-compact.json rubygems-compact-full-baseline.json; do
             source="/tmp/package-universe-state/data/production/package-universe-state/$checkpoint"
             if test -f "$source"; then
               cp "$source" "data/production/package-universe-state/$checkpoint"
@@ -497,6 +515,99 @@ jobs:
           mkdir -p /tmp/package-universe-dictionary/data/packages
           cp -a /tmp/package-universe-vcpkg/data/packages/vcpkg \
             /tmp/package-universe-dictionary/data/packages/vcpkg
+      - name: Refresh the remaining official package registries
+        if: env.RUN_REMAINING == 'true'
+        env:
+          ALLOW_SHRINK_REASON: ${{ inputs.allow_shrink_reason }}
+          PUB_BUDGET: ${{ inputs.pub_budget || '100000' }}
+          HEX_BUDGET: ${{ inputs.hex_budget || '50000' }}
+        run: |
+          guard_and_replace() {
+            ecosystem="$1"
+            source_root="$2"
+            old_count=$(find "/tmp/package-universe-dictionary/data/packages/$ecosystem" \
+              -type f -name '*.json' 2>/dev/null | wc -l)
+            new_count=$(find "$source_root/data/packages/$ecosystem" \
+              -type f -name '*.json' | wc -l)
+            test "$new_count" -gt 0
+            if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
+              echo "::error::Refusing unexplained $ecosystem package shrink: $old_count -> $new_count"
+              exit 1
+            fi
+            if test "$new_count" -lt "$old_count"; then
+              echo "::notice::Authorized $ecosystem package shrink: $old_count -> $new_count ($ALLOW_SHRINK_REASON)"
+            fi
+            rm -rf "/tmp/package-universe-dictionary/data/packages/$ecosystem"
+            mkdir -p /tmp/package-universe-dictionary/data/packages
+            cp -a "$source_root/data/packages/$ecosystem" \
+              "/tmp/package-universe-dictionary/data/packages/$ecosystem"
+          }
+
+          python tools/package_metadata_crawl.py catalog \
+            --root /tmp/package-universe-dictionary \
+            --output-dir /tmp/package-universe-catalogs
+          test -s /tmp/package-universe-catalogs/hackage.txt
+          rm -rf /tmp/package-universe-hackage
+          mkdir -p /tmp/package-universe-hackage
+          python tools/package_metadata_bulk.py download hackage \
+            --output /tmp/hackage-01-index.tar.gz \
+            --report reports/package-universe/hackage-download.json
+          python tools/package_metadata_bulk.py hackage \
+            --archive /tmp/hackage-01-index.tar.gz \
+            --source-url https://hackage.haskell.org/01-index.tar.gz \
+            --packages /tmp/package-universe-catalogs/hackage.txt \
+            --root /tmp/package-universe-hackage \
+            --report reports/package-universe/hackage.json \
+            --checkpoint-next data/production/package-universe-state/hackage.next.json
+          guard_and_replace hackage /tmp/package-universe-hackage
+
+          rm -rf /tmp/package-universe-julia /tmp/package-universe-julia-registry
+          mkdir -p /tmp/package-universe-julia
+          git clone --quiet --no-tags --filter=blob:limit=256k \
+            https://github.com/JuliaRegistries/General.git \
+            /tmp/package-universe-julia-registry
+          python tools/package_metadata_bulk.py julia \
+            --repository /tmp/package-universe-julia-registry \
+            --root /tmp/package-universe-julia \
+            --report reports/package-universe/julia.json \
+            --checkpoint-next data/production/package-universe-state/julia.next.json
+          guard_and_replace julia /tmp/package-universe-julia
+
+          rm -rf /tmp/package-universe-cpan
+          mkdir -p /tmp/package-universe-cpan
+          python tools/package_metadata_bulk.py cpan \
+            --root /tmp/package-universe-cpan \
+            --report reports/package-universe/cpan.json \
+            --checkpoint-next data/production/package-universe-state/cpan.next.json
+          guard_and_replace cpan /tmp/package-universe-cpan
+
+          for ecosystem in pub hex; do
+            python tools/package_metadata_crawl.py registry-catalog "$ecosystem" \
+              --output "/tmp/package-universe-catalogs/$ecosystem.txt" \
+              --report "reports/package-universe/$ecosystem-catalog.json"
+            test -s "/tmp/package-universe-catalogs/$ecosystem.txt"
+            old_count=$(find "/tmp/package-universe-dictionary/data/packages/$ecosystem" \
+              -type f -name '*.json' 2>/dev/null | wc -l)
+            if test "$ecosystem" = pub; then
+              budget="$PUB_BUDGET"
+            else
+              budget="$HEX_BUDGET"
+            fi
+            python tools/package_metadata_crawl.py run "$ecosystem" \
+              --packages "/tmp/package-universe-catalogs/$ecosystem.txt" \
+              --state "data/production/package-universe-state/$ecosystem.json" \
+              --root /tmp/package-universe-dictionary \
+              --report "reports/package-universe/$ecosystem.json" \
+              --budget "$budget" --workers 32 \
+              --reconcile-queue --refresh-complete --prune
+            new_count=$(find "/tmp/package-universe-dictionary/data/packages/$ecosystem" \
+              -type f -name '*.json' | wc -l)
+            test "$new_count" -gt 0
+            if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
+              echo "::error::Refusing unexplained $ecosystem package shrink: $old_count -> $new_count"
+              exit 1
+            fi
+          done
       - name: Validate the complete dictionary before publication
         run: |
           python tools/validate_dictionary.py \
@@ -558,7 +669,15 @@ jobs:
                 /tmp/package-universe-state/data/production/package-universe-state/
             fi
           done
-          for checkpoint in scoop winget vcpkg; do
+          if test -f data/production/package-universe-state/pub.json; then
+            cp data/production/package-universe-state/pub.json \
+              /tmp/package-universe-state/data/production/package-universe-state/
+          fi
+          if test -f data/production/package-universe-state/hex.json; then
+            cp data/production/package-universe-state/hex.json \
+              /tmp/package-universe-state/data/production/package-universe-state/
+          fi
+          for checkpoint in hackage julia cpan scoop winget vcpkg; do
             next="data/production/package-universe-state/$checkpoint.next.json"
             if test -f "$next"; then
               cp "$next" \

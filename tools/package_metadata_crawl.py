@@ -24,6 +24,11 @@ from global_executables.package_metadata import (  # noqa: E402
     run_http_queue,
 )
 from global_executables.registry_artifact import RegistryRequestError, fetch  # noqa: E402
+from global_executables.remaining_package_metadata import (  # noqa: E402
+    HEX_REPOSITORY,
+    PUB_API,
+    hex_package_names,
+)
 
 
 class MeasuredFetcher:
@@ -33,7 +38,11 @@ class MeasuredFetcher:
         self.network_attempts = 0
         self.http_429_responses = 0
         self.headers: dict[str, str] | None = None
-        if ecosystem == "packagist":
+        if ecosystem == "pub":
+            # The Hosted Pub Repository API rejects clients that do not accept
+            # gzip, including for the package-name index.
+            self.headers = {"Accept-Encoding": "gzip"}
+        elif ecosystem == "packagist":
             contact = os.environ.get("REGISTRY_CONTACT", "").strip()
             if not contact:
                 raise ValueError("Packagist collection requires REGISTRY_CONTACT")
@@ -75,8 +84,8 @@ class MeasuredFetcher:
 
 
 ECOSYSTEMS = (
-    "crates", "go", "homebrew", "npm", "nuget", "packagist", "pypi",
-    "rubygems", "scoop", "vcpkg", "winget",
+    "crates", "go", "hackage", "hex", "homebrew", "npm", "nuget",
+    "packagist", "pub", "pypi", "rubygems", "scoop", "vcpkg", "winget",
 )
 
 
@@ -92,6 +101,13 @@ def main(argv: list[str] | None = None) -> None:
     catalog_parser = commands.add_parser("catalog", help="derive package queues from providers")
     catalog_parser.add_argument("--root", type=Path, required=True)
     catalog_parser.add_argument("--output-dir", type=Path, required=True)
+
+    registry_catalog_parser = commands.add_parser(
+        "registry-catalog", help="stream a complete official registry package population"
+    )
+    registry_catalog_parser.add_argument("ecosystem", choices=("pub", "hex"))
+    registry_catalog_parser.add_argument("--output", type=Path, required=True)
+    registry_catalog_parser.add_argument("--report", type=Path)
 
     index_parser = commands.add_parser(
         "go-index", help="refresh target-module first/last events from index.golang.org"
@@ -144,6 +160,44 @@ def main(argv: list[str] | None = None) -> None:
         summary = {"ecosystems": {key: len(value) for key, value in catalog.items()}}
         print(json.dumps(summary, indent=2, sort_keys=True))
         return
+    if args.command == "registry-catalog":
+        measured = MeasuredFetcher(args.ecosystem)
+        if args.ecosystem == "hex":
+            source_url = f"{HEX_REPOSITORY}/names"
+            packages = hex_package_names(measured.bytes(source_url))
+        else:
+            source_url = f"{PUB_API}/package-names"
+            url: str | None = source_url
+            packages = []
+            while url is not None:
+                value = measured.json(url)
+                if not isinstance(value, dict) or not isinstance(value.get("packages"), list):
+                    raise ValueError("pub.dev package-names page has no package array")
+                packages.extend(
+                    name for name in value["packages"] if isinstance(name, str) and name
+                )
+                next_url = value.get("nextUrl")
+                if next_url is not None and (
+                    not isinstance(next_url, str)
+                    or not next_url.startswith(f"{PUB_API}/package-names")
+                ):
+                    raise ValueError("pub.dev package-names returned an unexpected nextUrl")
+                url = next_url
+            packages = sorted(set(packages))
+        if not packages:
+            raise ValueError(f"{args.ecosystem} registry catalog is empty")
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(
+            "".join(f"{package}\n" for package in packages), encoding="utf-8"
+        )
+        report = {
+            "ecosystem": args.ecosystem, "source_url": source_url,
+            "registry_packages": len(packages), **measured.report(),
+        }
+        if args.report:
+            _write_json(args.report, report)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return
     if args.command == "go-index":
         packages = args.packages.read_text(encoding="utf-8").splitlines()
         measured = MeasuredFetcher()
@@ -190,7 +244,7 @@ def main(argv: list[str] | None = None) -> None:
         packages,
         args.state,
         args.root,
-        measured.bytes if args.ecosystem == "go" else measured.json,
+        measured.bytes if args.ecosystem in {"go", "hex"} else measured.json,
         args.collected_at,
         args.budget,
         reconcile_queue=args.reconcile_queue,
