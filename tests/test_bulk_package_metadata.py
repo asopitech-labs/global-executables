@@ -3,6 +3,7 @@ import importlib.util
 import io
 import json
 import tarfile
+import urllib.error
 from pathlib import Path
 
 import pytest
@@ -37,6 +38,113 @@ def _tar(path, files, mode="w:gz"):
             info = tarfile.TarInfo(name)
             info.size = len(body)
             archive.addfile(info, io.BytesIO(body))
+
+
+def _json_response(value):
+    return io.BytesIO(json.dumps(value).encode())
+
+
+def test_metacpan_scroll_retries_transient_server_error(monkeypatch):
+    responses = [
+        _json_response({"hits": {"total": {"value": 1}}}),
+        _json_response({
+            "_scroll_id": "scroll-1",
+            "hits": {
+                "total": {"value": 1},
+                "hits": [{"_source": {"distribution": "Demo", "version": "1.0"}}],
+            },
+        }),
+        urllib.error.HTTPError(
+            "https://fastapi.metacpan.org/v1/_search/scroll",
+            500,
+            "Internal Server Error",
+            {},
+            None,
+        ),
+        _json_response({
+            "_scroll_id": "scroll-2",
+            "hits": {"total": {"value": 1}, "hits": []},
+        }),
+    ]
+    calls = []
+    sleeps = []
+
+    def fake_urlopen(request, timeout=None):
+        calls.append((request.full_url, timeout))
+        response = responses.pop(0)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    monkeypatch.setattr(bulk_cli.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(bulk_cli.time, "sleep", sleeps.append)
+
+    releases, report = bulk_cli._metacpan_releases()
+
+    assert releases == [{"distribution": "Demo", "version": "1.0"}]
+    assert report["requests"] == 3
+    assert [url for url, _timeout in calls][-2:] == [
+        "https://fastapi.metacpan.org/v1/_search/scroll",
+        "https://fastapi.metacpan.org/v1/_search/scroll",
+    ]
+    assert all(timeout == 300 for _url, timeout in calls)
+    assert sleeps == [2.0]
+
+
+def test_bulk_download_retries_transient_server_error(tmp_path, monkeypatch):
+    output = tmp_path / "index.tar.gz"
+    responses = [
+        urllib.error.HTTPError(
+            "https://hackage.example/index.tar.gz",
+            503,
+            "Service Unavailable",
+            {},
+            None,
+        ),
+        io.BytesIO(b"archive"),
+    ]
+    sleeps = []
+
+    def fake_urlopen(_request, timeout=None):
+        assert timeout == 300
+        response = responses.pop(0)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    monkeypatch.setattr(bulk_cli.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(bulk_cli.time, "sleep", sleeps.append)
+
+    report = bulk_cli._download("https://hackage.example/index.tar.gz", output)
+
+    assert output.read_bytes() == b"archive"
+    assert report["bytes"] == len(b"archive")
+    assert sleeps == [2.0]
+
+
+@pytest.mark.parametrize(("status", "expected_attempts", "expected_sleeps"), [
+    (500, 3, [2.0, 4.0]),
+    (404, 1, []),
+])
+def test_http_retry_is_bounded_and_rejects_permanent_errors(
+        monkeypatch, status, expected_attempts, expected_sleeps):
+    attempts = []
+    sleeps = []
+
+    def fake_urlopen(request, timeout=None):
+        attempts.append((request.full_url, timeout))
+        raise urllib.error.HTTPError(
+            request.full_url, status, "request failed", {}, None)
+
+    monkeypatch.setattr(bulk_cli.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(bulk_cli.time, "sleep", sleeps.append)
+    request = bulk_cli.urllib.request.Request("https://example.test/data")
+
+    with pytest.raises(urllib.error.HTTPError):
+        bulk_cli._urlopen_with_retry(request)
+
+    assert len(attempts) == expected_attempts
+    assert sleeps == expected_sleeps
 
 
 def test_crates_bulk_dump_prefers_stable_semver_and_keeps_dependency_fields(tmp_path):
