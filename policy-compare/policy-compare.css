@@ -1,0 +1,59 @@
+:root {
+  color-scheme: dark;
+  --ink: #f4f5ea;
+  --muted: #aeb5ad;
+  --line: rgba(255, 255, 255, .13);
+  --panel: rgba(17, 25, 27, .9);
+  --lime: #c8ff63;
+  --aqua: #70e1ce;
+  background: #071011;
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 10% 0%, #173126 0, transparent 36rem), #071011; }
+a { color: var(--aqua); }
+.shell { width: min(1240px, calc(100% - 32px)); margin: 0 auto; padding-bottom: 72px; }
+.topbar { display: flex; gap: 24px; align-items: center; min-height: 72px; border-bottom: 1px solid var(--line); }
+.topbar a { text-decoration: none; }
+.brand { margin-right: auto; color: var(--ink); font-weight: 700; }
+.brand-mark { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 9px; border: 1px solid var(--lime); border-radius: 50%; color: var(--lime); font-size: .78rem; }
+.hero { padding: 72px 0 42px; }
+.eyebrow, .kicker { color: var(--lime); font: 700 .72rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; }
+h1 { max-width: 860px; margin: 12px 0 18px; font-size: clamp(2.4rem, 7vw, 5.8rem); line-height: .96; letter-spacing: -.055em; }
+.lede { max-width: 760px; color: var(--muted); font-size: 1.25rem; line-height: 1.55; }
+.boundary { max-width: 900px; padding-left: 14px; border-left: 3px solid var(--lime); color: var(--muted); }
+.summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 42px 0 24px; background: var(--line); border: 1px solid var(--line); }
+.summary div { min-height: 112px; padding: 20px; background: #0a1516; }
+.summary dt { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; }
+.summary dd { margin: 16px 0 0; font: 600 1rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.panel { margin-top: 24px; padding: clamp(22px, 4vw, 42px); border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: 0 24px 70px rgba(0, 0, 0, .22); }
+.section-heading { display: flex; justify-content: space-between; gap: 24px; align-items: end; margin-bottom: 30px; }
+.section-heading h2 { margin: 7px 0 0; font-size: clamp(1.7rem, 4vw, 3rem); }
+.section-heading > p { max-width: 520px; color: var(--muted); }
+.comparison + .comparison { margin-top: 46px; padding-top: 38px; border-top: 1px solid var(--line); }
+.comparison > h3 { margin-bottom: 6px; color: var(--lime); font: 700 1rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.comparison > p, .panel > p, .limitations { color: var(--muted); line-height: 1.65; }
+.policy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 22px; }
+.policy-card { min-width: 0; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: #091315; }
+.policy-card h4 { margin: 0; font-size: 1.08rem; }
+.budget, .false-dead { color: var(--muted); font: .82rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.policy-card { overflow-x: auto; }
+table { width: 100%; min-width: 690px; border-collapse: collapse; font: .75rem/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
+th, td { padding: 9px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+th:first-child { text-align: left; }
+thead th { color: var(--muted); font-weight: 600; }
+.limitations li + li { margin-top: 10px; }
+.feedback { margin-top: 24px; padding: 38px; border-radius: 18px; background: var(--lime); color: #10150c; }
+.feedback h2 { margin-top: 0; font-size: 2rem; }
+.feedback p { max-width: 720px; }
+.button { display: inline-block; margin-top: 12px; padding: 12px 18px; border-radius: 999px; background: #10150c; color: var(--lime); text-decoration: none; font-weight: 700; }
+.error { padding: 14px; border: 1px solid #ff7d7d; color: #ffb0b0; }
+
+@media (max-width: 850px) {
+  .summary, .policy-grid { grid-template-columns: 1fr; }
+  .section-heading { display: block; }
+  .topbar { flex-wrap: wrap; padding: 16px 0; }
+  .brand { width: 100%; }
+}

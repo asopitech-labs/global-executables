@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Check a command name against the published executable index, then explore the evidence.">
+    <title>Is that command name taken? · Global Executables</title>
+    <link rel="canonical" href="https://executables.asopi.tech/">
+    <meta property="og:title" content="Is that command name taken? · Global Executables">
+    <meta property="og:description" content="Check a command name against the published executable index, then explore the evidence.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://executables.asopi.tech/">
+    <meta property="og:image" content="https://executables.asopi.tech/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Global Executables: Is that command name taken?">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://executables.asopi.tech/og-image.png">
+    <meta name="twitter:image:alt" content="Global Executables: Is that command name taken?">
+    <style>
+      :root {
+        color-scheme: dark;
+        --canvas: #08100f;
+        --panel: rgba(16, 25, 23, .9);
+        --ink: #f5f7f2;
+        --muted: #9aa79d;
+        --dim: #68766d;
+        --line: rgba(157, 184, 166, .17);
+        --lime: #c8ff63;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; color: var(--ink); background: radial-gradient(circle at 85% 0, rgba(200, 255, 99, .09), transparent 32rem), var(--canvas); }
+      a { color: inherit; text-decoration: none; }
+      .shell { width: min(1180px, calc(100% - 40px)); margin: auto; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 0; color: var(--muted); border-bottom: 1px solid var(--line); font-size: .78rem; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 750; }
+      .brand-mark { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; color: var(--canvas); background: var(--lime); border-radius: 9px; font-size: .68rem; font-weight: 900; }
+      .topbar > a:last-child:hover, .topbar > a:last-child:focus-visible { color: var(--ink); }
+      .hero { display: grid; gap: 32px; padding: 92px 0 72px; }
+      .hero-title { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: clamp(40px, 7vw, 96px); align-items: center; }
+      .hero-copy { min-width: 0; }
+      .hero-lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 360px); gap: clamp(48px, 8vw, 112px); align-items: start; }
+      .eyebrow, .kicker { margin: 0; color: var(--lime); font-size: .67rem; font-weight: 800; letter-spacing: .16em; }
+      h1 { max-width: 830px; margin: 18px 0 22px; font-size: clamp(3rem, 6.4vw, 6rem); line-height: .96; letter-spacing: -.07em; }
+      .lede { max-width: 690px; margin: 0; color: var(--muted); font-size: 1.08rem; line-height: 1.7; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; margin-top: 32px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 13px 18px; color: var(--canvas); background: var(--lime); border: 1px solid var(--lime); border-radius: 10px; font-size: .82rem; font-weight: 850; }
+      .button:hover, .button:focus-visible { background: #dcff9d; outline: none; }
+      .text-link { color: var(--ink); font-size: .8rem; font-weight: 750; }
+      .text-link:hover, .text-link:focus-visible { color: var(--lime); outline: none; }
+      .signal { padding: 22px; background: linear-gradient(155deg, rgba(200, 255, 99, .08), transparent 55%), var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .signal > p { margin: 0 0 16px; color: var(--muted); font-size: .74rem; line-height: 1.55; }
+      .signboard { display: grid; gap: 1px; margin: 0; background: var(--line); border: 1px solid var(--line); }
+      .signboard div { padding: 15px 16px; background: rgba(8, 16, 15, .86); }
+      .signboard dt { color: var(--dim); font-size: .66rem; }
+      .signboard dd { margin: 6px 0 0; font-size: 1.32rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+      .signal-note { margin: 13px 0 0 !important; color: var(--dim) !important; font-size: .66rem !important; }
+      .hero-art { width: 100%; margin: 0; overflow: hidden; border-radius: 20px; }
+      .hero-art-image { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 3 / 2; object-fit: contain; }
+      .check-form { margin: 0; padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .check-form label { display: block; margin-bottom: 10px; color: var(--muted); font-size: .78rem; font-weight: 750; text-align: center; }
+      .input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+      input { min-width: 0; padding: 15px 16px; color: var(--ink); background: rgba(0, 0, 0, .25); border: 1px solid var(--line); border-radius: 10px; font: 1rem ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      input:focus { outline: 2px solid var(--lime); outline-offset: 2px; }
+      button { font: inherit; }
+      .check-button { display: inline-flex; align-items: center; justify-content: center; padding: 14px 18px; color: var(--canvas); background: var(--lime); border: 0; border-radius: 10px; font-weight: 850; cursor: pointer; }
+      .check-button:disabled { cursor: wait; opacity: .55; }
+      .example-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 7px; margin-top: 10px; color: var(--dim); font-size: .72rem; }
+      .example-button { padding: 4px 8px; color: var(--lime); background: transparent; border: 1px solid var(--line); border-radius: 7px; font: 700 .72rem ui-monospace, "SFMono-Regular", Consolas, monospace; cursor: pointer; }
+      .input-note { margin: 10px 0 0; color: var(--dim); font-size: .72rem; }
+      .result-panel { margin-bottom: 28px; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .section-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+      .result-panel h2 { margin: 7px 0 0; font-size: 1.45rem; letter-spacing: -.045em; }
+      .badge { padding: 7px 10px; color: var(--lime); background: rgba(200, 255, 99, .06); border: 1px solid rgba(200, 255, 99, .24); border-radius: 999px; font: .69rem ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .result-summary { max-width: 760px; margin: 18px 0; color: var(--muted); line-height: 1.7; }
+      .notice { padding: 13px 15px; border-radius: 9px; font-size: .78rem; line-height: 1.6; }
+      .warning { color: #ffd9a1; background: rgba(255, 192, 94, .08); border: 1px solid rgba(255, 192, 94, .25); }
+      .error { color: #ff817d; background: rgba(255, 129, 125, .08); border: 1px solid rgba(255, 129, 125, .25); }
+      .record-dates { display: flex; gap: 1px; width: fit-content; margin: 22px 0; background: var(--line); border: 1px solid var(--line); }
+      .record-dates div { min-width: 160px; padding: 13px 16px; background: rgba(0, 0, 0, .16); }
+      .record-dates dt { color: var(--dim); font-size: .66rem; }
+      .record-dates dd { margin: 5px 0 0; font-size: .84rem; font-weight: 800; }
+      .providers { display: grid; gap: 10px; max-height: 610px; overflow: auto; }
+      .provider-card { padding: 17px; background: rgba(0, 0, 0, .16); border: 1px solid var(--line); border-radius: 11px; }
+      .provider-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+      .provider-heading strong { min-width: 0; overflow-wrap: anywhere; color: var(--lime); }
+      .provider-heading span { flex: 0 0 auto; color: var(--dim); font: .7rem ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .provider-card dl { display: grid; gap: 8px; margin: 0; }
+      .provider-card dl div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; }
+      .provider-card dt { color: var(--dim); font-size: .68rem; }
+      .provider-card dd { margin: 0; overflow-wrap: anywhere; color: var(--muted); font: .73rem/1.5 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .provider-card dd a { color: var(--lime); text-decoration: underline; }
+      .provider-card, .provider-details, .provider-detail-row { min-width: 0; }
+      .provider-route-summary { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 10px; align-items: start; margin-bottom: 13px; }
+      .provider-route-label { color: var(--dim); font-size: .68rem; }
+      .provider-channel-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+      .provider-channel-tag { padding: 3px 7px; color: var(--ink); background: rgba(200, 255, 99, .07); border: 1px solid rgba(200, 255, 99, .2); border-radius: 999px; font: 700 .68rem/1.35 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .provider-route-common { padding: 4px 0; color: var(--dim); font: .66rem/1.35 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .provider-details { padding-top: 10px; border-top: 1px solid var(--line); }
+      .provider-details summary { width: fit-content; color: var(--lime); cursor: pointer; font: 700 .68rem/1.45 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .provider-details summary:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+      .provider-detail-list { display: grid; gap: 12px; margin-top: 12px; }
+      .provider-detail-row + .provider-detail-row { padding-top: 12px; border-top: 1px solid var(--line); }
+      .provider-detail-row > strong { display: block; margin-bottom: 8px; overflow-wrap: anywhere; font: 750 .73rem/1.45 ui-monospace, "SFMono-Regular", Consolas, monospace; }
+      .result-snapshot { margin: 20px 0 0; color: var(--dim); font-size: .72rem; }
+      .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 0 0 72px; }
+      .path { display: flex; min-height: 220px; flex-direction: column; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+      .path:hover, .path:focus-visible { border-color: rgba(200, 255, 99, .6); outline: none; }
+      .path h2 { margin: 10px 0 0; font-size: clamp(1.65rem, 3vw, 2.45rem); letter-spacing: -.05em; }
+      .path p:not(.kicker) { max-width: 520px; margin: 16px 0 24px; color: var(--muted); font-size: .86rem; line-height: 1.65; }
+      .path .path-link { margin-top: auto; color: var(--lime); font-size: .78rem; font-weight: 800; }
+      .mcp-setup { margin-bottom: 72px; padding: 30px; background: linear-gradient(145deg, rgba(200, 255, 99, .07), transparent 46%), var(--panel); border: 1px solid var(--line); border-radius: 16px; scroll-margin-top: 24px; }
+      .mcp-heading { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 24px; }
+      .mcp-heading h2 { max-width: 720px; margin: 9px 0 0; font-size: clamp(1.8rem, 3.2vw, 2.8rem); letter-spacing: -.05em; }
+      .mcp-grid { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.15fr) minmax(0, 1.3fr); gap: 14px; }
+      .mcp-step { min-width: 0; padding: 18px; background: rgba(8, 16, 15, .82); border: 1px solid var(--line); border-radius: 11px; }
+      .mcp-step-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 13px; color: var(--muted); font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .copy-button { flex: 0 0 auto; padding: 6px 9px; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: .62rem; font-weight: 750; letter-spacing: 0; text-transform: none; cursor: pointer; }
+      .copy-button:hover, .copy-button:focus-visible { color: var(--ink); border-color: rgba(200, 255, 99, .6); outline: none; }
+      .mcp-step pre { width: fit-content; max-width: 100%; min-width: 0; margin: 0 auto; overflow: auto; color: #d8e7da; font: .71rem/1.58 "SFMono-Regular", Consolas, monospace; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+      .method { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 68px; padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .method h2 { margin: 7px 0 0; font-size: 1.2rem; letter-spacing: -.035em; }
+      .method p { max-width: 560px; margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.6; }
+
+      @media (max-width: 760px) {
+        .shell { width: min(100% - 24px, 1180px); }
+        .topbar { padding: 20px 0; }
+        .hero { gap: 20px; padding: 60px 0 44px; }
+        .hero-title { grid-template-columns: 1fr; width: calc(100% + 24px); min-height: 430px; margin-inline: -12px; overflow: hidden; }
+        .hero-title > * { grid-area: 1 / 1; }
+        .hero-copy { z-index: 1; display: flex; min-width: 0; height: 100%; flex-direction: column; justify-content: end; padding: 32px 24px; background: linear-gradient(to bottom, rgba(8, 16, 15, 0) 0%, rgba(8, 16, 15, .42) 31%, rgba(8, 16, 15, .88) 57%, rgba(8, 16, 15, .98) 100%); }
+        .hero-art { height: 100%; border-radius: 0; }
+        .hero-art-image { height: 100%; object-fit: cover; object-position: center; }
+        .hero-lower { grid-template-columns: 1fr; gap: 20px; }
+        h1 { font-size: clamp(2.75rem, 12.5vw, 4.3rem); overflow-wrap: anywhere; }
+        .actions { align-items: stretch; }
+        .actions .button { width: 100%; }
+        .input-row { grid-template-columns: 1fr; }
+        .result-panel { padding: 19px; }
+        .section-heading { display: block; }
+        .badge { display: inline-block; margin-top: 12px; }
+        .record-dates { width: 100%; }
+        .record-dates div { min-width: 0; flex: 1; }
+        .provider-route-summary { grid-template-columns: 1fr; gap: 6px; }
+        .signal { padding: 16px; }
+        .paths { grid-template-columns: 1fr; gap: 16px; padding-bottom: 52px; }
+        .path { min-height: 0; padding: 22px; }
+        .mcp-setup { margin-bottom: 52px; padding: 22px; }
+        .mcp-heading { display: block; }
+        .mcp-heading .text-link { display: inline-block; margin-top: 14px; }
+        .mcp-grid { grid-template-columns: 1fr; }
+        .method { display: block; margin-bottom: 40px; }
+        .method p { margin-top: 13px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <nav class="topbar" aria-label="Project links">
+        <a class="brand" href="./"><span class="brand-mark">GE</span> Global Executables</a>
+        <a href="https://github.com/asopitech-labs/global-executables">GitHub</a>
+      </nav>
+
+      <header class="hero">
+        <div class="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow">CLI NAME CHECK · PUBLIC INDEX</p>
+            <h1>Is that command name taken?</h1>
+            <p class="lede">Search executable names across package ecosystems.</p>
+          </div>
+
+          <figure class="hero-art">
+            <img class="hero-art-image" src="./hero-illustration.png" width="1536" height="1024" alt="A network of connected terminal icons.">
+          </figure>
+        </div>
+
+        <div class="hero-lower">
+          <form id="check-form" class="check-form">
+            <label for="command-name">Command name</label>
+            <div class="input-row">
+              <input id="command-name" name="name" type="text" autocomplete="off" placeholder="e.g. envcp">
+              <button id="check-button" class="check-button" type="submit" disabled>Check the index</button>
+            </div>
+            <div class="example-row">
+              <span>Try:</span>
+              <button class="example-button" type="button" data-command-name="git">git</button>
+              <button class="example-button" type="button" data-command-name="zorblax">zorblax</button>
+            </div>
+            <p class="input-note">1–255 characters; no path separators or control characters.</p>
+          </form>
+
+          <aside class="signal" aria-label="Published dataset snapshot">
+            <p>Measured from the published dictionary.</p>
+            <dl class="signboard" aria-live="polite">
+              <div><dt>Indexed names</dt><dd id="indexed-count">1,044,765</dd></div>
+              <div><dt>Ecosystems</dt><dd id="ecosystem-count">20</dd></div>
+              <div><dt>Snapshot</dt><dd id="snapshot">2026-12-07</dd></div>
+            </dl>
+            <p id="signal-note" class="signal-note">Published data can lag registry changes.</p>
+          </aside>
+        </div>
+      </header>
+
+      <section class="result-panel" aria-labelledby="result-heading" role="status">
+        <div class="section-heading">
+          <div><p class="kicker">CHECK RESULT</p><h2 id="result-heading">Enter a command name</h2></div>
+          <span id="coverage-badge" class="badge" hidden></span>
+        </div>
+        <p id="result-summary" class="result-summary">The verdict will include provider evidence and coverage context.</p>
+        <p id="result-error" class="notice error" role="alert" hidden></p>
+        <p id="coverage-warning" class="notice warning" role="alert" hidden></p>
+        <dl id="record-dates" class="record-dates" hidden>
+          <div><dt>First seen</dt><dd id="first-seen">—</dd></div>
+          <div><dt>Last seen</dt><dd id="last-seen">—</dd></div>
+        </dl>
+        <div id="providers" class="providers"></div>
+        <p id="result-snapshot" class="result-snapshot">Snapshot: loading. Published data can lag registry changes.</p>
+        <a id="feedback-link" class="text-link" href="https://github.com/asopitech-labs/global-executables/issues/new?template=probe-p2-preflight.yml">Share name-check feedback →</a>
+      </section>
+
+      <section class="paths" aria-label="Explore Global Executables">
+        <a class="path" href="./playground/" data-cta-destination="playground">
+          <p class="kicker">INDEX PLAYGROUND</p>
+          <h2>Browse and search the index itself</h2>
+          <p>Check a name, find similar commands, inspect providers, and review source coverage in the full public index.</p>
+          <span class="path-link">Open Index Playground →</span>
+        </a>
+        <a class="path" href="./map/" data-cta-destination="map">
+          <p class="kicker">NAMESPACE MAP</p>
+          <h2>See where command names cluster</h2>
+          <p>Explore the published index by prefix and length, then inspect the names behind each shard.</p>
+          <span class="path-link">Open the map →</span>
+        </a>
+      </section>
+
+      <section class="mcp-setup" id="mcp-setup" aria-labelledby="mcp-heading">
+        <div class="mcp-heading">
+          <div>
+            <p class="kicker">MCP SERVER</p>
+            <h2 id="mcp-heading">Automate candidate checks before recommendations</h2>
+          </div>
+          <a class="text-link" href="https://github.com/asopitech-labs/global-executables/blob/main/docs/MCP.md" data-cta-destination="mcp_docs">Full MCP docs →</a>
+        </div>
+        <div class="mcp-grid">
+          <article class="mcp-step">
+            <div class="mcp-step-header"><span>1 · Install &amp; run</span><button class="copy-button" type="button" data-copy-target="mcp-command" data-copy-label="Copy command" data-mcp-surface="command" aria-live="polite">Copy command</button></div>
+            <pre id="mcp-command"><code>uvx global-executables mcp</code></pre>
+          </article>
+          <article class="mcp-step">
+            <div class="mcp-step-header"><span>2 · Client config</span><button class="copy-button" type="button" data-copy-target="mcp-config" data-copy-label="Copy config" data-mcp-surface="config" aria-live="polite">Copy config</button></div>
+            <pre id="mcp-config"><code>{
+  "mcpServers": {
+    "global-executables": {
+      "command": "uvx",
+      "args": ["global-executables", "mcp"]
+    }
+  }
+}</code></pre>
+          </article>
+          <article class="mcp-step">
+            <div class="mcp-step-header"><span>3 · Ask your agent</span><button class="copy-button" type="button" data-copy-target="mcp-prompt" data-copy-label="Copy prompt" data-mcp-surface="prompt" aria-live="polite">Copy prompt</button></div>
+            <pre id="mcp-prompt"><code>Check `envc`, `evcr`, `evpk`, and `envcp` as possible CLI names. Do not show rejected candidates; explain the dataset coverage for the survivors.</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="method" aria-labelledby="method-heading">
+        <div>
+          <p class="kicker">METHOD &amp; MEASUREMENTS</p>
+          <h2 id="method-heading">How the refresh policy was compared</h2>
+        </div>
+        <p>Review the fixed-snapshot replay, its measured budgets, and the boundaries on what those measurements can establish. <a class="text-link" href="./policy-compare/" data-cta-destination="method">Open the comparison →</a></p>
+      </section>
+    </main>
+    <script type="module" src="./index.js"></script>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
