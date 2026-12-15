@@ -357,6 +357,8 @@ def test_probe_custom_events_use_only_the_privacy_bounded_dictionary():
         '"search_similar_executables", "assess_executable", "get_coverage"])'
     ) in playground_script
     assert 'CTA_DESTINATIONS = new Set(["home", "query", "map", "metadata"])' in playground_script
+    assert 'NAME_CHECK_RESULTS = new Set(["collision", "clear_in_index", "unknown", "error"])' in playground_script
+    assert 'result.results.forEach((item) => trackNameCheck(item.status))' in playground_script
 
     for _, name, payload in parsed_calls:
         if name == "map_cell_select":

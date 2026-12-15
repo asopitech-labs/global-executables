@@ -4,6 +4,7 @@ const STATUS_URL = "https://asopitech-labs.github.io/global-executables/status.j
 const state = { metadata: null, status: null, operation: "check_executable", result: null };
 const PLAYGROUND_OPERATIONS = new Set(["check_executable", "check_executables", "resolve_installation", "resolve_installations", "get_executable", "search_executables", "search_similar_executables", "assess_executable", "get_coverage"]);
 const CTA_DESTINATIONS = new Set(["home", "query", "map", "metadata"]);
+const NAME_CHECK_RESULTS = new Set(["collision", "clear_in_index", "unknown", "error"]);
 const $ = (id) => document.getElementById(id);
 
 async function json(url) {
@@ -551,12 +552,18 @@ function renderForm() {
   else { fields = input("Executable name", "name", operation === "search_similar_executables" ? "kubctl" : "phpunit", "text", "e.g. docker"); if (operation === "search_similar_executables") fields += input("Limit", "limit", "20", "number", "1–100"); else fields += scopeInput(); }
   form.innerHTML = `${fields}<div class="run-row"><span class="scope-hint">Read-only · queried names are not sent to analytics.</span><button class="run-button">Run query ↗</button></div>`;
 }
+function trackNameCheck(result) {
+  if (!NAME_CHECK_RESULTS.has(result)) return;
+  window.va("event", { name: "name_check", data: { result } });
+}
 async function runQuery(event) {
   event.preventDefault(); const form = new FormData(event.target); const op = state.operation; const scope = ["get_coverage", "resolve_installation", "resolve_installations"].includes(op) ? null : await scopeFromInput(String(form.get("scope") || ""));
   if (PLAYGROUND_OPERATIONS.has(op)) window.va("event", { name: "playground_op", data: { op } });
   try { let result; if (op === "resolve_installation" || op === "resolve_installations") { const environment = installationEnvironmentFromForm(form); const preferences = JSON.parse(String(form.get("preferences") || "{}")); if (op === "resolve_installation") result = await resolveInstallation(String(form.get("name") || "").trim(), environment, preferences); else { const names = String(form.get("names") || "").split(/[,\n]/).map((name) => name.trim()).filter(Boolean); result = { results: await Promise.all(names.map((name) => resolveInstallation(name, environment, preferences))), snapshot: state.metadata.snapshot, contract_version: "installation-v1", warnings: coverageWarnings(state.metadata) }; } } else if (op === "get_coverage") result = { ...state.metadata, negative_lookup: coverageScope(state.metadata), warnings: coverageWarnings(state.metadata), freshness: state.status?.freshness || { status: "unavailable" } }; else if (op === "check_executable" || op === "get_executable" || op === "assess_executable") { const name = String(form.get("name") || "").trim(); if (op === "check_executable") result = await checkExecutable(name, scope); else if (op === "assess_executable") result = await assessExecutable(name, scope); else result = { record: await getExecutable(name), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), scope }; } else if (op === "check_executables") { const names = String(form.get("names") || "").split(/[,\n]/).map((name) => name.trim()).filter(Boolean); result = { results: await Promise.all(names.map((name) => checkExecutable(name, scope))), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), warnings: coverageWarnings(state.metadata) }; } else if (op === "search_executables") result = { executables: await searchExecutables({ prefix: String(form.get("prefix") || "").trim(), length: String(form.get("length") || "").trim(), ecosystem: String(form.get("ecosystem") || "").trim(), limit: form.get("limit"), scope }), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), scope }; else result = { matches: await similar(String(form.get("name") || "").trim(), form.get("limit")), snapshot: state.metadata.snapshot, coverage_scope: coverageScope(state.metadata, scope), scope };
+    if (op === "check_executable") trackNameCheck(result.status);
+    else if (op === "check_executables") result.results.forEach((item) => trackNameCheck(item.status));
     state.result = result; renderInstallationCard(result); await renderProviderResultView(result); $("result").textContent = JSON.stringify(result, null, 2);
-  } catch (error) { const result = { error: error.message }; state.result = result; renderInstallationCard(result); await renderProviderResultView(result); $("result").textContent = JSON.stringify(result, null, 2); }
+  } catch (error) { if (op === "check_executable") trackNameCheck("error"); else if (op === "check_executables") String(form.get("names") || "").split(/[,\n]/).map((name) => name.trim()).filter(Boolean).forEach(() => trackNameCheck("error")); const result = { error: error.message }; state.result = result; renderInstallationCard(result); await renderProviderResultView(result); $("result").textContent = JSON.stringify(result, null, 2); }
 }
 async function boot() {
   try { state.metadata = await json(`${RAW_BASE}/data/metadata.json`); } catch (error) { $("result").textContent = JSON.stringify({ error: error.message }, null, 2); }
