@@ -77,6 +77,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert 'cron: "23 5 * * *"' in triggers
     assert 'cron: "53 5 * * 1"' in triggers
     assert 'cron: "17 1,7,13,19 * * *"' in triggers
+    assert 'cron: "43 0,6,12,18 * * *"' in triggers
     assert 'cron: "47 2 * * *"' in triggers
     assert 'cron: "37 3 * * *"' in triggers
     assert 'cron: "7 4 * * 0"' in triggers
@@ -86,6 +87,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "rubygems-full" in triggers
     assert "rubygems-delta" in triggers
     assert "go-refresh" in triggers
+    assert "pypi-refresh" in triggers
     assert "packagist-refresh" in triggers
     assert "nuget-refresh" in triggers
     assert "desktop-manifests" in triggers
@@ -98,6 +100,8 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "package_metadata_bulk.py download rubygems" in universe
     assert "package_metadata_bulk.py download rubygems-compact" in universe
     assert "package_metadata_crawl.py run go" in universe
+    assert "package_metadata_crawl.py registry-catalog pypi" in universe
+    assert "package_metadata_crawl.py run pypi" in universe
     assert "package_metadata_crawl.py run packagist" in universe
     assert "package_metadata_crawl.py run nuget" in universe
     assert "os_package_metadata.py scoop" in universe
@@ -122,18 +126,20 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "--max-pages 500 --allow-incomplete" in universe
     assert "--workers 32" in universe
     assert "inputs.go_budget || '25000'" in universe
+    assert "inputs.pypi_budget || '50000'" in universe
+    assert "--workers 4" in universe
     assert "inputs.packagist_budget || '20000'" in universe
     assert "inputs.nuget_budget || '2000'" in universe
     assert "inputs.pub_budget || '100000'" in universe
     assert "inputs.hex_budget || '50000'" in universe
     assert "--workers 20" in universe
     assert "REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}" in universe
-    assert " pypi" not in universe.lower()
     assert " npm" not in universe.lower()
     assert "tools/validate_dictionary.py" in universe
     assert "Refusing unexplained crates package shrink" in universe
     assert "Refusing unexplained RubyGems package shrink" in universe
     assert "Refusing unexplained Go package shrink" in universe
+    assert "Refusing unexplained PyPI package shrink" in universe
     assert "Refusing unexplained Packagist package shrink" in universe
     assert "Refusing unexplained NuGet package shrink" in universe
     assert "Refusing unexplained Scoop package shrink" in universe
@@ -148,6 +154,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     )
     assert "rubygems-compact-full-baseline.json" in universe
     assert "data/production/package-universe-state/go.json" in universe
+    assert "data/production/package-universe-state/pypi.json" in universe
     assert "data/production/package-universe-state/packagist.json" in universe
     assert "data/production/package-universe-state/nuget.json" in universe
     assert "data/production/package-universe-state/pub.json" in universe

@@ -40,9 +40,9 @@ from .registry_state import load_state, save_state
 
 USER_AGENT = "global-executables-registry-crawl/1.0 (+https://github.com/asopitech-labs/global-executables)"
 CRATES_DB_DUMP = "https://static.crates.io/db-dump.tar.gz"
-# crates.io asks crawlers for at most one request per second and answers 429 well before
-# a CI runner's natural pace.  Only the API host is paced; its CDN mirrors are not.
-HOST_MIN_INTERVAL = {"crates.io": 1.0, "rubygems.org": 0.1}
+# Registry policies prefer bounded request rates. Only the named API hosts are paced;
+# artifact CDN mirrors keep their independent transfer limits.
+HOST_MIN_INTERVAL = {"crates.io": 1.0, "pypi.org": 0.1, "rubygems.org": 0.1}
 # ConanCenter binaries are rebuilt without a recipe commit, which no feed announces, so
 # its rotation may skip a package for less long than a feed-covered source's.
 BACKOFF_MAX_DAYS_CONAN = 30
@@ -84,6 +84,7 @@ CHECKPOINT_SECONDS = 30.0
 # One token bucket per paced host (see `refresh_policy.TokenBucket`): a reservation is
 # claimed at once, so concurrent callers queue instead of racing past the floor.
 _last_request: dict[str, refresh_policy.TokenBucket] = {}
+_last_request_guard = threading.Lock()
 _last_checkpoint = 0.0
 _interrupted = False
 
@@ -193,10 +194,12 @@ def _throttle(url: str) -> None:
     interval = HOST_MIN_INTERVAL.get(host)
     if interval is None:
         return
-    bucket = _last_request.get(host)
-    if bucket is None:
-        bucket = _last_request[host] = refresh_policy.TokenBucket(
-            1.0 / interval, 1, clock=lambda: time.monotonic(), sleep=lambda seconds: time.sleep(seconds))
+    with _last_request_guard:
+        bucket = _last_request.get(host)
+        if bucket is None:
+            bucket = _last_request[host] = refresh_policy.TokenBucket(
+                1.0 / interval, 1, clock=lambda: time.monotonic(),
+                sleep=lambda seconds: time.sleep(seconds))
     bucket.wait()
 
 

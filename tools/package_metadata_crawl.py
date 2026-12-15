@@ -15,7 +15,9 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 
 from global_executables.package_metadata import (  # noqa: E402
     GO_INDEX_PAGE_SIZE,
+    PYPI_SIMPLE,
     load_go_index_history,
+    pypi_project_names,
     provider_package_catalog,
     provider_package_versions,
     prune_package_records,
@@ -33,10 +35,12 @@ from global_executables.remaining_package_metadata import (  # noqa: E402
 
 class MeasuredFetcher:
     def __init__(self, ecosystem: str = "") -> None:
+        self.ecosystem = ecosystem
         self._lock = threading.Lock()
         self.logical_requests = 0
         self.network_attempts = 0
         self.http_429_responses = 0
+        self.downloaded_bytes = 0
         self.headers: dict[str, str] | None = None
         if ecosystem == "pub":
             # The Hosted Pub Repository API rejects clients that do not accept
@@ -50,10 +54,15 @@ class MeasuredFetcher:
                 "global-executables-package-universe/1.0 "
                 f"(+https://github.com/asopitech-labs/global-executables; mailto={contact})"
             )}
+        elif ecosystem == "pypi":
+            self.headers = {"Accept-Encoding": "gzip"}
 
     def bytes(self, url: str):
+        headers = dict(self.headers or {})
+        if self.ecosystem == "pypi" and url == PYPI_SIMPLE:
+            headers["Accept"] = "application/vnd.pypi.simple.v1+json"
         try:
-            body, transfer = fetch(url, headers=self.headers)
+            body, transfer = fetch(url, headers=headers or None)
         except RegistryRequestError as error:
             statuses = error.response_statuses
             with self._lock:
@@ -66,6 +75,7 @@ class MeasuredFetcher:
             self.logical_requests += 1
             self.network_attempts += int(transfer.get("attempts", 1))
             self.http_429_responses += statuses.count(429)
+            self.downloaded_bytes += int(transfer.get("downloaded_bytes", len(body)))
         return body
 
     def json(self, url: str):
@@ -80,6 +90,7 @@ class MeasuredFetcher:
                 "logical_http_requests": self.logical_requests,
                 "network_attempts": self.network_attempts,
                 "http_429_responses": self.http_429_responses,
+                "downloaded_bytes": self.downloaded_bytes,
             }
 
 
@@ -105,7 +116,7 @@ def main(argv: list[str] | None = None) -> None:
     registry_catalog_parser = commands.add_parser(
         "registry-catalog", help="stream a complete official registry package population"
     )
-    registry_catalog_parser.add_argument("ecosystem", choices=("pub", "hex"))
+    registry_catalog_parser.add_argument("ecosystem", choices=("pub", "hex", "pypi"))
     registry_catalog_parser.add_argument("--output", type=Path, required=True)
     registry_catalog_parser.add_argument("--report", type=Path)
 
@@ -165,6 +176,9 @@ def main(argv: list[str] | None = None) -> None:
         if args.ecosystem == "hex":
             source_url = f"{HEX_REPOSITORY}/names"
             packages = hex_package_names(measured.bytes(source_url))
+        elif args.ecosystem == "pypi":
+            source_url = PYPI_SIMPLE
+            packages = pypi_project_names(measured.json(source_url))
         else:
             source_url = f"{PUB_API}/package-names"
             url: str | None = source_url

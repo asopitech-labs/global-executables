@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-15T10:27:59+09:00",
+  "question": "Which authentication-free route can collect PyPI package birth, last release, selected version, and direct dependencies for the live population in days rather than years?",
+  "limits": {
+    "sample_packages": 40,
+    "sample_seed": 20261215,
+    "maximum_http_requests": 120,
+    "minimum_per_host_interval_seconds": 0.1,
+    "outlier_exclusion": "none"
+  },
+  "population": {
+    "source_url": "https://pypi.org/simple/",
+    "projects": 967371,
+    "http_status": 200,
+    "transfer_bytes": 10537474,
+    "decoded_bytes": 47503220,
+    "elapsed_seconds": 1.087815
+  },
+  "routes": [
+    {
+      "route": "pypi-simple-and-project-json",
+      "authentication": "none",
+      "catalog_available": true,
+      "requests": 40,
+      "http_failures": 2,
+      "wire_bytes_total": 278038,
+      "wire_bytes_per_package_median": 2326.0,
+      "wire_bytes_per_package_p95": 16397,
+      "package_seconds_median": 0.35647266750311246,
+      "package_seconds_p95": 0.5526010369940195,
+      "observed_packages_per_second_serial": 2.790273168620496,
+      "continuous_full_population_eta_days_serial": 4.012662178394023,
+      "field_coverage": {
+        "birth": 36,
+        "last_release": 36,
+        "selected_version": 38,
+        "direct_dependencies": 24
+      },
+      "license": "PyPI states no separate license for HTTP metadata; uploaded content retains its own license and the Terms grant redistribution rights described in docs/DATA_SOURCES.md.",
+      "terms": "https://policies.python.org/pypi.org/Terms-of-Service/"
+    },
+    {
+      "route": "deps-dev-api",
+      "authentication": "none",
+      "catalog_available": false,
+      "requests": 76,
+      "http_failures": 6,
+      "wire_bytes_total": 20145,
+      "wire_bytes_per_package_median": 383.0,
+      "wire_bytes_per_package_p95": 852,
+      "package_seconds_median": 0.6813095814941335,
+      "package_seconds_p95": 1.0541957689856645,
+      "observed_packages_per_second_serial": 1.4086364021361792,
+      "continuous_full_population_eta_days_serial": 7.948412801296258,
+      "field_coverage": {
+        "birth": 35,
+        "last_release": 35,
+        "selected_version": 36,
+        "direct_dependencies": 34
+      },
+      "license": "Generated deps.dev data is CC BY 4.0 and the API is subject to the Google API Terms of Service.",
+      "terms": "https://docs.deps.dev/api/v3/"
+    },
+    {
+      "route": "deps-dev-bigquery",
+      "authentication": "Google Cloud account and BigQuery API required",
+      "catalog_available": true,
+      "live_probe": "not run because it fails the authentication-free requirement",
+      "license": "Generated deps.dev data is CC BY 4.0.",
+      "terms": "https://docs.deps.dev/bigquery/v1/"
+    }
+  ],
+  "production_shape_probe": {
+    "workers": 4,
+    "shared_request_floor_seconds": 0.1,
+    "attempted": 40,
+    "succeeded": 38,
+    "http_404_failures": 2,
+    "dated_records": 36,
+    "dependency_edges": 184,
+    "http_429_responses": 0,
+    "timeout_failures": 0,
+    "elapsed_seconds": 4.224,
+    "packages_per_second": 9.47,
+    "validated_records": 38
+  },
+  "production_plan": {
+    "budget_per_run": 50000,
+    "runs_per_day": 4,
+    "estimated_run_hours_at_probe_rate": 1.467,
+    "initial_population_attempt_eta_days": 4.837,
+    "checkpoint": "data/production/package-universe-state/pypi.json",
+    "records": "data/packages/pypi/",
+    "decision": "Use official PyPI Simple JSON plus project JSON. Do not use deps.dev: bulk requires authentication, the API has no full catalog and needs two requests for selected requirements, the probe was slower, and the derived data adds CC BY 4.0 obligations."
+  }
+}

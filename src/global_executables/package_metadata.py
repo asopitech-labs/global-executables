@@ -28,6 +28,7 @@ from .model import dumps, filename, shard
 SCHEMA_VERSION = 1
 ECOSYSTEM = re.compile(r"^[a-z][a-z0-9-]*$")
 PYPI_BASE = "https://pypi.org/pypi"
+PYPI_SIMPLE = "https://pypi.org/simple/"
 NPM_BASE = "https://registry.npmjs.org"
 RUBYGEMS_BASE = "https://rubygems.org/api/v1"
 CRATES_DUMP = "https://static.crates.io/db-dump.tar.gz"
@@ -142,6 +143,23 @@ _PYPI_REQUIREMENT = re.compile(
 
 def _normalized_pypi_name(value: str) -> str:
     return re.sub(r"[-_.]+", "-", value).lower()
+
+
+def pypi_project_names(value: dict[str, Any]) -> list[str]:
+    """Return the live project population from the PEP 691 Simple JSON index."""
+    projects = value.get("projects")
+    if not isinstance(projects, list):
+        raise ValueError("PyPI Simple JSON has no projects array")
+    names = [
+        project.get("name") for project in projects
+        if isinstance(project, dict) and isinstance(project.get("name"), str)
+        and project["name"]
+    ]
+    if len(names) != len(projects):
+        raise ValueError("PyPI Simple JSON contains a project without a name")
+    if len(names) != len(set(names)):
+        raise ValueError("PyPI Simple JSON contains duplicate project names")
+    return names
 
 
 def pypi_package(value: dict[str, Any], source_url: str, collected_at: str) -> dict[str, Any]:

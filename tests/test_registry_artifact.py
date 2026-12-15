@@ -335,9 +335,12 @@ def test_registry_requests_use_host_specific_pacing(monkeypatch):
     registry_artifact._throttle("https://rubygems.org/api/v1/gems/demo.json")
     assert len(slept) == 2 and 0 < slept[1] <= 0.1
 
-    registry_artifact._throttle("https://static.crates.io/crates/demo/demo-1.0.0.crate")
     registry_artifact._throttle("https://pypi.org/simple/")
-    assert len(slept) == 2  # CDN mirrors and other registries keep their own pace
+    registry_artifact._throttle("https://pypi.org/pypi/demo/json")
+    assert len(slept) == 3 and 0 < slept[2] <= 0.1
+
+    registry_artifact._throttle("https://static.crates.io/crates/demo/demo-1.0.0.crate")
+    assert len(slept) == 3  # CDN mirrors and other registries keep their own pace
 
 
 def test_fetch_backs_off_on_rate_limiting_instead_of_failing(monkeypatch):

@@ -4,6 +4,7 @@ name: Publish package universe metadata
 # The daily lane follows the crates.io dump cadence and applies RubyGems compact
 # deltas. The weekly lane follows the sanitized RubyGems PostgreSQL dump cadence.
 # A separate four-times-daily Go lane advances the priority-ordered provider queue.
+# A paced four-times-daily PyPI lane walks the live Simple API population.
 # Packagist and NuGet refresh their complete provider queues at bulk pace each day.
 # Scoop and winget refresh from their official manifest repositories each day.
 # vcpkg refreshes from its official Git registry history each week.
@@ -13,6 +14,7 @@ on:
     - cron: "23 5 * * *"
     - cron: "53 5 * * 1"
     - cron: "17 1,7,13,19 * * *"
+    - cron: "43 0,6,12,18 * * *"
     - cron: "47 2 * * *"
     - cron: "37 3 * * *"
     - cron: "7 4 * * 0"
@@ -30,6 +32,7 @@ on:
           - rubygems-full
           - rubygems-delta
           - go-refresh
+          - pypi-refresh
           - packagist-refresh
           - nuget-refresh
           - desktop-manifests
@@ -39,6 +42,11 @@ on:
         description: "Maximum priority-ordered Go modules collected in this run"
         required: false
         default: "25000"
+        type: string
+      pypi_budget:
+        description: "Maximum PyPI projects collected in this run"
+        required: false
+        default: "50000"
         type: string
       packagist_budget:
         description: "Maximum Packagist provider packages collected in this run"
@@ -97,6 +105,7 @@ jobs:
           run_rubygems_full=false
           run_rubygems_delta=false
           run_go=false
+          run_pypi=false
           run_packagist=false
           run_nuget=false
           run_scoop=false
@@ -114,6 +123,7 @@ jobs:
                 run_rubygems_delta=true
                 ;;
               "17 1,7,13,19 * * *") run_go=true ;;
+              "43 0,6,12,18 * * *") run_pypi=true ;;
               "47 2 * * *")
                 run_packagist=true
                 run_nuget=true
@@ -136,6 +146,7 @@ jobs:
                 run_rubygems_full=true
                 run_rubygems_delta=true
                 run_go=true
+                run_pypi=true
                 run_packagist=true
                 run_nuget=true
                 run_scoop=true
@@ -150,6 +161,7 @@ jobs:
                 ;;
               rubygems-delta) run_rubygems_delta=true ;;
               go-refresh) run_go=true ;;
+              pypi-refresh) run_pypi=true ;;
               packagist-refresh) run_packagist=true ;;
               nuget-refresh) run_nuget=true ;;
               desktop-manifests)
@@ -168,6 +180,7 @@ jobs:
           echo "RUN_RUBYGEMS_FULL=$run_rubygems_full" >> "$GITHUB_ENV"
           echo "RUN_RUBYGEMS_DELTA=$run_rubygems_delta" >> "$GITHUB_ENV"
           echo "RUN_GO=$run_go" >> "$GITHUB_ENV"
+          echo "RUN_PYPI=$run_pypi" >> "$GITHUB_ENV"
           echo "RUN_PACKAGIST=$run_packagist" >> "$GITHUB_ENV"
           echo "RUN_NUGET=$run_nuget" >> "$GITHUB_ENV"
           echo "RUN_SCOOP=$run_scoop" >> "$GITHUB_ENV"
@@ -183,7 +196,7 @@ jobs:
             data/production/package-universe-state reports/package-universe
           git -C /tmp/package-universe-state reset --hard HEAD
           mkdir -p data/production/package-universe-state reports/package-universe
-          for checkpoint in go.json go-index.json.gz packagist.json nuget.json pub.json hex.json hackage.json julia.json cpan.json scoop.json winget.json vcpkg.json rubygems-compact.json rubygems-compact-full-baseline.json; do
+          for checkpoint in go.json go-index.json.gz pypi.json packagist.json nuget.json pub.json hex.json hackage.json julia.json cpan.json scoop.json winget.json vcpkg.json rubygems-compact.json rubygems-compact-full-baseline.json; do
             source="/tmp/package-universe-state/data/production/package-universe-state/$checkpoint"
             if test -f "$source"; then
               cp "$source" "data/production/package-universe-state/$checkpoint"
@@ -326,6 +339,36 @@ jobs:
             fi
           else
             echo "::notice::Go module index backfill is incomplete; checkpointing without module requests"
+          fi
+      - name: Refresh the live PyPI package population
+        if: env.RUN_PYPI == 'true'
+        env:
+          ALLOW_SHRINK_REASON: ${{ inputs.allow_shrink_reason }}
+          PYPI_BUDGET: ${{ inputs.pypi_budget || '50000' }}
+        run: |
+          old_count=$(find /tmp/package-universe-dictionary/data/packages/pypi \
+            -type f -name '*.json' 2>/dev/null | wc -l)
+          python tools/package_metadata_crawl.py registry-catalog pypi \
+            --output /tmp/package-universe-pypi.txt \
+            --report reports/package-universe/pypi-catalog.json
+          test -s /tmp/package-universe-pypi.txt
+          python tools/package_metadata_crawl.py run pypi \
+            --packages /tmp/package-universe-pypi.txt \
+            --state data/production/package-universe-state/pypi.json \
+            --root /tmp/package-universe-dictionary \
+            --report reports/package-universe/pypi.json \
+            --budget "$PYPI_BUDGET" \
+            --workers 4 \
+            --reconcile-queue --refresh-complete --prune
+          new_count=$(find /tmp/package-universe-dictionary/data/packages/pypi \
+            -type f -name '*.json' | wc -l)
+          test "$new_count" -gt 0
+          if test "$new_count" -lt "$old_count" && test -z "$ALLOW_SHRINK_REASON"; then
+            echo "::error::Refusing unexplained PyPI package shrink: $old_count -> $new_count"
+            exit 1
+          fi
+          if test "$new_count" -lt "$old_count"; then
+            echo "::notice::Authorized PyPI package shrink: $old_count -> $new_count ($ALLOW_SHRINK_REASON)"
           fi
       - name: Refresh priority-ordered Packagist metadata
         if: env.RUN_PACKAGIST == 'true'
@@ -677,7 +720,7 @@ jobs:
             cp data/production/package-universe-state/go-index.json.gz \
               /tmp/package-universe-state/data/production/package-universe-state/
           fi
-          for checkpoint in packagist.json nuget.json; do
+          for checkpoint in pypi.json packagist.json nuget.json; do
             if test -f "data/production/package-universe-state/$checkpoint"; then
               cp "data/production/package-universe-state/$checkpoint" \
                 /tmp/package-universe-state/data/production/package-universe-state/

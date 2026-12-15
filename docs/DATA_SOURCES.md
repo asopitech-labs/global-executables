@@ -59,7 +59,7 @@ or a point could not be confirmed.
 | Source | Hosts | What we take | Data license | Terms and usage policy | Attribution required | Status |
 |---|---|---|---|---|---|---|
 | npm registry | registry.npmjs.org, api.npmjs.org, replicate.npmjs.com | Monthly-download-ranked high-value seed from registry search, abbreviated/full packuments, downloads API, `bin`, version publication times and current direct dependencies; change feed and package-name index | Not stated for metadata; package contents under each package's license | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
-| PyPI | pypi.org, files.pythonhosted.org; BigQuery `bigquery-public-data.pypi.distribution_metadata` | Project list, JSON metadata including release upload times and current `requires_dist`, entry points read from wheels and sdists; dry-run-only bulk metadata projection | HTTP metadata license not stated; files under each project's license; BigQuery table and data under CC BY 4.0 | PyPI Terms of Service, API policies; Google Cloud terms for BigQuery | BigQuery-derived data requires attribution, license link, and change notice | OK; BigQuery production query not yet run |
+| PyPI | pypi.org, files.pythonhosted.org; BigQuery `bigquery-public-data.pypi.distribution_metadata` evaluated but not used | Simple JSON project list, project JSON release upload times and current `requires_dist`, entry points read from wheels and sdists | HTTP metadata license not stated; files under each project's license; BigQuery table and data under CC BY 4.0 | PyPI Terms of Service and API policies | BigQuery-derived data would require attribution, license link, and change notice | OK; production uses only authentication-free PyPI HTTP APIs |
 | crates.io | static.crates.io, index.crates.io, crates.io | `bin_names`, version publication times and current direct dependencies from the daily database dump | Not stated in the dump | crates.io Data Access Policy | No | OK |
 | Go module mirror and index | proxy.golang.org, index.golang.org | Module list, versions, `.mod` files, module zips (`package main` directories) | Each module's own license | Go module services page; `/cached-only` for bulk use | No | OK |
 | pkg.go.dev API | pkg.go.dev | `name == "main"` packages of a module | Not stated | API documentation: 45 queries per second per IP block | No | OK; terms of service **unverified** |
@@ -144,10 +144,20 @@ or a point could not be confirmed.
   `entry_points.txt` and console scripts. The bounded exhaustive rotation
   revisits every project instead of using PyPI's deprecated XML-RPC changelog.
   `src/global_executables/production.py` uses `https://pypi.org/simple/`.
+  The package-universe workflow uses the Simple JSON representation as its live
+  population and the project JSON endpoint for birth, last release, selected
+  version, and direct requirements. Four workers share a 100 ms host gate; each
+  run processes at most 50,000 names, checkpoints its queue, refuses unexplained
+  shrinkage, and publishes records before advancing the checkpoint.
   Actions identifies the public repository in the User-Agent. A local booster
   may add a contact value explicitly through `CONTACT`.
   `tools/pypi_distribution_metadata.sql` is a dry-run projection of the public
   BigQuery metadata table. No BigQuery-derived rows have been published.
+  A 2026-12-15 alternative-route probe also evaluated deps.dev. Its BigQuery
+  dataset requires a Google Cloud account and the BigQuery API. Its
+  unauthenticated HTTP API has no full-package enumeration and needs a second
+  selected-version requirements request. Generated deps.dev data is CC BY 4.0;
+  the production lane does not use it or inherit that attribution requirement.
 - Terms: PyPI Terms of Service, effective 2025-02-25
   (https://policies.python.org/pypi.org/Terms-of-Service/), API Terms:
   abuse or excessively frequent requests may lead to suspension. API policies
@@ -164,6 +174,8 @@ or a point could not be confirmed.
   it does not use the deprecated XML-RPC API. Its Actions User-Agent uniquely
   identifies the public repository; PyPI describes contact information as
   helpful rather than required, so Actions does not disclose an e-mail address.
+  The bounded measurements and route decision are recorded in
+  `reports/package-universe-pypi-alt-probe.json`.
 
 ### crates.io
 
