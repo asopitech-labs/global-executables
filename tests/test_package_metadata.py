@@ -26,6 +26,7 @@ from global_executables.package_metadata import (
     prune_package_records,
     publish_package_records,
     pypi_package,
+    pypi_project_names,
     queue_digest,
     refresh_go_index,
     rubygems_package,
@@ -74,6 +75,16 @@ def test_pypi_uses_release_uploads_and_preserves_requirement_markers():
         {"name": "requests", "requirement": ">=2 ; python_version >= '3.11'",
          "kind": "runtime", "optional": False},
     ]
+
+
+def test_pypi_simple_json_defines_the_live_catalog_and_rejects_bad_entries():
+    assert pypi_project_names({"projects": [
+        {"name": "Alpha", "_last-serial": 1}, {"name": "beta"},
+    ]}) == ["Alpha", "beta"]
+    with pytest.raises(ValueError, match="without a name"):
+        pypi_project_names({"projects": [{"name": "alpha"}, {}]})
+    with pytest.raises(ValueError, match="duplicate"):
+        pypi_project_names({"projects": [{"name": "alpha"}, {"name": "alpha"}]})
 
 
 def test_npm_uses_latest_tag_and_keeps_dependency_kinds():
@@ -233,7 +244,7 @@ def test_nuget_does_not_turn_unlisting_sentinel_into_partial_history_dates():
 
 
 def test_measured_fetcher_decodes_nuget_registration_gzip(monkeypatch):
-    transfer = {"attempts": 1, "response_statuses": [200]}
+    transfer = {"attempts": 1, "response_statuses": [200], "downloaded_bytes": 17}
     monkeypatch.setattr(
         crawl_cli, "fetch",
         lambda _url, headers=None: (gzip.compress(b'{"items": []}'), transfer),
@@ -243,6 +254,7 @@ def test_measured_fetcher_decodes_nuget_registration_gzip(monkeypatch):
     assert measured.json("https://api.nuget.org/registration") == {"items": []}
     assert measured.report() == {
         "logical_http_requests": 1, "network_attempts": 1, "http_429_responses": 0,
+        "downloaded_bytes": 17,
     }
 
 
@@ -261,6 +273,26 @@ def test_packagist_fetcher_requires_and_sends_contact(monkeypatch):
     monkeypatch.setattr(crawl_cli, "fetch", fake_fetch)
     assert crawl_cli.MeasuredFetcher("packagist").json("https://repo.packagist.org/p2/x/y.json") == {}
     assert "mailto=registry@example.test" in seen["User-Agent"]
+
+
+def test_pypi_fetcher_requests_the_simple_json_media_type(monkeypatch):
+    seen = {}
+
+    def fake_fetch(_url, headers=None):
+        seen.update(headers or {})
+        return b'{"projects": []}', {"attempts": 1, "response_statuses": [200]}
+
+    monkeypatch.setattr(crawl_cli, "fetch", fake_fetch)
+    assert crawl_cli.MeasuredFetcher("pypi").json("https://pypi.org/simple/") == {
+        "projects": []
+    }
+    assert seen["Accept"] == "application/vnd.pypi.simple.v1+json"
+    assert seen["Accept-Encoding"] == "gzip"
+
+    seen.clear()
+    crawl_cli.MeasuredFetcher("pypi").json("https://pypi.org/pypi/demo/json")
+    assert "Accept" not in seen
+    assert seen["Accept-Encoding"] == "gzip"
 
 
 def test_go_mod_parser_rejects_incomplete_require_blocks():

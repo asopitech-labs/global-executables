@@ -222,9 +222,10 @@ cannot consume every pass. This priority change is the implementation in this PR
 Acquisition may later run as four independent, host-scoped jobs, but one final job
 must validate and publish the combined records so the dictionary remains a single
 writer. Within a source, parallel workers may only fill that source's shared token
-bucket: no intra-source fan-out is proposed for crates.io or PyPI, RubyGems stays
-at or below 10 requests/second, and npm replication owns its own concurrency and
-checkpoint. The workflow must not publish a checkpoint before its records.
+bucket: PyPI's four workers fill one shared 10-request/second gate, crates.io
+remains serial, RubyGems stays at or below 10 requests/second, and npm replication
+owns its own concurrency and checkpoint. The workflow must not publish a checkpoint
+before its records.
 
 The following targets are planning estimates, not measured commitments. `T1` is
 the first meaningful-coverage milestone because it covers every package that can
@@ -236,15 +237,15 @@ passes its gate; the fallback ETAs remain visible in the table.
 
 | Source | Proposed bounded lane | `T1` ETA | `T2` ETA | Required evidence before raising the bound |
 | --- | --- | ---: | ---: | --- |
-| PyPI | 20,000 projects/day, serial at no more than one request/second over at least 5.6 hours | 15 days | 49 days | A one-day dry run must report cache hits, bytes, 429s, timeouts, and Retry-After; the one-request/second cap is a conservative project choice, not a published PyPI limit. |
+| PyPI | 50,000 projects/run, four runs/day, four workers behind one shared 10-request/second gate | about 1.5 days for the earlier 287,401-name T1 snapshot | 4.837 days for the 2026-12-15 live T2 population | The authentication-free probe below supersedes the earlier one-request/second planning assumption. |
 | npm | Replication; fallback 10,000 packuments/day | <1 day after a valid 1–2 hour initial sync; fallback 8 days | <1 day after sync; fallback 472 days | Replication must return full documents, resume from a sequence, and match sampled packuments. |
 | RubyGems | Weekly dump plus compact-index delta; fallback 10,000 gems/day | estimated 1 processing day; fallback 4 days | estimated 1 processing day with up to 7 days snapshot lag; fallback 20 days | Benchmark dump parse/publication and verify dates/dependencies; the fallback uses at most 20,000 requests/day. |
 | crates.io | Daily database dump; fallback 2,000 crates/day at one request/second | estimated 1 processing day; fallback 46 days | estimated 1 processing day; fallback 204 days | Measure the 2.48 GB transfer, parse, generated record volume, validation, and publication in a non-publishing run. |
 
 The dump-based one-day estimates initially excluded parsing and publication.
 The measurements below supplied that missing evidence. Production scheduling is
-enabled only for the two measured bulk sources; PyPI and npm retain their
-separate gates.
+enabled for the measured bulk sources and the separately measured authentication-free
+PyPI lane; npm retains its separate gate.
 
 ## Bulk acquisition start measurements
 
@@ -890,6 +891,47 @@ populations, validates the complete dictionary, pushes `dictionary`, and only
 then advances source checkpoints on `artifact-data`. The shared durable failure
 or cancellation alert remains active. This phase did not dispatch production.
 
+## PyPI authentication-free production lane
+
+The 2026-12-15 investigation replaced the authenticated BigQuery gate with an
+official HTTP-only route. PyPI's Simple JSON index enumerated 967,371 live names
+in one 10,537,474-byte transfer (47,503,220 decoded bytes) in 1.088 seconds. The
+production collector then uses one `/pypi/<project>/json` request per name. That
+response already carries upload times for birth/last release, `info.version` for
+the selected version, and its current `requires_dist`; missing fields remain
+unknown under the existing package schema.
+
+The fixed-seed 40-package comparison used no outlier exclusion and at most 120
+requests. PyPI JSON needed 40 requests, transferred 278,038 bytes, and supplied
+birth/last for 36 packages, a selected version for 38, and direct-dependency
+metadata for 24. Two Simple-index names returned project-JSON 404s. The serial
+rate was 2.790 packages/second, a 4.013-day continuous projection. deps.dev used
+76 requests, transferred 20,145 bytes, supplied the same four fields for
+35/35/36/34 packages, and produced six HTTP failures at 1.409 packages/second,
+a 7.948-day continuous projection. deps.dev also has no full-catalog HTTP method;
+its bulk dataset requires a Google Cloud account and enabled BigQuery API, and
+its generated data is CC BY 4.0. It is not a production source.
+
+The production-shaped PyPI run used four workers behind one shared 100 ms host
+floor. It attempted the same 40 packages in 4.224 seconds (9.47 packages/second):
+38 succeeded, 36 carried both dates, 184 dependency edges were written, all 38
+records passed the package schema, and no request returned 429 or timed out. The
+two 404s remain checkpointed failures rather than fabricated records. A scheduled
+run therefore budgets 50,000 packages (about 1.467 hours at the observed rate)
+four times per day. The 200,000-package daily budget attempts the 967,371-name
+population in 4.837 days; upstream failures remain pending, so this is not a
+promise that every name produces a record on its first attempt.
+
+`.github/workflows/package-universe.yml` restores and publishes
+`data/production/package-universe-state/pypi.json`, refreshes the Simple catalog,
+prunes names no longer in that live population, rejects an empty or unexplained
+smaller `data/packages/pypi/` population, validates the whole dictionary, publishes
+the dictionary first, and only then publishes the checkpoint/report to
+`artifact-data`. Failed or cancelled runs use the existing durable package-universe
+alert. The raw bounded measurements and license decision are in
+`reports/package-universe-pypi-alt-probe.json`. No production workflow was
+dispatched during this implementation.
+
 ## Remaining ecosystems
 
 Each later phase must first document its ecosystem-specific meaning of birth,
@@ -916,11 +958,11 @@ policy; then run a bounded pilot.
   and direct-dependency contract are defined.
 
 Phase 2 supplied the bounded single-writer publication path. The bulk rollout now
-uses that path for the measured crates.io and RubyGems populations. PyPI remains
-gated on an authenticated BigQuery dry-run, scan-size/cost evidence, PEP 440
-selection, live Simple API intersection, and CC BY 4.0 notices. npm remains gated
-on a placement decision and a viable current-host acquisition path; its probe
-estimate is not production authorization. The workflow contains neither source.
+uses that path for the measured crates.io and RubyGems populations, and the PyPI
+lane above uses the same publication ordering with an authentication-free paced
+queue. npm remains gated on a placement decision and a viable current-host
+acquisition path; its probe estimate is not production authorization. The workflow
+contains no npm package-universe source.
 Its per-ecosystem reports are the publication counts, and dictionary validation
 gates every record publication. Distributed workers and work-ledger ownership
 remain out of scope while this workflow is the sole owner; any later parallel
