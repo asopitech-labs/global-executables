@@ -42,6 +42,14 @@ def test_refresh_restores_and_publishes_only_the_dictionary_branch():
     validated = publish_body.index("--root /tmp/dictionary-publish")
     pushed = publish_body.index("push origin HEAD:dictionary")
     assert copied < validated < pushed
+    retry_body = publish_body.split("for attempt in 1 2 3; do", 1)[1]
+    fetched = retry_body.index("fetch origin dictionary")
+    rebased = retry_body.index("rebase origin/dictionary")
+    revalidated = retry_body.index("python tools/validate_dictionary.py")
+    retried_push = retry_body.index("push origin HEAD:dictionary")
+    assert fetched < rebased < revalidated < retried_push
+    assert "rebase --abort" in retry_body
+    assert "Unable to publish generated dictionary after three attempts" in retry_body
     assert "data/aggregates.json" in publish_body
     assert "steps.publish_dictionary.outputs.changed == 'true'" in publish_body
 
@@ -80,6 +88,13 @@ def test_refresh_appends_change_feed_after_dictionary_publish_without_failing_re
     assert 'git -C /tmp/dictionary-publish add -- "$feed_relative"' in feed_body
     assert "git -C /tmp/dictionary-publish add -- reports/change-feed" not in feed_body
     assert "push origin HEAD:dictionary" in feed_body
+    retry_body = feed_body.split("for attempt in 1 2 3; do", 1)[1]
+    fetched = retry_body.index("fetch origin dictionary")
+    rebased = retry_body.index("rebase origin/dictionary")
+    retried_push = retry_body.index("push origin HEAD:dictionary")
+    assert fetched < rebased < retried_push
+    assert "rebase --abort" in retry_body
+    assert "Unable to publish dictionary change feed after three attempts" in retry_body
 
 
 def test_ci_validation_restores_the_dictionary_without_replacing_pr_code():
