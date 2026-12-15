@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "apache-superset-spark",
+  "first_version": {
+    "version": "3.1.3",
+    "published_at": "2025-12-08T10:13:26.688535Z",
+    "source_url": "https://pypi.org/pypi/apache-superset-spark/json"
+  },
+  "last_version": {
+    "version": "3.1.3",
+    "published_at": "2025-12-08T10:13:26.688535Z",
+    "source_url": "https://pypi.org/pypi/apache-superset-spark/json"
+  },
+  "dependency_version": "3.1.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "backoff",
+      "requirement": ">=1.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "celery",
+      "requirement": "<6.0.0,>=5.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click",
+      "requirement": ">=8.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click-option-group",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clickhouse-connect",
+      "requirement": "<1.0,>=0.5.14; extra == \"clickhouse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cockroachdb",
+      "requirement": "<0.4,>=0.3.5; extra == \"cockroachdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "colorama",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crate",
+      "requirement": "<0.27,>=0.26.0; extra == \"crate\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cron-descriptor",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "croniter",
+      "requirement": ">=0.3.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": "<43.0.0,>=42.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cx-Oracle",
+      "requirement": "<8.1,>8.0.0; extra == \"oracle\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "databend-sqlalchemy",
+      "requirement": "<1.0,>=0.3.2; extra == \"databend\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "databricks-sql-connector",
+      "requirement": "<3,>=2.0.2; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deprecation",
+      "requirement": "<2.2.0,>=2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "duckdb-engine",
+      "requirement": "<0.10,>=0.9.5; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "elasticsearch-dbapi",
+      "requirement": "<0.3.0,>=0.2.9; extra == \"elasticsearch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "firebolt-sqlalchemy",
+      "requirement": ">=0.0.1; extra == \"firebolt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": "<3.0.0,>=2.2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-appbuilder",
+      "requirement": "<5.0.0,>=4.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-caching",
+      "requirement": "<3,>=2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-compress",
+      "requirement": "<2.0,>=1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-cors",
+      "requirement": ">=2.0.0; extra == \"cors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-login",
+      "requirement": "<1.0,>=0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-migrate",
+      "requirement": "<4.0,>=3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-session",
+      "requirement": "<1.0,>=0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-talisman",
+      "requirement": "<2.0,>=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-wtf",
+      "requirement": "<2.0,>=1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "func_timeout",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "geojson",
+      "requirement": "; extra == \"ocient\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "geopy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gevent",
+      "requirement": ">=23.9.1; extra == \"gevent\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.10.0; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gunicorn",
+      "requirement": "<22.0,>=21.2.0; sys_platform != \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hashids",
+      "requirement": "<2,>=1.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hdbcli",
+      "requirement": "==2.4.162; extra == \"hana\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "holidays",
+      "requirement": "<0.26,>=0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "humanize",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ibm-db-sa",
+      "requirement": "<=0.4.0,>0.3.8; extra == \"db2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "importlib_metadata",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "impyla",
+      "requirement": "<0.17,>0.16.2; extra == \"impala\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "isodate",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kylinpy",
+      "requirement": "<2.9,>=2.8.1; extra == \"kylin\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Mako",
+      "requirement": ">=1.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "markdown",
+      "requirement": ">=3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msgpack",
+      "requirement": "<1.1,>=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mysqlclient",
+      "requirement": "<3,>=2.1.0; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nh3",
+      "requirement": "<0.3,>=0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "==1.23.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nzalchemy",
+      "requirement": ">=11.0.2; extra == \"netezza\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "<2.1,>=2.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas-gbq",
+      "requirement": ">=0.19.1; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paramiko",
+      "requirement": ">=3.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parsedatetime",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pgsanity",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Pillow",
+      "requirement": "<11,>=10.0.1; extra == \"thumbnails\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pinotdb",
+      "requirement": "<0.4,>=0.3.3; extra == \"pinot\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "playwright",
+      "requirement": "<2,>=1.37.0; extra == \"playwright\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polyline",
+      "requirement": "<3.0,>=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "preset-sqlalchemy-aurora-data-api",
+      "requirement": "<0.3,>=0.2.8; extra == \"aurora-data-api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prophet",
+      "requirement": "<2,>=1.1.5; extra == \"prophet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": "==2.9.6; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<15,>=14.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyathena",
+      "requirement": "<3,>=2; extra == \"athena\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydoris",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"doris\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydruid",
+      "requirement": "<0.7,>=0.6.5; extra == \"druid\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydynamodb",
+      "requirement": ">=0.4.2; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyHiveFixSpark",
+      "requirement": "==0.7.0; extra == \"hive\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyHiveFixSpark",
+      "requirement": "==0.7.0; extra == \"presto\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyHiveFixSpark",
+      "requirement": "==0.7.0; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyHiveFixSpark",
+      "requirement": "==0.7.0; python_version < \"3.11\" and extra == \"hive\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyHiveFixSpark",
+      "requirement": "==0.7.0; python_version < \"3.11\" and extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyJWT",
+      "requirement": "<3.0,>=2.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pymssql",
+      "requirement": "<3,>=2.2.8; extra == \"mssql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyocient",
+      "requirement": "<2,>=1.0.15; extra == \"ocient\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyparsing",
+      "requirement": "<4,>=3.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-dateutil",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-geohash",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7.0.0,>=6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": "<5.0,>=4.5.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rockset-sqlalchemy",
+      "requirement": "<1,>=0.0.1; extra == \"rockset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "selenium",
+      "requirement": "<4.10.0,>=3.141.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shapely",
+      "requirement": "; extra == \"ocient\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "shillelagh",
+      "requirement": "<2,>=1.2.10; extra == \"gsheets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "shillelagh",
+      "requirement": "<2,>=1.2.10; extra == \"shillelagh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "shillelagh",
+      "requirement": "<2.0,>=1.2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shortid",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "simplejson",
+      "requirement": ">=3.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "slack_sdk",
+      "requirement": "<4,>=3.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snowflake-sqlalchemy",
+      "requirement": "<2,>=1.2.4; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<2,>=1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlalchemy-bigquery",
+      "requirement": ">=1.6.1; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-databricks",
+      "requirement": ">=0.2.0; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-dremio",
+      "requirement": "<1.3,>=1.1.5; extra == \"dremio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-drill",
+      "requirement": "<2,>=1.1.4; extra == \"drill\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-exasol",
+      "requirement": "<3.0,>=2.4.0; extra == \"exasol\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-firebird",
+      "requirement": "<0.8,>=0.7.0; extra == \"firebird\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-kusto",
+      "requirement": "<3,>=2.0.0; extra == \"kusto\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-ocient",
+      "requirement": ">=1.0.0; extra == \"ocient\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-redshift",
+      "requirement": "<0.9,>=0.8.1; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-solr",
+      "requirement": ">=0.2.0; extra == \"solr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-utils",
+      "requirement": "<0.39,>=0.38.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlalchemy-vertica-python",
+      "requirement": "<0.6,>=0.5.9; extra == \"vertica\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy_hana",
+      "requirement": "==0.4.0; extra == \"hana\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "<24,>=23.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlparse",
+      "requirement": "<0.5,>=0.4.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sshtunnel",
+      "requirement": "<0.5,>=0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "starrocks",
+      "requirement": ">=1.0.0; extra == \"starrocks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tableschema",
+      "requirement": "; extra == \"hive\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tableschema",
+      "requirement": "; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tabulate",
+      "requirement": "<0.9,>=0.8.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "teradatasql",
+      "requirement": ">=16.20.0.23; extra == \"teradata\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "<1,>=0.14.1; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "<1.0.0,>=0.14.1; extra == \"hive\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trino",
+      "requirement": ">=0.328.0; extra == \"trino\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": "<5,>=4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "waitress",
+      "requirement": "; sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "werkzeug",
+      "requirement": "<3,>=2.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wtforms",
+      "requirement": "<4,>=2.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wtforms-json",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xlrd",
+      "requirement": "<1.3,>=1.2.0; extra == \"excel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xlsxwriter",
+      "requirement": "<3.1,>=3.0.7",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/apache-superset-spark/json",
+      "collected_at": "2026-12-15T02:44:28.006227Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "actuator-train",
+  "first_version": {
+    "version": "0.2.5",
+    "published_at": "2026-12-09T03:39:08.600293Z",
+    "source_url": "https://pypi.org/pypi/actuator-train/json"
+  },
+  "last_version": {
+    "version": "0.3.3",
+    "published_at": "2026-12-14T23:57:34.801293Z",
+    "source_url": "https://pypi.org/pypi/actuator-train/json"
+  },
+  "dependency_version": "0.3.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": "<2,>=1.15; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "<2,>=1.15; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "<2,>=1.15; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "<2,>=1.15; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "actuator-studio",
+      "requirement": "==0.3.3; extra == \"app\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "atif-scan",
+      "requirement": ">=0.8.15; extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "atif-scan",
+      "requirement": ">=0.8.15; extra == \"safeagents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bitsandbytes",
+      "requirement": "<1,>=0.50; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bitsandbytes",
+      "requirement": "<1,>=0.50; (platform_system == \"Linux\" or platform_system == \"Windows\") and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<6,>=4.7; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<6,>=4.7; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<6,>=4.7; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<6,>=4.7; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasketch",
+      "requirement": "<3,>=2.0; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasketch",
+      "requirement": "<3,>=2.0; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasketch",
+      "requirement": "<3,>=2.0; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasketch",
+      "requirement": "<3,>=2.0; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flash-linear-attention",
+      "requirement": "<1,>=0.4.1; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flash-linear-attention",
+      "requirement": "<1,>=0.4.1; platform_system == \"Linux\" and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gepa",
+      "requirement": ">=0.1.4; extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gepa",
+      "requirement": ">=0.1.4; extra == \"optimize\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "harbor",
+      "requirement": "<0.26,>=0.25; (platform_system == \"Linux\" and python_version >= \"3.12\") and extra == \"harbor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "harbor",
+      "requirement": "<0.26,>=0.25; (platform_system == \"Linux\" and python_version >= \"3.12\") and extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27; extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27; extra == \"openenv\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27; extra == \"rl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27; extra == \"safeagents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": ">=1.20; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kernels",
+      "requirement": "<1,>=0.16; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kernels",
+      "requirement": "<1,>=0.16; platform_system == \"Linux\" and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "liger-kernel",
+      "requirement": "<1,>=0.8.2; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "liger-kernel",
+      "requirement": "<1,>=0.8.2; platform_system == \"Linux\" and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llmcompressor",
+      "requirement": "<0.16,>=0.15; extra == \"vllm-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lm-eval",
+      "requirement": "<0.5,>=0.4.12; extra == \"eval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markitdown",
+      "requirement": "<0.2,>=0.1.9; extra == \"documents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "math-verify",
+      "requirement": ">=0.5.2; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "math-verify",
+      "requirement": ">=0.5.2; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "math-verify",
+      "requirement": ">=0.5.2; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "math-verify",
+      "requirement": ">=0.5.2; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mergekit",
+      "requirement": "<0.2,>=0.1.5; extra == \"merge\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": "<2,>=1.6; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-lm",
+      "requirement": "<0.33,>=0.32.2; (platform_system == \"Darwin\" and platform_machine == \"arm64\") and extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-lm-lora",
+      "requirement": "<5.11,>=5.10; (platform_system == \"Darwin\" and platform_machine == \"arm64\") and extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openenv",
+      "requirement": ">=0.16; python_version >= \"3.12\" and extra == \"harbor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openenv",
+      "requirement": ">=0.16; python_version >= \"3.12\" and extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": "<6,>=5.0; extra == \"search\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": ">=0.22.0; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": ">=0.22.0; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": ">=0.22.0; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": ">=0.22.0; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pint",
+      "requirement": "<1,>=0.24; extra == \"science\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3,>=2.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7,>=6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rdkit",
+      "requirement": ">=2024.9; extra == \"science\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.4; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "<2,>=1.14; extra == \"science\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "<0.3.0,>=0.1.98; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "<0.3.0,>=0.1.98; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "<0.3.0,>=0.1.98; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "<0.3.0,>=0.1.98; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "skillopt",
+      "requirement": ">=0.2.0; extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "skillopt",
+      "requirement": ">=0.2.0; extra == \"optimize\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": ">=0.40; extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": ">=0.40; extra == \"safeagents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sympy",
+      "requirement": "<2,>=1.13; extra == \"science\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorboard",
+      "requirement": "<3,>=2.21; extra == \"track\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.16,>=2.13; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.16,>=2.13; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.16,>=2.13; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.16,>=2.13; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchao",
+      "requirement": "<1,>=0.18; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchao",
+      "requirement": "<1,>=0.18; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trackio",
+      "requirement": "<0.45,>=0.44; extra == \"track\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.27,>=5.15; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.27,>=5.15; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.27,>=5.15; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=5.15; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trl",
+      "requirement": "<1.20,>=1.19; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trl",
+      "requirement": "<1.20,>=1.19; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trl",
+      "requirement": "<1.20,>=1.19; extra == \"trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trl",
+      "requirement": ">=1.14; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "unsloth",
+      "requirement": ">=2026.11; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"unsloth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.30; extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.30; extra == \"safeagents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "verifiers",
+      "requirement": "<0.6,>=0.5.0; extra == \"rl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vllm",
+      "requirement": "<0.35,>=0.23; platform_system == \"Linux\" and extra == \"rl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vllm",
+      "requirement": "<0.35,>=0.23; platform_system == \"Linux\" and extra == \"vllm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=15; extra == \"openenv\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=15; extra == \"rl\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/actuator-train/json",
+      "collected_at": "2026-12-15T02:44:28.006227Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

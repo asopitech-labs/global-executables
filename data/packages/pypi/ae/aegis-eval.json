@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "aegis-eval",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-02-24T08:57:23.115526Z",
+    "source_url": "https://pypi.org/pypi/aegis-eval/json"
+  },
+  "last_version": {
+    "version": "0.1.3",
+    "published_at": "2026-04-21T18:09:54.196161Z",
+    "source_url": "https://pypi.org/pypi/aegis-eval/json"
+  },
+  "dependency_version": "0.1.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "alembic",
+      "requirement": "<2.0,>=1.13; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alembic",
+      "requirement": "<2.0,>=1.13; extra == \"db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alembic",
+      "requirement": "<2.0,>=1.13; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cachetools",
+      "requirement": "<8.0,>=7.0.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cachetools",
+      "requirement": "<8.0,>=7.0.5; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cachetools",
+      "requirement": "<8.0,>=7.0.5; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cachetools",
+      "requirement": "<8.0,>=7.0.5; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cachetools",
+      "requirement": "<8.0,>=7.0.5; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<5.0,>=2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<5.0,>=2.0; extra == \"data\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<5.0,>=2.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<5.0,>=2.0; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "<5.0,>=2.0; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docker",
+      "requirement": "<8.0,>=7.0; extra == \"sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docling",
+      "requirement": "<3.0,>=2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docling",
+      "requirement": "<3.0,>=2.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docling",
+      "requirement": "<3.0,>=2.0; extra == \"ingestion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0,>=0.115; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0,>=0.115; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0,>=0.115; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0,>=0.115; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0,>=0.115; extra == \"operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0,>=0.115; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1.0,>=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2.0,>=0.20; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2.0,>=0.20; extra == \"data\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2.0,>=0.20; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2.0,>=0.20; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2.0,>=0.20; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<2.0,>=1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<2.0,>=1.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<2.0,>=1.0; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<2.0,>=1.0; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<2.0,>=1.0; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<2.0,>=1.0; extra == \"scoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": "<10.0,>=9.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": "<2.0,>=0.27; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "<2.0,>=1.13; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neo4j",
+      "requirement": "<7.0,>=5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neo4j",
+      "requirement": "<7.0,>=5.0; extra == \"db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neo4j",
+      "requirement": "<7.0,>=5.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3.0,>=1.26; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3.0,>=1.26; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3.0,>=1.26; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3.0,>=1.26; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3.0,>=1.26; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3.0,>=1.26; extra == \"scoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<2.0,>=1.20; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": "<2.0,>=1.20; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<2.0,>=1.20; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-httpx",
+      "requirement": "<1.0,>=0.44; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2.0,>=1.20; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": "<1.0,>=0.11; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": "<1.0,>=0.11; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": "<1.0,>=0.11; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": "<1.0,>=0.11; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": "<1.0,>=0.11; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pgvector",
+      "requirement": "<1.0,>=0.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pgvector",
+      "requirement": "<1.0,>=0.3; extra == \"db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pgvector",
+      "requirement": "<1.0,>=0.3; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "playwright",
+      "requirement": "<2.0,>=1.40; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "playwright",
+      "requirement": "<2.0,>=1.40; extra == \"browser\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "playwright",
+      "requirement": "<2.0,>=1.40; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": "<5.0,>=4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4.0,>=3.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4.0,>=3.1; extra == \"db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4.0,>=3.1; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3.0,>=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": "<3.0,>=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": "<10.0,>=9.0.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "<2.0,>=0.24; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "<8.0,>=5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2.0,>=1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-multipart",
+      "requirement": "<1.0,>=0.0.26; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": "<1.0,>=0.0.26; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": "<1.0,>=0.0.26; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": "<1.0,>=0.0.26; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": "<1.0,>=0.0.26; extra == \"operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": "<1.0,>=0.0.26; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7.0,>=6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": "<6.0,>=5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "<6.0,>=5.0; extra == \"db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "<6.0,>=5.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": "<15.0,>=13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruff",
+      "requirement": "<1.0,>=0.8; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.5; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.5; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.5; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.5; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.5; extra == \"scoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6.0,>=5.4.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6.0,>=5.4.1; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6.0,>=5.4.1; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6.0,>=5.4.1; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6.0,>=5.4.1; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6.0,>=5.4.1; extra == \"scoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3.0,>=2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3.0,>=2.0; extra == \"db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3.0,>=2.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tenacity",
+      "requirement": "<10.0,>=8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0,>=2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0,>=2.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0,>=2.0; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0,>=2.0; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0,>=2.0; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<6.0,>=5.5.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<6.0,>=5.5.4; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<6.0,>=5.5.4; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<6.0,>=5.5.4; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<6.0,>=5.5.4; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": "<7.0,>=5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typer",
+      "requirement": "<1.0,>=0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0,>=0.30; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0,>=0.30; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0,>=0.30; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0,>=0.30; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0,>=0.30; extra == \"operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0,>=0.30; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "verl",
+      "requirement": "<1.0,>=0.7; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "verl",
+      "requirement": "<1.0,>=0.7; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "verl",
+      "requirement": "<1.0,>=0.7; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "verl",
+      "requirement": "<1.0,>=0.7; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "verl",
+      "requirement": "<1.0,>=0.7; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<14.0,>=12.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<14.0,>=12.0; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<14.0,>=12.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<14.0,>=12.0; extra == \"launch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<14.0,>=12.0; extra == \"operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<14.0,>=12.0; extra == \"research\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/aegis-eval/json",
+      "collected_at": "2026-12-15T02:44:28.006227Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

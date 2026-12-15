@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "analysis-video",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-08-14T11:35:11.098267Z",
+    "source_url": "https://pypi.org/pypi/analysis-video/json"
+  },
+  "last_version": {
+    "version": "0.1.1",
+    "published_at": "2026-08-14T21:25:47.751911Z",
+    "source_url": "https://pypi.org/pypi/analysis-video/json"
+  },
+  "dependency_version": "0.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "av",
+      "requirement": ">=13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": ">=1.0; (sys_platform == \"linux\" or (sys_platform == \"darwin\" and platform_machine != \"arm64\" and python_full_version < \"3.14\") or (sys_platform == \"win32\" and platform_machine != \"ARM64\")) and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": ">=1.0; (sys_platform == \"linux\" or (sys_platform == \"darwin\" and platform_machine != \"arm64\" and python_full_version < \"3.14\") or (sys_platform == \"win32\" and platform_machine != \"ARM64\")) and extra == \"stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": ">=1.0; extra == \"stt-fwhisper\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.9; extra == \"viz\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-whisper",
+      "requirement": ">=0.4; (sys_platform == \"darwin\" and platform_machine == \"arm64\" and (python_full_version < \"3.14\" or platform_release >= \"23\")) and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-whisper",
+      "requirement": ">=0.4; (sys_platform == \"darwin\" and platform_machine == \"arm64\" and (python_full_version < \"3.14\" or platform_release >= \"23\")) and extra == \"stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.63; (sys_platform == \"darwin\" and platform_machine == \"arm64\" and (python_full_version < \"3.14\" or platform_release >= \"23\")) and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.63; (sys_platform == \"darwin\" and platform_machine == \"arm64\" and (python_full_version < \"3.14\" or platform_release >= \"23\")) and extra == \"stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "requirement": "; sys_platform != \"darwin\" and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "requirement": ">=9; sys_platform != \"darwin\" and extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scenedetect",
+      "requirement": "<0.7,>=0.6.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-image",
+      "requirement": ">=0.24",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/analysis-video/json",
+      "collected_at": "2026-12-15T02:44:28.006227Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "amundsen-databuilder-neo4j4",
+  "first_version": {
+    "version": "6.0.2",
+    "published_at": "2021-09-13T13:49:19.448339Z",
+    "source_url": "https://pypi.org/pypi/amundsen-databuilder-neo4j4/json"
+  },
+  "last_version": {
+    "version": "6.7.4",
+    "published_at": "2022-04-13T08:20:41.025055Z",
+    "source_url": "https://pypi.org/pypi/amundsen-databuilder-neo4j4/json"
+  },
+  "dependency_version": "6.7.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "amundsen-common",
+      "requirement": "(>=0.16.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "amundsen-common",
+      "requirement": "(>=0.16.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "amundsen-gremlin",
+      "requirement": "(>=0.0.9) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "amundsen-gremlin",
+      "requirement": "(>=0.0.9) ; extra == 'neptune'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "amundsen-rds",
+      "requirement": "(==0.0.6) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "amundsen-rds",
+      "requirement": "(==0.0.6)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "apache-atlas",
+      "requirement": "(>=0.0.11) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "apache-atlas",
+      "requirement": "(>=0.0.11) ; extra == 'atlas'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "atomicwrites",
+      "requirement": "(>=1.1.5) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "atomicwrites",
+      "requirement": "(>=1.1.5)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boto3",
+      "requirement": "(==1.17.23) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "(==1.17.23) ; extra == 'glue'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "(==1.17.23) ; extra == 'neptune'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cassandra-driver",
+      "requirement": "(==3.20.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cassandra-driver",
+      "requirement": "(==3.20.1) ; extra == 'cassandra'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "confluent-kafka",
+      "requirement": "(==1.0.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "confluent-kafka",
+      "requirement": "(==1.0.0) ; extra == 'kafka'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cx-Oracle",
+      "requirement": "(==8.2.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cx-Oracle",
+      "requirement": "(==8.2.1) ; extra == 'oracle'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "elasticsearch",
+      "requirement": "(<8.0,>=6.2.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "elasticsearch",
+      "requirement": "(<8.0,>=6.2.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "feast",
+      "requirement": "(==0.17.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "feast",
+      "requirement": "(==0.17.0) ; extra == 'feast'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8",
+      "requirement": "(>=3.9.2) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8",
+      "requirement": "(>=3.9.2) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8-tidy-imports",
+      "requirement": "(>=4.3.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8-tidy-imports",
+      "requirement": "(>=4.3.0) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Flask",
+      "requirement": "(==1.0.2) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Flask",
+      "requirement": "(==1.0.2) ; extra == 'neptune'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "freezegun",
+      "requirement": "(>=1.1.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "freezegun",
+      "requirement": "(>=1.1.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-api-python-client",
+      "requirement": "(<2.0.0dev,>=1.6.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-api-python-client",
+      "requirement": "(<2.0.0dev,>=1.6.0) ; extra == 'bigquery'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "(>=2.6.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "(>=2.6.0) ; extra == 'bigquery'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-httplib2",
+      "requirement": "(>=0.0.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-httplib2",
+      "requirement": "(>=0.0.1) ; extra == 'bigquery'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gremlinpython",
+      "requirement": "(==3.4.3) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gremlinpython",
+      "requirement": "(==3.4.3) ; extra == 'neptune'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httplib2",
+      "requirement": "(>=0.18.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httplib2",
+      "requirement": "(>=0.18.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ibm-db",
+      "requirement": "(>=3.0.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibm-db",
+      "requirement": "(>=3.0.1) ; extra == 'db2'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibm-db-sa-py3",
+      "requirement": "(>=0.3.1-1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibm-db-sa-py3",
+      "requirement": "(>=0.3.1-1) ; extra == 'db2'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "isort",
+      "requirement": "(~=5.8.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "isort",
+      "requirement": "(~=5.8.0) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Jinja2",
+      "requirement": "(<4,>=2.10.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Jinja2",
+      "requirement": "(<4,>=2.10.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonpath-rw",
+      "requirement": "(==1.4.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonpath-rw",
+      "requirement": "(==1.4.0) ; extra == 'jsonpath'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mock",
+      "requirement": "(>=4.0.3) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mock",
+      "requirement": "(>=4.0.3) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "more-itertools",
+      "requirement": "(>=4.2.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "more-itertools",
+      "requirement": "(>=4.2.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mypy",
+      "requirement": "(<0.900,>=0.812) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "(<0.900,>=0.812) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mysqlclient",
+      "requirement": "(<3,>=1.3.6) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mysqlclient",
+      "requirement": "(<3,>=1.3.6) ; extra == 'rds'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neo4j",
+      "requirement": "(>=4.3.3) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neo4j",
+      "requirement": "(>=4.3.3)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "neotime",
+      "requirement": "(>=1.7.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neotime",
+      "requirement": "(>=1.7.1)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "overrides",
+      "requirement": "(==2.5) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "overrides",
+      "requirement": "(==2.5) ; extra == 'neptune'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "(<1.2.0,>=0.21.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "(<1.2.0,>=0.21.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pluggy",
+      "requirement": "(>=0.6.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pluggy",
+      "requirement": "(>=0.6.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "py",
+      "requirement": "(>=1.10.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "py",
+      "requirement": "(>=1.10.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "PyAthena",
+      "requirement": "(<2.0.0,>=1.0.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyAthena",
+      "requirement": "(<2.0.0,>=1.0.0) ; extra == 'athena'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyatlasclient",
+      "requirement": "(>=1.1.2) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyatlasclient",
+      "requirement": "(>=1.1.2) ; extra == 'atlas'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydruid",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydruid",
+      "requirement": "; extra == 'druid'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyhocon",
+      "requirement": "(>=0.3.42) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyhocon",
+      "requirement": "(>=0.3.42)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyodbc",
+      "requirement": "(==4.0.30) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyodbc",
+      "requirement": "(==4.0.30) ; extra == 'dremio'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyparsing",
+      "requirement": "(>=2.2.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyparsing",
+      "requirement": "(>=2.2.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyspark",
+      "requirement": "(==3.0.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "(==3.0.1) ; extra == 'delta'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "(==3.0.1) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "(>=6.2.4) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "(>=6.2.4) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "(>=2.12.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "(>=2.12.0) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-env",
+      "requirement": "(>=0.6.2) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-env",
+      "requirement": "(>=0.6.2) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "(>=3.6.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "(>=3.6.1) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytz",
+      "requirement": "(>=2018.4) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytz",
+      "requirement": "(>=2018.4)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "(<3.0,>=2.25.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "(<3.0,>=2.25.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests-aws4auth",
+      "requirement": "(==1.1.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests-aws4auth",
+      "requirement": "(==1.1.0) ; extra == 'neptune'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "responses",
+      "requirement": "(>=0.10.6) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "responses",
+      "requirement": "(>=0.10.6)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "retrying",
+      "requirement": "(>=1.3.3) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "retrying",
+      "requirement": "(>=1.3.3)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "simple-salesforce",
+      "requirement": "(>=1.11.2) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "simple-salesforce",
+      "requirement": "(>=1.11.2) ; extra == 'salesforce'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": "; extra == 'snowflake'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-sqlalchemy",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-sqlalchemy",
+      "requirement": "; extra == 'snowflake'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "(<1.4,>=1.3.6) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "(<1.4,>=1.3.6) ; extra == 'rds'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "(<1.4,>=1.3.6)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "statsd",
+      "requirement": "(>=3.2.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "statsd",
+      "requirement": "(>=3.2.1)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "teradatasqlalchemy",
+      "requirement": "(==17.0.0.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "teradatasqlalchemy",
+      "requirement": "(==17.0.0.0) ; extra == 'teradata'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typed-ast",
+      "requirement": "(>=1.4.3) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typed-ast",
+      "requirement": "(>=1.4.3) ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": "(==3.7.4) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": "(==3.7.4) ; extra == 'neptune'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "unicodecsv",
+      "requirement": "(<1.0,>=0.14.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "unicodecsv",
+      "requirement": "(<1.0,>=0.14.1)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unidecode",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "unidecode",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wheel",
+      "requirement": "(>=0.31.1) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wheel",
+      "requirement": "(>=0.31.1)",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/amundsen-databuilder-neo4j4/json",
+      "collected_at": "2026-12-15T02:44:28.006227Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

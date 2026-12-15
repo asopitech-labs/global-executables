@@ -1,0 +1,645 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "aiperf",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2024-11-14T23:58:47.511798Z",
+    "source_url": "https://pypi.org/pypi/aiperf/json"
+  },
+  "last_version": {
+    "version": "0.14.0.dev20261214",
+    "published_at": "2026-12-14T10:15:42.339735Z",
+    "source_url": "https://pypi.org/pypi/aiperf/json"
+  },
+  "dependency_version": "0.15.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aiofiles",
+      "requirement": "~=24.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aiohttp",
+      "requirement": "<4,>=3.14.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": ">=0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "black",
+      "requirement": ">=25.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.34.0; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.34.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.34.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botorch",
+      "requirement": ">=0.10; extra == \"botorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botorch",
+      "requirement": ">=0.10; extra == \"optuna\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crick",
+      "requirement": "~=0.0.8; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crick",
+      "requirement": "~=0.0.8; extra == \"tdigest\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crick",
+      "requirement": "~=0.0.8; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cyclopts",
+      "requirement": "<5,>=4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dash",
+      "requirement": "~=3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dash-bootstrap-components",
+      "requirement": "~=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=3.0; platform_system != \"Windows\" or platform_machine != \"ARM64\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "deepeval",
+      "requirement": "<5.0.0,>=2.9.0; extra == \"accuracy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1,>=0.115",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ffmpeg-python",
+      "requirement": "~=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=4.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gpytorch",
+      "requirement": ">=1.11; extra == \"botorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gpytorch",
+      "requirement": ">=1.11; extra == \"optuna\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2.0,>=0.34.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hypothesis",
+      "requirement": "<6.156,>=6.0.0; (platform_system == \"Windows\" and platform_machine == \"ARM64\") and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hypothesis",
+      "requirement": "<6.156,>=6.0.0; (platform_system == \"Windows\" and platform_machine == \"ARM64\") and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hypothesis",
+      "requirement": ">=6.0.0; (platform_system != \"Windows\" or platform_machine != \"ARM64\") and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hypothesis",
+      "requirement": ">=6.0.0; (platform_system != \"Windows\" or platform_machine != \"ARM64\") and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jinja2",
+      "requirement": "~=3.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jmespath",
+      "requirement": "~=1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=4.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=4.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kaleido",
+      "requirement": "~=1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kopf",
+      "requirement": ">=1.42.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kubernetes-asyncio",
+      "requirement": "<33.0,>=32.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "latex2sympy2-extended",
+      "requirement": ">=1.0.6; extra == \"accuracy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lighteval",
+      "requirement": ">=0.13.0; extra == \"accuracy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "looptime",
+      "requirement": ">=0.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "looptime",
+      "requirement": ">=0.5; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mlflow",
+      "requirement": "<4.0.0,>=3.17.2; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlflow",
+      "requirement": "<4.0.0,>=3.17.2; extra == \"mlflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "msgspec",
+      "requirement": "<1.0.0,>=0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=1.26.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvidia-ml-py",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<2.0.0,>=1.24.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<2.0.0,>=1.24.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2.0.0,>=1.24.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2.0.0,>=1.24.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": ">=3.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "optuna-integration",
+      "requirement": ">=3.6; extra == \"botorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna-integration",
+      "requirement": ">=3.6; extra == \"optuna\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orjson",
+      "requirement": "~=3.11.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "~=2.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
+      "requirement": "~=13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plotly",
+      "requirement": "~=6.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=4.2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": "~=0.23.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": ">=4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": "~=7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=18.0.0; platform_system != \"Windows\" or platform_machine != \"ARM64\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3.0.0,>=2.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": "<3.0.0,>=2.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=1.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=1.4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-rerunfailures",
+      "requirement": ">=15.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-rerunfailures",
+      "requirement": ">=15.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.8.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyzmq",
+      "requirement": "~=26.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": "~=14.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruamel-yaml",
+      "requirement": "~=0.18.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruff",
+      "requirement": "<0.15.0,>=0.14.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "seaborn",
+      "requirement": "~=0.13.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "setproctitle",
+      "requirement": "~=1.3.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "soundfile",
+      "requirement": "~=0.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "soupsieve",
+      "requirement": ">=4.0.0; extra == \"accuracy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette-compress",
+      "requirement": ">=1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sympy",
+      "requirement": ">=1.14.0; extra == \"accuracy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "textual",
+      "requirement": "~=6.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tiktoken",
+      "requirement": "<1,>=0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.0; extra == \"botorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.0; extra == \"optuna\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": ">=4.67.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.56.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "trustme",
+      "requirement": ">=1.0.0; (platform_system != \"Windows\" or platform_machine != \"ARM64\") and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trustme",
+      "requirement": ">=1.0.0; (platform_system != \"Windows\" or platform_machine != \"ARM64\") and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1,>=0.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvloop",
+      "requirement": ">=0.22.1; platform_system != \"Windows\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wandb",
+      "requirement": "<1.0.0,>=0.19.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": "<1.0.0,>=0.19.0; extra == \"wandb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zstandard",
+      "requirement": ">=0.25.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/aiperf/json",
+      "collected_at": "2026-12-15T02:44:28.006227Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}
