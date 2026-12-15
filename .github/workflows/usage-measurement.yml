@@ -1,0 +1,147 @@
+name: Record usage measurement
+
+on:
+  schedule:
+    - cron: "37 5 * * *"
+    - cron: "7 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      lane:
+        description: "Measurement lane"
+        required: true
+        default: both
+        type: choice
+        options: [daily, weekly, both]
+      measurement_date:
+        description: "UTC date override (YYYY-MM-DD); daily defaults to yesterday"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: usage-measurement-publish
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+      TRAFFIC_GITHUB_TOKEN: ${{ secrets.TRAFFIC_GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Select lanes and dates
+        id: plan
+        env:
+          REQUESTED_LANE: ${{ inputs.lane }}
+          REQUESTED_DATE: ${{ inputs.measurement_date }}
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          lane="$REQUESTED_LANE"
+          if [ -z "$lane" ]; then
+            case "$SCHEDULE" in
+              "37 5 * * *") lane=daily ;;
+              "7 6 * * 1") lane=weekly ;;
+              *) echo "::error::Unknown schedule: $SCHEDULE"; exit 1 ;;
+            esac
+          fi
+          daily_date="${REQUESTED_DATE:-$(date -u -d yesterday +%F)}"
+          weekly_date="${REQUESTED_DATE:-$(date -u +%F)}"
+          case "$lane" in
+            daily) run_daily=true; run_weekly=false ;;
+            weekly) run_daily=false; run_weekly=true ;;
+            both) run_daily=true; run_weekly=true ;;
+            *) echo "::error::Unknown lane: $lane"; exit 1 ;;
+          esac
+          {
+            echo "daily_date=$daily_date"
+            echo "weekly_date=$weekly_date"
+            echo "run_daily=$run_daily"
+            echo "run_weekly=$run_weekly"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Create separated destinations
+        run: |
+          mkdir -p "$RUNNER_TEMP/usage-public/daily" \
+            "$RUNNER_TEMP/usage-public/weekly" \
+            "$RUNNER_TEMP/usage-debug/daily" \
+            "$RUNNER_TEMP/usage-debug/weekly"
+
+      - name: Collect daily website aggregates
+        if: steps.plan.outputs.run_daily == 'true'
+        env:
+          MEASUREMENT_DATE: ${{ steps.plan.outputs.daily_date }}
+        run: |
+          python tools/usage_measurement.py daily \
+            --date "$MEASUREMENT_DATE" \
+            --output "$RUNNER_TEMP/usage-public/daily/$MEASUREMENT_DATE.json" \
+            --debug-dir "$RUNNER_TEMP/usage-debug/daily"
+          cp "$RUNNER_TEMP/usage-public/daily/$MEASUREMENT_DATE.json" \
+            "$RUNNER_TEMP/usage-public/latest-daily.json"
+
+      - name: Collect weekly distribution and repository aggregates
+        if: steps.plan.outputs.run_weekly == 'true'
+        env:
+          MEASUREMENT_DATE: ${{ steps.plan.outputs.weekly_date }}
+        run: |
+          python tools/usage_measurement.py weekly \
+            --output "$RUNNER_TEMP/usage-public/weekly/$MEASUREMENT_DATE.json" \
+            --debug-dir "$RUNNER_TEMP/usage-debug/weekly"
+          cp "$RUNNER_TEMP/usage-public/weekly/$MEASUREMENT_DATE.json" \
+            "$RUNNER_TEMP/usage-public/latest-weekly.json"
+
+      - name: Enforce artifact and report caps
+        run: |
+          public_kib=$(du -sk "$RUNNER_TEMP/usage-public" | cut -f1)
+          debug_kib=$(du -sk "$RUNNER_TEMP/usage-debug" | cut -f1)
+          test "$public_kib" -le 1024
+          test "$debug_kib" -le 1024
+          if find "$RUNNER_TEMP/usage-public" "$RUNNER_TEMP/usage-debug" \
+            -type f -size +512k -print -quit | grep -q .; then
+            echo "::error::A usage measurement file exceeded 512 KiB."
+            exit 1
+          fi
+
+      - name: Upload debug-only aggregate responses
+        uses: actions/upload-artifact@v4
+        with:
+          name: usage-measurement-debug-${{ github.run_id }}
+          path: ${{ runner.temp }}/usage-debug
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Publish aggregate-only reports
+        run: |
+          git fetch --depth=1 origin usage-data || true
+          publish_dir="$RUNNER_TEMP/usage-publish"
+          if git show-ref --verify --quiet refs/remotes/origin/usage-data; then
+            git worktree add "$publish_dir" origin/usage-data
+          else
+            git worktree add -b usage-data "$publish_dir" HEAD
+          fi
+          mkdir -p "$publish_dir/reports/usage"
+          cp -R "$RUNNER_TEMP/usage-public/." "$publish_dir/reports/usage/"
+          git -C "$publish_dir" config user.name github-actions[bot]
+          git -C "$publish_dir" config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git -C "$publish_dir" add reports/usage
+          if ! git -C "$publish_dir" diff --cached --quiet; then
+            git -C "$publish_dir" commit -m "Record usage measurement"
+            git -C "$publish_dir" push origin HEAD:usage-data
+          fi
+
+      - name: Delete local debug responses
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/usage-debug" "$RUNNER_TEMP/usage-public"

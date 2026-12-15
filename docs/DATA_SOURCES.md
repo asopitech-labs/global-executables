@@ -87,7 +87,9 @@ or a point could not be confirmed.
 | Windows container images | mcr.microsoft.com | File names on the default PATH inside Server Core and Nano Server layers | Image provisioning: Microsoft Software Supplemental License; output: factual names only | Provisioning conditions are separate from inventory | No | OK (inventory and factual state publication) |
 | macOS base system | none (GitHub-hosted macOS runner) | File names in system directories of the runner | OS provisioning: Apple software license; output: factual names only | Runner provisioning is separate from inventory | No | OK (inventory and factual state publication) |
 | Shell built-ins | none (shells in debian, alpine, fedora images); pubs.opengroup.org and learn.microsoft.com cited | Built-in names from `compgen -b` and equivalents; embedded lists for `sh` and `cmd` | Names only; shells under their own licenses | Docker Hub terms for the images | No | OK |
-| GitHub | github.com, codeload.github.com, api.github.com, raw.githubusercontent.com | Repository archives above; compare API for ConanCenter; hosting of this project | Per repository | GitHub Terms of Service and Acceptable Use Policies | No | OK |
+| Vercel Web Analytics | api.vercel.com | Daily aggregate counts of name checks by result and referrer hostname; no queried name values | Vercel service data; aggregate report facts only | Vercel Web Analytics API and Vercel terms | No | OK; existing analytics only, no raw-event drain |
+| PyPI Stats | pypistats.org | Weekly rolling aggregate downloads for `global-executables`, excluding known mirrors | Derived from the PSF public PyPI download dataset; API response license not separately stated | PyPI Stats API etiquette and IP rate limit | No | **Unverified** (API response license not separately stated; one cached request per week) |
+| GitHub | github.com, codeload.github.com, api.github.com, raw.githubusercontent.com | Repository archives above; compare API for ConanCenter; hosting and rolling aggregate traffic for this project | Per repository; aggregate traffic report facts only | GitHub Terms of Service and Acceptable Use Policies | No | OK |
 
 ## Per-source notes
 
@@ -504,6 +506,28 @@ or a point could not be confirmed.
   no excessive automated bulk activity; API use follows the API terms and
   rate limits.
 - Status: OK.
+
+### Usage measurement aggregates
+
+- `tools/usage_measurement.py` reads the existing project's aggregate Web
+  Analytics API at `api.vercel.com` once per day. It requests only the
+  `name_check` result classes and referrer hostnames. The browser event and API
+  query omit queried executable-name values. Vercel's Web Analytics API guide
+  is https://vercel.com/docs/analytics/web-analytics-api. No raw-event drain is
+  enabled.
+- The same tool reads
+  `https://pypistats.org/api/packages/global-executables/recent` once per week
+  and retains only `last_week`. PyPI Stats documents that these aggregates come
+  from the Python Software Foundation's public download dataset, exclude known
+  mirrors, update daily, and should be cached. See https://pypistats.org/api/
+  and https://pypistats.org/about.
+- `api.github.com` supplies rolling repository views, clones, and popular
+  referrers once per week. GitHub documents a 14-day window for these traffic
+  endpoints and requires repository access. The report labels that window and
+  does not combine it with the seven-day PyPI value.
+- Status: Vercel and GitHub are OK under their documented aggregate APIs. The
+  separate license of the PyPI Stats API response is unverified; the project
+  publishes only a factual aggregate count and makes one cached request weekly.
 
 ## Hosts used for build and publishing only
 
