@@ -1,0 +1,927 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "asr_eval",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-01-07T12:32:07.918398Z",
+    "source_url": "https://pypi.org/pypi/asr_eval/json"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-02-20T11:32:01.657488Z",
+    "source_url": "https://pypi.org/pypi/asr_eval/json"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ansi2html",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "appdirs",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "biopython",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "coverage",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cuda-python",
+      "requirement": ">=12.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cuda-python",
+      "requirement": ">=12.3; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dash",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dash",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dash-bootstrap-components",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dash-bootstrap-components",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dash-extensions",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dash-extensions",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "==3.*; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "==3.*; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "==3.*; extra == \"datasets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "diskcache",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "diskcache",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio-tools",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio-tools",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "; extra == \"kenlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-zen",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-zen",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "joblib",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "joblib",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kenlm",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kenlm",
+      "requirement": "; extra == \"kenlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "levenshtein",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "levenshtein",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": "; extra == \"datasets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightning",
+      "requirement": "<2.6; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightning",
+      "requirement": "<2.6; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightning",
+      "requirement": "<2.6; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightning",
+      "requirement": "<2.6; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mistral-common",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistral-common",
+      "requirement": "; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nemo-toolkit",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nemo-toolkit",
+      "requirement": "; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nltk",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.61; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.61; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.61; extra == \"datasets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "==2.2.*; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "==2.2.*; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openai",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plotly",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "plotly",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-audio",
+      "requirement": "==4.*; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-audio",
+      "requirement": "==4.*; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-audio",
+      "requirement": "==4.*; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-audio",
+      "requirement": "==4.*; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-core",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-core",
+      "requirement": "; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-core",
+      "requirement": "; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-core",
+      "requirement": "; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycountry",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycountry",
+      "requirement": "; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-extra-types",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-extra-types",
+      "requirement": "; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydub",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydub",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pygtrie",
+      "requirement": "<3.0,>=2.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pygtrie",
+      "requirement": "<3.0,>=2.1; extra == \"kenlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymorphy3",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymorphy3",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymorphy3",
+      "requirement": "; extra == \"ru-norm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymystem3",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymystem3",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyright",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rapidfuzz",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidfuzz",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "; extra == \"datasets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "salute-speech",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "salute-speech",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "==9.0.*; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-autodoc-typehints",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-design",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-simplepdf",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "srt",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "srt",
+      "requirement": "; extra == \"dash\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "srt",
+      "requirement": "; extra == \"datasets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "termcolor",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"ru-norm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.*; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.*; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.*; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.*; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "==2.8.*; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "==2.8.*; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "==2.8.*; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "==2.8.*; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchcodec",
+      "requirement": "==0.7; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchcodec",
+      "requirement": "==0.7; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchcodec",
+      "requirement": "==0.7; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchcodec",
+      "requirement": "==0.7; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.*; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.*; extra == \"models-stable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.*; extra == \"nemo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.*; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">4.32.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">4.32.0; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers-stream-generator",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers-stream-generator",
+      "requirement": "; extra == \"qwen2audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "umap-learn",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "umap-learn",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vllm",
+      "requirement": "==0.10.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vllm",
+      "requirement": "==0.10.2; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wcmatch",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wikipedia-api",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wikipedia-api",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wordfreq",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wordfreq",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xdoctest",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "yandex-speechkit",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "yandex-speechkit",
+      "requirement": "; extra == \"misc\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/asr_eval/json",
+      "collected_at": "2026-12-16T03:12:04.181186Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

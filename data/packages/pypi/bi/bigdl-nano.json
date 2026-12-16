@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "bigdl-nano",
+  "first_version": {
+    "version": "0.14.0b20211025",
+    "published_at": "2021-10-25T09:23:51.516553Z",
+    "source_url": "https://pypi.org/pypi/bigdl-nano/json"
+  },
+  "last_version": {
+    "version": "2.5.0b20240324",
+    "published_at": "2024-03-24T13:31:15.541777Z",
+    "source_url": "https://pypi.org/pypi/bigdl-nano/json"
+  },
+  "dependency_version": "2.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cloudpickle",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(==41.0.3) ; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "diffusers",
+      "requirement": "(==0.14.0) ; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==1.10.100) ; (platform_system == \"Linux\") and extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==1.11.0) ; (platform_system == \"Linux\") and extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==1.12.300) ; (platform_system == \"Linux\") and extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==1.13.100) ; (platform_system == \"Linux\") and extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==1.13.100) ; (platform_system == \"Linux\") and extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==1.13.100) ; (platform_system == \"Linux\") and extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==1.13.120+xpu) ; (platform_system == \"Linux\") and extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==2.0.100) ; (platform_system == \"Linux\") and extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-extension-for-pytorch",
+      "requirement": "(==2.0.110+xpu) ; (platform_system == \"Linux\") and extra == 'pytorch_20_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "intel-openmp",
+      "requirement": "; platform_machine == \"x86_64\" or platform_machine == \"AMD64\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "neural-compressor",
+      "requirement": "(==2.0) ; (platform_system != \"Windows\") and extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnx",
+      "requirement": "(==1.12.0) ; extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "(==1.12.1) ; extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-extensions",
+      "requirement": "(==0.3.1) ; ((platform_machine == \"x86_64\" or platform_machine == \"AMD64\") and platform_system == \"Darwin\") and extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-extensions",
+      "requirement": "(==0.7.0) ; (platform_system != \"Darwin\") and extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxsim",
+      "requirement": "(==0.4.1) ; ((platform_machine == \"x86_64\" or platform_machine == \"AMD64\") and platform_system == \"Darwin\") and extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxsim",
+      "requirement": "(==0.4.8) ; (platform_system != \"Darwin\") and extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-transforms",
+      "requirement": "; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openvino-dev",
+      "requirement": "(==2022.3.0) ; extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": "(==3.19.5)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "py-cpuinfo",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "(==1.6.4) ; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyTurboJPEG",
+      "requirement": "; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scipy",
+      "requirement": "(<=1.10.1) ; extra == 'inference'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": "(<66)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sigfig",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "(==1.10.1) ; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==1.11.0) ; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==1.12.1) ; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==1.13.0a0+git6c9b55e) ; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==1.13.1) ; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==1.13.1) ; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==1.13.1) ; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==2.0.0) ; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(==2.0.1a0) ; extra == 'pytorch_20_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "(~=1.14.0.dev) ; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.11.0) ; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.11.2) ; extra == 'pytorch_110'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.12.0) ; extra == 'pytorch_111'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.13.1) ; extra == 'pytorch_112'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.14.1) ; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.14.1) ; extra == 'pytorch'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.14.1) ; extra == 'pytorch_113'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.14.1a0) ; extra == 'pytorch_113_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.15.1) ; extra == 'pytorch_20'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(==0.15.2a0) ; extra == 'pytorch_20_xpu'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "(~=0.15.0.dev) ; extra == 'pytorch_nightly'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "(==4.34.0) ; extra == 'diffusion_113'",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/bigdl-nano/json",
+      "collected_at": "2026-12-16T03:12:04.181186Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

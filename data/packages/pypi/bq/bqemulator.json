@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "bqemulator",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2026-05-22T20:15:46.128778Z",
+    "source_url": "https://pypi.org/pypi/bqemulator/json"
+  },
+  "last_version": {
+    "version": "1.4.0",
+    "published_at": "2026-06-28T19:35:06.496807Z",
+    "source_url": "https://pypi.org/pypi/bqemulator/json"
+  },
+  "dependency_version": "1.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "alembic",
+      "requirement": ">=1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bandit",
+      "requirement": ">=1.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "click",
+      "requirement": ">=8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=46.0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "diff-cover",
+      "requirement": ">=9.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": ">=1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": "!=0.136.3,>=0.110",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastavro",
+      "requirement": ">=1.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastavro",
+      "requirement": ">=1.9; extra == \"avro\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastavro",
+      "requirement": ">=1.9; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastavro",
+      "requirement": ">=1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.0; extra == \"import\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.0; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.24; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.24; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "googleapis-common-protos",
+      "requirement": ">=1.62",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grpcio",
+      "requirement": ">=1.60",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grpcio-health-checking",
+      "requirement": "<1.81,>=1.60",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grpcio-tools",
+      "requirement": "<1.81,>=1.60",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hypothesis",
+      "requirement": ">=6.98; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hypothesis",
+      "requirement": ">=6.98; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "interrogate",
+      "requirement": ">=1.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mako",
+      "requirement": ">=1.3.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mike",
+      "requirement": ">=2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mike",
+      "requirement": ">=2.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mini-racer",
+      "requirement": ">=0.12; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mini-racer",
+      "requirement": ">=0.12; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mini-racer",
+      "requirement": ">=0.12; extra == \"udf-js\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": ">=1.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": ">=1.5; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": ">=9.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": ">=9.5; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": ">=0.24; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": ">=0.24; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mutmut",
+      "requirement": ">=2.4; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.9; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26; extra == \"udf-js\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": ">=1.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-fastapi",
+      "requirement": ">=0.45b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-grpc",
+      "requirement": ">=0.45b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "orjson",
+      "requirement": ">=3.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pip-audit",
+      "requirement": ">=2.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=3.6; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": ">=4.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyasn1",
+      "requirement": ">=0.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": ">=2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pygments",
+      "requirement": ">=2.20.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pygments",
+      "requirement": ">=2.20.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pymdown-extensions",
+      "requirement": ">=10.21.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymdown-extensions",
+      "requirement": ">=10.21.3; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyorc",
+      "requirement": ">=0.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyorc",
+      "requirement": ">=0.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyorc",
+      "requirement": ">=0.10; extra == \"orc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=9.0.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=9.0.3; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.23; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.23; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-benchmark",
+      "requirement": ">=4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-benchmark",
+      "requirement": ">=4.0; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=5.0; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.3; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.5; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": ">=1.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-snappy",
+      "requirement": ">=0.7; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-snappy",
+      "requirement": ">=0.7; extra == \"compression\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-snappy",
+      "requirement": ">=0.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytz",
+      "requirement": ">=2024.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "radon",
+      "requirement": ">=6.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "<30.12,>=30.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "starlette",
+      "requirement": ">=1.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "structlog",
+      "requirement": ">=24.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "testcontainers",
+      "requirement": ">=4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "testcontainers",
+      "requirement": ">=4.0; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "urllib3",
+      "requirement": ">=2.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vulture",
+      "requirement": ">=2.11; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xenon",
+      "requirement": ">=0.9; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zstandard",
+      "requirement": ">=0.22; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zstandard",
+      "requirement": ">=0.22; extra == \"compression\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zstandard",
+      "requirement": ">=0.22; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/bqemulator/json",
+      "collected_at": "2026-12-16T03:12:04.181186Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

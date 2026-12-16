@@ -1,0 +1,669 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "bog-agents-cli",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2026-03-24T05:00:16.714939Z",
+    "source_url": "https://pypi.org/pypi/bog-agents-cli/json"
+  },
+  "last_version": {
+    "version": "0.9.14",
+    "published_at": "2026-09-06T07:53:12.042348Z",
+    "source_url": "https://pypi.org/pypi/bog-agents-cli/json"
+  },
+  "dependency_version": "0.9.14",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aiosqlite",
+      "requirement": "<1.0.0,>=0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bog-agents",
+      "requirement": "<1.0.0,>=0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "croniter",
+      "requirement": "<4.0.0,>=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=48.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "daytona",
+      "requirement": "<1.0.0,>=0.113.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "daytona",
+      "requirement": "<1.0.0,>=0.113.0; extra == \"daytona-sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "daytona",
+      "requirement": "<1.0.0,>=0.113.0; extra == \"sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1.0.0,>=0.28.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "keyring",
+      "requirement": "<27.0.0,>=25.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain",
+      "requirement": "<2.0.0,>=1.2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"anthropic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-aws",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-aws",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-aws",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"bedrock\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-baseten",
+      "requirement": "<1.0.0,>=0.1.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-baseten",
+      "requirement": "<1.0.0,>=0.1.9; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-baseten",
+      "requirement": "<1.0.0,>=0.1.9; extra == \"baseten\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cohere",
+      "requirement": "<1.0.0,>=0.5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cohere",
+      "requirement": "<1.0.0,>=0.5.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cohere",
+      "requirement": "<1.0.0,>=0.5.0; extra == \"cohere\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-deepseek",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-deepseek",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-deepseek",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"deepseek\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-fireworks",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-fireworks",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-fireworks",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"fireworks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-genai",
+      "requirement": "<5.0.0,>=4.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-genai",
+      "requirement": "<5.0.0,>=4.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-genai",
+      "requirement": "<5.0.0,>=4.0.0; extra == \"google-genai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": "<4.0.0,>=3.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": "<4.0.0,>=3.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": "<4.0.0,>=3.0.0; extra == \"vertexai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-groq",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-groq",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-groq",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"groq\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-huggingface",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-huggingface",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-huggingface",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"huggingface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-ibm",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-ibm",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-ibm",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"ibm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-litellm",
+      "requirement": "<2.0.0,>=0.6.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-litellm",
+      "requirement": "<2.0.0,>=0.6.1; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-litellm",
+      "requirement": "<2.0.0,>=0.6.1; extra == \"litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mcp-adapters",
+      "requirement": "<1.0.0,>=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-mistralai",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mistralai",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mistralai",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"mistralai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-nvidia-ai-endpoints",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-nvidia-ai-endpoints",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-nvidia-ai-endpoints",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"nvidia\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-ollama",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-ollama",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-ollama",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"ollama\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": "<2.0.0,>=1.1.8; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": "<2.0.0,>=1.1.8; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": "<2.0.0,>=1.1.8; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": "<2.0.0,>=1.1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-openrouter",
+      "requirement": "<2.0.0,>=0.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openrouter",
+      "requirement": "<2.0.0,>=0.1.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openrouter",
+      "requirement": "<2.0.0,>=0.1.0; extra == \"openrouter\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-perplexity",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-perplexity",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-perplexity",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"perplexity\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-xai",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-xai",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-xai",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"xai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langgraph",
+      "requirement": "<2.0.0,>=1.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langgraph-checkpoint-sqlite",
+      "requirement": "<4.0.0,>=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langgraph-cli",
+      "requirement": "<1.0.0,>=0.4.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langgraph-sdk",
+      "requirement": "<1.0.0,>=0.3.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langsmith",
+      "requirement": ">=0.7.7; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langsmith",
+      "requirement": ">=0.7.7; extra == \"langsmith-sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langsmith",
+      "requirement": ">=0.7.7; extra == \"sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langsmith",
+      "requirement": "<1.0.0,>=0.8.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "markdownify",
+      "requirement": "<2.0.0,>=0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2.0.0,>=1.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "modal",
+      "requirement": "<2.0.0,>=0.65.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "modal",
+      "requirement": "<2.0.0,>=0.65.0; extra == \"modal-sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "modal",
+      "requirement": "<2.0.0,>=0.65.0; extra == \"sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": "<13.0.0,>=12.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prompt-toolkit",
+      "requirement": "<4.0.0,>=3.0.52",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyasn1",
+      "requirement": ">=0.6.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pygments",
+      "requirement": ">=2.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyperclip",
+      "requirement": "<2.0.0,>=1.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyte",
+      "requirement": ">=0.8.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyte",
+      "requirement": ">=0.8.0; extra == \"pty\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2.0.0,>=1.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pywinpty",
+      "requirement": ">=2.0.0; sys_platform == \"win32\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pywinpty",
+      "requirement": ">=2.0.0; sys_platform == \"win32\" and extra == \"pty\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7.0.0,>=6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "<3.0.0,>=2.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": "<15.0.0,>=14.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "runloop-api-client",
+      "requirement": ">=0.69.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "runloop-api-client",
+      "requirement": ">=0.69.0; extra == \"runloop-sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "runloop-api-client",
+      "requirement": ">=0.69.0; extra == \"sandbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tavily-python",
+      "requirement": "<1.0.0,>=0.7.21; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tavily-python",
+      "requirement": "<1.0.0,>=0.7.21; extra == \"web-search\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "textual",
+      "requirement": "<9.0.0,>=8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "textual-autocomplete",
+      "requirement": "<5.0.0,>=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tomli-w",
+      "requirement": "<2.0.0,>=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urllib3",
+      "requirement": ">=2.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid-utils",
+      "requirement": "<1.0.0,>=0.10.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/bog-agents-cli/json",
+      "collected_at": "2026-12-16T03:12:04.181186Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "atlan-application-sdk",
+  "first_version": {
+    "version": "0.1.1rc1",
+    "published_at": "2025-05-08T03:12:55.675071Z",
+    "source_url": "https://pypi.org/pypi/atlan-application-sdk/json"
+  },
+  "last_version": {
+    "version": "3.65.0",
+    "published_at": "2026-12-13T17:33:54.381497Z",
+    "source_url": "https://pypi.org/pypi/atlan-application-sdk/json"
+  },
+  "dependency_version": "3.65.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "atlan-application-sdk-api",
+      "requirement": "==3.65.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "authlib",
+      "requirement": "<2,>=1.9.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "azure-identity",
+      "requirement": ">=1.15.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": ">=1.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boto3",
+      "requirement": "<2.0.0,>=1.38.6; extra == \"iam-auth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<2.0.0,>=1.38.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "certifi",
+      "requirement": ">=2026.10.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dnspython",
+      "requirement": ">=2.9.2; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": "<1.6.0,>=1.1.3; extra == \"daft\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": "<1.6.0,>=1.1.3; extra == \"incremental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": "<1.6.0,>=1.1.3; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faker",
+      "requirement": "<41.0.0,>=40.44.0; extra == \"scale-data-generator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<0.166.0,>=0.165.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastmcp",
+      "requirement": "<5.0.0,>=4.2.3; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3.0.0,>=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1,>=0.29.0; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1,>=0.29.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx-retries",
+      "requirement": "<1,>=0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx2",
+      "requirement": "<3.0.0,>=2.18.0; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx2",
+      "requirement": "<3.0.0,>=2.18.0; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubernetes",
+      "requirement": "<38.0.0,>=36.0.3; extra == \"harness\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "loguru",
+      "requirement": "<0.9.0,>=0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "obstore",
+      "requirement": "<0.13.0,>=0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<1.46.0,>=1.45.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": "<2.0.0,>=1.45.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": "<0.67,>=0.66b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-fastapi",
+      "requirement": "<0.67,>=0.66b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2.0.0,>=1.45.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "orjson",
+      "requirement": "<4.0.0,>=3.11.6; extra == \"workflows\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orjson",
+      "requirement": "<4.0.0,>=3.11.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "<4.0.0,>=2.2.3; extra == \"daft\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<4.0.0,>=2.2.3; extra == \"incremental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<4.0.0,>=2.2.3; extra == \"pandas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<4.0.0,>=2.2.3; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandera",
+      "requirement": "<0.37.0,>=0.36.0; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": "<1.0,>=0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": "<8,>=6.33.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<27.0.0,>=23.0.1; extra == \"daft\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<27.0.0,>=23.0.1; extra == \"incremental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<27.0.0,>=23.0.1; extra == \"pandas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<27.0.0,>=23.0.1; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyatlan",
+      "requirement": "<12,>=11.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3.0.0,>=2.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": "<3,>=2.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": "<10.0.0,>=8.3.3; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "<2.0.0,>=1.4.0; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2.0.0,>=1.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7.0.0,>=6.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": "<9.0.0,>=5.2.0; extra == \"distributed-lock\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rocksdict",
+      "requirement": "<0.4.0,>=0.3.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rocksdict",
+      "requirement": "<0.4.0,>=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3.0.0,>=2.0.42; extra == \"daft\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3.0.0,>=2.0.42; extra == \"incremental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3.0.0,>=2.0.42; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3.0.0,>=2.0.42; extra == \"sqlalchemy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "temporalio",
+      "requirement": "<2.0.0,>=1.38.0; extra == \"workflows\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "temporalio",
+      "requirement": "<2.0.0,>=1.38.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": "<5,>=4.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0.0,>=0.30.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/atlan-application-sdk/json",
+      "collected_at": "2026-12-16T03:12:04.181186Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}
