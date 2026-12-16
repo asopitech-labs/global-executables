@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "chunkin",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-05-10T18:19:19.081129Z",
+    "source_url": "https://pypi.org/pypi/chunkin/json"
+  },
+  "last_version": {
+    "version": "0.1.4",
+    "published_at": "2026-05-11T14:24:21.771881Z",
+    "source_url": "https://pypi.org/pypi/chunkin/json"
+  },
+  "dependency_version": "0.1.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "black",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": "; extra == \"core\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain",
+      "requirement": ">=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-astradb",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-astradb",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-aws",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-aws",
+      "requirement": ">=0.3.0; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-azure-ai",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-azure-ai",
+      "requirement": ">=0.3.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-azure-cosmosdb",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-azure-cosmosdb",
+      "requirement": ">=0.3.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-chroma",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-chroma",
+      "requirement": ">=0.3.0; extra == \"local\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cockroachdb",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cockroachdb",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": ">=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-couchbase",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-couchbase",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-databricks",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-databricks",
+      "requirement": ">=0.3.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-deeplake",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-deeplake",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-elasticsearch",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-elasticsearch",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-experimental",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-experimental",
+      "requirement": ">=0.3.0; extra == \"semantic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-community",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-community",
+      "requirement": ">=0.3.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": ">=0.3.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-lambdadb",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-lambdadb",
+      "requirement": ">=0.3.0; extra == \"local\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-lancedb",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-lancedb",
+      "requirement": ">=0.3.0; extra == \"local\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-marqo",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-marqo",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-meilisearch",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-meilisearch",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-milvus",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-milvus",
+      "requirement": ">=0.3.0; extra == \"local\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mongodb",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mongodb",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-myscale",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-myscale",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-neo4j",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-neo4j",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": ">=0.3.0; extra == \"core\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-oracledb",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-oracledb",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-pinecone",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-pinecone",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-postgres",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-postgres",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-qdrant",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-qdrant",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-singlestore",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-singlestore",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-supabase",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-supabase",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-text-splitters",
+      "requirement": ">=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-turbopuffer",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-turbopuffer",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-typesense",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-typesense",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-vectara",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-vectara",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-weaviate",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-weaviate",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-zilliz",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-zilliz",
+      "requirement": ">=0.3.0; extra == \"other\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": ">=3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/chunkin/json",
+      "collected_at": "2026-12-16T17:40:52.559254Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}
