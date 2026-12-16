@@ -1,0 +1,392 @@
+diff --git a/.github/workflows/registry-refresh.yml b/.github/workflows/registry-refresh.yml
+index 3f91ac8c57100..7d07c5abf7f29 100644
+--- a/.github/workflows/registry-refresh.yml
++++ b/.github/workflows/registry-refresh.yml
+@@ -111,7 +111,9 @@ jobs:
+             exit 0
+           fi
+           handover_path="data/production/handover/${SOURCE}.cache.gz"
++          metadata_path="data/production/handover/${SOURCE}.json"
+           handover="/tmp/${SOURCE}.handover.cache.gz"
++          metadata="/tmp/${SOURCE}.handover.json"
+           if ! git rev-parse --verify --quiet refs/remotes/origin/artifact-data >/dev/null; then
+             echo "origin/artifact-data is unavailable; keeping the restored Actions cache."
+             exit 0
+@@ -121,9 +123,14 @@ jobs:
+             exit 0
+           fi
+           git show "origin/artifact-data:${handover_path}" > "${handover}"
++          metadata_args=()
++          if git cat-file -e "origin/artifact-data:${metadata_path}" 2>/dev/null; then
++            git show "origin/artifact-data:${metadata_path}" > "${metadata}"
++            metadata_args+=(--metadata "${metadata}")
++          fi
+           python3 tools/cache_handover.py merge \
+             --source "${SOURCE}" --base "data/production/cache/${SOURCE}.cache.gz" \
+-            --handover "${handover}"
++            --handover "${handover}" "${metadata_args[@]}"
+       # A local booster (tools/local_booster.sh) leases buckets of the catalogue and works
+       # through their rotation from the owner's machine. While its heartbeat is alive this
+       # run leaves them alone; a lease nobody renewed has expired and this run owns the
+diff --git a/docs/OPERATIONS.md b/docs/OPERATIONS.md
+index c540fd75638e0..c48cebeed44d9 100644
+--- a/docs/OPERATIONS.md
++++ b/docs/OPERATIONS.md
+@@ -1002,11 +1002,16 @@ The booster's schedule cache (`<dir>/data/production/cache`) stays on disk betwe
+ which makes its own cold starts rare. For enabled sources, publication also copies the
+ frozen `.snap/cache.gz` byte-for-byte to
+ `artifact-data:data/production/handover/<source>.cache.gz`. Only the booster writes that
+-path. It writes when the file is absent, its last commit is older than 24 hours, or a
+-graceful stop forces the final publication; a file over 40 MB or for another extraction
+-revision is skipped. Deterministic gzip means equal bytes produce no commit. This file is
+-still disposable cache, not history; the rows and failure records remain the history and
+-follow the delta rules above.
++path. The same staged commit contains
++`artifact-data:data/production/handover/<source>.json`, whose `published_at`, `entries`,
++`extraction_revision`, and cache `sha256` describe that exact copy. It writes both files
++when the cache is absent, the sidecar timestamp is older than 24 hours, or a graceful
++stop forces the final publication. A missing or unreadable sidecar makes an existing
++cache stale without requiring Git history; the shared publisher continues to fetch only
++the `artifact-data` tip with `--depth=1`. A file over 40 MB or for another extraction
++revision is skipped. Deterministic gzip means equal bytes rewrite neither file and
++produce no commit. These files are still disposable cache, not history; the rows and
++failure records remain the history and follow the delta rules above.
+ 
+ ### Running it
+ 
+diff --git a/tests/test_booster.py b/tests/test_booster.py
+index c402469560dd3..6449178cfa41a 100644
+--- a/tests/test_booster.py
++++ b/tests/test_booster.py
+@@ -1,6 +1,7 @@
+ """Local booster: ownership, leases, delta publication (docs/OPERATIONS.md "Local booster")."""
+ from __future__ import annotations
+ 
++import hashlib
+ import json
+ import os
+ import shutil
+@@ -278,6 +279,11 @@ def test_booster_publication_throttles_and_forces_the_byte_identical_cache_hando
+     clone, _, _ = origin.published(tmp_path)
+     target = clone / "data/production/handover/pypi.cache.gz"
+     assert target.read_bytes() == cache.read_bytes(), "the committed handover is the frozen cache byte-for-byte"
++    metadata = json.loads((clone / "data/production/handover/pypi.json").read_text())
++    assert metadata["entries"] == 1
++    assert metadata["extraction_revision"] == 1
++    assert metadata["sha256"] == hashlib.sha256(cache.read_bytes()).hexdigest()
++    assert isinstance(metadata["published_at"], int)
+ 
+     head = origin.head()
+     write_cache(cache, {"a": pack(11, 2, "1", "c")}, 8)
+diff --git a/tests/test_cache_handover.py b/tests/test_cache_handover.py
+index 459b8c569aa83..53644385d6ac7 100644
+--- a/tests/test_cache_handover.py
++++ b/tests/test_cache_handover.py
+@@ -1,6 +1,7 @@
+ """Schedule-cache handover between a local booster and Actions."""
+ from __future__ import annotations
+ 
++import hashlib
+ import json
+ import os
+ import subprocess
+@@ -117,43 +118,76 @@ def test_publish_decision_covers_throttle_force_size_revision_and_equal_bytes(tm
+     write_cache(snapshot, {"a": pack(10, 1, "1", "n")}, 5)
+     now = 2_000_000
+ 
+-    assert cache_handover.should_publish(snapshot, target, None, now, False) == (True, "missing")
++    metadata = tmp_path / "pypi.json"
++
++    assert cache_handover.should_publish(snapshot, target, now, False) == (True, "missing")
+     target.write_bytes(snapshot.read_bytes())
+-    assert cache_handover.should_publish(snapshot, target, now - 25 * 3600, now, False) == (False, "unchanged")
++    assert cache_handover.should_publish(snapshot, target, now, False) == (False, "unchanged")
+     write_cache(snapshot, {"a": pack(11, 1, "2", "c")}, 6)
+-    assert cache_handover.should_publish(snapshot, target, now - 23 * 3600, now, False) == (False, "fresh")
+-    assert cache_handover.should_publish(snapshot, target, now - 25 * 3600, now, False) == (True, "stale")
+-    assert cache_handover.should_publish(snapshot, target, now - 1, now, True) == (True, "forced")
++    assert cache_handover.should_publish(snapshot, target, now, False) == (True, "stale")
++    metadata.write_text(json.dumps({"published_at": now - 23 * 3600}))
++    assert cache_handover.should_publish(snapshot, target, now, False) == (False, "fresh")
++    metadata.write_text(json.dumps({"published_at": now - 25 * 3600}))
++    assert cache_handover.should_publish(snapshot, target, now, False) == (True, "stale")
++    metadata.write_text("not json")
++    assert cache_handover.should_publish(snapshot, target, now, False) == (True, "stale")
++    assert cache_handover.should_publish(snapshot, target, now, True) == (True, "forced")
+ 
+     write_cache(snapshot, {"wrong": pack(12, 1, "1", "n")}, 1,
+                 revision=refresh_policy.EXTRACTION_REVISION + 1)
+-    assert cache_handover.should_publish(snapshot, target, 0, now, True) == (False, "cold")
++    assert cache_handover.should_publish(snapshot, target, now, True) == (False, "cold")
+     with snapshot.open("wb") as stream:
+         stream.truncate(cache_handover.MAX_HANDOVER_BYTES + 1)
+-    assert cache_handover.should_publish(snapshot, target, 0, now, True) == (False, "too-large")
++    assert cache_handover.should_publish(snapshot, target, now, True) == (False, "too-large")
+ 
+ 
+-def test_stage_handover_copies_the_frozen_snapshot_byte_for_byte(tmp_path, capsys):
++def test_stage_handover_copies_the_snapshot_and_writes_sidecar_together(tmp_path, capsys):
+     snapshot = tmp_path / "snapshot.cache.gz"
+     target = tmp_path / "handover/pypi.cache.gz"
+     write_cache(snapshot, {"a": pack(10, 1, "1", "n")}, 5)
+ 
+-    assert cache_handover.stage(snapshot, target, "pypi", None, 100, False)
++    assert cache_handover.stage(snapshot, target, "pypi", 100, False)
+     assert target.read_bytes() == snapshot.read_bytes()
++    metadata = target.with_name("pypi.json")
++    assert json.loads(metadata.read_text()) == {
++        "entries": 1,
++        "extraction_revision": refresh_policy.EXTRACTION_REVISION,
++        "published_at": 100,
++        "sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
++    }
+     assert "published" in capsys.readouterr().out
+ 
++    before = metadata.read_bytes()
++    write_cache(snapshot, {"a": pack(11, 1, "2", "c")}, 6)
++    assert not cache_handover.stage(snapshot, target, "pypi", 101, False)
++    assert metadata.read_bytes() == before
++
++
++def test_merge_logs_sidecar_published_at_age_when_present(tmp_path, capsys):
++    base = tmp_path / "base.cache.gz"
++    handover = tmp_path / "pypi.cache.gz"
++    metadata = tmp_path / "pypi.json"
++    write_cache(handover, {"a": pack(12, 1, "1", "n")}, 73)
++    metadata.write_text(json.dumps({"published_at": 100}))
++
++    assert cache_handover.merge(base, handover, "pypi", metadata, now=3700)
++    assert json.loads(capsys.readouterr().out)["published_age_seconds"] == 3600
++
+ 
+ def test_tool_is_called_by_booster_publication_and_ci_only_reads_artifact_data():
+     parallel = (ROOT / "tools/crawl_parallel.sh").read_text()
+     supervisor = (ROOT / "tools/local_booster.sh").read_text()
+     workflow = (ROOT / ".github/workflows/registry-refresh.yml").read_text()
+     assert 'tools/cache_handover.py" stage' in parallel
+-    assert 'log -1 --format=%ct -- "${handover_path}"' in parallel
++    assert "--last-commit" not in parallel
++    assert 'git -C "${worktree}" log' not in parallel
+     assert "HANDOVER_FORCE" in parallel
+     assert "HANDOVER_FORCE=1 publish_now" in supervisor
+     assert supervisor.count('lease_failure_text "${lease_status}"') == 3
+     assert "git cat-file -e" in workflow
+     assert "git show \"origin/artifact-data:${handover_path}\"" in workflow
++    assert "git show \"origin/artifact-data:${metadata_path}\"" in workflow
++    assert '--metadata "${metadata}"' in workflow
+ 
+ 
+ def test_merge_cli_never_fails_when_the_handover_is_absent(tmp_path):
+diff --git a/tests/test_registry_publication.py b/tests/test_registry_publication.py
+index 2fa8373e8666d..b5c8ae31eebed 100644
+--- a/tests/test_registry_publication.py
++++ b/tests/test_registry_publication.py
+@@ -274,6 +274,11 @@ def test_shared_publisher_retries_from_a_fresh_remote_snapshot():
+     assert 'PUBLISH_MAX_ATTEMPTS=3' in WORKFLOW
+ 
+ 
++def test_shared_publisher_fetches_only_the_artifact_data_tip():
++    assert "git fetch --quiet --depth=1 origin artifact-data" in PARALLEL
++    assert "shallow-since" not in PARALLEL
++
++
+ def test_shared_publisher_isolates_sources_and_uses_disposable_worktrees():
+     assert 'for source in ${SOURCES}; do' in PARALLEL
+     assert 'SOURCES="${source}" OBSERVATION_SOURCES="" publish_snapshot' in PARALLEL
+diff --git a/tools/cache_handover.py b/tools/cache_handover.py
+index 3ab39c6897a5f..b0c99e7cd9636 100644
+--- a/tools/cache_handover.py
++++ b/tools/cache_handover.py
+@@ -8,7 +8,9 @@
+ from __future__ import annotations
+ 
+ import argparse
++import hashlib
+ import json
++import os
+ import shutil
+ import sys
+ import time
+@@ -18,7 +20,12 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT / "src"))
+ 
+-from global_executables.refresh_policy import read_cache, unpack_full, write_cache  # noqa: E402
++from global_executables.refresh_policy import (  # noqa: E402
++    EXTRACTION_REVISION,
++    read_cache,
++    unpack_full,
++    write_cache,
++)
+ 
+ 
+ HANDOVER_SOURCES = frozenset({"pypi"})
+@@ -31,10 +38,24 @@ def enabled(source: str) -> bool:
+     return source in HANDOVER_SOURCES
+ 
+ 
++def metadata_path(target: Path) -> Path:
++    """Return the sidecar path beside a handover cache target."""
++    suffix = ".cache.gz"
++    stem = target.name.removesuffix(suffix)
++    return target.with_name(f"{stem}.json")
++
++
++def _published_at(metadata: Path) -> int | None:
++    try:
++        value = json.loads(metadata.read_text()).get("published_at")
++    except (AttributeError, json.JSONDecodeError, OSError):
++        return None
++    return value if isinstance(value, int) and not isinstance(value, bool) and value >= 0 else None
++
++
+ def should_publish(
+     snapshot: Path,
+     target: Path,
+-    last_commit: int | None,
+     now: int,
+     force: bool,
+ ) -> tuple[bool, str]:
+@@ -57,9 +78,8 @@ def should_publish(
+         return True, "missing"
+     if force:
+         return True, "forced"
+-    # The publisher fetches 25 hours of history. An existing target with no commit in
+-    # that window is necessarily older than the 24-hour throttle.
+-    if last_commit is None or now - last_commit > HANDOVER_INTERVAL_SECONDS:
++    published_at = _published_at(metadata_path(target))
++    if published_at is None or now - published_at > HANDOVER_INTERVAL_SECONDS:
+         return True, "stale"
+     return False, "fresh"
+ 
+@@ -68,7 +88,6 @@ def stage(
+     snapshot: Path,
+     target: Path,
+     source: str,
+-    last_commit: int | None,
+     now: int,
+     force: bool,
+ ) -> bool:
+@@ -76,17 +95,45 @@ def stage(
+     if not enabled(source):
+         print(f"handover {source}: skipped (source-disabled)")
+         return False
+-    publish, reason = should_publish(snapshot, target, last_commit, now, force)
++    publish, reason = should_publish(snapshot, target, now, force)
+     if not publish:
+         print(f"handover {source}: skipped ({reason})")
+         return False
++    checks, _, found = read_cache(snapshot)
++    if not found:
++        print(f"handover {source}: skipped (cold)")
++        return False
+     target.parent.mkdir(parents=True, exist_ok=True)
+-    shutil.copyfile(snapshot, target)
++    metadata = metadata_path(target)
++    cache_temp = target.with_name(f".{target.name}.tmp")
++    metadata_temp = metadata.with_name(f".{metadata.name}.tmp")
++    try:
++        shutil.copyfile(snapshot, cache_temp)
++        document = {
++            "published_at": now,
++            "entries": len(checks),
++            "extraction_revision": EXTRACTION_REVISION,
++            "sha256": hashlib.sha256(cache_temp.read_bytes()).hexdigest(),
++        }
++        metadata_temp.write_text(
++            json.dumps(document, sort_keys=True, separators=(",", ":")) + "\n"
++        )
++        os.replace(cache_temp, target)
++        os.replace(metadata_temp, metadata)
++    finally:
++        cache_temp.unlink(missing_ok=True)
++        metadata_temp.unlink(missing_ok=True)
+     print(f"handover {source}: published ({reason})")
+     return True
+ 
+ 
+-def merge(base: Path, handover: Path, source: str) -> bool:
++def merge(
++    base: Path,
++    handover: Path,
++    source: str,
++    metadata: Path | None = None,
++    now: int | None = None,
++) -> bool:
+     """Merge ``handover`` into ``base`` by newest check day and rewrite ``base``."""
+     if not enabled(source):
+         print(f"handover {source}: source is not enabled; base left unchanged")
+@@ -115,14 +162,13 @@ def merge(base: Path, handover: Path, source: str) -> bool:
+         "kept_base": sum(not selected_from_handover.get(name, False) for name in written),
+         "total": len(written),
+     }
++    published_at = _published_at(metadata) if metadata is not None else None
++    if published_at is not None:
++        summary["published_age_seconds"] = max(0, (int(time.time()) if now is None else now) - published_at)
+     print(json.dumps(summary, sort_keys=True, separators=(",", ":")))
+     return True
+ 
+ 
+-def _integer(value: str) -> int | None:
+-    return int(value) if value else None
+-
+-
+ def main() -> int:
+     parser = argparse.ArgumentParser(description=__doc__)
+     subparsers = parser.add_subparsers(dest="command", required=True)
+@@ -131,12 +177,12 @@ def main() -> int:
+     merge_parser = subparsers.add_parser("merge")
+     merge_parser.add_argument("--base", required=True, type=Path)
+     merge_parser.add_argument("--handover", required=True, type=Path)
++    merge_parser.add_argument("--metadata", type=Path)
+     merge_parser.add_argument("--source", default="pypi")
+     stage_parser = subparsers.add_parser("stage")
+     stage_parser.add_argument("--snapshot", required=True, type=Path)
+     stage_parser.add_argument("--target", required=True, type=Path)
+     stage_parser.add_argument("--source", required=True)
+-    stage_parser.add_argument("--last-commit", default="", type=_integer)
+     stage_parser.add_argument("--now", type=int, default=None)
+     stage_parser.add_argument("--force", action="store_true")
+     args = parser.parse_args()
+@@ -145,9 +191,9 @@ def main() -> int:
+         return 0 if enabled(args.source) else 1
+     try:
+         if args.command == "merge":
+-            merge(args.base, args.handover, args.source)
++            merge(args.base, args.handover, args.source, args.metadata)
+         else:
+-            stage(args.snapshot, args.target, args.source, args.last_commit,
++            stage(args.snapshot, args.target, args.source,
+                   int(time.time()) if args.now is None else args.now, args.force)
+     except Exception as error:  # A disposable cache must never stop publication or CI.
+         first_line = str(error).splitlines()[0] if str(error) else type(error).__name__
+diff --git a/tools/crawl_parallel.sh b/tools/crawl_parallel.sh
+index b306c6f3a4aa6..04660504ca6cb 100644
+--- a/tools/crawl_parallel.sh
++++ b/tools/crawl_parallel.sh
+@@ -296,9 +296,7 @@ publish_snapshot() (
+   local push_status=0
+   trap 'git worktree remove "${worktree}" --force >/dev/null 2>&1 || true; rm -rf "${worktree}"' EXIT
+   cd "${ROOT_DIR}"
+-  # The handover throttle needs to see any change in the last 24 hours. Fetch one
+-  # extra hour so `git log -- <path>` can distinguish a fresh handover from an old one.
+-  git fetch --quiet --shallow-since='25 hours ago' origin artifact-data
++  git fetch --quiet --depth=1 origin artifact-data
+   git worktree prune
+   git worktree add --quiet "${worktree}" origin/artifact-data
+   mkdir -p "${worktree}/data/production/intermediate" "${worktree}/reports"
+@@ -331,12 +329,11 @@ publish_snapshot() (
+         if [ -f "${dir}/.snap/cache.gz" ] && \
+            python3 "${ROOT_DIR}/tools/cache_handover.py" enabled --source "${source}"; then
+           local handover_path="data/production/handover/${source}.cache.gz"
+-          local last_commit force_args=()
+-          last_commit="$(git -C "${worktree}" log -1 --format=%ct -- "${handover_path}")"
++          local force_args=()
+           [ "${HANDOVER_FORCE:-0}" = 1 ] && force_args+=(--force)
+           python3 "${ROOT_DIR}/tools/cache_handover.py" stage \
+             --source "${source}" --snapshot "${dir}/.snap/cache.gz" \
+-            --target "${worktree}/${handover_path}" --last-commit "${last_commit}" \
++            --target "${worktree}/${handover_path}" \
+             "${force_args[@]}"
+         fi
+         # A booster clears only the failures of packages it owns (its catalogue, its buckets);

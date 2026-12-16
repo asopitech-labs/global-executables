@@ -1,0 +1,16 @@
+# シェル起動時に読み込まれ、止まっているものを裏で復旧する（ボックス再起動後の自動復旧用）。
+# 重い処理はせず、pgrep で確認するだけ。
+# （旧ソース版 reason-network / iroh-relay の自動復旧は 2026-10-18 に撤去。公式は ~/.reason + reason connect 側で管理。）
+
+# tailscaled
+if ! pgrep -x tailscaled >/dev/null 2>&1 && [ -x /workspace/setup/tailscale.sh ]; then
+  ( flock -n 9 || exit 0
+    /workspace/setup/tailscale.sh >>/tmp/autostart-tailscale.log 2>&1
+  ) 9>/tmp/autostart-tailscale.lock >/dev/null 2>&1 &
+  disown 2>/dev/null || true
+fi
+
+# apt: SRV 無効化（再構築後も /etc へ戻す。forum の HTTP 500 対処）
+if [ -x /workspace/setup/apt-disable-srv.sh ]; then
+  /workspace/setup/apt-disable-srv.sh >>/tmp/autostart-apt-srv.log 2>&1 || true
+fi

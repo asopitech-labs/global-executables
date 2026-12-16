@@ -1,0 +1,1209 @@
+diff --git a/.github/workflows/registry-refresh.yml b/.github/workflows/registry-refresh.yml
+index 291469932b690d..c6df4790dbc596 100644
+--- a/.github/workflows/registry-refresh.yml
++++ b/.github/workflows/registry-refresh.yml
+@@ -28,6 +28,8 @@ jobs:
+   refresh:
+     runs-on: ubuntu-latest
+     timeout-minutes: 360
++    env:
++      REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}
+     strategy:
+       fail-fast: false
+       max-parallel: 5
+@@ -50,11 +52,23 @@ jobs:
+           BASE="/tmp/ci-refresh-${SOURCE}" SOURCES="${SOURCE}" OBSERVATION_SOURCES=' ' \
+             bash tools/crawl_parallel.sh seed
+           state="/tmp/ci-refresh-${SOURCE}/data/production/registry-state"
++          if [ "${SOURCE}" = pypi ]; then
++            python3 tools/pypi_catalog.py \
++              --catalog "/tmp/ci-refresh-${SOURCE}/data/production/pypi-projects.txt" \
++              --companion "/tmp/ci-refresh-${SOURCE}/data/production/pypi-projects.txt.gz" \
++              --state "${state}"
++          fi
+           # Go continues indexing after the crawl cursor reaches the catalog size.
+           if python3 tools/registry_state.py get --state "${state}" --source "${SOURCE}" --scalars | jq -e \
+             'select((.catalog_size | type) == "number") | select(.cursor >= .catalog_size) | select(.catalog_complete != false or env.SOURCE == "go")' \
+             >/dev/null; then
+             echo "eligible=true" >> "$GITHUB_OUTPUT"
++          elif [ "${SOURCE}" = pypi ]; then
++            # PyPI's append-only catalogue can grow after the completion cursor. With
++            # a live lease the bucket exclusion below leaves its tail to the booster;
++            # without one, Actions must walk the tail itself.
++            echo "eligible=true" >> "$GITHUB_OUTPUT"
++            echo "PyPI catalog work is always eligible; lease exclusions decide rotation ownership."
+           elif [ "${SOURCE}" = go ] && \
+                [ -z "$(python3 tools/booster.py exclusions --source go --ref origin/artifact-data || echo held)" ]; then
+             # The Go walk was left to a local container that stopped on 2026-10-22,
+diff --git a/cmd/go-registry-crawler/refresh_test.go b/cmd/go-registry-crawler/refresh_test.go
+index aaeeca6ba1f592..90fc15ae92fbef 100644
+--- a/cmd/go-registry-crawler/refresh_test.go
++++ b/cmd/go-registry-crawler/refresh_test.go
+@@ -71,6 +71,30 @@ func TestPlanPassWorksSkipsNotDueEntriesWithoutSpendingBudget(t *testing.T) {
+ 	}
+ }
+ 
++func TestCatalogWalkSkipsBucketsOwnedByABoosterWithoutSpendingBudget(t *testing.T) {
++	catalog := filepath.Join(t.TempDir(), "names.txt")
++	var names strings.Builder
++	for index := range 100 {
++		fmt.Fprintf(&names, "pkg-%03d\n", index)
++	}
++	if err := os.WriteFile(catalog, []byte(names.String()), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	before := gocrawl.Snapshot{ImportSnapshot: gocrawl.ImportSnapshot{CatalogSize: 100}}
++	works, err := planPassWorks(catalog, before, 10, true, passPolicy{Owns: func(string) bool { return false }})
++	if err != nil {
++		t.Fatal(err)
++	}
++	if len(works) != 100 {
++		t.Fatalf("walked=%d, want all 100 ownership skips", len(works))
++	}
++	for index, work := range works {
++		if !work.Skip || work.Refresh || work.CatalogIndex != uint64(index) {
++			t.Fatalf("work %d must be a contiguous catalog skip: %+v", index, work)
++		}
++	}
++}
++
+ func TestPlanPassWorksKeepsTheRotationBackstopWhenAFeedFloodsTheBudget(t *testing.T) {
+ 	catalog := filepath.Join(t.TempDir(), "names.txt")
+ 	var names strings.Builder
+@@ -619,6 +643,98 @@ func TestRotationOwnershipSplitsTheCatalogueBetweenBoosterAndActions(t *testing.
+ 	}
+ }
+ 
++func TestRunningProcessWalksAnAtomicallyAppendedCatalogOnTheNextPass(t *testing.T) {
++	fake, server := newFakePyPI(t, 100)
++	names := slices.Sorted(maps.Keys(fake.versions))
++	selected := make([]string, 0, 3)
++	buckets := map[int]bool{}
++	for _, name := range names {
++		bucket := gocrawl.OwnerBucket(name)
++		if buckets[bucket] {
++			continue
++		}
++		buckets[bucket] = true
++		selected = append(selected, name)
++		if len(selected) == cap(selected) {
++			break
++		}
++	}
++	if len(selected) != 3 {
++		t.Fatalf("need three distinct owner buckets, got %v", selected)
++	}
++	initial, appendedOwned, appendedUnowned := selected[0], selected[1], selected[2]
++	directory := t.TempDir()
++	config := crawlConfig{
++		Source: "pypi", StatePath: filepath.Join(directory, "registry-state"),
++		ObservationsPath: filepath.Join(directory, "pypi.jsonl"), ReportPath: filepath.Join(directory, "report.json"),
++		CatalogPath: filepath.Join(directory, "projects.txt"), DatabasePath: filepath.Join(directory, "crawl.db"),
++		RegistryURL: server.URL, FeedURL: server.URL, PackageBudget: 10, ByteBudget: 1 << 30, Workers: 2,
++		MaxInFlight: 4, CommitBatch: 2, RequestTimeout: 2 * time.Second, ModuleTimeout: 5 * time.Second,
++		Continuous: true, NoFeed: true,
++		RotationInclude: fmt.Sprintf("%d,%d", gocrawl.OwnerBucket(initial), gocrawl.OwnerBucket(appendedOwned)),
++	}
++	if err := os.WriteFile(config.CatalogPath, []byte(initial+"\n"), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(config.StatePath+".json", []byte(`{"version":1,"sources":{"pypi":{"cursor":0,"catalog_complete":true}}}`), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := executePass(t.Context(), config); err != nil {
++		t.Fatal(err)
++	}
++	cachePath := gocrawl.DefaultCachePath(config.StatePath, "pypi")
++	before, warm, err := gocrawl.ReadCache(cachePath, gocrawl.ExtractionRevision)
++	if err != nil || !warm || len(before.Checks) != 1 || before.Checks[initial] == "" {
++		t.Fatalf("initial cache: warm=%v checks=%v err=%v", warm, before.Checks, err)
++	}
++	baseIndex, err := os.ReadFile(config.CatalogPath + ".index")
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	nextCatalog := config.CatalogPath + ".next"
++	if err := os.WriteFile(nextCatalog, []byte(strings.Join(selected, "\n")+"\n"), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.Rename(nextCatalog, config.CatalogPath); err != nil {
++		t.Fatal(err)
++	}
++	if _, err := executePass(t.Context(), config); err != nil {
++		t.Fatal(err)
++	}
++
++	store, err := gocrawl.OpenBoltStore(config.DatabasePath, gocrawl.StoreOptions{})
++	if err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = store.Close() })
++	snapshot, err := store.Snapshot(t.Context())
++	if err != nil {
++		t.Fatal(err)
++	}
++	if snapshot.CatalogSize != 3 || snapshot.Cursor != 3 {
++		t.Fatalf("catalog size=%d cursor=%d, appended tail was not walked", snapshot.CatalogSize, snapshot.Cursor)
++	}
++	after, warm, err := gocrawl.ReadCache(cachePath, gocrawl.ExtractionRevision)
++	if err != nil || !warm {
++		t.Fatalf("appended cache: warm=%v err=%v", warm, err)
++	}
++	if after.Checks[initial] != before.Checks[initial] || after.Checks[appendedOwned] == "" {
++		t.Fatalf("owned checks were not preserved and extended: before=%v after=%v", before.Checks, after.Checks)
++	}
++	if _, checked := after.Checks[appendedUnowned]; checked {
++		t.Fatalf("unowned appended name %q was checked", appendedUnowned)
++	}
++	rows := readRows(t, config.ObservationsPath)
++	if rows[initial] == "" || rows[appendedOwned] == "" || rows[appendedUnowned] != "" {
++		t.Fatalf("rows=%v", rows)
++	}
++	if currentIndex, readErr := os.ReadFile(config.CatalogPath + ".index"); readErr != nil || !bytes.Equal(currentIndex, baseIndex) {
++		t.Fatalf("the immutable prefix index must remain reusable after append: changed=%v err=%v",
++			!bytes.Equal(currentIndex, baseIndex), readErr)
++	}
++}
++
+ func TestJitteredPauseStaysWithinTheFraction(t *testing.T) {
+ 	for range 200 {
+ 		got := jittered(10*time.Second, 0.3)
+diff --git a/cmd/go-registry-crawler/runner.go b/cmd/go-registry-crawler/runner.go
+index 9c27436ef11fd6..522efef40dd3d9 100644
+--- a/cmd/go-registry-crawler/runner.go
++++ b/cmd/go-registry-crawler/runner.go
+@@ -119,8 +119,7 @@ func planPassWorks(catalogPath string, before gocrawl.Snapshot, budget int, refr
+ 	}
+ 	var walk []gocrawl.ModuleWork
+ 	if walking {
+-		var err error
+-		walk, err = gocrawl.ReadCatalogBatch(catalogPath, before.Cursor, before.CatalogOffset, catalogBudget, 0)
++		walk, err = planCatalogWalk(catalogPath, before, catalogBudget, policy)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -169,6 +168,33 @@ func planPassWorks(catalogPath string, before gocrawl.Snapshot, budget int, refr
+ 	return works, nil
+ }
+ 
++// planCatalogWalk applies the same bucket ownership as the steady-state rotation.
++// Skipped entries still advance the contiguous discovery cursor, but do not consume the
++// request budget. Scanning is bounded so an unowned tail cannot make one pass unbounded.
++func planCatalogWalk(catalogPath string, before gocrawl.Snapshot, target int, policy passPolicy) ([]gocrawl.ModuleWork, error) {
++	scan := target
++	if policy.Owns != nil {
++		scan *= gocrawl.MaxScanFactor
++	}
++	batch, err := gocrawl.ReadCatalogBatch(catalogPath, before.Cursor, before.CatalogOffset, scan, 0)
++	if err != nil || policy.Owns == nil {
++		return batch, err
++	}
++	owned, cut := 0, len(batch)
++	for index := range batch {
++		if !policy.Owns(batch[index].Module) {
++			batch[index].Skip = true
++			continue
++		}
++		owned++
++		if owned >= target {
++			cut = index + 1
++			break
++		}
++	}
++	return batch[:cut], nil
++}
++
+ // recoveryRules name, per source, the failures a newer crawler handles: packages given up
+ // (unavailable) or waiting (retries) for such a reason are requeued with a fresh attempt
+ // count. Only those packages change; once rechecked their reason is a different one, so
+diff --git a/docs/OPERATIONS.md b/docs/OPERATIONS.md
+index c302437850ab89..bbaef8afea11a6 100644
+--- a/docs/OPERATIONS.md
++++ b/docs/OPERATIONS.md
+@@ -81,12 +81,13 @@ and Arch core are marked `exhaustive` for their declared x86_64 file indexes;
+ Homebrew's complete formula catalog is also marked `exhaustive` because its
+ official API supplies the executable inventory. npm is `exhaustive` for the declared
+ ecosyste.ms critical population; crates.io, RubyGems, Packagist, and NuGet are
+-exhaustive for their declared catalogs. PyPI and Go remain `partial`: finishing a walk of
+-PyPI's static catalog does not prove that the catalog is current, while Go stays `partial`
+-until its retry set clears.
++exhaustive for their declared catalogs. PyPI and Go remain `partial`: finishing PyPI's
++current catalog walk does not prove that its moving project population or every
++artifact is exhaustive, while Go stays `partial` until its retry set clears.
+ 
+ The registry artifact crawler is resumable and budgeted. CI regenerates npm's finite
+-critical catalog from ecosyste.ms and reuses the PyPI catalog snapshot, reads the crates.io database dump,
++critical catalog from ecosyste.ms, conditionally refreshes PyPI's Simple JSON catalog
++at most daily, reads the crates.io database dump,
+ distils Go's module index into a module catalog, enumerates RubyGems' compact-index
+ names catalog, and enumerates Packagist's package catalog. For
+ each selected package it reads authoritative package metadata, or the smallest
+@@ -182,14 +183,15 @@ catalog cursor has now reached its enumerated name list. The row column is the
+ | NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
+ | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
+ | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
+-| PyPI | `partial` | 870,264 / 870,264 (100%) | 388,484 | CI refresh matrix, local booster |
++| PyPI | `partial` | 870,264 / 870,264 (100%) at this snapshot | 388,484 | CI refresh matrix and local booster |
+ | npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+ | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
+ 
+-Go alone remains `partial` after reaching its cursor: its retry set still holds the
++Go remains `partial` after reaching its cursor: its retry set still holds the
+ widest module archives, so no pass has yet finished inside its budget with an empty
+-retry set. A source cannot be marked exhaustive while any cursor, artifact, or failure
+-remains unresolved.
++retry set. PyPI also remains `partial`: a completed cursor covers the published catalog,
++not all projects or all executable declarations. A source cannot be marked exhaustive
++while any cursor, artifact, catalog-freshness gap, or failure remains unresolved.
+ 
+ CI owns crates.io and the bounded npm critical population; both finish comfortably
+ inside one job. The `registry-refresh.yml` matrix owns the steady-state refresh of every
+@@ -417,8 +419,15 @@ Each mounted source state directory contains:
+ 
+ The DB and derived index are local operational state and are not published. Go extends
+ its catalog from the chronological upstream index, and CI replaces npm's critical
+-catalog before each daily sweep. PyPI, RubyGems, and Packagist reuse their sampled
+-catalogs until an operator deliberately refreshes them. A stop
++catalog before each daily sweep. The PyPI matrix leg conditionally fetches the Simple
++JSON catalog at most once every 24 hours and appends only new names; disappeared names
++remain in place so cursor positions and ownership buckets do not change. A booster
++imports that published tail only when its local catalog is an exact prefix. Its supervisor
++checks at crawler start and every `min(PUBLISH_INTERVAL, 1 hour)` while the crawler keeps
++running. The Go crawler calls `SyncCatalog` at the start of each pass, reuses the immutable
++prefix index, and indexes the new tail without a restart; fetch, validation, or prefix
++divergence errors are logged and leave the local catalog unchanged. RubyGems and Packagist
++reuse their sampled catalogs until an operator deliberately refreshes them. A stop
+ between a Go catalog replacement and DB metadata commit is reconciled from the file
+ tail on restart.
+ 
+@@ -942,9 +951,11 @@ Three mechanisms, none of which needs a coordinator:
+    report commit for each lease heartbeat.
+ 3. **What Actions skips.** `registry-refresh.yml` runs `tools/booster.py exclusions` and
+    passes `--rotation-exclude <ranges>` to the crawler: the *rotation* entries of leased
+-   buckets advance the cursor without a request. Feed work, retries, the catalogue walk
+-   and the feed cursor are never skipped, so a change in a leased bucket is still read by
+-   Actions at once. When the heartbeat is older than the TTL the exclusion is empty and
++   buckets advance the cursor without a request. The catalogue walk applies the same
++   ownership rule: Actions advances leased positions without requesting them, while the
++   booster reads its owned tail after the periodic catalogue sync. Feed work and its cursor
++   stay with Actions, so an announced change in a leased bucket is still read there at once.
++   When the heartbeat is older than the TTL the exclusion is empty and
+    Actions owns the whole rotation again: a laptop that sleeps or loses power returns
+    its buckets within twelve hours without anybody acting. A failed lookup also means "own
+    everything". The booster runs the same crawler with `--rotation-include <ranges>
+@@ -1111,8 +1122,10 @@ live leases). A package missing from the catalogue (created on PyPI after the ca
+ taken, so known only from the change feed, e.g. `libcuopt-*`) belongs to the feed reader,
+ Actions: the booster reads no feed and walks only its catalogue, so it never sees such a
+ package. A package the feed announced this pass is read by Actions as a feed event in any
+-bucket. Both writers use the same published catalogue; the check below flags a booster whose
+-catalogue differs.
++bucket. Both writers converge on the same published catalogue. If Actions publishes a new
++tail before the booster's next periodic sync, `owners` reports those queued names as
++`catalog_lag` rather than fatal `orphans`; the next successful sync makes the booster their
++active owner. Other catalogue differences remain visible through `catalogs_match`.
+ 
+ A newer result supersedes an older failure, whoever recorded it: a delta publish takes the
+ writer's schedule cache together with its base (`.base/cache.gz`), and a package checked
+@@ -1134,8 +1147,10 @@ re-reads any package whose latest version differs from its check.
+ `tools/booster.py owners --dir <BASE>-pypi` lists the published failure entries with their
+ owner; `orphans` (no owner: not queued for retry, or outside both writers' scope) and
+ `duplicates` must be 0 (`--fail-on-orphans` exits 5 otherwise). `local_booster.sh status`
+-prints it, every publish logs `retry owners: {"duplicates": 0, "orphans": 0}`, and the
+-lease progress carries both counts.
++prints it, every publish logs
++`retry owners: {"catalog_lag": 0, "duplicates": 0, "orphans": 0}`, and the lease progress
++carries all three counts alongside its coverage fields. `catalog_lag` is informational
++propagation delay and does not make `--fail-on-orphans` fail.
+ 
+ **Coverage accounting.** `tools/local_booster.sh pypi status` (or `tools/booster.py coverage
+ --source pypi --dir <BASE>-pypi`) puts every catalogue position in exactly one category:
+diff --git a/internal/gocrawl/compat.go b/internal/gocrawl/compat.go
+index 163bc1e893a514..ce01879ad02999 100644
+--- a/internal/gocrawl/compat.go
++++ b/internal/gocrawl/compat.go
+@@ -429,7 +429,11 @@ func exportCompatibility(
+ 	if profile.Source == "go" {
+ 		sourceReport["modules_per_minute"] = packagesPerMinute
+ 	}
+-	for _, key := range []string{"catalog_digest", "catalog_scope", "catalog_source", "catalog_snapshot"} {
++	for _, key := range []string{
++		"catalog_digest", "catalog_etag", "catalog_fetched_at", "catalog_live_size",
++		"catalog_missing", "catalog_refresh_error", "catalog_scope", "catalog_serial",
++		"catalog_source", "catalog_snapshot",
++	} {
+ 		if value, exists := sourceState[key]; exists {
+ 			sourceReport[key] = value
+ 		}
+diff --git a/internal/gocrawl/compat_test.go b/internal/gocrawl/compat_test.go
+index 0548e6773aaa72..67900e6ce98d74 100644
+--- a/internal/gocrawl/compat_test.go
++++ b/internal/gocrawl/compat_test.go
+@@ -28,6 +28,12 @@ func TestCompatibilityImportAndExportPreserveOtherSources(t *testing.T) {
+       "cursor": 1,
+       "catalog_complete": true,
+       "catalog_since": "2026-08-21T03:30:55Z",
++      "catalog_etag": "\"pypi-etag\"",
++      "catalog_fetched_at": "2026-11-28T01:02:03Z",
++      "catalog_live_size": 951489,
++      "catalog_missing": 3558,
++      "catalog_refresh_error": "",
++      "catalog_serial": 44281061,
+       "modules_file": "data/production/go-modules.txt",
+       "failures": {"example.com/retry": "HTTP 503"},
+       "failure_attempts": {"example.com/retry": 2},
+@@ -109,6 +115,12 @@ func TestCompatibilityImportAndExportPreserveOtherSources(t *testing.T) {
+ 	if exportedReport["snapshot_generation"] != float64(snapshot.Generation) {
+ 		t.Fatalf("report=%s", reportBytes)
+ 	}
++	reportedSource := exportedReport["sources"].(map[string]any)["go"].(map[string]any)
++	if reportedSource["catalog_missing"] != float64(3558) ||
++		reportedSource["catalog_serial"] != float64(44281061) ||
++		reportedSource["catalog_etag"] != `"pypi-etag"` {
++		t.Fatalf("catalog refresh metadata missing from report: %s", reportBytes)
++	}
+ }
+ 
+ func bytesLines(body []byte) [][]byte {
+diff --git a/internal/gocrawl/store_test.go b/internal/gocrawl/store_test.go
+index 26b9183f1920fa..4b15e03ccf7cc6 100644
+--- a/internal/gocrawl/store_test.go
++++ b/internal/gocrawl/store_test.go
+@@ -283,10 +283,13 @@ func TestBoltStoreReconcilesCatalogAppendBeforeCheckpoint(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 	defer store.Close()
+-	if err := store.Import(context.Background(), ImportSnapshot{CatalogSize: 2, RefreshCursor: 1}); err != nil {
++	if err := store.Import(t.Context(), ImportSnapshot{
++		Cursor: 2, CatalogSize: 2, RefreshCursor: 1,
++		Checks: map[string]string{"example.com/a": "20700:0n:1.0"},
++	}); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if err := store.SyncCatalog(context.Background(), catalogPath); err != nil {
++	if err := store.SyncCatalog(t.Context(), catalogPath); err != nil {
+ 		t.Fatal(err)
+ 	}
+ 
+@@ -305,10 +308,10 @@ func TestBoltStoreReconcilesCatalogAppendBeforeCheckpoint(t *testing.T) {
+ 	if err := file.Close(); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if err := store.SyncCatalog(context.Background(), catalogPath); err != nil {
++	if err := store.SyncCatalog(t.Context(), catalogPath); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	newModules, err := store.FilterNewCatalogModules(context.Background(), []string{
++	newModules, err := store.FilterNewCatalogModules(t.Context(), []string{
+ 		"example.com/b", "example.com/c", "example.com/d", "example.com/e", "example.com/e",
+ 	})
+ 	if err != nil {
+@@ -317,15 +320,15 @@ func TestBoltStoreReconcilesCatalogAppendBeforeCheckpoint(t *testing.T) {
+ 	if len(newModules) != 1 || newModules[0] != "example.com/e" {
+ 		t.Fatalf("new modules=%v", newModules)
+ 	}
+-	progress, err := store.Progress(context.Background())
++	snapshot, err := store.Snapshot(t.Context())
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+-	if progress.CatalogSize != 4 {
+-		t.Fatalf("catalog size=%d", progress.CatalogSize)
++	if snapshot.CatalogSize != 4 {
++		t.Fatalf("catalog size=%d", snapshot.CatalogSize)
+ 	}
+-	if progress.RefreshCursor != 1 {
+-		t.Fatalf("refresh cursor=%d", progress.RefreshCursor)
++	if snapshot.Cursor != 2 || snapshot.RefreshCursor != 1 || snapshot.Checks["example.com/a"] != "20700:0n:1.0" {
++		t.Fatalf("append changed existing progress or checks: %+v", snapshot)
+ 	}
+ }
+ 
+diff --git a/src/global_executables/booster.py b/src/global_executables/booster.py
+index b35fc1313913b9..3173dc3d4faf81 100644
+--- a/src/global_executables/booster.py
++++ b/src/global_executables/booster.py
+@@ -27,10 +27,12 @@
+ 
+ import hashlib
+ import json
++import os
+ import re
++import tempfile
+ from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+-from typing import Any, Callable, Iterable
++from typing import Any, Callable, Iterable, NamedTuple
+ 
+ BUCKETS = 256
+ LEASE_VERSION = 1
+@@ -45,6 +47,36 @@ class LeaseConflict(Exception):
+     """Another live lease already owns part of the requested range."""
+ 
+ 
++class CatalogSyncResult(NamedTuple):
++    appended: int
++    reason: str
++
++
++def sync_catalog_append(local: Path, published: Path) -> CatalogSyncResult:
++    """Import ``published`` only when it is byte-for-byte equal or appends to ``local``."""
++    published_body = published.read_bytes()
++    local_body = local.read_bytes() if local.is_file() else b""
++    if published_body == local_body:
++        return CatalogSyncResult(0, "unchanged")
++    if (local_body and not local_body.endswith(b"\n")) or not published_body.endswith(b"\n"):
++        return CatalogSyncResult(0, "not-strict-append")
++    if not published_body.startswith(local_body):
++        return CatalogSyncResult(0, "not-strict-append")
++    local.parent.mkdir(parents=True, exist_ok=True)
++    descriptor, temporary_name = tempfile.mkstemp(prefix=f".{local.name}.", suffix=".tmp", dir=local.parent)
++    temporary = Path(temporary_name)
++    try:
++        os.fchmod(descriptor, 0o644)
++        with os.fdopen(descriptor, "wb") as stream:
++            stream.write(published_body)
++            stream.flush()
++            os.fsync(stream.fileno())
++        os.replace(temporary, local)
++    finally:
++        temporary.unlink(missing_ok=True)
++    return CatalogSyncResult(published_body[len(local_body):].count(b"\n"), "appended")
++
++
+ def owner_bucket(name: str) -> int:
+     return hashlib.sha256(name.encode("utf-8")).digest()[0]
+ 
+@@ -491,10 +523,10 @@ def coverage(catalog: list[str], checks: dict[str, Any], unavailable: Iterable[s
+ 
+ def progress_summary(directory: Path, source: str, owners: dict[str, Any],
+                      now: datetime | None = None) -> dict[str, Any]:
+-    """Return lease progress, retaining the old four-key shape when coverage is unavailable.
++    """Return lease progress, retaining the base ownership shape when coverage is unavailable.
+ 
+     Coverage is informational and must never prevent a heartbeat.  In particular, a missing,
+-    damaged or obsolete cache is a cold start and leaves only the pre-coverage progress keys.
++    damaged or obsolete cache is a cold start and leaves only the ownership progress keys.
+     """
+     from .refresh_policy import read_cache
+ 
+@@ -505,6 +537,7 @@ def progress_summary(directory: Path, source: str, owners: dict[str, Any],
+         "cache": found,
+         "orphans": owners.get("orphans"),
+         "duplicates": owners.get("duplicates"),
++        "catalog_lag": owners.get("catalog_lag"),
+     }
+     if not found:
+         return result
+@@ -553,7 +586,10 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
+     those buckets, announced by the feed (``feed_pending``), or missing from its catalogue
+     (the published one).  A booster owns a queued package in its buckets that its own
+     catalogue (``booster_catalog``, default the published one) lists.  A failure entry that
+-    is not queued for retry has no owner at all.  ``orphans`` and ``duplicates`` must be 0.
++    is not queued for retry has no owner at all. A newly published name can temporarily be
++    absent from the booster's catalogue until its next periodic sync; ``catalog_lag`` reports
++    that separately instead of treating expected propagation delay as a fatal orphan.
++    ``orphans`` and ``duplicates`` must be 0.
+     """
+     now = now or now_utc()
+     booster_catalog = published_catalog if booster_catalog is None else booster_catalog
+@@ -573,6 +609,7 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
+     announced = entry.get("feed_pending") if isinstance(entry.get("feed_pending"), dict) else {}
+     owners: dict[str, list[str]] = {}
+     overlap: list[str] = []
++    lagging: dict[str, dict[str, Any]] = {}
+     for name in sorted(set(failures) | queued):
+         found: list[str] = []
+         if name in queued:
+@@ -587,8 +624,11 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
+                     overlap.append(name)
+                 else:
+                     found.append(f"booster:{booster}")
++            elif booster is not None and name in published_catalog and name not in announced:
++                lagging[name] = {"booster": booster, "bucket": owner_bucket(name),
++                                 "reason": failures.get(name, "")}
+         owners[name] = found
+-    orphans = sorted(name for name, found in owners.items() if not found)
++    orphans = sorted(name for name, found in owners.items() if not found and name not in lagging)
+     duplicates = sorted(name for name, found in owners.items() if len(found) > 1)
+     counts: dict[str, int] = {}
+     for found in owners.values():
+@@ -599,4 +639,5 @@ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_ca
+                                                           "queued": name in queued,
+                                                           "in_published_catalog": name in published_catalog,
+                                                           "bucket": owner_bucket(name)} for name in orphans},
+-            "duplicates": len(duplicates), "duplicated": duplicates, "feed_overlap": overlap}
++            "duplicates": len(duplicates), "duplicated": duplicates, "feed_overlap": overlap,
++            "catalog_lag": len(lagging), "lagging": lagging}
+diff --git a/tests/test_booster.py b/tests/test_booster.py
+index e1d5fcdf6e1699..220570342ed67f 100644
+--- a/tests/test_booster.py
++++ b/tests/test_booster.py
+@@ -561,7 +561,7 @@ def test_progress_summary_adds_coverage_and_falls_back_for_a_broken_cache(tmp_pa
+         "p0": "100:1c:1", "p1": "100:2n:1", "p2": "100:0u:1",
+         "outside": "100:1c:1",
+     }, 5)
+-    owners = {"orphans": 2, "duplicates": 3}
++    owners = {"orphans": 2, "duplicates": 3, "catalog_lag": 4}
+ 
+     progress = booster.progress_summary(directory, "pypi", owners, NOW)
+ 
+@@ -570,6 +570,7 @@ def test_progress_summary_adds_coverage_and_falls_back_for_a_broken_cache(tmp_pa
+         "cache": True,
+         "orphans": 2,
+         "duplicates": 3,
++        "catalog_lag": 4,
+         "catalog_size": 6,
+         "has_commands": 1,
+         "no_commands": 1,
+@@ -588,12 +589,12 @@ def test_progress_summary_adds_coverage_and_falls_back_for_a_broken_cache(tmp_pa
+     assert json.loads(completed.stdout) == progress, "progress_json's CLI path emits the same fixed-clock coverage"
+ 
+     cache.write_bytes(b"not a gzip cache")
+-    fallback = {"checked": 0, "cache": False, "orphans": 2, "duplicates": 3}
++    fallback = {"checked": 0, "cache": False, "orphans": 2, "duplicates": 3, "catalog_lag": 4}
+     assert booster.progress_summary(directory, "pypi", owners, NOW) == fallback
+     completed = subprocess.run(command, check=True, capture_output=True, text=True)
+     assert json.loads(completed.stdout) == fallback
+     assert fallback == {
+-        "checked": 0, "cache": False, "orphans": 2, "duplicates": 3,
++        "checked": 0, "cache": False, "orphans": 2, "duplicates": 3, "catalog_lag": 4,
+     }
+     script = (ROOT / "tools/local_booster.sh").read_text()
+     assert 'tools/booster.py" progress' in script
+@@ -692,6 +693,43 @@ def test_a_progressing_crawler_is_left_alone(tmp_path):
+         harness.cleanup()
+ 
+ 
++def test_supervisor_syncs_the_pypi_catalog_periodically_without_restarting_the_crawler(tmp_path):
++    harness = Native(tmp_path, crawler_body=PROGRESSING)
++    publisher = tmp_path / "catalog-publisher"
++    subprocess.run(["git", "clone", "-q", "-b", "artifact-data", f"file://{harness.origin.bare}", str(publisher)],
++                   check=True)
++    catalog = publisher / "data/production/pypi-projects.txt"
++    catalog.parent.mkdir(parents=True, exist_ok=True)
++    catalog.write_text("alpha\n", encoding="utf-8")
++    for arguments in (("add", str(catalog.relative_to(publisher))), ("commit", "-qm", "seed catalog"),
++                      ("push", "-q", "origin", "artifact-data")):
++        subprocess.run([*GIT, *arguments], cwd=publisher, check=True)
++
++    harness.env.update({"WATCH_INTERVAL": "1", "PUBLISH_INTERVAL": "4", "HEARTBEAT_INTERVAL": "1000"})
++    local_catalog = harness.dir / "data/production/pypi-projects.txt"
++    try:
++        supervisor = harness.run()
++        assert harness.wait_for(lambda: local_catalog.is_file() and local_catalog.read_text() == "alpha\n")
++
++        subprocess.run([*GIT, "pull", "-q", "--rebase", "origin", "artifact-data"], cwd=publisher, check=True)
++        catalog.write_text("alpha\nbeta\n", encoding="utf-8")
++        for arguments in (("add", str(catalog.relative_to(publisher))), ("commit", "-qm", "append catalog"),
++                          ("push", "-q", "origin", "artifact-data")):
++            subprocess.run([*GIT, *arguments], cwd=publisher, check=True)
++
++        time.sleep(1.5)
++        assert local_catalog.read_text() == "alpha\n", "catalog sync must be throttled, not run every watch tick"
++        assert harness.wait_for(lambda: local_catalog.read_text() == "alpha\nbeta\n", seconds=10), \
++            "the running supervisor never imported the published tail"
++        assert supervisor.poll() is None
++        assert sum(line.startswith("started") for line in harness.lines()) == 1, \
++            "catalog growth must not restart the crawler"
++        supervisor.send_signal(signal.SIGTERM)
++        assert supervisor.wait(timeout=60) == 0
++    finally:
++        harness.cleanup()
++
++
+ def test_stalls_count_towards_the_crash_loop_and_hand_the_lease_back(tmp_path):
+     harness = Native(tmp_path)
+     harness.env.update({"WATCH_INTERVAL": "1", "STALL_TIMEOUT": "2", "STOP_TIMEOUT": "2", "CRASH_LIMIT": "1"})
+@@ -833,11 +871,43 @@ def test_every_published_failure_has_exactly_one_owner():
+     assert report["duplicates"] == 0
+     assert report["owners"] == {"actions": 3, "booster:box-owen": 1}  # feed-born + announced + its bucket
+     assert report["feed_overlap"] == [in_booster[1]]
+-    # A booster whose catalogue lacks a published name orphans it: the check flags that.
++    # A published name that has not reached the booster catalogue yet is reported as lag,
++    # not as a fatal ownership violation: the supervisor's periodic sync closes this gap.
+     report = booster.failure_owners(entry, lease, catalog, booster_catalog=catalog - {in_booster[0]}, now=now)
+-    assert in_booster[0] in report["orphaned"]
++    assert report["orphans"] == 1 and report["catalog_lag"] == 1 and list(report["lagging"]) == [in_booster[0]]
++    assert in_booster[0] not in report["orphaned"]
+     # An expired lease hands everything to Actions.
+     expired = {"leases": {"box-owen": {"ranges": "0-127", "heartbeat": (now - timedelta(hours=13)).isoformat(),
+                                        "ttl_hours": 12}}}
+     report = booster.failure_owners(entry, expired, catalog, now=now)
+     assert report["owners"] == {"actions": 4} and report["orphans"] == 1
++
++
++def test_booster_catalog_sync_accepts_only_a_strict_append(tmp_path):
++    local = tmp_path / "local.txt"
++    published = tmp_path / "published.txt"
++    local.write_text("a\nb\n", encoding="utf-8")
++    published.write_text("a\nb\nc\n", encoding="utf-8")
++
++    result = booster.sync_catalog_append(local, published)
++
++    assert result.appended == 1 and result.reason == "appended"
++    assert local.read_text(encoding="utf-8") == "a\nb\nc\n"
++
++    published.write_text("a\nchanged\nc\nd\n", encoding="utf-8")
++    result = booster.sync_catalog_append(local, published)
++    assert result.appended == 0 and result.reason == "not-strict-append"
++    assert local.read_text(encoding="utf-8") == "a\nb\nc\n"
++
++
++def test_booster_catalog_sync_leaves_equal_catalog_untouched(tmp_path):
++    local = tmp_path / "local.txt"
++    published = tmp_path / "published.txt"
++    local.write_text("a\n", encoding="utf-8")
++    published.write_text("a\n", encoding="utf-8")
++    before = local.stat().st_mtime_ns
++
++    result = booster.sync_catalog_append(local, published)
++
++    assert result.appended == 0 and result.reason == "unchanged"
++    assert local.stat().st_mtime_ns == before
+diff --git a/tests/test_pypi_catalog.py b/tests/test_pypi_catalog.py
+new file mode 100644
+index 00000000000000..e5831632eecdc5
+--- /dev/null
++++ b/tests/test_pypi_catalog.py
+@@ -0,0 +1,138 @@
++import gzip
++import importlib.util
++import json
++from datetime import datetime, timedelta, timezone
++from email.message import Message
++from pathlib import Path
++from urllib.error import HTTPError
++
++from global_executables.registry_state import load_state, save_state
++
++
++SCRIPT = Path(__file__).parents[1] / "tools/pypi_catalog.py"
++spec = importlib.util.spec_from_file_location("pypi_catalog", SCRIPT)
++module = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(module)
++
++
++class Response:
++    status = 200
++
++    def __init__(self, payload, *, etag='"next"'):
++        self.payload = json.dumps(payload).encode()
++        self.headers = Message()
++        self.headers["ETag"] = etag
++
++    def __enter__(self):
++        return self
++
++    def __exit__(self, *_):
++        return None
++
++    def read(self, *_args):
++        return self.payload
++
++
++def payload(*names, serial=123):
++    return {"meta": {"_last-serial": serial}, "projects": [{"name": name} for name in names]}
++
++
++def setup_catalog(tmp_path, names=("Existing_Name", "keep"), **state_values):
++    catalog = tmp_path / "pypi-projects.txt"
++    companion = tmp_path / "pypi-projects.txt.gz"
++    catalog.write_text("".join(f"{name}\n" for name in names), encoding="utf-8")
++    companion.write_bytes(gzip.compress(catalog.read_bytes(), mtime=0))
++    state = tmp_path / "registry-state"
++    save_state(state, {"version": 1, "sources": {"pypi": {"cursor": len(names), **state_values}}})
++    return catalog, companion, state
++
++
++def test_refresh_appends_only_new_normalized_names_and_stores_metadata(tmp_path):
++    catalog, companion, state = setup_catalog(tmp_path, ("Existing_Name", "keep", "Y-old", "Z-old"))
++    now = datetime(2026, 11, 28, 1, 2, 3, tzinfo=timezone.utc)
++    requests = []
++
++    def open_response(request, *, timeout):
++        requests.append((request, timeout))
++        return Response(
++            payload("existing-name", "New.Zeta", "Z-old", "keep", "New.Alpha", "Y-old", serial=44_281_061)
++        )
++
++    result = module.refresh_catalog(
++        catalog, companion, state, opener=open_response, now=now, contact="ops@example.test"
++    )
++
++    assert result.added == 2 and result.missing == 0
++    assert catalog.read_text(encoding="utf-8") == "Existing_Name\nkeep\nY-old\nZ-old\nNew.Alpha\nNew.Zeta\n"
++    assert gzip.decompress(companion.read_bytes()) == catalog.read_bytes()
++    entry = load_state(state)["sources"]["pypi"]
++    assert entry["catalog_size"] == 6
++    assert entry["catalog_etag"] == '"next"'
++    assert entry["catalog_fetched_at"] == "2026-11-28T01:02:03Z"
++    assert entry["catalog_serial"] == 44_281_061
++    assert entry["catalog_live_size"] == 6 and entry["catalog_missing"] == 0
++    assert entry["catalog_refresh_error"] == ""
++    request, timeout = requests[0]
++    assert request.headers["Accept"] == "application/vnd.pypi.simple.v1+json"
++    assert "global-executables" in request.headers["User-agent"]
++    assert "ops@example.test" in request.headers["User-agent"] and timeout == 120
++
++
++def test_not_modified_does_not_rewrite_catalog_and_defers_the_next_fetch(tmp_path):
++    catalog, companion, state = setup_catalog(tmp_path, catalog_etag='"old"')
++    before = (catalog.read_bytes(), companion.read_bytes(), catalog.stat().st_mtime_ns, companion.stat().st_mtime_ns)
++    now = datetime(2026, 11, 28, tzinfo=timezone.utc)
++    calls = []
++
++    def not_modified(request, *, timeout):
++        calls.append(request)
++        raise HTTPError(request.full_url, 304, "Not Modified", Message(), None)
++
++    result = module.refresh_catalog(catalog, companion, state, opener=not_modified, now=now)
++    again = module.refresh_catalog(
++        catalog, companion, state, opener=lambda *_args, **_kwargs: (_ for _ in ()).throw(AssertionError("fetched twice")),
++        now=now + timedelta(hours=23, minutes=59),
++    )
++
++    assert result.not_modified and again.skipped
++    assert (catalog.read_bytes(), companion.read_bytes(), catalog.stat().st_mtime_ns, companion.stat().st_mtime_ns) == before
++    assert calls[0].headers["If-none-match"] == '"old"'
++    assert load_state(state)["sources"]["pypi"]["catalog_fetched_at"] == "2026-11-28T00:00:00Z"
++
++
++def test_refresh_rejects_shrink_malformed_and_growth_without_touching_catalog(tmp_path):
++    cases = [
++        (payload(*[f"name-{index}" for index in range(94)]), "shrunk"),
++        ({"meta": {"_last-serial": 1}, "projects": [{"not-name": "x"}]}, "malformed"),
++        (payload(*[f"name-{index}" for index in range(151)]), "growth"),
++    ]
++    for index, (body, error) in enumerate(cases):
++        directory = tmp_path / str(index)
++        directory.mkdir()
++        catalog, companion, state = setup_catalog(directory, tuple(f"name-{number}" for number in range(100)))
++        before = (catalog.read_bytes(), companion.read_bytes())
++        result = module.refresh_catalog(
++            catalog,
++            companion,
++            state,
++            opener=lambda *_args, body=body, **_kwargs: Response(body),
++            now=datetime(2026, 11, 28, index, tzinfo=timezone.utc),
++        )
++        assert result.error and error in result.error.lower()
++        assert (catalog.read_bytes(), companion.read_bytes()) == before
++        entry = load_state(state)["sources"]["pypi"]
++        assert entry["catalog_size"] == 100 and entry["catalog_refresh_error"] == result.error
++
++
++def test_refresh_rejects_duplicate_normalized_project_names(tmp_path):
++    catalog, companion, state = setup_catalog(tmp_path, ("one",))
++    before = catalog.read_bytes()
++    result = module.refresh_catalog(
++        catalog,
++        companion,
++        state,
++        opener=lambda *_args, **_kwargs: Response(payload("one", "New_Name", "new-name")),
++        now=datetime(2026, 11, 28, tzinfo=timezone.utc),
++    )
++    assert "duplicate normalized" in result.error.lower()
++    assert catalog.read_bytes() == before
+diff --git a/tests/test_workflow_acquisition_policy.py b/tests/test_workflow_acquisition_policy.py
+index 8c026ad245b272..0475b555098f9f 100644
+--- a/tests/test_workflow_acquisition_policy.py
++++ b/tests/test_workflow_acquisition_policy.py
+@@ -116,6 +116,19 @@ def test_ci_periodically_refreshes_every_completed_registry_in_parallel():
+     )
+ 
+ 
++def test_pypi_catalog_refresh_runs_before_eligibility_and_uses_contact():
++    refresh = workflow("registry-refresh.yml")
++    restore = refresh.split("Restore the completed source checkpoint", 1)[1].split(
++        "Prepare the schedule cache", 1
++    )[0]
++
++    assert "tools/pypi_catalog.py" in restore
++    assert restore.index("tools/pypi_catalog.py") < restore.index("eligible=true")
++    assert 'REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}' in refresh
++    assert 'elif [ "${SOURCE}" = pypi ]; then' in restore
++    assert "PyPI catalog work is always eligible" in restore
++
++
+ def test_go_refresh_can_finish_a_catalog_after_the_page_limit_is_reached():
+     steps = yaml.safe_load(workflow("registry-refresh.yml"))["jobs"]["refresh"]["steps"]
+     restore = next(step for step in steps if step.get("name") == "Restore the completed source checkpoint")
+diff --git a/tools/booster.py b/tools/booster.py
+index 1f20da14491b16..a2011aaf191d6d 100755
+--- a/tools/booster.py
++++ b/tools/booster.py
+@@ -8,6 +8,7 @@
+     tools/booster.py release   --source pypi --id my-laptop
+     tools/booster.py progress  --source pypi --dir ~/.ge-crawl-pypi
+     tools/booster.py rows-delta --published P --local L --base B --output O
++    tools/booster.py sync-catalog --published P --local L
+ 
+ ``acquire``/``renew``/``release`` commit to ``artifact-data`` through a throw-away worktree
+ and your own git credentials; a non-fast-forward push re-reads the branch and applies the
+@@ -100,7 +101,7 @@ def publish(source: str, operation, remote: str, branch: str, attempts: int, mes
+ 
+ def main() -> int:
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    parser.add_argument("command", choices=["show", "exclusions", "acquire", "renew", "release", "rows-delta", "coverage", "progress", "owners"])
++    parser.add_argument("command", choices=["show", "exclusions", "acquire", "renew", "release", "rows-delta", "sync-catalog", "coverage", "progress", "owners"])
+     parser.add_argument("--source", default="pypi")
+     parser.add_argument("--id", default=os.environ.get("BOOSTER_ID", ""))
+     parser.add_argument("--ranges", default=os.environ.get("BOOSTER_RANGES", "0-255"))
+@@ -117,9 +118,11 @@ def main() -> int:
+     parser.add_argument("--base", type=Path)
+     parser.add_argument("--output", type=Path)
+     parser.add_argument("--dir", type=Path, help="coverage, owners: the booster working directory (<BASE>-<source>)")
+-    parser.add_argument("--owners-summary", default="{}", help="progress: JSON object with orphans and duplicates")
++    parser.add_argument("--owners-summary", default="{}",
++                        help="progress: JSON object with orphans, duplicates, and catalog_lag")
+     parser.add_argument("--now", help="progress: UTC ISO timestamp override")
+-    parser.add_argument("--summary", action="store_true", help="owners: print only {orphans, duplicates} on one line")
++    parser.add_argument("--summary", action="store_true",
++                        help="owners: print only {orphans, duplicates, catalog_lag} on one line")
+     parser.add_argument("--fail-on-orphans", action="store_true",
+                         help="owners: exit 5 when a published failure entry has no owner or two")
+     args = parser.parse_args()
+@@ -130,6 +133,12 @@ def main() -> int:
+         touched, written = booster.merge_rows_delta(args.published, args.local, args.base, args.output)
+         print(f"{touched} packages changed, {written} rows applied")
+         return 0
++    if args.command == "sync-catalog":
++        if not (args.local and args.published):
++            parser.error("sync-catalog needs --local and --published")
++        result = booster.sync_catalog_append(args.local, args.published)
++        print(f"catalog {result.reason}: {result.appended} names appended")
++        return 0
+     if args.command == "coverage":
+         from global_executables.refresh_policy import read_cache
+         from global_executables.registry_state import load_state
+@@ -166,7 +175,7 @@ def main() -> int:
+     if args.command == "owners":
+         report = owners_report(args.source, args.ref, args.dir)
+         if args.summary:
+-            print(json.dumps({key: report[key] for key in ("orphans", "duplicates")}, sort_keys=True))
++            print(json.dumps({key: report[key] for key in ("orphans", "duplicates", "catalog_lag")}, sort_keys=True))
+         else:
+             print(json.dumps(report, indent=2))
+         return 5 if args.fail_on_orphans and (report["orphans"] or report["duplicates"]) else 0
+diff --git a/tools/local_booster.sh b/tools/local_booster.sh
+index c1df81704eec7d..fe49b5f6d98f99 100755
+--- a/tools/local_booster.sh
++++ b/tools/local_booster.sh
+@@ -86,7 +86,12 @@ STALL_TIMEOUT="${STALL_TIMEOUT:-1800}"
+ # third of the TTL), so the TTL does not have to follow PUBLISH_INTERVAL.
+ HEARTBEAT_INTERVAL="${HEARTBEAT_INTERVAL:-3600}"
+ WATCH_INTERVAL="${WATCH_INTERVAL:-${CRASH_CHECK:-60}}"
+-for limit in "${HEARTBEAT_INTERVAL}" "${PUBLISH_INTERVAL}"; do
++# A running PyPI crawler re-reads the catalogue at the start of every pass. Keep its
++# atomically replaced file current at least as often as publication, and never wait more
++# than an hour even when publications are less frequent.
++CATALOG_SYNC_INTERVAL=3600
++[ "${PUBLISH_INTERVAL}" -lt "${CATALOG_SYNC_INTERVAL}" ] && CATALOG_SYNC_INTERVAL="${PUBLISH_INTERVAL}"
++for limit in "${HEARTBEAT_INTERVAL}" "${PUBLISH_INTERVAL}" "${CATALOG_SYNC_INTERVAL}"; do
+   [ "${WATCH_INTERVAL}" -gt "${limit}" ] && WATCH_INTERVAL="${limit}"
+ done
+ 
+@@ -109,6 +114,29 @@ crawler_args() {
+   [ "${MODE}" != native ] || echo " --progress-file ${PROGRESS_FILE}"
+ }
+ 
++# Actions publishes PyPI's catalogue as an append-only file. Import its tail before
++# every crawler start (including supervisor restarts), but never replace a local
++# catalogue whose prefix differs: its cursor and owner buckets describe that order.
++sync_catalog() {
++  [ "${SOURCE}" = pypi ] || return 0
++  local published
++  if ! published="$(mktemp "${TMPDIR:-/tmp}/ge-pypi-catalog.XXXXXX")"; then
++    say "could not create a temporary PyPI catalogue; keeping the local catalogue"
++    return 0
++  fi
++  if git -C "${ROOT_DIR}" fetch --quiet --depth=1 origin artifact-data && \
++     git -C "${ROOT_DIR}" show "FETCH_HEAD:data/production/pypi-projects.txt" > "${published}"; then
++    if ! python3 "${ROOT_DIR}/tools/booster.py" sync-catalog \
++      --published "${published}" --local "${DIR}/data/production/pypi-projects.txt"; then
++      say "could not synchronize the published PyPI catalogue; keeping the local catalogue"
++    fi
++  else
++    say "could not read the published PyPI catalogue; keeping the local catalogue"
++  fi
++  rm -f "${published}" || true
++  return 0
++}
++
+ # The progress file's modification time (empty while it does not exist).
+ progress_mark() { stat -c %Y "${PROGRESS_FILE}" 2>/dev/null || stat -f %m "${PROGRESS_FILE}" 2>/dev/null || true; }
+ 
+@@ -179,6 +207,7 @@ refuse_double_start() {
+ }
+ 
+ start_crawler() {
++  sync_catalog
+   if [ "${MODE}" = native ]; then
+     NO_CONTAINER=1 bash "${ROOT_DIR}/tools/crawl_parallel.sh" start
+     local binary="${CRAWLER_BIN:-${BASE}-bin/go-registry-crawler}"
+@@ -240,10 +269,11 @@ publish_now() {
+ }
+ 
+ # Retry ownership invariant (docs/OPERATIONS.md "Retry ownership"): every failure entry in
+-# the published state must have exactly one live owner. `{"orphans": n, "duplicates": n}`.
++# the published state must have exactly one live owner. The summary also reports
++# informational catalogue propagation lag.
+ owners_summary() {
+   python3 "${ROOT_DIR}/tools/booster.py" owners --source "${SOURCE}" --dir "${DIR}" --summary 2>/dev/null \
+-    || echo '{"orphans": null, "duplicates": null}'
++    || echo '{"orphans": null, "duplicates": null, "catalog_lag": null}'
+ }
+ 
+ progress_json() {
+@@ -293,6 +323,7 @@ case "${COMMAND}" in
+     # wall clock, so they are not postponed by a long sleep after the machine was suspended.
+     last_publish="$(date +%s)"
+     last_heartbeat="${last_publish}"
++    last_catalog_sync="${last_publish}"
+     seen_progress="$(progress_mark)"
+     stale=0
+     while :; do
+@@ -335,6 +366,13 @@ case "${COMMAND}" in
+         stale=0
+       fi
+       now="$(date +%s)"
++      if [ "$((now - last_catalog_sync))" -ge "${CATALOG_SYNC_INTERVAL}" ]; then
++        # Record the attempt before running it so a fetch or validation failure is retried
++        # on the normal schedule instead of spinning on every supervisor wake-up.
++        last_catalog_sync="${now}"
++        sync_catalog
++        now="$(date +%s)"
++      fi
+       if [ "$((now - last_publish))" -ge "${PUBLISH_INTERVAL}" ]; then
+         printf '%s ' "$(date -u +%FT%TZ)"
+         publish_now
+diff --git a/tools/pypi_catalog.py b/tools/pypi_catalog.py
+new file mode 100755
+index 00000000000000..530e2775342eac
+--- /dev/null
++++ b/tools/pypi_catalog.py
+@@ -0,0 +1,223 @@
++#!/usr/bin/env python3
++"""Conditionally refresh PyPI's append-only project catalogue."""
++from __future__ import annotations
++
++import argparse
++import gzip
++import json
++import math
++import os
++import re
++import tempfile
++import urllib.error
++import urllib.request
++from datetime import datetime, timedelta, timezone
++from pathlib import Path
++from typing import Callable, NamedTuple
++
++from global_executables.registry_state import load_state, save_state
++
++
++SIMPLE_URL = "https://pypi.org/simple/"
++MEDIA_TYPE = "application/vnd.pypi.simple.v1+json"
++MINIMUM_LIVE_RATIO = 0.95
++MAXIMUM_GROWTH_RATIO = 0.50
++MINIMUM_FETCH_INTERVAL = timedelta(hours=24)
++MAXIMUM_RESPONSE_BYTES = 256 * 1024 * 1024
++_NORMALIZE = re.compile(r"[-_.]+")
++
++
++class RefreshResult(NamedTuple):
++    added: int = 0
++    missing: int = 0
++    not_modified: bool = False
++    skipped: bool = False
++    error: str = ""
++
++
++def normalize_name(name: str) -> str:
++    """Return the PEP 503 identity used to compare old and live project names."""
++    return _NORMALIZE.sub("-", name).lower()
++
++
++def user_agent(contact: str = "") -> str:
++    details = "+https://github.com/asopitech-labs/global-executables"
++    if contact.strip():
++        details += f"; {contact.strip()}"
++    return f"global-executables-pypi-catalog/1.0 ({details})"
++
++
++def _utc_text(value: datetime) -> str:
++    return value.astimezone(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
++
++
++def _parse_time(value: object) -> datetime | None:
++    if not isinstance(value, str):
++        return None
++    try:
++        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
++    except ValueError:
++        return None
++    return parsed.astimezone(timezone.utc) if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
++
++
++def _catalog_names(path: Path) -> tuple[bytes, list[str], dict[str, str]]:
++    body = path.read_bytes()
++    if body and not body.endswith(b"\n"):
++        raise ValueError("local catalog does not end with a newline")
++    try:
++        names = body.decode("utf-8").splitlines()
++    except UnicodeDecodeError as error:
++        raise ValueError("local catalog is not UTF-8") from error
++    identities: dict[str, str] = {}
++    for name in names:
++        if not name or name != name.strip():
++            raise ValueError("local catalog contains an empty or padded name")
++        identity = normalize_name(name)
++        if identity in identities:
++            raise ValueError(f"local catalog has duplicate normalized name {identity!r}")
++        identities[identity] = name
++    return body, names, identities
++
++
++def _live_names(body: bytes) -> tuple[dict[str, str], int]:
++    try:
++        payload = json.loads(body)
++    except (UnicodeDecodeError, json.JSONDecodeError) as error:
++        raise ValueError(f"malformed PyPI JSON: {error}") from error
++    if not isinstance(payload, dict) or not isinstance(payload.get("meta"), dict):
++        raise ValueError("malformed PyPI JSON: missing meta object")
++    serial = payload["meta"].get("_last-serial")
++    if not isinstance(serial, int) or isinstance(serial, bool) or serial < 0:
++        raise ValueError("malformed PyPI JSON: meta._last-serial is not a non-negative integer")
++    projects = payload.get("projects")
++    if not isinstance(projects, list) or not projects:
++        raise ValueError("malformed PyPI JSON: projects is not a non-empty array")
++    names: dict[str, str] = {}
++    for project in projects:
++        name = project.get("name") if isinstance(project, dict) else None
++        if not isinstance(name, str) or not name or name != name.strip() or "\n" in name or "\r" in name:
++            raise ValueError("malformed PyPI JSON: project name is missing or invalid")
++        identity = normalize_name(name)
++        if identity in names:
++            raise ValueError(f"malformed PyPI JSON: duplicate normalized project name {identity!r}")
++        names[identity] = name
++    return names, serial
++
++
++def _atomic_write(path: Path, body: bytes) -> None:
++    path.parent.mkdir(parents=True, exist_ok=True)
++    descriptor, temporary_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
++    temporary = Path(temporary_name)
++    try:
++        os.fchmod(descriptor, 0o644)
++        with os.fdopen(descriptor, "wb") as stream:
++            stream.write(body)
++            stream.flush()
++            os.fsync(stream.fileno())
++        os.replace(temporary, path)
++    finally:
++        temporary.unlink(missing_ok=True)
++
++
++def _save_attempt(state_path: Path, state: dict, entry: dict, now: datetime, error: str) -> None:
++    entry["catalog_fetched_at"] = _utc_text(now)
++    entry["catalog_refresh_error"] = error
++    save_state(state_path, state)
++
++
++def refresh_catalog(
++    catalog_path: Path,
++    companion_path: Path,
++    state_path: Path,
++    *,
++    opener: Callable = urllib.request.urlopen,
++    now: datetime | None = None,
++    contact: str | None = None,
++) -> RefreshResult:
++    """Fetch and append new names; every rejection keeps both catalogue files intact."""
++    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
++    state = load_state(state_path)
++    sources = state.setdefault("sources", {})
++    entry = sources.setdefault("pypi", {})
++    fetched_at = _parse_time(entry.get("catalog_fetched_at"))
++    if fetched_at is not None and now - fetched_at < MINIMUM_FETCH_INTERVAL:
++        return RefreshResult(skipped=True)
++
++    try:
++        old_body, old_names, old_identities = _catalog_names(catalog_path)
++    except (OSError, ValueError) as error:
++        message = f"local catalog error: {error}"
++        _save_attempt(state_path, state, entry, now, message)
++        return RefreshResult(error=message)
++
++    entry["catalog_size"] = len(old_names)
++    headers = {"Accept": MEDIA_TYPE, "User-Agent": user_agent(contact if contact is not None else os.environ.get("REGISTRY_CONTACT", ""))}
++    if isinstance(entry.get("catalog_etag"), str) and entry["catalog_etag"]:
++        headers["If-None-Match"] = entry["catalog_etag"]
++    request = urllib.request.Request(SIMPLE_URL, headers=headers)
++    try:
++        with opener(request, timeout=120) as response:
++            response_body = response.read(MAXIMUM_RESPONSE_BYTES + 1)
++            if len(response_body) > MAXIMUM_RESPONSE_BYTES:
++                raise ValueError(f"malformed PyPI JSON: response exceeds {MAXIMUM_RESPONSE_BYTES} bytes")
++            etag = response.headers.get("ETag")
++    except urllib.error.HTTPError as error:
++        if error.code == 304:
++            _save_attempt(state_path, state, entry, now, "")
++            return RefreshResult(not_modified=True)
++        message = f"PyPI catalog request failed: HTTP {error.code}"
++        _save_attempt(state_path, state, entry, now, message)
++        return RefreshResult(error=message)
++    except (OSError, TimeoutError, ValueError) as error:
++        message = f"PyPI catalog request failed: {error}"
++        _save_attempt(state_path, state, entry, now, message)
++        return RefreshResult(error=message)
++
++    try:
++        live, serial = _live_names(response_body)
++        old_count = len(old_identities)
++        if len(live) < math.ceil(old_count * MINIMUM_LIVE_RATIO):
++            raise ValueError(f"live catalog shrunk below 95%: {len(live)} < {math.ceil(old_count * MINIMUM_LIVE_RATIO)}")
++        added_identities = live.keys() - old_identities.keys()
++        if len(added_identities) > math.floor(old_count * MAXIMUM_GROWTH_RATIO):
++            raise ValueError(f"catalog growth exceeds 50%: {len(added_identities)} new for {old_count} existing")
++    except ValueError as error:
++        message = str(error)
++        _save_attempt(state_path, state, entry, now, message)
++        return RefreshResult(error=message)
++
++    additions = sorted((live[identity] for identity in added_identities), key=lambda name: (normalize_name(name), name))
++    missing = len(old_identities.keys() - live.keys())
++    if additions:
++        appended = "".join(f"{name}\n" for name in additions).encode("utf-8")
++        new_body = old_body + appended
++        # Install the companion first. A crash can leave it ahead of the plain file, but
++        # never leave the crawler's canonical plain file ahead of its publication copy.
++        _atomic_write(companion_path, gzip.compress(new_body, compresslevel=9, mtime=0))
++        _atomic_write(catalog_path, new_body)
++
++    entry.update({
++        "catalog_size": len(old_names) + len(additions),
++        "catalog_etag": etag or entry.get("catalog_etag", ""),
++        "catalog_serial": serial,
++        "catalog_live_size": len(live),
++        "catalog_missing": missing,
++    })
++    _save_attempt(state_path, state, entry, now, "")
++    return RefreshResult(added=len(additions), missing=missing)
++
++
++def main() -> int:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--catalog", type=Path, required=True)
++    parser.add_argument("--companion", type=Path, required=True)
++    parser.add_argument("--state", type=Path, required=True)
++    args = parser.parse_args()
++    result = refresh_catalog(args.catalog, args.companion, args.state)
++    print(json.dumps(result._asdict(), sort_keys=True))
++    return 0
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

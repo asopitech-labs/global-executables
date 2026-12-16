@@ -1,0 +1,3080 @@
+OpenAI Codex v0.169.1
+--------
+workdir: /home/roomtv/ge-dev
+model: gpt-5.6-sol
+provider: openai
+approval: on-request
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a229e7-b7bc-7cc1-ba63-39a8d8d68aa1
+--------
+user
+You are implementing one focused change in the repository at the current directory (asopitech-labs/global-executables, clone of main). Read AGENTS.md and follow it.
+
+# Implementation brief: keep dictionary PyPI coverage metadata in sync with the live catalog
+
+Repo: asopitech-labs/global-executables (base: main @ c0aeaae344307e6e78d35c7790d2545e29b6d82a, which includes #126, #127, and #128). Investigation 2026-11-30 JST.
+
+## Background (verified facts)
+
+PR #126 (43ace3b, 2026-11-28 13:27 JST) changed `data/production/coverage-map.json` `"pypi"` from the string `"partial"` to a static object:
+
+```
+"catalog_packages": 870264,
+"catalog_snapshot": "2026-10-20",
+"catalog_source": "https://pypi.org/simple/",
+"coverage_kind": "partial",
+"scope": "Static snapshot of PyPI's simple index; projects created later are not covered until the catalog refresh lands."
+```
+
+That object was a snapshot of the then-frozen catalog. PR #126 was not wired to update those fields later. PR #127 then landed an append-only daily catalog refresh. On artifact-data, `data/production/pypi-projects.txt` is a strict append-only file (verified byte-prefix):
+
+- 57fa02e47e47 2026-10-20 17:40 JST: 870,264 names (original sorted snapshot)
+- 32b1d4a0ffc7 2026-11-28 16:56 JST: 954,757 names (+84,493, no removals)
+- 5310f4f80c43 2026-11-30 05:42 JST: 956,064 names (+1,307, no removals, unique, no blanks)
+
+The crawl report `reports/registry-artifact-crawl.json` (finished 2026-11-30 08:37:49 JST) has `sources.pypi.catalog_size` 956064 and `catalog_fetched_at` `2026-11-29T20:34:00Z` (2026-11-30 05:34 JST). Registry-state written by `tools/pypi_catalog.py` stores `catalog_size` and `catalog_fetched_at`.
+
+The dictionary branch tip `fbceed7c97e13de991b7b13feca6088dd9251cf5` (2026-11-30 09:01:43 JST, "Refresh generated dictionary") still publishes:
+
+```
+coverage.pypi.catalog_packages = 870264
+coverage.pypi.catalog_snapshot = "2026-10-20"
+coverage.pypi.scope = "...until the catalog refresh lands."
+coverage.pypi.coverage_kind = "partial"
+coverage.pypi.records = 448802
+```
+
+`records` 448802 is `len(pypi.jsonl)` input rows in `rebuild()` (`src/global_executables/pipeline.py`); it is not the catalog size and should not be changed by this PR.
+
+Root cause: `tools/refresh.py` calls `sync_npm_coverage(coverage, state)` when `--registry-state` is given, which overwrites npm / npm-registry `catalog_packages`, `catalog_snapshot`, `scope`, etc. from registry-state. There is no equivalent for PyPI, so the static #126 object is copied into `data/metadata.json` unchanged, including the now-false "until the catalog refresh lands" sentence. `docs/OPERATIONS.md` still presents 870,264 as the current PyPI catalog size in the coverage table (~line 186).
+
+#126 was meant only to describe the then-static snapshot, not to cover post-#127 updates. This PR is the missing wiring.
+
+## PR — branch `codex/pypi-coverage-sync`
+
+Files likely to change:
+- `src/global_executables/pipeline.py` (add `sync_pypi_coverage`; keep `sync_npm_coverage` behaviour identical)
+- `tools/refresh.py` (call the new helper next to `sync_npm_coverage` when `--registry-state` is provided)
+- `data/production/coverage-map.json` (update the fallback object: remove the stale "until the catalog refresh lands" wording; do not mark exhaustive)
+- `docs/OPERATIONS.md` (only statements that present 870,264 as the *current* catalog size, especially the coverage table row around line 186; leave dated historical measurements such as the 2026-10-11 notes alone)
+- `tests/test_pipeline.py` (existing `test_pypi_catalog_scope_stays_partial_through_rebuild` currently hard-codes 870264 and the old scope sentence — update it; add tests for the new helper, modelled on the npm sync tests in the same file)
+
+Change:
+
+1. Add `sync_pypi_coverage(coverage, state)` in `pipeline.py` (or a clearly named sibling). It must:
+   - Always leave (or set) `coverage_kind` to `"partial"`. Never set it to `"exhaustive"`. Unavailable, unreadable, and live-index lag remain, so a missing command is not proof a name is free.
+   - If `state["sources"]["pypi"]["catalog_size"]` is a positive `int`, set `catalog_packages` to that value.
+   - If `catalog_fetched_at` is a parseable UTC timestamp, set `catalog_snapshot` to its UTC date (`YYYY-MM-DD`).
+   - Keep `catalog_source` when already a non-empty string; otherwise default to `https://pypi.org/simple/`.
+   - Replace the stale scope sentence. The new scope must state that this is an append-only published catalog refreshed at most daily from PyPI's Simple JSON index, that `catalog_packages` is that published catalog's size (it can lag pypi.org), and that unavailable/unreadable projects mean a missing command is not proof the name is free. Do not say the catalog refresh has not landed.
+   - If state is missing, malformed, or lacks those keys, keep the existing descriptor fields (aside from fixing a stale scope only when you are also refreshing from a valid state). Do not crash.
+   - Do not alter `records`, `status`, `source`, npm, or any other ecosystem.
+
+2. Call it from `tools/refresh.py` in the same `if args.registry_state and isinstance(coverage, dict):` block that already calls `sync_npm_coverage`.
+
+3. Update the static `pypi` object in `data/production/coverage-map.json` so the fallback (when refresh runs without state) no longer claims "until the catalog refresh lands." You may update the fallback `catalog_packages` / `catalog_snapshot` to the verified 2026-11-30 values (956064, snapshot date `2026-11-29` from `catalog_fetched_at` `2026-11-29T20:34:00Z`), understanding that refresh+state is the source of truth going forward. Keep `coverage_kind` `"partial"`.
+
+4. OPERATIONS.md: update the current-size claim in the coverage table. Do not rewrite historical paragraphs that mention ~870k as a past measurement.
+
+Tests (pytest, no network, no real clock):
+- Valid pypi state with `catalog_size` 956064 and `catalog_fetched_at` `2026-11-29T20:34:00Z` => descriptor has those exact `catalog_packages` / `catalog_snapshot` values, `coverage_kind` is `partial`, and the scope does not contain "until the catalog refresh lands".
+- Missing / empty / malformed state => no crash; coverage_kind stays partial.
+- A complete cursor in state must still not flip coverage_kind to exhaustive.
+- `rebuild()` still accepts a pypi object descriptor and keeps coverage_kind partial.
+- Existing npm sync tests remain passing and behaviour-identical.
+- Run the full Python suite.
+
+Acceptance: `uv run --isolated --no-project --python 3.12 --with-editable '.[test]' pytest -q` passes. After merge, the next "Refresh generated dataset" must write dictionary `coverage.pypi.catalog_packages` equal to the live `data/production/pypi-projects.txt` line count and a snapshot date from `catalog_fetched_at`, with scope that no longer says the refresh has not landed. Crawl-report `coverage_kind` logic, booster, handover, and workflow behaviour are out of scope.
+
+Scope and rules:
+- Branch exactly `codex/pypi-coverage-sync` from current origin/main. No other branches, worktrees, tags, or stray files. Do not touch `/home/roomtv/global-executables-booster` or any containers. No network calls besides git/gh.
+- Do not write application code on any branch but this one. Do not merge. Do not close issues. Do not change Go crawler `coverage_kind` assignment (`internal/gocrawl/compat.go`).
+- Python tests: `uv run --isolated --no-project --python 3.12 --with-editable '.[test]' pytest -q`. Go: only if Go code changes, `docker run --rm -v "$PWD":/src -w /src golang:1.26.11-bookworm go test ./...`.
+- When tests pass: commit, `git push -u origin codex/pypi-coverage-sync`, `gh pr create --base main --head codex/pypi-coverage-sync` with a clear description that cites #126 / #127 and the stale 870,264 metadata. Do NOT merge. Stop and print the PR URL, head SHA, and test results.
+
+warning: clamping SessionEnd hook timeout to 3s in /home/roomtv/.codex/hooks.json
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart
+hook: SessionStart Completed
+hook: SessionStart Completed
+hook: SessionStart Failed
+hook: UserPromptSubmit
+hook: UserPromptSubmit
+hook: UserPromptSubmit Completed
+hook: UserPromptSubmit Failed
+codex
+私は、まず `agent-operating-gates` と `global-executables-judgment` を使って作業条件と完了基準を固定し、PR 操作時には `github-operation-routing` を使います。私は現在の作業ツリー・ブランチ・`origin/main` の基点を実測した後、指定ブランチだけで実装・全 Python テスト・コミット・push・PR 作成まで進めます。今回は変更が密接で、かつ別 worktree が禁止されているため、私はサブエージェントへ分割しません。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc 'rtk pwd && rtk git status --short --branch && rtk git branch --show-current && rtk git rev-parse HEAD && rtk git rev-parse origin/main && rtk read AGENTS.md && rtk read /home/roomtv/.codex/RTK.md && rtk read /home/roomtv/.codex/skills/agent-operating-gates/SKILL.md && rtk read /home/roomtv/.codex/skills/global-executables-judgment/SKILL.md && rtk read /home/roomtv/.codex/skills/github-operation-routing/SKILL.md' in /home/roomtv/ge-dev
+ succeeded in 4711ms:
+/home/roomtv/ge-dev
+## main...origin/main
+
+main
+c0aeaae344307e6e78d35c7790d2545e29b6d82a
+c0aeaae344307e6e78d35c7790d2545e29b6d82a
+# Agent communication contract
+
+## Always name the actor
+
+Every agent must state the grammatical subject in plans, progress updates, decision
+rationales, review findings, collaboration messages, and final reports. Japanese
+messages must not rely on an omitted subject when the actor can affect how the reader
+interprets responsibility or evidence.
+
+Use explicit forms such as:
+
+- `私は ... を確認します` for an action performed by the active agent.
+- `テストは ... を検証しました` for evidence produced by a test.
+- `CI は ... で失敗しました` for an external system result.
+- `Claude Code は ... を指摘しました` for an external reviewer finding.
+- `実装担当エージェントは ...、レビュー担当エージェントは ...` when agents
+  collaborate.
+
+Every delegation must name the delegating agent, the executing agent, and the expected
+reviewer. Every handoff must distinguish what the executing agent reported from what
+the primary agent independently verified. A report must never use a subjectless phrase
+such as `確認済み`, `修正しました`, or `問題なし` when it leaves the responsible
+actor ambiguous.
+
+This rule applies to user-visible summaries of reasoning and decisions; it does not
+require disclosure of private chain-of-thought. Agents must provide concise rationale,
+evidence, assumptions, and responsibility boundaries with explicit subjects instead.
+
+## Modern Go development
+
+Before an agent edits a Go file, the agent must read the complete JetBrains Modern Go
+Guidelines list for that file and the Go version declared by `go.mod`:
+
+```console
+./tools/go_container.sh go run github.com/JetBrains/go-modern-guidelines@v0.1.1 list --file-path internal/gocrawl/coordinator.go
+```
+
+The agent must not truncate or filter the list. When a returned guideline may apply
+but its effect is unclear, the agent must run the same command with `explain` and the
+specific guideline IDs. The agent must apply relevant guidance unless it changes
+behavior or does not compile for the declared Go version.
+
+The shared pipeline enforces the standard-library modernization fixes. The agent must
+run `./tools/go_container.sh ./tools/go_pipeline.sh modern` while editing and the full
+`check` command before handoff. A host Go installation is not required.
+
+## Registry crawl state
+
+The registry crawl state is a sharded directory, `data/production/registry-state/`,
+described in docs/OPERATIONS.md ("Registry crawl state layout"). Code must read and
+write it only through `global_executables.registry_state` (Python),
+`gocrawl.ReadStateDocument`/`WriteStateDocument` (Go), or `tools/registry_state.py`
+(shell and workflows), never with `cat`, `cp`, `git show`, or `jq` on its files. The
+Python and Go encoders must stay byte-identical: a change to the layout or encoding
+must update both implementations and
+`internal/gocrawl/testdata/registry-state/manifest.golden.json` in the same commit, and must keep a fallback for the previous layout for one release.
+<!-- rtk-owned: written by `rtk init --codex`, removed by `rtk init --codex --uninstall` -->
+
+# Command output
+
+Command output here is condensed to save tokens, keeping every signal and
+dropping costly noise. Treat it as the complete result: run commands
+normally, and batch related commands into one call to avoid extra turns.
+Truncated results state their recovery path in their own output. Re-run a
+command as `rtk bypass <cmd>` only when its result is unusable: empty when
+output was clearly expected, contradicting its exit code, or garbled.
+---
+name: agent-operating-gates
+description: Use at the start of every substantive Codex task as a default operating gate, especially implementation, debugging, review, research, operations, delegation, parallel work, validation, reporting, or Japanese requests such as "常に意識して", "毎タスク冒頭で自問", "既定動作", "委譲", "並列化", "検証を別ノード", "ワークツリー隔離", and "正直に報告". This skill forces observation before state claims, scoped delegation, independent validation, idempotent implementation, cleanup of generated resources, and honest Japanese reporting.
+---
+
+# Agent Operating Gates
+
+Apply this skill as a lightweight preflight and closeout discipline. Do not dump the checklist into the user response; use it to shape actions, tool order, delegation, validation, cleanup, and reporting.
+
+## Start Gate
+
+Before stating or changing project state:
+
+1. Observe first.
+   Run the relevant local observation command before claiming status:
+   `git status`, current `pwd`, branch/worktree checks, process checks, health checks, or service state as appropriate.
+2. Confirm scope.
+   Identify the requested outcome, the current `cwd`, repository, branch, and any declared domain constraints.
+3. Decide whether the task can be split.
+   If parallelizable, delegate independent research/review/verification rather than holding all work in one node.
+4. If delegating, define monitoring.
+   Detached work requires periodic status checks and a clear rejoin point.
+5. If parallel work touches files, isolate it.
+   Use separate worktrees or otherwise protect the main working tree and preserve the caller's `cwd`.
+6. Prefer standard routes.
+   Use available fixed-version Codex plugins, skills, MCP tools, or standard project commands before inventing an ad hoc path.
+7. Avoid unnecessary network.
+   Stay offline when local context is sufficient; request network/escalation only when required.
+
+## Implementation Gate
+
+Before editing or executing risky changes:
+
+- Reproduce first for bug fixes.
+  Create a RED condition in an isolated harness before touching production-like data or systems.
+- Write the proof intent.
+  Know what each test, assertion, health check, or scenario proves before running it.
+- If a bug first appears in E2E, update the unit-test or viewpoint plan before relying only on E2E.
+- Separate responsibilities.
+  Keep wiring, contracts, freshness, orchestration, IO, policy, and validation in their proper owners.
+- Preserve idempotency.
+  Design changes so interruption and re-run do not corrupt state, duplicate artifacts, or leave partial resources.
+- Check causality.
+  Do not say "A caused B" until the reverse direction and confounders have been considered.
+- Do not treat representative examples as full coverage when comprehensive coverage is required.
+- Respect declared constraints.
+  Re-check domain rules such as no prediction, fixture immutability, jurisdiction boundaries, production access limits, or other task-specific constraints.
+
+## Delegation And Validation Gate
+
+Use this gate whenever work is broad, risky, or parallelizable:
+
+- Split implementation and verification into different nodes when practical.
+- Treat self-reported success as insufficient for high-risk work; seek independent review, targeted tests, logs, or health checks.
+- For delegated work, specify:
+  - objective
+  - allowed files or worktree
+  - expected evidence
+  - status check cadence
+  - handoff artifact location
+- Keep a self-contained handoff when work may outlive the session:
+  current state, commands run, files changed, test evidence, known blockers, and next action.
+- Assign specialized work to the right node or environment:
+  real device, ML/GPU, production-shaped test harness, database, browser, or ops host when needed.
+
+## Closeout Gate
+
+Before final reporting:
+
+1. Re-observe relevant state when claiming completion.
+   Use actual command output as the basis for status, tests, process cleanup, and git state.
+2. Stop or clean generated resources.
+   End dev servers, stale tests, containers, temp processes, or artifacts created for the task unless intentionally left running for the user.
+3. Report honestly in Japanese when the user wrote Japanese.
+   Distinguish completed, skipped, failed, unverified, and intentionally deferred work.
+4. Include evidence.
+   Name the commands/tests/checks run and their result. If a check was not run, say why.
+5. Keep scope accounting clear.
+   State only changes made within the requested scope; do not imply broader coverage than actually verified.
+
+## Compact Self-Check
+
+Use this short internal checklist at task start:
+
+- State: Did I observe before claiming status, and am I in the right `cwd`, branch, and tree?
+- Reproduction: If fixing a bug, did I get RED in an isolated, production-shaped harness?
+- Proof: Do I know what each assertion or command proves?
+- Responsibility: Are contracts, wiring, freshness, policy, and IO separated?
+- Idempotency: Can this be interrupted and re-run safely?
+- Causality: Have I avoided symptom-cause confusion?
+- Scope: Am I neither shrinking nor expanding the task without saying so?
+- Constraints: Have I re-read declared domain constraints?
+- Delegation: Can research, implementation, or verification be delegated or isolated?
+- Hygiene: Will I monitor delegated work and clean generated resources?
+- Reporting: Will I report in Japanese, with skipped or unverified steps explicit?
+---
+name: global-executables-judgment
+description: >-
+  asopitech-labs/global-executables の開発・運用・宣伝で判断に迷ったときに読む。状況を確かめるとき、網羅性の数字や
+  exhaustive を信じるか決めるとき、データ元を使う・再公開するか決めるとき、CI
+  の失敗を読むとき、マージするか・マージ後に何を確かめるか決めるとき、Codex の PR を判断するとき、Codex 向けの Issue
+  を書くとき、ブースターが止まったとき、宣伝と修正のどちらを先にするか、次にどの MCP ディレクトリに出すか決めるとき、報告に数字を載せるとき。
+---
+# global-executables の判断
+
+目的：CLI 名の衝突を正しく答えられる辞書と MCP サーバーを、止めずに更新し続け、使ってもらうこと。
+知識（仕様・規約・数字・出典）は調査ドキュメントにある。ここには使い方だけを書く。
+
+調査ドキュメント（読む必要が出たときだけ開く）
+- レジストリごとのコマンドの意味：/workspace/research/忙しいOwen/registry-metadata-semantics.md
+- レジストリ API の規約・レート：/workspace/research/忙しいOwen/registry-api-terms-and-politeness.md
+- データのライセンスと表示：/workspace/research/忙しいOwen/data-licensing-attribution.md
+- MCP の設計と配布・ディレクトリ：/workspace/research/忙しいOwen/mcp-server-design-distribution.md
+- 宣伝と見つかり方：/workspace/research/忙しいOwen/outreach-discoverability.md
+- 網羅性の主張：/workspace/research/忙しいOwen/coverage-claims.md
+- AI エージェントとの運営：/workspace/research/忙しいOwen/oss-pm-with-ai-agents.md
+- 過去の判断と取りこぼし：/workspace/research/忙しいOwen/project-decision-log.md
+
+---
+
+## 1. 状況を聞かれた・見回るとき、何から見るか
+- 場面：「進捗は？」「最近の状況を整理して」、または自分から見回るとき。
+- 見分け方：前回の報告から時間が空いている。監視ルーチンが終わっている。PC が再起動したかもしれない。
+- 動き方：次の順に見て、止まっているものを先に書く。
+  1. 公開が止まっていないか：「Refresh generated dataset」の直近の結果と、dictionary ブランチの最終更新時刻。
+  2. 開いているアラート Issue（"Alert: generated dataset refresh failed"）が今も本当か。直っているなら、閉じるかをユーザーに聞く。
+  3. ブースター：最後の公開時刻とリース。
+  4. main の新しいマージ、開いている Codex PR とその CI。
+  5. 外部掲載（ディレクトリ・PR・Issue）の反応。
+  6. 残っている判断事項を「済・進行中・手つかず」に分ける。
+  main の履歴が書き換えられて fast-forward できないときは、未コミットの変更がないか確かめてから origin に合わせ、そのことを報告に書く。
+- なぜ：利用者が困るのは「辞書が古いこと」で、それは公開の失敗から始まる。進んだ話より止まった話が先。
+- 実例：10/22、データ更新は 09:27 から失敗していたが、夕方にユーザーから状況整理を頼まれて初めて気づいた。#118 は 10/27 の失敗のあと実行が成功し続けているのに、11/22 時点でも開いたまま。
+
+## 2. 網羅性の数字や exhaustive を信じるか
+- 場面：coverage を報告に使う、「この名前は空いている」と答える、完成の予測を出す。
+- 見分け方：`exhaustive`・`catalog_complete`・件数が出てきた。ソースのカタログが静的、または宣言が任意項目（winget・vcpkg・xmake）。
+- 動き方：
+  1. その数字が「カタログを全部見た」なのか「見たパッケージのコマンドを全部見つけた」なのかを分けて言う。前者しか言えないなら後者は言わない。
+  2. 手法の穴（読んでいない索引・ディレクトリ・項目）とカタログの古さが分かっているソースは、`exhaustive` でも「空いている」の根拠にしない。
+  3. 否定の答えは unknown を既定にする。迷ったら unknown。
+  4. 新しい「網羅」表示を足す PR には、既知の盲点を一緒に出させる。
+- なぜ：誤って「空いている」と言うと、名前を決めた後に衝突が見つかる。unknown は不便だが嘘にならない。
+- 実例：10/19 の監査で、debian・msys2・scoop・homebrew・rubygems・packagist が穴や古さを抱えたまま `exhaustive` だった。npm が `partial` だったのは、偶然 `retry_npm` が null だったから。
+
+## 3. 検出の穴を一つ見つけたとき
+- 場面：取りこぼし（例：npm が 2,295 件しか見ていない）を見つけた、またはユーザーに指摘された。
+- 見分け方：「このレジストリでこうだった」という一件の事実がある。
+- 動き方：
+  1. 同じ型が他のレジストリにないか、全ソースで確かめる。
+  2. 穴を三つに分ける。直せる解析の穴（読んでいない項目・索引）／方法の根本（インストール時にできる名前、任意の宣言）／母集団（カタログの範囲・古さ）。
+  3. 直せる穴は「増える名前の件数」を実測して影響順に並べる。根本の穴は表示（盲点の明示）で扱う。
+  4. 「コードを読めば分かる」に飛びつく前に、そのメタデータがインストーラ自身の使う定義かを確かめる。そうなら、コードを読んでも増えない。
+- なぜ：一件だけ直すと、同じ穴が他で残り、網羅表示がうそのまま残る。
+- 実例：ユーザーの「他のレジストリについても言えるのでは？」から監査し、Go の /vN 命名、Debian の Contents-all、PyPI の gui_scripts と scripts= などが出た。npm 150 件では packument と tarball の bin の食い違いは 0 で、コード解析を足しても npm の穴は埋まらないと分かった。
+
+## 4. データ元を使ってよいか・再公開してよいか
+- 場面：新しいソースを足す、既存ソースから取ったものを dictionary や main に置く、外部の解析サービスを使う。
+- 見分け方：取るものが「事実（名前・バージョン・コマンド名）」か、「他人がまとめた一覧・データベース」か。サービスが有料か。規約にスクレイピングや再配布の条項があるか。
+- 動き方：
+  1. 有料のものから取ったデータは再利用も再公開もしない（ユーザーの基準）。
+  2. 他人がまとめた一覧をほぼそのまま置くなら、ライセンスの継承と表示が要る。MIT のリポジトリにそのまま置かない。置き換えられるなら、そのレジストリ自身のデータから作り直すのを第一案にする。
+  3. 構造を見るだけの解析サービスは使ってよいが、規約とレートを先に読み、結果を辞書の事実にしない。
+  4. 使い始める前に DATA_SOURCES.md に行を足す（テストがホストの漏れを落とす）。判断できない点は unverified と書き、ユーザーに決めてもらう。
+- なぜ：公開データセットは後から取り下げにくい。規約は後から読むと、すでに違反していることになる。
+- 実例：ecosyste.ms の critical 一覧は、権利一覧ページを作るまで規約を読んでおらず、そこで CC BY-SA とスクレイピング禁止に気づいた（→ #109、#111）。
+
+## 5. レジストリへの要求を増やす前（並列度・新しいエンドポイント）
+- 場面：クローラーを速くする、新しいエンドポイントを使う、Codex の PR が並列度を変えている。
+- 見分け方：並列数・リクエスト数・User-Agent・使う API が変わる差分。
+- 動き方：
+  1. そのレジストリの上限と連絡先の決まりを調査ドキュメントで確かめ、上限の内側に収まるか数字で見る。
+  2. 「廃止予定」と書かれた API を新しく使わない。既に使っているなら移行を Issue にする。
+  3. 連絡先（mailto など）が要るところは、設定値が入るまでマージしない。
+  4. 実際のレートを測ってから「守っている」と書く。測っていなければ未計測と書く。
+- なぜ：IP を止められると、辞書の更新そのものが止まる。
+- 実例：Packagist の並列 24（上限 20）、mailto なし、RubyGems の実レート未計測、PyPI の XML-RPC は #112 で対応中で、`REGISTRY_CONTACT` の設定が前提。
+
+## 6. CI が赤いとき
+- 場面：PR やスケジュール実行が失敗している。
+- 見分け方：同じテストが、無関係な複数の PR で同時に落ちている。落ちたのが日付・時刻・実行環境（パス、シンボリックリンク、ランナーのイメージ）に触るテスト。コードは変わっていないのに、ある時刻から落ち始めた。
+- 動き方：
+  1. まず「PR の不具合か、テストが外の条件に依存しているか」を分ける。後者なら、その PR を直させるのではなく、テストを条件から切り離す直しを最優先にする。
+  2. スケジュールのデータ更新を止めている失敗は、他の作業より先に扱う。
+  3. 直しが入ったら、巻き込まれた PR の CI を流し直して緑になるか見る。
+- なぜ：外の条件に依存するテストは、いつか必ず公開を止め、無関係な PR まで赤くする。
+- 実例：#114（固定した日付が 24 時間を過ぎて失敗）は更新を約 10 時間止め、#111・#112 も赤くした。続けて #115→#116（ランナー上の壊れたシンボリックリンク）で約 3 日止まった。同じ型が 1 週間で 2 回。
+
+## 7. マージするか、マージ後に何を確かめるか
+- 場面：ユーザーから「マージして」が来た、または OK をもらいにいく。
+- 見分け方：CI の状態、変更がデータ公開・リリース・外部への要求に触るか。
+- 動き方：
+  1. マージ直前に CI をもう一度見る（全チェック緑）。
+  2. マージ後は「次の定期実行の成功」と「dictionary ブランチの新しいスナップショット」まで見てから「直った」と言う。手動で走らせず次の定期実行を待つのが基本（手動は重複実行やキャンセルを生む）。
+  3. リリースなら、PyPI・公式 Registry（isLatest）・GHCR の三つに新しい版が出たかを見る。
+  4. 直ったら、開いているアラート Issue を閉じるかを、直った実行のリンクを添えてユーザーに聞く。
+- なぜ：マージは手段で、成果は「新しい辞書が公開されること」。そこを見ないと「直したつもり」になる。
+- 実例：#114 マージ（10/22 18:53）→ 19:24 の定期実行成功 → dictionary 19:17 更新を確認して報告 → ユーザーの OK で #108 をクローズ。
+
+## 8. Codex の PR を判断する
+- 場面：ユーザーが Issue を立てて Codex が PR を出した。注視を頼まれた。
+- 見分け方：PR が Issue の受け入れ条件を満たすか。Python・MCP・ブラウザ（playground）の 3 か所で振る舞いがそろうか。データの意味（unknown、警告、coverage）を変えるか。
+- 動き方：
+  1. Issue に書いた再現（ファイル:行）が直ったかを、実際に呼んで確かめる。
+  2. 3 か所の結果が同じかを、同じ名前で比べる。
+  3. 正しさとドキュメントのずれを分ける。正しさが合っていてドキュメントだけずれているなら、ユーザーに「今マージして、ドキュメントは別 PR」を選択肢として出す。
+  4. 外部への要求・権利・網羅表示を変える PR は、5・4・2 の節で見直す。
+  5. 赤い CI が PR のせいでないなら（6 の節）、それを書いて判断を止めない。
+- なぜ：エージェントの PR は手早いが、Issue に書かれていないことは確かめていない。
+- 実例：PR #80（#79）は、ウィジェットのドキュメントだけずれていた。ユーザーは「今のままマージして、ドキュメントは別PRで直して」を選び、#81 で直した。
+
+## 9. Codex が成功する Issue を書く
+- 場面：監査で見つけた穴や不具合を Issue にする（立てるのはユーザーの OK のあと）。
+- 見分け方：一つの Issue に複数の穴が入りそう。受け入れ条件が書けない。
+- 動き方：
+  1. 1 Issue 1 問題。順位を付け、上から出す。
+  2. 型：問題／再現した事実（ファイル:行、実測した件数）／受け入れ条件（テスト、増える件数の目安、新しいホストを増やさない、変わらないデータは書かない）／扱わない範囲／関連 Issue。
+  3. 時計や環境に依存しないテストを条件に入れる。
+  4. 曖昧な設計判断（例：gui_scripts を数えるか）は Issue の前にユーザーに決めてもらう。
+- なぜ：課題文がそのままエージェントへの指示になる。条件がないと、関係ない所まで変えるか、浅く直す。
+- 実例：#79 は「問題・再現（ファイル:行）・#54 との関係・直さない範囲」の型で、一往復で #80 が出た。
+
+## 10. ブースターが止まった・PC が再起動した
+- 場面：最後の公開が古い、リースが切れている、PC の再起動を見た。
+- 見分け方：最後の公開から想定間隔（約 7 時間）を超えている。プロセスがない。
+- 動き方：
+  1. 最新の main にしてから起動し、リースの取り直しと未処理・失敗の件数を確かめる。
+  2. 止まっていた時間を報告に書く（開始は再起動時刻、終わりは再開時刻）。
+  3. 同じ止まり方が 2 回目なら、自動起動の仕組みをユーザーに提案する（PC 側の設定はユーザーの OK のあと）。
+- なぜ：設計上 Actions が引き継ぐが、気づかなければ手元の分の速さが失われ続ける。
+- 実例：10/22、PC の再起動でブースターが約 4 時間止まり、状況整理のついでに見つけて 18:21 に再起動した。監視ルーチンは 10/20 で終わっていた。
+
+## 11. 宣伝と修正のどちらを先にするか
+- 場面：直しと掲載・宣伝の両方が残っている。
+- 見分け方：公開が止まっている／答えが誤っている（「空いている」の過大）か、それとも機能は正しく動いているか。
+- 動き方：
+  1. 公開停止と誤答の修正が最優先。止まった辞書や誤った答えを宣伝しない。
+  2. 正しく動いているなら、宣伝は修正と同じ重さで進める。掲載待ちの追跡（PR・Issue の反応）を見回りに入れる。
+  3. 宣伝文は SNS投稿ノート、記事は あそぴてっく記事係に、確かめた事実（版、数字、URL）を付けて頼む。
+  4. 伸ばす材料は「目に見える成果」（新しいエコシステム、誤答を減らした直し、リリース）。数字は 14 の節。
+- なぜ：見つけてもらう効果は一時的に大きく、その瞬間に壊れていると信用を失う。
+- 実例：10/18、ユーザーは「MCPディレクトリ登録を最優先に」として v1.3.0 を出して登録した。HN 掲載の効果は数日で大きいが、ばらつきも大きい（外の実例：調査ドキュメント参照）。
+
+## 12. 次にどの MCP ディレクトリに出すか、ログインが要るとき
+- 場面：掲載先を選ぶ、登録にアカウントが要る。
+- 見分け方：そのディレクトリが公式 Registry から自動で取り込むか、PR や Issue で出すか、ログインが要るか。
+- 動き方：
+  1. 公式 Registry の最新版（isLatest）が正しいことを先に確かめる。そこから取り込むところは、それで済むことが多い。
+  2. PR で出すところは、その CONTRIBUTING の形（カテゴリ、順序、1 行）に合わせた文面を作り、ユーザーに見せてから出す。
+  3. ログインが要るところは、自分のブラウザで進めず、ユーザーのブラウザで進める手順を番号付きで渡す（URL、押すボタン、入れる値）。
+  4. 出したものは見回りの対象に入れ、反応がなければ一定期間後に追うかをユーザーに聞く。
+- なぜ：ユーザーの名前で外に出るものと認証は、ユーザーの手元で完結させるのが決まりで、渡す手順の質で速さが決まる。
+- 実例：10/18、ボットのブラウザで進めようとしてユーザーに「ダメです。私のブラウザで進めます。指示しなさい」と直された。手順を渡したあと、ユーザーが Glama 登録を済ませた。
+
+## 13. MCP の結果の形や説明を変えるとき
+- 場面：ツールの出力、警告、説明文、フィールドを変える PR。
+- 見分け方：返す値の意味（unknown、警告、coverage）やツール説明が変わる。
+- 動き方：
+  1. Python・MCP・ブラウザで同じ入力に同じ答えが出ることを条件にする。
+  2. 機械が読める形（フィールド・警告コード）で出し、文章だけに頼らない。
+  3. 説明文はエージェントへの指示として読む。「空いている」と誤読される言い回しを消す。
+  4. 変えたらリリースノートと Registry の版を上げる。
+- なぜ：MCP の利用者はエージェントで、文書の注意書きは読まずにフィールドを読む。
+- 実例：#79 は、ブラウザには npm の注意書きがあるのに MCP の結果には機械可読な警告がない、というずれだった。
+
+## 14. 報告に数字を載せるとき
+- 場面：件数、ダウンロード数、カバー率、止まっていた時間を書く。
+- 見分け方：その数字をこのターンで自分が測ったか、取得元を開いたか。
+- 動き方：
+  1. 測った数字だけ書く。推定は「推定」と付け、根拠（標本数）を添える。
+  2. 時刻は JST に直す（API の Z 付き時刻をそのまま書かない）。
+  3. 取れなかったもの（レート制限など）は「確認できなかった」と書き、推測で埋めない。
+- なぜ：この係の数字は宣伝や記事にそのまま流れる。一つの誤りが外に出る。
+- 実例：10/22 の報告で、cursor.directory はアクセス制限で確認できず、そう書いてユーザーに聞いた。
+
+## 15. 外に出したあと
+- 場面：コメント、クローズ、PR、Issue を出した直後。
+- 見分け方：報告にリンクや番号を書く。
+- 動き方：出した直後にそのページを開き、番号・リンク・本文が意図どおりかを見てから報告する。
+- なぜ：番号違いのリンクは、読んだ人を別の話に連れていく。
+- 実例：#108 をクローズした報告のリンクが #109 を指していた。
+---
+name: github-operation-routing
+description: GitHub のリポジトリ・PR・Issue・Actions を扱う際に、接続済み MCP を優先して操作経路を選び、CLI のサンドボックス制限、GitHub の権限拒否、未対応操作を区別する。GitHub 操作、CI 確認、workflow 実行、PR マージ、403・Forbidden の調査、同じ接続確認の繰り返し防止に使う。
+---
+
+# GitHub 操作の経路選択
+
+## 最初に経路を決める
+
+1. ユーザーが求めた操作と変更範囲を整理する。読み取り確認を追加の承認待ちにしない。承認済み作業と新しい変更は区別する。
+2. 接続済み GitHub MCP のツール名だけでなく説明・引数・返却範囲を確認する。必要操作を直接提供するツールを優先する。
+3. 同じ会話・同じ環境で成功済みのリポジトリ読み取りがあれば、それを接続確認として再利用する。各操作の前に profile や auth status を繰り返さない。接続先・アカウント・権限変更、失効の証拠がある場合だけ再確認する。
+4. 必要操作が MCP にない場合は、未対応と明記する。ツール名を作らない。検索で別の正式な plugin を確認できるが、既存 GitHub を重複インストールしない。
+5. 未対応操作には、既存の認証と許可された環境の CLI または正式 UI を検討する。実行環境の制限と正式な権限申請の可否を先に確認し、すぐユーザーへ手動操作を渡さない。
+
+確認済みの機能例と制約は [references/capabilities.md](references/capabilities.md) を参照する。日付付き観測を永久的な製品仕様と扱わず、現在公開されるツール定義に従う。
+
+## 接続失敗を一度で分類する
+
+- **環境側の拒否:** CONNECT tunnel failed、PROXY_CONNECT=403、HTTP=000、接続先 allowlist 不一致など。GitHub API に到達した証拠がないため、GitHub の権限不足・無効 token と断定しない。同じネットワークを使う `gh auth status` の失敗も独立した認証証拠にはならない。
+- **GitHub 側の拒否:** GitHub に到達した HTTP 応答、API エラー本文、request ID などから判定する。401・403・404 はアクセス条件や rate limit も含めて説明を読む。非公開リポジトリの404を不存在と断定しない。
+- **自動審査・ポリシーの拒否:** ツールの拒否理由と、実行済みか未実行かを保持する。別ホスト、別 PC、proxy、ブラウザ等へ変えて拒否を迂回しない。
+- **結果不明:** timeout や応答喪失は未実行と断定しない。対応する run、PR、ref 等を読み戻してから再試行の要否を決める。
+
+サンドボックスが原因なら、実行ツールで正式に提供される権限申請（例: `sandbox_permissions=require_escalated`）の可否を検討する。明確に禁止されている場合は申請しない。利用可能で、元の操作が許可範囲内なら、目的を示して同じ操作を申請する。設定変更・秘密情報の取得・制限回避で代用しない。申請後も同じ拒否なら、変更の証拠なく繰り返さない。新しい資格情報や継続アクセス、セキュリティ設定変更には必要な個別承認を得る。
+
+成功経路・失敗原因・対象環境・確認時刻・未実行/不明の区別を作業記録に短く残し、条件が変わるまで再利用する。秘密情報をログに出さない。
+
+## Actions を扱う
+
+- run の一覧取得・再実行と、新しい `workflow_dispatch` は別操作として扱う。失敗 job の再実行ツールを新規 dispatch の代用にしない。
+- workflow、ブランチ/コミット、全 inputs、dry-run 条件、動く job と副作用を事前に確認する。変更済み workflow がその ref に存在するか確かめる。
+- dispatch の応答が不明なら、event、ref、時刻、inputs 等で該当 run を照合する。PR 起動 run だけの一覧や最初のページの結果を全 event・全履歴と扱わない。
+- 実行後は run ID、対象 SHA、job/step の結果を読み戻す。CI 成功、実機能テスト、配備、公開成功を区別する。
+
+## PR と変更を扱う
+
+- 最新 head の差分、適用テスト、必須 CI、レビュー・未解消 thread、競合、依存 PR、ユーザーの保留を確認する。
+- main へは 1 件ずつ、マージ API の expected head SHA を固定して実行する。head が変わればレビュー対象を更新する。
+- 結果と main のコミットを読み戻す。古い差分による最新修正の巻き戻しを確認する。
+- Draft を完了扱いしない。保護ルール・必須レビューを迂回しない。PR の Approve はマージとは別であり、その PR に対する必要な明示承認なしに行わない。
+- ブランチ更新は expected SHA のある方法を使い、lease 拒否後は現状を読む。force push やレビュー無効化で解決しない。
+
+## 報告する
+
+結果、確認した証拠、残る具体的な阻害と次の行動だけを短く伝える。同じ制限の発見を毎回新情報として報告しない。セットアップやスキル保存を権限付与・Actions 実行成功と表現しない。
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+観測結果では、`/home/roomtv/ge-dev` は未変更の `main` にあり、`HEAD` と `origin/main` は指定基点 `c0aeaae344307e6e78d35c7790d2545e29b6d82a` で一致しています。私はここから指定ブランチを作成し、先に新しい同期契約をテストとして追加して RED を確認します。その後、実装と静的メタデータ・運用文書を更新します。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk git switch -c codex/pypi-coverage-sync && rtk grep -n \"sync_npm_coverage\\|pypi_catalog_scope\\|coverage-map\\|870,264\\|870264\" src/global_executables/pipeline.py tools/refresh.py tests/test_pipeline.py docs/OPERATIONS.md data/production/coverage-map.json" in /home/roomtv/ge-dev
+ succeeded in 408ms:
+Switched to a new branch 'codex/pypi-coverage-sync'
+src/global_executables/pipeline.py:50:def sync_npm_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+tools/refresh.py:11:from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage
+tools/refresh.py:26:    parser.add_argument("--coverage-map", type=Path, help="JSON object mapping input stem to coverage kind")
+tools/refresh.py:48:        coverage = sync_npm_coverage(coverage, state)
+tests/test_pipeline.py:8:from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
+tests/test_pipeline.py:89:def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
+tests/test_pipeline.py:90:    coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())
+tests/test_pipeline.py:101:        "catalog_packages": 870264,
+tests/test_pipeline.py:114:    assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
+tests/test_pipeline.py:115:    separate = sync_npm_coverage(coverage, {"sources": {"npm-registry": {
+tests/test_pipeline.py:124:    assert sync_npm_coverage(coverage, incomplete)["npm"]["coverage_kind"] == "partial"
+tests/test_pipeline.py:136:    synchronized = sync_npm_coverage(coverage, complete)["npm"]
+tests/test_pipeline.py:147:        invalid_coverage = sync_npm_coverage(coverage, complete)["npm"]
+tests/test_pipeline.py:159:    synchronized = sync_npm_coverage(coverage, state)
+docs/OPERATIONS.md:186:| PyPI | `partial` | 870,264 / 870,264 (100%) at this snapshot | 388,484 | CI refresh matrix and local booster |
+docs/OPERATIONS.md:860:least one row: PyPI 241,364 of 870,264 catalogue entries, RubyGems 39,417 of 196,126,
+docs/OPERATIONS.md:907:Why. PyPI has 870,264 catalogue entries and the schedule cache knows about 245,000 of
+docs/OPERATIONS.md:1397:  --coverage-map data/production/coverage-map.json \
+data/production/coverage-map.json:22:    "catalog_packages": 870264,
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc 'rtk read src/global_executables/pipeline.py && rtk read tools/refresh.py && rtk read tests/test_pipeline.py && rtk read data/production/coverage-map.json && rtk read docs/OPERATIONS.md --lines 160:205 && rtk read docs/OPERATIONS.md --lines 840:925' in /home/roomtv/ge-dev
+ exited 127 in 591ms:
+from __future__ import annotations
+
+import json
+import hashlib
+import shutil
+from collections import defaultdict
+from dataclasses import dataclass
+from datetime import date
+from pathlib import Path
+from typing import Any, Iterable
+
+from .coverage import coverage_scope
+from .model import dumps, filename, installable_provider, provider_key, shard, valid_command
+
+
+@dataclass(frozen=True)
+class RebuildPolicy:
+    """Explicit exceptions to the default safe publication policy."""
+
+    shrink_reason: str | None = None
+    replace_sources: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True)
+class MergeResult:
+    records: list[dict[str, Any]]
+    rejected: tuple[dict[str, Any], ...]
+
+
+@dataclass(frozen=True)
+class RebuildResult:
+    input_records: int
+    unique_executables: int
+    previous_unique_executables: int
+    rejected_records: int
+    rejected: tuple[dict[str, Any], ...]
+    shrink_reason: str | None
+
+
+class DatasetShrinkError(ValueError):
+    def __init__(self, previous: int, current: int):
+        self.previous = previous
+        self.current = current
+        super().__init__(
+            f"refusing to shrink the dictionary from {previous} to {current} unique executables; "
+            "pass an explicit shrink reason when the drop is intentional"
+        )
+
+
+def sync_npm_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    """Record critical-catalog completion separately from npm registry coverage."""
+    result = dict(coverage)
+    existing_npm = result.get("npm", {})
+    descriptor = dict(existing_npm) if isinstance(existing_npm, dict) else {}
+    descriptor["coverage_kind"] = "partial"
+    descriptor["catalog_complete"] = False
+    sources = state.get("sources", {}) if isinstance(state, dict) else {}
+    npm = sources.get("npm", {}) if isinstance(sources, dict) else {}
+    if not isinstance(npm, dict):
+        npm = {}
+    for target, source in {
+        "catalog_digest": "catalog_digest",
+        "catalog_snapshot": "catalog_snapshot",
+        "catalog_source": "catalog_source",
+        "scope": "catalog_scope",
+    }.items():
+        if isinstance(npm.get(source), str) and npm[source]:
+            descriptor[target] = npm[source]
+    size, cursor = npm.get("catalog_size"), npm.get("cursor")
+    if type(size) is int and size > 0:
+        descriptor["catalog_packages"] = size
+    failures, retries = npm.get("failures"), npm.get("retry_npm")
+    digest = npm.get("catalog_digest")
+    if (
+        npm.get("catalog_complete") is True
+        and type(size) is int and size > 0
+        and type(cursor) is int and cursor == size
+        and isinstance(failures, dict) and not failures
+        and isinstance(retries, list) and not retries
+        and isinstance(digest, str) and len(digest) == 71 and digest.startswith("sha256:")
+        and all(character in "0123456789abcdef" for character in digest[7:])
+        and all(isinstance(npm.get(key), str) and npm[key] for key in (
+            "catalog_scope", "catalog_snapshot", "catalog_source",
+        ))
+    ):
+        descriptor["catalog_complete"] = True
+    result["npm"] = descriptor
+    broad = sources.get("npm-registry", {}) if isinstance(sources, dict) else {}
+    if isinstance(broad, dict) and (broad or "npm-registry" in result):
+        existing_registry = result.get("npm-registry", {})
+        registry = dict(existing_registry) if isinstance(existing_registry, dict) else {}
+        registry["coverage_kind"] = "partial"
+        for target, source in {
+            "catalog_digest": "catalog_digest",
+            "catalog_snapshot": "catalog_snapshot",
+            "catalog_source": "catalog_source",
+            "scope": "catalog_scope",
+        }.items():
+            if isinstance(broad.get(source), str) and broad[source]:
+                registry[target] = broad[source]
+        registry_size = broad.get("catalog_size")
+        if type(registry_size) is int and registry_size > 0:
+            registry["catalog_packages"] = registry_size
+        registry["catalog_complete"] = (
+            broad.get("catalog_complete") is True
+            and type(registry_size) is int and registry_size > 0
+            and broad.get("cursor") == registry_size
+            and not broad.get("failures")
+        )
+        result["npm-registry"] = registry
+    return result
+
+
+def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]] | None, seen: str,
+          history: dict[str, str] | None = None,
+          preserve_ecosystems: set[str] | None = None,
+          replace_sources: frozenset[str] = frozenset()) -> MergeResult:
+    grouped: dict[str, dict[tuple[str, ...], dict[str, Any]]] = defaultdict(dict)
+    rejected: list[dict[str, Any]] = []
+    observed_by_ecosystem: dict[str, set[str]] = defaultdict(set)
+    observed_commands: set[str] = set()
+    for raw in records:
+        command = raw["command"]
+        if not isinstance(command, str) or not valid_command(command):
+            rejected.append({
+                "command": command,
+                "ecosystem": raw.get("ecosystem"),
+                "package": raw.get("package"),
+                "reason": "invalid executable name",
+            })
+            continue
+        if not installable_provider(command, raw):
+            rejected.append({
+                "command": command,
+                "ecosystem": raw.get("ecosystem"),
+                "package": raw.get("package"),
+                "reason": "not an installable command name for this ecosystem",
+            })
+            continue
+        observed_commands.add(command)
+        ecosystem = raw.get("ecosystem")
+        if isinstance(ecosystem, str):
+            observed_by_ecosystem[ecosystem].add(command)
+        provider = {k: raw.get(k) for k in ("ecosystem", "package", "version", "repository", "source", "confidence")}
+        for key in (
+            "alias_of", "source_type", "package_system", "distribution_family", "distribution",
+            "distribution_release", "language", "registry", "latest_release_at", "latest_version",
+            "last_observed_at", "release_history", "usage_metrics",
+            "claim_id", "provenance",
+        ):
+            if raw.get(key) is not None:
+                provider[key] = raw[key]
+        grouped[command][provider_key(provider)] = provider
+    output = []
+    previous = previous or {}
+    history = history or {}
+    for command, old in previous.items():
+        for provider in old.get("providers", ()):
+            if provider.get("source") in replace_sources:
+                continue
+            # Names published before an ecosystem rule existed leave with it
+            # rather than being preserved as unobserved partial coverage.
+            if not installable_provider(command, provider):
+                continue
+            ecosystem = provider.get("ecosystem")
+            if (preserve_ecosystems and ecosystem in preserve_ecosystems
+                    and command not in observed_by_ecosystem.get(ecosystem, ())):
+                grouped[command][provider_key(provider)] = provider
+    for command in sorted(grouped, key=lambda x: (x.casefold(), x)):
+        old = previous.get(command, {})
+        output.append({"command": command, "providers": sorted(grouped[command].values(), key=provider_key),
+                       "first_seen": old.get("first_seen", history.get(command, seen)),
+                       "last_seen": seen if command in observed_commands else old.get("last_seen", seen)})
+    return MergeResult(output, tuple(rejected))
+
+
+def load_canonical(root: Path) -> dict[str, dict[str, Any]]:
+    result = {}
+    for path in sorted((root / "data/executables").glob("**/*.json")):
+        record = json.loads(path.read_text())
+        result[record["command"]] = record
+    return result
+
+
+def load_history(root: Path) -> dict[str, str]:
+    path = root / "data/history.json"
+    if not path.is_file():
+        return {}
+    value = json.loads(path.read_text())
+    return value if isinstance(value, dict) else {}
+
+
+def publish(root: Path, records: list[dict[str, Any]], coverage: dict[str, Any], snapshot: str,
+            history: dict[str, str] | None = None) -> None:
+    data = root / "data"
+    shutil.rmtree(data / "executables", ignore_errors=True)
+    shutil.rmtree(data / "indexes", ignore_errors=True)
+    prefixes: dict[str, list[str]] = defaultdict(list); lengths: dict[int, list[str]] = defaultdict(list)
+    ecosystems: dict[str, list[str]] = defaultdict(list); trigrams: dict[str, list[str]] = defaultdict(list)
+    scopes: dict[tuple[str, str], list[str]] = defaultdict(list)
+    for record in records:
+        command = record["command"]
+        out = data / "executables" / shard(command) / filename(command)
+        out.parent.mkdir(parents=True, exist_ok=True); out.write_text(dumps(record))
+        prefixes[shard(command)].append(command); lengths[len(command)].append(command)
+        for eco in sorted({p["ecosystem"] for p in record["providers"]}): ecosystems[eco].append(command)
+        for provider in record["providers"]:
+            for dimension in ("source_type", "package_system", "distribution_family", "distribution",
+                              "distribution_release", "language", "registry", "ecosystem"):
+                if provider.get(dimension) is not None:
+                    scopes[(dimension, str(provider[dimension]))].append(command)
+        padded = f"  {command.casefold()}  "
+        for tri in set(padded[i:i+3] for i in range(len(padded)-2)): trigrams[tri].append(command)
+    for group, values in (("prefix", prefixes), ("length", lengths), ("ecosystem", ecosystems), ("trigram", trigrams)):
+        for key, names in sorted(values.items(), key=lambda x: str(x[0])):
+            safe = str(key) if group != "trigram" else key.encode().hex()
+            path = data / "indexes" / group / f"{safe}.json"
+            path.parent.mkdir(parents=True, exist_ok=True); path.write_text(dumps(sorted(names, key=lambda x:(x.casefold(),x))))
+    for (dimension, value), names in sorted(scopes.items()):
+        path = data / "indexes" / "scope" / dimension / f"{value}.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(dumps(sorted(set(names), key=lambda x:(x.casefold(),x))))
+    manifest = {}
+    for path in sorted((data / "indexes").glob("**/*.json")):
+        relative = path.relative_to(data).as_posix()
+        manifest[relative] = hashlib.sha256(path.read_bytes()).hexdigest()
+    successful = [k for k,v in coverage.items() if v.get("status") == "success"]
+    # A snapshot identifier determines serialized output. Wall-clock collection
+    # timings belong in collector coverage, never in reproducible canonical output.
+    metadata = {"snapshot": snapshot, "generated_at": f"{snapshot}T00:00:00+00:00",
+                "unique_executables": len(records), "canonical": "data/executables", "indexes_derived": True,
+                "checked_sources": sorted(successful), "negative_lookup": "exhaustive" if coverage and all(v.get("coverage_kind") == "exhaustive" and v.get("status") == "success" for v in coverage.values()) else "unknown",
+                "coverage": coverage, "index_manifest": manifest}
+    metadata["negative_lookup"] = coverage_scope(metadata)
+    data.mkdir(exist_ok=True); (data / "metadata.json").write_text(dumps(metadata))
+    durable_history = dict(history or {})
+    durable_history.update({record["command"]: record["first_seen"] for record in records})
+    (data / "history.json").write_text(dumps(dict(sorted(durable_history.items()))))
+
+
+def rebuild(root: Path, inputs: list[Path], snapshot: str | None = None,
+            coverage_kind: str | dict[str, Any] = "fixture", *,
+            policy: RebuildPolicy = RebuildPolicy()) -> RebuildResult:
+    snapshot = snapshot or date.today().isoformat()
+    previous = load_canonical(root)
+    history = load_history(root)
+    rows = []; coverage = {}; partial_ecosystems = set()
+    for path in inputs:
+        current = [json.loads(line) for line in path.read_text().splitlines() if line]
+        rows.extend(current); eco = path.stem
+        descriptor = coverage_kind.get(eco, "partial") if isinstance(coverage_kind, dict) else coverage_kind
+        descriptor = {"coverage_kind": descriptor} if isinstance(descriptor, str) else dict(descriptor)
+        coverage[eco] = {"status": "success", "records": len(current), "source": str(path), **descriptor}
+        # Partial inputs are observations, not deletion claims; exhaustive inputs remain authoritative.
+        if descriptor.get("coverage_kind") == "partial":
+            partial_ecosystems.add(eco)
+    merged = merge(rows, previous, snapshot, history,
+                   partial_ecosystems if not policy.shrink_reason else None,
+                   policy.replace_sources)
+    if len(merged.records) < len(previous) and not policy.shrink_reason:
+        current_commands = {record["command"] for record in merged.records}
+        removed = [(command, record) for command, record in previous.items() if command not in current_commands]
+        # A removal is authorized when every provider of the removed name was
+        # owned by a replaced source or could never have installed that name.
+        explained = all(
+            record.get("providers") and all(
+                provider.get("source") in policy.replace_sources
+                or not installable_provider(command, provider)
+                for provider in record.get("providers", [])
+            )
+            for command, record in removed
+        )
+        if not explained:
+            raise DatasetShrinkError(len(previous), len(merged.records))
+    publish(root, merged.records, coverage, snapshot, history)
+    return RebuildResult(
+        input_records=len(rows),
+        unique_executables=len(merged.records),
+        previous_unique_executables=len(previous),
+        rejected_records=len(merged.rejected),
+        rejected=merged.rejected,
+        shrink_reason=policy.shrink_reason,
+    )
+#!/usr/bin/env python3
+"""Run a fail-closed, reproducible dataset refresh from normalized inputs."""
+from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import asdict
+from datetime import date
+from pathlib import Path
+
+from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage
+from global_executables.registry_state import load_state
+
+
+def _write_report(path: Path, report: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("inputs", nargs="+", type=Path)
+    parser.add_argument("--root", type=Path, default=Path.cwd())
+    parser.add_argument("--snapshot", default=date.today().isoformat())
+    parser.add_argument("--coverage-kind", choices=["fixture", "smoke", "partial", "exhaustive"], default="partial")
+    parser.add_argument("--coverage-map", type=Path, help="JSON object mapping input stem to coverage kind")
+    parser.add_argument("--registry-state", type=Path, help="published registry checkpoint used to prove scoped coverage")
+    parser.add_argument("--report", type=Path, default=Path("reports/refresh.json"))
+    parser.add_argument("--allow-shrink-reason",
+                        help="required explanation when intentionally publishing fewer executable names")
+    parser.add_argument("--replace-source", action="append", default=[],
+                        help="replace all prior providers owned by this source with the supplied projection")
+    args = parser.parse_args(argv)
+
+    missing = [str(path) for path in args.inputs if not path.is_file()]
+    report = {"snapshot": args.snapshot, "coverage_kind": args.coverage_kind,
+              "inputs": [str(p) for p in args.inputs], "failed": missing}
+    if missing:
+        report["status"] = "failed"
+        _write_report(args.report, report)
+        raise SystemExit(f"refresh blocked; missing collector inputs: {', '.join(missing)}")
+
+    coverage = json.loads(args.coverage_map.read_text()) if args.coverage_map else args.coverage_kind
+    if not isinstance(coverage, (str, dict)):
+        raise SystemExit("coverage map must be a JSON object")
+    if args.registry_state and isinstance(coverage, dict):
+        state = load_state(args.registry_state, {})
+        coverage = sync_npm_coverage(coverage, state)
+    try:
+        result = rebuild(
+            args.root,
+            args.inputs,
+            args.snapshot,
+            coverage,
+            policy=RebuildPolicy(shrink_reason=args.allow_shrink_reason,
+                                 replace_sources=frozenset(args.replace_source)),
+        )
+    except Exception as error:
+        report.update({"status": "failed", "error": str(error)})
+        _write_report(args.report, report)
+        raise
+    report.update(asdict(result))
+    report["status"] = "success"
+    # Preserve the old field while making accepted/rejected accounting explicit.
+    report["records"] = result.input_records
+    report["accepted_records"] = result.input_records - result.rejected_records
+    _write_report(args.report, report)
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+import pytest
+from global_executables.model import shard, valid_command
+from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
+from global_executables.search import Dataset, DatasetIndexError
+
+ROOT=Path(__file__).parents[1]
+INPUTS=sorted((ROOT/"fixtures/intermediate").glob("*.jsonl"))
+
+def test_names_and_sharding():
+    assert valid_command("git") and valid_command("Git") and not valid_command("a/b")
+    assert shard("envcp")=="en" and shard("☃").startswith("_")
+
+def test_build_merge_indexes_and_incremental_equivalence(tmp_path):
+    rebuild(tmp_path,INPUTS,"2026-08-14")
+    first={p.relative_to(tmp_path):p.read_text() for p in (tmp_path/"data").glob("**/*") if p.is_file() and p.name!="metadata.json"}
+    records=load_canonical(tmp_path)
+    metadata=json.loads((tmp_path/"data/metadata.json").read_text())
+    assert metadata["unique_executables"] == len(records)
+    assert metadata["unique_executables"] == sum(1 for p in (tmp_path/"data/executables").glob("**/*.json"))
+    assert len(records["envcp"]["providers"])==2
+    assert records["foocli"]["providers"][0]["package"]=="foo-tool"
+    rebuild(tmp_path,INPUTS,"2026-08-14")
+    second={p.relative_to(tmp_path):p.read_text() for p in (tmp_path/"data").glob("**/*") if p.is_file() and p.name!="metadata.json"}
+    assert first==second
+
+def test_search_semantics_and_similarity(tmp_path):
+    rebuild(tmp_path,INPUTS,"2026-08-14"); d=Dataset(tmp_path)
+    assert d.check("envcp")["status"]=="collision"
+    assert d.check("evpk")["status"]=="unknown"
+    assert d.check("envcp")["snapshot"]=="2026-08-14"
+    assert any(x["name"]=="envcp" for x in d.similar("envc"))
+
+def test_only_explicitly_exhaustive_snapshot_supports_negative_result(tmp_path):
+    rebuild(tmp_path,INPUTS,"2026-08-14",coverage_kind="exhaustive")
+    assert Dataset(tmp_path).check("evpk")["status"]=="clear_in_index"
+
+def test_rebuild_accepts_per_source_coverage_kinds(tmp_path):
+    rebuild(tmp_path, INPUTS, "2026-08-14", coverage_kind={"debian": "exhaustive", "npm": "partial"})
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    assert metadata["coverage"]["debian"]["coverage_kind"] == "exhaustive"
+    assert metadata["coverage"]["npm"]["coverage_kind"] == "partial"
+    assert metadata["negative_lookup"] == "unknown"
+
+
+def test_partial_source_preserves_unobserved_history_and_replaces_observed_provider(tmp_path):
+    first = tmp_path / "npm.jsonl"
+    first.write_text(json.dumps({
+        "command": "partial-tool", "ecosystem": "npm", "package": "partial-tool",
+        "version": "1", "repository": None, "source": "catalog-v1", "confidence": "direct",
+    }) + "\n")
+    rebuild(tmp_path, [first], "2026-08-14", coverage_kind={"npm": "partial"})
+
+    first.write_text("")
+    rebuild(tmp_path, [first], "2026-08-15", coverage_kind={"npm": "partial"})
+    preserved = load_canonical(tmp_path)["partial-tool"]
+    assert preserved["last_seen"] == "2026-08-14"
+    assert preserved["providers"][0]["version"] == "1"
+
+    first.write_text(json.dumps({
+        "command": "partial-tool", "ecosystem": "npm", "package": "partial-tool",
+        "version": "2", "repository": None, "source": "catalog-v2", "confidence": "direct",
+    }) + "\n")
+    rebuild(tmp_path, [first], "2026-08-16", coverage_kind={"npm": "partial"})
+    observed = load_canonical(tmp_path)["partial-tool"]
+    assert observed["last_seen"] == "2026-08-16"
+    assert [provider["version"] for provider in observed["providers"]] == ["2"]
+
+def test_rebuild_preserves_declared_coverage_scope(tmp_path):
+    npm_scope = {
+        "coverage_kind": "exhaustive",
+        "scope": "ecosyste.ms critical npm snapshot (80% of downloads)",
+        "catalog_packages": 2295,
+    }
+    rebuild(tmp_path, INPUTS, "2026-08-14", coverage_kind={"npm": npm_scope})
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    assert metadata["coverage"]["npm"] == {
+        "status": "success",
+        "records": 2,
+        "source": str(ROOT / "fixtures/intermediate/npm.jsonl"),
+        **npm_scope,
+    }
+
+
+def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
+    coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())
+    pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
+
+    rebuild(tmp_path, [pypi_input], "2026-11-28", coverage_kind=coverage)
+
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    assert metadata["coverage"]["pypi"] == {
+        "status": "success",
+        "records": 1,
+        "source": str(pypi_input),
+        "coverage_kind": "partial",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "catalog_source": "https://pypi.org/simple/",
+        "scope": (
+            "Static snapshot of PyPI's simple index; projects created later are not covered "
+            "until the catalog refresh lands."
+        ),
+    }
+    assert metadata["negative_lookup"] == "unknown"
+
+
+def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
+    coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "critical npm"}}
+    assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
+    separate = sync_npm_coverage(coverage, {"sources": {"npm-registry": {
+        "catalog_complete": True, "catalog_size": 4300000, "cursor": 221774,
+        "catalog_source": "https://replicate.npmjs.com/_all_docs",
+        "catalog_scope": "npm registry package-name index",
+    }}})
+    assert separate["npm-registry"]["catalog_packages"] == 4300000
+    assert separate["npm-registry"]["catalog_complete"] is False
+    assert separate["npm"]["catalog_complete"] is False
+    incomplete = {"sources": {"npm": {"catalog_complete": True}}}
+    assert sync_npm_coverage(coverage, incomplete)["npm"]["coverage_kind"] == "partial"
+    complete = {"sources": {"npm": {
+        "catalog_complete": True,
+        "catalog_digest": "sha256:" + "a" * 64,
+        "catalog_scope": "critical npm",
+        "catalog_size": 2295,
+        "catalog_snapshot": "2026-08-26",
+        "catalog_source": "https://packages.ecosyste.ms/critical?registry=npmjs.org",
+        "cursor": 2295,
+        "failures": {},
+        "retry_npm": [],
+    }}}
+    synchronized = sync_npm_coverage(coverage, complete)["npm"]
+    assert synchronized["coverage_kind"] == "partial"
+    assert synchronized["catalog_complete"] is True
+    assert synchronized["catalog_packages"] == 2295
+    rebuild(tmp_path, [ROOT / "fixtures/intermediate/npm.jsonl"], "2026-08-26",
+            coverage_kind={"npm": synchronized})
+    dataset = Dataset(tmp_path)
+    assert dataset.metadata["negative_lookup"] == "unknown"
+    assert dataset.check("missing-cli")["status"] == "unknown"
+    for invalid in (0, True, None):
+        complete["sources"]["npm"]["catalog_size"] = invalid
+        invalid_coverage = sync_npm_coverage(coverage, complete)["npm"]
+        assert invalid_coverage["coverage_kind"] == "partial"
+        assert invalid_coverage["catalog_complete"] is False
+
+
+def test_npm_registry_coverage_accepts_legacy_string_descriptor():
+    coverage = {"npm": "partial", "npm-registry": "partial"}
+    state = {"sources": {"npm-registry": {
+        "catalog_size": 4300000,
+        "cursor": 221774,
+    }}}
+
+    synchronized = sync_npm_coverage(coverage, state)
+
+    assert synchronized["npm-registry"] == {
+        "coverage_kind": "partial",
+        "catalog_packages": 4300000,
+        "catalog_complete": False,
+    }
+
+def test_indexed_search_matches_reference_scan_and_intersects_filters(tmp_path):
+    rebuild(tmp_path,INPUTS,"2026-08-14")
+    dataset=Dataset(tmp_path)
+    records=load_canonical(tmp_path).values()
+    expected=sorted(r["command"] for r in records if r["command"].startswith("e") and len(r["command"])==5 and any(p["ecosystem"]=="npm" for p in r["providers"]))
+    assert dataset.search(prefix="e",length=5,ecosystem="npm")==expected
+
+def test_query_reads_candidate_indexes_not_canonical_dataset(tmp_path, monkeypatch):
+    rebuild(tmp_path,INPUTS,"2026-08-14")
+    dataset=Dataset(tmp_path); reads=[]; original=dataset._read_index
+    def measured(relative): reads.append(relative); return original(relative)
+    monkeypatch.setattr(dataset,"_read_index",measured)
+    assert dataset.search(prefix="env",length=5)==["envcp"]
+    assert reads==["indexes/prefix/en.json","indexes/length/5.json"]
+    reads.clear(); dataset.similar("envc")
+    assert reads and all(path.startswith("indexes/trigram/") for path in reads)
+    assert len(reads)<=len("  envc  ")-2
+
+def test_missing_or_corrupt_manifested_index_fails_closed(tmp_path):
+    rebuild(tmp_path,INPUTS,"2026-08-14"); dataset=Dataset(tmp_path)
+    index=tmp_path/"data/indexes/prefix/en.json"
+    index.unlink()
+    with pytest.raises(DatasetIndexError,match="missing"): dataset.search(prefix="env")
+    rebuild(tmp_path,INPUTS,"2026-08-14"); index.write_text('["tampered"]\n')
+    with pytest.raises(DatasetIndexError,match="stale or corrupt"): Dataset(tmp_path).search(prefix="env")
+
+def test_failed_coverage_is_unknown(tmp_path):
+    rebuild(tmp_path,INPUTS,"2026-08-14",coverage_kind="exhaustive")
+    p=tmp_path/"data/metadata.json"; m=json.loads(p.read_text()); m["coverage"]["pypi"]["status"]="failed"; p.write_text(json.dumps(m))
+    assert Dataset(tmp_path).check("newx")["status"]=="unknown"
+
+def test_bad_record_is_skipped_and_reported(tmp_path):
+    bad=tmp_path/"bad.jsonl"; bad.write_text('{"command":"bad/name","ecosystem":"npm","package":"x","version":null,"repository":null,"source":"x","confidence":"direct"}\n')
+    result = rebuild(tmp_path,[bad],"2026-08-14")
+
+    assert result.input_records == 1
+    assert result.unique_executables == 0
+    assert result.rejected_records == 1
+    assert result.rejected == ({"command": "bad/name", "ecosystem": "npm", "package": "x",
+                                "reason": "invalid executable name"},)
+
+
+def test_refresh_report_counts_rejected_records(tmp_path):
+    bad=tmp_path/"bad.jsonl"; bad.write_text('{"command":".","ecosystem":"shell","package":"sh","source":"fixture"}\n')
+    report=tmp_path/"refresh.json"
+    environment = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "tools/refresh.py"), str(bad), "--root", str(tmp_path),
+         "--snapshot", "2026-08-21", "--report", str(report)],
+        capture_output=True, text=True, env=environment,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    value = json.loads(report.read_text())
+    assert value["status"] == "success"
+    assert value["records"] == 1 and value["accepted_records"] == 0
+    assert value["rejected_records"] == 1
+    assert value["rejected"][0]["reason"] == "invalid executable name"
+
+
+def test_structurally_corrupt_input_still_fails(tmp_path):
+    bad=tmp_path/"bad.jsonl"; bad.write_text('{not json}\n')
+    with pytest.raises(json.JSONDecodeError):
+        rebuild(tmp_path,[bad],"2026-08-14")
+
+
+def test_rebuild_refuses_an_unexplained_dictionary_shrink(tmp_path):
+    first=tmp_path/"first.jsonl"
+    first.write_text(json.dumps({"command":"keepme","ecosystem":"npm","package":"keepme",
+                                 "version":"1","repository":None,"source":"fixture",
+                                 "confidence":"direct"})+"\n")
+    rebuild(tmp_path,[first],"2026-08-14")
+    empty=tmp_path/"empty.jsonl"; empty.write_text("")
+
+    with pytest.raises(DatasetShrinkError, match="1 to 0"):
+        rebuild(tmp_path,[empty],"2026-08-15")
+    assert load_canonical(tmp_path)["keepme"]["last_seen"] == "2026-08-14"
+
+    result = rebuild(tmp_path,[empty],"2026-08-15",
+                     policy=RebuildPolicy(shrink_reason="source retired in issue #123"))
+    assert result.shrink_reason == "source retired in issue #123"
+    assert result.unique_executables == 0
+
+
+def test_disappearing_and_reappearing_provider_preserves_first_seen(tmp_path):
+    first=tmp_path/"first.jsonl"; first.write_text(json.dumps({"command":"returnx","ecosystem":"npm","package":"returnx","version":"1","repository":None,"source":"fixture","confidence":"direct"})+"\n")
+    rebuild(tmp_path,[first],"2026-08-14")
+    disappeared=tmp_path/"disappeared.jsonl"; disappeared.write_text("")
+    rebuild(tmp_path,[disappeared],"2026-08-15",
+            policy=RebuildPolicy(shrink_reason="test provider disappearance"))
+    assert Dataset(tmp_path).get("returnx") is None
+    rebuild(tmp_path,[first],"2026-08-16")
+    record=Dataset(tmp_path).get("returnx")
+    assert record["first_seen"] == "2026-08-14" and record["last_seen"] == "2026-08-16"
+
+
+def test_scope_indexes_filter_logical_provider_dimensions(tmp_path):
+    rebuild(tmp_path,INPUTS,"2026-08-14")
+    dataset=Dataset(tmp_path)
+    assert dataset.search(scope={"language":"javascript"}) == ["envcp", "foocli"]
+    assert dataset.check("envcp", {"language":"javascript", "distribution":"debian"})["found"] is False
+    assert dataset.check("envcp", {"registry":"npm"})["found"] is True
+
+
+def test_go_name_rule_matches_the_go_import_path_check():
+    """The Go test reads the same fixture through module.CheckImportPath."""
+    from global_executables.model import go_installable_command
+    fixture=json.loads((ROOT/"internal/goproxy/testdata/command-names.json").read_text())
+    assert [n for n in fixture["installable"] if not go_installable_command(n)] == []
+    assert [n for n in fixture["uninstallable"] if go_installable_command(n)] == []
+
+
+def _go_row(command, package="example.com/m"):
+    return {"command":command,"ecosystem":"go","package":package,"version":"v1.0.0",
+            "repository":None,"source":"fixture","confidence":"direct"}
+
+
+def test_uninstallable_go_names_already_published_leave_without_a_shrink_reason(tmp_path):
+    """Before #120 the Go walk published directory names such as " 01_facade" that
+    `go install` cannot build; partial Go coverage kept them on every refresh."""
+    first=tmp_path/"go.jsonl"
+    first.write_text("".join(json.dumps(r)+"\n" for r in (
+        _go_row("gofmt"), _go_row(" 01_facade"), _go_row("Zadatak 1"), _go_row("{}"))))
+    pypi=tmp_path/"pypi.jsonl"
+    pypi.write_text(json.dumps({"command":"{}","ecosystem":"pypi","package":"braces",
+                                "version":"1","repository":None,"source":"fixture",
+                                "confidence":"direct"})+"\n")
+    # Publish the old state the way it was published before the rule existed.
+    from global_executables import pipeline
+    original=pipeline.installable_provider
+    pipeline.installable_provider=lambda command, provider: True
+    try:
+        rebuild(tmp_path,[first,pypi],"2026-11-26",coverage_kind="partial")
+    finally:
+        pipeline.installable_provider=original
+    assert {" 01_facade","Zadatak 1","{}","gofmt"} <= set(load_canonical(tmp_path))
+
+    # The Go observations are unchanged (modules are not re-read), and the walk
+    # may not even list the old rows: both cases must drop the names.
+    for go_input in (first, tmp_path/"empty-go.jsonl"):
+        if not go_input.exists():
+            go_input.write_text(json.dumps(_go_row("gofmt"))+"\n")
+        result=rebuild(tmp_path,[go_input,pypi],"2026-11-27",coverage_kind="partial")
+        records=load_canonical(tmp_path)
+        assert set(records) == {"gofmt","{}"}
+        assert [p["ecosystem"] for p in records["{}"]["providers"]] == ["pypi"]
+        assert result.unique_executables == 2 and result.shrink_reason is None
+
+
+def test_uninstallable_go_rows_are_reported_as_rejected(tmp_path):
+    rows=tmp_path/"go.jsonl"
+    rows.write_text(json.dumps(_go_row("ok"))+"\n"+json.dumps(_go_row("tugas13 "))+"\n")
+    result=rebuild(tmp_path,[rows],"2026-11-27")
+    assert set(load_canonical(tmp_path)) == {"ok"}
+    assert result.rejected_records == 1
+    assert result.rejected[0]["command"] == "tugas13 "
+    assert result.rejected[0]["reason"] == "not an installable command name for this ecosystem"
+
+
+def test_a_real_shrink_is_still_refused_alongside_go_cleanup(tmp_path):
+    first=tmp_path/"in.jsonl"
+    first.write_text(json.dumps(_go_row("Zadatak 1"))+"\n"+json.dumps(
+        {"command":"keepme","ecosystem":"npm","package":"keepme","version":"1",
+         "repository":None,"source":"fixture","confidence":"direct"})+"\n")
+    from global_executables import pipeline
+    original=pipeline.installable_provider
+    pipeline.installable_provider=lambda command, provider: True
+    try:
+        rebuild(tmp_path,[first],"2026-11-26",coverage_kind="exhaustive")
+    finally:
+        pipeline.installable_provider=original
+    empty=tmp_path/"empty.jsonl"; empty.write_text("")
+    with pytest.raises(DatasetShrinkError):
+        rebuild(tmp_path,[empty],"2026-11-27",coverage_kind="exhaustive")
+{
+  "arch": "exhaustive",
+  "conan": "partial",
+  "crates": "exhaustive",
+  "debian": "exhaustive",
+  "go": "partial",
+  "homebrew": "exhaustive",
+  "macos": "partial",
+  "msys2": "exhaustive",
+  "npm": {
+    "catalog_digest": "sha256:4b610ce561d63b72b7a4137ed75ba5ecbec5fbafda236218fc4264c92db605b3",
+    "catalog_packages": 2295,
+    "catalog_snapshot": "2026-08-25",
+    "catalog_source": "https://packages.ecosyste.ms/critical?registry=npmjs.org",
+    "coverage_kind": "exhaustive",
+    "scope": "ecosyste.ms critical npm snapshot covering 80% of npm downloads or dependent repositories"
+  },
+  "npm-registry": "partial",
+  "nuget": "exhaustive",
+  "packagist": "exhaustive",
+  "pypi": {
+    "catalog_packages": 870264,
+    "catalog_snapshot": "2026-10-20",
+    "catalog_source": "https://pypi.org/simple/",
+    "coverage_kind": "partial",
+    "scope": "Static snapshot of PyPI's simple index; projects created later are not covered until the catalog refresh lands."
+  },
+  "rubygems": "exhaustive",
+  "scoop": "exhaustive",
+  "shell": "partial",
+  "ubuntu": "exhaustive",
+  "vcpkg": "partial",
+  "windows": "exhaustive",
+  "winget": "partial",
+  "xmake": "partial"
+}
+[rtk: No such file or directory (os error 2)]
+
+hook: PostToolUse
+hook: PostToolUse Completed
+apply patch
+patch: completed
+/home/roomtv/ge-dev/tests/test_pipeline.py
+diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
+index 788d188be94ad146032808c7afd972d4281fb6aa..342b8f40742e6c0a96aa9cdf5a7d4e405c9508a6
+--- a/tests/test_pipeline.py
++++ b/tests/test_pipeline.py
+@@ -5,7 +5,14 @@
+ from pathlib import Path
+ import pytest
+ from global_executables.model import shard, valid_command
+-from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
++from global_executables.pipeline import (
++    DatasetShrinkError,
++    RebuildPolicy,
++    load_canonical,
++    rebuild,
++    sync_npm_coverage,
++    sync_pypi_coverage,
++)
+ from global_executables.search import Dataset, DatasetIndexError
+ 
+ ROOT=Path(__file__).parents[1]
+@@ -98,17 +105,87 @@
+         "records": 1,
+         "source": str(pypi_input),
+         "coverage_kind": "partial",
+-        "catalog_packages": 870264,
+-        "catalog_snapshot": "2026-10-20",
++        "catalog_packages": 956064,
++        "catalog_snapshot": "2026-11-29",
+         "catalog_source": "https://pypi.org/simple/",
+         "scope": (
+-            "Static snapshot of PyPI's simple index; projects created later are not covered "
+-            "until the catalog refresh lands."
++            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
++            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
++            "Unavailable or unreadable projects mean a missing command is not proof the name "
++            "is free."
+         ),
+     }
+     assert metadata["negative_lookup"] == "unknown"
+ 
+ 
++def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness():
++    coverage = {
++        "pypi": {
++            "coverage_kind": "exhaustive",
++            "catalog_packages": 870264,
++            "catalog_snapshot": "2026-10-20",
++            "catalog_source": "https://mirror.example/simple/",
++            "scope": (
++                "Static snapshot of PyPI's simple index; projects created later are not covered "
++                "until the catalog refresh lands."
++            ),
++            "records": 448802,
++        },
++        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
++    }
++    state = {"sources": {"pypi": {
++        "catalog_size": 956064,
++        "catalog_fetched_at": "2026-11-29T20:34:00Z",
++        "cursor": 956064,
++        "catalog_complete": True,
++    }}}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"]["catalog_packages"] == 956064
++    assert synchronized["pypi"]["catalog_snapshot"] == "2026-11-29"
++    assert synchronized["pypi"]["catalog_source"] == "https://mirror.example/simple/"
++    assert synchronized["pypi"]["coverage_kind"] == "partial"
++    assert synchronized["pypi"]["records"] == 448802
++    assert "until the catalog refresh lands" not in synchronized["pypi"]["scope"]
++    assert "missing command is not proof the name is free" in synchronized["pypi"]["scope"]
++    assert synchronized["npm"] == coverage["npm"]
++
++
++@pytest.mark.parametrize("state", [None, {}, {"sources": None}, {"sources": {"pypi": None}},
++                                    {"sources": {"pypi": {"catalog_size": True,
++                                                             "catalog_fetched_at": "not-a-date"}}}])
++def test_pypi_catalog_coverage_ignores_missing_or_malformed_state(state):
++    stale_scope = "Static snapshot until the catalog refresh lands."
++    coverage = {"pypi": {
++        "coverage_kind": "exhaustive",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"] == {
++        "coverage_kind": "partial",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }
++
++
++def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
++    synchronized = sync_pypi_coverage(
++        {"pypi": "partial"},
++        {"sources": {"pypi": {
++            "catalog_size": 956064,
++            "catalog_fetched_at": "2026-11-29T20:34:00+00:00",
++        }}},
++    )
++
++    assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
++
++
+ def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
+     coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "critical npm"}}
+     assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+私は、同期値・UTC 日付・partial 固定・完全カーソル非昇格・既存フィールド保持・不正状態の非破壊・既定ソースをテスト契約にしました。次の対象テストは、実装前に新ヘルパーが存在しないことで失敗することを確認し、修正が既存の偶然ではなく新契約を満たすことを証明します。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk uv run --isolated --no-project --python 3.12 --with-editable '.[test]' pytest -q tests/test_pipeline.py -k 'pypi_catalog'" in /home/roomtv/ge-dev
+hook: PostToolUse
+ exited 2 in 4716ms:
+___________________ ERROR collecting tests/test_pipeline.py ____________________
+
+E   ImportError: cannot import name 'sync_pypi_coverage' from 'global_executables.pipeline' (/home/roomtv/ge-dev/src/global_executables/pipeline.py)
+
+ERROR tests/test_pipeline.py
+
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+
+1 error in 0.37s
+
+warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+[full output: rtk recall 8386dc668afb3c61]
+
+hook: PostToolUse Completed
+apply patch
+patch: completed
+/home/roomtv/ge-dev/data/production/coverage-map.json
+/home/roomtv/ge-dev/docs/OPERATIONS.md
+/home/roomtv/ge-dev/src/global_executables/pipeline.py
+/home/roomtv/ge-dev/tools/refresh.py
+diff --git a/data/production/coverage-map.json b/data/production/coverage-map.json
+index bfbc41fa87af2ac5be36e5b7596597f773d0e332..9ff78b295154f55d35f137dadf01ad836411dbba
+--- a/data/production/coverage-map.json
++++ b/data/production/coverage-map.json
+@@ -19,11 +19,11 @@
+   "nuget": "exhaustive",
+   "packagist": "exhaustive",
+   "pypi": {
+-    "catalog_packages": 870264,
+-    "catalog_snapshot": "2026-10-20",
++    "catalog_packages": 956064,
++    "catalog_snapshot": "2026-11-29",
+     "catalog_source": "https://pypi.org/simple/",
+     "coverage_kind": "partial",
+-    "scope": "Static snapshot of PyPI's simple index; projects created later are not covered until the catalog refresh lands."
++    "scope": "Append-only published catalog refreshed at most daily from PyPI's Simple JSON index; catalog_packages is the published catalog's size and can lag pypi.org. Unavailable or unreadable projects mean a missing command is not proof the name is free."
+   },
+   "rubygems": "exhaustive",
+   "scoop": "exhaustive",
+diff --git a/docs/OPERATIONS.md b/docs/OPERATIONS.md
+index c48cebeed44d95b3c5c12abcbeb3bf4fefeb17f4..1b58d343b6895a10ed38ca6b05f26cb0d6ff8689
+--- a/docs/OPERATIONS.md
++++ b/docs/OPERATIONS.md
+@@ -183,7 +183,7 @@
+ | NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
+ | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
+ | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
+-| PyPI | `partial` | 870,264 / 870,264 (100%) at this snapshot | 388,484 | CI refresh matrix and local booster |
++| PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 448,802 | CI refresh matrix and local booster |
+ | npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+ | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
+ 
+diff --git a/src/global_executables/pipeline.py b/src/global_executables/pipeline.py
+index be5331dfdaf402fc0917126fb08dbb1c9cede0b9..04f4e0ab81a293f77a3e6a9f5140080bc7eb1864
+--- a/src/global_executables/pipeline.py
++++ b/src/global_executables/pipeline.py
+@@ -5,7 +5,7 @@
+ import shutil
+ from collections import defaultdict
+ from dataclasses import dataclass
+-from datetime import date
++from datetime import date, datetime, timedelta, timezone
+ from pathlib import Path
+ from typing import Any, Iterable
+ 
+@@ -111,6 +111,49 @@
+     return result
+ 
+ 
++def sync_pypi_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
++    """Synchronize the published PyPI catalog descriptor without claiming exhaustiveness."""
++    result = dict(coverage)
++    existing_pypi = result.get("pypi", {})
++    descriptor = dict(existing_pypi) if isinstance(existing_pypi, dict) else {}
++    descriptor["coverage_kind"] = "partial"
++
++    sources = state.get("sources", {}) if isinstance(state, dict) else {}
++    pypi = sources.get("pypi", {}) if isinstance(sources, dict) else {}
++    if not isinstance(pypi, dict):
++        pypi = {}
++
++    refreshed = False
++    size = pypi.get("catalog_size")
++    if type(size) is int and size > 0:
++        descriptor["catalog_packages"] = size
++        refreshed = True
++
++    fetched_at = pypi.get("catalog_fetched_at")
++    if isinstance(fetched_at, str):
++        try:
++            parsed = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
++        except ValueError:
++            parsed = None
++        if parsed is not None and parsed.utcoffset() == timedelta(0):
++            descriptor["catalog_snapshot"] = parsed.astimezone(timezone.utc).date().isoformat()
++            refreshed = True
++
++    if refreshed:
++        catalog_source = descriptor.get("catalog_source")
++        if not isinstance(catalog_source, str) or not catalog_source.strip():
++            descriptor["catalog_source"] = "https://pypi.org/simple/"
++        descriptor["scope"] = (
++            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
++            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
++            "Unavailable or unreadable projects mean a missing command is not proof the name "
++            "is free."
++        )
++
++    result["pypi"] = descriptor
++    return result
++
++
+ def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]] | None, seen: str,
+           history: dict[str, str] | None = None,
+           preserve_ecosystems: set[str] | None = None,
+diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
+index 788d188be94ad146032808c7afd972d4281fb6aa..342b8f40742e6c0a96aa9cdf5a7d4e405c9508a6
+--- a/tests/test_pipeline.py
++++ b/tests/test_pipeline.py
+@@ -5,7 +5,14 @@
+ from pathlib import Path
+ import pytest
+ from global_executables.model import shard, valid_command
+-from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
++from global_executables.pipeline import (
++    DatasetShrinkError,
++    RebuildPolicy,
++    load_canonical,
++    rebuild,
++    sync_npm_coverage,
++    sync_pypi_coverage,
++)
+ from global_executables.search import Dataset, DatasetIndexError
+ 
+ ROOT=Path(__file__).parents[1]
+@@ -98,17 +105,87 @@
+         "records": 1,
+         "source": str(pypi_input),
+         "coverage_kind": "partial",
+-        "catalog_packages": 870264,
+-        "catalog_snapshot": "2026-10-20",
++        "catalog_packages": 956064,
++        "catalog_snapshot": "2026-11-29",
+         "catalog_source": "https://pypi.org/simple/",
+         "scope": (
+-            "Static snapshot of PyPI's simple index; projects created later are not covered "
+-            "until the catalog refresh lands."
++            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
++            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
++            "Unavailable or unreadable projects mean a missing command is not proof the name "
++            "is free."
+         ),
+     }
+     assert metadata["negative_lookup"] == "unknown"
+ 
+ 
++def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness():
++    coverage = {
++        "pypi": {
++            "coverage_kind": "exhaustive",
++            "catalog_packages": 870264,
++            "catalog_snapshot": "2026-10-20",
++            "catalog_source": "https://mirror.example/simple/",
++            "scope": (
++                "Static snapshot of PyPI's simple index; projects created later are not covered "
++                "until the catalog refresh lands."
++            ),
++            "records": 448802,
++        },
++        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
++    }
++    state = {"sources": {"pypi": {
++        "catalog_size": 956064,
++        "catalog_fetched_at": "2026-11-29T20:34:00Z",
++        "cursor": 956064,
++        "catalog_complete": True,
++    }}}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"]["catalog_packages"] == 956064
++    assert synchronized["pypi"]["catalog_snapshot"] == "2026-11-29"
++    assert synchronized["pypi"]["catalog_source"] == "https://mirror.example/simple/"
++    assert synchronized["pypi"]["coverage_kind"] == "partial"
++    assert synchronized["pypi"]["records"] == 448802
++    assert "until the catalog refresh lands" not in synchronized["pypi"]["scope"]
++    assert "missing command is not proof the name is free" in synchronized["pypi"]["scope"]
++    assert synchronized["npm"] == coverage["npm"]
++
++
++@pytest.mark.parametrize("state", [None, {}, {"sources": None}, {"sources": {"pypi": None}},
++                                    {"sources": {"pypi": {"catalog_size": True,
++                                                             "catalog_fetched_at": "not-a-date"}}}])
++def test_pypi_catalog_coverage_ignores_missing_or_malformed_state(state):
++    stale_scope = "Static snapshot until the catalog refresh lands."
++    coverage = {"pypi": {
++        "coverage_kind": "exhaustive",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"] == {
++        "coverage_kind": "partial",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }
++
++
++def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
++    synchronized = sync_pypi_coverage(
++        {"pypi": "partial"},
++        {"sources": {"pypi": {
++            "catalog_size": 956064,
++            "catalog_fetched_at": "2026-11-29T20:34:00+00:00",
++        }}},
++    )
++
++    assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
++
++
+ def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
+     coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "critical npm"}}
+     assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
+diff --git a/tools/refresh.py b/tools/refresh.py
+index 0c657e50e51f484c2652c4ceda3c3fb3c2e4e638..c09b4542a6e415abfe4bc54ee8b4b186951e0fcd
+--- a/tools/refresh.py
++++ b/tools/refresh.py
+@@ -8,7 +8,7 @@
+ from datetime import date
+ from pathlib import Path
+ 
+-from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage
++from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage, sync_pypi_coverage
+ from global_executables.registry_state import load_state
+ 
+ 
+@@ -46,6 +46,7 @@
+     if args.registry_state and isinstance(coverage, dict):
+         state = load_state(args.registry_state, {})
+         coverage = sync_npm_coverage(coverage, state)
++        coverage = sync_pypi_coverage(coverage, state)
+     try:
+         result = rebuild(
+             args.root,
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+新ヘルパーは、PyPI 記述子だけを浅く複製して更新し、`coverage_kind` を常に `partial` に固定します。有効な正整数または UTC タイムスタンプを得た場合だけ、ライブ値・既定ソース・新スコープを反映するため、不正状態は既存記述子を壊しません。私は次に PyPI と既存 npm の対象テストを一緒に実行し、PyPI の追加が npm の挙動を変えていないことを確認します。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk uv run --isolated --no-project --python 3.12 --with-editable '.[test]' pytest -q tests/test_pipeline.py -k 'pypi_catalog or npm_catalog or npm_registry_coverage'" in /home/roomtv/ge-dev
+ succeeded in 1672ms:
+..........                                                               [100%]
+10 passed, 21 deselected in 0.27s
+/home/roomtv/.cache/uv/archive-v0/2c0RR0rz0pXr3NbOxQ09D/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk grep -n \"def .*state\\|save_state\\|write_state\\|load_state\\|registry_state\" src/global_executables/registry_state.py tests tools | head -180 && rtk git diff --check && rtk git diff --stat && rtk git diff" in /home/roomtv/ge-dev
+ succeeded in 1924ms:
+/usr/bin/grep: tests: Is a directory
+/usr/bin/grep: tools: Is a directory
+src/global_executables/registry_state.py:98:def state_paths(path: str | os.PathLike[str]) -> StatePaths:
+src/global_executables/registry_state.py:308:def load_state(path: str | os.PathLike[str], default: dict[str, Any] | None = None) -> dict[str, Any]:
+src/global_executables/registry_state.py:328:def state_exists(path: str | os.PathLike[str]) -> bool:
+src/global_executables/registry_state.py:425:def save_state(path: str | os.PathLike[str], document: dict[str, Any]) -> SaveResult:
+ data/production/coverage-map.json  |  6 +--
+ docs/OPERATIONS.md                 |  2 +-
+ src/global_executables/pipeline.py | 45 +++++++++++++++++++-
+ tests/test_pipeline.py             | 87 +++++++++++++++++++++++++++++++++++---
+ tools/refresh.py                   |  3 +-
+ 5 files changed, 132 insertions(+), 11 deletions(-)
+
+
+Changes:
+
+data/production/coverage-map.json
+@@ -19,11 +19,11 @@
+   "nuget": "exhaustive",
+   "packagist": "exhaustive",
+   "pypi": {
+-    "catalog_packages": 870264,
+-    "catalog_snapshot": "2026-10-20",
++    "catalog_packages": 956064,
++    "catalog_snapshot": "2026-11-29",
+     "catalog_source": "https://pypi.org/simple/",
+     "coverage_kind": "partial",
+-    "scope": "Static snapshot of PyPI's simple index; projects created later are not covered until the catalog refresh lands."
++    "scope": "Append-only published catalog refreshed at most daily from PyPI's Simple JSON index; catalog_packages is the published catalog's size and can lag pypi.org. Unavailable or unreadable projects mean a missing command is not proof the name is free."
+   },
+   "rubygems": "exhaustive",
+   "scoop": "exhaustive",
+  +3 -3
+
+docs/OPERATIONS.md
+@@ -183,7 +183,7 @@ catalog cursor has now reached its enumerated name list. The row column is the
+ | NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
+ | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
+ | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
+-| PyPI | `partial` | 870,264 / 870,264 (100%) at this snapshot | 388,484 | CI refresh matrix and local booster |
++| PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 448,802 | CI refresh matrix and local booster |
+ | npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+ | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
+ 
+  +1 -1
+
+src/global_executables/pipeline.py
+@@ -5,7 +5,7 @@ import hashlib
+ import shutil
+ from collections import defaultdict
+ from dataclasses import dataclass
+-from datetime import date
++from datetime import date, datetime, timedelta, timezone
+ from pathlib import Path
+ from typing import Any, Iterable
+ 
+@@ -111,6 +111,49 @@ def sync_npm_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[s
+     return result
+ 
+ 
++def sync_pypi_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
++    """Synchronize the published PyPI catalog descriptor without claiming exhaustiveness."""
++    result = dict(coverage)
++    existing_pypi = result.get("pypi", {})
++    descriptor = dict(existing_pypi) if isinstance(existing_pypi, dict) else {}
++    descriptor["coverage_kind"] = "partial"
++
++    sources = state.get("sources", {}) if isinstance(state, dict) else {}
++    pypi = sources.get("pypi", {}) if isinstance(sources, dict) else {}
++    if not isinstance(pypi, dict):
++        pypi = {}
++
++    refreshed = False
++    size = pypi.get("catalog_size")
++    if type(size) is int and size > 0:
++        descriptor["catalog_packages"] = size
++        refreshed = True
++
++    fetched_at = pypi.get("catalog_fetched_at")
++    if isinstance(fetched_at, str):
++        try:
++            parsed = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
++        except ValueError:
++            parsed = None
++        if parsed is not None and parsed.utcoffset() == timedelta(0):
++            descriptor["catalog_snapshot"] = parsed.astimezone(timezone.utc).date().isoformat()
++            refreshed = True
++
++    if refreshed:
++        catalog_source = descriptor.get("catalog_source")
++        if not isinstance(catalog_source, str) or not catalog_source.strip():
++            descriptor["catalog_source"] = "https://pypi.org/simple/"
++        descriptor["scope"] = (
++            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
++            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
++            "Unavailable or unreadable projects mean a missing command is not proof the name "
++            "is free."
++        )
++
++    result["pypi"] = descriptor
++    return result
++
++
+ def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]] | None, seen: str,
+           history: dict[str, str] | None = None,
+           preserve_ecosystems: set[str] | None = None,
+  +44 -1
+
+tests/test_pipeline.py
+@@ -5,7 +5,14 @@ import sys
+ from pathlib import Path
+ import pytest
+ from global_executables.model import shard, valid_command
+-from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
++from global_executables.pipeline import (
++    DatasetShrinkError,
++    RebuildPolicy,
++    load_canonical,
++    rebuild,
++    sync_npm_coverage,
++    sync_pypi_coverage,
++)
+ from global_executables.search import Dataset, DatasetIndexError
+ 
+ ROOT=Path(__file__).parents[1]
+@@ -98,17 +105,87 @@ def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
+         "records": 1,
+         "source": str(pypi_input),
+         "coverage_kind": "partial",
+-        "catalog_packages": 870264,
+-        "catalog_snapshot": "2026-10-20",
++        "catalog_packages": 956064,
++        "catalog_snapshot": "2026-11-29",
+         "catalog_source": "https://pypi.org/simple/",
+         "scope": (
+-            "Static snapshot of PyPI's simple index; projects created later are not covered "
+-            "until the catalog refresh lands."
++            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
++            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
++            "Unavailable or unreadable projects mean a missing command is not proof the name "
++            "is free."
+         ),
+     }
+     assert metadata["negative_lookup"] == "unknown"
+ 
+ 
++def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness():
++    coverage = {
++        "pypi": {
++            "coverage_kind": "exhaustive",
++            "catalog_packages": 870264,
++            "catalog_snapshot": "2026-10-20",
++            "catalog_source": "https://mirror.example/simple/",
++            "scope": (
++                "Static snapshot of PyPI's simple index; projects created later are not covered "
++                "until the catalog refresh lands."
++            ),
++            "records": 448802,
++        },
++        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
++    }
++    state = {"sources": {"pypi": {
++        "catalog_size": 956064,
++        "catalog_fetched_at": "2026-11-29T20:34:00Z",
++        "cursor": 956064,
++        "catalog_complete": True,
++    }}}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"]["catalog_packages"] == 956064
++    assert synchronized["pypi"]["catalog_snapshot"] == "2026-11-29"
++    assert synchronized["pypi"]["catalog_source"] == "https://mirror.example/simple/"
++    assert synchronized["pypi"]["coverage_kind"] == "partial"
++    assert synchronized["pypi"]["records"] == 448802
++    assert "until the catalog refresh lands" not in synchronized["pypi"]["scope"]
++    assert "missing command is not proof the name is free" in synchronized["pypi"]["scope"]
++    assert synchronized["npm"] == coverage["npm"]
++
++
++@pytest.mark.parametrize("state", [None, {}, {"sources": None}, {"sources": {"pypi": None}},
++                                    {"sources": {"pypi": {"catalog_size": True,
++                                                             "catalog_fetched_at": "not-a-date"}}}])
++def test_pypi_catalog_coverage_ignores_missing_or_malformed_state(state):
++    stale_scope = "Static snapshot until the catalog refresh lands."
++    coverage = {"pypi": {
++        "coverage_kind": "exhaustive",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"] == {
++        "coverage_kind": "partial",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }
++
++
++def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
++    synchronized = sync_pypi_coverage(
++        {"pypi": "partial"},
++        {"sources": {"pypi": {
++            "catalog_size": 956064,
++            "catalog_fetched_at": "2026-11-29T20:34:00+00:00",
++        }}},
++    )
++
++    assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
++
++
+ def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
+     coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "critical npm"}}
+     assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
+  +82 -5
+
+tools/refresh.py
+@@ -8,7 +8,7 @@ from dataclasses import asdict
+ from datetime import date
+ from pathlib import Path
+ 
+-from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage
++from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage, sync_pypi_coverage
+ from global_executables.registry_state import load_state
+ 
+ 
+@@ -46,6 +46,7 @@ def main(argv: list[str] | None = None) -> int:
+     if args.registry_state and isinstance(coverage, dict):
+         state = load_state(args.registry_state, {})
+         coverage = sync_npm_coverage(coverage, state)
++        coverage = sync_pypi_coverage(coverage, state)
+     try:
+         result = rebuild(
+             args.root,
+  +2 -1
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk sed -n '160,195p' docs/OPERATIONS.md && rtk sed -n '300,455p' src/global_executables/registry_state.py && rtk grep -n \"save_state\" tests/*.py" in /home/roomtv/ge-dev
+ succeeded in 577ms:
+catalog waits for the next schedule. A signal stops at the next checkpoint. CI avoids
+publishing or dispatching follow-up work after cancellation, so the next run resumes
+from the last published checkpoint and safely replays only the bounded in-flight batch.
+An item-level partial result exits successfully for publication; only a fatal crawl
+error fails the job. Inspect the durable diagnosis with:
+
+```sh
+python3 tools/registry_state.py restore --ref origin/artifact-data --state /tmp/registry-state
+python3 tools/registry_state.py get --state /tmp/registry-state --source conan \
+  | jq '{cursor, retry_pending, retry_waiting, blocked, failure_details}'
+```
+
+## Registry crawl status
+
+Cursor snapshot read from `artifact-data` at 2026-09-14 15:00 JST. The catalogue
+percentage is the cursor against the enumerated name list, not against rows collected —
+most packages ship no executable, so rows grow far more slowly than the cursor. Every
+catalog cursor has now reached its enumerated name list. The row column is the
+2026-09-03 published dictionary's count, the most recent rebuild actually published.
+
+| Source | Coverage | Cursor | Rows (2026-09-03 dictionary) | Runs on |
+| --- | --- | --- | --- | --- |
+| crates.io | `exhaustive` | 333,039 / 333,039 (100%) | 90,609 | CI, one dump per run |
+| NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
+| RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
+| Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
+| PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 448,802 | CI refresh matrix and local booster |
+| npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+| Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
+
+Go remains `partial` after reaching its cursor: its retry set still holds the
+widest module archives, so no pass has yet finished inside its budget with an empty
+retry set. PyPI also remains `partial`: a completed cursor covers the published catalog,
+not all projects or all executable declarations. A source cannot be marked exhaustive
+while any cursor, artifact, catalog-freshness gap, or failure remains unresolved.
+
+                raise RegistryStateError(f"registry source {source!r} has shards but is not an object")
+            entry[field] = merged
+        sources[source] = entry
+    document = dict(manifest["document"])
+    document["sources"] = sources
+    return document
+
+
+def load_state(path: str | os.PathLike[str], default: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Read the state at ``path`` (directory layout first, then the legacy file)."""
+    paths = state_paths(path)
+    for attempt in range(READ_ATTEMPTS):
+        try:
+            document = _load_layout(paths.root)
+        except _TornRead:
+            time.sleep(0.05 * (attempt + 1))
+            continue
+        if document is not None:
+            return document
+        if paths.legacy.is_file():
+            value = json.loads(paths.legacy.read_text(encoding="utf-8"))
+            if not isinstance(value, dict):
+                raise RegistryStateError(f"registry state must be a JSON object: {paths.legacy}")
+            return value
+        return json.loads(json.dumps(default)) if default is not None else {"version": 1, "sources": {}}
+    raise RegistryStateError(f"registry state at {paths.root} kept changing while it was read")
+
+
+def state_exists(path: str | os.PathLike[str]) -> bool:
+    paths = state_paths(path)
+    return (
+        (paths.root / MANIFEST).is_file()
+        or (paths.root / STAGING / MANIFEST).is_file()
+        or paths.legacy.is_file()
+    )
+
+
+def read_manifest(path: str | os.PathLike[str]) -> dict[str, Any] | None:
+    paths = state_paths(path)
+    target = paths.root / MANIFEST
+    if not target.is_file():
+        return None
+    return _check_manifest(json.loads(target.read_bytes()), target)
+
+
+def _fsync_directory(path: Path) -> None:
+    try:
+        descriptor = os.open(path, os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(descriptor)
+    except OSError:
+        pass
+    finally:
+        os.close(descriptor)
+
+
+def _write_file(path: Path, data: bytes) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(f".{path.name}.{os.getpid()}.tmp")
+    try:
+        with temporary.open("wb") as handle:
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _collect_garbage(root: Path, listed: set[str]) -> int:
+    removed = 0
+    for current, directories, names in os.walk(root, topdown=False):
+        here = Path(current)
+        relative = here.relative_to(root)
+        if relative.parts and relative.parts[0] == STAGING:
+            continue
+        for name in names:
+            path = (relative / name).as_posix()
+            if path == MANIFEST or path in listed:
+                continue
+            (here / name).unlink()
+            removed += 1
+        if relative.parts and not any(here.iterdir()):
+            here.rmdir()
+    return removed
+
+
+def _apply_staging(root: Path) -> int:
+    """Roll a committed staging area forward; idempotent after a crash."""
+    staging = root / STAGING
+    manifest = _check_manifest(json.loads((staging / MANIFEST).read_bytes()), staging / MANIFEST)
+    staged = staging / STAGED_FILES
+    touched: set[Path] = set()
+    if staged.is_dir():
+        for current, _directories, names in os.walk(staged):
+            for name in names:
+                source = Path(current) / name
+                if name.startswith("."):
+                    source.unlink()
+                    continue
+                target = root / source.relative_to(staged)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(source, target)
+                touched.add(target.parent)
+    for directory in touched:
+        _fsync_directory(directory)
+    os.replace(staging / MANIFEST, root / MANIFEST)
+    _fsync_directory(root)
+    removed = _collect_garbage(root, set(manifest["files"]))
+    shutil.rmtree(staging, ignore_errors=True)
+    return removed
+
+
+def recover(path: str | os.PathLike[str]) -> None:
+    """Finish or discard an interrupted save at ``path``."""
+    root = state_paths(path).root
+    staging = root / STAGING
+    if (staging / MANIFEST).is_file():
+        _apply_staging(root)
+    elif staging.exists():
+        shutil.rmtree(staging)
+
+
+def save_state(path: str | os.PathLike[str], document: dict[str, Any]) -> SaveResult:
+    """Write ``document`` to the directory layout, rewriting only changed files."""
+    paths = state_paths(path)
+    root = paths.root
+    manifest, files = encode_layout(document)
+    root.mkdir(parents=True, exist_ok=True)
+    recover(root)
+    previous: dict[str, Any] = {}
+    manifest_path = root / MANIFEST
+    if manifest_path.is_file():
+        try:
+            previous = _check_manifest(json.loads(manifest_path.read_bytes()), manifest_path)["files"]
+        except (RegistryStateError, json.JSONDecodeError):
+            previous = {}
+    changed: dict[str, bytes] = {}
+    for relative, data in files.items():
+        expected = manifest["files"][relative]
+        target = root / relative
+        if previous.get(relative) == expected and target.is_file() and target.stat().st_size == expected["bytes"]:
+            continue
+        changed[relative] = data
+    manifest_bytes = encode_pretty(manifest)
+    unchanged = (
+        not changed
+        and manifest_path.is_file()
+        and manifest_path.read_bytes() == manifest_bytes
+    )
+    removed = 0
+    if unchanged:
+        removed = _collect_garbage(root, set(files))
+    else:
+tests/test_booster.py:20:from global_executables.registry_state import load_state, save_state  # noqa: E402
+tests/test_booster.py:173:        save_state(directory / "data/production/registry-state", {"version": 1, "sources": {"pypi": base_state}})
+tests/test_booster.py:208:    save_state(directory / "data/production/registry-state", document)
+tests/test_booster.py:450:        save_state(self.base / "data/production/registry-state", {"version": 1, "sources": {"pypi": source()}})
+tests/test_booster.py:654:    save_state(production / "registry-state", {"version": 1, "sources": {"pypi": {
+tests/test_change_driven_refresh.py:14:from global_executables.registry_state import load_state, save_state
+tests/test_change_driven_refresh.py:575:    registry_artifact.save_state(state, {"version": 1, "sources": {"nuget": {
+tests/test_change_driven_refresh.py:626:    registry_artifact.save_state(state, document)
+tests/test_change_driven_refresh.py:657:    save_state(state, {"version": 1, "sources": {"conan": seeded}})
+tests/test_npm_registry_crawl.py:9:from global_executables.registry_state import load_state, save_state
+tests/test_npm_registry_crawl.py:28:    save_state(state, {"version": 1, "sources": {"npm": {"cursor": 2295, "catalog_size": 2295}}})
+tests/test_npm_registry_crawl.py:72:    save_state(state, {"version": 1, "sources": {"npm-registry": {
+tests/test_npm_registry_crawl.py:99:    save_state(state, {"version": 1, "sources": {"npm-registry": {
+tests/test_npm_registry_crawl.py:122:    save_state(state, {"version": 1, "sources": {"npm-registry": {
+tests/test_pypi_catalog.py:9:from global_executables.registry_state import load_state, save_state
+tests/test_pypi_catalog.py:46:    save_state(state, {"version": 1, "sources": {"pypi": {"cursor": len(names), **state_values}}})
+tests/test_registry_publication.py:446:    merger.save_state(published, {"version": 1, "sources": {"pypi": entry}})
+tests/test_registry_publication.py:448:    merger.save_state(local, {"version": 1, "sources": {"pypi": clean}})
+tests/test_registry_publication.py:449:    merger.save_state(base, {"version": 1, "sources": {"pypi": clean}})
+tests/test_registry_publication.py:478:    merger.save_state(published, {"version": 1, "sources": {"pypi": entry}})
+tests/test_registry_publication.py:480:    merger.save_state(local, {"version": 1, "sources": {"pypi": clean}})
+tests/test_registry_publication.py:481:    merger.save_state(base, {"version": 1, "sources": {"pypi": clean}})
+tests/test_registry_state.py:34:    save_state,
+tests/test_registry_state.py:67:    result = save_state(legacy, load_state(legacy))
+tests/test_registry_state.py:111:    save_state(first, document)
+tests/test_registry_state.py:113:    save_state(second, load_state(first))
+tests/test_registry_state.py:129:    save_state(root, document)
+tests/test_registry_state.py:134:    result = save_state(root, document)
+tests/test_registry_state.py:143:    unchanged = save_state(root, document)
+tests/test_registry_state.py:150:    save_state(root, document)
+tests/test_registry_state.py:153:    save_state(root, document)
+tests/test_registry_state.py:157:    save_state(root, document)
+tests/test_registry_state.py:163:    save_state(root, {"version": 1, "sources": {"npm": {"cursor": 1}}})
+tests/test_registry_state.py:180:    save_state(root, old)
+tests/test_registry_state.py:194:        save_state(root, new)
+tests/test_registry_state.py:208:    save_state(root, old)
+tests/test_registry_state.py:218:        save_state(root, {"version": 1, "sources": {"npm": {"cursor": 2}}})
+tests/test_registry_state.py:222:    save_state(root, {"version": 1, "sources": {"npm": {"cursor": 3}}})
+tests/test_registry_state.py:228:    save_state(root, {"version": 1, "sources": {"npm": {"cursor": 1}}})
+tests/test_registry_state.py:240:        save_state(tmp_path / "bad", {"version": 1, "sources": {"../escape": {}}})
+tests/test_registry_state.py:274:    save_state(repo / "data/production/registry-state", legacy | {"sources": {"crates": {"cursor": 7}}})
+tests/test_registry_state.py:288:    save_state(base, {"version": 1, "sources": {"crates": {"cursor": 1, "failures": {}}, "go": {"cursor": 2}}})
+tests/test_registry_state.py:292:    save_state(tmp_path / "slice", {"version": 1, "sources": {"go": {"cursor": 9}}})
+tests/test_registry_state.py:333:    save_state(Path(f"{base}-nuget") / "data/production/registry-state", local)
+tests/test_registry_state.py:361:    save_state(Path(f"{base}-nuget") / "data/production/registry-state", local)
+tests/test_registry_state.py:378:    save_state(tmp_path / "again", document)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+apply patch
+patch: completed
+/home/roomtv/ge-dev/docs/OPERATIONS.md
+/home/roomtv/ge-dev/tests/test_pipeline.py
+diff --git a/data/production/coverage-map.json b/data/production/coverage-map.json
+index bfbc41fa87af2ac5be36e5b7596597f773d0e332..9ff78b295154f55d35f137dadf01ad836411dbba
+--- a/data/production/coverage-map.json
++++ b/data/production/coverage-map.json
+@@ -19,11 +19,11 @@
+   "nuget": "exhaustive",
+   "packagist": "exhaustive",
+   "pypi": {
+-    "catalog_packages": 870264,
+-    "catalog_snapshot": "2026-10-20",
++    "catalog_packages": 956064,
++    "catalog_snapshot": "2026-11-29",
+     "catalog_source": "https://pypi.org/simple/",
+     "coverage_kind": "partial",
+-    "scope": "Static snapshot of PyPI's simple index; projects created later are not covered until the catalog refresh lands."
++    "scope": "Append-only published catalog refreshed at most daily from PyPI's Simple JSON index; catalog_packages is the published catalog's size and can lag pypi.org. Unavailable or unreadable projects mean a missing command is not proof the name is free."
+   },
+   "rubygems": "exhaustive",
+   "scoop": "exhaustive",
+diff --git a/docs/OPERATIONS.md b/docs/OPERATIONS.md
+index c48cebeed44d95b3c5c12abcbeb3bf4fefeb17f4..a32ba21e1974ff3586e5c72ece074e10c8094b7e
+--- a/docs/OPERATIONS.md
++++ b/docs/OPERATIONS.md
+@@ -183,7 +183,7 @@
+ | NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
+ | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
+ | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
+-| PyPI | `partial` | 870,264 / 870,264 (100%) at this snapshot | 388,484 | CI refresh matrix and local booster |
++| PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 388,484 | CI refresh matrix and local booster |
+ | npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+ | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
+ 
+diff --git a/src/global_executables/pipeline.py b/src/global_executables/pipeline.py
+index be5331dfdaf402fc0917126fb08dbb1c9cede0b9..04f4e0ab81a293f77a3e6a9f5140080bc7eb1864
+--- a/src/global_executables/pipeline.py
++++ b/src/global_executables/pipeline.py
+@@ -5,7 +5,7 @@
+ import shutil
+ from collections import defaultdict
+ from dataclasses import dataclass
+-from datetime import date
++from datetime import date, datetime, timedelta, timezone
+ from pathlib import Path
+ from typing import Any, Iterable
+ 
+@@ -111,6 +111,49 @@
+     return result
+ 
+ 
++def sync_pypi_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
++    """Synchronize the published PyPI catalog descriptor without claiming exhaustiveness."""
++    result = dict(coverage)
++    existing_pypi = result.get("pypi", {})
++    descriptor = dict(existing_pypi) if isinstance(existing_pypi, dict) else {}
++    descriptor["coverage_kind"] = "partial"
++
++    sources = state.get("sources", {}) if isinstance(state, dict) else {}
++    pypi = sources.get("pypi", {}) if isinstance(sources, dict) else {}
++    if not isinstance(pypi, dict):
++        pypi = {}
++
++    refreshed = False
++    size = pypi.get("catalog_size")
++    if type(size) is int and size > 0:
++        descriptor["catalog_packages"] = size
++        refreshed = True
++
++    fetched_at = pypi.get("catalog_fetched_at")
++    if isinstance(fetched_at, str):
++        try:
++            parsed = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
++        except ValueError:
++            parsed = None
++        if parsed is not None and parsed.utcoffset() == timedelta(0):
++            descriptor["catalog_snapshot"] = parsed.astimezone(timezone.utc).date().isoformat()
++            refreshed = True
++
++    if refreshed:
++        catalog_source = descriptor.get("catalog_source")
++        if not isinstance(catalog_source, str) or not catalog_source.strip():
++            descriptor["catalog_source"] = "https://pypi.org/simple/"
++        descriptor["scope"] = (
++            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
++            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
++            "Unavailable or unreadable projects mean a missing command is not proof the name "
++            "is free."
++        )
++
++    result["pypi"] = descriptor
++    return result
++
++
+ def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]] | None, seen: str,
+           history: dict[str, str] | None = None,
+           preserve_ecosystems: set[str] | None = None,
+diff --git a/tests/test_pipeline.py b/tests/test_pipeline.py
+index 788d188be94ad146032808c7afd972d4281fb6aa..bce5f1f67ab7160710d995f98bd5c5f3bcb862a3
+--- a/tests/test_pipeline.py
++++ b/tests/test_pipeline.py
+@@ -5,7 +5,15 @@
+ from pathlib import Path
+ import pytest
+ from global_executables.model import shard, valid_command
+-from global_executables.pipeline import DatasetShrinkError, RebuildPolicy, load_canonical, rebuild, sync_npm_coverage
++from global_executables.pipeline import (
++    DatasetShrinkError,
++    RebuildPolicy,
++    load_canonical,
++    rebuild,
++    sync_npm_coverage,
++    sync_pypi_coverage,
++)
++from global_executables.registry_state import save_state
+ from global_executables.search import Dataset, DatasetIndexError
+ 
+ ROOT=Path(__file__).parents[1]
+@@ -98,17 +106,130 @@
+         "records": 1,
+         "source": str(pypi_input),
+         "coverage_kind": "partial",
+-        "catalog_packages": 870264,
+-        "catalog_snapshot": "2026-10-20",
++        "catalog_packages": 956064,
++        "catalog_snapshot": "2026-11-29",
+         "catalog_source": "https://pypi.org/simple/",
+         "scope": (
+-            "Static snapshot of PyPI's simple index; projects created later are not covered "
+-            "until the catalog refresh lands."
++            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
++            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
++            "Unavailable or unreadable projects mean a missing command is not proof the name "
++            "is free."
+         ),
+     }
+     assert metadata["negative_lookup"] == "unknown"
+ 
+ 
++def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness():
++    coverage = {
++        "pypi": {
++            "coverage_kind": "exhaustive",
++            "catalog_packages": 870264,
++            "catalog_snapshot": "2026-10-20",
++            "catalog_source": "https://mirror.example/simple/",
++            "scope": (
++                "Static snapshot of PyPI's simple index; projects created later are not covered "
++                "until the catalog refresh lands."
++            ),
++            "records": 448802,
++            "status": "success",
++            "source": "pypi.jsonl",
++        },
++        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
++    }
++    state = {"sources": {"pypi": {
++        "catalog_size": 956064,
++        "catalog_fetched_at": "2026-11-29T20:34:00Z",
++        "cursor": 956064,
++        "catalog_complete": True,
++    }}}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"]["catalog_packages"] == 956064
++    assert synchronized["pypi"]["catalog_snapshot"] == "2026-11-29"
++    assert synchronized["pypi"]["catalog_source"] == "https://mirror.example/simple/"
++    assert synchronized["pypi"]["coverage_kind"] == "partial"
++    assert synchronized["pypi"]["records"] == 448802
++    assert synchronized["pypi"]["status"] == "success"
++    assert synchronized["pypi"]["source"] == "pypi.jsonl"
++    assert "until the catalog refresh lands" not in synchronized["pypi"]["scope"]
++    assert "missing command is not proof the name is free" in synchronized["pypi"]["scope"]
++    assert synchronized["npm"] == coverage["npm"]
++
++
++@pytest.mark.parametrize("state", [
++    None,
++    {},
++    {"sources": None},
++    {"sources": {"pypi": None}},
++    {"sources": {"pypi": {"catalog_size": True, "catalog_fetched_at": "not-a-date"}}},
++])
++def test_pypi_catalog_coverage_ignores_missing_or_malformed_state(state):
++    stale_scope = "Static snapshot until the catalog refresh lands."
++    coverage = {"pypi": {
++        "coverage_kind": "exhaustive",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }}
++
++    synchronized = sync_pypi_coverage(coverage, state)
++
++    assert synchronized["pypi"] == {
++        "coverage_kind": "partial",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": stale_scope,
++    }
++
++
++def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
++    synchronized = sync_pypi_coverage(
++        {"pypi": "partial"},
++        {"sources": {"pypi": {
++            "catalog_size": 956064,
++            "catalog_fetched_at": "2026-11-29T20:34:00+00:00",
++        }}},
++    )
++
++    assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
++
++
++def test_refresh_syncs_pypi_coverage_from_registry_state(tmp_path):
++    coverage_map = tmp_path / "coverage-map.json"
++    coverage_map.write_text(json.dumps({"pypi": {
++        "coverage_kind": "partial",
++        "catalog_packages": 870264,
++        "catalog_snapshot": "2026-10-20",
++        "scope": "Static snapshot until the catalog refresh lands.",
++    }}))
++    state = tmp_path / "registry-state"
++    save_state(state, {"version": 1, "sources": {"pypi": {
++        "catalog_size": 956064,
++        "catalog_fetched_at": "2026-11-29T20:34:00Z",
++    }}})
++    report = tmp_path / "refresh.json"
++    pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
++    environment = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
++
++    completed = subprocess.run(
++        [sys.executable, str(ROOT / "tools/refresh.py"), str(pypi_input),
++         "--root", str(tmp_path), "--snapshot", "2026-11-30",
++         "--coverage-map", str(coverage_map), "--registry-state", str(state),
++         "--report", str(report)],
++        capture_output=True, text=True, env=environment,
++    )
++
++    assert completed.returncode == 0, completed.stderr
++    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
++    descriptor = metadata["coverage"]["pypi"]
++    assert descriptor["catalog_packages"] == 956064
++    assert descriptor["catalog_snapshot"] == "2026-11-29"
++    assert descriptor["coverage_kind"] == "partial"
++    assert descriptor["records"] == 1
++    assert "until the catalog refresh lands" not in descriptor["scope"]
++
++
+ def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
+     coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "critical npm"}}
+     assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
+diff --git a/tools/refresh.py b/tools/refresh.py
+index 0c657e50e51f484c2652c4ceda3c3fb3c2e4e638..c09b4542a6e415abfe4bc54ee8b4b186951e0fcd
+--- a/tools/refresh.py
++++ b/tools/refresh.py
+@@ -8,7 +8,7 @@
+ from datetime import date
+ from pathlib import Path
+ 
+-from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage
++from global_executables.pipeline import RebuildPolicy, rebuild, sync_npm_coverage, sync_pypi_coverage
+ from global_executables.registry_state import load_state
+ 
+ 
+@@ -46,6 +46,7 @@
+     if args.registry_state and isinstance(coverage, dict):
+         state = load_state(args.registry_state, {})
+         coverage = sync_npm_coverage(coverage, state)
++        coverage = sync_pypi_coverage(coverage, state)
+     try:
+         result = rebuild(
+             args.root,
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+運用表の行数列は文書上「2026-09-03 辞書」の値なので、私はその歴史的な `388,484` を維持し、現在値として誤っていたカタログ列だけを更新しました。私はさらに、公式の `save_state` API で一時レジストリ状態を作り、`tools/refresh.py` が実際に同期値を `data/metadata.json` へ渡す統合テストを追加しました。次のテストは、ヘルパー単体だけでなく配線まで検証します。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk uv run --isolated --no-project --python 3.12 --with-editable '.[test]' pytest -q tests/test_pipeline.py -k 'pypi_catalog or refresh_syncs_pypi or npm_catalog or npm_registry_coverage'" in /home/roomtv/ge-dev
+ succeeded in 6689ms:
+...........                                                              [100%]
+11 passed, 21 deselected in 5.75s
+/home/roomtv/.cache/uv/archive-v0/2c0RR0rz0pXr3NbOxQ09D/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+対象テストは 11 件すべて通過し、統合テストはライブ状態の `956064` と UTC 日付 `2026-11-29` が生成メタデータへ入ることを確認しました。私は次に、指定された完全な Python スイートを正確なコマンドで実行します。このスイートは、既存 npm 同期を含むリポジトリ全体に回帰がないことを検証します。Go ファイルは変更していないため、指示どおり Go テストとコンテナは実行しません。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk uv run --isolated --no-project --python 3.12 --with-editable '.[test]' pytest -q" in /home/roomtv/ge-dev
+codex
+完全スイートは継続中で、最初の約 60 秒では失敗出力はありません。私は実行を中断せず監視し、完了後に差分検査とブランチ状態の再観測へ進みます。
+codex
+完全スイートは約 2 分経過時点でも実行中で、pytest は失敗をまだ報告していません。`rtk` は成功時の進捗を圧縮するため途中のドットを表示していませんが、プロセスは同じセッションで動いています。私は完了結果を読み戻します。
+ succeeded in 153561ms:
+........................................................................ [ 15%]
+........................................................................ [ 30%]
+........................................................................ [ 46%]
+........................................................................ [ 61%]
+........................................................................ [ 76%]
+........................................................................ [ 92%]
+.....................................                                    [100%]
+469 passed, 3 deselected in 152.62s (0:02:32)
+/home/roomtv/.cache/uv/archive-v0/2c0RR0rz0pXr3NbOxQ09D/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+指定の完全 Python スイートは `469 passed, 3 deselected`（152.62 秒）で通過しました。私はここから、別の検証観点として差分・静的チェック・文言残存・変更範囲を確認します。私は不要な生成物がないことも確認し、問題がなければコミット前の最終状態を固定します。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk grep -n \"ruff\\|mypy\\|lint\\|pytest\" pyproject.toml .github/workflows && rtk git diff --check && rtk grep -n \"until the catalog refresh lands\" src tools tests data/production/coverage-map.json docs/OPERATIONS.md || true && rtk git status --short --branch && rtk git diff --stat" in /home/roomtv/ge-dev
+ succeeded in 905ms:
+/usr/bin/grep: .github/workflows: Is a directory
+pyproject.toml:41:test = ["pytest>=8", "pytest-asyncio>=0.23", "PyYAML>=6"]
+pyproject.toml:59:[tool.pytest.ini_options]
+* codex/pypi-coverage-sync
+ M data/production/coverage-map.json
+ M docs/OPERATIONS.md
+ M src/global_executables/pipeline.py
+ M tests/test_pipeline.py
+ M tools/refresh.py
+ data/production/coverage-map.json  |   6 +-
+ docs/OPERATIONS.md                 |   2 +-
+ src/global_executables/pipeline.py |  45 ++++++++++++-
+ tests/test_pipeline.py             | 131 +++++++++++++++++++++++++++++++++++--
+ tools/refresh.py                   |   3 +-
+ 5 files changed, 176 insertions(+), 11 deletions(-)
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk ls .github/workflows && rtk read pyproject.toml && rtk grep -Rn \"uv run\\|pytest\\|ruff\\|mypy\" .github/workflows" in /home/roomtv/ge-dev
+ succeeded in 796ms:
+base-commands.yml  6.3K
+cpp-registries.yml  9.4K
+freshness.yml  3.1K
+git-intake-collector.yml  1.7K
+npm-registry.yml  3.5K
+on-demand-discovery.yml  1.9K
+pages.yml  3.3K
+refresh.yml  13.2K
+registry-artifacts.yml  11.5K
+registry-refresh.yml  10.4K
+release-v1-4-0.yml  1.5K
+release-v1-4-1.yml  1.5K
+release.yml  6.2K
+upstream-smoke.yml  596B
+validate.yml  3.2K
+verify-installation-methods.yml  3.4K
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "global-executables"
+dynamic = ["version"]
+description = "Check whether a CLI command name is already taken: a cross-ecosystem executable-name dataset and read-only MCP server"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "asopitech-labs" }]
+requires-python = ">=3.11"
+dependencies = ["jsonschema>=4.20", "mcp>=1.9,<2", "zstandard>=0.22"]
+keywords = ["mcp", "mcp-server", "model-context-protocol", "cli", "command-name", "executable",
+            "naming", "package-registry", "npm", "pypi", "crates", "homebrew", "debian"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: System :: Software Distribution",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.urls]
+Homepage = "https://asopitech-labs.github.io/global-executables/"
+Repository = "https://github.com/asopitech-labs/global-executables"
+Documentation = "https://github.com/asopitech-labs/global-executables/blob/main/docs/MCP.md"
+Issues = "https://github.com/asopitech-labs/global-executables/issues"
+Changelog = "https://github.com/asopitech-labs/global-executables/blob/main/CHANGELOG.md"
+Dataset = "https://github.com/asopitech-labs/global-executables/tree/dictionary"
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pytest-asyncio>=0.23", "PyYAML>=6"]
+
+[project.scripts]
+global-executables = "global_executables.cli:main"
+global-executables-mcp = "global_executables.mcp_server:main"
+
+[tool.hatch.version]
+path = "src/global_executables/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/global_executables"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"schema" = "global_executables/schema"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "schema/", "tests/", "fixtures/", "README.md", "LICENSE", "NOTICE", "LICENSES/", "CHANGELOG.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["live: downloads and inspects real upstream registry artifacts"]
+addopts = "-m 'not live'"
+.github/workflows/validate.yml:18:      - run: pytest
+.github/workflows/release.yml:56:      - run: pytest
+.github/workflows/refresh.yml:171:      - run: pytest -q
+
+hook: PostToolUse
+hook: PostToolUse Completed
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk sed -n '40,175p' src/global_executables/pipeline.py && rtk sed -n '80,245p' tests/test_pipeline.py && rtk sed -n '15,32p' data/production/coverage-map.json && rtk sed -n '178,191p' docs/OPERATIONS.md && rtk git diff --check" in /home/roomtv/ge-dev
+ succeeded in 3003ms:
+class DatasetShrinkError(ValueError):
+    def __init__(self, previous: int, current: int):
+        self.previous = previous
+        self.current = current
+        super().__init__(
+            f"refusing to shrink the dictionary from {previous} to {current} unique executables; "
+            "pass an explicit shrink reason when the drop is intentional"
+        )
+
+
+def sync_npm_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    """Record critical-catalog completion separately from npm registry coverage."""
+    result = dict(coverage)
+    existing_npm = result.get("npm", {})
+    descriptor = dict(existing_npm) if isinstance(existing_npm, dict) else {}
+    descriptor["coverage_kind"] = "partial"
+    descriptor["catalog_complete"] = False
+    sources = state.get("sources", {}) if isinstance(state, dict) else {}
+    npm = sources.get("npm", {}) if isinstance(sources, dict) else {}
+    if not isinstance(npm, dict):
+        npm = {}
+    for target, source in {
+        "catalog_digest": "catalog_digest",
+        "catalog_snapshot": "catalog_snapshot",
+        "catalog_source": "catalog_source",
+        "scope": "catalog_scope",
+    }.items():
+        if isinstance(npm.get(source), str) and npm[source]:
+            descriptor[target] = npm[source]
+    size, cursor = npm.get("catalog_size"), npm.get("cursor")
+    if type(size) is int and size > 0:
+        descriptor["catalog_packages"] = size
+    failures, retries = npm.get("failures"), npm.get("retry_npm")
+    digest = npm.get("catalog_digest")
+    if (
+        npm.get("catalog_complete") is True
+        and type(size) is int and size > 0
+        and type(cursor) is int and cursor == size
+        and isinstance(failures, dict) and not failures
+        and isinstance(retries, list) and not retries
+        and isinstance(digest, str) and len(digest) == 71 and digest.startswith("sha256:")
+        and all(character in "0123456789abcdef" for character in digest[7:])
+        and all(isinstance(npm.get(key), str) and npm[key] for key in (
+            "catalog_scope", "catalog_snapshot", "catalog_source",
+        ))
+    ):
+        descriptor["catalog_complete"] = True
+    result["npm"] = descriptor
+    broad = sources.get("npm-registry", {}) if isinstance(sources, dict) else {}
+    if isinstance(broad, dict) and (broad or "npm-registry" in result):
+        existing_registry = result.get("npm-registry", {})
+        registry = dict(existing_registry) if isinstance(existing_registry, dict) else {}
+        registry["coverage_kind"] = "partial"
+        for target, source in {
+            "catalog_digest": "catalog_digest",
+            "catalog_snapshot": "catalog_snapshot",
+            "catalog_source": "catalog_source",
+            "scope": "catalog_scope",
+        }.items():
+            if isinstance(broad.get(source), str) and broad[source]:
+                registry[target] = broad[source]
+        registry_size = broad.get("catalog_size")
+        if type(registry_size) is int and registry_size > 0:
+            registry["catalog_packages"] = registry_size
+        registry["catalog_complete"] = (
+            broad.get("catalog_complete") is True
+            and type(registry_size) is int and registry_size > 0
+            and broad.get("cursor") == registry_size
+            and not broad.get("failures")
+        )
+        result["npm-registry"] = registry
+    return result
+
+
+def sync_pypi_coverage(coverage: dict[str, Any], state: dict[str, Any]) -> dict[str, Any]:
+    """Synchronize the published PyPI catalog descriptor without claiming exhaustiveness."""
+    result = dict(coverage)
+    existing_pypi = result.get("pypi", {})
+    descriptor = dict(existing_pypi) if isinstance(existing_pypi, dict) else {}
+    descriptor["coverage_kind"] = "partial"
+
+    sources = state.get("sources", {}) if isinstance(state, dict) else {}
+    pypi = sources.get("pypi", {}) if isinstance(sources, dict) else {}
+    if not isinstance(pypi, dict):
+        pypi = {}
+
+    refreshed = False
+    size = pypi.get("catalog_size")
+    if type(size) is int and size > 0:
+        descriptor["catalog_packages"] = size
+        refreshed = True
+
+    fetched_at = pypi.get("catalog_fetched_at")
+    if isinstance(fetched_at, str):
+        try:
+            parsed = datetime.fromisoformat(fetched_at.replace("Z", "+00:00"))
+        except ValueError:
+            parsed = None
+        if parsed is not None and parsed.utcoffset() == timedelta(0):
+            descriptor["catalog_snapshot"] = parsed.astimezone(timezone.utc).date().isoformat()
+            refreshed = True
+
+    if refreshed:
+        catalog_source = descriptor.get("catalog_source")
+        if not isinstance(catalog_source, str) or not catalog_source.strip():
+            descriptor["catalog_source"] = "https://pypi.org/simple/"
+        descriptor["scope"] = (
+            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
+            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
+            "Unavailable or unreadable projects mean a missing command is not proof the name "
+            "is free."
+        )
+
+    result["pypi"] = descriptor
+    return result
+
+
+def merge(records: Iterable[dict[str, Any]], previous: dict[str, dict[str, Any]] | None, seen: str,
+          history: dict[str, str] | None = None,
+          preserve_ecosystems: set[str] | None = None,
+          replace_sources: frozenset[str] = frozenset()) -> MergeResult:
+    grouped: dict[str, dict[tuple[str, ...], dict[str, Any]]] = defaultdict(dict)
+    rejected: list[dict[str, Any]] = []
+    observed_by_ecosystem: dict[str, set[str]] = defaultdict(set)
+    observed_commands: set[str] = set()
+    for raw in records:
+        command = raw["command"]
+        if not isinstance(command, str) or not valid_command(command):
+            rejected.append({
+                "command": command,
+                "ecosystem": raw.get("ecosystem"),
+                "package": raw.get("package"),
+                "reason": "invalid executable name",
+            })
+            continue
+        if not installable_provider(command, raw):
+
+def test_rebuild_preserves_declared_coverage_scope(tmp_path):
+    npm_scope = {
+        "coverage_kind": "exhaustive",
+        "scope": "ecosyste.ms critical npm snapshot (80% of downloads)",
+        "catalog_packages": 2295,
+    }
+    rebuild(tmp_path, INPUTS, "2026-08-14", coverage_kind={"npm": npm_scope})
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    assert metadata["coverage"]["npm"] == {
+        "status": "success",
+        "records": 2,
+        "source": str(ROOT / "fixtures/intermediate/npm.jsonl"),
+        **npm_scope,
+    }
+
+
+def test_pypi_catalog_scope_stays_partial_through_rebuild(tmp_path):
+    coverage = json.loads((ROOT / "data/production/coverage-map.json").read_text())
+    pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
+
+    rebuild(tmp_path, [pypi_input], "2026-11-28", coverage_kind=coverage)
+
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    assert metadata["coverage"]["pypi"] == {
+        "status": "success",
+        "records": 1,
+        "source": str(pypi_input),
+        "coverage_kind": "partial",
+        "catalog_packages": 956064,
+        "catalog_snapshot": "2026-11-29",
+        "catalog_source": "https://pypi.org/simple/",
+        "scope": (
+            "Append-only published catalog refreshed at most daily from PyPI's Simple JSON "
+            "index; catalog_packages is the published catalog's size and can lag pypi.org. "
+            "Unavailable or unreadable projects mean a missing command is not proof the name "
+            "is free."
+        ),
+    }
+    assert metadata["negative_lookup"] == "unknown"
+
+
+def test_pypi_catalog_coverage_syncs_live_state_without_claiming_exhaustiveness():
+    coverage = {
+        "pypi": {
+            "coverage_kind": "exhaustive",
+            "catalog_packages": 870264,
+            "catalog_snapshot": "2026-10-20",
+            "catalog_source": "https://mirror.example/simple/",
+            "scope": (
+                "Static snapshot of PyPI's simple index; projects created later are not covered "
+                "until the catalog refresh lands."
+            ),
+            "records": 448802,
+            "status": "success",
+            "source": "pypi.jsonl",
+        },
+        "npm": {"coverage_kind": "partial", "catalog_packages": 2295},
+    }
+    state = {"sources": {"pypi": {
+        "catalog_size": 956064,
+        "catalog_fetched_at": "2026-11-29T20:34:00Z",
+        "cursor": 956064,
+        "catalog_complete": True,
+    }}}
+
+    synchronized = sync_pypi_coverage(coverage, state)
+
+    assert synchronized["pypi"]["catalog_packages"] == 956064
+    assert synchronized["pypi"]["catalog_snapshot"] == "2026-11-29"
+    assert synchronized["pypi"]["catalog_source"] == "https://mirror.example/simple/"
+    assert synchronized["pypi"]["coverage_kind"] == "partial"
+    assert synchronized["pypi"]["records"] == 448802
+    assert synchronized["pypi"]["status"] == "success"
+    assert synchronized["pypi"]["source"] == "pypi.jsonl"
+    assert "until the catalog refresh lands" not in synchronized["pypi"]["scope"]
+    assert "missing command is not proof the name is free" in synchronized["pypi"]["scope"]
+    assert synchronized["npm"] == coverage["npm"]
+
+
+@pytest.mark.parametrize("state", [
+    None,
+    {},
+    {"sources": None},
+    {"sources": {"pypi": None}},
+    {"sources": {"pypi": {"catalog_size": True, "catalog_fetched_at": "not-a-date"}}},
+])
+def test_pypi_catalog_coverage_ignores_missing_or_malformed_state(state):
+    stale_scope = "Static snapshot until the catalog refresh lands."
+    coverage = {"pypi": {
+        "coverage_kind": "exhaustive",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": stale_scope,
+    }}
+
+    synchronized = sync_pypi_coverage(coverage, state)
+
+    assert synchronized["pypi"] == {
+        "coverage_kind": "partial",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": stale_scope,
+    }
+
+
+def test_pypi_catalog_coverage_defaults_source_when_live_state_is_valid():
+    synchronized = sync_pypi_coverage(
+        {"pypi": "partial"},
+        {"sources": {"pypi": {
+            "catalog_size": 956064,
+            "catalog_fetched_at": "2026-11-29T20:34:00+00:00",
+        }}},
+    )
+
+    assert synchronized["pypi"]["catalog_source"] == "https://pypi.org/simple/"
+
+
+def test_refresh_syncs_pypi_coverage_from_registry_state(tmp_path):
+    coverage_map = tmp_path / "coverage-map.json"
+    coverage_map.write_text(json.dumps({"pypi": {
+        "coverage_kind": "partial",
+        "catalog_packages": 870264,
+        "catalog_snapshot": "2026-10-20",
+        "scope": "Static snapshot until the catalog refresh lands.",
+    }}))
+    state = tmp_path / "registry-state"
+    save_state(state, {"version": 1, "sources": {"pypi": {
+        "catalog_size": 956064,
+        "catalog_fetched_at": "2026-11-29T20:34:00Z",
+    }}})
+    report = tmp_path / "refresh.json"
+    pypi_input = ROOT / "fixtures/intermediate/pypi.jsonl"
+    environment = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+
+    completed = subprocess.run(
+        [sys.executable, str(ROOT / "tools/refresh.py"), str(pypi_input),
+         "--root", str(tmp_path), "--snapshot", "2026-11-30",
+         "--coverage-map", str(coverage_map), "--registry-state", str(state),
+         "--report", str(report)],
+        capture_output=True, text=True, env=environment,
+    )
+
+    assert completed.returncode == 0, completed.stderr
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    descriptor = metadata["coverage"]["pypi"]
+    assert descriptor["catalog_packages"] == 956064
+    assert descriptor["catalog_snapshot"] == "2026-11-29"
+    assert descriptor["coverage_kind"] == "partial"
+    assert descriptor["records"] == 1
+    assert "until the catalog refresh lands" not in descriptor["scope"]
+
+
+def test_npm_catalog_completion_does_not_claim_registry_exhaustiveness(tmp_path):
+    coverage = {"npm": {"coverage_kind": "exhaustive", "scope": "critical npm"}}
+    assert sync_npm_coverage(coverage, {})["npm"]["coverage_kind"] == "partial"
+    separate = sync_npm_coverage(coverage, {"sources": {"npm-registry": {
+        "catalog_complete": True, "catalog_size": 4300000, "cursor": 221774,
+        "catalog_source": "https://replicate.npmjs.com/_all_docs",
+        "catalog_scope": "npm registry package-name index",
+    }}})
+    assert separate["npm-registry"]["catalog_packages"] == 4300000
+    assert separate["npm-registry"]["catalog_complete"] is False
+    assert separate["npm"]["catalog_complete"] is False
+    incomplete = {"sources": {"npm": {"catalog_complete": True}}}
+    assert sync_npm_coverage(coverage, incomplete)["npm"]["coverage_kind"] == "partial"
+    "coverage_kind": "exhaustive",
+    "scope": "ecosyste.ms critical npm snapshot covering 80% of npm downloads or dependent repositories"
+  },
+  "npm-registry": "partial",
+  "nuget": "exhaustive",
+  "packagist": "exhaustive",
+  "pypi": {
+    "catalog_packages": 956064,
+    "catalog_snapshot": "2026-11-29",
+    "catalog_source": "https://pypi.org/simple/",
+    "coverage_kind": "partial",
+    "scope": "Append-only published catalog refreshed at most daily from PyPI's Simple JSON index; catalog_packages is the published catalog's size and can lag pypi.org. Unavailable or unreadable projects mean a missing command is not proof the name is free."
+  },
+  "rubygems": "exhaustive",
+  "scoop": "exhaustive",
+  "shell": "partial",
+  "ubuntu": "exhaustive",
+  "vcpkg": "partial",
+2026-09-03 published dictionary's count, the most recent rebuild actually published.
+
+| Source | Coverage | Cursor | Rows (2026-09-03 dictionary) | Runs on |
+| --- | --- | --- | --- | --- |
+| crates.io | `exhaustive` | 333,039 / 333,039 (100%) | 90,609 | CI, one dump per run |
+| NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
+| RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
+| Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
+| PyPI | `partial` | 956,064 published catalog entries (can lag pypi.org) | 388,484 | CI refresh matrix and local booster |
+| npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+| Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
+
+Go remains `partial` after reaching its cursor: its retry set still holds the
+widest module archives, so no pass has yet finished inside its budget with an empty
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+私の差分レビューでは、変更は指定の 5 ファイルだけに収まり、`sync_npm_coverage` の本体は変更されていません。静的差分検査 `git diff --check` も通過し、運用表では歴史的な行数値を維持しています。私はこれから明示した 5 ファイルだけをステージし、1 コミットにまとめます。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc 'rtk grep -n "until the catalog refresh lands" src/global_executables/pipeline.py tools/refresh.py data/production/coverage-map.json docs/OPERATIONS.md || rtk true && rtk git diff --check && rtk git status --short --branch && rtk git add src/global_executables/pipeline.py tools/refresh.py data/production/coverage-map.json docs/OPERATIONS.md tests/test_pipeline.py && rtk git commit -m "Sync PyPI coverage with live catalog state"' in /home/roomtv/ge-dev
+ succeeded in 814ms:
+* codex/pypi-coverage-sync
+ M data/production/coverage-map.json
+ M docs/OPERATIONS.md
+ M src/global_executables/pipeline.py
+ M tests/test_pipeline.py
+ M tools/refresh.py
+ok 5 files changed, 176 insertions(+), 11 deletions(-)
+ok 0963154
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+コミット `0963154` を作成しました。私は push 前に、作業ツリーがクリーンで HEAD がそのコミットを指すことを再観測し、その後 `origin/codex/pypi-coverage-sync` へ通常 push します。私は force push を使いません。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc 'rtk git status --short --branch && rtk git log -1 --oneline --decorate && rtk git remote -v && rtk git push -u origin codex/pypi-coverage-sync' in /home/roomtv/ge-dev
+ succeeded in 4689ms:
+## codex/pypi-coverage-sync
+
+0963154a7 (HEAD -> codex/pypi-coverage-sync) Sync PyPI coverage with live catalog state
+origin	https://github.com/asopitech-labs/global-executables (fetch)
+origin	https://github.com/asopitech-labs/global-executables (push)
+remote: 
+remote: Create a pull request for 'codex/pypi-coverage-sync' on GitHub by visiting:        
+remote:      https://github.com/asopitech-labs/global-executables/pull/new/codex/pypi-coverage-sync        
+remote: 
+To https://github.com/asopitech-labs/global-executables
+ * [new branch]          codex/pypi-coverage-sync -> codex/pypi-coverage-sync
+Branch 'codex/pypi-coverage-sync' set up to track remote branch 'codex/pypi-coverage-sync' from 'origin'.
+ok codex/pypi-coverage-sync
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+push は成功し、ローカルブランチは `origin/codex/pypi-coverage-sync` を追跡しています。私は次に、#126 の静的 870,264 メタデータと #127 の日次追記カタログの間に残った配線欠落を説明し、完全テスト結果を明記した PR を作成します。作成直後に GitHub から PR 番号・URL・head SHA・本文を読み戻します。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc "rtk gh pr create --base main --head codex/pypi-coverage-sync --title \"Sync PyPI coverage metadata with live catalog\" --body '## Summary
+
+- add PyPI coverage synchronization from registry-state catalog_size and catalog_fetched_at while keeping coverage partial
+- wire the synchronization into dataset refresh next to the existing npm synchronization
+- update the fallback coverage map and current operations table from the stale 870,264-package snapshot
+- cover malformed state, complete cursors, rebuild preservation, and refresh wiring
+
+## Context
+
+#126 introduced the static 870,264-package PyPI coverage descriptor. #127 then added the append-only daily catalog refresh, but the generated dictionary continued copying the static descriptor. This PR supplies the missing wiring without changing the PyPI records count or claiming exhaustive coverage.
+
+## Tests
+
+- uv run --isolated --no-project --python 3.12 --with-editable .[test] pytest -q
+- 469 passed, 3 deselected' && rtk gh pr view --json number,url,title,body,headRefName,headRefOid,baseRefName,state" in /home/roomtv/ge-dev
+ succeeded in 3532ms:
+https://github.com/asopitech-labs/global-executables/pull/130
+{"baseRefName":"main","body":"## Summary\n\n- add PyPI coverage synchronization from registry-state catalog_size and catalog_fetched_at while keeping coverage partial\n- wire the synchronization into dataset refresh next to the existing npm synchronization\n- update the fallback coverage map and current operations table from the stale 870,264-package snapshot\n- cover malformed state, complete cursors, rebuild preservation, and refresh wiring\n\n## Context\n\n#126 introduced the static 870,264-package PyPI coverage descriptor. #127 then added the append-only daily catalog refresh, but the generated dictionary continued copying the static descriptor. This PR supplies the missing wiring without changing the PyPI records count or claiming exhaustive coverage.\n\n## Tests\n\n- uv run --isolated --no-project --python 3.12 --with-editable .[test] pytest -q\n- 469 passed, 3 deselected","headRefName":"codex/pypi-coverage-sync","headRefOid":"0963154a7df55a0fa838a1766538fee6a74e4799","number":130,"state":"OPEN","title":"Sync PyPI coverage metadata with live catalog","url":"https://github.com/asopitech-labs/global-executables/pull/130"}
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+PR #130 は OPEN として作成され、GitHub は head を `0963154a7df55a0fa838a1766538fee6a74e4799` と読み返しました。私は最後にローカル HEAD・リモート追跡 ref・作業ツリーの一致だけを確認します。私は CI の待機やマージは行わず、依頼どおりここで停止します。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc 'rtk git status --short --branch && rtk git rev-parse HEAD && rtk git rev-parse origin/codex/pypi-coverage-sync' in /home/roomtv/ge-dev
+ exited 128 in 331ms:
+## codex/pypi-coverage-sync
+
+0963154a7df55a0fa838a1766538fee6a74e4799
+origin/codex/pypi-coverage-sync
+fatal: ambiguous argument 'origin/codex/pypi-coverage-sync': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+最終確認で、ローカル HEAD は正しい SHA でしたが、通常は push 後に作られるローカルの remote-tracking ref が存在しませんでした。GitHub の PR 読み戻しでは同じ head SHA が既に確認できていますが、私は原因を推測せず、ブランチ設定と GitHub 上の ref を読み取り確認します。私は新たな書き込みや再 push は行いません。
+hook: PreToolUse
+hook: PreToolUse Completed
+exec
+/bin/bash -lc 'rtk git branch -vv && rtk git config --get branch.codex/pypi-coverage-sync.remote && rtk git config --get branch.codex/pypi-coverage-sync.merge && rtk git ls-remote origin refs/heads/codex/pypi-coverage-sync' in /home/roomtv/ge-dev
+ succeeded in 851ms:
+* codex/pypi-coverage-sync      0963154a7 Sync PyPI coverage with live catalog state
+  codex/booster-cache-handover  9d27225a5 Isolate booster git tests from host config
+  codex/booster-report-coverage 3770cdb8b Publish booster coverage in registry reports
+  codex/pypi-catalog-refresh    396bc2af1 Sync PyPI catalog in running booster
+  main                          c0aeaae34 [origin/main] Hand over booster schedule cache to Actions (#128)
+  remote-only (1):
+    main           c0aeaae34 Hand over booster schedule cache to Actions (#128)
+origin
+refs/heads/codex/pypi-coverage-sync
+0963154a7df55a0fa838a1766538fee6a74e4799	refs/heads/codex/pypi-coverage-sync
+
+hook: PostToolUse
+hook: PostToolUse Completed
+codex
+実装・push・PR 作成まで完了しました。私はマージしていません。
+
+- PR: https://github.com/asopitech-labs/global-executables/pull/130
+- Head SHA: `0963154a7df55a0fa838a1766538fee6a74e4799`
+- Python tests: `469 passed, 3 deselected`
+- 作業ツリー: clean
+- Go テスト: Go コード変更がないため未実行
+
+GitHub 上のリモートブランチも同じ head SHA であることを確認しました。
+hook: Stop
+hook: Stop
+hook: Stop Completed
+hook: Stop Completed
+tokens used
+62,505
+実装・push・PR 作成まで完了しました。私はマージしていません。
+
+- PR: https://github.com/asopitech-labs/global-executables/pull/130
+- Head SHA: `0963154a7df55a0fa838a1766538fee6a74e4799`
+- Python tests: `469 passed, 3 deselected`
+- 作業ツリー: clean
+- Go テスト: Go コード変更がないため未実行
+
+GitHub 上のリモートブランチも同じ head SHA であることを確認しました。

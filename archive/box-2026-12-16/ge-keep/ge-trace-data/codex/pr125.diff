@@ -1,0 +1,522 @@
+diff --git a/docs/OPERATIONS.md b/docs/OPERATIONS.md
+index 90ebd1e6f39e3..c302437850ab8 100644
+--- a/docs/OPERATIONS.md
++++ b/docs/OPERATIONS.md
+@@ -81,9 +81,9 @@ and Arch core are marked `exhaustive` for their declared x86_64 file indexes;
+ Homebrew's complete formula catalog is also marked `exhaustive` because its
+ official API supplies the executable inventory. npm is `exhaustive` for the declared
+ ecosyste.ms critical population; crates.io, RubyGems, Packagist, and NuGet are
+-exhaustive for their declared catalogs. That snapshot still records PyPI and Go as
+-`partial`; PyPI's crawl has since reached its full catalog and carries the exhaustive
+-marking into the next publication, while Go stays `partial` until its retry set clears.
++exhaustive for their declared catalogs. PyPI and Go remain `partial`: finishing a walk of
++PyPI's static catalog does not prove that the catalog is current, while Go stays `partial`
++until its retry set clears.
+ 
+ The registry artifact crawler is resumable and budgeted. CI regenerates npm's finite
+ critical catalog from ecosyste.ms and reuses the PyPI catalog snapshot, reads the crates.io database dump,
+@@ -182,7 +182,7 @@ catalog cursor has now reached its enumerated name list. The row column is the
+ | NuGet | `exhaustive` | 9,190 / 9,190 queries | 13,143 | local, finished |
+ | RubyGems | `exhaustive` | 196,126 / 196,126 (100%) | 51,383 | CI refresh matrix |
+ | Packagist | `exhaustive` | 458,432 / 458,432 (100%) | 13,253 | CI refresh matrix |
+-| PyPI | `exhaustive` | 870,264 / 870,264 (100%) | 388,484 | CI refresh matrix |
++| PyPI | `partial` | 870,264 / 870,264 (100%) | 388,484 | CI refresh matrix, local booster |
+ | npm critical | `exhaustive` | 2,295 / 2,295 (100%) | 50,309 including retained long-tail evidence | CI daily; verified locally |
+ | Go | `partial` | 2,145,565 / 2,145,565 (100%) | 1,188,518 | CI refresh matrix |
+ 
+@@ -934,6 +934,12 @@ Three mechanisms, none of which needs a coordinator:
+    its heartbeat; an overlapping request while another lease is alive is refused
+    (exit 4). Leases are changed by applying an operation to the freshest branch head
+    (rebuild on a non-fast-forward push), so two machines never lose each other's lease.
++   At publication or heartbeat time, `progress` also records the local cache's catalog and
++   outcome totals. Actions copies a live lease into the source report under `booster`; this
++   is separate visibility and does not change the report's canonical `checked`, `outcomes`,
++   `coverage_kind`, `complete`, or status/aggregate semantics. An expired lease removes the
++   overlay from the next report publication. A booster-only change produces at most one
++   report commit for each lease heartbeat.
+ 3. **What Actions skips.** `registry-refresh.yml` runs `tools/booster.py exclusions` and
+    passes `--rotation-exclude <ranges>` to the crawler: the *rotation* entries of leased
+    buckets advance the cursor without a request. Feed work, retries, the catalogue walk
+diff --git a/src/global_executables/booster.py b/src/global_executables/booster.py
+index 5ee0046e54347..b35fc1313913b 100644
+--- a/src/global_executables/booster.py
++++ b/src/global_executables/booster.py
+@@ -489,6 +489,59 @@ def coverage(catalog: list[str], checks: dict[str, Any], unavailable: Iterable[s
+             "checked_outside_catalog": sum(1 for name in checks if name not in names)}
+ 
+ 
++def progress_summary(directory: Path, source: str, owners: dict[str, Any],
++                     now: datetime | None = None) -> dict[str, Any]:
++    """Return lease progress, retaining the old four-key shape when coverage is unavailable.
++
++    Coverage is informational and must never prevent a heartbeat.  In particular, a missing,
++    damaged or obsolete cache is a cold start and leaves only the pre-coverage progress keys.
++    """
++    from .refresh_policy import read_cache
++
++    production = directory / "data/production"
++    checks, rotation_cursor, found = read_cache(production / "cache" / f"{source}.cache.gz")
++    result = {
++        "checked": len(checks),
++        "cache": found,
++        "orphans": owners.get("orphans"),
++        "duplicates": owners.get("duplicates"),
++    }
++    if not found:
++        return result
++    try:
++        from .registry_state import load_state
++
++        entry = load_state(production / "registry-state").get("sources", {}).get(source, {})
++        if not isinstance(entry, dict):
++            return result
++        catalog_name = next(
++            (entry.get(key) for key in ("projects_file", "names_file", "packages_file")
++             if isinstance(entry.get(key), str) and entry.get(key)),
++            None,
++        )
++        if catalog_name is None:
++            return result
++        with (directory / catalog_name).open(encoding="utf-8") as stream:
++            catalog = [line.split("\t", 1)[0].rstrip("\n") for line in stream if line.strip()]
++        retries = next(
++            (value for key, value in entry.items() if key.startswith("retry_") and isinstance(value, list)),
++            [],
++        )
++        summary = coverage(catalog, checks, entry.get("unavailable") or {}, entry.get("failures") or {},
++                           retries, rotation_cursor)
++    except Exception:
++        # This enhancement is deliberately fail-open: the lease heartbeat is more important
++        # than optional visibility, including for unexpected local filesystem damage.
++        return result
++    keys = (
++        "catalog_size", "has_commands", "no_commands", "unreadable", "unavailable",
++        "unaccounted", "rotation_cursor", "checked_outside_catalog",
++    )
++    result.update({key: summary[key] for key in keys})
++    result["computed_at"] = (now or now_utc()).astimezone(timezone.utc).isoformat()
++    return result
++
++
+ # --- retry ownership invariant --------------------------------------------------------------
+ 
+ def failure_owners(entry: dict[str, Any], document: dict[str, Any], published_catalog: set[str],
+diff --git a/tests/test_booster.py b/tests/test_booster.py
+index 2373cb1444c12..e1d5fcdf6e169 100644
+--- a/tests/test_booster.py
++++ b/tests/test_booster.py
+@@ -542,6 +542,64 @@ def test_coverage_accounts_for_every_catalogue_position():
+     assert summary["checked_outside_catalog"] == 1
+ 
+ 
++def test_progress_summary_adds_coverage_and_falls_back_for_a_broken_cache(tmp_path):
++    from global_executables.refresh_policy import write_cache
++
++    directory = tmp_path / "booster-pypi"
++    production = directory / "data/production"
++    catalog = production / "pypi-projects.txt"
++    catalog.parent.mkdir(parents=True)
++    catalog.write_text("".join(f"p{i}\n" for i in range(6)))
++    save_state(production / "registry-state", {"version": 1, "sources": {"pypi": {
++        "projects_file": "data/production/pypi-projects.txt",
++        "unavailable": {"p3": "HTTP 404"},
++        "failures": {"p4": "timeout"},
++        "retry_projects": ["p4"],
++    }}})
++    cache = production / "cache/pypi.cache.gz"
++    write_cache(cache, {
++        "p0": "100:1c:1", "p1": "100:2n:1", "p2": "100:0u:1",
++        "outside": "100:1c:1",
++    }, 5)
++    owners = {"orphans": 2, "duplicates": 3}
++
++    progress = booster.progress_summary(directory, "pypi", owners, NOW)
++
++    assert progress == {
++        "checked": 4,
++        "cache": True,
++        "orphans": 2,
++        "duplicates": 3,
++        "catalog_size": 6,
++        "has_commands": 1,
++        "no_commands": 1,
++        "unreadable": 1,
++        "unavailable": 1,
++        "unaccounted": 1,
++        "rotation_cursor": 5,
++        "checked_outside_catalog": 1,
++        "computed_at": NOW.isoformat(),
++    }
++    command = [
++        sys.executable, str(ROOT / "tools/booster.py"), "progress", "--source", "pypi",
++        "--dir", str(directory), "--owners-summary", json.dumps(owners), "--now", NOW.isoformat(),
++    ]
++    completed = subprocess.run(command, check=True, capture_output=True, text=True)
++    assert json.loads(completed.stdout) == progress, "progress_json's CLI path emits the same fixed-clock coverage"
++
++    cache.write_bytes(b"not a gzip cache")
++    fallback = {"checked": 0, "cache": False, "orphans": 2, "duplicates": 3}
++    assert booster.progress_summary(directory, "pypi", owners, NOW) == fallback
++    completed = subprocess.run(command, check=True, capture_output=True, text=True)
++    assert json.loads(completed.stdout) == fallback
++    assert fallback == {
++        "checked": 0, "cache": False, "orphans": 2, "duplicates": 3,
++    }
++    script = (ROOT / "tools/local_booster.sh").read_text()
++    assert 'tools/booster.py" progress' in script
++    assert script.count('--progress "$(progress_json)"') == 2, "publication and heartbeat both attach coverage"
++
++
+ def test_a_crawler_that_quarantined_its_store_is_restarted_and_keeps_the_lease(tmp_path):
+     body = POLITE + '\nn=$(cat "$EVENTS.count" 2>/dev/null || echo 0); echo $((n + 1)) > "$EVENTS.count"\n[ "$n" -eq 0 ] && exit 75'
+     harness = Native(tmp_path, crawler_body=body)
+diff --git a/tests/test_registry_publication.py b/tests/test_registry_publication.py
+index a7ddb423b0ff7..2fa8373e8666d 100644
+--- a/tests/test_registry_publication.py
++++ b/tests/test_registry_publication.py
+@@ -2,6 +2,7 @@
+ import json
+ import subprocess
+ import sys
++from datetime import datetime, timedelta, timezone
+ from pathlib import Path
+ 
+ 
+@@ -281,7 +282,6 @@ def test_shared_publisher_isolates_sources_and_uses_disposable_worktrees():
+ 
+ 
+ def test_a_report_that_differs_only_in_effort_is_republished_at_most_once_a_day(tmp_path):
+-    from datetime import datetime, timedelta, timezone
+     now = datetime.now(timezone.utc)
+     stamp = lambda hours: (now - timedelta(hours=hours)).isoformat()  # noqa: E731
+     entry = {"status": "success", "coverage_kind": "exhaustive", "cursor": 10, "catalog_size": 10, "failures": 0,
+@@ -317,6 +317,118 @@ def publish_report(published_hours_ago, **changes):
+     assert 'REPORT_HEARTBEAT_HOURS="${REPORT_HEARTBEAT_HOURS:-24}"' in PARALLEL
+ 
+ 
++FIXED_NOW = datetime(2026, 11, 28, 0, 0, tzinfo=timezone.utc)
++
++
++def report_entry(**changes):
++    entry = {
++        "cursor": 100,
++        "checked": 90,
++        "outcomes": {"has_commands": 20, "no_commands": 70},
++        "coverage_kind": "partial",
++        "complete": True,
++        "status": "success",
++    }
++    entry.update(changes)
++    return entry
++
++
++def write_lease(path: Path, heartbeat: datetime, progress: dict | None, ttl_hours: float = 12) -> None:
++    lease = {
++        "ranges": "0-255",
++        "heartbeat": heartbeat.isoformat(),
++        "ttl_hours": ttl_hours,
++    }
++    if progress is not None:
++        lease["progress"] = progress
++    write_json(path, {"version": 1, "leases": {"hayabusa": lease}})
++
++
++def test_live_booster_coverage_is_overlaid_without_changing_canonical_report_fields(tmp_path):
++    published = tmp_path / "published.json"
++    local = tmp_path / "local.json"
++    lease = tmp_path / "pypi-lease.json"
++    canonical = report_entry()
++    write_json(published, {"finished_at": FIXED_NOW.isoformat(), "sources": {"pypi": canonical}})
++    write_json(local, {"finished_at": FIXED_NOW.isoformat(), "sources": {"pypi": canonical}})
++    write_lease(lease, FIXED_NOW - timedelta(hours=1), {
++        "checked": 870_264,
++        "cache": True,
++        "orphans": 0,
++        "duplicates": 0,
++        "catalog_size": 870_264,
++        "has_commands": 240_457,
++        "no_commands": 590_575,
++        "unreadable": 349,
++        "unavailable": 38_883,
++        "unaccounted": 0,
++        "rotation_cursor": 870_264,
++        "checked_outside_catalog": 24_270,
++        "computed_at": "2026-11-27T23:00:00+00:00",
++    })
++
++    assert merger.merge_report("pypi", published, local, heartbeat_hours=0,
++                               now=FIXED_NOW, lease_path=lease) is True
++    source = json.loads(published.read_text())["sources"]["pypi"]
++    overlay = source.pop("booster")
++    assert source == canonical
++    assert overlay == {
++        "owner": "hayabusa",
++        "ranges": "0-255",
++        "heartbeat": (FIXED_NOW - timedelta(hours=1)).isoformat(),
++        "catalog_size": 870_264,
++        "outcomes": {"has_commands": 240_457, "no_commands": 590_575, "unreadable": 349},
++        "unavailable": 38_883,
++        "unaccounted": 0,
++        "rotation_cursor": 870_264,
++        "computed_at": "2026-11-27T23:00:00+00:00",
++    }
++    assert merger.merge_report("pypi", published, local, heartbeat_hours=0,
++                               now=FIXED_NOW, lease_path=lease) is False
++
++
++def test_expired_booster_lease_removes_a_previously_published_overlay(tmp_path):
++    published = tmp_path / "published.json"
++    local = tmp_path / "local.json"
++    lease = tmp_path / "pypi-lease.json"
++    canonical = report_entry()
++    stale = {"owner": "hayabusa", "ranges": "0-255", "heartbeat": "old"}
++    write_json(published, {"finished_at": FIXED_NOW.isoformat(),
++                           "sources": {"pypi": {**canonical, "booster": stale}}})
++    write_json(local, {"finished_at": FIXED_NOW.isoformat(), "sources": {"pypi": canonical}})
++    write_lease(lease, FIXED_NOW - timedelta(hours=12), {"catalog_size": 1})
++
++    assert merger.merge_report("pypi", published, local, heartbeat_hours=0,
++                               now=FIXED_NOW, lease_path=lease) is True
++    assert json.loads(published.read_text())["sources"]["pypi"] == canonical
++
++
++def test_old_format_booster_progress_only_adds_lease_identity(tmp_path):
++    published = tmp_path / "published.json"
++    local = tmp_path / "local.json"
++    lease = tmp_path / "pypi-lease.json"
++    canonical = report_entry()
++    write_json(published, {"finished_at": FIXED_NOW.isoformat(), "sources": {"pypi": canonical}})
++    write_json(local, {"finished_at": FIXED_NOW.isoformat(), "sources": {"pypi": canonical}})
++    write_lease(lease, FIXED_NOW, {"checked": 10, "cache": True, "orphans": 0, "duplicates": 0})
++
++    assert merger.merge_report("pypi", published, local, heartbeat_hours=0,
++                               now=FIXED_NOW, lease_path=lease) is True
++    assert json.loads(published.read_text())["sources"]["pypi"]["booster"] == {
++        "owner": "hayabusa", "ranges": "0-255", "heartbeat": FIXED_NOW.isoformat(),
++    }
++
++
++def test_booster_overlay_is_ignored_by_outcome_and_regression_comparisons():
++    canonical = report_entry()
++    with_booster = {**canonical, "booster": {"owner": "box", "heartbeat": FIXED_NOW.isoformat()}}
++
++    assert merger.outcome(with_booster) == merger.outcome(canonical)
++    assert merger.would_regress(with_booster, canonical) is False
++    assert merger.would_regress(canonical, with_booster) is False
++    assert merger.would_regress(with_booster, {**canonical, "cursor": 99}) is True
++
++
+ def test_delta_publish_clears_failures_resolved_since_the_base_cache(tmp_path):
+     sys.path.insert(0, str(ROOT / "src"))
+     from global_executables.refresh_policy import write_cache
+diff --git a/tools/booster.py b/tools/booster.py
+index 949edefeeead7..1f20da14491b1 100755
+--- a/tools/booster.py
++++ b/tools/booster.py
+@@ -6,6 +6,7 @@
+     tools/booster.py acquire   --source pypi --id my-laptop --ranges 0-255 [--ttl-hours 12]
+     tools/booster.py renew     --source pypi --id my-laptop     (same as acquire, keeps the ranges)
+     tools/booster.py release   --source pypi --id my-laptop
++    tools/booster.py progress  --source pypi --dir ~/.ge-crawl-pypi
+     tools/booster.py rows-delta --published P --local L --base B --output O
+ 
+ ``acquire``/``renew``/``release`` commit to ``artifact-data`` through a throw-away worktree
+@@ -22,6 +23,7 @@
+ import sys
+ import tempfile
+ import time
++from datetime import datetime
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+@@ -98,7 +100,7 @@ def publish(source: str, operation, remote: str, branch: str, attempts: int, mes
+ 
+ def main() -> int:
+     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+-    parser.add_argument("command", choices=["show", "exclusions", "acquire", "renew", "release", "rows-delta", "coverage", "owners"])
++    parser.add_argument("command", choices=["show", "exclusions", "acquire", "renew", "release", "rows-delta", "coverage", "progress", "owners"])
+     parser.add_argument("--source", default="pypi")
+     parser.add_argument("--id", default=os.environ.get("BOOSTER_ID", ""))
+     parser.add_argument("--ranges", default=os.environ.get("BOOSTER_RANGES", "0-255"))
+@@ -115,6 +117,8 @@ def main() -> int:
+     parser.add_argument("--base", type=Path)
+     parser.add_argument("--output", type=Path)
+     parser.add_argument("--dir", type=Path, help="coverage, owners: the booster working directory (<BASE>-<source>)")
++    parser.add_argument("--owners-summary", default="{}", help="progress: JSON object with orphans and duplicates")
++    parser.add_argument("--now", help="progress: UTC ISO timestamp override")
+     parser.add_argument("--summary", action="store_true", help="owners: print only {orphans, duplicates} on one line")
+     parser.add_argument("--fail-on-orphans", action="store_true",
+                         help="owners: exit 5 when a published failure entry has no owner or two")
+@@ -140,6 +144,25 @@ def main() -> int:
+         print(json.dumps(booster.coverage(catalog, checks, entry.get("unavailable") or {}, entry.get("failures") or {},
+                                           retries, cursor), indent=2))
+         return 0
++    if args.command == "progress":
++        if args.dir is None:
++            parser.error("progress needs --dir")
++        try:
++            owners = json.loads(args.owners_summary)
++        except ValueError:
++            owners = {}
++        if not isinstance(owners, dict):
++            owners = {}
++        now = None
++        if args.now:
++            try:
++                now = datetime.fromisoformat(args.now.replace("Z", "+00:00"))
++            except ValueError:
++                parser.error("--now must be an ISO timestamp")
++            if now.tzinfo is None:
++                parser.error("--now must include a UTC offset")
++        print(json.dumps(booster.progress_summary(args.dir, args.source, owners, now)))
++        return 0
+     if args.command == "owners":
+         report = owners_report(args.source, args.ref, args.dir)
+         if args.summary:
+diff --git a/tools/local_booster.sh b/tools/local_booster.sh
+index 26a13d9a3e781..c1df81704eec7 100755
+--- a/tools/local_booster.sh
++++ b/tools/local_booster.sh
+@@ -247,19 +247,8 @@ owners_summary() {
+ }
+ 
+ progress_json() {
+-  python3 - "${ROOT_DIR}" "${DIR}" "${SOURCE}" "$(owners_summary)" <<'PY'
+-import json, pathlib, sys
+-sys.path.insert(0, str(pathlib.Path(sys.argv[1]) / "src"))
+-from global_executables.refresh_policy import read_cache
+-cache = pathlib.Path(sys.argv[2]) / "data/production/cache" / f"{sys.argv[3]}.cache.gz"
+-checks, cursor, found = read_cache(cache)
+-try:
+-    owners = json.loads(sys.argv[4])
+-except ValueError:
+-    owners = {}
+-print(json.dumps({"checked": len(checks), "cache": found, "orphans": owners.get("orphans"),
+-                  "duplicates": owners.get("duplicates")}))
+-PY
++  python3 "${ROOT_DIR}/tools/booster.py" progress --source "${SOURCE}" --dir "${DIR}" \
++    --owners-summary "$(owners_summary)"
+ }
+ 
+ case "${COMMAND}" in
+@@ -358,7 +347,8 @@ case "${COMMAND}" in
+       elif [ "$((now - last_heartbeat))" -ge "${HEARTBEAT_INTERVAL}" ]; then
+         last_heartbeat="${now}"
+         # Heartbeat only: commits nothing unless the lease is older than LEASE_MIN_AGE.
+-        lease renew --min-age-hours "${LEASE_MIN_AGE}" >/dev/null || say "lease heartbeat failed; will retry"
++        lease renew --min-age-hours "${LEASE_MIN_AGE}" --progress "$(progress_json)" >/dev/null \
++          || say "lease heartbeat failed; will retry"
+       fi
+     done
+     [ "${crash_loop:-0}" = 1 ] && exit 1
+@@ -366,7 +356,6 @@ case "${COMMAND}" in
+   status)
+     running && echo "crawler: running" || echo "crawler: not running"
+     python3 "${ROOT_DIR}/tools/booster.py" show --source "${SOURCE}" || true
+-    progress_json || true
+     # Every catalogue position: checked (by outcome), unavailable, failing, or not reached yet.
+     python3 "${ROOT_DIR}/tools/booster.py" coverage --source "${SOURCE}" --dir "${DIR}" || true
+     # Every published failure entry and its one owner (Actions or this booster); orphans
+diff --git a/tools/merge_registry_publication.py b/tools/merge_registry_publication.py
+index 1ce3b398e5159..abec8232e66bc 100644
+--- a/tools/merge_registry_publication.py
++++ b/tools/merge_registry_publication.py
+@@ -197,12 +197,13 @@ def aggregate_report(report: dict[str, Any]) -> None:
+     "feed_queue", "checked", "ttl", "catalog_discovered", "catalog_requests", "budget_exhausted", "refresh_cursor",
+     "state",
+ })
++REPORT_OVERLAY_KEYS = frozenset({"booster"})
+ 
+ 
+ def outcome(entry: Any) -> Any:
+     if not isinstance(entry, dict):
+         return entry
+-    return {key: value for key, value in entry.items() if key not in EFFORT_KEYS}
++    return {key: value for key, value in entry.items() if key not in EFFORT_KEYS | REPORT_OVERLAY_KEYS}
+ 
+ 
+ # An idle run republishes only the report (its last-crawl time) once a day, so the status
+@@ -210,8 +211,33 @@ def outcome(entry: Any) -> Any:
+ DEFAULT_HEARTBEAT_HOURS = 24.0
+ 
+ 
++def booster_overlay(lease_path: Path, now: datetime) -> dict[str, Any] | None:
++    """Return the first live lease as a report-only visibility block."""
++    document = booster.read_document(lease_path)
++    for owner, lease in sorted(document.get("leases", {}).items()):
++        if not booster.is_live(lease, now):
++            continue
++        block = {"owner": owner, "ranges": lease.get("ranges"), "heartbeat": lease.get("heartbeat")}
++        progress = lease.get("progress")
++        if not isinstance(progress, dict):
++            return block
++        outcomes = {
++            key: progress[key]
++            for key in ("has_commands", "no_commands", "unreadable")
++            if key in progress
++        }
++        if outcomes:
++            block["outcomes"] = outcomes
++        for key in ("catalog_size", "unavailable", "unaccounted", "rotation_cursor", "computed_at"):
++            if key in progress:
++                block[key] = progress[key]
++        return block
++    return None
++
++
+ def merge_report(source: str, published_path: Path, local_path: Path,
+-                 heartbeat_hours: float = DEFAULT_HEARTBEAT_HOURS) -> bool:
++                 heartbeat_hours: float = DEFAULT_HEARTBEAT_HOURS,
++                 now: datetime | None = None, lease_path: Path | None = None) -> bool:
+     if not local_path.is_file():
+         return False
+     published = read_json(published_path, {"sources": {}})
+@@ -223,15 +249,27 @@ def merge_report(source: str, published_path: Path, local_path: Path,
+     previous = published_sources.get(source)
+     if would_regress(previous, local_entry):
+         return False
+-    if previous is not None and outcome(previous) == outcome(local_entry) and not heartbeat_due(published, heartbeat_hours):
++    now = now or datetime.now(timezone.utc)
++    lease_path = lease_path or published_path.parent.parent / booster.LEASE_PATH.format(source=source)
++    candidate = dict(local_entry)
++    overlay = booster_overlay(lease_path, now)
++    if overlay is None:
++        candidate.pop("booster", None)
++    else:
++        candidate["booster"] = overlay
++    sentinel = object()
++    previous_booster = previous.get("booster", sentinel) if isinstance(previous, dict) else sentinel
++    booster_changed = previous_booster != candidate.get("booster", sentinel)
++    if (previous is not None and outcome(previous) == outcome(candidate) and not booster_changed
++            and not heartbeat_due(published, heartbeat_hours, now)):
+         return False  # nothing but effort changed: no commit for a run that found nothing
+-    published_sources[source] = local_entry
++    published_sources[source] = candidate
+     finished = [
+         value
+         for value in (published.get("finished_at"),
+                       # The Python crawlers' reports carry no time: stamp the publication, so the
+                       # heartbeat has an anchor.
+-                      local.get("finished_at") or datetime.now(timezone.utc).isoformat())
++                      local.get("finished_at") or now.isoformat())
+         if isinstance(value, str) and value
+     ]
+     if finished:
+@@ -241,7 +279,7 @@ def merge_report(source: str, published_path: Path, local_path: Path,
+     return True
+ 
+ 
+-def heartbeat_due(published: dict[str, Any], hours: float) -> bool:
++def heartbeat_due(published: dict[str, Any], hours: float, now: datetime | None = None) -> bool:
+     """The report is refreshed at least every ``hours`` even when idle (0 turns it off)."""
+     if hours <= 0:
+         return False
+@@ -252,7 +290,7 @@ def heartbeat_due(published: dict[str, Any], hours: float) -> bool:
+         return True
+     if last.tzinfo is None:
+         last = last.replace(tzinfo=timezone.utc)
+-    return datetime.now(timezone.utc) - last >= timedelta(hours=hours)
++    return (now or datetime.now(timezone.utc)) - last >= timedelta(hours=hours)
+ 
+ 
+ def parse_args() -> argparse.Namespace:
