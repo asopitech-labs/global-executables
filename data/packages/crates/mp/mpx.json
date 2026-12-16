@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2026-12-10T03:31:18.661897Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-15T23:23:53.241673Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "bytes",
       "requirement": "^1.10",
@@ -23,7 +29,13 @@
     },
     {
       "name": "clap",
-      "requirement": "^4.5",
+      "requirement": "^4.6.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32c",
+      "requirement": "^0.6.9",
       "kind": "runtime",
       "optional": false
     },
@@ -34,8 +46,32 @@
       "optional": false
     },
     {
+      "name": "filetime",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures-util",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -45,6 +81,18 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mlua",
+      "requirement": "^0.10.5",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "portable-pty",
@@ -59,6 +107,13 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -71,10 +126,29 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.17",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "termina",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "thiserror",
@@ -83,8 +157,26 @@
       "optional": false
     },
     {
+      "name": "time",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1.43",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.43",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.29",
       "kind": "runtime",
       "optional": false
     },
@@ -119,6 +211,12 @@
       "optional": false
     },
     {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "vte",
       "requirement": "^0.15",
       "kind": "runtime",
@@ -136,7 +234,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

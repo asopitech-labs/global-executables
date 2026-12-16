@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-08T20:57:02.365936Z",
+    "version": "0.6.1",
+    "published_at": "2026-12-15T05:28:53.944439Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.6.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -242,6 +242,13 @@
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
       "name": "tiny_http",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -261,6 +268,12 @@
       "optional": true
     },
     {
+      "name": "unicode-width",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ureq",
       "requirement": "^3",
       "kind": "runtime",
@@ -272,13 +285,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "yaml_serde",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

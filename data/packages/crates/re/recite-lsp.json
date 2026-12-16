@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-06T12:44:50.429712Z",
+    "version": "0.3.1",
+    "published_at": "2026-12-15T22:28:30.275935Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "crossbeam-channel",
       "requirement": "^0.5.15",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "hex",
@@ -29,7 +29,7 @@
     },
     {
       "name": "lsp-server",
-      "requirement": "^0.7.9",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
@@ -40,6 +40,19 @@
       "optional": false
     },
     {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(unix, windows)))"
+    },
+    {
       "name": "proptest",
       "requirement": "^1.11.0",
       "kind": "build",
@@ -47,49 +60,49 @@
     },
     {
       "name": "recite-build",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "recite-compiler",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "recite-config",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "recite-core",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "recite-parser",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "recite-prose",
-      "requirement": "^0.2.0",
+      "requirement": "=0.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "recite-runtime",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "recite-ui",
-      "requirement": "^0.2.0",
+      "requirement": "=0.3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -121,26 +134,27 @@
       "name": "tracing",
       "requirement": "^0.1.44",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing-subscriber",
       "requirement": "^0.3.23",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "url",
       "requirement": "^2.5.8",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

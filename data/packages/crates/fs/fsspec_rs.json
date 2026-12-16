@@ -8,34 +8,79 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-08T00:21:24.004659Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-14T04:38:43.578348Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-channel",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
     {
       "name": "async-trait",
       "requirement": "^0.1",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "aws-config",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "aws-credential-types",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bytes",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-timer",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "futures-util",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "git2",
       "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -48,16 +93,25 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "notify",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "object_store",
       "requirement": "^0.14",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "percent-encoding",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "sha2",
@@ -83,13 +137,15 @@
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "url",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "wasm-bindgen",
@@ -117,7 +173,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

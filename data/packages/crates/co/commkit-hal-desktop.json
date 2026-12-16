@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "commkit-hal-desktop",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-14T06:40:24.660950Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-14T06:40:24.660950Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "commkit",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "commkit-link-can",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "commkit-link-uart",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "serialport",
+      "requirement": "^4.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socketcan",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

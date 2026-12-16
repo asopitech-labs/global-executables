@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.0",
-    "published_at": "2026-12-12T18:38:36.839744Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-14T14:14:32.190283Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,50 +23,57 @@
     },
     {
       "name": "gpui-es-fluent",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "gpui-kit",
-      "requirement": "=0.12.0",
+      "requirement": "=1.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "gpui-kit",
-      "requirement": "=0.12.0",
+      "requirement": "=1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "gpui-storybook-core",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "gpui-storybook-macros",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "gpui-storybook-mcp",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", windows))"
     },
     {
       "name": "gpui-storybook-preferences",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "gpui-storybook-test",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", windows))"
+    },
+    {
       "name": "gpui-storybook-toml",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -118,7 +125,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

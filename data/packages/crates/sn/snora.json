@@ -8,13 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.71.0",
-    "published_at": "2026-12-12T05:50:46.810428Z",
+    "version": "0.73.0",
+    "published_at": "2026-12-16T01:56:23.950523Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.71.0",
+  "dependency_version": "0.73.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-io",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "iced",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "iced",
       "requirement": "^0.14",
@@ -34,6 +47,12 @@
       "optional": false
     },
     {
+      "name": "mundy",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "png",
       "requirement": "^0.18",
       "kind": "build",
@@ -41,40 +60,47 @@
     },
     {
       "name": "snora-core",
-      "requirement": "^0.71",
+      "requirement": "^0.73",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "snora-design",
-      "requirement": "^0.71",
+      "requirement": "^0.73",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "snora-interaction",
-      "requirement": "^0.71",
+      "requirement": "^0.73",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "snora-style",
-      "requirement": "^0.71",
+      "requirement": "^0.73",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "snora-widgets",
-      "requirement": "^0.71",
+      "requirement": "^0.73",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

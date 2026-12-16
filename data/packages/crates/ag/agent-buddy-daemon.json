@@ -8,22 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-08T12:10:50.527958Z",
+    "version": "0.3.7",
+    "published_at": "2026-12-15T09:19:11.644887Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.3.7",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "agent-buddy-client",
-      "requirement": "^0.3.0",
+      "requirement": "^0.3.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "agent-buddy-protocol",
-      "requirement": "^0.3.0",
+      "requirement": "^0.3.7",
       "kind": "runtime",
       "optional": false
     },
@@ -46,14 +46,39 @@
       "optional": false
     },
     {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures-util",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "image-webp",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "png",
       "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "self-replace",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -76,8 +101,32 @@
       "optional": false
     },
     {
+      "name": "serde_yaml_ng",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sidecarkit",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -112,18 +161,43 @@
       "optional": false
     },
     {
+      "name": "ureq",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.61.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "windows",
       "requirement": "^0.61.3",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "winresource",
+      "requirement": "^0.1.34",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.33.0",
-    "published_at": "2026-12-13T05:07:55.534093Z",
+    "version": "0.38.0",
+    "published_at": "2026-12-15T21:50:27.587452Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.33.0",
+  "dependency_version": "0.38.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "agentamer",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
     {
       "name": "anyhow",
       "requirement": "^1",
@@ -31,6 +38,12 @@
       "name": "dirs",
       "requirement": "^6",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -54,13 +67,13 @@
     },
     {
       "name": "senate-a2a",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-core",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
@@ -110,6 +123,13 @@
     {
       "name": "windows-sys",
       "requirement": "^0.61",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -119,7 +139,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

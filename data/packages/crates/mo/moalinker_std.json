@@ -8,23 +8,41 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-07-23T08:45:07.264065Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-15T04:53:21.793445Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "moa_vmem",
-      "requirement": "^0.8",
+      "name": "moa_align",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "moa_boot",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "moatarget",
-      "requirement": "^0.8",
+      "name": "moa_elf",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "moa_sizes",
+      "requirement": "^0.11",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moatargets",
+      "requirement": "^0.11",
+      "kind": "build",
       "optional": false
     }
   ],
@@ -32,7 +50,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

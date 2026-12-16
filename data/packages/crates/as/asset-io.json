@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.1",
-    "published_at": "2026-11-24T06:50:54.100034Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-15T04:41:37.800447Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.1",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "brotli-decompressor",
       "requirement": "^5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -64,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -86,13 +104,19 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "=9.6.1",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.36.0",
-    "published_at": "2026-12-02T20:58:35.730669Z",
+    "version": "0.38.0",
+    "published_at": "2026-12-15T17:34:18.317571Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.36.0",
+  "dependency_version": "0.38.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "dirs",
       "requirement": "^6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dunce",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -33,6 +39,24 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tokio",
@@ -52,7 +76,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.26.0",
-    "published_at": "2026-12-07T21:46:44.270289Z",
+    "version": "0.27.2",
+    "published_at": "2026-12-15T07:12:45.875785Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.26.0",
+  "dependency_version": "0.27.2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aho-corasick",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "base64",
@@ -50,7 +50,7 @@
       "name": "memmap2",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "schemars",
@@ -67,12 +67,6 @@
     {
       "name": "serde_json",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "thiserror",
-      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -105,13 +99,20 @@
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

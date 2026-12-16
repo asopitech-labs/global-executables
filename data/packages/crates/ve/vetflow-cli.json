@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0",
-    "published_at": "2026-12-13T19:36:58.264140Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-15T21:43:31.601328Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,35 @@
       "optional": false
     },
     {
+      "name": "clap_complete",
+      "requirement": "^4.6.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "console",
+      "requirement": "^0.16.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.18.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "jiff",
       "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -46,8 +71,38 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ulid",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "vetflow-core",
-      "requirement": "^0.0.0",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9.2",
       "kind": "runtime",
       "optional": false
     }
@@ -56,7 +111,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

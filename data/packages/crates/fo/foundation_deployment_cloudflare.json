@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.4",
-    "published_at": "2026-11-26T02:29:14.006862Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-14T18:05:07.844877Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.4",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-fs",
+      "requirement": "^2.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
     {
       "name": "chrono",
       "requirement": "^0.4",
@@ -30,348 +37,370 @@
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "foundation_auth",
+      "requirement": "^0.0.20",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "foundation_auth",
+      "requirement": "^0.0.20",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
       "name": "foundation_cloudflare_access",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "foundation_cloudflare_access",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
       "name": "foundation_cloudflare_accounts",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_ai",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_analytics",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_apps",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_billing",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_cache",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_certificates",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_data",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_devices",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_dns",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_domains",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_email",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_entitlements",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_events",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_ips",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_load_balancers",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_logs",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_magic_wan",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_media",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_migration",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_network",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_profile",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_queues",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_radar",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_reports",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_resources",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_routes",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_rules",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_secrets",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_security",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_security_center",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_shares",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_storage",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_stream",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_targets",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_tasks",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_tenants",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_tokens",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_tracer",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_types",
-      "requirement": "^0.1.3",
+      "requirement": "^0.1.5",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_waiting_rooms",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_workers",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_cloudflare_zones",
-      "requirement": "^0.1.3",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_codegentools",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "development",
       "optional": false
     },
     {
       "name": "foundation_compact",
-      "requirement": "^0.2.6",
+      "requirement": "^0.2.7",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_context",
-      "requirement": "^0.0.4",
+      "requirement": "^0.0.6",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_core",
-      "requirement": "^0.0.23",
+      "requirement": "^0.0.28",
       "kind": "build",
       "optional": false
     },
     {
       "name": "foundation_core",
-      "requirement": "^0.0.23",
+      "requirement": "^0.0.28",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_deployment",
-      "requirement": "^0.0.7",
+      "requirement": "^0.0.9",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
@@ -385,24 +414,45 @@
     },
     {
       "name": "foundation_macros",
-      "requirement": "^0.0.23",
+      "requirement": "^0.0.28",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "foundation_netio",
-      "requirement": "^0.0.17",
+      "requirement": "^0.0.21",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "foundation_netio",
+      "requirement": "^0.0.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2.6",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "js-sys",
-      "requirement": "^0.3",
+      "requirement": "=0.3.107",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "multer",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "serde",
@@ -431,6 +481,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tracing",
@@ -441,7 +497,7 @@
     },
     {
       "name": "wasm-bindgen",
-      "requirement": "^0.2",
+      "requirement": "=0.2.130",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_family = \"wasm\")"
@@ -458,7 +514,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

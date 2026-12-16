@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.17",
-    "published_at": "2026-12-10T22:21:08.462584Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-14T22:46:36.977415Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.17",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aws-sdk-s3",
       "requirement": "=1.124.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aws-smithy-runtime-api",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -44,6 +56,12 @@
       "requirement": "^1.5.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "httpdate",
@@ -146,7 +164,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

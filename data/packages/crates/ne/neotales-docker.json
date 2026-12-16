@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.4",
-    "published_at": "2026-12-11T00:51:46.190610Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-14T12:33:36.031159Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.4",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -61,13 +61,13 @@
       "name": "getrandom",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "h2",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "http",
@@ -90,8 +90,21 @@
     {
       "name": "hyper-util",
       "requirement": "^0.1.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "log",
@@ -101,25 +114,25 @@
     },
     {
       "name": "neotales-docker-buildkit",
-      "requirement": "=0.0.0-alpha.4",
+      "requirement": "=0.1.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "neotales-ssh",
-      "requirement": "^0.0.0-alpha.6",
+      "requirement": "^0.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "neotales-ssh",
-      "requirement": "^0.0.0-alpha.6",
+      "requirement": "^0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "rcgen",
-      "requirement": "^0.14.10",
+      "name": "neotales-x509",
+      "requirement": "^0.1",
       "kind": "build",
       "optional": false
     },
@@ -197,6 +210,12 @@
       "optional": false
     },
     {
+      "name": "time",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1.47",
       "kind": "build",
@@ -215,15 +234,9 @@
       "optional": true
     },
     {
-      "name": "tokio-util",
-      "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "tower-service",
       "requirement": "^0.3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -254,14 +267,14 @@
       "name": "zip",
       "requirement": "^9",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

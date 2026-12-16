@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.5",
-    "published_at": "2026-12-11T00:23:36.193588Z",
+    "version": "0.1.2",
+    "published_at": "2026-12-15T03:22:25.159751Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.5",
+  "dependency_version": "0.1.2",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "base64",
+      "requirement": ">=0.22, <0.24",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "futures-util",
       "requirement": "^0.3",
@@ -23,32 +29,80 @@
     },
     {
       "name": "neotales-dbapi",
-      "requirement": "=0.0.0-alpha.5",
+      "requirement": "=0.1.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "neotales-dbapi",
+      "requirement": "=0.1.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "neotales-dbapi-sqlite",
+      "requirement": "=0.1.2",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "neotales-libsql",
-      "requirement": "=0.0.0-alpha.5",
+      "requirement": "=0.1.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.47",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.47",
+      "requirement": "^1.22",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.47",
+      "requirement": "^1.22",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
       "optional": false
     },
     {
@@ -80,7 +134,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

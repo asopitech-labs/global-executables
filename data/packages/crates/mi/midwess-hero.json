@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.5.2",
-    "published_at": "2026-11-29T05:17:14.780479Z",
+    "version": "1.7.0",
+    "published_at": "2026-12-15T16:23:02.885781Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.5.2",
+  "dependency_version": "1.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -61,6 +61,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "dhat",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_family = \"wasm\", target_env = \"msvc\")))"
     },
     {
       "name": "env_logger",
@@ -142,6 +149,12 @@
       "optional": true
     },
     {
+      "name": "midwess-hero-macros",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "n0-future",
       "requirement": "^0.2.0",
       "kind": "runtime",
@@ -181,6 +194,13 @@
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "serde",
       "requirement": "^1.0.219",
       "kind": "runtime",
@@ -211,6 +231,27 @@
       "requirement": "^2.0.12",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "tikv-jemalloc-ctl",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tikv-jemalloc-ctl",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_family = \"wasm\", target_env = \"msvc\")))"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_family = \"wasm\", target_env = \"msvc\")))"
     },
     {
       "name": "tokio",
@@ -292,7 +333,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

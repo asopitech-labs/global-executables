@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-12T18:23:17.431218Z",
+    "version": "1.2.0",
+    "published_at": "2026-12-15T22:07:05.170163Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "1.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "duplex-core",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -47,31 +53,43 @@
     },
     {
       "name": "reman-es-core",
-      "requirement": "^0.2.0",
+      "requirement": "^1.2.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "reman-es-core",
-      "requirement": "^0.2.0",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reman-host-core",
-      "requirement": "^0.2.0",
+      "requirement": "^1.2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reman-http",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "reman-pm-core",
-      "requirement": "^0.2.0",
+      "name": "reman-protocol-client",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "reman-vcs-core",
-      "requirement": "^0.2.0",
+      "name": "reman-schema",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reman-worker-manager",
+      "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -112,8 +130,26 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "toml",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml_edit",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typecast-binary",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     }
@@ -122,7 +158,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

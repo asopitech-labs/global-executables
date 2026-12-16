@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.6",
-    "published_at": "2026-12-11T00:12:30.862707Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-14T03:57:59.960632Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.6",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,7 +49,7 @@
       "name": "des",
       "requirement": "^0.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ed25519-dalek",
@@ -61,7 +61,7 @@
       "name": "flate2",
       "requirement": "^1.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "getrandom",
@@ -83,9 +83,9 @@
     },
     {
       "name": "ml-dsa",
-      "requirement": "=0.1.2",
+      "requirement": "^0.1.2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ml-kem",
@@ -95,7 +95,7 @@
     },
     {
       "name": "neotales-x509",
-      "requirement": "^0.0.0-alpha.7",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -146,8 +146,14 @@
     {
       "name": "sha1",
       "requirement": "^0.11.0",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "sha2",
@@ -159,7 +165,7 @@
       "name": "sntrup-kem",
       "requirement": "=0.1.0-rc.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "subtle",
@@ -190,7 +196,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-05-21T20:21:26.670782Z",
+    "version": "0.15.0",
+    "published_at": "2026-12-15T21:07:00.709810Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.15.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "anyhow",
-      "requirement": "^1.0.45",
+      "requirement": "^1.0.102",
       "kind": "build",
       "optional": false
     },
@@ -35,27 +35,9 @@
     },
     {
       "name": "anyhow",
-      "requirement": "^1.0.45",
+      "requirement": "^1.0.102",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "bcs",
-      "requirement": "^0.1.6",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "bincode",
-      "requirement": "^2.0.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "blake3",
-      "requirement": "^1.8",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "cfg-if",
@@ -65,7 +47,7 @@
     },
     {
       "name": "chrono",
-      "requirement": "^0.4.40",
+      "requirement": "^0.4.44",
       "kind": "runtime",
       "optional": true
     },
@@ -106,20 +88,32 @@
       "optional": true
     },
     {
+      "name": "hashbrown",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_casemap",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "indexmap",
-      "requirement": "^2.12.1",
+      "requirement": "^2.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ipnet",
-      "requirement": "^2.11.0",
+      "requirement": "^2.12.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.30.0",
+      "requirement": "^0.60.1",
       "kind": "runtime",
       "optional": true
     },
@@ -136,14 +130,20 @@
       "optional": false
     },
     {
+      "name": "lru",
+      "requirement": "^0.19.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "msvc_spectre_libs",
-      "requirement": "^0.1",
+      "requirement": ">=0.1, <0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "num-bigint",
-      "requirement": "^0.4",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
     },
@@ -160,8 +160,20 @@
       "optional": false
     },
     {
-      "name": "p256",
-      "requirement": "^0.13",
+      "name": "parking_lot",
+      "requirement": ">=0.12, <0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "postcard",
+      "requirement": "^1.1.3",
       "kind": "runtime",
       "optional": true
     },
@@ -173,25 +185,25 @@
     },
     {
       "name": "rand",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "regex",
-      "requirement": "^1.11.1",
+      "requirement": "^1.12.3",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "rs_merkle",
-      "requirement": "^1.5",
+      "name": "regorus-mimalloc",
+      "requirement": "^2.2.10",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "semver",
-      "requirement": "^1.0.25",
+      "requirement": "^1.0.28",
       "kind": "runtime",
       "optional": true
     },
@@ -203,31 +215,13 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.89",
+      "requirement": "^1.0.150",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "serde_yaml",
-      "requirement": "^0.9.16",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "serde_yaml",
-      "requirement": "^0.9.16",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "sha2",
-      "requirement": "^0.10",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "spin",
-      "requirement": "^0.9.8",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -244,12 +238,6 @@
       "optional": false
     },
     {
-      "name": "tiny-keccak",
-      "requirement": "^2.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "url",
       "requirement": "^2.5.4",
       "kind": "runtime",
@@ -257,22 +245,40 @@
     },
     {
       "name": "uuid",
-      "requirement": "^1.15.1",
+      "requirement": "^1.22.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "vstd",
+      "requirement": "=0.0.0-2026-09-06-0133",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "walkdir",
       "requirement": "^2.3.2",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "yaml_serde",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "yaml_serde",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

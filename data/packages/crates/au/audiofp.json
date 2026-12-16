@@ -8,25 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.7",
-    "published_at": "2026-11-18T19:30:37.218580Z",
+    "version": "0.4.8",
+    "published_at": "2026-12-14T12:42:43.561253Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.7",
+  "dependency_version": "0.4.8",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "ahash",
-      "requirement": "^0.8.11",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "approx",
-      "requirement": "^0.5.1",
-      "kind": "build",
-      "optional": false
-    },
     {
       "name": "bytemuck",
       "requirement": "^1.25.0",
@@ -40,10 +28,23 @@
       "optional": false
     },
     {
+      "name": "foldhash",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "hound",
       "requirement": "^3.5.1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.150",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
     },
     {
       "name": "libm",
@@ -94,23 +95,10 @@
       "optional": false
     },
     {
-      "name": "rustix",
-      "requirement": "^1.0.8",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(unix)"
-    },
-    {
       "name": "symphonia",
       "requirement": "^0.6.1",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "thiserror",
-      "requirement": "^2.0.18",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "tract-onnx",
@@ -129,7 +117,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

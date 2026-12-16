@@ -8,22 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.10",
-    "published_at": "2026-06-11T19:30:14.494497Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-14T17:30:22.137770Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.10",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "aligned-vec",
-      "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "almost-enough",
-      "requirement": "^0.4",
+      "requirement": "^0.4.5",
       "kind": "build",
       "optional": false
     },
@@ -34,68 +28,88 @@
       "optional": false
     },
     {
-      "name": "array-init",
-      "requirement": "^2.0.0",
+      "name": "archmage",
+      "requirement": "^0.9.33",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "archmage",
+      "requirement": "^0.9.33",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "atomic_refcell",
-      "requirement": "^0.1",
+      "requirement": "^0.1.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "brotli",
-      "requirement": "^8.0",
+      "requirement": "^9.1.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "bytemuck",
-      "requirement": "^1",
+      "requirement": "^1.25.2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "byteorder",
-      "requirement": "^1.4.3",
-      "kind": "runtime",
-      "optional": false
+      "name": "codec-corpus",
+      "requirement": "^1.1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "criterion",
       "requirement": "^0.8.2",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "enough",
-      "requirement": "^0.4",
+      "requirement": "^0.4.5",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "moxcms",
-      "requirement": "^0.8.1",
+      "name": "how-far",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lcms",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "libm",
+      "requirement": "^0.2.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "magetypes",
+      "requirement": "^0.9.33",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "num-derive",
-      "requirement": "^0.4",
+      "requirement": "^0.5.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "num-traits",
-      "requirement": "^0.2.14",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "paste",
-      "requirement": "^1",
+      "requirement": "^0.2.19",
       "kind": "runtime",
       "optional": false
     },
@@ -107,7 +121,7 @@
     },
     {
       "name": "rand",
-      "requirement": "^0.10.1",
+      "requirement": "^0.10.4",
       "kind": "build",
       "optional": false
     },
@@ -125,61 +139,67 @@
     },
     {
       "name": "rayon",
-      "requirement": "^1.10",
+      "requirement": "^1.12.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0",
+      "requirement": "^1.0.157",
       "kind": "build",
       "optional": false
     },
     {
       "name": "smallvec",
-      "requirement": "^1",
+      "requirement": "^1.16.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "test-log",
-      "requirement": "^0.2.16",
+      "requirement": "^0.2.21",
       "kind": "build",
       "optional": false
     },
     {
       "name": "thiserror",
-      "requirement": "^2.0",
+      "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tracing",
-      "requirement": "^0.1.40",
+      "requirement": "^0.1.44",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "whereat",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "zenbench",
-      "requirement": "^0.1.2",
+      "requirement": "^0.1.12",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zenjxl-decoder-macros",
-      "requirement": "=0.3.9",
+      "requirement": "=0.4.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zenjxl-decoder-macros",
-      "requirement": "=0.3.9",
+      "requirement": "=0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zenjxl-decoder-simd",
-      "requirement": "=0.3.9",
+      "requirement": "=0.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -194,7 +214,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,31 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-05-08T20:46:03.028868Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-15T15:26:15.015087Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "assert_cmd",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "clap",
       "requirement": "^4",
@@ -22,56 +40,100 @@
       "optional": false
     },
     {
+      "name": "ctrlc",
+      "requirement": "^3.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(unix))"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1.52",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "osmic-core",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "osmic-extract",
-      "requirement": "^0.1.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "osmic-index",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "osmic-osm",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "osmic-repl",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "osmic-serve",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "osmic-style",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "osmic-tiles",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "reqwest",
-      "requirement": "^0.12",
+      "name": "osmpbf",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pmtiles",
+      "requirement": "^0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "predicates",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -98,7 +160,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-06T14:37:13.470430Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-15T13:05:39.090614Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -54,7 +54,7 @@
     {
       "name": "futures-util",
       "requirement": "^0.3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -90,7 +90,7 @@
     {
       "name": "tokio-tungstenite",
       "requirement": "^0.24",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -106,41 +106,29 @@
       "optional": false
     },
     {
+      "name": "wasmnest-base",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "wasmnest-host-kit",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "wasmnest-server-base",
-      "requirement": "^0.2.0",
+      "name": "wasmnest-server-link-crypto",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "wasmnest-server-core",
-      "requirement": "^0.2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "wasmtime",
-      "requirement": "^48",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "wit-bindgen",
-      "requirement": "=0.60.0",
-      "kind": "runtime",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

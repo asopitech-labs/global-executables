@@ -8,23 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.22",
-    "published_at": "2026-12-07T10:12:20.542459Z",
+    "version": "0.1.23",
+    "published_at": "2026-12-14T07:14:34.749735Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.22",
+  "dependency_version": "0.1.23",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accesskit",
-      "requirement": "^0.24.0",
+      "requirement": "^0.25.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
       "name": "accesskit_unix",
-      "requirement": "^0.22",
+      "requirement": "^0.24",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -45,9 +45,16 @@
     },
     {
       "name": "ashpd",
-      "requirement": "^0.13",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "async-process",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
@@ -87,28 +94,28 @@
     },
     {
       "name": "gpui-fast",
-      "requirement": "^0.1.22",
+      "requirement": "^0.1.23",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
       "name": "gpui-fast-wgpu",
-      "requirement": "^0.1.22",
+      "requirement": "^0.1.23",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
-      "name": "gpui-pre-http-client",
-      "requirement": "=0.3.16",
+      "name": "gpui_http_client",
+      "requirement": "=0.3.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
-      "name": "gpui-pre-util",
-      "requirement": "=0.3.16",
+      "name": "gpui_util",
+      "requirement": "=0.3.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -128,6 +135,13 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
+      "name": "memmap2",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
       "name": "notify-rust",
       "requirement": "^4",
       "kind": "runtime",
@@ -136,7 +150,7 @@
     },
     {
       "name": "oo7",
-      "requirement": "^0.6",
+      "requirement": "^0.7.3",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -165,13 +179,6 @@
     {
       "name": "smallvec",
       "requirement": "^1.6",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
-    {
-      "name": "smol",
-      "requirement": "^2.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -248,14 +255,7 @@
     },
     {
       "name": "xkbcommon",
-      "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
-    {
-      "name": "zed-scap",
-      "requirement": "^0.0.8-zed",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -272,7 +272,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

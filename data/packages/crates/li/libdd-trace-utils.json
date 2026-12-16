@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "16.0.0",
-    "published_at": "2026-10-29T10:25:10.018867Z",
+    "version": "17.0.0",
+    "published_at": "2026-12-15T17:43:05.912938Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "16.0.0",
+  "dependency_version": "17.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -76,10 +76,16 @@
       "optional": true
     },
     {
+      "name": "foldhash",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "futures",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "getrandom",
@@ -152,48 +158,59 @@
       "name": "libdd-capabilities",
       "requirement": "^4.0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "libdd-capabilities-impl",
-      "requirement": "^9.0.0",
+      "requirement": "^9.1.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "libdd-capabilities-impl",
-      "requirement": "^9.0.0",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "libdd-common",
-      "requirement": "^10.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "libdd-tinybytes",
-      "requirement": "^1.2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "libdd-trace-model",
+      "name": "libdd-host-identity",
       "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "libdd-networking",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libdd-regex",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-tinybytes",
+      "requirement": "^1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-trace-model",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "libdd-trace-normalization",
-      "requirement": "^4.3.1",
+      "requirement": "^4.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "libdd-trace-protobuf",
-      "requirement": "^5.1.1",
+      "requirement": "^5.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-types",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -302,7 +319,7 @@
     },
     {
       "name": "zrip",
-      "requirement": "=0.6.0",
+      "requirement": "=0.8.21",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -319,7 +336,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

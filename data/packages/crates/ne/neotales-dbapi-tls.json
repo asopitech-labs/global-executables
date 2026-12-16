@@ -8,40 +8,41 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.5",
-    "published_at": "2026-12-11T00:22:56.949241Z",
+    "version": "0.1.2",
+    "published_at": "2026-12-15T03:22:14.131046Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.5",
+  "dependency_version": "0.1.2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "neotales-dbapi",
-      "requirement": "=0.0.0-alpha.5",
+      "requirement": "=0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rcgen",
-      "requirement": "^0.14.10",
+      "requirement": "^0.14.2",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "rustls",
-      "requirement": "^0.23",
+      "name": "rustix",
+      "requirement": "^1.1.6",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
-      "name": "rustls-pemfile",
-      "requirement": "^2",
+      "name": "rustls",
+      "requirement": "^0.23.46",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rustls-pki-types",
-      "requirement": "^1",
+      "requirement": "^1.12",
       "kind": "runtime",
       "optional": false
     },
@@ -52,14 +53,20 @@
       "optional": false
     },
     {
-      "name": "tokio",
-      "requirement": "^1.47",
+      "name": "tempfile",
+      "requirement": "^3",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.47",
+      "requirement": "^1.22",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.22",
       "kind": "runtime",
       "optional": false
     },
@@ -80,7 +87,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-rc.7",
-    "published_at": "2026-12-11T14:52:49.290258Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-15T20:48:29.513905Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.3",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,6 +36,12 @@
     {
       "name": "bytes",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -149,32 +155,80 @@
       "optional": false
     },
     {
-      "name": "nemo-relay",
-      "requirement": "^0.11.3",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "nemo-relay",
-      "requirement": "^0.11.3",
+      "name": "nemo-relay-adaptive",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nemo-relay-adaptive",
-      "requirement": "^0.11.3",
+      "name": "nemo-relay-builtins",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-codecs",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-diagnostics",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-logging",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-model-pricing",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-observability",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nemo-relay-pii-redaction",
-      "requirement": "^0.11.3",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-plugin-host",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-plugin-host",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-resource-metrics",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nemo-relay-runtime",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nemo-relay-types",
-      "requirement": "^0.11.3",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -246,7 +300,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": ">=1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -383,7 +437,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

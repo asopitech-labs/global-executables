@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.4",
-    "published_at": "2026-08-19T00:41:28.909181Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-14T19:14:59.275057Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.4",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,14 @@
       "optional": false
     },
     {
-      "name": "arboard",
-      "requirement": "^3",
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitwarden",
+      "requirement": "=2.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -46,8 +52,20 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ratatui",
       "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.28",
       "kind": "runtime",
       "optional": false
     },
@@ -70,6 +88,36 @@
       "optional": false
     },
     {
+      "name": "static_assertions",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wiremock",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "zeroize",
       "requirement": "^1",
       "kind": "runtime",
@@ -80,7 +128,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

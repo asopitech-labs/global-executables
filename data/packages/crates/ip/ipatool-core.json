@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-13T12:23:32.479546Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-15T02:03:48.393784Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -111,13 +111,14 @@
       "name": "libloading",
       "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "mac_address",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"ios\"))"
     },
     {
       "name": "phf",
@@ -165,7 +166,7 @@
       "name": "ruzstd",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "security-framework",
@@ -190,7 +191,7 @@
       "name": "sevenz-rust2",
       "requirement": "^0.22",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "sha2",
@@ -202,7 +203,7 @@
       "name": "tar",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "thiserror",
@@ -264,7 +265,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

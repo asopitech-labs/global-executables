@@ -8,24 +8,24 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-11T14:08:19.602733Z",
+    "version": "0.8.3",
+    "published_at": "2026-12-14T23:14:30.868024Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.3",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "anyhow",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "async-nats",
       "requirement": "^0.53",
       "kind": "runtime",
-      "optional": true
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "chrono",
@@ -34,20 +34,86 @@
       "optional": false
     },
     {
+      "name": "deadpool-postgres",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures-util",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metrics",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metrics-util",
+      "requirement": "^0.20",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mire-core",
+      "requirement": "^0.8.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mire-derive",
+      "requirement": "^0.8.3",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "mire-derive",
-      "requirement": "^0.7.0",
+      "name": "mire-postgres",
+      "requirement": "^0.8.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mire-postgres",
+      "requirement": "^0.8.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.31",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.31",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "^0.31",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "parking_lot",
       "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "postgres-openssl",
+      "requirement": "^0.5.3",
       "kind": "runtime",
       "optional": false
     },
@@ -64,8 +130,8 @@
       "optional": false
     },
     {
-      "name": "sqlx",
-      "requirement": "^0.9",
+      "name": "sha2",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -88,7 +154,7 @@
       "optional": false
     },
     {
-      "name": "tokio-util",
+      "name": "tokio-postgres",
       "requirement": "^0.7",
       "kind": "runtime",
       "optional": false
@@ -97,6 +163,24 @@
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.32",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-opentelemetry",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -110,7 +194,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

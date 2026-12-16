@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.0",
-    "published_at": "2026-12-12T16:50:20.582631Z",
+    "version": "0.16.0",
+    "published_at": "2026-12-15T19:53:16.464169Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.0",
+  "dependency_version": "0.16.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,13 +41,19 @@
     },
     {
       "name": "claude-code-agent-macros",
-      "requirement": "=0.14.0",
+      "requirement": "=0.16.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "claude-code-agent-macros",
-      "requirement": "=0.14.0",
+      "requirement": "=0.16.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
       "kind": "runtime",
       "optional": true
     },
@@ -69,6 +75,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "ratatui",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -148,7 +160,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

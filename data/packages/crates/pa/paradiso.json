@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.4",
-    "published_at": "2026-12-13T19:45:40.921116Z",
+    "version": "0.1.0-alpha.5",
+    "published_at": "2026-12-15T00:33:11.594684Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.4",
+  "dependency_version": "0.1.0-alpha.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,8 +29,14 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "paradiso-proto",
+      "name": "paradiso-dns",
       "requirement": "=0.1.0-alpha.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "paradiso-proto",
+      "requirement": "=0.1.0-alpha.4",
       "kind": "runtime",
       "optional": false
     },
@@ -39,13 +45,20 @@
       "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.59",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.3.0",
-    "published_at": "2026-10-24T14:14:07.073798Z",
+    "version": "1.10.0",
+    "published_at": "2026-12-14T13:56:21.970318Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.3.0",
+  "dependency_version": "1.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "arboard",
-      "requirement": "^3.6",
+      "requirement": "^3.7",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "calamine",
-      "requirement": "^0.37",
+      "requirement": "^0.40",
       "kind": "runtime",
       "optional": false
     },
@@ -65,7 +65,7 @@
     },
     {
       "name": "clap",
-      "requirement": "^4.5",
+      "requirement": "^4.6",
       "kind": "runtime",
       "optional": false
     },
@@ -135,6 +135,18 @@
       "optional": false
     },
     {
+      "name": "gpui",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gpui_platform",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "html2text",
       "requirement": "^0.17",
       "kind": "runtime",
@@ -142,7 +154,7 @@
     },
     {
       "name": "http",
-      "requirement": "^1.0",
+      "requirement": "^1.6",
       "kind": "runtime",
       "optional": false
     },
@@ -154,7 +166,7 @@
     },
     {
       "name": "hyper",
-      "requirement": "^1.11",
+      "requirement": "^1.13",
       "kind": "runtime",
       "optional": false
     },
@@ -178,7 +190,7 @@
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.59",
+      "requirement": "^0.65",
       "kind": "runtime",
       "optional": false
     },
@@ -195,21 +207,51 @@
       "optional": false
     },
     {
+      "name": "lopdf",
+      "requirement": "^0.48",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "lru",
       "requirement": "^0.19",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "native-dialog",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "nix",
-      "requirement": "^0.31",
+      "requirement": "^0.32",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
     },
     {
+      "name": "p256",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pdf-extract",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "portable-pty",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "process-wrap",
+      "requirement": "^11.1",
       "kind": "runtime",
       "optional": false
     },
@@ -233,13 +275,20 @@
     },
     {
       "name": "ratatui-image",
-      "requirement": "^11.1",
+      "requirement": "^12.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "regex",
-      "requirement": "^1.11",
+      "requirement": "^1.13",
       "kind": "runtime",
       "optional": false
     },
@@ -251,31 +300,38 @@
     },
     {
       "name": "rmcp",
-      "requirement": "^3.1",
+      "requirement": "^3.13",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rmcp",
-      "requirement": "^3.1",
+      "requirement": "^3.13",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "rppal",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "rquickjs",
-      "requirement": "^0.14",
+      "requirement": "^0.15",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "russh",
-      "requirement": "^0.64",
+      "requirement": "^0.66",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "russh-sftp",
-      "requirement": "^3.0",
+      "requirement": "^4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -305,7 +361,7 @@
     },
     {
       "name": "similar",
-      "requirement": "^3.1",
+      "requirement": "^3.2",
       "kind": "runtime",
       "optional": false
     },
@@ -341,7 +397,7 @@
     },
     {
       "name": "sysinfo",
-      "requirement": "^0.39",
+      "requirement": "^0.40",
       "kind": "runtime",
       "optional": false
     },
@@ -365,7 +421,13 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.53",
+      "requirement": "^1.54",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-serial",
+      "requirement": "^5",
       "kind": "runtime",
       "optional": false
     },
@@ -401,7 +463,7 @@
     },
     {
       "name": "unicode-segmentation",
-      "requirement": "^1.13",
+      "requirement": "^1.14",
       "kind": "runtime",
       "optional": false
     },
@@ -425,42 +487,42 @@
     },
     {
       "name": "windows",
-      "requirement": "^0.62",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "xcap",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "xcap",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "xcap",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "zbus",
-      "requirement": "^6.0",
+      "requirement": "^6.6",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "zip",
-      "requirement": "^9.0",
+      "requirement": "^9.9",
       "kind": "runtime",
       "optional": false
     }
@@ -469,7 +531,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.14.0",
-    "published_at": "2026-11-30T15:31:53.498406Z",
+    "version": "1.15.0",
+    "published_at": "2026-12-15T10:02:08.958958Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.14.0",
+  "dependency_version": "1.15.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "anyswap-core",
-      "requirement": "~1.14.0",
+      "requirement": "~1.15.0",
       "kind": "runtime",
       "optional": false
     },
@@ -69,6 +69,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "jsonwebtoken",
+      "requirement": "^12.0",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "lightning-invoice",
@@ -144,6 +150,18 @@
       "optional": true
     },
     {
+      "name": "tsify",
+      "requirement": "^0.5.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uniffi",
+      "requirement": "=0.29.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "uuid",
       "requirement": "^1.23",
       "kind": "runtime",
@@ -153,7 +171,13 @@
       "name": "wasm-bindgen",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true,
+      "optional": true
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
@@ -174,7 +198,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

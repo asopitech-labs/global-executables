@@ -8,24 +8,36 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-07-25T05:24:08.368493Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-15T20:57:57.311511Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "num-bigint",
-      "requirement": "^0.4.6",
+      "requirement": "^0.5.1",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "proptest",
-      "requirement": "^1",
+      "name": "png",
+      "requirement": "^0.18",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "=1.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "read-fonts",
+      "requirement": "^0.41",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -46,6 +58,12 @@
       "optional": false
     },
     {
+      "name": "swash",
+      "requirement": "=0.2.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -53,14 +71,32 @@
     },
     {
       "name": "toml",
-      "requirement": "^0.9",
+      "requirement": "^1.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "trybuild",
-      "requirement": "^1",
+      "requirement": "=1.0.119",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "unicode-bidi",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-linebreak",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "=1.13.3",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -74,7 +110,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

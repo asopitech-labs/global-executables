@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.4.1",
-    "published_at": "2026-12-03T08:09:19.432055Z",
+    "version": "1.5.0",
+    "published_at": "2026-12-15T01:22:04.217923Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.4.1",
+  "dependency_version": "1.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -47,6 +47,13 @@
       "optional": false
     },
     {
+      "name": "find-msvc-tools",
+      "requirement": "^0.1.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "jsonschema",
       "requirement": "^0.33",
       "kind": "build",
@@ -61,6 +68,12 @@
     {
       "name": "md-5",
       "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.41.1",
       "kind": "runtime",
       "optional": false
     },
@@ -84,7 +97,7 @@
     },
     {
       "name": "ra-ap-rustc_lexer",
-      "requirement": "~0.184.0",
+      "requirement": "~0.186.0",
       "kind": "runtime",
       "optional": false
     },
@@ -102,7 +115,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -131,6 +144,18 @@
       "optional": false
     },
     {
+      "name": "tree-sitter",
+      "requirement": "~0.26.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tree-sitter-cpp",
+      "requirement": "~0.23.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "unicode-ident",
       "requirement": "=1.0.27",
       "kind": "runtime",
@@ -150,14 +175,14 @@
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
+      "requirement": "^0.101.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
+      "requirement": "^0.101.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -167,7 +192,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

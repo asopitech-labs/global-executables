@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.1-nightly.eb58401",
-    "published_at": "2026-11-23T02:07:37.014874Z",
+    "version": "0.12.2-nightly.3a8d621",
+    "published_at": "2026-12-15T04:35:11.774910Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "0.12.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "aho-corasick",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -60,27 +66,33 @@
     },
     {
       "name": "fff-grep",
-      "requirement": "^0.11.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "fff-notify-debouncer-full",
-      "requirement": "^0.9.4",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fff-query-parser",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "git2",
       "requirement": "^0.21.0",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "git2",
+      "requirement": "^0.21.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gix",
+      "requirement": "^0.81",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "glidesort",
@@ -102,7 +114,7 @@
     },
     {
       "name": "ignore",
-      "requirement": "^0.4.22",
+      "requirement": "^0.4.33",
       "kind": "runtime",
       "optional": true
     },
@@ -144,7 +156,13 @@
     },
     {
       "name": "notify",
-      "requirement": "^9.0.0-rc.3",
+      "requirement": "^9.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "notify-debouncer-full",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -191,8 +209,20 @@
       "optional": false
     },
     {
+      "name": "rkyv",
+      "requirement": "^0.8.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sharded-slab",
+      "requirement": "^0.1.7",
       "kind": "runtime",
       "optional": false
     },
@@ -212,7 +242,7 @@
     {
       "name": "tempfile",
       "requirement": "^3.8",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -247,7 +277,7 @@
     },
     {
       "name": "zlob",
-      "requirement": "=1.6.5",
+      "requirement": "=1.8.4",
       "kind": "runtime",
       "optional": true
     }
@@ -256,7 +286,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

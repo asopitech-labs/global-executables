@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "rwg-image",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-15T12:39:51.671174Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-15T12:39:51.671174Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "gif",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "gif",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(windows, target_os = \"macos\"))"
+    },
+    {
+      "name": "gif",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(windows, target_os = \"macos\")))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(windows, target_os = \"macos\"))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(windows, target_os = \"macos\")))"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-image-io",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "rwg-gfx",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

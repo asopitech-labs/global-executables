@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-10-17T06:25:42.893097Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-14T20:08:52.837057Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "axum-server",
-      "requirement": "^0.8",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -89,13 +89,13 @@
     },
     {
       "name": "dav-server",
-      "requirement": "^0.11",
+      "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "eframe",
-      "requirement": "^0.36",
+      "requirement": "^0.38",
       "kind": "runtime",
       "optional": true
     },
@@ -160,14 +160,15 @@
       "optional": true
     },
     {
-      "name": "nusb",
-      "requirement": "^0.2",
+      "name": "objc2-app-kit",
+      "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "pcap-file",
-      "requirement": "^2",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": true
     },
@@ -184,6 +185,12 @@
       "optional": false
     },
     {
+      "name": "raw-window-handle",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rcgen",
       "requirement": "^0.14",
       "kind": "build",
@@ -197,7 +204,7 @@
     },
     {
       "name": "rfd",
-      "requirement": "^0.17",
+      "requirement": "^0.18",
       "kind": "runtime",
       "optional": true
     },
@@ -205,12 +212,6 @@
       "name": "rsa",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rustls",
-      "requirement": "^0.23",
-      "kind": "build",
       "optional": false
     },
     {
@@ -245,37 +246,43 @@
     },
     {
       "name": "shakenfist-spice-compression",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "shakenfist-spice-protocol",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "shakenfist-spice-rdp",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "shakenfist-spice-renderer",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "shakenfist-spice-usbredir",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "shakenfist-spice-webrtc",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "shakenfist-spice-webrtc",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -301,6 +308,12 @@
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -352,6 +365,20 @@
       "optional": false
     },
     {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "x11-dl",
+      "requirement": "^2.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_os = \"macos\"), not(target_os = \"android\")))"
+    },
+    {
       "name": "zip",
       "requirement": "^9",
       "kind": "runtime",
@@ -362,7 +389,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

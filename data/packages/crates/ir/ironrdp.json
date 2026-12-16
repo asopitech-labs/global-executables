@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.17.0",
-    "published_at": "2026-07-10T16:17:08.397981Z",
+    "version": "0.18.0",
+    "published_at": "2026-12-14T14:20:41.769336Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.17.0",
+  "dependency_version": "0.18.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,115 +35,133 @@
     },
     {
       "name": "ironrdp-acceptor",
-      "requirement": "^0.10",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ironrdp-blocking",
-      "requirement": "^0.10",
+      "requirement": "^0.13.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ironrdp-client",
-      "requirement": "^0.1",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ironrdp-cliprdr",
-      "requirement": "^0.7",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ironrdp-cliprdr-native",
-      "requirement": "^0.7",
+      "requirement": "^0.9",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ironrdp-connector",
-      "requirement": "^0.10",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ironrdp-core",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ironrdp-displaycontrol",
-      "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-dvc",
-      "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-echo",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-graphics",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-input",
-      "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-mstsgu",
-      "requirement": "^0.0.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-pdu",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-rdpdr",
-      "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-rdpsnd",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-server",
-      "requirement": "^0.13",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ironrdp-session",
       "requirement": "^0.11",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "ironrdp-dvc",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-echo",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-graphics",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-input",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-mstsgu",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-pdu",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-rdpdr",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-rdpei",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-rdpsnd",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-server",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-session",
+      "requirement": "^0.14.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ironrdp-svc",
-      "requirement": "^0.8",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ironrdp-tls",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ironrdp-vmconnect",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true
     },
@@ -167,7 +185,13 @@
     },
     {
       "name": "sspi",
-      "requirement": "^0.21",
+      "requirement": "^0.24",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "build",
       "optional": false
     },
@@ -191,7 +215,7 @@
     },
     {
       "name": "x509-cert",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "build",
       "optional": false
     }
@@ -200,7 +224,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

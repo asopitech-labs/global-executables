@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.22.4",
-    "published_at": "2026-03-16T15:38:08.740007Z",
+    "version": "0.22.5",
+    "published_at": "2026-12-15T01:23:31.419579Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.22.4",
+  "dependency_version": "0.22.5",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "android_system_properties",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
     {
       "name": "assert_matches",
       "requirement": "^1.5.0",
@@ -35,12 +42,6 @@
       "optional": false
     },
     {
-      "name": "combine",
-      "requirement": "^4.1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "criterion",
       "requirement": "^0.7",
       "kind": "build",
@@ -55,13 +56,13 @@
     },
     {
       "name": "javac",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "jni-macros",
-      "requirement": "=0.22.4",
+      "requirement": "=0.22.5",
       "kind": "runtime",
       "optional": false
     },
@@ -121,14 +122,8 @@
       "optional": false
     },
     {
-      "name": "walkdir",
-      "requirement": "^2",
-      "kind": "development",
-      "optional": false
-    },
-    {
       "name": "windows-link",
-      "requirement": "^0.2",
+      "requirement": "^0.100",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -145,7 +140,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

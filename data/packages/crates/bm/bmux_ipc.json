@@ -8,22 +8,35 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1-alpha.4",
-    "published_at": "2026-10-17T13:12:08.381558Z",
+    "version": "0.0.1-alpha.5",
+    "published_at": "2026-12-14T14:57:39.819067Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1-alpha.4",
+  "dependency_version": "0.0.1-alpha.5",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bmux_attach_image_protocol",
-      "requirement": "^0.0.1-alpha.4",
+      "requirement": "^0.0.1-alpha.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bmux_codec",
-      "requirement": "^0.0.1-alpha.4",
+      "requirement": "^0.0.1-alpha.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bmux_named_pipe",
+      "requirement": "^0.0.1-alpha.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "bmux_socket_path",
+      "requirement": "^0.0.1-alpha.5",
       "kind": "runtime",
       "optional": false
     },
@@ -36,43 +49,57 @@
     },
     {
       "name": "lz4_flex",
-      "requirement": "^0.13",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "serde",
-      "requirement": "^1.0.228",
+      "requirement": "^1.0.229",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.149",
+      "requirement": "^1.0.154",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "thiserror",
-      "requirement": "^2.0.18",
+      "name": "switchy_async",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tokio",
-      "requirement": "^1.52.3",
+      "name": "switchy_async",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "switchy_async",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "switchy_error_derive",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "uuid",
-      "requirement": "^1.23.1",
+      "name": "switchy_uuid",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zstd",
-      "requirement": "^0.13",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": true
     }
@@ -81,7 +108,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

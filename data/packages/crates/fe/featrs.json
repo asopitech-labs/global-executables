@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.21",
-    "published_at": "2026-12-13T17:04:19.721327Z",
+    "version": "0.7.1",
+    "published_at": "2026-12-15T22:42:30.858432Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.21",
+  "dependency_version": "0.7.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "rayon",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "regex",
       "requirement": "^1",
       "kind": "runtime",
@@ -52,8 +58,20 @@
       "optional": false
     },
     {
+      "name": "tdigest",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xxhash-rust",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     }
@@ -62,7 +80,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

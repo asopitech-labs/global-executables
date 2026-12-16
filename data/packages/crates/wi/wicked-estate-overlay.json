@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.40.0-rc.2",
-    "published_at": "2026-12-12T15:05:29.658125Z",
+    "version": "0.40.0",
+    "published_at": "2026-12-15T22:47:29.508116Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.39.2",
+  "dependency_version": "0.40.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "^0.32",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -41,13 +47,19 @@
     },
     {
       "name": "wicked-estate-core",
-      "requirement": "^0.39.2",
+      "requirement": "^0.40.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wicked-estate-store",
-      "requirement": "^0.39.2",
+      "requirement": "^0.40.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wicked-estate-store",
+      "requirement": "^0.40.0",
       "kind": "runtime",
       "optional": false
     }
@@ -56,7 +68,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

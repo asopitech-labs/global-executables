@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-11-07T09:17:54.028275Z",
+    "version": "0.2.3",
+    "published_at": "2026-12-15T18:02:51.802635Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.3",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "clap",
       "requirement": "^4.6",
@@ -23,19 +29,19 @@
     },
     {
       "name": "fhir-diff",
-      "requirement": "^0.1.2",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "octofhir-fhirpath",
-      "requirement": "^0.5.9",
+      "requirement": "^0.5.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "octofhir-fhirschema",
-      "requirement": "^0.3.41",
+      "requirement": "^0.4.1",
       "kind": "runtime",
       "optional": false
     },
@@ -46,10 +52,16 @@
       "optional": false
     },
     {
+      "name": "octofhir-ucum",
+      "requirement": "^0.9.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rmcp",
       "requirement": "^3.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde_json",
@@ -86,7 +98,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

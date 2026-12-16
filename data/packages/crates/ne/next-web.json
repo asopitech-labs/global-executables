@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.2",
-    "published_at": "2026-09-27T07:46:22.547902Z",
+    "version": "0.2.4",
+    "published_at": "2026-12-14T06:59:12.995738Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.2.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,12 +36,6 @@
     {
       "name": "axum-prometheus",
       "requirement": "^0.7.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "axum-server",
-      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
@@ -108,62 +102,62 @@
       "target": "cfg(windows)"
     },
     {
-      "name": "mime",
-      "requirement": "^0.3.17",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "next-web-api-doc",
-      "requirement": "^0.1.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "next-web-context",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "next-web-core",
-      "requirement": "^0.1.5",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "next-web-macros",
-      "requirement": "^0.2.0",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "next-web-retry",
-      "requirement": "^0.1.0",
+      "name": "next-web-open-api",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "next-web-security",
-      "requirement": "^0.1.0",
+      "name": "next-web-resilience",
+      "requirement": "^0.2.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "next-web-resilience",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "next-web-retry",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "next-web-singletons",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "next-web-state-machine",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "next-web-websocket",
-      "requirement": "^0.1.2",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": true
     },
@@ -180,12 +174,6 @@
       "optional": true
     },
     {
-      "name": "regex",
-      "requirement": "^1.11.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "reqwest",
       "requirement": "^0.13.3",
       "kind": "runtime",
@@ -194,6 +182,18 @@
     {
       "name": "rust-embed",
       "requirement": "^8.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.35",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-pemfile",
+      "requirement": "^2.2.0",
       "kind": "runtime",
       "optional": true
     },
@@ -212,12 +212,6 @@
     {
       "name": "serde_json",
       "requirement": "^1.0.133",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "serde_path_to_error",
-      "requirement": "^0.1.17",
       "kind": "runtime",
       "optional": false
     },
@@ -241,7 +235,13 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.52.3",
+      "requirement": "^1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
       "kind": "runtime",
       "optional": false
     },
@@ -252,9 +252,21 @@
       "optional": true
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tokio-util",
       "requirement": "^0.7.15",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5.2",
+      "kind": "build",
       "optional": false
     },
     {
@@ -283,15 +295,9 @@
     },
     {
       "name": "utoipa-swagger-ui",
-      "requirement": "^9.0.2",
+      "requirement": "^10.0.1",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "uuid",
-      "requirement": "^1.16.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "validator",
@@ -304,7 +310,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

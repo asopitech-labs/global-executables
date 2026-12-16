@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.2",
-    "published_at": "2026-11-18T14:23:30.342092Z",
+    "version": "0.5.1",
+    "published_at": "2026-12-16T00:19:48.843817Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.2",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,12 +24,6 @@
     {
       "name": "dunce",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "filetime",
-      "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -53,6 +47,13 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
@@ -61,7 +62,7 @@
     {
       "name": "serde_json",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -108,7 +109,7 @@
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -143,7 +144,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

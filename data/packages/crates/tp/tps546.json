@@ -8,17 +8,29 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-02-14T16:40:48.877270Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-15T15:02:42.644317Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bitflags",
       "requirement": "^2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embedded-hal",
+      "requirement": "^1.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -34,9 +46,27 @@
       "optional": false
     },
     {
-      "name": "pmbus-adapter",
+      "name": "i2c-target",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "i2c-target",
       "requirement": "^0.1",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pmbus-adapter",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smbus-adapter",
+      "requirement": "^0.1.1",
+      "kind": "build",
       "optional": false
     }
   ],
@@ -44,7 +74,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

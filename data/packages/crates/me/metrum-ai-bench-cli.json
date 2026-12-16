@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.8.3",
-    "published_at": "2026-12-12T03:56:43.975491Z",
+    "version": "1.10.0",
+    "published_at": "2026-12-15T06:47:33.706818Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.8.3",
+  "dependency_version": "1.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -118,6 +118,19 @@
       "optional": false
     },
     {
+      "name": "rmcp",
+      "requirement": "=3.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "serde",
       "requirement": "^1.0.229",
       "kind": "runtime",
@@ -127,6 +140,12 @@
       "name": "serde-saphyr",
       "requirement": "^2.0.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.151",
+      "kind": "development",
       "optional": false
     },
     {
@@ -194,7 +213,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.33.0",
-    "published_at": "2026-12-13T05:09:03.724577Z",
+    "version": "0.38.0",
+    "published_at": "2026-12-15T21:50:29.517091Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.33.0",
+  "dependency_version": "0.38.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "agentamer",
+      "requirement": "^0.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "agentamer",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "anyhow",
       "requirement": "^1",
@@ -36,6 +48,12 @@
     {
       "name": "base64",
       "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -76,6 +94,12 @@
       "optional": false
     },
     {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -94,6 +118,12 @@
       "optional": false
     },
     {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
@@ -103,7 +133,7 @@
     {
       "name": "pty-process",
       "requirement": "^0.5.4",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false,
       "target": "cfg(unix)"
     },
@@ -152,62 +182,74 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "semver",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "senate-a2a",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-acp",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-core",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-ipc",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-log",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "senate-markdown",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-observe",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-observe-protocol",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-remote-admin",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-server",
-      "requirement": "^0.33.0",
+      "requirement": "^0.38.0",
       "kind": "build",
       "optional": false
     },
@@ -238,6 +280,12 @@
     {
       "name": "subtle",
       "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -331,13 +379,25 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

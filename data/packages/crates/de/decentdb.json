@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.0.0",
-    "published_at": "2026-12-08T19:49:10.316098Z",
+    "version": "3.1.1",
+    "published_at": "2026-12-15T18:17:03.998607Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.0.0",
+  "dependency_version": "3.1.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "argon2",
+      "requirement": "^0.5.3",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "base64",
       "requirement": "^0.23.1",
@@ -28,21 +34,15 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4.45",
+      "name": "chacha20poly1305",
+      "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "criterion",
-      "requirement": "^0.8.2",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "duckdb",
-      "requirement": "^1.20001.0",
-      "kind": "build",
+      "name": "chrono",
+      "requirement": "^0.4.45",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -53,21 +53,22 @@
     },
     {
       "name": "getrandom",
+      "requirement": "^0.2.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "getrandom",
       "requirement": "^0.4.3",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
-      "name": "gungraun",
-      "requirement": "^0.20.1",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "hdrhistogram",
-      "requirement": "^7.6.0",
-      "kind": "build",
+      "name": "hkdf",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -132,12 +133,6 @@
       "name": "regex",
       "requirement": "^1.13.2",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rusqlite",
-      "requirement": "^0.43",
-      "kind": "build",
       "optional": false
     },
     {
@@ -213,7 +208,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

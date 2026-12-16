@@ -8,17 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.3",
-    "published_at": "2026-12-03T14:37:41.977988Z",
+    "version": "1.0.0-rc.1",
+    "published_at": "2026-12-14T14:44:05.744154Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.3",
+  "dependency_version": "1.0.0-rc.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -40,23 +46,24 @@
       "optional": false
     },
     {
-      "name": "thiserror",
+      "name": "ureq",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "ureq",
-      "requirement": "^2",
+      "name": "windows-sys",
+      "requirement": "^0.61",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

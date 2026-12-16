@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.20",
-    "published_at": "2026-12-03T21:35:25.234805Z",
+    "version": "0.0.21",
+    "published_at": "2026-12-14T06:34:40.164861Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.20",
+  "dependency_version": "0.0.21",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -71,12 +71,6 @@
       "optional": false
     },
     {
-      "name": "fastrand",
-      "requirement": "^2.3.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "flate2",
       "requirement": "^1.1.11",
       "kind": "runtime",
@@ -90,31 +84,31 @@
     },
     {
       "name": "foundation_context",
-      "requirement": "^0.0.5",
+      "requirement": "^0.0.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "foundation_core",
-      "requirement": "^0.0.27",
+      "requirement": "^0.0.28",
       "kind": "build",
       "optional": false
     },
     {
       "name": "foundation_core",
-      "requirement": "^0.0.27",
+      "requirement": "^0.0.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "foundation_macros",
-      "requirement": "^0.0.27",
+      "requirement": "^0.0.28",
       "kind": "build",
       "optional": false
     },
     {
       "name": "foundation_macros",
-      "requirement": "^0.0.27",
+      "requirement": "^0.0.28",
       "kind": "runtime",
       "optional": false
     },
@@ -126,10 +120,10 @@
     },
     {
       "name": "foundation_reactor",
-      "requirement": "^0.0.7",
+      "requirement": "^0.0.8",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(unix)"
     },
     {
       "name": "futures-core",
@@ -154,6 +148,12 @@
     {
       "name": "futures-lite",
       "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1.5",
       "kind": "runtime",
       "optional": false
     },
@@ -286,8 +286,15 @@
       "name": "socket2",
       "requirement": "^0.6",
       "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(unix)))"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(unix)"
     },
     {
       "name": "toml",
@@ -340,7 +347,7 @@
     },
     {
       "name": "webpki-roots",
-      "requirement": "^0.26",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -369,7 +376,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

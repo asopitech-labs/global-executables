@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.17.4",
-    "published_at": "2026-12-10T02:14:59.777073Z",
+    "version": "0.17.5",
+    "published_at": "2026-12-14T11:53:15.354042Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.17.4",
+  "dependency_version": "0.17.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "dirs",
-      "requirement": "^7.0.0",
+      "requirement": ">=6.0.0, <8",
       "kind": "runtime",
       "optional": false
     },
@@ -86,10 +86,16 @@
     },
     {
       "name": "libc",
-      "requirement": "^0.2.191",
+      "requirement": "^0.2.186",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.35",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "objc2",
@@ -106,9 +112,16 @@
     },
     {
       "name": "rustfft",
-      "requirement": "^6.4.1",
+      "requirement": "^6.4.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
     },
     {
       "name": "serde",
@@ -173,7 +186,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,67 +8,68 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-12-13T08:58:21.788085Z",
+    "version": "0.2.0-alpha.2",
+    "published_at": "2026-12-16T01:59:06.761668Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.1",
+  "dependency_version": "0.2.0-alpha.2",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "capnp",
-      "requirement": "^0.28",
+      "name": "cotter-derive",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "capnp-rpc",
-      "requirement": "^0.28",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "cotter-client",
-      "requirement": "^0.1.0-alpha.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "cotter-core",
-      "requirement": "^0.1.0-alpha.1",
+      "name": "cotter-rpc",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "cotter-proto",
-      "requirement": "^0.1.0-alpha.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "cotter-server",
-      "requirement": "^0.1.0-alpha.1",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "cotter-transport",
-      "requirement": "^0.1.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cotter-transport-local",
-      "requirement": "^0.1.0-alpha.1",
+      "requirement": "^0.2.0-alpha.2",
       "kind": "runtime",
-      "optional": true
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

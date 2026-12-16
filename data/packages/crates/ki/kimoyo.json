@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.13",
-    "published_at": "2026-12-13T19:08:44.074038Z",
+    "version": "0.6.40",
+    "published_at": "2026-12-16T01:36:48.551198Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.13",
+  "dependency_version": "0.6.40",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,20 @@
       "optional": false
     },
     {
+      "name": "amr-nb",
+      "requirement": "=0.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "anyhow",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ape-decoder",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -157,7 +169,8 @@
       "name": "ctrlc",
       "requirement": "^3.4",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "data-encoding",
@@ -168,6 +181,12 @@
     {
       "name": "diceware_wordlists",
       "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^7.0",
       "kind": "runtime",
       "optional": false
     },
@@ -190,7 +209,25 @@
       "optional": false
     },
     {
+      "name": "filmcraft-ac3",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filmcraft-mpeg2v",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "filmcraft-prores",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filmcraft-vp8",
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
@@ -460,6 +497,42 @@
       "optional": false
     },
     {
+      "name": "oxideav-core",
+      "requirement": "=0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxideav-dts",
+      "requirement": "^0.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxideav-ffv1",
+      "requirement": "=0.0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxideav-mpeg4video",
+      "requirement": "=0.1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxideav-theora",
+      "requirement": "=0.0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxideav-tta",
+      "requirement": "^0.0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "oxivorbis",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -520,6 +593,19 @@
       "optional": false
     },
     {
+      "name": "rav1e",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rav1e",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
       "name": "regex",
       "requirement": "^1.11",
       "kind": "runtime",
@@ -568,12 +654,6 @@
       "optional": false
     },
     {
-      "name": "rust_h264",
-      "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "rust_h265",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -611,13 +691,13 @@
       "optional": false
     },
     {
-      "name": "rusty_h264-common",
-      "requirement": "^0.17",
+      "name": "rusty_h264-accel",
+      "requirement": "^0.17.4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rusty_h264-encoder",
+      "name": "rusty_h264-common",
       "requirement": "^0.17",
       "kind": "runtime",
       "optional": false
@@ -676,6 +756,13 @@
       "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "similar",
@@ -868,7 +955,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

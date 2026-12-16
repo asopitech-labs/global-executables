@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.1.1-ces.8",
-    "published_at": "2026-12-09T11:10:56.917262Z",
+    "version": "1.2.4",
+    "published_at": "2026-12-14T08:06:29.931964Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.2.2",
+  "dependency_version": "1.2.4",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "acde-dirs",
-      "requirement": "=1.2.2",
+      "requirement": "=1.2.4",
       "kind": "runtime",
       "optional": false
     },
@@ -29,26 +29,32 @@
     },
     {
       "name": "acde-wire",
-      "requirement": "=1.2.2",
+      "requirement": "=1.2.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "acdom",
-      "requirement": "=0.1.1",
+      "requirement": "=0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acrender",
-      "requirement": "=0.1.1",
+      "requirement": "=0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aes",
       "requirement": "=0.9.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aes-kw",
+      "requirement": "=0.3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -134,8 +140,20 @@
       "optional": false
     },
     {
+      "name": "ctr",
+      "requirement": "=0.10.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "data-url",
       "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "der",
+      "requirement": "=0.8.3",
       "kind": "runtime",
       "optional": false
     },
@@ -145,6 +163,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "=3.0.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "encoding_rs",
@@ -191,6 +215,12 @@
     {
       "name": "getrandom",
       "requirement": "=0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ghash",
+      "requirement": "=0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -246,6 +276,12 @@
       "name": "hex",
       "requirement": "=0.4.3",
       "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "hkdf",
+      "requirement": "=0.13.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -487,7 +523,31 @@
       "optional": false
     },
     {
+      "name": "p256",
+      "requirement": "=0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "p384",
+      "requirement": "=0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "p521",
+      "requirement": "=0.14.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "parking_lot",
+      "requirement": "=0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pbkdf2",
       "requirement": "=0.13.0",
       "kind": "runtime",
       "optional": false
@@ -510,6 +570,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "pkcs8",
+      "requirement": "=0.11.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "png",
@@ -561,6 +627,12 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "rsa",
+      "requirement": "=0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rusqlite",
       "requirement": "=0.43.0",
       "kind": "runtime",
@@ -592,8 +664,14 @@
       "optional": false
     },
     {
+      "name": "sec1",
+      "requirement": "=0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
-      "requirement": "=1.0.229",
+      "requirement": "=1.0.230",
       "kind": "runtime",
       "optional": false
     },
@@ -643,6 +721,18 @@
     {
       "name": "sourcemap",
       "requirement": "=9.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spki",
+      "requirement": "=0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "=2.6.1",
       "kind": "runtime",
       "optional": false
     },
@@ -723,6 +813,12 @@
       "target": "cfg(windows)"
     },
     {
+      "name": "x25519-dalek",
+      "requirement": "=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "zbus",
       "requirement": "=6.6.0",
       "kind": "runtime",
@@ -734,7 +830,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

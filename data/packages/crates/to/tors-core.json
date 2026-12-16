@@ -8,15 +8,21 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.25.0",
-    "published_at": "2026-12-13T14:51:25.306507Z",
+    "version": "0.26.0",
+    "published_at": "2026-12-15T11:49:41.117159Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.25.0",
+  "dependency_version": "0.26.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aho-corasick",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anstyle-parse",
       "requirement": "^1",
       "kind": "runtime",
       "optional": true
@@ -108,7 +114,7 @@
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.64",
+      "requirement": "^0.65",
       "kind": "runtime",
       "optional": true
     },
@@ -277,13 +283,20 @@
       "requirement": "^1.26",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.9",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

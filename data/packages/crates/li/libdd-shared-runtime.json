@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "8.0.0",
-    "published_at": "2026-10-29T10:24:59.982931Z",
+    "version": "9.0.0",
+    "published_at": "2026-12-15T18:02:58.548020Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "8.0.0",
+  "dependency_version": "9.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,18 +24,6 @@
     {
       "name": "futures",
       "requirement": "^0.3",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "futures",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "futures-util",
-      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -54,14 +42,26 @@
     },
     {
       "name": "libdd-capabilities-impl",
-      "requirement": "^9.0.0",
+      "requirement": "^9.1.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "libdd-common",
-      "requirement": "^10.0.0",
+      "name": "libdd-regex",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-types",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-weak-waker",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -77,12 +77,6 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "tokio-util",
-      "requirement": "^0.7.11",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "tracing",
@@ -102,7 +96,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

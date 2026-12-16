@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.2.1",
-    "published_at": "2026-10-17T23:37:49.386396Z",
+    "version": "1.2.2",
+    "published_at": "2026-12-15T00:58:54.728848Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.2.1",
+  "dependency_version": "1.2.2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "android-native-keyring-store",
-      "requirement": "^1.0",
+      "requirement": "^2.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"android\")"
@@ -52,7 +52,7 @@
       "name": "camino",
       "requirement": "^1.2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "chrono",
@@ -80,7 +80,7 @@
     },
     {
       "name": "digest_auth",
-      "requirement": "^0.3",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -109,8 +109,26 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "http",
-      "requirement": "^1.5",
+      "requirement": "^1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -148,7 +166,7 @@
       "name": "isolang",
       "requirement": "^2.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "jni",
@@ -159,13 +177,13 @@
     },
     {
       "name": "keyring-core",
-      "requirement": "^1.0",
+      "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "libdav",
-      "requirement": "^0.11",
+      "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
     },
@@ -204,7 +222,7 @@
     },
     {
       "name": "notify",
-      "requirement": "^8.2.0",
+      "requirement": "^9.0.0",
       "kind": "runtime",
       "optional": true
     },
@@ -217,7 +235,7 @@
     },
     {
       "name": "oo7",
-      "requirement": "^0.6",
+      "requirement": "^0.7",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -249,7 +267,7 @@
     },
     {
       "name": "rfd",
-      "requirement": "^0.17",
+      "requirement": "^0.18",
       "kind": "runtime",
       "optional": true
     },
@@ -308,6 +326,12 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "simplelog",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -339,13 +363,7 @@
     },
     {
       "name": "toml",
-      "requirement": "^1.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tower",
-      "requirement": "^0.5",
+      "requirement": "^1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -374,6 +392,12 @@
       "optional": true
     },
     {
+      "name": "unicode-normalization",
+      "requirement": "^0.1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "unicode-segmentation",
       "requirement": "^1",
       "kind": "runtime",
@@ -387,37 +411,31 @@
     },
     {
       "name": "uniffi",
-      "requirement": "^0.32",
+      "requirement": "^0.33",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "uniffi_bindgen",
-      "requirement": "^0.32",
+      "requirement": "^0.33",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "uniffi_meta",
-      "requirement": "^0.32",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "uniffi_meta",
-      "requirement": "^0.32",
+      "requirement": "^0.33",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "uuid",
-      "requirement": "^1.28",
+      "requirement": "^1.29",
       "kind": "build",
       "optional": false
     },
     {
       "name": "uuid",
-      "requirement": "^1.28",
+      "requirement": "^1.29",
       "kind": "runtime",
       "optional": false
     },
@@ -443,7 +461,7 @@
     },
     {
       "name": "zip",
-      "requirement": "^9.0",
+      "requirement": "^9.9",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"android\")"
@@ -453,7 +471,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

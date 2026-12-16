@@ -8,43 +8,135 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1-alpha.4",
-    "published_at": "2026-10-17T13:12:16.872190Z",
+    "version": "0.0.1-alpha.5",
+    "published_at": "2026-12-14T14:58:00.795191Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1-alpha.4",
+  "dependency_version": "0.0.1-alpha.5",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "async-trait",
+      "requirement": "^0.1.92",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bmux_named_pipe",
+      "requirement": "^0.0.1-alpha.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "bmux_socket_path",
+      "requirement": "^0.0.1-alpha.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "iroh-base",
+      "requirement": "^1.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.35",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(bmux_plugin_dylib)"
+    },
+    {
       "name": "serde",
-      "requirement": "^1.0.228",
+      "requirement": "^1.0.229",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.149",
+      "requirement": "^1.0.154",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "thiserror",
-      "requirement": "^2.0.18",
+      "name": "switchy_async",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tokio",
-      "requirement": "^1.52.3",
+      "name": "switchy_async",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(windows, not(bmux_plugin_dylib)))"
+    },
+    {
+      "name": "switchy_async",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(bmux_plugin_dylib)"
+    },
+    {
+      "name": "switchy_async",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "switchy_error_derive",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "switchy_log",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "switchy_log",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(bmux_plugin_dylib)"
+    },
+    {
+      "name": "switchy_p2p",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "switchy_p2p",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(bmux_plugin_dylib))"
+    },
+    {
+      "name": "switchy_uuid",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-core",
+      "requirement": "^0.1.36",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(bmux_plugin_dylib)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

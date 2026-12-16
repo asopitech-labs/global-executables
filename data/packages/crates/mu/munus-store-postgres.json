@@ -8,29 +8,59 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.2",
-    "published_at": "2026-12-12T22:17:45.904762Z",
+    "version": "0.0.4",
+    "published_at": "2026-12-15T15:54:51.187306Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.2",
+  "dependency_version": "0.0.4",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "munus-kernel",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "munus-postgres-address",
+      "requirement": "^0.0.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "munus-store",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "munus-store-suite",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.4",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "=0.14.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -44,13 +74,19 @@
       "requirement": "=0.7.18",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26.6",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.1.0",
-    "published_at": "2026-11-26T14:40:29.386603Z",
+    "version": "4.0.2",
+    "published_at": "2026-12-15T11:43:57.171547Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.1.0",
+  "dependency_version": "4.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "adler2",
       "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.20",
       "kind": "runtime",
       "optional": true
     },
@@ -47,8 +59,22 @@
       "target": "cfg(not(target_os = \"emscripten\"))"
     },
     {
+      "name": "cubecl",
+      "requirement": "=0.11.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(l3i_compare)"
+    },
+    {
+      "name": "cubecl-runtime",
+      "requirement": "=0.11.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(l3i_compare)"
+    },
+    {
       "name": "dream-net",
-      "requirement": "=2.1.0",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -67,6 +93,12 @@
     {
       "name": "fixed_decimal",
       "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
@@ -114,6 +146,13 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "llvm-sys",
+      "requirement": "=231.0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(l3i_compare)"
+    },
+    {
       "name": "lz4_flex",
       "requirement": "^0.14",
       "kind": "runtime",
@@ -124,6 +163,13 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "matrixmultiply",
+      "requirement": "=0.3.11",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(l3i_compare, l3i_matrix))"
     },
     {
       "name": "md-5",
@@ -162,6 +208,13 @@
       "optional": true
     },
     {
+      "name": "rayon",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(l3i_compare, l3i_matrix))"
+    },
+    {
       "name": "rcgen",
       "requirement": "^0.14",
       "kind": "build",
@@ -175,14 +228,8 @@
       "optional": true
     },
     {
-      "name": "ring",
-      "requirement": "^0.17",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "rustls",
-      "requirement": "^0.23.46",
+      "requirement": "^0.23.49",
       "kind": "runtime",
       "optional": true
     },
@@ -235,6 +282,12 @@
       "optional": true
     },
     {
+      "name": "wycheproof",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "xxhash-rust",
       "requirement": "^0.8",
       "kind": "runtime",
@@ -251,7 +304,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

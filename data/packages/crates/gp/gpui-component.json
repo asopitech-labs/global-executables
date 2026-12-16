@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.0",
-    "published_at": "2026-12-07T11:14:29.778691Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-14T09:27:14.602618Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.0",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,53 +49,52 @@
       "optional": false
     },
     {
+      "name": "gpui",
+      "requirement": "=0.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "gpui",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "gpui-base",
-      "requirement": "^0.13.0",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "gpui-component-macros",
-      "requirement": "^0.13.0",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "gpui-fast",
-      "requirement": "^0.1.22",
+      "requirement": "^0.1.23",
       "kind": "build",
       "optional": false
     },
     {
       "name": "gpui-fast",
-      "requirement": "^0.1.22",
+      "requirement": "^0.1.23",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "gpui-kit-assets",
-      "requirement": "^0.13.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "gpui-pre",
-      "requirement": "=0.3.16",
+      "requirement": "^1.0.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "gpui-pre",
-      "requirement": "=0.3.16",
+      "name": "gpui-kit-assets",
+      "requirement": "^1.0.0",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "gpui-pre-apple",
-      "requirement": "=0.3.16",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(target_os = \"macos\")"
+      "optional": false
     },
     {
       "name": "gpui-pre-macros",
@@ -104,15 +103,22 @@
       "optional": false
     },
     {
-      "name": "gpui-pre-platform",
-      "requirement": "=0.3.16",
+      "name": "gpui_platform",
+      "requirement": "=0.3.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"windows\"))"
     },
     {
-      "name": "gpui-pre-sum-tree",
-      "requirement": "=0.3.16",
+      "name": "gpui_platform_apple",
+      "requirement": "=0.3.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "gpui_sum_tree",
+      "requirement": "=0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -120,12 +126,6 @@
       "name": "indoc",
       "requirement": "^2",
       "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "instant",
-      "requirement": "^0.1",
-      "kind": "runtime",
       "optional": false
     },
     {
@@ -346,14 +346,14 @@
     },
     {
       "name": "tree-sitter-c-sharp",
-      "requirement": "^0.23.1",
+      "requirement": "^0.23.5",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "tree-sitter-cmake",
-      "requirement": "^0.7.1",
+      "requirement": "^0.7.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
@@ -543,6 +543,12 @@
       "optional": true
     },
     {
+      "name": "unicode-bidi",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "unicode-segmentation",
       "requirement": "^1",
       "kind": "runtime",
@@ -557,6 +563,12 @@
     {
       "name": "uuid",
       "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -586,7 +598,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

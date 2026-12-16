@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "9.0.0",
-    "published_at": "2026-10-29T10:24:52.915894Z",
+    "version": "10.0.0",
+    "published_at": "2026-12-15T17:43:14.623385Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "9.0.0",
+  "dependency_version": "10.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -101,6 +101,13 @@
       "optional": true
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "libdd-capabilities",
       "requirement": "^4.0.1",
       "kind": "runtime",
@@ -108,20 +115,32 @@
     },
     {
       "name": "libdd-capabilities-impl",
-      "requirement": "^9.0.0",
+      "requirement": "^9.1.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "libdd-common",
-      "requirement": "^10.0.0",
+      "name": "libdd-host-identity",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdd-networking",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libdd-regex",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "libdd-trace-protobuf",
-      "requirement": "^5.1.1",
+      "requirement": "^5.2.0",
       "kind": "runtime",
       "optional": true
     },
@@ -137,6 +156,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "libdd-types",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "manual_future",
@@ -187,16 +212,16 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "thiserror",
       "requirement": "^2.0.3",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "time",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "tokio",
@@ -213,7 +238,7 @@
     },
     {
       "name": "tokio-util",
-      "requirement": "^0.7.11",
+      "requirement": "^0.7.12",
       "kind": "runtime",
       "optional": true
     },
@@ -234,7 +259,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

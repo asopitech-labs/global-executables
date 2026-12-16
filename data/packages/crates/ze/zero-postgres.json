@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-12-02T08:26:18.289112Z",
+    "version": "0.13.0",
+    "published_at": "2026-12-15T08:53:07.382508Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "0.13.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -72,6 +72,12 @@
     {
       "name": "futures-rustls",
       "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
@@ -143,6 +149,12 @@
       "optional": true
     },
     {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rustls",
       "requirement": "^0.23",
       "kind": "runtime",
@@ -175,6 +187,12 @@
     {
       "name": "socket2",
       "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stringprep",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -228,7 +246,7 @@
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(windows)"
@@ -241,7 +259,7 @@
     },
     {
       "name": "zero-postgres-derive",
-      "requirement": "^0.4",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
     },
@@ -250,13 +268,19 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zmij",
+      "requirement": "^1.0.23",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

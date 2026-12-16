@@ -8,100 +8,124 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1-alpha.0",
-    "published_at": "2026-10-17T21:07:32.849710Z",
+    "version": "0.0.1-alpha.1",
+    "published_at": "2026-12-14T15:46:01.367234Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1-alpha.0",
+  "dependency_version": "0.0.1-alpha.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bcode_agent_profile",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bcode_command",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "bcode_harness_models",
+      "requirement": "^0.0.1-alpha.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bcode_keymap",
+      "requirement": "^0.0.1-alpha.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "bcode_model",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bcode_path_display",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bcode_plugin_models",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bcode_provider_auth_models",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bcode_session_models",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bcode_session_view_models",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bcode_tool",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bcode_usage_models",
-      "requirement": "^0.0.1-alpha.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "bcode_workflow",
-      "requirement": "^0.0.1-alpha.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "bcode_workflow_view_models",
-      "requirement": "^0.0.1-alpha.0",
+      "requirement": "^0.0.1-alpha.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bmux_keyboard",
-      "requirement": "^0.0.1-alpha.4",
+      "requirement": "^0.0.1-alpha.5",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "bmux_plugin",
+      "requirement": "^0.0.1-alpha.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bmux_plugin_runtime",
+      "requirement": "^0.0.1-alpha.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bmux_plugin_sdk",
+      "requirement": "^0.0.1-alpha.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "bmux_text_edit",
-      "requirement": "^0.0.1-alpha.4",
+      "requirement": "^0.0.1-alpha.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "bmux_tui",
-      "requirement": "^0.0.1-alpha.4",
+      "requirement": "^0.0.1-alpha.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "bmux_tui_components",
-      "requirement": "^0.0.1-alpha.4",
+      "requirement": "^0.0.1-alpha.5",
       "kind": "runtime",
       "optional": true
     },
@@ -110,12 +134,6 @@
       "requirement": "^4.5.40",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "crossterm",
-      "requirement": "^0.29.0",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "schemars",
@@ -136,17 +154,42 @@
       "optional": false
     },
     {
+      "name": "switchy",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(bmux_plugin_dylib))"
+    },
+    {
       "name": "tokio",
       "requirement": "^1.45.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.8.2",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-11-11T20:09:09.567298Z",
+    "version": "0.3.1",
+    "published_at": "2026-12-15T22:28:37.259540Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.21",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "candle-core",
@@ -50,6 +56,12 @@
       "requirement": "^1.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rayon",
@@ -110,13 +122,19 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^24",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

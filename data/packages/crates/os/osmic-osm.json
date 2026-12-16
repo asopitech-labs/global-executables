@@ -8,28 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-05-08T20:45:53.158830Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-15T15:26:08.298549Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "bumpalo",
-      "requirement": "^3.20",
+      "name": "flate2",
+      "requirement": "^1.1",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "crossbeam-channel",
-      "requirement": "^0.5",
-      "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "geo",
-      "requirement": "^0.32",
+      "requirement": "^0.34",
       "kind": "runtime",
       "optional": false
     },
@@ -47,13 +41,19 @@
     },
     {
       "name": "osmic-core",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "osmic-geo",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "osmic-index",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -65,9 +65,21 @@
     },
     {
       "name": "rayon",
-      "requirement": "^1.11",
+      "requirement": "^1.12",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rstar",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "serde",
@@ -83,7 +95,25 @@
     },
     {
       "name": "smallvec",
-      "requirement": "^1.15",
+      "requirement": "^1.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smol_str",
+      "requirement": "^0.3.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -92,13 +122,19 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

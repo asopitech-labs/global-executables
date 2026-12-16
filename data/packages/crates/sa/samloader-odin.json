@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.2.0",
-    "published_at": "2026-09-25T06:49:02.040125Z",
+    "version": "3.0.0",
+    "published_at": "2026-12-16T01:27:07.649414Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.2.0",
+  "dependency_version": "3.0.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "binrw",
       "requirement": "^0.15",
@@ -28,32 +34,54 @@
       "optional": false
     },
     {
-      "name": "lz4_flex",
-      "requirement": "^0.14.0",
+      "name": "futures",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "memmap2",
-      "requirement": "^0.9",
+      "name": "futures-timer",
+      "requirement": "^3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "lz4_flex",
+      "requirement": "^0.14.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nusb",
-      "requirement": "^0.2.7",
+      "requirement": "^0.2.9",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "nusb",
+      "requirement": "^0.2.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "rusb",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "samloader-pit",
-      "requirement": "^2.2.0",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -61,7 +89,8 @@
       "name": "serialport",
       "requirement": "^4.10",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tar",
@@ -74,13 +103,41 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

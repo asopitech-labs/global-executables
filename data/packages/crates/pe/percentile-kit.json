@@ -8,18 +8,32 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.1.0",
-    "published_at": "2026-12-10T00:55:31.485517Z",
+    "version": "1.2.0",
+    "published_at": "2026-12-15T20:08:25.019476Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.1.0",
+  "dependency_version": "1.2.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "alloc-kit",
+      "requirement": "=0.1.0",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "criterion",
       "requirement": "^0.7",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "iai-callgrind",
+      "requirement": "=0.16.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "loom",
@@ -31,7 +45,8 @@
       "name": "proptest",
       "requirement": "^1",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "serde",
@@ -68,7 +83,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

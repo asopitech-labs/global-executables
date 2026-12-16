@@ -8,13 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.1.0",
-    "published_at": "2025-11-06T22:58:15.113860Z",
+    "version": "3.2.0",
+    "published_at": "2026-12-15T11:17:16.827076Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.1.0",
+  "dependency_version": "3.2.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "keccak",
+      "requirement": "^0.1.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"solana\", target_arch = \"bpf\")))"
+    },
     {
       "name": "sha3",
       "requirement": "^0.10.8",
@@ -24,15 +37,21 @@
     },
     {
       "name": "solana-define-syscall",
-      "requirement": "^4.0.0",
+      "requirement": "^5.3.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"solana\", target_arch = \"bpf\"))"
     },
     {
       "name": "solana-hash",
-      "requirement": "^4.0.0",
+      "requirement": "^4.7.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "test-case",
+      "requirement": "^3.3.1",
+      "kind": "build",
       "optional": false
     }
   ],
@@ -40,7 +59,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

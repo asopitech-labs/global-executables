@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.16",
-    "published_at": "2026-12-13T02:38:41.355519Z",
+    "version": "0.0.0-alpha.18",
+    "published_at": "2026-12-14T22:10:01.159389Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.16",
+  "dependency_version": "0.0.0-alpha.18",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,13 @@
       "requirement": "^0.23.1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "flate2",
@@ -35,13 +42,20 @@
     },
     {
       "name": "neotales-ssh",
-      "requirement": "=0.0.0-alpha.6",
+      "requirement": "^0.1.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rustls",
-      "requirement": "^0.23.48",
+      "requirement": "^0.23.49",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -63,6 +77,13 @@
       "requirement": "^0.11.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "simoom-h2",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tempfile",
@@ -97,56 +118,63 @@
     },
     {
       "name": "vaeljs-builtins",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vaeljs-dbapi",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "vaeljs-dts",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "vaeljs-ffi",
+      "requirement": "=0.0.0-alpha.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "vaeljs-manifest",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-module-policy",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vaeljs-node-core",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-npm",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "build",
       "optional": false
     },
     {
       "name": "vaeljs-npm",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-remote",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": true
     },
@@ -157,8 +185,15 @@
       "optional": false
     },
     {
+      "name": "vaeljs-sqlite",
+      "requirement": "=0.0.0-alpha.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "vaeljs-std",
-      "requirement": "=0.0.0-alpha.16",
+      "requirement": "=0.0.0-alpha.18",
       "kind": "runtime",
       "optional": true
     },
@@ -180,7 +215,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

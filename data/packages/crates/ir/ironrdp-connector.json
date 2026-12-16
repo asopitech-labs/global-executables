@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-10-27T16:27:58.681481Z",
+    "version": "0.13.0",
+    "published_at": "2026-12-14T14:18:16.784662Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "0.13.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ironrdp-dvc",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "ironrdp-error",
@@ -34,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "ironrdp-rdpear",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ironrdp-svc",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -41,7 +53,7 @@
     },
     {
       "name": "picky",
-      "requirement": "=7.0.0-rc.26",
+      "requirement": "=7.0.0-rc.31",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +65,13 @@
     },
     {
       "name": "picky-asn1-x509",
-      "requirement": "^0.15",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "picky-krb",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -64,6 +82,12 @@
       "optional": false
     },
     {
+      "name": "secrecy",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
@@ -71,7 +95,7 @@
     },
     {
       "name": "sspi",
-      "requirement": "^0.23",
+      "requirement": "^0.24",
       "kind": "runtime",
       "optional": false
     },
@@ -86,13 +110,19 @@
       "requirement": "^2.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

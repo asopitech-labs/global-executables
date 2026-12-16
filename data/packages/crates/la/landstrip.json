@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.24.1",
-    "published_at": "2026-12-13T23:45:00.462073Z",
+    "version": "0.24.9",
+    "published_at": "2026-12-15T23:36:02.962907Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.24.1",
+  "dependency_version": "0.24.9",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "argh",
+      "requirement": "^0.1.19",
       "kind": "runtime",
       "optional": false
     },
@@ -42,12 +48,6 @@
       "target": "cfg(target_os = \"windows\")"
     },
     {
-      "name": "clap",
-      "requirement": "^4.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "clear-cache",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -57,12 +57,6 @@
     {
       "name": "dirs",
       "requirement": "^7.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "env_logger",
-      "requirement": "^0.11.10",
       "kind": "runtime",
       "optional": false
     },
@@ -77,7 +71,8 @@
       "name": "getrandom",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "globset",
@@ -139,12 +134,6 @@
       "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     },
     {
-      "name": "log",
-      "requirement": "^0.4.30",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "memmap2",
       "requirement": "^0.9.12",
       "kind": "runtime",
@@ -164,6 +153,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     },
     {
       "name": "path-clean",
@@ -230,17 +226,22 @@
       "optional": false
     },
     {
-      "name": "varlink",
-      "requirement": "^13.0",
+      "name": "tracing",
+      "requirement": "^0.1.44",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "vm-memory",
-      "requirement": "^0.18",
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+      "optional": false
+    },
+    {
+      "name": "varlink",
+      "requirement": "^13.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "walkdir",
@@ -301,7 +302,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-12-08T17:42:29.816707Z",
+    "version": "0.13.0",
+    "published_at": "2026-12-15T17:20:21.551079Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "0.13.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -43,7 +43,7 @@
     },
     {
       "name": "async-task",
-      "requirement": "^4.7",
+      "requirement": "^4.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -71,18 +71,6 @@
       "requirement": "^2.6.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "chrono",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "criterion",
-      "requirement": "^0.8.2",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "dioxus-cli-config",
@@ -113,6 +101,12 @@
     {
       "name": "etagere",
       "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flume",
+      "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
     },
@@ -182,6 +176,19 @@
       "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "libc",
@@ -331,8 +338,20 @@
       "optional": false
     },
     {
+      "name": "rayon",
+      "requirement": "^1.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "resvg",
-      "requirement": "^0.46.0",
+      "requirement": "^0.49",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -361,87 +380,14 @@
       "optional": false
     },
     {
-      "name": "skathi-gpui-bench-metrics",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "skathi-gpui-collections",
-      "requirement": "^0.12.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-collections",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-http-client",
-      "requirement": "^0.12.0",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(not(target_family = \"wasm\"))"
-    },
-    {
-      "name": "skathi-gpui-http-client",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "skathi-gpui-macros",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-refineable",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-scheduler",
-      "requirement": "^0.12.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-scheduler",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-shared-string",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-sum-tree",
-      "requirement": "^0.12.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-util",
-      "requirement": "^0.12.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "skathi-gpui-util",
-      "requirement": "^0.12.0",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "skathi-taffy",
-      "requirement": "=0.16.1",
+      "requirement": "=0.16.2",
       "kind": "runtime",
       "optional": false
     },
@@ -463,6 +409,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\", target_os = \"ios\"))"
+    },
+    {
+      "name": "smol_str",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "spin",
@@ -491,7 +443,7 @@
     },
     {
       "name": "tiny-skia-path",
-      "requirement": "^0.11",
+      "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
     },
@@ -515,7 +467,7 @@
     },
     {
       "name": "usvg",
-      "requirement": "^0.46.0",
+      "requirement": "^0.49",
       "kind": "runtime",
       "optional": false
     },
@@ -539,20 +491,6 @@
       "optional": false
     },
     {
-      "name": "wasm-bindgen",
-      "requirement": "^0.2.120",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(target_family = \"wasm\")"
-    },
-    {
-      "name": "web-sys",
-      "requirement": "^0.3",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(target_family = \"wasm\")"
-    },
-    {
       "name": "web-time",
       "requirement": "^1.1.0",
       "kind": "build",
@@ -562,7 +500,21 @@
       "name": "web-time",
       "requirement": "^1.1.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false
+    },
+    {
+      "name": "which",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows-capture",
+      "requirement": ">=1.3.6, <1.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "windows-sys",
@@ -583,7 +535,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

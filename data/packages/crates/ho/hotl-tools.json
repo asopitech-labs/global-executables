@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.36.0",
-    "published_at": "2026-12-02T20:58:42.584955Z",
+    "version": "0.38.0",
+    "published_at": "2026-12-15T17:34:26.876032Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.36.0",
+  "dependency_version": "0.38.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,37 +35,37 @@
     },
     {
       "name": "hotl-context",
-      "requirement": "^0.36.0",
+      "requirement": "^0.38.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "hotl-context",
-      "requirement": "^0.36.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "hotl-minify",
-      "requirement": "^0.36.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "hotl-platform",
-      "requirement": "^0.36.0",
+      "requirement": "^0.38.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hotl-platform",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "hotl-provider",
-      "requirement": "^0.36.0",
-      "kind": "runtime",
+      "name": "hotl-test-macros",
+      "requirement": "^0.38.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "hotl-types",
-      "requirement": "^0.36.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
@@ -89,10 +89,23 @@
       "optional": false
     },
     {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "reqwest",
       "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "seccompiler",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "serde",
@@ -109,6 +122,12 @@
     {
       "name": "tempfile",
       "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "build",
       "optional": false
     },
@@ -142,7 +161,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

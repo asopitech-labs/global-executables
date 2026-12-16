@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "4.4.0",
-    "published_at": "2026-12-03T20:47:32.039049Z",
+    "version": "4.5.0",
+    "published_at": "2026-12-14T20:55:29.380956Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "4.4.0",
+  "dependency_version": "4.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "age",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "apple-native-keyring-store",
@@ -35,6 +41,12 @@
       "optional": false
     },
     {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "bech32",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -43,8 +55,14 @@
     {
       "name": "blake3",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "chacha20poly1305",
@@ -94,17 +112,17 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "gungraun",
+      "requirement": "^0.20.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "hkdf",
       "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "iai-callgrind",
-      "requirement": "^0.16.1",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "image",
@@ -121,14 +139,14 @@
     },
     {
       "name": "libcrux-ml-kem",
-      "requirement": "^0.0.12",
+      "requirement": "^0.0.13",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "libcrux-ml-kem",
-      "requirement": "^0.0.12",
+      "requirement": "^0.0.13",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -168,7 +186,7 @@
     },
     {
       "name": "pem",
-      "requirement": "^4",
+      "requirement": "^4.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -186,8 +204,8 @@
       "optional": false
     },
     {
-      "name": "reed-solomon",
-      "requirement": "^0.2",
+      "name": "reed-solomon-simd",
+      "requirement": "^3.1",
       "kind": "runtime",
       "optional": true
     },
@@ -211,7 +229,7 @@
     },
     {
       "name": "slh-dsa",
-      "requirement": "^0.2.0-rc.5",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -267,6 +285,12 @@
       "target": "cfg(target_os = \"windows\")"
     },
     {
+      "name": "x-wing",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "x25519-dalek",
       "requirement": "^3",
       "kind": "runtime",
@@ -290,7 +314,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

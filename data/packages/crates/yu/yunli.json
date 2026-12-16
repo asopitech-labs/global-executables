@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.21",
-    "published_at": "2026-11-02T03:13:10.264366Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-14T04:24:20.445871Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.21",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,19 +41,19 @@
     },
     {
       "name": "chrono-tz",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "dotenvy",
       "requirement": "^0.15",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": true
     },
@@ -70,6 +70,12 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hex",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -77,13 +83,13 @@
     },
     {
       "name": "hkdf",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "hmac",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": true
     },
@@ -100,26 +106,8 @@
       "optional": false
     },
     {
-      "name": "once_cell",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rand",
-      "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rand_core",
-      "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "reqwest",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": true
     },
@@ -142,14 +130,8 @@
       "optional": true
     },
     {
-      "name": "serde_urlencoded",
-      "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": true
     },
@@ -167,7 +149,7 @@
     },
     {
       "name": "toml",
-      "requirement": "^0.8",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -180,18 +162,30 @@
     {
       "name": "tracing-log",
       "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-log",
+      "requirement": "^0.2",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "tracing-subscriber",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "x25519-dalek",
-      "requirement": "^2",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": true
     }
@@ -200,7 +194,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

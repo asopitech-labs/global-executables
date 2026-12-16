@@ -8,22 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.4",
-    "published_at": "2026-12-11T00:19:27.189623Z",
+    "version": "0.1.1",
+    "published_at": "2026-12-15T02:28:52.249405Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.4",
+  "dependency_version": "0.1.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aes",
-      "requirement": "^0.9.4",
+      "requirement": "^0.9",
       "kind": "build",
       "optional": false
     },
     {
       "name": "aes",
-      "requirement": "^0.9.4",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
@@ -34,22 +34,41 @@
       "optional": true
     },
     {
+      "name": "apple-native-keyring-store",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "base64",
-      "requirement": "^0.23",
+      "requirement": ">=0.22, <0.24",
       "kind": "build",
       "optional": false
     },
     {
       "name": "base64",
-      "requirement": "^0.23",
+      "requirement": ">=0.22, <0.24",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "cbc",
-      "requirement": "^0.2.1",
+      "requirement": "^0.2",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "cbc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "crc32c",
@@ -58,12 +77,6 @@
       "optional": true
     },
     {
-      "name": "fs2",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "getrandom",
       "requirement": "^0.4",
       "kind": "build",
@@ -71,96 +84,108 @@
     },
     {
       "name": "getrandom",
-      "requirement": "^0.4",
+      "requirement": ">=0.3, <0.5",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "hkdf",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "hmac",
-      "requirement": "^0.13.0",
+      "requirement": "^0.13",
       "kind": "build",
       "optional": false
     },
     {
       "name": "hmac",
-      "requirement": "^0.13.0",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "keyring",
-      "requirement": "=3.6.3",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(target_os = \"linux\")"
-    },
-    {
-      "name": "keyring",
-      "requirement": "=3.6.3",
+      "name": "keyring-core",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"macos\")"
     },
     {
-      "name": "keyring",
-      "requirement": "=3.6.3",
+      "name": "keyring-core",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"windows\")"
     },
     {
-      "name": "metrics",
-      "requirement": "^0.24",
+      "name": "libc",
+      "requirement": "^0.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "metrics",
+      "requirement": ">=0.23.1, <0.25",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "neotales-age",
-      "requirement": "^0.0.0-alpha.7",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "neotales-exec",
-      "requirement": "^0.0.0-alpha.6",
+      "requirement": "^0.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "neotales-exec",
-      "requirement": "^0.0.0-alpha.6",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "neotales-keepass",
-      "requirement": "^0.0.0-alpha.6",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "neotales-resilience",
-      "requirement": "^0.0.0-alpha.2",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "neotales-retry",
-      "requirement": "^0.0.0-alpha.2",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "neotales-x509",
-      "requirement": "^0.0.0-alpha.7",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "pbkdf2",
-      "requirement": "^0.13.0",
+      "requirement": "^0.13",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "pbkdf2",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "percent-encoding",
@@ -169,28 +194,36 @@
       "optional": false
     },
     {
-      "name": "prost",
-      "requirement": "^0.14",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rcgen",
-      "requirement": "^0.14.12",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "rsa",
       "requirement": "^0.10",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "rusqlite",
-      "requirement": "^0.43",
+      "name": "rsa",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rusqlite",
+      "requirement": ">=0.41, <0.45",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "secret-service",
+      "requirement": "^6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "secret-service",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "serde",
@@ -217,6 +250,12 @@
       "optional": true
     },
     {
+      "name": "subtle",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -230,31 +269,13 @@
     },
     {
       "name": "testcontainers",
-      "requirement": "=0.28.0",
+      "requirement": "^0.29",
       "kind": "build",
       "optional": false
     },
     {
       "name": "time",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "tonic",
-      "requirement": "^0.14",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "tonic-prost",
-      "requirement": "^0.14",
+      "requirement": "^0.3.47",
       "kind": "runtime",
       "optional": true
     },
@@ -262,17 +283,17 @@
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ureq",
-      "requirement": "^3.5",
+      "requirement": "^3",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ureq",
-      "requirement": "^3.5",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": true
     },
@@ -285,20 +306,21 @@
     {
       "name": "uuid",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "x509-parser",
-      "requirement": "^0.18",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "x509-parser",
-      "requirement": "^0.18",
+      "name": "uuid",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "windows-native-keyring-store",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "zeroize",
@@ -311,7 +333,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

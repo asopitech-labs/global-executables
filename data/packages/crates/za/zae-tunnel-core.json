@@ -8,17 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-10T02:55:08.623087Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-14T04:00:50.430154Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bytes",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.11",
+      "kind": "build",
       "optional": false
     },
     {
@@ -31,6 +37,18 @@
       "name": "futures",
       "requirement": "^0.3",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ml-kem",
+      "requirement": "^0.3.7",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -59,7 +77,7 @@
     },
     {
       "name": "snow",
-      "requirement": "^0.10.3",
+      "requirement": "=0.10.3",
       "kind": "runtime",
       "optional": false
     },
@@ -71,7 +89,13 @@
     },
     {
       "name": "zae-tunnel-grant",
-      "requirement": "=0.1.1",
+      "requirement": "=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
       "kind": "runtime",
       "optional": false
     }
@@ -80,7 +104,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

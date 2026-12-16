@@ -8,13 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-12-12T12:22:41.379995Z",
+    "version": "0.13.0",
+    "published_at": "2026-12-15T12:51:21.123030Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "0.13.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-lock",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blocking",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "chrono",
       "requirement": "^0.4",
@@ -29,6 +41,12 @@
     },
     {
       "name": "futures-channel",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-executor",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
@@ -70,6 +88,12 @@
       "optional": false
     },
     {
+      "name": "rusqlite",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rust-stemmers",
       "requirement": "^1.2",
       "kind": "runtime",
@@ -88,12 +112,6 @@
       "optional": false
     },
     {
-      "name": "sqlx",
-      "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "tempfile",
       "requirement": "^3.27",
       "kind": "build",
@@ -108,7 +126,7 @@
     {
       "name": "tokio",
       "requirement": "^1.54.1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -165,7 +183,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

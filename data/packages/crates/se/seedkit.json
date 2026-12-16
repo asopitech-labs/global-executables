@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.3.0",
-    "published_at": "2026-12-13T23:16:52.839980Z",
+    "version": "2.7.0",
+    "published_at": "2026-12-15T01:42:33.785490Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.3.0",
+  "dependency_version": "2.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -46,6 +46,12 @@
       "optional": false
     },
     {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "indicatif",
       "requirement": "^0.17",
       "kind": "runtime",
@@ -53,7 +59,7 @@
     },
     {
       "name": "seedkit-core",
-      "requirement": "^2.3.0",
+      "requirement": "^2.7.0",
       "kind": "runtime",
       "optional": false
     },
@@ -70,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "sqlx",
       "requirement": "^0.8",
       "kind": "runtime",
@@ -77,13 +89,19 @@
     },
     {
       "name": "tempfile",
-      "requirement": "^3",
-      "kind": "build",
+      "requirement": "^3.10",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
@@ -98,13 +116,19 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]

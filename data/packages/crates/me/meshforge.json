@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-04T11:42:20.310225Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-15T02:53:20.205878Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "bevy_mikktspace",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "criterion",
       "requirement": "^0.5",
@@ -34,8 +40,20 @@
       "optional": false
     },
     {
+      "name": "miniz_oxide",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "multiversion",
+      "requirement": ">=0.8.1, <0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "proptest",
-      "requirement": "^1",
+      "requirement": ">=1, <1.12",
       "kind": "build",
       "optional": false
     },
@@ -68,7 +86,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-14T23:06:15.402479Z",
+      "collected_at": "2026-12-16T02:11:22.516280Z",
       "method": "crates-io-database-dump"
     }
   ]
