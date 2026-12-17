@@ -39,9 +39,13 @@ def test_refresh_restores_and_publishes_only_the_dictionary_branch():
     assert "gh workflow run pages.yml --ref main" in workflow
     publish_body = workflow[publish:]
     copied = publish_body.index("cp -a data/executables")
+    committed = publish_body.index(
+        'git -C /tmp/dictionary-publish commit -m "Refresh generated dictionary"'
+    )
     validated = publish_body.index("--root /tmp/dictionary-publish")
     pushed = publish_body.index("push origin HEAD:dictionary")
-    assert copied < validated < pushed
+    assert copied < committed < validated < pushed
+    assert publish_body.count("python tools/validate_dictionary.py") == 1
     retry_body = publish_body.split("for attempt in 1 2 3; do", 1)[1]
     fetched = retry_body.index("fetch origin dictionary")
     rebased = retry_body.index("rebase origin/dictionary")
