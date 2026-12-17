@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.2",
-    "published_at": "2026-12-11T08:19:35.041187Z",
+    "version": "0.4.4",
+    "published_at": "2026-12-16T05:41:34.355006Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.2",
+  "dependency_version": "0.4.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -66,21 +66,21 @@
     },
     {
       "name": "oxmcp-ioctl",
-      "requirement": "^0.4.2",
+      "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "oxmcp-ioctl",
-      "requirement": "^0.4.2",
+      "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "oxmcp-ioctl",
-      "requirement": "^0.4.2",
+      "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -94,28 +94,28 @@
     },
     {
       "name": "oxmcp-tool",
-      "requirement": "^0.4.2",
+      "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "oxmcp-vfs",
-      "requirement": "^0.4.2",
+      "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "oxmcp-vfs",
-      "requirement": "^0.4.2",
+      "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "oxmcp-vfs",
-      "requirement": "^0.4.2",
+      "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -123,23 +123,20 @@
     {
       "name": "serde_json",
       "requirement": "^1",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(any(windows, target_os = \"macos\"))"
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "serde_json",
-      "requirement": "^1",
+      "name": "sha2",
+      "requirement": "^0.10",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"macos\")"
+      "optional": false
     },
     {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
-      "optional": false,
-      "target": "cfg(any(windows, target_os = \"macos\"))"
+      "optional": false
     },
     {
       "name": "tokio",
@@ -161,6 +158,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "windows",
@@ -182,13 +185,19 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

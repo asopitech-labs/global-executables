@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.10",
-    "published_at": "2026-10-06T09:02:41.164331Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-16T17:31:00.225917Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.10",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "calamine",
+      "requirement": "^0.36.1",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "clap",
       "requirement": "^4.5.59",
@@ -35,37 +41,61 @@
     },
     {
       "name": "dolfin-analysis",
-      "requirement": "^0.1.10",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dolfin-diagnostic",
-      "requirement": "^0.1.9",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dolfin-lint",
-      "requirement": "^0.1.10",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dolfin-locks",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dolfin-shacl",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "irukame",
-      "requirement": "^0.1.10",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxigraph",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "radeau-plugin",
-      "requirement": "^0.1.10",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "retox",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rowl",
-      "requirement": "^0.1.10",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -73,6 +103,12 @@
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -86,7 +122,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

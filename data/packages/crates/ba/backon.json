@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.7.0",
-    "published_at": "2026-12-02T10:16:59.504547Z",
+    "version": "1.7.1",
+    "published_at": "2026-12-16T10:42:10.884348Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.7.0",
+  "dependency_version": "1.7.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,8 +24,22 @@
     {
       "name": "embassy-time",
       "requirement": "^0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "embassy-time-queue-utils",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "fastrand",
@@ -46,6 +60,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "gloo-timers",
@@ -106,7 +126,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

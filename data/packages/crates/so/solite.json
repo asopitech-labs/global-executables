@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-11T21:31:01.246467Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-16T06:24:20.618239Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -83,6 +83,13 @@
       "optional": false
     },
     {
+      "name": "gilrs",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
       "name": "image",
       "requirement": "^0.25",
       "kind": "build",
@@ -95,16 +102,31 @@
       "optional": true
     },
     {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "kurbo",
       "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "muda",
+      "requirement": "^0.22.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
       "name": "notify",
       "requirement": "^6",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "oxc_allocator",
@@ -152,7 +174,15 @@
       "name": "reqwest",
       "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "rquickjs",
@@ -181,7 +211,7 @@
     },
     {
       "name": "solite-build",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
@@ -210,6 +240,12 @@
       "optional": false
     },
     {
+      "name": "unicode-segmentation",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "url",
       "requirement": "^2",
       "kind": "runtime",
@@ -218,6 +254,33 @@
     {
       "name": "vello",
       "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -244,7 +307,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

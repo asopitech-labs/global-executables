@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.55.0",
-    "published_at": "2026-12-11T10:46:41.269676Z",
+    "version": "0.56.0",
+    "published_at": "2026-12-17T01:10:14.789382Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.55.0",
+  "dependency_version": "0.56.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,7 +31,15 @@
       "name": "arboard",
       "requirement": "^3.6.1",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.6.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"linux\"))"
     },
     {
       "name": "base64",
@@ -40,10 +48,10 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4",
+      "name": "bitflags",
+      "requirement": "^2",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "console_error_panic_hook",
@@ -58,24 +66,25 @@
       "optional": false
     },
     {
-      "name": "crokey",
-      "requirement": "^1.4.0",
-      "kind": "runtime",
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "build",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(all(unix, not(target_arch = \"wasm32\")))"
     },
     {
       "name": "crossterm",
       "requirement": "^0.29",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(all(not(unix), not(target_arch = \"wasm32\")))"
     },
     {
       "name": "dunce",
       "requirement": "^1.0.5",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "flate2",
@@ -102,13 +111,6 @@
       "optional": true
     },
     {
-      "name": "ignore",
-      "requirement": "^0.4.31",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
       "name": "image",
       "requirement": "^0.25.10",
       "kind": "runtime",
@@ -128,6 +130,37 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "lipan-diff",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lipan-match",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lipan-pty",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "lipan-syntax",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lipan-vt",
+      "requirement": "=0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "memchr",
       "requirement": "^2.8.3",
       "kind": "runtime",
@@ -140,27 +173,8 @@
       "optional": true
     },
     {
-      "name": "nucleo",
-      "requirement": "^0.5.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "open",
-      "requirement": "^5.4.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
       "name": "png",
       "requirement": "^0.18",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "portable-pty",
-      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
@@ -177,26 +191,6 @@
       "optional": true
     },
     {
-      "name": "ratatui",
-      "requirement": "^0.30.1",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "ratatui",
-      "requirement": "^0.30.1",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_arch = \"wasm32\")"
-    },
-    {
-      "name": "ratatui-image",
-      "requirement": "^11.1.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "regex-lite",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -207,6 +201,13 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"wasm32\")))"
     },
     {
       "name": "serde",
@@ -240,7 +241,7 @@
     },
     {
       "name": "signal-hook",
-      "requirement": "^0.3",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(unix, not(target_arch = \"wasm32\")))"
@@ -248,12 +249,6 @@
     {
       "name": "simd-adler32",
       "requirement": "^0.3.10",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "similar",
-      "requirement": "^3.1.1",
       "kind": "runtime",
       "optional": true
     },
@@ -288,13 +283,6 @@
       "requirement": "^3.27.0",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "termina",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(all(unix, not(target_arch = \"wasm32\")))"
     },
     {
       "name": "thiserror",
@@ -335,7 +323,7 @@
     },
     {
       "name": "tui-lipan-macro",
-      "requirement": "^0.55.0",
+      "requirement": "^0.56.0",
       "kind": "runtime",
       "optional": false
     },
@@ -354,16 +342,11 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
-      "name": "typed-path",
-      "requirement": "^0.12.3",
+      "name": "unicode-normalization",
+      "requirement": "^0.1.26",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "undo",
-      "requirement": "^0.52",
-      "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "unicode-segmentation",
@@ -373,9 +356,15 @@
     },
     {
       "name": "unicode-width",
-      "requirement": "^0.2",
+      "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "vte",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "wasm-bindgen",
@@ -390,6 +379,27 @@
       "optional": true
     },
     {
+      "name": "wayland-client",
+      "requirement": "^0.31.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.32.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "wayland-protocols-wlr",
+      "requirement": "^0.3.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"wasm32\")))"
+    },
+    {
       "name": "web-sys",
       "requirement": "^0.3.77",
       "kind": "runtime",
@@ -402,18 +412,18 @@
       "optional": false
     },
     {
-      "name": "wl-clipboard-rs",
-      "requirement": "^0.9.3",
+      "name": "windows-sys",
+      "requirement": "^0.61",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_os = \"linux\", not(target_arch = \"wasm32\")))"
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

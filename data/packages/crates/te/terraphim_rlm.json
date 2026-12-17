@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.21.0",
-    "published_at": "2026-06-30T13:39:09.138330Z",
+    "version": "3.0.0",
+    "published_at": "2026-12-16T15:25:07.274684Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.21.0",
+  "dependency_version": "3.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,14 +34,8 @@
       "optional": false
     },
     {
-      "name": "atty",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "bollard",
-      "requirement": "^0.20",
+      "requirement": "^0.21",
       "kind": "runtime",
       "optional": true
     },
@@ -70,6 +64,12 @@
       "optional": false
     },
     {
+      "name": "genai",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "hyper",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -86,6 +86,12 @@
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "log",
@@ -106,8 +112,8 @@
       "optional": true
     },
     {
-      "name": "rmcp",
-      "requirement": "^0.9.0",
+      "name": "rustix",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -124,6 +130,18 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.0",
       "kind": "build",
@@ -131,49 +149,61 @@
     },
     {
       "name": "terraphim_agent_supervisor",
-      "requirement": "^1.19.2",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_automata",
-      "requirement": "^1.20.4",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_config",
-      "requirement": "^1.20.4",
+      "requirement": "=3.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "terraphim_config",
-      "requirement": "^1.20.4",
+      "requirement": "=3.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "terraphim_mcp",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_mcp_search",
-      "requirement": "^0.2.0",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_rolegraph",
-      "requirement": "^1.20.4",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_service",
-      "requirement": "^1.20.4",
+      "requirement": "=3.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "terraphim_tools",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_types",
-      "requirement": "^1.20.4",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
@@ -208,6 +238,12 @@
       "optional": false
     },
     {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ulid",
       "requirement": "^1.1",
       "kind": "runtime",
@@ -224,7 +260,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

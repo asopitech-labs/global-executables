@@ -8,24 +8,30 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-06T23:36:43.639422Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-17T00:42:14.727591Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-trait",
       "requirement": "^0.1",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "chrono",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "futures",
@@ -34,34 +40,46 @@
       "optional": false
     },
     {
-      "name": "rusqlite",
-      "requirement": "^0.42",
-      "kind": "runtime",
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "build",
       "optional": false
     },
     {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.43",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "san-mateo",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "san-mateo",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -79,7 +97,7 @@
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "url",
@@ -91,14 +109,14 @@
       "name": "uuid",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

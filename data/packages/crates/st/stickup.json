@@ -8,18 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.9",
-    "published_at": "2025-07-06T03:32:39.883536Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-16T08:52:52.993854Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.9",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "hidapi",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "serde",
@@ -34,17 +35,30 @@
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "toml",
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.59",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.2",
-    "published_at": "2026-08-28T07:21:59.137107Z",
+    "version": "0.7.5",
+    "published_at": "2026-12-16T20:52:57.771092Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.2",
+  "dependency_version": "0.7.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,6 +49,13 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "minicbor",
       "requirement": "^2.3",
       "kind": "runtime",
@@ -56,13 +63,32 @@
     },
     {
       "name": "runmat-execution",
-      "requirement": "=0.6.2",
+      "requirement": "=0.7.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "runmat-package",
-      "requirement": "=0.6.2",
+      "requirement": "=0.7.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "runmat-process-host",
+      "requirement": "=0.7.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "runmat-test",
+      "requirement": "=0.7.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "runmat-types",
+      "requirement": "=0.7.5",
       "kind": "runtime",
       "optional": false
     },
@@ -85,6 +111,19 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "thiserror",
       "requirement": "^1",
       "kind": "runtime",
@@ -101,7 +140,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

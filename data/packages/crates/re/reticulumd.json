@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.17.0",
-    "published_at": "2026-11-22T21:31:34.661742Z",
+    "version": "0.18.0",
+    "published_at": "2026-12-17T00:46:03.392033Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.17.0",
+  "dependency_version": "0.18.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "base64",
       "requirement": "^0.22",
@@ -49,7 +55,7 @@
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2.1",
+      "requirement": "^3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -73,6 +79,27 @@
       "optional": false
     },
     {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "if-addrs",
       "requirement": "^0.15.0",
       "kind": "runtime",
@@ -86,25 +113,25 @@
     },
     {
       "name": "lxmf-propagation",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "lxmf-sdk",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "lxmf-wire",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meshchat-api",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
@@ -115,6 +142,13 @@
       "optional": false
     },
     {
+      "name": "nix",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "rand_core",
       "requirement": "^0.6.4",
       "kind": "runtime",
@@ -122,25 +156,25 @@
     },
     {
       "name": "reticulum-rs-core",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reticulum-rs-rpc",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reticulum-rs-transport",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reticulum-rs-zeromq",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": true
     },
@@ -199,6 +233,20 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "tokio",
       "requirement": "^1.44.2",
       "kind": "build",
@@ -223,6 +271,12 @@
       "optional": false
     },
     {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -243,7 +297,7 @@
     },
     {
       "name": "x25519-dalek",
-      "requirement": "^2.0.1",
+      "requirement": "^3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -258,7 +312,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

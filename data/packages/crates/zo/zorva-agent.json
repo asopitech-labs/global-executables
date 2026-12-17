@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-10T17:30:54.088520Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-16T07:45:04.448854Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -48,6 +48,12 @@
     {
       "name": "serde_json",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.15",
       "kind": "runtime",
       "optional": false
     },
@@ -100,26 +106,40 @@
       "optional": false
     },
     {
+      "name": "windows-dpapi",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-service",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "zorva-core",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zorva-ipc",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zorva-mesh",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zorva-protect",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     }
@@ -128,7 +148,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

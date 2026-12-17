@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2022-08-01T14:43:06.188720Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-16T16:15:19.357545Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "ar",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "debpkg",
       "requirement": "^0.6.0",
@@ -22,26 +28,44 @@
       "optional": true
     },
     {
-      "name": "fez",
-      "requirement": "^0.2.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "infer",
-      "requirement": "^0.9.0",
-      "kind": "runtime",
+      "name": "futures",
+      "requirement": "^0.3.34",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "reqwest",
-      "requirement": "^0.11.10",
+      "name": "infer",
+      "requirement": "^0.22.0",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rpm",
+      "requirement": "^0.30.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rpm",
+      "requirement": "^0.30.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.46",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "thiserror",
-      "requirement": "^1.0.30",
+      "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
     }
@@ -50,7 +74,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

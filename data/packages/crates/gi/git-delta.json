@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.23.0",
-    "published_at": "2026-11-28T18:52:13.118155Z",
+    "version": "0.24.0",
+    "published_at": "2026-12-16T23:43:54.843147Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.23.0",
+  "dependency_version": "0.24.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -100,8 +100,14 @@
       "optional": false
     },
     {
-      "name": "delta-gitu",
-      "requirement": "^0.1.28",
+      "name": "delta-mdcat",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "delta-tui",
+      "requirement": "^0.1.40",
       "kind": "runtime",
       "optional": true
     },
@@ -142,6 +148,13 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -166,10 +179,22 @@
       "optional": false
     },
     {
+      "name": "pulldown-cmark",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "regex",
       "requirement": "^1.7.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rgi",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rstest",
@@ -248,7 +273,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-14T09:22:35.782450Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-16T18:34:46.222856Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "agent-run-registry",
-      "requirement": "=0.6.0",
+      "requirement": "=0.7.0",
       "kind": "runtime",
       "optional": false
     },
@@ -34,6 +34,13 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_vendor = \"apple\", target_os = \"netbsd\", target_os = \"aix\", target_os = \"illumos\", target_os = \"solaris\"))"
+    },
+    {
       "name": "rusqlite",
       "requirement": "^0.43",
       "kind": "runtime",
@@ -44,7 +51,7 @@
       "requirement": "^1.1.6",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"linux\")"
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -83,7 +90,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

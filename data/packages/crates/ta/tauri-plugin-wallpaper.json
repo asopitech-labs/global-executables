@@ -8,33 +8,52 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "4.1.0",
-    "published_at": "2026-10-28T09:37:34.553972Z",
+    "version": "5.0.0",
+    "published_at": "2026-12-16T06:16:39.068479Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "4.1.0",
+  "dependency_version": "5.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "gdk",
-      "requirement": "^0.18",
+      "name": "as-wallpaper",
+      "requirement": "^1.0.0",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"linux\")"
+      "optional": false
     },
     {
       "name": "gtk",
-      "requirement": "^0.18",
+      "requirement": "^0.19",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "objc2",
-      "requirement": "^0.6",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "serde",
@@ -49,20 +68,34 @@
       "optional": false
     },
     {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "tauri",
-      "requirement": "^2.12",
+      "requirement": "^2.13",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tauri",
-      "requirement": "^2.12",
+      "requirement": "^2.13",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tauri",
+      "requirement": "^2.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"windows\", target_os = \"linux\"))"
+    },
+    {
       "name": "tauri-plugin",
-      "requirement": "^2.6.3",
+      "requirement": "^2.8.1",
       "kind": "development",
       "optional": false
     },
@@ -80,7 +113,21 @@
       "target": "cfg(any(target_os = \"windows\", target_os = \"macos\", target_os = \"linux\"))"
     },
     {
-      "name": "windows",
+      "name": "webkit2gtk",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "webview2-com",
+      "requirement": "^0.39",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows-core",
       "requirement": "^0.62",
       "kind": "runtime",
       "optional": false,
@@ -91,7 +138,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

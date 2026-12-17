@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.4-beta.9",
-    "published_at": "2026-11-21T10:18:13.172785Z",
+    "version": "0.4.0-beta.11",
+    "published_at": "2026-12-16T14:55:30.190053Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.4-beta.9",
+  "dependency_version": "0.4.0-beta.11",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,12 +24,6 @@
     {
       "name": "bigdecimal",
       "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "bimap",
-      "requirement": "^0.6.3",
       "kind": "runtime",
       "optional": false
     },
@@ -50,6 +44,12 @@
       "requirement": "^0.8",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "futures-util",
@@ -144,6 +144,13 @@
     {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -152,6 +159,13 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tower-http",
@@ -188,13 +202,19 @@
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

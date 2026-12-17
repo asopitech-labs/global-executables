@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-06T23:19:39.706172Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-16T23:11:46.887011Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,13 @@
       "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "landlock",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "serde",
@@ -56,13 +63,19 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3.6",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.21.1",
-    "published_at": "2026-08-10T16:12:30.705402Z",
+    "version": "3.0.0",
+    "published_at": "2026-12-16T10:56:29.028909Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.21.1",
+  "dependency_version": "3.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,6 +34,12 @@
       "optional": false
     },
     {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "dirs",
       "requirement": "^5.0",
       "kind": "runtime",
@@ -52,8 +58,20 @@
       "optional": false
     },
     {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "regex",
       "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.41",
       "kind": "runtime",
       "optional": true
     },
@@ -70,38 +88,44 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.27",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "terraphim-markdown-parser",
-      "requirement": "^1.20.2",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim-session-analyzer",
-      "requirement": "^1.21.0",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_automata",
-      "requirement": ">=1.4.10",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_rolegraph",
-      "requirement": ">=1.4.10",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terraphim_types",
-      "requirement": ">=1.4.10",
+      "requirement": "=3.0.0",
       "kind": "runtime",
       "optional": true
     },
@@ -146,7 +170,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,17 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-10T16:08:18.257680Z",
+    "version": "0.5.1",
+    "published_at": "2026-12-16T07:06:34.033715Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.5",
+      "kind": "build",
       "optional": false
     },
     {
@@ -46,6 +52,12 @@
       "optional": false
     },
     {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "libc",
       "requirement": "^0.2",
       "kind": "build",
@@ -62,6 +74,18 @@
     {
       "name": "proptest",
       "requirement": "^1.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
       "kind": "build",
       "optional": false
     },
@@ -112,13 +136,19 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

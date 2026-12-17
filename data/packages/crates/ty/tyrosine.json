@@ -8,28 +8,64 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2025-07-24T00:08:36.781516Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-16T07:47:11.047574Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "rand",
-      "requirement": "^0.9.1",
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libm",
+      "requirement": "=0.2.15",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rand_distr",
-      "requirement": "^0.5.1",
+      "name": "rand_chacha",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde",
-      "requirement": "^1.0.219",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.2.3",
       "kind": "runtime",
       "optional": false
     }
@@ -38,7 +74,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-15T21:02:10.800254Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-16T20:11:16.988309Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12",
       "kind": "runtime",
       "optional": true
     },
@@ -29,11 +35,23 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "pty-process",
       "requirement": "^0.5.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.39",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rustix",
@@ -65,6 +83,13 @@
       "requirement": "^0.10",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"aarch64\", target_endian = \"little\", any(target_os = \"macos\", target_os = \"linux\")))"
     },
     {
       "name": "tempfile",
@@ -126,7 +151,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

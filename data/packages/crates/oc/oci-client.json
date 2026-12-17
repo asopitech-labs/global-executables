@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.18.0",
-    "published_at": "2026-09-18T16:51:07.283834Z",
+    "version": "0.19.0",
+    "published_at": "2026-12-16T15:32:03.152470Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.18.0",
+  "dependency_version": "0.19.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "base64",
-      "requirement": "^0.22",
+      "requirement": "^0.23",
       "kind": "runtime",
       "optional": false
     },
@@ -46,15 +46,15 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "clap",
       "requirement": "^4.5",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "const-hex",
+      "requirement": "^1.19.3",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -64,14 +64,15 @@
       "optional": false
     },
     {
-      "name": "futures-util",
+      "name": "futures-channel",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", any(target_os = \"unknown\", target_os = \"none\")))"
     },
     {
-      "name": "hex",
-      "requirement": "^0.4",
+      "name": "futures-util",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -94,10 +95,53 @@
       "optional": false
     },
     {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper-rustls",
+      "requirement": "^0.27",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "itertools",
       "requirement": "^0.15",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", any(target_os = \"unknown\", target_os = \"none\")))"
     },
     {
       "name": "oci-spec",
@@ -109,6 +153,12 @@
       "name": "olpc-cjson",
       "requirement": "^0.1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
       "optional": false
     },
     {
@@ -125,7 +175,13 @@
     },
     {
       "name": "rstest",
-      "requirement": "^0.27",
+      "requirement": "^0.29",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
       "kind": "build",
       "optional": false
     },
@@ -148,14 +204,8 @@
       "optional": false
     },
     {
-      "name": "tempfile",
-      "requirement": "^3.21",
-      "kind": "build",
-      "optional": false
-    },
-    {
       "name": "testcontainers",
-      "requirement": "^0.28",
+      "requirement": "^0.29",
       "kind": "build",
       "optional": false
     },
@@ -178,8 +228,27 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "tokio-util",
       "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.6",
       "kind": "build",
       "optional": false
     },
@@ -196,8 +265,35 @@
       "optional": false
     },
     {
-      "name": "unicase",
-      "requirement": "^2.8",
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", any(target_os = \"unknown\", target_os = \"none\")))"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", any(target_os = \"unknown\", target_os = \"none\")))"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", any(target_os = \"unknown\", target_os = \"none\")))"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     }
@@ -206,7 +302,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

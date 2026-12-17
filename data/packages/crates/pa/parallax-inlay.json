@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-12-12T06:15:16.341033Z",
+    "version": "0.10.1",
+    "published_at": "2026-12-16T19:29:57.824769Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.10.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,13 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
       "name": "js-sys",
@@ -63,8 +70,15 @@
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
+      "name": "objc2-core-video",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
       "name": "parallax",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": false
     },
@@ -149,7 +163,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

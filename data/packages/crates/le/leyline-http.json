@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-06T03:16:36.009614Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-16T17:04:30.559568Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "base64",
-      "requirement": "^0.22",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "brotli",
       "requirement": "^8.0.2",
@@ -70,15 +64,21 @@
       "optional": false
     },
     {
-      "name": "futures-util",
+      "name": "futures-core",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "hex",
-      "requirement": "^0.4",
+      "name": "futures-sink",
+      "requirement": "^0.3",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -91,35 +91,35 @@
       "name": "http-cache-semantics",
       "requirement": "^2.1.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "leyline-bssl",
-      "requirement": "=0.3.1",
+      "requirement": "=0.3.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "leyline-bssl-sys",
-      "requirement": "=0.3.1",
+      "requirement": "=0.3.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "leyline-bssl-tokio",
-      "requirement": "=0.3.1",
+      "requirement": "=0.3.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "leyline-quiche",
-      "requirement": "=0.3.1",
+      "requirement": "=0.3.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "leyline-quiche",
-      "requirement": "=0.3.1",
+      "requirement": "=0.3.2",
       "kind": "runtime",
       "optional": true
     },
@@ -132,12 +132,6 @@
     {
       "name": "lru",
       "requirement": "^0.18",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "md-5",
-      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -166,12 +160,6 @@
       "optional": false
     },
     {
-      "name": "rand",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "serde",
       "requirement": "^1.0.220",
       "kind": "development",
@@ -186,24 +174,18 @@
     {
       "name": "serde_json",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "development",
       "optional": false
     },
     {
-      "name": "sha2",
-      "requirement": "^0.10",
+      "name": "serde_json",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "socket2",
       "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "thiserror",
-      "requirement": "^2.0.7",
       "kind": "runtime",
       "optional": false
     },
@@ -222,8 +204,8 @@
     {
       "name": "tokio-tungstenite",
       "requirement": "^0.26",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tokio-util",
@@ -233,15 +215,21 @@
     },
     {
       "name": "toml",
-      "requirement": "^0.9",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1",
       "kind": "development",
       "optional": false
     },
     {
       "name": "toml",
-      "requirement": "^0.9",
+      "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tower-service",
@@ -291,7 +279,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

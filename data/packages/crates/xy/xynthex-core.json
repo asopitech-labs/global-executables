@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-01T22:03:21.141075Z",
+    "version": "1.2.7",
+    "published_at": "2026-12-16T22:24:14.884444Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "1.2.7",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "blake3",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "chrono",
       "requirement": "^0.4",
@@ -22,7 +28,19 @@
       "optional": false
     },
     {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "expiration_date",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "liquidation-rs",
       "requirement": "^0.6",
       "kind": "runtime",
       "optional": false
@@ -58,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "risk-rs",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rust_decimal",
       "requirement": "^1.43",
       "kind": "runtime",
@@ -83,13 +107,19 @@
     },
     {
       "name": "xynthex-kernels",
-      "requirement": "^0.1",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xynthex-tape",
+      "requirement": "^1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "xynthex-types",
-      "requirement": "^0.1",
+      "requirement": "^1.2",
       "kind": "runtime",
       "optional": false
     }
@@ -98,7 +128,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

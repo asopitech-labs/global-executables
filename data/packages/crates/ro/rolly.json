@@ -8,16 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.0",
-    "published_at": "2026-04-14T13:53:15.480292Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-16T09:52:12.294294Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "arc-swap",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "blake3",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crc32c",
+      "requirement": "^0.6.9",
       "kind": "runtime",
       "optional": false
     },
@@ -32,7 +50,7 @@
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"linux\")"
+      "target": "cfg(unix)"
     },
     {
       "name": "opentelemetry",
@@ -95,20 +113,8 @@
       "optional": false
     },
     {
-      "name": "tracing",
-      "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tracing-subscriber",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "uuid",
-      "requirement": "^1",
+      "name": "url",
+      "requirement": "^2.5",
       "kind": "runtime",
       "optional": false
     }
@@ -117,7 +123,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

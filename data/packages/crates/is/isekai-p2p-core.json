@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.7",
-    "published_at": "2026-12-10T08:11:43.701336Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-16T03:15:01.969282Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.7",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.19",
       "kind": "runtime",
       "optional": false
     },
@@ -40,8 +52,14 @@
       "optional": true
     },
     {
+      "name": "chacha20poly1305",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "channel-masque",
-      "requirement": "^0.10.7",
+      "requirement": "^0.11.0",
       "kind": "runtime",
       "optional": true
     },
@@ -89,7 +107,7 @@
     },
     {
       "name": "seera-h3-util",
-      "requirement": "^0.0.7-p1",
+      "requirement": "^0.0.7-p2",
       "kind": "runtime",
       "optional": true
     },
@@ -170,13 +188,19 @@
       "requirement": "^0.16",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

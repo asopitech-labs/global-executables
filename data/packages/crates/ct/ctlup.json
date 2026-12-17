@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.5",
-    "published_at": "2026-11-23T04:34:47.219935Z",
+    "version": "0.1.6",
+    "published_at": "2026-12-16T18:33:58.373990Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.5",
+  "dependency_version": "0.1.6",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
     {
       "name": "clap",
       "requirement": "^4.6.9",
@@ -23,46 +30,46 @@
     },
     {
       "name": "ctl-bundle",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ctl-client",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ctl-ipc",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ctl-proto",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "build",
       "optional": false,
       "target": "cfg(unix)"
     },
     {
       "name": "ctl-task-proto",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "build",
       "optional": false,
       "target": "cfg(unix)"
     },
     {
       "name": "ctmux-ipc",
-      "requirement": "=0.1.5",
-      "kind": "build",
+      "requirement": "=0.1.6",
+      "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
     },
     {
       "name": "ctmux-proto",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "build",
       "optional": false,
       "target": "cfg(unix)"
@@ -115,6 +122,13 @@
       "target": "cfg(windows)"
     },
     {
+      "name": "plist",
+      "requirement": "^1.10.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "rustix",
       "requirement": "^1.1.6",
       "kind": "runtime",
@@ -123,7 +137,7 @@
     },
     {
       "name": "serde",
-      "requirement": "^1.0.229",
+      "requirement": "^1.0.230",
       "kind": "runtime",
       "optional": false
     },
@@ -167,19 +181,19 @@
     },
     {
       "name": "tokn-ctl-core",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokn-ctl-core",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "development",
       "optional": false
     },
     {
       "name": "tokn-ctl-core",
-      "requirement": "=0.1.5",
+      "requirement": "=0.1.6",
       "kind": "runtime",
       "optional": false
     },
@@ -207,7 +221,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

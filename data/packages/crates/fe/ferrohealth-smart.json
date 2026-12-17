@@ -8,25 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.44.0",
-    "published_at": "2026-12-14T11:12:57.774229Z",
+    "version": "0.45.0",
+    "published_at": "2026-12-16T09:31:37.648336Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.44.0",
+  "dependency_version": "0.45.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "argon2",
       "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "aws-lc-rs",
       "requirement": "^1.19.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -46,21 +46,21 @@
       "name": "base64",
       "requirement": "^0.23.1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "ferrohealth-config",
       "requirement": "^0.5.1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "ferrohealth-secret",
       "requirement": "^0.2.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -74,7 +74,7 @@
       "name": "http",
       "requirement": "^1.5.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -94,7 +94,7 @@
       "name": "jiff",
       "requirement": "^1.0.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -127,7 +127,7 @@
       "name": "rustls",
       "requirement": "^0.23.46",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -141,21 +141,26 @@
       "name": "secrecy",
       "requirement": "^0.10.3",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "serde",
       "requirement": "^1.0.229",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "serde_json",
       "requirement": "^1.0.154",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -168,7 +173,7 @@
       "name": "thiserror",
       "requirement": "^2.0.21",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -181,7 +186,7 @@
       "name": "tokio",
       "requirement": "^1.53.3",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -194,7 +199,7 @@
       "name": "toml",
       "requirement": "^1.1.8",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -214,7 +219,7 @@
       "name": "tracing",
       "requirement": "^0.1.44",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -227,7 +232,7 @@
       "name": "url",
       "requirement": "^2.5.8",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
@@ -248,7 +253,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

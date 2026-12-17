@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.5",
-    "published_at": "2026-10-04T19:03:07.860841Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-16T19:41:41.602240Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.5",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "fs4",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -58,8 +64,14 @@
       "optional": false
     },
     {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "jsonwebtoken",
-      "requirement": "^9",
+      "requirement": "^11",
       "kind": "runtime",
       "optional": false
     },
@@ -94,6 +106,13 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "schemars",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -126,7 +145,7 @@
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -172,12 +191,6 @@
       "optional": false
     },
     {
-      "name": "webpki-roots",
-      "requirement": "^0.26",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "wiremock",
       "requirement": "^0.6",
       "kind": "build",
@@ -194,7 +207,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

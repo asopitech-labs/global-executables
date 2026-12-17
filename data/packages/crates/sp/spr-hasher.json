@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-11-03T22:36:29.190970Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-16T16:08:48.216442Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -87,6 +87,13 @@
       "target": "cfg(not(target_os = \"solana\"))"
     },
     {
+      "name": "solana-define-syscall",
+      "requirement": "^5.4.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"solana\")"
+    },
+    {
       "name": "solana-program-error",
       "requirement": "^3.0",
       "kind": "runtime",
@@ -109,7 +116,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

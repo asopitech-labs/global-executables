@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.46.1",
-    "published_at": "2026-12-11T14:25:18.334578Z",
+    "version": "0.47.0",
+    "published_at": "2026-12-16T14:04:09.809917Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.46.1",
+  "dependency_version": "0.47.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -45,7 +45,7 @@
       "requirement": "^1.2",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"freebsd\")))"
     },
     {
       "name": "nohash-hasher",
@@ -61,25 +61,25 @@
     },
     {
       "name": "re_format",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_log",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_quota_channel",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_tracing",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
@@ -133,7 +133,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

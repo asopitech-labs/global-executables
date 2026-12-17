@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.61.0",
-    "published_at": "2026-12-15T23:10:41.190174Z",
+    "version": "1.61.2",
+    "published_at": "2026-12-16T20:30:57.554744Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.61.0",
+  "dependency_version": "1.61.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -33,12 +33,6 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
-    },
-    {
-      "name": "base64",
-      "requirement": "^0.22",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "blake3",
@@ -108,12 +102,6 @@
       "optional": false
     },
     {
-      "name": "hex",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "hmac",
       "requirement": "^0.13",
       "kind": "runtime",
@@ -154,12 +142,6 @@
       "name": "insta",
       "requirement": "^1",
       "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "itoa",
-      "requirement": "^1",
-      "kind": "runtime",
       "optional": false
     },
     {
@@ -257,20 +239,6 @@
       "optional": false
     },
     {
-      "name": "reddb-io-tonic",
-      "requirement": "^1.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_family = \"wasm\"))"
-    },
-    {
-      "name": "reddb-io-tonic",
-      "requirement": "^1.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_family = \"wasm\")"
-    },
-    {
       "name": "reddb-io-types",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -346,12 +314,6 @@
       "optional": false
     },
     {
-      "name": "strsim",
-      "requirement": "^0.11",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "tar",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -402,6 +364,20 @@
       "requirement": "^1.1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "tracing",
@@ -487,7 +463,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

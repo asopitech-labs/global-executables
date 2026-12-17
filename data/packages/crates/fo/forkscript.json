@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-11-27T06:25:12.688098Z",
+    "version": "0.2.0-alpha.1",
+    "published_at": "2026-12-16T05:14:49.823504Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.1",
+  "dependency_version": "0.2.0-alpha.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "fixed_decimal",
       "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
       "kind": "runtime",
       "optional": false
     },
@@ -25,25 +31,25 @@
       "name": "icu_calendar",
       "requirement": "^2.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "icu_collator",
       "requirement": "^2.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "icu_datetime",
       "requirement": "^2.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "icu_decimal",
       "requirement": "^2.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "icu_locale_core",
@@ -55,13 +61,20 @@
       "name": "icu_time",
       "requirement": "^2.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "idna_adapter",
-      "requirement": "~1.1",
+      "requirement": ">=1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
       "name": "libc",
@@ -76,6 +89,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "num-bigint",
@@ -93,55 +112,55 @@
       "name": "oxc_allocator",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_ast",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_ast_visit",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_diagnostics",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_parser",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_semantic",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_span",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_str",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_syntax",
       "requirement": "^0.159",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "regress",
@@ -171,7 +190,8 @@
       "name": "unicode-normalization",
       "requirement": "^0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "url",
@@ -190,14 +210,14 @@
       "name": "writeable",
       "requirement": "^0.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

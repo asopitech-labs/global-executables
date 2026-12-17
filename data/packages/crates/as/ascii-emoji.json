@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-15T00:02:24.738439Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-17T01:27:40.176598Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -32,6 +32,13 @@
       "requirement": "^0.29",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "crossterm_winapi",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "flate2",
@@ -58,8 +65,26 @@
       "optional": false
     },
     {
+      "name": "mp4",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "resvg",
       "requirement": "^0.50",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusty_h264-common",
+      "requirement": "^0.17.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusty_h264-encoder",
+      "requirement": "^0.17.4",
       "kind": "runtime",
       "optional": false
     },
@@ -74,13 +99,20 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

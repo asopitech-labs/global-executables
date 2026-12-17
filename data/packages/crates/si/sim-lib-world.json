@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.37",
-    "published_at": "2026-12-13T11:13:35.658696Z",
+    "version": "0.1.38",
+    "published_at": "2026-12-17T01:12:57.737153Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.37",
+  "dependency_version": "0.1.38",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "flate2",
+      "requirement": "^1.1.11",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "nix",
       "requirement": "^0.29",
@@ -31,6 +37,12 @@
       "name": "rustix",
       "requirement": "^1.1.4",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "development",
       "optional": false
     },
     {
@@ -134,13 +146,25 @@
       "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^2.12.1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

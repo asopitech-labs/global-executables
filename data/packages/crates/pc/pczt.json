@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0-keystone.0",
-    "published_at": "2026-11-10T17:30:01.194475Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-17T00:16:32.283410Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "bls12_381",
       "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "corez",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": true
     },
@@ -71,7 +77,13 @@
     },
     {
       "name": "orchard",
-      "requirement": "^0.16",
+      "requirement": "^0.17",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "orchard",
+      "requirement": "^0.17",
       "kind": "runtime",
       "optional": true
     },
@@ -114,6 +126,12 @@
     {
       "name": "redjubjub",
       "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "redjubjub",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
@@ -125,7 +143,13 @@
     },
     {
       "name": "sapling-crypto",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sapling-crypto",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": true
     },
@@ -161,7 +185,7 @@
     },
     {
       "name": "shardtree",
-      "requirement": "^0.8",
+      "requirement": "^0.8.2",
       "kind": "build",
       "optional": false
     },
@@ -172,6 +196,24 @@
       "optional": false
     },
     {
+      "name": "zcash_address",
+      "requirement": "^0.15.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zcash_address",
+      "requirement": "^0.15.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zcash_keys",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "zcash_note_encryption",
       "requirement": "^0.5.1",
       "kind": "runtime",
@@ -179,43 +221,49 @@
     },
     {
       "name": "zcash_primitives",
-      "requirement": "^0.31",
+      "requirement": "^0.32.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zcash_primitives",
-      "requirement": "^0.31",
+      "requirement": "^0.32.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zcash_proofs",
-      "requirement": "^0.31",
+      "requirement": "^0.32",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zcash_protocol",
-      "requirement": "^0.11",
+      "requirement": "^0.12.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zcash_protocol",
-      "requirement": "^0.11",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zcash_script",
-      "requirement": "^0.6",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zcash_transparent",
-      "requirement": "^0.11",
+      "requirement": "^0.13.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zcash_transparent",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
@@ -230,13 +278,25 @@
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "zip32",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zpq-blake2-160",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

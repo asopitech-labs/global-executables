@@ -8,16 +8,40 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-12-10T22:26:45.035869Z",
+    "version": "0.8.1",
+    "published_at": "2026-12-16T17:12:21.320914Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.8.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bitcoin",
       "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
@@ -29,7 +53,7 @@
     },
     {
       "name": "satd-events-proto",
-      "requirement": "=0.8.0",
+      "requirement": "=0.8.1",
       "kind": "runtime",
       "optional": false
     },
@@ -54,6 +78,12 @@
     {
       "name": "tokio-rustls",
       "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-socks",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
     },
@@ -92,7 +122,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

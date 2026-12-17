@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-beta.5",
-    "published_at": "2026-12-15T07:13:39.111076Z",
+    "version": "0.1.0-beta.6",
+    "published_at": "2026-12-16T08:25:11.155321Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-beta.5",
+  "dependency_version": "0.1.0-beta.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -79,6 +79,12 @@
       "target": "cfg(target_os = \"ios\")"
     },
     {
+      "name": "blocking",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "data-url",
       "requirement": "^0.3.2",
       "kind": "runtime",
@@ -138,6 +144,13 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
       "name": "kurbo",
@@ -349,17 +362,38 @@
       "optional": false
     },
     {
+      "name": "wayland-client",
+      "requirement": "^0.31.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.32.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
       "name": "winit",
       "requirement": "=0.31.0-beta.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

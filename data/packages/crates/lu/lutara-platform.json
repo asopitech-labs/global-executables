@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-dev.2",
-    "published_at": "2026-12-14T15:43:00.393400Z",
+    "version": "0.1.0-dev.4",
+    "published_at": "2026-12-16T19:26:38.405786Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-dev.2",
+  "dependency_version": "0.1.0-dev.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,11 +23,25 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "accesskit",
+      "requirement": "=0.25.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "accesskit_unix",
       "requirement": "=0.24.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "accesskit_windows",
+      "requirement": "=0.35.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "arboard",
@@ -37,27 +51,41 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "arboard",
+      "requirement": "=3.7.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "lutara-core",
-      "requirement": "^0.1.0-dev.2",
+      "requirement": "^0.1.0-dev.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "lutara-render-cpu",
-      "requirement": "^0.1.0-dev.2",
+      "requirement": "^0.1.0-dev.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "lutara-render-gpu",
-      "requirement": "^0.1.0-dev.2",
+      "requirement": "^0.1.0-dev.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "lutara-render-gpu",
+      "requirement": "^0.1.0-dev.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "lutara-ui",
-      "requirement": "^0.1.0-dev.2",
+      "requirement": "^0.1.0-dev.4",
       "kind": "runtime",
       "optional": true
     },
@@ -69,18 +97,32 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "softbuffer",
+      "requirement": "=0.4.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "winit",
       "requirement": "=0.30.13",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "winit",
+      "requirement": "=0.30.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

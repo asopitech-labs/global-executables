@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.9",
-    "published_at": "2026-12-15T20:34:03.752461Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-16T20:08:28.966658Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.9",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,7 +31,8 @@
       "name": "proptest",
       "requirement": "^1.6",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "thiserror",
@@ -44,7 +45,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

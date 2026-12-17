@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.5",
-    "published_at": "2026-12-15T03:22:17.481177Z",
+    "version": "0.9.6",
+    "published_at": "2026-12-16T12:19:46.663565Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.5",
+  "dependency_version": "0.9.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,10 +34,24 @@
       "optional": true
     },
     {
+      "name": "edge-http",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
+    },
+    {
       "name": "edge-nal",
       "requirement": "^0.7",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "edge-nal",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
     },
     {
       "name": "edge-nal-embassy",
@@ -46,10 +60,24 @@
       "optional": true
     },
     {
+      "name": "edge-nal-embassy",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
+    },
+    {
       "name": "edge-ws",
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "edge-ws",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
     },
     {
       "name": "embassy-executor",
@@ -64,8 +92,28 @@
       "optional": true
     },
     {
+      "name": "embassy-net",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
+    },
+    {
       "name": "embassy-sync",
       "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-sync",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
     },
@@ -73,7 +121,8 @@
       "name": "embassy-time",
       "requirement": "^0.5",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
     },
     {
       "name": "embedded-hal",
@@ -86,6 +135,13 @@
       "requirement": "^1.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "embedded-hal-async",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
     },
     {
       "name": "embedded-hal-bus",
@@ -105,6 +161,13 @@
       "requirement": "^0.7",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "embedded-io-async",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
     },
     {
       "name": "embedded-tls",
@@ -160,6 +223,13 @@
       "optional": true
     },
     {
+      "name": "rand_core",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_arch = \"riscv32\", target_arch = \"xtensa\")))"
+    },
+    {
       "name": "sntpc",
       "requirement": "^0.11",
       "kind": "runtime",
@@ -176,7 +246,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

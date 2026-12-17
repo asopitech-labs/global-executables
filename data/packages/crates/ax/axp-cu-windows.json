@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-15T16:49:10.149437Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-17T01:49:49.466162Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "axp-cu-core",
-      "requirement": "^0.3.1",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -26,6 +26,13 @@
       "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "device_query",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "enigo",
@@ -59,6 +66,13 @@
       "optional": false
     },
     {
+      "name": "uiautomation",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "xcap",
       "requirement": "^0.8",
       "kind": "runtime",
@@ -70,7 +84,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]

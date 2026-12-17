@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.46.1",
-    "published_at": "2026-12-11T15:07:29.560903Z",
+    "version": "0.47.0",
+    "published_at": "2026-12-16T14:54:25.476559Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.46.1",
+  "dependency_version": "0.47.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -44,6 +44,13 @@
       "requirement": "^0.2.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\")))"
     },
     {
       "name": "image",
@@ -114,136 +121,142 @@
     },
     {
       "name": "re_arrow_util",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_chunk",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_chunk_store",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "re_error",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_format",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "re_http",
+      "requirement": "^0.47.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\")))"
+    },
+    {
       "name": "re_lenses",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "re_lerobot",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(any(target_arch = \"wasm32\")))"
     },
     {
       "name": "re_log",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "re_log",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_log_channel",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_log_encoding",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "re_log_encoding",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_log_msg",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_log_types",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_mcap",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "re_mp4_reader",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "re_parquet",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(any(target_arch = \"wasm32\")))"
     },
     {
       "name": "re_quota_channel",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_sdk_types",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_span",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "re_tls",
-      "requirement": "^0.46.1",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(any(target_arch = \"wasm32\")))"
-    },
-    {
       "name": "re_tracing",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "re_video",
-      "requirement": "^0.46.1",
+      "requirement": "^0.47.0",
       "kind": "build",
       "optional": false
     },
@@ -285,13 +298,6 @@
       "optional": true
     },
     {
-      "name": "ureq",
-      "requirement": "^3.3",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(any(target_arch = \"wasm32\")))"
-    },
-    {
       "name": "walkdir",
       "requirement": "^2.5",
       "kind": "runtime",
@@ -302,7 +308,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-16T16:15:09.318297Z",
+      "collected_at": "2026-12-17T11:52:36.853725Z",
       "method": "crates-io-database-dump"
     }
   ]
