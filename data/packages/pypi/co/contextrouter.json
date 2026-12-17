@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "contextrouter",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2025-12-18T09:53:09.495694Z",
+    "source_url": "https://pypi.org/pypi/contextrouter/json"
+  },
+  "last_version": {
+    "version": "0.11.1",
+    "published_at": "2026-01-20T01:36:48.555622Z",
+    "source_url": "https://pypi.org/pypi/contextrouter/json"
+  },
+  "dependency_version": "0.11.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "alembic",
+      "requirement": ">=1.13.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12.0; extra == \"ingestion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "build",
+      "requirement": ">=1.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "click",
+      "requirement": ">=8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-api-python-client",
+      "requirement": "<3.0.0,>=2.100.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-api-python-client",
+      "requirement": "<3.0.0,>=2.100.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-api-python-client",
+      "requirement": "<3.0.0,>=2.100.0; extra == \"integrations\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3.0.0,>=2.25.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3.0.0,>=2.25.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3.0.0,>=2.25.0; extra == \"integrations\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": "<2.0.0,>=1.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": "<2.0.0,>=1.2.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": "<2.0.0,>=1.2.0; extra == \"integrations\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-aiplatform",
+      "requirement": ">=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-aiplatform",
+      "requirement": ">=1.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-aiplatform",
+      "requirement": ">=1.0.0; extra == \"vertex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-discoveryengine",
+      "requirement": ">=0.13.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-discoveryengine",
+      "requirement": ">=0.13.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-discoveryengine",
+      "requirement": ">=0.13.0; extra == \"vertex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-firestore",
+      "requirement": ">=2.16.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-firestore",
+      "requirement": ">=2.16.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-firestore",
+      "requirement": ">=2.16.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=3.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=3.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=3.0.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-genai",
+      "requirement": ">=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-genai",
+      "requirement": ">=1.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-genai",
+      "requirement": ">=1.0.0; extra == \"vertex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": ">=0.20.0; extra == \"models\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": ">=0.20.0; extra == \"models-hf-hub\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "joblib",
+      "requirement": ">=1.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "joblib",
+      "requirement": ">=1.5.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": ">=0.1.0; extra == \"models\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": ">=0.1.0; extra == \"models-anthropic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": ">=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-core",
+      "requirement": ">=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-google-community",
+      "requirement": ">=2.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-community",
+      "requirement": ">=2.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-community",
+      "requirement": ">=2.0.0; extra == \"vertex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-genai",
+      "requirement": ">=2.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-genai",
+      "requirement": ">=2.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-genai",
+      "requirement": ">=2.0.0; extra == \"vertex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": ">=2.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": ">=2.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": ">=2.0.0; extra == \"vertex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": ">=0.1.0; extra == \"models\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": ">=0.1.0; extra == \"models-openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": ">=2.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": ">=2.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": ">=2.0.0; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langgraph",
+      "requirement": ">=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=3.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=3.0; extra == \"ingestion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-threading",
+      "requirement": ">=0.48b0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-threading",
+      "requirement": ">=0.48b0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-threading",
+      "requirement": ">=0.48b0; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=3.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg-pool",
+      "requirement": ">=3.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg-pool",
+      "requirement": ">=3.2.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg-pool",
+      "requirement": ">=3.2.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pymupdf-layout",
+      "requirement": ">=0.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf-layout",
+      "requirement": ">=0.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf-layout",
+      "requirement": ">=0.0.0; extra == \"ingestion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf4llm",
+      "requirement": ">=0.0.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf4llm",
+      "requirement": ">=0.0.10; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf4llm",
+      "requirement": ">=0.0.10; extra == \"ingestion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-telegram-bot",
+      "requirement": ">=21.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-telegram-bot",
+      "requirement": ">=21.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-telegram-bot",
+      "requirement": ">=21.0; extra == \"integrations\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": ">=13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.14.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=3.0.0; extra == \"hf-embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomli",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.0.0; extra == \"hf-transformers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trafilatura",
+      "requirement": ">=1.6.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trafilatura",
+      "requirement": ">=1.6.0; extra == \"all-experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trafilatura",
+      "requirement": ">=1.6.0; extra == \"ingestion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.30.0; extra == \"hf-transformers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": ">=5.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typer",
+      "requirement": ">=0.12.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/contextrouter/json",
+      "collected_at": "2026-12-17T00:40:32.998222Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

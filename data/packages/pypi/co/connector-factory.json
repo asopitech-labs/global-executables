@@ -1,0 +1,813 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "connector-factory",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2023-08-24T08:24:41.704646Z",
+    "source_url": "https://pypi.org/pypi/connector-factory/json"
+  },
+  "last_version": {
+    "version": "0.0.5",
+    "published_at": "2024-07-15T04:53:24.171800Z",
+    "source_url": "https://pypi.org/pypi/connector-factory/json"
+  },
+  "dependency_version": "0.0.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "asn1crypto",
+      "requirement": "<=1.5.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asn1crypto",
+      "requirement": "<=1.5.1; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "attrs",
+      "requirement": "<=23.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "attrs",
+      "requirement": "<=23.2.0; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<=1.34.137; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<=1.34.137; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<=1.34.137; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<=1.34.137; extra == \"s3select\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": "<=1.34.137; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": "<=1.34.137; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": "<=1.34.137; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": "<=1.34.137; extra == \"s3select\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "certifi",
+      "requirement": "<=2024.6.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "certifi",
+      "requirement": "<=2024.6.2; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "certifi",
+      "requirement": "<=2024.6.2; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "certifi",
+      "requirement": "<=2024.6.2; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cffi",
+      "requirement": "<=1.16.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cffi",
+      "requirement": "<=1.16.0; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cffi",
+      "requirement": "<=1.16.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "charset-normalizer",
+      "requirement": "<=3.3.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "charset-normalizer",
+      "requirement": "<=3.3.2; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "charset-normalizer",
+      "requirement": "<=3.3.2; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "charset-normalizer",
+      "requirement": "<=3.3.2; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "<=42.0.8; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "<=42.0.8; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "<=42.0.8; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "databricks-sql-connector",
+      "requirement": "<=3.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "databricks-sql-connector",
+      "requirement": "<=3.2.0; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "et-xmlfile",
+      "requirement": "<=1.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "et-xmlfile",
+      "requirement": "<=1.1.0; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": "<=3.15.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": "<=3.15.4; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "greenlet",
+      "requirement": "<=3.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ibm-db",
+      "requirement": "<=3.2.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibm-db",
+      "requirement": "<=3.2.3; extra == \"db2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibm-db-sa",
+      "requirement": "<=0.4.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibm-db-sa",
+      "requirement": "<=0.4.0; extra == \"db2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "idna",
+      "requirement": "<=3.7; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "idna",
+      "requirement": "<=3.7; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "idna",
+      "requirement": "<=3.7; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "idna",
+      "requirement": "<=3.7; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "isodate",
+      "requirement": "<=0.6.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "isodate",
+      "requirement": "<=0.6.1; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jmespath",
+      "requirement": "<=1.0.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jmespath",
+      "requirement": "<=1.0.1; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jmespath",
+      "requirement": "<=1.0.1; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jmespath",
+      "requirement": "<=1.0.1; extra == \"s3select\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "<=5.2.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "<=5.2.2; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lz4",
+      "requirement": "<=4.3.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lz4",
+      "requirement": "<=4.3.3; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "more-itertools",
+      "requirement": "<=10.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "more-itertools",
+      "requirement": "<=10.3.0; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oauthlib",
+      "requirement": "<=3.2.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "oauthlib",
+      "requirement": "<=3.2.2; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "<=3.1.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "<=3.1.5; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "oscrypto",
+      "requirement": "<=1.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "oscrypto",
+      "requirement": "<=1.3.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": "<=24.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": "<=24.1; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=2.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "platformdirs",
+      "requirement": "<=4.2.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "platformdirs",
+      "requirement": "<=4.2.2; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "platformdirs",
+      "requirement": "<=4.2.2; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": "<=2.9.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": "<=2.9.9; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": "<=2.9.9; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<=16.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<=16.1.0; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycparser",
+      "requirement": "<=2.22; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycparser",
+      "requirement": "<=2.22; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycparser",
+      "requirement": "<=2.22; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycryptodomex",
+      "requirement": "<=3.20.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycryptodomex",
+      "requirement": "<=3.20.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyDynamoDB",
+      "requirement": "<=0.6.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyDynamoDB",
+      "requirement": "<=0.6.1; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyjwt",
+      "requirement": "<=2.8.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyjwt",
+      "requirement": "<=2.8.0; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyjwt",
+      "requirement": "<=2.8.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": "<=1.1.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": "<=1.1.1; extra == \"mariadb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": "<=1.1.1; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyodbc",
+      "requirement": "<=5.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyodbc",
+      "requirement": "<=5.1.0; extra == \"synapse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyOpenSSL",
+      "requirement": "<=24.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyOpenSSL",
+      "requirement": "<=24.1.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyparsing",
+      "requirement": "<=3.1.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyparsing",
+      "requirement": "<=3.1.2; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dateutil",
+      "requirement": "<=2.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytz",
+      "requirement": "<=2024.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "<=2.32.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "<=2.32.3; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "<=2.32.3; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "<=2.32.3; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests-file",
+      "requirement": "<=2.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests-file",
+      "requirement": "<=2.1.0; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests-toolbelt",
+      "requirement": "<=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests-toolbelt",
+      "requirement": "<=1.0.0; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3transfer",
+      "requirement": "<=0.10.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3transfer",
+      "requirement": "<=0.10.2; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3transfer",
+      "requirement": "<=0.10.2; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3transfer",
+      "requirement": "<=0.10.2; extra == \"s3select\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "simple-salesforce",
+      "requirement": "<=1.12.6; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "simple-salesforce",
+      "requirement": "<=1.12.6; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "six",
+      "requirement": "<=1.16.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": "<=3.11.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": "<=3.11.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-sqlalchemy",
+      "requirement": "<=1.6.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-sqlalchemy",
+      "requirement": "<=1.6.1; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sortedcontainers",
+      "requirement": "<=2.4.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sortedcontainers",
+      "requirement": "<=2.4.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<=2.0.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tenacity",
+      "requirement": "<=8.4.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tenacity",
+      "requirement": "<=8.4.2; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "<=0.20.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "<=0.20.0; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomlkit",
+      "requirement": "<=0.12.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomlkit",
+      "requirement": "<=0.12.5; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": "<=4.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tzdata",
+      "requirement": "<=2024.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<=1.26.19; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<=1.26.19; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<=1.26.19; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<=1.26.19; extra == \"dynamodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<=1.26.19; extra == \"s3select\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<=1.26.19; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<=1.26.19; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zeep",
+      "requirement": "<=4.2.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zeep",
+      "requirement": "<=4.2.1; extra == \"salesforce\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/connector-factory/json",
+      "collected_at": "2026-12-17T00:40:32.998222Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

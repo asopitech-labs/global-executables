@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "cuda-triton-multiarch",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-06-25T08:58:33.259886Z",
+    "source_url": "https://pypi.org/pypi/cuda-triton-multiarch/json"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2026-06-26T07:46:38.508240Z",
+    "source_url": "https://pypi.org/pypi/cuda-triton-multiarch/json"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "ninja",
+      "requirement": ">=1.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.20; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "triton",
+      "requirement": ">=2.1.0; sys_platform != \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "triton-windows",
+      "requirement": ">=3.1.0; sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/cuda-triton-multiarch/json",
+      "collected_at": "2026-12-17T00:40:32.998222Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}
