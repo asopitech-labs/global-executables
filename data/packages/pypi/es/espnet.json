@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "espnet",
+  "first_version": {
+    "version": "0.6.0",
+    "published_at": "2020-05-02T05:52:37.975076Z",
+    "source_url": "https://pypi.org/pypi/espnet/json"
+  },
+  "last_version": {
+    "version": "202612.post1",
+    "published_at": "2026-12-08T22:24:24.235937Z",
+    "source_url": "https://pypi.org/pypi/espnet/json"
+  },
+  "dependency_version": "202612.post1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "asteroid-filterbanks",
+      "requirement": "==0.4.0; extra == \"spk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "black",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "black",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ci-sdr",
+      "requirement": ">=0.0.3; extra == \"enh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "configargparse",
+      "requirement": ">=1.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ctc-segmentation",
+      "requirement": "==1.7.5; extra == \"asr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dask",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dask-jobqueue",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": ">=1.1; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "editdistance",
+      "requirement": "; extra == \"asr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "editdistance",
+      "requirement": "; extra == \"asr2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "editdistance",
+      "requirement": "; extra == \"s2st\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "editdistance",
+      "requirement": "; extra == \"s2t\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "editdistance",
+      "requirement": "; extra == \"st\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "editdistance",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "einops",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "espnet",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet",
+      "requirement": "; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet",
+      "requirement": "; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet-g2p-en",
+      "requirement": ">=2.1.0.post1; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet-model-zoo",
+      "requirement": ">=0.1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "espnet-s3prl",
+      "requirement": ">=2026.5.14; extra == \"cls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet-s3prl",
+      "requirement": ">=2026.5.14; extra == \"s2st\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet-s3prl",
+      "requirement": ">=2026.5.14; extra == \"spk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espnet-tts-frontend",
+      "requirement": "; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "evaluate",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fairscale",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fast-bss-eval",
+      "requirement": "==0.1.3; extra == \"enh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastdtw",
+      "requirement": "; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flash-linear-attention",
+      "requirement": ">=0.2.2; sys_platform == \"linux\" and extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gdown",
+      "requirement": "; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gradio",
+      "requirement": "; extra == \"demo\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gradio",
+      "requirement": "; extra == \"sds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gradio",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": ">=2.10.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "humanfriendly",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hydra-core",
+      "requirement": "<1.4,>=1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jaconv",
+      "requirement": "; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jamo",
+      "requirement": "==0.4.1; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jiwer",
+      "requirement": "; extra == \"asr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "joblib",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsondiff",
+      "requirement": ">=2.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lhotse",
+      "requirement": "; extra == \"s2t\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lhotse",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": ">=0.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "liger-kernel",
+      "requirement": "; sys_platform == \"linux\" and extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightning",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litgpt",
+      "requirement": "==0.4.3; extra == \"sds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": ">=2.0; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": ">=2.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "meeteval",
+      "requirement": "; sys_platform != \"win32\" and extra == \"s2t\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mir-eval",
+      "requirement": ">=0.6; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "morfessor",
+      "requirement": "; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "museval",
+      "requirement": ">=0.2.1; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "myst-parser",
+      "requirement": "; extra == \"doc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nara-wpe",
+      "requirement": ">=0.0.5; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nltk",
+      "requirement": ">=3.4.5; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nnmnkwii",
+      "requirement": "; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "omegaconf",
+      "requirement": "<2.4,>=2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "omniio",
+      "requirement": ">=0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openai-whisper",
+      "requirement": "; extra == \"sds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opt-einsum",
+      "requirement": "; extra == \"asr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "peft",
+      "requirement": "; extra == \"rst\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pesq",
+      "requirement": "; extra == \"enh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "playwright",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "praatio",
+      "requirement": "<7,>=6; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote.metrics",
+      "requirement": "; extra == \"s2t\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydub",
+      "requirement": "; extra == \"sds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypinyin",
+      "requirement": "<=0.44.0; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyroomacoustics",
+      "requirement": "; extra == \"rst\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pysptk",
+      "requirement": ">=0.2.1; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pystoi",
+      "requirement": ">=0.2.2; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pystoi",
+      "requirement": ">=0.2.2; extra == \"enh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "<8.4.0,>=7.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "<8.4.0,>=7.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=2.7.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=2.7.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-pythonpath",
+      "requirement": ">=0.7.3; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeouts",
+      "requirement": ">=1.2.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyworld",
+      "requirement": ">=0.3.4; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyYAML",
+      "requirement": ">=5.1.2; extra == \"splet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyYAML",
+      "requirement": ">=5.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rapidfuzz",
+      "requirement": "; extra == \"splet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "resampy",
+      "requirement": "; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rjieba",
+      "requirement": "<=0.2.1; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "==0.17.6; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sacrebleu",
+      "requirement": ">=1.5.1; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sacrebleu",
+      "requirement": ">=2.0.0; extra == \"st\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.0.0; extra == \"cls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.0.0; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "==0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "setuptools",
+      "requirement": "<82,>=77.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snac",
+      "requirement": "; extra == \"sds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sortedcontainers",
+      "requirement": "; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": ">=0.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sphinx",
+      "requirement": "<9.0.0; extra == \"doc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-argparse",
+      "requirement": ">=0.2.5; extra == \"doc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-markdown-builder",
+      "requirement": "; extra == \"doc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-markdown-tables",
+      "requirement": "; extra == \"doc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-rtd-theme",
+      "requirement": ">=0.2.4; extra == \"doc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorboard",
+      "requirement": ">=1.14; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tilelang",
+      "requirement": ">=0.1.12; sys_platform == \"linux\" and extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "!=2.12.0,!=2.12.1,<2.15,>=2.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch-complex",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch-optimizer",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "<2.12,>=2.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torcheval",
+      "requirement": ">=0.0.7; extra == \"cls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchtitan",
+      "requirement": "==0.2.2; sys_platform == \"linux\" and extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": ">=4.64",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"rst\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"sds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==5.14.1; extra == \"speechlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typeguard",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vocos",
+      "requirement": "; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "webrtcvad-wheels",
+      "requirement": "; extra == \"sds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "youtube-dl",
+      "requirement": "; extra == \"egs2\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/espnet/json",
+      "collected_at": "2026-12-17T13:51:57.353674Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

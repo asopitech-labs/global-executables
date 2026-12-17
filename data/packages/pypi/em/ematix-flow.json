@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "ematix-flow",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-05-06T01:26:50.065843Z",
+    "source_url": "https://pypi.org/pypi/ematix-flow/json"
+  },
+  "last_version": {
+    "version": "1.0.0",
+    "published_at": "2026-07-18T01:47:05.417295Z",
+    "source_url": "https://pypi.org/pypi/ematix-flow/json"
+  },
+  "dependency_version": "1.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "adbc-driver-postgresql",
+      "requirement": ">=1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "adbc-driver-postgresql",
+      "requirement": ">=1.0; extra == \"df\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aws-glue-schema-registry",
+      "requirement": ">=1.1; platform_python_implementation == \"CPython\" and extra == \"schema-registry-glue\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": ">=12.19; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": ">=12.19; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": ">=12.19; extra == \"runlog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": ">=12.19; extra == \"runlog-azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"executor-lambda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"glue-schema-registry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"runlog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"runlog-s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"schema-registry-glue\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"secrets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"secrets-aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"warehouses\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "croniter",
+      "requirement": ">=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "duckdb",
+      "requirement": ">=0.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": ">=0.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": ">=0.10; extra == \"runlog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": ">=0.10; extra == \"runlog-duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ematix-probe",
+      "requirement": "<0.2,>=0.1.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ematix-probe",
+      "requirement": "<0.2,>=0.1.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ematix-probe",
+      "requirement": "<0.2,>=0.1.3; extra == \"quality\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.110; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.17; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.17; extra == \"warehouses\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.24; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.24; extra == \"warehouses\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-secret-manager",
+      "requirement": ">=2.16; extra == \"secrets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-secret-manager",
+      "requirement": ">=2.16; extra == \"secrets-gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=2.16; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=2.16; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=2.16; extra == \"runlog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=2.16; extra == \"runlog-gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hvac",
+      "requirement": ">=2.0; extra == \"secrets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hvac",
+      "requirement": ">=2.0; extra == \"secrets-vault\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubernetes",
+      "requirement": ">=29; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubernetes",
+      "requirement": ">=29; extra == \"executor-k8s\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "maturin",
+      "requirement": ">=1.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "moto",
+      "requirement": ">=5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.20; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.20; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.20; extra == \"metrics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.20; extra == \"metrics-otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.20; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.20; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.20; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.20; extra == \"metrics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.20; extra == \"metrics-otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.20; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": ">=1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.19; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.19; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.19; extra == \"metrics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.19; extra == \"metrics-prometheus\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.19; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1; extra == \"runlog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1; extra == \"runlog-postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9; extra == \"df\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=15; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=15; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=15; extra == \"df\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=15; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=15; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=15; extra == \"warehouses\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": ">=1.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": ">=1.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": ">=1.1; extra == \"runlog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": ">=1.1; extra == \"runlog-mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.4; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.23; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redshift-connector",
+      "requirement": ">=2.1; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redshift-connector",
+      "requirement": ">=2.1; extra == \"warehouses\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": ">=13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": ">=3.7; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": ">=3.7; extra == \"warehouses\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "testcontainers",
+      "requirement": ">=4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.27; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/ematix-flow/json",
+      "collected_at": "2026-12-17T13:51:57.353674Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

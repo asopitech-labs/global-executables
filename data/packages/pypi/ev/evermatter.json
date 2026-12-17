@@ -1,0 +1,579 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "evermatter",
+  "first_version": {
+    "version": "0.202.0",
+    "published_at": "2026-11-24T23:15:09.281969Z",
+    "source_url": "https://pypi.org/pypi/evermatter/json"
+  },
+  "last_version": {
+    "version": "0.246.0",
+    "published_at": "2026-12-15T06:41:44.235814Z",
+    "source_url": "https://pypi.org/pypi/evermatter/json"
+  },
+  "dependency_version": "0.246.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aiofile",
+      "requirement": "<4,>=3.12.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "alembic",
+      "requirement": "<2,>=1.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "asyncpg",
+      "requirement": "<1,>=0.30; extra == \"cloud-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "av",
+      "requirement": "<19,>=11; extra == \"frame-codecs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "av",
+      "requirement": "<19,>=11; extra == \"link\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "av",
+      "requirement": "<19,>=11; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "av",
+      "requirement": "<19,>=11; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": "<2,>=1.43; extra == \"cloud-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "charset-normalizer",
+      "requirement": "<4,>=3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ctranslate2",
+      "requirement": "<5,>=4.6.3; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "defusedxml",
+      "requirement": ">=0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": "<2,>=1.2; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastmcp",
+      "requirement": "==4.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filelock",
+      "requirement": "<4,>=3.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fsspec",
+      "requirement": "==2026.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx2",
+      "requirement": "<3,>=2.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": ">=0.24; extra == \"embeddings-onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ijson",
+      "requirement": "<4,>=3.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "<5,>=4.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "linkify-it-py",
+      "requirement": "<3,>=2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "markdown-it-py",
+      "requirement": "==4.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "markitdown",
+      "requirement": ">=0.1.1; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markitdown",
+      "requirement": ">=0.1.1; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-whisper",
+      "requirement": ">=0.4; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"media-mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvidia-cublas-cu12",
+      "requirement": "<13,>=12.8.4.1; (sys_platform == \"linux\" or sys_platform == \"win32\") and extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "requirement": "<13,>=12.8.90; (sys_platform == \"linux\" or sys_platform == \"win32\") and extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "requirement": "<10,>=9.5.0.50; (sys_platform == \"linux\" or sys_platform == \"win32\") and extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "odfdo",
+      "requirement": ">=3.26; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "odfdo",
+      "requirement": ">=3.26; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnx",
+      "requirement": ">=1.17; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnx-asr",
+      "requirement": "==0.12.0; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnx-asr",
+      "requirement": "==0.12.0; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.20; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.20; extra == \"embeddings-onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.20; extra == \"ocr-second-reader\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "==4.13.0.92; extra == \"ocr-second-reader\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pathspec",
+      "requirement": "<2,>=1.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pi-heif",
+      "requirement": "==1.4.0; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pi-heif",
+      "requirement": "==1.4.0; extra == \"frame-codecs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pi-heif",
+      "requirement": "==1.4.0; extra == \"image-codecs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pi-heif",
+      "requirement": "==1.4.0; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pi-heif",
+      "requirement": "==1.4.0; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=11.3.0; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=11.3.0; extra == \"frame-codecs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=11.3.0; extra == \"image-codecs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=11.3.0; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=11.3.0; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": "<1,>=0.26; extra == \"cloud-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "protego",
+      "requirement": "<0.8,>=0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pypdf",
+      "requirement": "<8,>=7.1; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": "<8,>=7.1; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdfium2",
+      "requirement": "<6,>=5.15; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdfium2",
+      "requirement": "<6,>=5.15; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": ">=1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-slugify",
+      "requirement": ">=8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rank-bm25",
+      "requirement": ">=0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "==3.10.0; extra == \"ocr-second-reader\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rawpy",
+      "requirement": "<0.29,>=0.28; (sys_platform != \"darwin\" or platform_machine != \"x86_64\") and extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rawpy",
+      "requirement": "<0.29,>=0.28; (sys_platform != \"darwin\" or platform_machine != \"x86_64\") and extra == \"frame-codecs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rawpy",
+      "requirement": "<0.29,>=0.28; (sys_platform != \"darwin\" or platform_machine != \"x86_64\") and extra == \"image-codecs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rawpy",
+      "requirement": "<0.29,>=0.28; (sys_platform != \"darwin\" or platform_machine != \"x86_64\") and extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rawpy",
+      "requirement": "<0.29,>=0.28; (sys_platform != \"darwin\" or platform_machine != \"x86_64\") and extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "referencing",
+      "requirement": "<0.38,>=0.37",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rpds-py",
+      "requirement": "<0.31,>=0.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=2.7; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=3.0; extra == \"nli\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=5.5.1; extra == \"reranker-onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowballstemmer",
+      "requirement": ">=2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "speechbrain",
+      "requirement": ">=1.0; extra == \"diarization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3,>=2.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlite-vec",
+      "requirement": ">=0.1.6; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlite-vec",
+      "requirement": ">=0.1.6; extra == \"embeddings-onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sse-starlette",
+      "requirement": "<4,>=3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "striprtf",
+      "requirement": ">=0.0.33; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "striprtf",
+      "requirement": ">=0.0.33; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "textual",
+      "requirement": ">=5.0; extra == \"tui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tokenizers",
+      "requirement": ">=0.20; extra == \"embeddings-onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.12; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.12; extra == \"nli\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trafilatura",
+      "requirement": ">=2.0.0; extra == \"media\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trafilatura",
+      "requirement": ">=2.0.0; extra == \"media-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.40; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tzdata",
+      "requirement": ">=2026.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "watchdog",
+      "requirement": ">=4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "webvtt-py",
+      "requirement": "<0.9,>=0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yt-dlp",
+      "requirement": ">=2026.11.23; extra == \"link\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/evermatter/json",
+      "collected_at": "2026-12-17T13:51:57.353674Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}
