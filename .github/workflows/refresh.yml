@@ -220,9 +220,6 @@ jobs:
             /tmp/dictionary-publish/data/
           cp reports/production-crawl.json reports/production-refresh.json \
             /tmp/dictionary-publish/reports/
-          python tools/validate_dictionary.py \
-            --root /tmp/dictionary-publish \
-            --schema-root "$GITHUB_WORKSPACE"
           git -C /tmp/dictionary-publish config user.name github-actions[bot]
           git -C /tmp/dictionary-publish config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git -C /tmp/dictionary-publish add \
@@ -241,6 +238,8 @@ jobs:
                 echo "::error::Unable to rebase generated dictionary onto the latest dictionary branch"
                 exit 1
               fi
+              # Validate the final rebased tree once. A separate pre-commit pass scans
+              # more than one million records again without protecting the pushed tree.
               python tools/validate_dictionary.py \
                 --root /tmp/dictionary-publish \
                 --schema-root "$GITHUB_WORKSPACE"
