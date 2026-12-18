@@ -1,0 +1,1635 @@
+{
+  "schema_version": 1,
+  "ecosystem": "npm",
+  "package": "@comunica/query-sparql-link-traversal-solid",
+  "first_version": {
+    "version": "0.0.2-alpha.2.0",
+    "published_at": "2022-03-04T14:19:22.855000Z",
+    "source_url": "https://registry.npmjs.org/@comunica%2Fquery-sparql-link-traversal-solid"
+  },
+  "last_version": {
+    "version": "0.8.0",
+    "published_at": "2026-01-08T11:04:23.158000Z",
+    "source_url": "https://registry.npmjs.org/@comunica%2Fquery-sparql-link-traversal-solid"
+  },
+  "dependency_version": "0.8.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-average",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-count",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-group-concat",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-max",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-min",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-sample",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-sum",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-bindings-aggregator-factory-wildcard-count",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-context-preprocess-convert-shortcuts",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-context-preprocess-set-defaults",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-context-preprocess-set-defaults-link-traversal",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-context-preprocess-source-to-destination",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-dereference-fallback",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-dereference-http",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-dereference-rdf-parse",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-expression-evaluator-factory-default",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-extract-links-headers",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-extract-links-predicates",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-extract-links-quad-pattern-query",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-extract-links-solid-type-index",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-factory-aggregated-store-memory",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-bnode",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-bound",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-coalesce",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-concat",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-extensions",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-if",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-in",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-logical-and",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-logical-or",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-not-in",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-expression-same-term",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-abs",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-addition",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-ceil",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-contains",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-datatype",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-day",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-division",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-encode-for-uri",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-equality",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-floor",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-greater-than",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-greater-than-equal",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-has-lang",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-has-langdir",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-hours",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-inequality",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-iri",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-is-blank",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-is-iri",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-is-literal",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-is-numeric",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-is-triple",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-lang",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-langdir",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-langmatches",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-lcase",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-lesser-than",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-lesser-than-equal",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-md5",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-minutes",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-month",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-multiplication",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-not",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-now",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-object",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-predicate",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-rand",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-regex",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-replace",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-round",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-seconds",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-sha1",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-sha256",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-sha384",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-sha512",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-after",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-before",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-dt",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-ends",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-lang",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-langdir",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-len",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-starts",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-str-uuid",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-sub-str",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-subject",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-subtraction",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-timezone",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-triple",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-tz",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-ucase",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-unary-minus",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-unary-plus",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-uuid",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-boolean",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-date",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-datetime",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-day-time-duration",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-decimal",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-double",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-duration",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-float",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-integer",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-string",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-time",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-xsd-to-year-month-duration",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-function-factory-term-year",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-hash-bindings-murmur",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-hash-quads-murmur",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-http-fetch",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-http-inrupt-solid-client-authn",
+      "requirement": "^4.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-http-limit-rate",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-http-proxy",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-http-retry",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-http-wayback",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-init-query",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-assign-sources-exhaustive",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-bgp-to-join",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-construct-distinct",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-describe-to-constructs-subject",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-filter-pushdown",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-group-sources",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-initialize-link-traversal-manager",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-join-bgp",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-join-connected",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-leftjoin-expression-pushdown",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-prune-empty-source-operations",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-query-source-identify",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-query-source-skolemize",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-rewrite-add",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-rewrite-copy",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-rewrite-move",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-optimize-query-operation-set-seed-sources-quadpattern-iris",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-ask",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-bgp-join",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-construct",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-distinct-identity",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-extend",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-filter",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-from-quad",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-group",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-join",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-leftjoin",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-minus",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-nop",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-orderby",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-alt",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-inv",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-link",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-nps",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-one-or-more",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-seq",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-zero-or-more",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-path-zero-or-one",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-project",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-reduced-hash",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-slice",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-source",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-union",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-update-clear",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-update-compositeupdate",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-update-create",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-update-deleteinsert",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-update-drop",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-update-load",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-operation-values",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-parse-graphql",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-parse-sparql",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-process-explain-logical",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-process-explain-parsed",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-process-explain-physical",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-process-explain-query",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-process-sequential",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-json",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-rdf",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-simple",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-sparql-csv",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-sparql-json",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-sparql-tsv",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-sparql-xml",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-stats",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-table",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-result-serialize-tree",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-serialize-sparql",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-dereference-link-force-sparql",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-dereference-link-hypermedia",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-hypermedia",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-hypermedia-none",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-hypermedia-none-lazy",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-hypermedia-qpf",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-hypermedia-sparql",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-link-traversal",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-rdfjs",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-query-source-identify-serialized",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-entries-sort-traversal-zero-knowledge",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-multi-bind",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-multi-bind-source",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-multi-smallest",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-multi-smallest-filter-bindings",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-nestedloop",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-none",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-single",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-inner-symmetrichash",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-minus-hash",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-optional-bind",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-optional-hash",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-optional-nestedloop",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-join-selectivity-variable-counting",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-accumulate-cardinality",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-accumulate-pagesize",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-accumulate-requesttime",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-all",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-allow-http-methods",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-hydra-controls",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-hydra-count",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-hydra-pagesize",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-patch-sparql-update",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-post-accepted",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-put-accepted",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-request-time",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-sparql-service",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-traverse",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-extract-void",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-metadata-primary-topic",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-html",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-html-microdata",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-html-rdfa",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-html-script",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-jsonld",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-n3",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-rdfxml",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-shaclc",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-parse-xml-rdfa",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-resolve-hypermedia-links-next",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-resolve-hypermedia-links-queue-fifo",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-resolve-hypermedia-links-traverse",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-serialize-jsonld",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-serialize-n3",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-serialize-shaclc",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-update-hypermedia-patch-sparql-update",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-update-hypermedia-put-ldp",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-update-hypermedia-sparql",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-update-quads-hypermedia",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-rdf-update-quads-rdfjs-store",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/actor-term-comparator-factory-expression-evaluator",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/bus-function-factory",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/bus-http-invalidate",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/bus-query-operation",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/config-query-sparql-link-traversal",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/context-entries",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/context-entries-link-traversal",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/core",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/logger-void",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/mediator-all",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/mediator-combine-array",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/mediator-combine-pipeline",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/mediator-combine-union",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/mediator-join-coefficients-fixed",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/mediator-number",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/mediator-race",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/query-sparql-solid",
+      "requirement": "^5.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/runner",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/runner-cli",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@comunica/types",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yargs",
+      "requirement": "^17.7.2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://registry.npmjs.org/@comunica%2Fquery-sparql-link-traversal-solid",
+      "collected_at": "2026-12-18T15:20:16.566090Z",
+      "method": "npm-full-packument"
+    }
+  ]
+}
