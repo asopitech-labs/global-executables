@@ -4,7 +4,8 @@ This page lists every external source that the Global Executables collectors,
 crawlers, workflows and tools read, what is taken from each, the license and
 terms that apply, the attribution each source asks for, and whether this
 project complies today. It was compiled from the code on `main` and from the
-primary documents linked in each section, checked on 2026-10-19. It is a
+primary documents linked in each section, checked on 2026-10-19 and with the
+npm package-universe route rechecked on 2026-12-18. It is a
 record of what we found, not legal advice. Anything we could not confirm from
 a primary document is marked **unverified**.
 
@@ -58,7 +59,7 @@ or a point could not be confirmed.
 
 | Source | Hosts | What we take | Data license | Terms and usage policy | Attribution required | Status |
 |---|---|---|---|---|---|---|
-| npm registry | registry.npmjs.org, api.npmjs.org, replicate.npmjs.com | Monthly-download-ranked high-value seed from registry search, abbreviated/full packuments, downloads API, `bin`, version publication times and current direct dependencies; change feed and package-name index | Not stated for metadata; package contents under each package's license | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
+| npm registry | registry.npmjs.org, api.npmjs.org, replicate.npmjs.com | Monthly-download-ranked high-value seed from registry search, abbreviated/full packuments, downloads API, `bin`, factual package creation/release times and selected-version direct dependency declarations; ID-only change feed and package-name index. Published package-universe records carry the exact source URL and UTC acquisition time. | Not stated for factual registry metadata; package contents remain under each package's license and are not copied into package-universe records | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
 | PyPI | pypi.org, files.pythonhosted.org; BigQuery `bigquery-public-data.pypi.distribution_metadata` evaluated but not used | Simple JSON project list, project JSON release upload times and current `requires_dist`, entry points read from wheels and sdists | HTTP metadata license not stated; files under each project's license; BigQuery table and data under CC BY 4.0 | PyPI Terms of Service and API policies | BigQuery-derived data would require attribution, license link, and change notice | OK; production uses only authentication-free PyPI HTTP APIs |
 | crates.io | static.crates.io, index.crates.io, crates.io | `bin_names`, version publication times and current direct dependencies from the daily database dump | Not stated in the dump | crates.io Data Access Policy | No | OK |
 | Go module mirror and index | proxy.golang.org, index.golang.org | Module list, versions, `.mod` files, module zips (`package main` directories) | Each module's own license | Go module services page; `/cached-only` for bulk use | No | OK |
@@ -111,6 +112,15 @@ or a point could not be confirmed.
   `tools/npm_registry_crawl.py` reads the same endpoint for a separate broad
   crawl, and `tools/npm_full_catalog.py` obtains package names from
   `https://replicate.npmjs.com/_all_docs`.
+  `tools/package_metadata_crawl.py npm-replication` first derives the npm
+  collision-bearing npm executable-provider priority queue from the published
+  dictionary, then reads
+  IDs from `https://replicate.npmjs.com/_changes` starting at the measured
+  sequence 151,964,976. It fetches one full packument per changed ID from
+  `registry.npmjs.org`, records `time.created`, the last release,
+  `dist-tags.latest`, and the selected version's direct dependency declarations,
+  and writes source URL plus UTC `collected_at` provenance. Its checkpoint keeps
+  failed IDs pending and is published only after the dictionary records.
   `internal/registryinspect/feeds.go` reads
   `https://replicate.npmjs.com/_changes`, and
   `src/global_executables/live_sources.py` reads one package for a smoke test.
@@ -126,8 +136,11 @@ or a point could not be confirmed.
   security data; we do not read it.
 - Data license: the terms leave package content to its publishers ("You
   decide whether and how to license it") and grant no separate license for
-  registry metadata. The generated package-name seed and the generated Global
-  Executables dataset are distributed under this repository's MIT License.
+  registry metadata. Package-universe output is limited to factual names,
+  timestamps and dependency declarations with acquisition provenance; it does
+  not copy package archives, source, descriptions, README text or license text.
+  The generated package-name seed and the generated Global Executables dataset
+  are distributed under this repository's MIT License.
 - Volume: the 2026-11-30 regeneration made 3,992 HTTP attempts: 403 registry
   search attempts, 3,203 abbreviated-packument attempts, and 386 downloads-API
   attempts. It used the 500,000 monthly-download expansion threshold and dependency
@@ -136,6 +149,10 @@ or a point could not be confirmed.
   requests on one runner, plus a paginated name-index read on its first run and
   every seven days thereafter. New names append to the existing crawl catalog
   so its cursor remains valid.
+  The package-universe change lane is separately bounded at 10,000 packuments
+  four times daily with eight workers, a 10,000-ID pending-state cap, a 2 GiB
+  transfer cap, and a 4 GiB npm-record cap. Together with the broad crawl's
+  configured maximum this stays below five million requests in 30 days.
 - Status: OK.
 
 ### PyPI

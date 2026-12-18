@@ -30,6 +30,10 @@ ECOSYSTEM = re.compile(r"^[a-z][a-z0-9-]*$")
 PYPI_BASE = "https://pypi.org/pypi"
 PYPI_SIMPLE = "https://pypi.org/simple/"
 NPM_BASE = "https://registry.npmjs.org"
+NPM_REPLICATION_BASE = "https://replicate.npmjs.com"
+# First observed for this rollout on 2026-12-12.  Starting from the measured
+# sequence makes retries deterministic even before the first durable checkpoint.
+NPM_INITIAL_SEQUENCE = 151_964_976
 RUBYGEMS_BASE = "https://rubygems.org/api/v1"
 CRATES_DUMP = "https://static.crates.io/db-dump.tar.gz"
 CRATES_API = "https://crates.io/api/v1/crates"
@@ -229,7 +233,11 @@ def npm_package(value: dict[str, Any], source_url: str, collected_at: str) -> di
         (timestamp, version) for version, raw in times.items()
         if version not in {"created", "modified"} and (timestamp := _timestamp(raw)) is not None
     )
-    first = _release(dated[0][1], dated[0][0], source_url) if dated else None
+    # npm's package birth fact is the registry's explicit creation timestamp.
+    # The earliest dated version supplies the schema's version identity, but its
+    # publication timestamp must not replace ``time.created`` when npm provides it.
+    created = _timestamp(times.get("created"))
+    first = _release(dated[0][1], created or dated[0][0], source_url) if dated else None
     last = _release(dated[-1][1], dated[-1][0], source_url) if dated else None
     selected_value = versions.get(selected_name) if isinstance(selected_name, str) else None
     status = "known" if isinstance(selected_value, dict) else "unavailable"
@@ -707,13 +715,10 @@ def publish_package_records(root: Path, records: Iterable[dict[str, Any]]) -> in
     return count
 
 
-def provider_package_catalog(root: Path, ecosystems: Iterable[str]) -> dict[str, list[str]]:
-    """Return provider packages in deterministic user-impact order.
-
-    Packages claiming a command that has another provider package are collected
-    first, followed by packages that cover the most commands.  This makes a
-    bounded pass improve collision answers before filling the long tail.
-    """
+def provider_package_catalog_details(
+        root: Path, ecosystems: Iterable[str],
+) -> tuple[dict[str, list[str]], dict[str, dict[str, int]]]:
+    """Return ordered provider packages and their user-impact denominators."""
     selected = set(ecosystems)
     invalid = sorted(ecosystem for ecosystem in selected if not ECOSYSTEM.fullmatch(ecosystem))
     if invalid:
@@ -737,7 +742,7 @@ def provider_package_catalog(root: Path, ecosystems: Iterable[str]) -> dict[str,
                 score = scores[ecosystem].setdefault(package, [0, 0])
                 score[0] += int(collision)
                 score[1] += 1
-    return {
+    catalog = {
         ecosystem: sorted(
             packages,
             key=lambda package: (
@@ -749,6 +754,26 @@ def provider_package_catalog(root: Path, ecosystems: Iterable[str]) -> dict[str,
         )
         for ecosystem, packages in scores.items()
     }
+    details = {
+        ecosystem: {
+            "provider_packages": len(packages),
+            "collision_packages": sum(1 for score in packages.values() if score[0] > 0),
+            "collision_claims": sum(score[0] for score in packages.values()),
+            "provided_commands": sum(score[1] for score in packages.values()),
+        }
+        for ecosystem, packages in scores.items()
+    }
+    return catalog, details
+
+
+def provider_package_catalog(root: Path, ecosystems: Iterable[str]) -> dict[str, list[str]]:
+    """Return provider packages in deterministic user-impact order.
+
+    Packages claiming a command that has another provider package are collected
+    first, followed by packages that cover the most commands.  This makes a
+    bounded pass improve collision answers before filling the long tail.
+    """
+    return provider_package_catalog_details(root, ecosystems)[0]
 
 
 def _go_semver_parts(value: str) -> tuple[tuple[int, int, int], tuple[str, ...] | None] | None:
@@ -1162,6 +1187,271 @@ def _atomic_json(path: Path, value: dict[str, Any]) -> None:
     except BaseException:
         Path(temporary).unlink(missing_ok=True)
         raise
+
+
+def _remove_package_record(root: Path, ecosystem: str, package: str) -> bool:
+    path = root / package_record_path(ecosystem, package)
+    if not path.exists():
+        return False
+    path.unlink()
+    parent = path.parent
+    if parent.is_dir() and not any(parent.iterdir()):
+        parent.rmdir()
+    return True
+
+
+def npm_change_page(value: Any) -> tuple[list[dict[str, Any]], int | str, int | None]:
+    """Validate one npm CouchDB changes page without accepting embedded docs."""
+    if not isinstance(value, dict) or not isinstance(value.get("results"), list):
+        raise ValueError("npm changes response has no results array")
+    last_sequence = value.get("last_seq")
+    if not isinstance(last_sequence, (int, str)) or isinstance(last_sequence, bool):
+        raise ValueError("npm changes response has no last_seq")
+    pending = value.get("pending")
+    if pending is not None and (not isinstance(pending, int) or isinstance(pending, bool)):
+        raise ValueError("npm changes response has an invalid pending count")
+    entries: list[dict[str, Any]] = []
+    for raw in value["results"]:
+        if not isinstance(raw, dict):
+            raise ValueError("npm changes response contains a non-object result")
+        package = raw.get("id")
+        if not isinstance(package, str) or not package:
+            raise ValueError("npm changes response contains a result without an id")
+        if package.startswith("_"):
+            continue
+        entries.append({"package": package, "deleted": raw.get("deleted") is True})
+    return entries, last_sequence, pending
+
+
+def run_npm_replication(priority_packages: Iterable[str], state_path: Path, root: Path,
+                        fetch_json: FetchJSON, collected_at: str, *,
+                        priority_budget: int, change_budget: int, workers: int = 8,
+                        initial_sequence: int | str = NPM_INITIAL_SEQUENCE,
+                        pending_limit: int = 10_000,
+                        clock: Callable[[], float] = time.monotonic) -> dict[str, Any]:
+    """Seed npm provider packages, then follow the bounded full-registry change feed.
+
+    The fixed initial sequence prevents a failed first run from choosing a newer
+    baseline and silently losing changes.  Once every priority package has one
+    verdict, change IDs are queued from ``_changes`` and their full packuments are
+    fetched separately because npm no longer supports ``include_docs=true``.
+    Failed change packages stay in the bounded durable pending list even when the
+    opaque feed cursor advances.
+    """
+    if priority_budget < 0 or change_budget < 0:
+        raise ValueError("npm replication budgets must be non-negative")
+    if pending_limit < 1 or change_budget > pending_limit:
+        raise ValueError("npm change budget must fit within the pending limit")
+    names = list(dict.fromkeys(
+        name.strip() for name in priority_packages
+        if isinstance(name, str) and name.strip()
+    ))
+    priority_digest = queue_digest("npm-priority", names)
+    started = clock()
+    if state_path.is_file():
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        if state.get("version") != 1 or state.get("source") != NPM_REPLICATION_BASE:
+            raise ValueError("npm replication state has a different format or source")
+        if state.get("priority_digest") != priority_digest:
+            current = set(names)
+            state["priority_digest"] = priority_digest
+            for field in ("priority_attempted", "priority_completed", "priority_unavailable"):
+                state[field] = sorted(current.intersection(state.get(field, [])))
+            state["priority_failures"] = {
+                package: details
+                for package, details in state.get("priority_failures", {}).items()
+                if package in current
+            }
+    else:
+        state = {
+            "version": 1,
+            "source": NPM_REPLICATION_BASE,
+            "since": initial_sequence,
+            "initial_sequence": initial_sequence,
+            "priority_digest": priority_digest,
+            "priority_attempted": [],
+            "priority_completed": [],
+            "priority_unavailable": [],
+            "priority_failures": {},
+            "pending_changes": [],
+            "updated_at": collected_at,
+        }
+    pending_values = state.get("pending_changes", [])
+    if not isinstance(pending_values, list) or len(pending_values) > pending_limit:
+        raise ValueError("npm replication pending changes exceed the configured limit")
+    pending_by_name: dict[str, bool] = {}
+    for entry in pending_values:
+        if (not isinstance(entry, dict) or not isinstance(entry.get("package"), str)
+                or not entry["package"]):
+            raise ValueError("npm replication state contains an invalid pending change")
+        pending_by_name[entry["package"]] = entry.get("deleted") is True
+
+    root_value = fetch_json(f"{NPM_REPLICATION_BASE}/")
+    if not isinstance(root_value, dict):
+        raise ValueError("npm replication root is not an object")
+    document_count = root_value.get("doc_count")
+    update_sequence = root_value.get("update_seq")
+    if not isinstance(document_count, int) or document_count < 1:
+        raise ValueError("npm replication root has no positive doc_count")
+    if not isinstance(update_sequence, (int, str)) or isinstance(update_sequence, bool):
+        raise ValueError("npm replication root has no update_seq")
+
+    requests = 1
+    succeeded = unavailable = failures = removed = dependency_edges = 0
+    priority_processed = change_processed = changes_received = ignored_changes = 0
+    attempted = set(state.get("priority_attempted", []))
+    completed = set(state.get("priority_completed", []))
+    unavailable_names = set(state.get("priority_unavailable", []))
+    priority_failures = (
+        state.get("priority_failures", {})
+        if isinstance(state.get("priority_failures"), dict) else {}
+    )
+
+    def collect(package: str) -> tuple[str, int, dict[str, Any] | None, Exception | None]:
+        url = f"{NPM_BASE}/{urllib.parse.quote(package, safe='@')}"
+        try:
+            record = npm_package(fetch_json(url), url, collected_at)
+            if record["package"] != package:
+                raise ValueError(
+                    f"npm metadata package {record['package']!r} does not match change {package!r}"
+                )
+            return package, 1, record, None
+        except Exception as error:
+            return package, 1, None, error
+
+    def permanent(error: Exception) -> bool:
+        details = _failure_details(error)
+        return details.get("status_code") in {404, 405, 410, 451}
+
+    def collect_batch(packages: list[str], *, priority: bool) -> None:
+        nonlocal requests, succeeded, unavailable, failures, removed, dependency_edges
+        nonlocal priority_processed, change_processed
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
+            futures = [executor.submit(collect, package) for package in packages]
+            for future in as_completed(futures):
+                package, package_requests, record, error = future.result()
+                requests += package_requests
+                if priority:
+                    priority_processed += 1
+                    attempted.add(package)
+                else:
+                    change_processed += 1
+                if error is None:
+                    assert record is not None
+                    publish_package_records(root, [record])
+                    succeeded += 1
+                    dependency_edges += len(record["dependencies"])
+                    if priority:
+                        completed.add(package)
+                        unavailable_names.discard(package)
+                        priority_failures.pop(package, None)
+                    else:
+                        pending_by_name.pop(package, None)
+                    continue
+                if permanent(error):
+                    removed += int(_remove_package_record(root, "npm", package))
+                    unavailable += 1
+                    if priority:
+                        unavailable_names.add(package)
+                        completed.discard(package)
+                        priority_failures.pop(package, None)
+                    else:
+                        pending_by_name.pop(package, None)
+                    continue
+                failures += 1
+                details = _failure_details(error)
+                if priority:
+                    prior = priority_failures.get(package, {})
+                    priority_failures[package] = {
+                        "attempts": int(prior.get("attempts", 0)) + 1,
+                        **details,
+                    }
+
+    # Retry old priority failures first, then give every new priority package one
+    # verdict before reading the full-registry feed.
+    priority_candidates = list(priority_failures)
+    priority_candidates.extend(package for package in names if package not in attempted)
+    collect_batch(priority_candidates[:priority_budget], priority=True)
+
+    feed_requests = 0
+    feed_pending: int | None = None
+    if attempted == set(names):
+        room = pending_limit - len(pending_by_name)
+        page_limit = min(change_budget, room)
+        if page_limit > 0:
+            query = urllib.parse.urlencode({"since": state["since"], "limit": page_limit})
+            change_value = fetch_json(f"{NPM_REPLICATION_BASE}/_changes?{query}")
+            requests += 1
+            feed_requests = 1
+            entries, last_sequence, feed_pending = npm_change_page(change_value)
+            changes_received = len(entries)
+            ignored_changes = len(change_value["results"]) - len(entries)
+            for entry in entries:
+                pending_by_name[entry["package"]] = entry["deleted"]
+            if len(pending_by_name) > pending_limit:
+                raise ValueError("npm changes page exceeded the pending limit")
+            state["since"] = last_sequence
+
+        change_candidates: list[str] = []
+        for package, deleted in list(pending_by_name.items()):
+            if len(change_candidates) >= change_budget:
+                break
+            if deleted:
+                removed += int(_remove_package_record(root, "npm", package))
+                pending_by_name.pop(package, None)
+                unavailable += 1
+                change_processed += 1
+            else:
+                change_candidates.append(package)
+        collect_batch(change_candidates, priority=False)
+
+    state.update({
+        "priority_attempted": sorted(attempted),
+        "priority_completed": sorted(completed),
+        "priority_unavailable": sorted(unavailable_names),
+        "priority_failures": dict(sorted(priority_failures.items())),
+        "pending_changes": [
+            {"package": package, "deleted": deleted}
+            for package, deleted in pending_by_name.items()
+        ],
+        "updated_at": collected_at,
+    })
+    _atomic_json(state_path, state)
+    elapsed = round(clock() - started, 3)
+    processed = priority_processed + change_processed
+    return {
+        "ecosystem": "npm",
+        "replication_source": NPM_REPLICATION_BASE,
+        "registry_documents": document_count,
+        "registry_update_sequence": update_sequence,
+        "initial_sequence": state["initial_sequence"],
+        "since": state["since"],
+        "priority_packages": len(names),
+        "priority_processed": priority_processed,
+        "priority_attempted": len(attempted),
+        "priority_completed": len(completed),
+        "priority_unavailable": len(unavailable_names),
+        "priority_failures": len(priority_failures),
+        "feed_requests": feed_requests,
+        "feed_pending": feed_pending,
+        "changes_received": changes_received,
+        "ignored_changes": ignored_changes,
+        "pending_changes": len(pending_by_name),
+        "change_processed": change_processed,
+        "succeeded": succeeded,
+        "unavailable": unavailable,
+        "failures": failures,
+        "removed_records": removed,
+        "requests": requests,
+        "dependency_edges": dependency_edges,
+        "processed": processed,
+        "elapsed_seconds": elapsed,
+        "throughput_packages_per_second": (
+            round(processed / elapsed, 3) if elapsed > 0 else None
+        ),
+        "workers": max(1, workers),
+        "pending_limit": pending_limit,
+    }
 
 
 def _failure_details(error: Exception) -> dict[str, Any]:

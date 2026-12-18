@@ -77,6 +77,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert 'cron: "23 5 * * *"' in triggers
     assert 'cron: "53 5 * * 1"' in triggers
     assert 'cron: "17 1,7,13,19 * * *"' in triggers
+    assert 'cron: "29 2,8,14,20 * * *"' in triggers
     assert 'cron: "43 0,6,12,18 * * *"' in triggers
     assert 'cron: "47 2 * * *"' in triggers
     assert 'cron: "37 3 * * *"' in triggers
@@ -87,6 +88,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "rubygems-full" in triggers
     assert "rubygems-delta" in triggers
     assert "go-refresh" in triggers
+    assert "npm-refresh" in triggers
     assert "pypi-refresh" in triggers
     assert "packagist-refresh" in triggers
     assert "nuget-refresh" in triggers
@@ -100,6 +102,8 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "package_metadata_bulk.py download rubygems" in universe
     assert "package_metadata_bulk.py download rubygems-compact" in universe
     assert "package_metadata_crawl.py run go" in universe
+    assert "package_metadata_crawl.py npm-replication" in universe
+    assert "/tmp/package-universe-catalogs/npm-collisions.txt" in universe
     assert "package_metadata_crawl.py registry-catalog pypi" in universe
     assert "package_metadata_crawl.py run pypi" in universe
     assert "package_metadata_crawl.py run packagist" in universe
@@ -126,6 +130,13 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "--max-pages 500 --allow-incomplete" in universe
     assert "--workers 32" in universe
     assert "inputs.go_budget || '25000'" in universe
+    assert "inputs.npm_priority_budget || '2500'" in universe
+    assert "inputs.npm_change_budget || '10000'" in universe
+    assert "--workers 8" in universe
+    assert 'NPM_MAX_DOWNLOADED_BYTES: "2147483648"' in universe
+    assert 'NPM_MAX_RECORD_BYTES: "4294967296"' in universe
+    assert 'NPM_PENDING_LIMIT: "10000"' in universe
+    assert 'NPM_MIN_FREE_BYTES: "5368709120"' in universe
     assert "inputs.pypi_budget || '50000'" in universe
     assert "--workers 4" in universe
     assert "inputs.packagist_budget || '20000'" in universe
@@ -134,7 +145,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     assert "inputs.hex_budget || '50000'" in universe
     assert "--workers 20" in universe
     assert "REGISTRY_CONTACT: ${{ vars.REGISTRY_CONTACT }}" in universe
-    assert " npm" not in universe.lower()
+    assert "npm-storage.json" in universe
     assert "tools/validate_dictionary.py" in universe
     assert "Refusing unexplained crates package shrink" in universe
     assert "Refusing unexplained RubyGems package shrink" in universe
@@ -154,6 +165,7 @@ def test_package_universe_runs_bulk_and_bounded_provider_lanes_as_a_single_write
     )
     assert "rubygems-compact-full-baseline.json" in universe
     assert "data/production/package-universe-state/go.json" in universe
+    assert "data/production/package-universe-state/npm-replication.json" in universe
     assert "data/production/package-universe-state/pypi.json" in universe
     assert "data/production/package-universe-state/packagist.json" in universe
     assert "data/production/package-universe-state/nuget.json" in universe

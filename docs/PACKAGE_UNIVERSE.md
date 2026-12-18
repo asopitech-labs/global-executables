@@ -22,7 +22,9 @@ claims by different provider packages to the same command name; this phase does
 not change that policy.
 
 Birth is the earliest known first-version publication/registration timestamp in
-the registry's release history. The last-version timestamp is the most recent
+the registry's release history. npm is more explicit: its birth is the full
+packument's `time.created`, paired with the earliest dated version identity.
+The last-version timestamp is the most recent
 publication time in that history, not the crawl time and not the project-page
 modification time. A later visualization may decay brightness from that
 last-version timestamp, but canonical data stores facts rather than a
@@ -57,7 +59,7 @@ optional flag, and target expression where the registry supplies them.
 | Ecosystem | Version dates | Dependencies | Acquisition |
 | --- | --- | --- | --- |
 | PyPI | Earliest and most recent file upload across releases | `info.requires_dist` for `info.version` | One project-level JSON response |
-| npm | Earliest and most recent version entries in full packument `time` | Runtime, development, peer, optional, and accepted maps for `dist-tags.latest` | One full packument |
+| npm | `time.created` and the most recent version entry in full packument `time` | Runtime, development, peer, optional, and accepted maps for `dist-tags.latest` | One full packument |
 | crates.io | Earliest and most recent `versions.csv.created_at`, including a later yanked publication as history | `dependencies.csv` joined to the latest non-yanked selected version and target crate | One official daily database dump, no per-crate API sweep |
 | RubyGems | Earliest and most recent `created_at` in the versions API | Runtime and development dependencies for current gem `version` | Two API reads per gem, paced below the published 10 requests/second limit |
 
@@ -167,9 +169,11 @@ RubyGems, and crates.io `T2` coverage a one-day ingestion problem, while PyPI ne
 a paced multi-day lane. A falsifying result would be an official source without the
 dates or dependency declarations required by the canonical record, or a measured
 transfer/parse/publication time longer than the proposed window. One counterexample
-was already observed: the npm custom replication endpoint returned HTTP 400 for
-`_changes?...&include_docs=true`, so a CouchDB replication proof of concept remains
-a rollout gate even though npm documents replication as the bulk path.
+was observed: the npm custom replication endpoint returned HTTP 400 for
+`_changes?...&include_docs=true`. Production therefore consumes only IDs from
+`_changes` and reads each changed package's full packument from
+`registry.npmjs.org`; it does not claim that the current replication host serves
+embedded documents.
 
 ### Measured denominators and current production rate
 
@@ -202,7 +206,7 @@ to amortize the single-writer publication cost.
 | Source | Preferred acquisition path | Published policy / observed constraint | Decision and gate |
 | --- | --- | --- | --- |
 | PyPI | Use `/simple/` to enumerate names and the existing per-project JSON API for release times and current dependency metadata. Evaluate the public BigQuery `distribution_metadata` table as the only documented bulk metadata source. | PyPI asks clients to cache, identify themselves, avoid thousands of requests in minutes, and prefer serial access over a longer period; it publishes no fixed edge rate limit. The [BigQuery dataset](https://docs.pypi.org/api/bigquery/) contains metadata from every release, including deleted releases. | Keep paced HTTP for `T0/T1`. Do not adopt BigQuery until a proof validates its schema against the canonical dependency/date fields, live-name denominator, query bytes, billing, and deleted-release handling. |
-| npm | CouchDB replication for an initial full copy and its changes feed thereafter. | npm's [crawler policy](https://docs.npmjs.com/policies/crawlers/) says a full replication normally takes 1–2 hours and then remains in sync. Direct website crawling is limited to one request/second. The tested custom mirror rejected `include_docs=true`. | Prototype a real replication client and compare a sample with packuments before rollout. Keep the existing packument collector as the bounded fallback; do not infer full-document support from the ID-only changes response. |
+| npm | Priority packuments followed by the CouchDB ID-only changes feed. | npm's current custom replication host rejects `include_docs=true`; full packuments remain available through the Public Registry API. | Start at the measured sequence 151,964,976, retain failed IDs in a bounded pending checkpoint, and never advance the durable checkpoint before dictionary publication. |
 | RubyGems | Weekly sanitized PostgreSQL dump for `T2`; compact index `/versions` plus `/info/{gem}` for fresher `T0/T1` deltas. | RubyGems explicitly recommends [public data dumps](https://rubygems.org/pages/data) for collecting all gem information. The [compact index](https://guides.rubygems.org/rubygems-org-compact-index-api/) supports Range/ETag and dependencies; v2 entries add `created_at`, while older historical entries can lack timestamps. The [API limit](https://guides.rubygems.org/rubygems-org-rate-limits/) is 10 requests/second. | Validate dump columns against the record schema and retain the compact index/API lane for changes newer than the weekly dump. Never exceed a shared 10-request/second token bucket. |
 | crates.io | Official daily database dump, which the existing normalizer already understands. | crates.io directs bulk users to its [database dumps](https://crates.io/data-access); the named-crate API fallback remains one request/second with an identifying User-Agent. | Wire a download/parse benchmark before changing production. Use API calls only for the bounded priority queue until CI transfer, parse, output, and publication costs are measured. |
 
@@ -238,7 +242,7 @@ passes its gate; the fallback ETAs remain visible in the table.
 | Source | Proposed bounded lane | `T1` ETA | `T2` ETA | Required evidence before raising the bound |
 | --- | --- | ---: | ---: | --- |
 | PyPI | 50,000 projects/run, four runs/day, four workers behind one shared 10-request/second gate | about 1.5 days for the earlier 287,401-name T1 snapshot | 4.837 days for the 2026-12-15 live T2 population | The authentication-free probe below supersedes the earlier one-request/second planning assumption. |
-| npm | Replication; fallback 10,000 packuments/day | <1 day after a valid 1–2 hour initial sync; fallback 8 days | <1 day after sync; fallback 472 days | Replication must return full documents, resume from a sequence, and match sampled packuments. |
+| npm | 10,000 changed packuments/run, four runs/day, eight workers; 2,500 collision providers/run | `ceil(32,201 / 2,500) = 13` runs, or 3.25 scheduled days | sequence backlog divided by 40,000 attempted changes/day after priority seeding | The durable pending set is capped at 10,000; each run reports failures, current sequence, pending changes, bytes and disk headroom. |
 | RubyGems | Weekly dump plus compact-index delta; fallback 10,000 gems/day | estimated 1 processing day; fallback 4 days | estimated 1 processing day with up to 7 days snapshot lag; fallback 20 days | Benchmark dump parse/publication and verify dates/dependencies; the fallback uses at most 20,000 requests/day. |
 | crates.io | Daily database dump; fallback 2,000 crates/day at one request/second | estimated 1 processing day; fallback 46 days | estimated 1 processing day; fallback 204 days | Measure the 2.48 GB transfer, parse, generated record volume, validation, and publication in a non-publishing run. |
 
@@ -335,6 +339,57 @@ These are estimates from an update-biased sample, not a placement decision or a
 promise of full-population throughput. The removed full-document replication
 surface means npm's older 1--2 hour replication statement is not an observed
 current-host result.
+
+The production rollout on 2026-12-18 uses the GitHub-hosted package-universe
+single writer rather than a persistent replica on alice-smile. The writer already
+has the authenticated dictionary/checkpoint publication path; the npm lane adds
+no unbounded cache or full registry snapshot. The dictionary snapshot used for
+the rollout contains 75,308 distinct npm provider packages and 89,553 npm command
+claims, while only 100 npm package-universe records existed before rollout. The
+priority scope is the 32,201 distinct npm packages involved in 36,259 claims on
+commands that also have another provider identity. The lane attempts that entire
+collision population before it reads `_changes`, then processes at most
+10,000 changed IDs with eight workers per run. It runs four times daily, so the
+configured ceiling is 40,000 attempted changed packages/day. The durable pending
+list is capped at 10,000 IDs, downloaded response bodies at 2 GiB/run, and
+published npm package records at 4 GiB. Each run records `/tmp` free bytes before
+and after the npm stage and removes its generated npm priority catalog before the
+post-stage measurement.
+
+A live pre-production pilot took the first 50 packages in that exact priority
+order and used the production concurrency of eight. It completed 50/50 full
+packuments with zero final failures, HTTP 429 responses, or timeouts in 7.123
+seconds (7.020 packages/second), transferred 33,612,830 bytes, wrote 436,660
+bytes of normalized records, and retained 1,595 direct dependency edges. The
+priority-biased transfer mean was 672,257 bytes/package, much larger than the
+earlier update-biased sample. The 2,500/run priority bound projects 1.68 GB/run
+at that observed mean, leaving margin below the 2 GiB hard transfer cap. Pure
+request time for 32,201 packages is `32,201 / 7.020 = 4,586 seconds` (1.27
+hours), while the four-times-daily bound controls calendar arrival at 13 runs,
+or 3.25 days. These calculations use one 50-package observation and are not a
+throughput guarantee.
+
+At the same observation, the replication root reported 4,743,754 documents and
+update sequence 153,653,439. The rollout baseline is 151,964,976, a sequence
+distance of 1,688,463. At 40,000 changed packages/day the arithmetic catch-up
+projection is 42.21 days after priority seeding, or roughly 45.5 days total
+(2027-02-02 if the head stopped moving). A CouchDB sequence distance is not an
+exact count of distinct live packages, and the head continues to move, so the
+workflow reports the actual cursor each run rather than presenting that date as
+a commitment. The full live document denominator is 4,743,754 packages; the
+rollout does not perform a 4.7-million-packument historical sweep. Provider
+packages outside the collision seed enter through changes after the fixed
+baseline; this lane does not claim historical coverage for an unchanged package
+outside that seed.
+
+The first durable cursor starts at the measured update sequence 151,964,976,
+even if an initial run fails before publishing state. This fixed baseline avoids
+choosing a newer sequence on retry and losing intervening changes. Each changes
+page advances only the local candidate state; non-terminal packument failures stay
+in the pending list. The workflow validates and publishes dictionary records
+before it publishes that candidate state to `artifact-data`, so a durable cursor
+cannot move past an unpublished successful record. A deletion removes an existing
+npm package record, while transient failures remain retryable.
 
 PyPI remains dry-run-only. `tools/pypi_distribution_metadata.sql` projects only
 `name`, `version`, `upload_time`, and `requires_dist`; the importer must apply PEP
