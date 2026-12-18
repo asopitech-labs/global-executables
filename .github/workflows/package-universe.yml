@@ -4,6 +4,8 @@ name: Publish package universe metadata
 # The daily lane follows the crates.io dump cadence and applies RubyGems compact
 # deltas. The weekly lane follows the sanitized RubyGems PostgreSQL dump cadence.
 # A separate four-times-daily Go lane advances the priority-ordered provider queue.
+# A four-times-daily npm lane seeds executable-provider packages, then follows
+# the registry-wide CouchDB change feed without caching full replication data.
 # A paced four-times-daily PyPI lane walks the live Simple API population.
 # Packagist and NuGet refresh their complete provider queues at bulk pace each day.
 # Scoop and winget refresh from their official manifest repositories each day.
@@ -14,6 +16,7 @@ on:
     - cron: "23 5 * * *"
     - cron: "53 5 * * 1"
     - cron: "17 1,7,13,19 * * *"
+    - cron: "29 2,8,14,20 * * *"
     - cron: "43 0,6,12,18 * * *"
     - cron: "47 2 * * *"
     - cron: "37 3 * * *"
@@ -32,6 +35,7 @@ on:
           - rubygems-full
           - rubygems-delta
           - go-refresh
+          - npm-refresh
           - pypi-refresh
           - packagist-refresh
           - nuget-refresh
@@ -42,6 +46,16 @@ on:
         description: "Maximum priority-ordered Go modules collected in this run"
         required: false
         default: "25000"
+        type: string
+      npm_priority_budget:
+        description: "Maximum priority npm provider packuments collected in this run"
+        required: false
+        default: "2500"
+        type: string
+      npm_change_budget:
+        description: "Maximum npm change-feed packuments collected in this run"
+        required: false
+        default: "10000"
         type: string
       pypi_budget:
         description: "Maximum PyPI projects collected in this run"
@@ -83,7 +97,9 @@ concurrency:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' ||
+      (github.event_name == 'workflow_dispatch' && inputs.lane == 'npm-refresh')
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -105,6 +121,7 @@ jobs:
           run_rubygems_full=false
           run_rubygems_delta=false
           run_go=false
+          run_npm=false
           run_pypi=false
           run_packagist=false
           run_nuget=false
@@ -123,6 +140,7 @@ jobs:
                 run_rubygems_delta=true
                 ;;
               "17 1,7,13,19 * * *") run_go=true ;;
+              "29 2,8,14,20 * * *") run_npm=true ;;
               "43 0,6,12,18 * * *") run_pypi=true ;;
               "47 2 * * *")
                 run_packagist=true
@@ -146,6 +164,7 @@ jobs:
                 run_rubygems_full=true
                 run_rubygems_delta=true
                 run_go=true
+                run_npm=true
                 run_pypi=true
                 run_packagist=true
                 run_nuget=true
@@ -161,6 +180,7 @@ jobs:
                 ;;
               rubygems-delta) run_rubygems_delta=true ;;
               go-refresh) run_go=true ;;
+              npm-refresh) run_npm=true ;;
               pypi-refresh) run_pypi=true ;;
               packagist-refresh) run_packagist=true ;;
               nuget-refresh) run_nuget=true ;;
@@ -180,6 +200,7 @@ jobs:
           echo "RUN_RUBYGEMS_FULL=$run_rubygems_full" >> "$GITHUB_ENV"
           echo "RUN_RUBYGEMS_DELTA=$run_rubygems_delta" >> "$GITHUB_ENV"
           echo "RUN_GO=$run_go" >> "$GITHUB_ENV"
+          echo "RUN_NPM=$run_npm" >> "$GITHUB_ENV"
           echo "RUN_PYPI=$run_pypi" >> "$GITHUB_ENV"
           echo "RUN_PACKAGIST=$run_packagist" >> "$GITHUB_ENV"
           echo "RUN_NUGET=$run_nuget" >> "$GITHUB_ENV"
@@ -196,7 +217,7 @@ jobs:
             data/production/package-universe-state reports/package-universe
           git -C /tmp/package-universe-state reset --hard HEAD
           mkdir -p data/production/package-universe-state reports/package-universe
-          for checkpoint in go.json go-index.json.gz pypi.json packagist.json nuget.json pub.json hex.json hackage.json julia.json cpan.json scoop.json winget.json vcpkg.json rubygems-compact.json rubygems-compact-full-baseline.json; do
+          for checkpoint in go.json go-index.json.gz npm-replication.json pypi.json packagist.json nuget.json pub.json hex.json hackage.json julia.json cpan.json scoop.json winget.json vcpkg.json rubygems-compact.json rubygems-compact-full-baseline.json; do
             source="/tmp/package-universe-state/data/production/package-universe-state/$checkpoint"
             if test -f "$source"; then
               cp "$source" "data/production/package-universe-state/$checkpoint"
@@ -340,6 +361,54 @@ jobs:
           else
             echo "::notice::Go module index backfill is incomplete; checkpointing without module requests"
           fi
+      - name: Seed npm providers and follow the registry change feed
+        if: env.RUN_NPM == 'true'
+        env:
+          NPM_PRIORITY_BUDGET: ${{ inputs.npm_priority_budget || '2500' }}
+          NPM_CHANGE_BUDGET: ${{ inputs.npm_change_budget || '10000' }}
+          NPM_MAX_DOWNLOADED_BYTES: "2147483648"
+          NPM_MAX_RECORD_BYTES: "4294967296"
+          NPM_PENDING_LIMIT: "10000"
+          NPM_MIN_FREE_BYTES: "5368709120"
+        run: |
+          storage_before=$(df --output=avail -B1 /tmp | tail -1 | tr -d ' ')
+          df -h / /tmp
+          if test "$storage_before" -lt "$NPM_MIN_FREE_BYTES"; then
+            echo "::error::npm lane requires at least $NPM_MIN_FREE_BYTES free bytes; found $storage_before"
+            exit 1
+          fi
+          old_count=$(find /tmp/package-universe-dictionary/data/packages/npm \
+            -type f -name '*.json' 2>/dev/null | wc -l)
+          python tools/package_metadata_crawl.py catalog \
+            --root /tmp/package-universe-dictionary \
+            --output-dir /tmp/package-universe-catalogs \
+            --report reports/package-universe/npm-provider-catalog.json
+          test -s /tmp/package-universe-catalogs/npm-collisions.txt
+          python tools/package_metadata_crawl.py npm-replication \
+            --packages /tmp/package-universe-catalogs/npm-collisions.txt \
+            --state data/production/package-universe-state/npm-replication.json \
+            --root /tmp/package-universe-dictionary \
+            --report reports/package-universe/npm-replication.json \
+            --priority-budget "$NPM_PRIORITY_BUDGET" \
+            --change-budget "$NPM_CHANGE_BUDGET" \
+            --pending-limit "$NPM_PENDING_LIMIT" \
+            --workers 8
+          new_count=$(find /tmp/package-universe-dictionary/data/packages/npm \
+            -type f -name '*.json' 2>/dev/null | wc -l)
+          record_bytes=$(du -sb /tmp/package-universe-dictionary/data/packages/npm | cut -f1)
+          test "$new_count" -gt 0
+          if test "$record_bytes" -gt "$NPM_MAX_RECORD_BYTES"; then
+            echo "::error::npm package records exceed bounded output: $record_bytes bytes"
+            exit 1
+          fi
+          rm -f \
+            /tmp/package-universe-catalogs/npm.txt \
+            /tmp/package-universe-catalogs/npm-collisions.txt
+          storage_after=$(df --output=avail -B1 /tmp | tail -1 | tr -d ' ')
+          df -h / /tmp
+          STORAGE_BEFORE="$storage_before" STORAGE_AFTER="$storage_after" \
+          OLD_COUNT="$old_count" NEW_COUNT="$new_count" RECORD_BYTES="$record_bytes" \
+            python -c 'import json,os,pathlib; p=pathlib.Path("reports/package-universe/npm-storage.json"); p.parent.mkdir(parents=True,exist_ok=True); p.write_text(json.dumps({"filesystem":"/tmp","available_bytes_before":int(os.environ["STORAGE_BEFORE"]),"available_bytes_after":int(os.environ["STORAGE_AFTER"]),"minimum_free_bytes":int(os.environ["NPM_MIN_FREE_BYTES"]),"old_records":int(os.environ["OLD_COUNT"]),"new_records":int(os.environ["NEW_COUNT"]),"record_bytes":int(os.environ["RECORD_BYTES"]),"record_byte_limit":int(os.environ["NPM_MAX_RECORD_BYTES"]),"download_byte_limit":int(os.environ["NPM_MAX_DOWNLOADED_BYTES"]),"pending_limit":int(os.environ["NPM_PENDING_LIMIT"])},indent=2,sort_keys=True)+"\n")'
       - name: Refresh the live PyPI package population
         if: env.RUN_PYPI == 'true'
         env:
@@ -726,6 +795,10 @@ jobs:
                 /tmp/package-universe-state/data/production/package-universe-state/
             fi
           done
+          if test -f data/production/package-universe-state/npm-replication.json; then
+            cp data/production/package-universe-state/npm-replication.json \
+              /tmp/package-universe-state/data/production/package-universe-state/
+          fi
           if test -f data/production/package-universe-state/pub.json; then
             cp data/production/package-universe-state/pub.json \
               /tmp/package-universe-state/data/production/package-universe-state/

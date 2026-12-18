@@ -17,11 +17,13 @@ from global_executables.package_metadata import (
     go_mod_dependencies,
     go_module_package,
     load_go_index_history,
+    npm_change_page,
     npm_package,
     nuget_registration_package,
     package_record_path,
     packagist_package,
     provider_package_catalog,
+    provider_package_catalog_details,
     provider_package_versions,
     prune_package_records,
     publish_package_records,
@@ -32,6 +34,7 @@ from global_executables.package_metadata import (
     rubygems_package,
     run_go_mod_pilot,
     run_http_queue,
+    run_npm_replication,
 )
 from global_executables.search import Dataset
 
@@ -103,12 +106,135 @@ def test_npm_uses_latest_tag_and_keeps_dependency_kinds():
         }},
     }, url, OBSERVED)
     validate(record)
-    assert record["first_version"]["version"] == "1.0.0"
+    assert record["first_version"] == {
+        "version": "1.0.0", "published_at": "2019-01-01T00:00:00Z",
+        "source_url": url,
+    }
     assert record["last_version"]["version"] == record["dependency_version"] == "2.0.0"
     assert {(item["name"], item["kind"], item["optional"]) for item in record["dependencies"]} == {
         ("alpha", "optional", True), ("native", "optional", True),
         ("host", "peer", True), ("test-only", "development", False),
     }
+
+
+def test_npm_change_page_keeps_ids_and_opaque_sequence_without_embedded_docs():
+    entries, sequence, pending = npm_change_page({
+        "results": [
+            {"seq": 11, "id": "alpha", "changes": [{"rev": "1-a"}]},
+            {"seq": 12, "id": "gone", "deleted": True},
+            {"seq": 13, "id": "_design/app"},
+        ],
+        "last_seq": "13-g1AAAA",
+        "pending": 7,
+    })
+
+    assert entries == [
+        {"package": "alpha", "deleted": False},
+        {"package": "gone", "deleted": True},
+    ]
+    assert sequence == "13-g1AAAA" and pending == 7
+
+
+def test_npm_replication_seeds_priority_before_following_changes(tmp_path):
+    calls = []
+
+    def packument(name):
+        return {
+            "name": name,
+            "time": {
+                "created": "2019-01-01T00:00:00Z",
+                "1.0.0": "2020-01-01T00:00:00Z",
+            },
+            "dist-tags": {"latest": "1.0.0"},
+            "versions": {"1.0.0": {"dependencies": {"dep": "^1"}}},
+        }
+
+    def fetch(url):
+        calls.append(url)
+        if url == "https://replicate.npmjs.com/":
+            return {"doc_count": 4_700_000, "update_seq": 120}
+        if "/_changes?" in url:
+            return {
+                "results": [
+                    {"seq": 101, "id": "changed"},
+                    {"seq": 102, "id": "gone", "deleted": True},
+                ],
+                "last_seq": 102,
+                "pending": 18,
+            }
+        return packument(url.rsplit("/", 1)[-1])
+
+    stale = npm_package(
+        packument("gone"), "https://registry.npmjs.org/gone", OBSERVED
+    )
+    publish_package_records(tmp_path, [stale])
+    state = tmp_path / "state.json"
+    first = run_npm_replication(
+        ["priority-a", "priority-b"], state, tmp_path, fetch, OBSERVED,
+        priority_budget=1, change_budget=10, workers=2, initial_sequence=100,
+        clock=iter([10.0, 11.0]).__next__,
+    )
+    assert first["priority_attempted"] == 1
+    assert first["feed_requests"] == 0
+    assert not any("_changes" in url for url in calls)
+
+    calls.clear()
+    second = run_npm_replication(
+        ["priority-a", "priority-b"], state, tmp_path, fetch, OBSERVED,
+        priority_budget=1, change_budget=10, workers=2, initial_sequence=100,
+        clock=iter([20.0, 21.0]).__next__,
+    )
+    assert second["priority_attempted"] == second["priority_packages"] == 2
+    assert second["feed_requests"] == 1 and second["since"] == 102
+    assert second["changes_received"] == 2 and second["change_processed"] == 2
+    assert second["removed_records"] == 1
+    assert Dataset(tmp_path).get_package("npm", "changed")["dependency_version"] == "1.0.0"
+    assert Dataset(tmp_path).get_package("npm", "gone") is None
+    assert json.loads(state.read_text())["pending_changes"] == []
+
+
+def test_npm_replication_retains_failed_change_after_advancing_feed(tmp_path):
+    failed = True
+
+    def fetch(url):
+        nonlocal failed
+        if url == "https://replicate.npmjs.com/":
+            return {"doc_count": 4_700_000, "update_seq": 201}
+        if "/_changes?" in url:
+            return {
+                "results": [{"seq": 201, "id": "flaky"}],
+                "last_seq": 201,
+                "pending": 0,
+            }
+        if failed:
+            failed = False
+            raise TimeoutError("fixture timeout")
+        return {
+            "name": "flaky",
+            "time": {"created": "2020-01-01T00:00:00Z",
+                     "1.0.0": "2020-01-01T00:00:01Z"},
+            "dist-tags": {"latest": "1.0.0"},
+            "versions": {"1.0.0": {}},
+        }
+
+    state = tmp_path / "state.json"
+    report = run_npm_replication(
+        [], state, tmp_path, fetch, OBSERVED,
+        priority_budget=0, change_budget=1, initial_sequence=200,
+        clock=iter([1.0, 2.0]).__next__,
+    )
+    assert report["since"] == 201 and report["pending_changes"] == 1
+    assert json.loads(state.read_text())["pending_changes"] == [
+        {"package": "flaky", "deleted": False}
+    ]
+
+    report = run_npm_replication(
+        [], state, tmp_path, fetch, OBSERVED,
+        priority_budget=0, change_budget=1, initial_sequence=200,
+        clock=iter([3.0, 4.0]).__next__,
+    )
+    assert report["pending_changes"] == 0
+    assert Dataset(tmp_path).get_package("npm", "flaky") is not None
 
 
 def test_go_module_uses_proxy_times_and_selected_mod_requirements():
@@ -293,6 +419,23 @@ def test_pypi_fetcher_requests_the_simple_json_media_type(monkeypatch):
     crawl_cli.MeasuredFetcher("pypi").json("https://pypi.org/pypi/demo/json")
     assert "Accept" not in seen
     assert seen["Accept-Encoding"] == "gzip"
+
+
+def test_npm_fetcher_stops_before_another_request_after_download_cap(monkeypatch):
+    calls = 0
+    monkeypatch.setenv("NPM_MAX_DOWNLOADED_BYTES", "2")
+
+    def fake_fetch(_url, headers=None):
+        nonlocal calls
+        calls += 1
+        return b"{}", {"attempts": 1, "response_statuses": [200], "downloaded_bytes": 2}
+
+    monkeypatch.setattr(crawl_cli, "fetch", fake_fetch)
+    measured = crawl_cli.MeasuredFetcher("npm")
+    assert measured.json("https://registry.npmjs.org/one") == {}
+    with pytest.raises(ValueError, match="download budget reached"):
+        measured.json("https://registry.npmjs.org/two")
+    assert calls == 1
 
 
 def test_go_mod_parser_rejects_incomplete_require_blocks():
@@ -716,6 +859,26 @@ def test_provider_catalog_prioritizes_collisions_then_command_coverage(tmp_path)
         "npm": ["collision-npm", "wide", "aaa-solo"],
         "pypi": ["collision-py"],
     }
+    _, details = provider_package_catalog_details(tmp_path, ["npm", "pypi"])
+    assert details == {
+        "npm": {
+            "provider_packages": 3, "collision_packages": 1,
+            "collision_claims": 1, "provided_commands": 4,
+        },
+        "pypi": {
+            "provider_packages": 1, "collision_packages": 1,
+            "collision_claims": 1, "provided_commands": 1,
+        },
+    }
+
+    output = tmp_path / "catalogs"
+    report = tmp_path / "catalog-report.json"
+    crawl_cli.main([
+        "catalog", "--root", str(tmp_path), "--output-dir", str(output),
+        "--report", str(report),
+    ])
+    assert (output / "npm-collisions.txt").read_text() == "collision-npm\n"
+    assert json.loads(report.read_text())["ecosystems"]["npm"] == details["npm"]
 
 
 def test_provider_catalog_does_not_treat_duplicate_routes_as_collisions(tmp_path):

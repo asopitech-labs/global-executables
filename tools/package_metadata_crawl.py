@@ -15,15 +15,17 @@ sys.path.insert(0, str(Path(__file__).parents[1] / "src"))
 
 from global_executables.package_metadata import (  # noqa: E402
     GO_INDEX_PAGE_SIZE,
+    NPM_INITIAL_SEQUENCE,
     PYPI_SIMPLE,
     load_go_index_history,
     pypi_project_names,
-    provider_package_catalog,
+    provider_package_catalog_details,
     provider_package_versions,
     prune_package_records,
     refresh_go_index,
     run_go_mod_pilot,
     run_http_queue,
+    run_npm_replication,
 )
 from global_executables.registry_artifact import RegistryRequestError, fetch  # noqa: E402
 from global_executables.remaining_package_metadata import (  # noqa: E402
@@ -41,6 +43,7 @@ class MeasuredFetcher:
         self.network_attempts = 0
         self.http_429_responses = 0
         self.downloaded_bytes = 0
+        self.max_downloaded_bytes: int | None = None
         self.headers: dict[str, str] | None = None
         if ecosystem == "pub":
             # The Hosted Pub Repository API rejects clients that do not accept
@@ -56,8 +59,18 @@ class MeasuredFetcher:
             )}
         elif ecosystem == "pypi":
             self.headers = {"Accept-Encoding": "gzip"}
+        elif ecosystem == "npm":
+            configured_limit = os.environ.get("NPM_MAX_DOWNLOADED_BYTES", "").strip()
+            if configured_limit:
+                self.max_downloaded_bytes = int(configured_limit)
+                if self.max_downloaded_bytes < 1:
+                    raise ValueError("NPM_MAX_DOWNLOADED_BYTES must be positive")
 
     def bytes(self, url: str):
+        with self._lock:
+            if (self.max_downloaded_bytes is not None
+                    and self.downloaded_bytes >= self.max_downloaded_bytes):
+                raise ValueError("npm download budget reached NPM_MAX_DOWNLOADED_BYTES")
         headers = dict(self.headers or {})
         if self.ecosystem == "pypi" and url == PYPI_SIMPLE:
             headers["Accept"] = "application/vnd.pypi.simple.v1+json"
@@ -76,6 +89,9 @@ class MeasuredFetcher:
             self.network_attempts += int(transfer.get("attempts", 1))
             self.http_429_responses += statuses.count(429)
             self.downloaded_bytes += int(transfer.get("downloaded_bytes", len(body)))
+            if (self.max_downloaded_bytes is not None
+                    and self.downloaded_bytes > self.max_downloaded_bytes):
+                raise ValueError("npm download budget exceeded NPM_MAX_DOWNLOADED_BYTES")
         return body
 
     def json(self, url: str):
@@ -112,6 +128,7 @@ def main(argv: list[str] | None = None) -> None:
     catalog_parser = commands.add_parser("catalog", help="derive package queues from providers")
     catalog_parser.add_argument("--root", type=Path, required=True)
     catalog_parser.add_argument("--output-dir", type=Path, required=True)
+    catalog_parser.add_argument("--report", type=Path)
 
     registry_catalog_parser = commands.add_parser(
         "registry-catalog", help="stream a complete official registry package population"
@@ -142,6 +159,24 @@ def main(argv: list[str] | None = None) -> None:
     pilot_parser.add_argument("--workers", type=int, default=32)
     pilot_parser.add_argument("--report", type=Path)
 
+    npm_parser = commands.add_parser(
+        "npm-replication",
+        help="seed priority npm providers and follow the bounded registry change feed",
+    )
+    npm_parser.add_argument("--packages", type=Path, required=True)
+    npm_parser.add_argument("--state", type=Path, required=True)
+    npm_parser.add_argument("--root", type=Path, required=True)
+    npm_parser.add_argument("--report", type=Path)
+    npm_parser.add_argument("--priority-budget", type=int, default=2_500)
+    npm_parser.add_argument("--change-budget", type=int, default=10_000)
+    npm_parser.add_argument("--workers", type=int, default=8)
+    npm_parser.add_argument("--initial-sequence", default=str(NPM_INITIAL_SEQUENCE))
+    npm_parser.add_argument("--pending-limit", type=int, default=10_000)
+    npm_parser.add_argument(
+        "--collected-at",
+        default=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+    )
+
     run_parser = commands.add_parser("run", help="run one bounded resumable queue")
     run_parser.add_argument("ecosystem", choices=ECOSYSTEMS)
     run_parser.add_argument("--packages", type=Path, required=True,
@@ -162,13 +197,20 @@ def main(argv: list[str] | None = None) -> None:
 
     args = parser.parse_args(argv)
     if args.command == "catalog":
-        catalog = provider_package_catalog(args.root, ECOSYSTEMS)
+        catalog, details = provider_package_catalog_details(args.root, ECOSYSTEMS)
         args.output_dir.mkdir(parents=True, exist_ok=True)
         for ecosystem, packages in catalog.items():
             (args.output_dir / f"{ecosystem}.txt").write_text(
                 "".join(f"{package}\n" for package in packages), encoding="utf-8"
             )
-        summary = {"ecosystems": {key: len(value) for key, value in catalog.items()}}
+            collision_count = details[ecosystem]["collision_packages"]
+            (args.output_dir / f"{ecosystem}-collisions.txt").write_text(
+                "".join(f"{package}\n" for package in packages[:collision_count]),
+                encoding="utf-8",
+            )
+        summary = {"ecosystems": details}
+        if args.report:
+            _write_json(args.report, summary)
         print(json.dumps(summary, indent=2, sort_keys=True))
         return
     if args.command == "registry-catalog":
@@ -239,6 +281,29 @@ def main(argv: list[str] | None = None) -> None:
         report = run_go_mod_pilot(ordered, measured.bytes, workers=args.workers)
         report.update(measured.report())
         report["selection_source"] = "dictionary provider latest_version"
+        if args.report:
+            _write_json(args.report, report)
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return
+    if args.command == "npm-replication":
+        packages = args.packages.read_text(encoding="utf-8").splitlines()
+        measured = MeasuredFetcher("npm")
+        initial_sequence: int | str = args.initial_sequence
+        if args.initial_sequence.isdigit():
+            initial_sequence = int(args.initial_sequence)
+        report = run_npm_replication(
+            packages,
+            args.state,
+            args.root,
+            measured.json,
+            args.collected_at,
+            priority_budget=args.priority_budget,
+            change_budget=args.change_budget,
+            workers=args.workers,
+            initial_sequence=initial_sequence,
+            pending_limit=args.pending_limit,
+        )
+        report.update(measured.report())
         if args.report:
             _write_json(args.report, report)
         print(json.dumps(report, indent=2, sort_keys=True))
