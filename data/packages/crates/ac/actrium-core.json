@@ -8,28 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.0",
-    "published_at": "2026-12-10T16:31:51.579343Z",
+    "version": "0.14.0",
+    "published_at": "2026-12-17T17:38:06.058181Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.0",
+  "dependency_version": "0.14.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "actr-config",
-      "requirement": "^0.13.0",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "actr-pack",
-      "requirement": "^0.13.0",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "actr-protocol",
-      "requirement": "^0.13.0",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
     },
@@ -74,7 +74,7 @@
       "requirement": "^0.4.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\", windows))"
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\", windows, target_os = \"android\"))"
     },
     {
       "name": "libsqlite3-sys",
@@ -88,7 +88,7 @@
       "requirement": "^0.40",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(windows)"
+      "target": "cfg(any(target_os = \"windows\", target_os = \"android\"))"
     },
     {
       "name": "rand",
@@ -155,14 +155,14 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\", windows))"
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\", windows, target_os = \"android\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

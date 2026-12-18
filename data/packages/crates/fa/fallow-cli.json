@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.58.0",
-    "published_at": "2026-12-13T17:58:19.354877Z",
+    "version": "3.59.0",
+    "published_at": "2026-12-17T22:56:45.908411Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.58.0",
+  "dependency_version": "3.59.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,12 +24,6 @@
     {
       "name": "bitcode",
       "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "chrono",
-      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -61,23 +55,23 @@
       "name": "ed25519-dalek",
       "requirement": "^3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "fallow-api",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-config",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "fallow-config",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
@@ -91,73 +85,79 @@
       "name": "fallow-cov-protocol",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "fallow-engine",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "fallow-engine",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fallow-io",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-license",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "fallow-mutation",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-output",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-process",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-security",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-types",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "fallow-types",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-v8-coverage",
-      "requirement": "^3.58.0",
+      "requirement": "^3.59.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "flate2",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "globset",
@@ -175,23 +175,35 @@
       "name": "http",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "httparse",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "httpdate",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "httpdate",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ignore",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indicatif",
+      "requirement": "^0.18",
       "kind": "runtime",
       "optional": false
     },
@@ -209,7 +221,7 @@
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.64",
+      "requirement": "^0.65",
       "kind": "build",
       "optional": false
     },
@@ -234,13 +246,13 @@
     },
     {
       "name": "ml-dsa",
-      "requirement": "=0.1.2",
+      "requirement": "=0.1.3",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ml-dsa",
-      "requirement": "=0.1.2",
+      "requirement": "=0.1.3",
       "kind": "runtime",
       "optional": true
     },
@@ -254,7 +266,7 @@
       "name": "open",
       "requirement": "^5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_allocator",
@@ -278,7 +290,7 @@
       "name": "oxc_coverage_instrument",
       "requirement": "^0.21.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oxc_parser",
@@ -333,7 +345,7 @@
       "name": "rustls",
       "requirement": "^0.23",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "schemars",
@@ -344,8 +356,14 @@
     {
       "name": "semver",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -382,7 +400,7 @@
       "name": "srcmap-sourcemap",
       "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "syn",
@@ -430,7 +448,7 @@
       "name": "ureq",
       "requirement": "^3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "url",
@@ -456,7 +474,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

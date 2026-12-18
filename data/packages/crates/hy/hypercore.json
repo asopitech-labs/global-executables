@@ -8,46 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.17.0-alpha.3",
-    "published_at": "2026-12-14T22:12:21.835893Z",
+    "version": "0.17.0",
+    "published_at": "2026-12-17T20:09:35.139131Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "0.17.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
-      "requirement": "^1.0.70",
+      "requirement": "^1.0.105",
       "kind": "build",
       "optional": false
     },
     {
       "name": "async-broadcast",
-      "requirement": "^0.7.1",
+      "requirement": "^0.7.2",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "async-lock",
-      "requirement": "^3.4.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "async-std",
-      "requirement": "^1.12.0",
-      "kind": "build",
       "optional": false
     },
     {
       "name": "blake2",
-      "requirement": "^0.10",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "byteorder",
-      "requirement": "^1",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -65,19 +47,19 @@
     },
     {
       "name": "criterion",
-      "requirement": "^0.4",
+      "requirement": "^0.8",
       "kind": "build",
       "optional": false
     },
     {
       "name": "data-encoding",
-      "requirement": "^2.2.0",
+      "requirement": "^2.11.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -95,19 +77,31 @@
     },
     {
       "name": "getrandom",
-      "requirement": "^0.2",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hypercore-protocol",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hypercore_handshake",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hypercore_schema",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "intmap",
-      "requirement": "^2",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -131,86 +125,110 @@
     },
     {
       "name": "proptest",
-      "requirement": "^1.6.0",
+      "requirement": "^1.12.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "proptest-derive",
-      "requirement": "^0.5.1",
+      "requirement": "^0.9.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rand",
-      "requirement": "^0.8",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "random-access-disk",
-      "requirement": "^3",
+      "requirement": "^4.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "random-access-memory",
-      "requirement": "^3",
+      "requirement": "^4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "random-access-storage",
-      "requirement": "^5",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "range-set-blaze",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "remove_dir_all",
-      "requirement": "^0.7.0",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rusty_nodejs_repl",
+      "requirement": "^0.5",
       "kind": "build",
       "optional": false
     },
     {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "build",
       "optional": false
     },
     {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tempfile",
-      "requirement": "^3.1.0",
+      "requirement": "^3.27.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "test-log",
-      "requirement": "^0.2.11",
+      "requirement": "^0.2.21",
       "kind": "build",
       "optional": false
     },
     {
       "name": "thiserror",
-      "requirement": "^1",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.27.0",
+      "requirement": "^1.54.2",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio-test",
       "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
       "kind": "build",
       "optional": false
     },
@@ -222,7 +240,13 @@
     },
     {
       "name": "tracing-subscriber",
-      "requirement": "^0.3.16",
+      "requirement": "^0.3.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uint24le_framing",
+      "requirement": "^0.2.1",
       "kind": "build",
       "optional": false
     }
@@ -231,7 +255,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

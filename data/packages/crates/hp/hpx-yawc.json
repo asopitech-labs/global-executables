@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.0.0",
-    "published_at": "2026-12-13T08:02:38.096272Z",
+    "version": "3.0.2",
+    "published_at": "2026-12-17T08:10:25.351895Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.0.0",
+  "dependency_version": "3.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -43,8 +43,8 @@
       "optional": false
     },
     {
-      "name": "codspeed-criterion-compat",
-      "requirement": "^6.1.0",
+      "name": "criterion",
+      "requirement": "^0.8.2",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -92,19 +92,26 @@
     {
       "name": "hotpath",
       "requirement": "^0.34.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hotpath",
+      "requirement": "^0.34.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "hpx-http2",
-      "requirement": "^3.0.0",
+      "requirement": "^3.0.2",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "hpx-http2",
-      "requirement": "^3.0.0",
+      "requirement": "^3.0.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -193,7 +200,7 @@
     },
     {
       "name": "rustls",
-      "requirement": "^0.23.47",
+      "requirement": "^0.23.49",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -254,21 +261,21 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.54.1",
+      "requirement": "^1.54.2",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio",
-      "requirement": "^1.54.1",
+      "requirement": "^1.54.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio",
-      "requirement": "^1.54.1",
+      "requirement": "^1.54.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -354,7 +361,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

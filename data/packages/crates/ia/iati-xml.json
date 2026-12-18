@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2025-10-19T03:47:45.191974Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-17T22:15:46.073052Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,15 +22,21 @@
       "optional": false
     },
     {
-      "name": "iati-types",
-      "requirement": "^0.1",
+      "name": "iati-schema",
+      "requirement": "^0.2.0",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "iati-types",
+      "requirement": "^0.2.0",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "pretty_assertions",
-      "requirement": "^1.4.1",
-      "kind": "build",
+      "name": "iati-types",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -41,20 +47,14 @@
     },
     {
       "name": "rust_decimal",
-      "requirement": "^1.38.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "serde",
-      "requirement": "^1.0.228",
+      "requirement": "^1.38",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
       "requirement": "^1.0.145",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -68,7 +68,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

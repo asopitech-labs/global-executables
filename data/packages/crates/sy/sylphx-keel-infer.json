@@ -12,7 +12,7 @@
     "published_at": "2026-12-05T13:57:45.039361Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.7446",
+  "dependency_version": "0.1.7347",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,20 @@
       "optional": false
     },
     {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "ort",
       "requirement": "=2.0.0-rc.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "realfft",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": true
     },
@@ -47,38 +59,31 @@
     },
     {
       "name": "sylphx-keel-assets",
-      "requirement": "=0.1.7446",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "sylphx-keel-assets",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "sylphx-keel-contracts",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sylphx-keel-math",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sylphx-keel-net",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "sylphx-keel-random",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "build",
       "optional": false
     },
@@ -111,7 +116,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

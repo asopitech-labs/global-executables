@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.3",
-    "published_at": "2026-12-16T23:11:41.444568Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-17T21:34:47.457679Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.3",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -115,10 +115,23 @@
       "optional": true
     },
     {
+      "name": "redb",
+      "requirement": "^4.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "regex",
       "requirement": "^1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "rustix",
@@ -176,26 +189,32 @@
     },
     {
       "name": "terminal-engine-glyphon",
-      "requirement": "=0.1.3",
+      "requirement": "=0.8.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "terminal-engine-render-interop",
-      "requirement": "=0.1.3",
+      "requirement": "=0.8.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "terminal-engine-vt",
-      "requirement": "=0.1.3",
+      "requirement": "=0.8.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tiny-skia",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1.12",
       "kind": "runtime",
       "optional": true
     },
@@ -216,7 +235,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

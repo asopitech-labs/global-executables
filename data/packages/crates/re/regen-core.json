@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.0.0",
-    "published_at": "2026-11-29T17:00:43.549562Z",
+    "version": "2.1.0",
+    "published_at": "2026-12-17T06:33:06.554672Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.0.0",
+  "dependency_version": "2.1.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "flate2",
+      "requirement": "=1.1.10",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "regex",
       "requirement": "^1",
@@ -22,14 +28,21 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "=1.1.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_vendor = \"apple\"))"
+    },
+    {
       "name": "serde",
-      "requirement": "=1.0.229",
+      "requirement": "=1.0.230",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "=1.0.154",
+      "requirement": "=1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -38,13 +51,25 @@
       "requirement": "=0.11.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "=9.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zlib-rs",
+      "requirement": "=0.6.8",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

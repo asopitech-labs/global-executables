@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-07T18:58:09.363910Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-17T04:44:52.840813Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,6 +22,12 @@
       "optional": false
     },
     {
+      "name": "arrow",
+      "requirement": "^59",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "arrow-array",
       "requirement": "^60.1",
       "kind": "build",
@@ -29,19 +35,25 @@
     },
     {
       "name": "arrow-array",
-      "requirement": "^60.1",
+      "requirement": "^60.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "arrow-avro",
+      "requirement": "^60.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "arrow-cast",
-      "requirement": "^60.1",
+      "requirement": "^60.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "arrow-schema",
-      "requirement": "^60.1",
+      "requirement": "^60.2",
       "kind": "runtime",
       "optional": true
     },
@@ -136,6 +148,12 @@
       "optional": true
     },
     {
+      "name": "globset",
+      "requirement": "^0.4.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "gzp",
       "requirement": "^2.0.4",
       "kind": "runtime",
@@ -160,6 +178,12 @@
       "optional": false
     },
     {
+      "name": "orc-rust",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "oxrdf",
       "requirement": "^0.3.2",
       "kind": "runtime",
@@ -173,13 +197,13 @@
     },
     {
       "name": "parquet",
-      "requirement": "^60.1",
+      "requirement": "^60.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "parquet",
-      "requirement": "^60.1",
+      "requirement": "^60.2",
       "kind": "runtime",
       "optional": true
     },
@@ -187,6 +211,12 @@
       "name": "rust_xlsxwriter",
       "requirement": "^0.102.0",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -204,7 +234,7 @@
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -236,6 +266,12 @@
       "requirement": "^0.7.20",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tracing",
@@ -272,7 +308,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-15T13:44:39.675016Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-17T10:52:00.487880Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "base64",
       "requirement": "^0.22.1",
@@ -28,8 +34,20 @@
       "optional": false
     },
     {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "reqwest",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest-middleware",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -41,13 +59,13 @@
     },
     {
       "name": "teeware-test-support",
-      "requirement": "^0.2.0",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "teeware-tss-serde",
-      "requirement": "^0.2.0",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -55,6 +73,12 @@
       "name": "thiserror",
       "requirement": "^2.0.10",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -68,7 +92,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

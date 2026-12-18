@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.24.11",
-    "published_at": "2026-12-17T01:51:00.739383Z",
+    "version": "0.25.4",
+    "published_at": "2026-12-17T23:21:02.770966Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.24.11",
+  "dependency_version": "0.25.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -97,7 +97,15 @@
       "name": "hex",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", windows))"
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     },
     {
       "name": "kvm-bindings",
@@ -316,7 +324,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

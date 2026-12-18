@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-15T13:43:38.514929Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-17T09:44:48.654472Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,13 +29,13 @@
     },
     {
       "name": "ironside-core",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ironside-engine",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -43,20 +43,40 @@
       "name": "pollster",
       "requirement": "^1.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "svgtypes",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tiny-skia",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "wgpu",
       "requirement": "^26",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^26",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

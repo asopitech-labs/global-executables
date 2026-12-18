@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.31.3",
-    "published_at": "2026-12-15T03:26:21.889825Z",
+    "version": "0.32.0",
+    "published_at": "2026-12-17T13:06:13.214293Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.31.3",
+  "dependency_version": "0.32.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -95,73 +95,73 @@
     },
     {
       "name": "meow-api",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meow-common",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meow-config",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "meow-config",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meow-dns",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meow-listener",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meow-proxy",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meow-rules",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "meow-rules",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "meow-transport",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "meow-trie",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "meow-tunnel",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
@@ -170,14 +170,14 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), not(target_env = \"musl\")))"
+      "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "mimalloc",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), target_env = \"musl\"))"
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "parking_lot",
@@ -295,7 +295,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.15.3",
-    "published_at": "2026-12-09T19:48:34.907040Z",
+    "version": "0.15.6",
+    "published_at": "2026-12-17T12:32:31.977897Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.15.3",
+  "dependency_version": "0.15.6",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "aes",
-      "requirement": "^0.9.4",
-      "kind": "runtime",
-      "optional": true
-    },
     {
       "name": "anyhow",
       "requirement": "^1.0.105",
@@ -28,8 +22,14 @@
       "optional": false
     },
     {
+      "name": "base64-turbo",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "benchmark-simple",
-      "requirement": "^0.2.0",
+      "requirement": "^0.2.1",
       "kind": "build",
       "optional": false
     },
@@ -41,14 +41,14 @@
     },
     {
       "name": "boring",
-      "requirement": "^5.6.1",
+      "requirement": "^5.7.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(any(target_arch = \"wasm32\", target_arch = \"wasm64\")))"
     },
     {
       "name": "coarsetime",
-      "requirement": "^0.1.38",
+      "requirement": "^0.1.39",
       "kind": "runtime",
       "optional": false
     },
@@ -66,19 +66,19 @@
     },
     {
       "name": "hmac-sha1-compact",
-      "requirement": "^1.1.9",
+      "requirement": "^1.1.10",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hmac-sha256",
-      "requirement": "^1.1.15",
+      "requirement": "^1.1.17",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hmac-sha512",
-      "requirement": "^1.1.13",
+      "requirement": "^1.1.15",
       "kind": "runtime",
       "optional": false
     },
@@ -119,12 +119,6 @@
       "optional": false
     },
     {
-      "name": "shake",
-      "requirement": "^0.1.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "superboring",
       "requirement": "^0.1.19",
       "kind": "runtime",
@@ -145,6 +139,12 @@
       "optional": false
     },
     {
+      "name": "uov-signatures",
+      "requirement": "^0.9.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "zeroize",
       "requirement": "^1.9.2",
       "kind": "runtime",
@@ -155,7 +155,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

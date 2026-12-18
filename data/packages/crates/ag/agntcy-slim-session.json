@@ -8,40 +8,40 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.2",
-    "published_at": "2026-11-26T15:33:50.863981Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-17T19:33:52.449048Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.2",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "agntcy-slim-auth",
-      "requirement": "^0.19.1",
+      "requirement": "^0.19.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "agntcy-slim-datapath",
-      "requirement": "^0.20.1",
+      "requirement": "^0.20.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "agntcy-slim-mls",
-      "requirement": "^0.6.2",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "agntcy-slim-persistence",
-      "requirement": "^0.2.4",
+      "requirement": "^0.2.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "agntcy-slim-version",
-      "requirement": "^3.5.2",
+      "requirement": "^3.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -104,7 +104,7 @@
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12.3",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": false
     },
@@ -157,6 +157,13 @@
       "requirement": "^2.0.9",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio",
@@ -216,13 +223,19 @@
       "requirement": "^2.1.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

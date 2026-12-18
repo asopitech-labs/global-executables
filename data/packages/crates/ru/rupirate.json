@@ -8,28 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-10T05:55:02.494581Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-17T19:55:56.762264Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rupirate-activitylog",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-analytics",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-backup",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
@@ -40,56 +46,110 @@
       "optional": true
     },
     {
+      "name": "rupirate-captcha",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rupirate-cashier",
-      "requirement": "^0.4",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-codes",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-comments",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-crawler",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-csp",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-db-dumper",
-      "requirement": "^0.1",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-dompdf",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-excel",
-      "requirement": "^0.2",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-feed",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "rupirate-holidays",
+      "name": "rupirate-ffmpeg",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "rupirate-honeypot",
+      "name": "rupirate-fortify",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-geoip",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-health",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-holidays",
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "rupirate-honeypot",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-horizon",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rupirate-image",
-      "requirement": "^0.2",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
@@ -100,146 +160,278 @@
       "optional": true
     },
     {
+      "name": "rupirate-impersonate",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-localization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-mailbox",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rupirate-mailcoach-mailer",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rupirate-mailcoach-sdk",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rupirate-medialibrary",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "rupirate-mailcoach-sdk",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-markdown",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-mcp",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-medialibrary",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-model-states",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-money",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-nestedset",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-newsletter",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rupirate-og-image",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-opening-hours",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-passkeys",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-passport",
-      "requirement": "^0.3",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-pdf",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-pdf-to-text",
-      "requirement": "^0.1",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-period",
-      "requirement": "^0.1",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-permission",
-      "requirement": "^0.4",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-phone",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-pulse",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-push-notifications",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-query-builder",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-response-cache",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-robots-txt",
-      "requirement": "^0.1",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-sanctum",
-      "requirement": "^0.4",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-scramble",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-settings",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rupirate-simple-excel",
-      "requirement": "^0.1",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-site-search",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-sitemap",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-sluggable",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-smtp",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-socialite",
-      "requirement": "^0.2.2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "rupirate-spatie-image",
+      "name": "rupirate-socialite-providers",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-sortable",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rupirate-spreadsheet-ods",
-      "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rupirate-ssl-certificate",
-      "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rupirate-suspicious-login",
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "rupirate-ssl-certificate",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-suspicious-login",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-tags",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rupirate-tenancy",
-      "requirement": "^0.5",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-translatable",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-webhook-client",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rupirate-webhook-server",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml_edit",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": true
     }
@@ -248,7 +440,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

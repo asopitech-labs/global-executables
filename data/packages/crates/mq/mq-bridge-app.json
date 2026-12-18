@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.0.0",
-    "published_at": "2026-12-11T14:31:21.943056Z",
+    "version": "2.1.0",
+    "published_at": "2026-12-17T18:33:55.872955Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.0.0",
+  "dependency_version": "2.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,16 +22,16 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4.45",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "clap",
       "requirement": "^4.6.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "hyper",
@@ -44,6 +44,19 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "libtest-mimic",
@@ -83,7 +96,7 @@
     },
     {
       "name": "mq-bridge-app-core",
-      "requirement": "^2.0.0",
+      "requirement": "^2.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -98,6 +111,12 @@
       "requirement": "^0.14",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rmcp",
@@ -142,10 +161,22 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "sqlx",
       "requirement": "^0.9",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tokio",
@@ -188,7 +219,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

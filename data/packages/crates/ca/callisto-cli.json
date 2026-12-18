@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.22.0",
-    "published_at": "2026-11-21T02:48:36.812185Z",
+    "version": "0.23.0",
+    "published_at": "2026-12-17T06:14:43.207407Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.22.0",
+  "dependency_version": "0.23.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,19 +29,19 @@
     },
     {
       "name": "callisto-graph",
-      "requirement": "^0.22.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "callisto-manifests",
-      "requirement": "^0.22.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "callisto-model",
-      "requirement": "^0.22.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
@@ -64,12 +64,6 @@
       "optional": false
     },
     {
-      "name": "dialoguer",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "dunce",
       "requirement": "^1",
       "kind": "runtime",
@@ -82,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "inquire",
+      "requirement": "^0.9.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "insta",
       "requirement": "^1.41",
       "kind": "build",
@@ -89,7 +89,7 @@
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.61",
+      "requirement": "^0.64",
       "kind": "build",
       "optional": false
     },
@@ -98,6 +98,13 @@
       "requirement": "^7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "schemars",
@@ -122,6 +129,19 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "shell-words",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "similar",
@@ -158,7 +178,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,24 +8,32 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-17T00:22:09.038359Z",
+    "version": "0.1.6",
+    "published_at": "2026-12-17T22:25:57.898274Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.1.6",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aws-lc-sys",
       "requirement": "=0.47.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "cc",
       "requirement": "^1.12.0",
       "kind": "development",
       "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "libc",
@@ -41,6 +49,13 @@
       "optional": false
     },
     {
+      "name": "socket2",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.27.0",
       "kind": "build",
@@ -50,7 +65,29 @@
       "name": "tokio",
       "requirement": "^1.54.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.130",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.80",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "windows-sys",
@@ -64,7 +101,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

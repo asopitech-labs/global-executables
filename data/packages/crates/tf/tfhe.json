@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.8.2",
-    "published_at": "2026-10-19T15:00:18.541026Z",
+    "version": "1.9.0",
+    "published_at": "2026-12-17T16:40:33.436341Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.8.2",
+  "dependency_version": "1.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -47,7 +47,7 @@
     },
     {
       "name": "clap",
-      "requirement": "=4.6.6",
+      "requirement": "=4.6.9",
       "kind": "build",
       "optional": false
     },
@@ -74,6 +74,12 @@
       "requirement": "^0.8.2",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "crossbeam",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "csv",
@@ -144,8 +150,8 @@
     {
       "name": "num-bigint",
       "requirement": "^0.5.1",
-      "kind": "build",
-      "optional": false
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "paste",
@@ -203,25 +209,31 @@
     },
     {
       "name": "sha3",
-      "requirement": "^0.10",
+      "requirement": "^0.12",
       "kind": "build",
       "optional": false
     },
     {
       "name": "sha3",
-      "requirement": "^0.10",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shake",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "statrs",
-      "requirement": "^0.18",
+      "requirement": "^0.19",
       "kind": "build",
       "optional": false
     },
     {
       "name": "strum",
-      "requirement": "^0.27",
+      "requirement": "^0.28",
       "kind": "runtime",
       "optional": true
     },
@@ -233,25 +245,25 @@
     },
     {
       "name": "tfhe-csprng",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tfhe-cuda-backend",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tfhe-fft",
-      "requirement": "^0.10.1",
+      "requirement": "^0.10.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tfhe-hpu-backend",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
@@ -263,19 +275,19 @@
     },
     {
       "name": "tfhe-safe-serialize",
-      "requirement": "^0.1.1",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tfhe-versionable",
-      "requirement": "^0.8.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tfhe-zk-pok",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": true
     },
@@ -305,7 +317,19 @@
     },
     {
       "name": "wasm-par-mq",
-      "requirement": "^0.1.1",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zhc_ir",
+      "requirement": "^0.8.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zhc_utils",
+      "requirement": "^0.8.3",
       "kind": "runtime",
       "optional": true
     }
@@ -314,7 +338,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

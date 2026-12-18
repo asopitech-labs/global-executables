@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.0",
-    "published_at": "2026-12-12T21:38:24.894284Z",
+    "version": "0.18.0",
+    "published_at": "2026-12-17T20:35:22.936928Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "0.18.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,9 +49,16 @@
     },
     {
       "name": "game-toolkit-gfx",
-      "requirement": "^0.16.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "game-toolkit-gfx",
+      "requirement": "^0.18.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "wgpu",
@@ -70,7 +77,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

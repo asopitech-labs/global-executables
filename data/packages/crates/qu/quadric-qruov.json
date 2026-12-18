@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.7",
-    "published_at": "2026-12-16T16:16:54.016430Z",
+    "version": "0.1.8",
+    "published_at": "2026-12-17T18:36:32.648600Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.7",
+  "dependency_version": "0.1.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,7 +31,8 @@
       "name": "criterion",
       "requirement": "^0.8",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(any(target_arch = \"x86_64\", target_arch = \"x86\", target_arch = \"aarch64\"))"
     },
     {
       "name": "rand",
@@ -59,7 +60,7 @@
     },
     {
       "name": "side-channel-toolkit",
-      "requirement": "^0.2.1",
+      "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
     },
@@ -86,7 +87,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

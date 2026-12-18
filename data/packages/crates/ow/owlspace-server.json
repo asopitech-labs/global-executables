@@ -8,16 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0",
-    "published_at": "2026-12-06T15:58:45.878577Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-17T09:22:22.859339Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "a13n",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "axum",
       "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.1",
       "kind": "runtime",
       "optional": false
     },
@@ -28,21 +46,167 @@
       "optional": false
     },
     {
+      "name": "croner",
+      "requirement": "^5.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "owlauth-client",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "owlspace-client",
+      "requirement": "=0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "owlspace-types",
-      "requirement": "=0.0.0",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "process-wrap",
+      "requirement": "=11.1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "pulldown-cmark",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rmcp",
+      "requirement": "^3.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rust-embed",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rusty-s3",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.229",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
       "requirement": "^1.0.151",
-      "kind": "build",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "sqlx",
       "requirement": "^0.9.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sse-stream",
+      "requirement": "^0.2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -58,15 +222,45 @@
       "optional": false
     },
     {
+      "name": "time",
+      "requirement": "^0.3.55",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1.53.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.30.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tower",
       "requirement": "^0.5.3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -86,13 +280,49 @@
       "requirement": "^0.3.22",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "unicase",
+      "requirement": "^2.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yaml_serde",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.9.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

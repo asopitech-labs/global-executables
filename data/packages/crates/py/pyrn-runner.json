@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-15T06:51:25.133932Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-17T17:54:09.462355Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,9 +41,16 @@
     },
     {
       "name": "pyrn-core",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pyrn-win32",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rayon",
@@ -79,13 +86,19 @@
     {
       "name": "serde_json",
       "requirement": "^1.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -129,7 +142,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

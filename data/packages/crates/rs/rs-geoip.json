@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.1",
-    "published_at": "2026-12-04T20:10:59.002674Z",
+    "version": "0.6.3",
+    "published_at": "2026-12-17T11:28:12.560439Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.1",
+  "dependency_version": "0.6.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -66,8 +66,20 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "once_cell",
+      "requirement": "^1.21.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "parking_lot",
       "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12",
       "kind": "runtime",
       "optional": true
     },
@@ -86,20 +98,20 @@
     },
     {
       "name": "rs-mmap",
-      "requirement": "^0.4.0",
+      "requirement": "^0.4.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "serde",
-      "requirement": "^1.0.228",
+      "requirement": "^1.0.230",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.149",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": true
     },
@@ -147,7 +159,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

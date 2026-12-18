@@ -12,12 +12,24 @@
     "published_at": "2026-12-05T13:57:39.772696Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.7446",
+  "dependency_version": "0.1.7347",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "base64",
       "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "basisu_c_sys",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bevy_mikktspace",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -34,6 +46,13 @@
       "optional": false
     },
     {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "js-sys",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -41,11 +60,23 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "ktx2",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ndk",
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "serde",
@@ -67,50 +98,44 @@
     },
     {
       "name": "sylphx-keel-anim",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sylphx-keel-contracts",
-      "requirement": "=0.1.7446",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sylphx-keel-geometry",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sylphx-keel-math",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sylphx-keel-net",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sylphx-keel-platform",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "sylphx-keel-random",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "build",
       "optional": false
     },
     {
       "name": "sylphx-keel-ui-macros",
-      "requirement": "=0.1.7446",
+      "requirement": "=0.1.7347",
       "kind": "runtime",
       "optional": false
     },
@@ -153,7 +178,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

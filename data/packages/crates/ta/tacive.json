@@ -8,17 +8,29 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.7",
-    "published_at": "2026-12-15T18:18:17.361913Z",
+    "version": "0.1.8",
+    "published_at": "2026-12-17T20:28:31.440450Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.7",
+  "dependency_version": "0.1.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "build",
       "optional": false
     },
     {
@@ -32,6 +44,12 @@
       "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "clap",
@@ -82,6 +100,12 @@
       "optional": false
     },
     {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
@@ -95,13 +119,13 @@
     },
     {
       "name": "tacive-core",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tacive-sdk",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.8",
       "kind": "runtime",
       "optional": false
     },
@@ -124,6 +148,12 @@
       "optional": false
     },
     {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "uuid",
       "requirement": "^1",
       "kind": "runtime",
@@ -134,7 +164,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

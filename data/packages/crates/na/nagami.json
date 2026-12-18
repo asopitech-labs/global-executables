@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2026.11.0",
-    "published_at": "2026-09-26T06:25:43.982946Z",
+    "version": "2026.12.0",
+    "published_at": "2026-12-17T09:09:22.980214Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2026.11.0",
+  "dependency_version": "2026.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,11 +31,12 @@
       "name": "js-sys",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "naga",
-      "requirement": "^30.0.1",
+      "requirement": "^31.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -49,14 +50,15 @@
       "name": "wasm-bindgen",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

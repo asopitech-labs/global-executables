@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2023-06-04T15:06:32.922740Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-18T00:15:58.833254Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,16 +22,17 @@
       "optional": false
     },
     {
-      "name": "async-std",
-      "requirement": "^1",
+      "name": "asynchronous-codec",
+      "requirement": "^0.7",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "asynchronous-codec",
-      "requirement": "^0.6",
+      "name": "criterion",
+      "requirement": "^0.8",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not( target_arch = \"wasm32\" ))"
     },
     {
       "name": "ergo-pin",
@@ -53,7 +54,7 @@
     },
     {
       "name": "getrandom",
-      "requirement": "^0.2",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -72,19 +73,19 @@
     },
     {
       "name": "rand",
-      "requirement": "^0.8",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rand_chacha",
-      "requirement": "^0.3",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "ringbuf",
-      "requirement": "^0.3",
+      "name": "rtrb",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -132,7 +133,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

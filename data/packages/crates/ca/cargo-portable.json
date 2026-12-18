@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-16T15:06:52.520234Z",
+    "version": "0.7.1",
+    "published_at": "2026-12-17T12:57:43.490553Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.7.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,9 +35,15 @@
     },
     {
       "name": "cross-sysroot",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^7",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "fat-macho",
@@ -64,6 +70,13 @@
       "optional": false
     },
     {
+      "name": "lzma-rust2",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "object",
       "requirement": "^0.39",
       "kind": "build",
@@ -76,23 +89,62 @@
       "optional": false
     },
     {
+      "name": "self-replace",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "toml",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

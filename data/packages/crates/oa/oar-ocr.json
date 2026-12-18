@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.2",
-    "published_at": "2026-12-03T13:32:32.139417Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-17T13:47:53.613286Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.2",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,12 @@
       "optional": false
     },
     {
+      "name": "clipper2-rust",
+      "requirement": "^2.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "fontdb",
       "requirement": "^0.24",
       "kind": "build",
@@ -35,7 +41,7 @@
     },
     {
       "name": "hayro",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
       "kind": "build",
       "optional": false
     },
@@ -48,24 +54,24 @@
     {
       "name": "imageproc",
       "requirement": "^0.27.0",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "nalgebra",
-      "requirement": "^0.35",
+      "name": "multiversion",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ndarray",
+      "requirement": "^0.17",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "oar-ocr-core",
-      "requirement": "^0.11.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "oar-ocr-derive",
-      "requirement": "^0.11.2",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -106,6 +112,18 @@
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -136,17 +154,23 @@
       "optional": false
     },
     {
+      "name": "wide",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "zip",
       "requirement": "^9.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

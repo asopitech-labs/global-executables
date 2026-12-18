@@ -8,23 +8,41 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-04-15T14:26:15.033585Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-17T15:06:57.419451Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "bindgen",
-      "requirement": "^0.72",
-      "kind": "development",
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "cmake",
-      "requirement": "^0.1",
-      "kind": "development",
+      "name": "aes-gcm",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ctr",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ezk-libsrtp",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -34,14 +52,20 @@
       "optional": false
     },
     {
-      "name": "openssl",
+      "name": "rand",
       "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "openssl-sys",
-      "requirement": "^0.9",
+      "name": "subtle",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -50,13 +74,19 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

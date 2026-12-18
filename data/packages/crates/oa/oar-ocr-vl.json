@@ -8,28 +8,35 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.2",
-    "published_at": "2026-12-03T13:33:53.300435Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-17T13:49:05.012815Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.2",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "candle-core",
-      "requirement": "^0.11.0",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "candle-flash-attn",
-      "requirement": "^0.11.0",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "candle-nn",
+      "name": "candle-metal-kernels",
       "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "candle-nn",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
     },
@@ -46,12 +53,6 @@
       "optional": false
     },
     {
-      "name": "dirs",
-      "requirement": "^7.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "half",
       "requirement": "^2",
       "kind": "runtime",
@@ -59,7 +60,7 @@
     },
     {
       "name": "hayro",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
       "kind": "build",
       "optional": false
     },
@@ -76,16 +77,17 @@
       "optional": false
     },
     {
-      "name": "once_cell",
-      "requirement": "^1.19",
+      "name": "oar-ocr-core",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rand",
-      "requirement": "^0.10",
+      "name": "objc2-metal",
+      "requirement": "^0.3.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "rayon",
@@ -100,6 +102,13 @@
       "optional": false
     },
     {
+      "name": "safetensors",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -110,12 +119,6 @@
       "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "sha2",
-      "requirement": "^0.11",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "tempfile",
@@ -146,19 +149,13 @@
       "requirement": "^0.3.20",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "ureq",
-      "requirement": "^3.0",
-      "kind": "runtime",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

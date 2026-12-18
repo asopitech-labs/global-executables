@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.20",
-    "published_at": "2026-12-16T04:17:36.547841Z",
+    "version": "0.0.0-alpha.22",
+    "published_at": "2026-12-17T22:51:53.508620Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.20",
+  "dependency_version": "0.0.0-alpha.22",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -55,7 +55,8 @@
       "name": "brotli",
       "requirement": "^9.1.5",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "cbc",
@@ -98,6 +99,13 @@
       "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "httpdate",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "indexmap",
@@ -197,13 +205,15 @@
       "name": "rustls",
       "requirement": "^0.23.49",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "rustls-pki-types",
       "requirement": "^1.16.0",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "saphyr",
@@ -260,10 +270,23 @@
       "optional": true
     },
     {
+      "name": "unicode-segmentation",
+      "requirement": "^1.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ureq",
       "requirement": "^3.6.0",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "url",
@@ -273,7 +296,13 @@
     },
     {
       "name": "vaeljs-builtins",
-      "requirement": "=0.0.0-alpha.20",
+      "requirement": "=0.0.0-alpha.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vaeljs-module-policy",
+      "requirement": "=0.0.0-alpha.22",
       "kind": "runtime",
       "optional": true
     },
@@ -281,7 +310,8 @@
       "name": "webpki-roots",
       "requirement": "^1.0.12",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "windows-sys",
@@ -307,7 +337,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]

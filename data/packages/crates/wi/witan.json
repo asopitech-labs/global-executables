@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.2",
-    "published_at": "2026-10-29T16:31:07.471610Z",
+    "version": "0.3.1",
+    "published_at": "2026-12-17T22:30:54.201667Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bincode",
       "requirement": "^1.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -45,23 +51,29 @@
       "name": "hkdf",
       "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "hmac",
       "requirement": "^0.12",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pqc-certs",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "pqc-kem",
-      "requirement": "^0.2",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pqc-sig",
-      "requirement": "^0.4",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -74,6 +86,12 @@
     {
       "name": "rand",
       "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.6",
       "kind": "runtime",
       "optional": false
     },
@@ -93,6 +111,18 @@
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha3",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -101,13 +131,19 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-17T11:52:36.853725Z",
+      "collected_at": "2026-12-18T12:34:04.239094Z",
       "method": "crates-io-database-dump"
     }
   ]
