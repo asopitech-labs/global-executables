@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "gptme",
+  "first_version": {
+    "version": "0.19.0",
+    "published_at": "2024-10-05T15:27:42.029803Z",
+    "source_url": "https://pypi.org/pypi/gptme/json"
+  },
+  "last_version": {
+    "version": "0.39.1.dev20261217",
+    "published_at": "2026-12-17T17:42:33.408691Z",
+    "source_url": "https://pypi.org/pypi/gptme/json"
+  },
+  "dependency_version": "0.39.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "agent-client-protocol",
+      "requirement": "<2,>=0.11.0; (python_version >= \"3.10\" and python_version < \"3.15\") and extra == \"acp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "agent-client-protocol",
+      "requirement": "<2,>=0.11.0; (python_version >= \"3.10\" and python_version < \"3.15\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "anthropic",
+      "requirement": "<=1.13.0,>=1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click",
+      "requirement": "<9,>=8.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click-default-group",
+      "requirement": "<2,>=1.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=5.0.0; extra == \"eval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=5.0.0; extra == \"swebench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dspy",
+      "requirement": "<4,>=3.2.1; python_full_version <= \"3.13.0\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dspy",
+      "requirement": "<4,>=3.2.1; python_full_version <= \"3.13.0\" and extra == \"dspy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dspy",
+      "requirement": "<4,>=3.2.1; python_full_version <= \"3.13.0\" and extra == \"eval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": "<4,>=3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": "<4,>=3.0; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-compress",
+      "requirement": ">=1.14; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-compress",
+      "requirement": ">=1.14; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-cors",
+      "requirement": "<7,>=6.0.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-cors",
+      "requirement": "<7,>=6.0.5; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1,>=0.28.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx2",
+      "requirement": "<3,>=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ipykernel",
+      "requirement": "<8,>=6.0; extra == \"kernel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": "<10,>=8.39.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "json-repair",
+      "requirement": "<0.65,>=0.61.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jupyter-client",
+      "requirement": "<9,>=8.0; extra == \"kernel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"datascience\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2,>=1.28.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "multiprocessing-logging",
+      "requirement": "<0.4,>=0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "; extra == \"datascience\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<3,>=2.48",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<2,>=1.45.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<2,>=1.45.1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": "<2,>=1.45.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": "<2,>=1.45.1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": "<0.67,>=0.66b1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": "<0.67,>=0.66b1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-anthropic",
+      "requirement": "<0.64,>=0.62.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-anthropic",
+      "requirement": "<0.64,>=0.62.4; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-flask",
+      "requirement": "<0.67,>=0.66b1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-flask",
+      "requirement": "<0.67,>=0.66b1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai",
+      "requirement": "<0.64,>=0.62.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai",
+      "requirement": "<0.64,>=0.62.4; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-requests",
+      "requirement": "<0.67,>=0.66b1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-requests",
+      "requirement": "<0.67,>=0.66b1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-threading",
+      "requirement": "<0.67,>=0.66b1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-threading",
+      "requirement": "<0.67,>=0.66b1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2,>=1.45.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2,>=1.45.1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "; extra == \"datascience\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pick",
+      "requirement": "<3,>=2.6.0; sys_platform != \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "platformdirs",
+      "requirement": "<5,>=4.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "playwright",
+      "requirement": "==1.65.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "playwright",
+      "requirement": "==1.65.1; extra == \"browser\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.26.0; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "publicsuffixlist",
+      "requirement": "<2,>=1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3,>=2.13.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3,>=2.13.4; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3,>=2.13.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyinstaller",
+      "requirement": "<7,>=6.21; (python_version >= \"3.10\" and python_version < \"3.15\") and extra == \"pyinstaller\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=6.21.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=6.21.4; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dateutil",
+      "requirement": "<3,>=2.9.0.post0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2,>=1.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7,>=6.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "questionary",
+      "requirement": "<3,>=2.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "<3,>=2.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": "<16,>=15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"sounds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6,>=5.6.1; python_version < \"3.15\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6,>=5.6.1; python_version < \"3.15\" and extra == \"dspy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6,>=5.6.1; python_version < \"3.15\" and extra == \"eval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sounddevice",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sounddevice",
+      "requirement": "; extra == \"sounds\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "swebench",
+      "requirement": ">=1.0; extra == \"eval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "swebench",
+      "requirement": ">=1.0; extra == \"swebench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tabulate",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "terminal-bench",
+      "requirement": ">=0.1; (python_version >= \"3.12\" and python_version < \"3.15\") and extra == \"eval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "textual",
+      "requirement": "<9,>=8; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "textual",
+      "requirement": "<9,>=8; extra == \"tui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": ">=0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tomlkit",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<0.27,>=0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tree-sitter-bash",
+      "requirement": "<0.26,>=0.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime",
+      "requirement": ">=47.0.1; extra == \"sandbox\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/gptme/json",
+      "collected_at": "2026-12-17T22:35:07.182461Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

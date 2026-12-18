@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "harborrag-adapters",
+  "first_version": {
+    "version": "2.0.0a1",
+    "published_at": "2026-09-09T10:05:07.480820Z",
+    "source_url": "https://pypi.org/pypi/harborrag-adapters/json"
+  },
+  "last_version": {
+    "version": "2.0.0",
+    "published_at": "2026-12-03T17:13:26.854156Z",
+    "source_url": "https://pypi.org/pypi/harborrag-adapters/json"
+  },
+  "dependency_version": "2.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aiobotocore",
+      "requirement": "<4,>=3; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": "<1,>=0.20; extra == \"control-plane\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": "<1,>=0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "alembic",
+      "requirement": ">=1.13; extra == \"control-plane\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": "<1,>=0.30; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12.0; extra == \"markup\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12.0; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "<51,>=42; extra == \"control-plane\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "defusedxml",
+      "requirement": ">=0.7.1; extra == \"document\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "defusedxml",
+      "requirement": ">=0.7.1; extra == \"markup\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "defusedxml",
+      "requirement": ">=0.7.1; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "defusedxml",
+      "requirement": ">=0.7.1; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docling",
+      "requirement": ">=2.0.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docling",
+      "requirement": ">=2.0.0; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docling",
+      "requirement": ">=2.0.0; extra == \"pdf-docling\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docx2txt",
+      "requirement": ">=0.9; extra == \"document\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docx2txt",
+      "requirement": ">=0.9; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docx2txt",
+      "requirement": ">=0.9; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "falkordb",
+      "requirement": "<2,>=1.0; extra == \"falkordb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "greenlet",
+      "requirement": ">=3; extra == \"control-plane\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "harborrag-core",
+      "requirement": "==2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain-text-splitters",
+      "requirement": "<2,>=1.1; extra == \"chunking\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": "<5,>=4; extra == \"langfuse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": "<1.106.5,>=1.106.0; extra == \"llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": "<1.106.5,>=1.106.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "liteparse",
+      "requirement": ">=2.5.0; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "liteparse",
+      "requirement": ">=2.5.0; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "liteparse",
+      "requirement": ">=2.5.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "liteparse",
+      "requirement": ">=2.5.0; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "liteparse",
+      "requirement": ">=2.5.0; extra == \"pdf-liteparse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mineru",
+      "requirement": "<4,>=3.4.4; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mineru",
+      "requirement": "<4,>=3.4.4; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mineru",
+      "requirement": "<4,>=3.4.4; extra == \"pdf-mineru\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "<2,>=1.16; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "odfpy",
+      "requirement": ">=1.4.1; extra == \"document\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "odfpy",
+      "requirement": ">=1.4.1; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "odfpy",
+      "requirement": ">=1.4.1; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "olefile",
+      "requirement": ">=0.47; extra == \"document\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "olefile",
+      "requirement": ">=0.47; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "olefile",
+      "requirement": ">=0.47; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "olefile",
+      "requirement": ">=0.47; extra == \"presentation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "<2,>=1.20; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "<2,>=1.20; extra == \"image-rapidocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "<2,>=1.20; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "<2,>=1.20; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "<2,>=1.20; extra == \"pdf-docling\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": ">=3.1.0; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": ">=3.1.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": ">=3.1.0; extra == \"spreadsheet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<2,>=1.45.2; extra == \"opentelemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<2,>=1.45.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2,>=1.45.1; extra == \"opentelemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2,>=1.45.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paddleocr",
+      "requirement": ">=3.0.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paddleocr",
+      "requirement": ">=3.0.0; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paddleocr",
+      "requirement": ">=3.0.0; extra == \"pdf-ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"image-rapidocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"image-tesseract\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "==25.0.0; extra == \"tables\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "==25.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3,>=2.13; extra == \"llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf",
+      "requirement": ">=1.24.0; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf",
+      "requirement": ">=1.24.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf",
+      "requirement": ">=1.24.0; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf",
+      "requirement": ">=1.24.0; extra == \"pdf-pymupdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.13; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.13; extra == \"image-tesseract\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.13; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.13; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.13; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "<10,>=9; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "<2,>=1.3; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "<8,>=7.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2,>=1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2,>=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-pptx",
+      "requirement": ">=1.0.0; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-pptx",
+      "requirement": ">=1.0.0; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-pptx",
+      "requirement": ">=1.0.0; extra == \"presentation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7,>=6.0; extra == \"llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qdrant-client",
+      "requirement": "<1.20,>=1.17; extra == \"qdrant\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "<4,>=3.1; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "<4,>=3.1; extra == \"image-rapidocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "<4,>=3.1; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "<4,>=3.1; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "<4,>=3.1; extra == \"pdf-docling\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "<6,>=5; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.28.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruff",
+      "requirement": "<1,>=0.12; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3,>=2.0; extra == \"control-plane\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3,>=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tiktoken",
+      "requirement": "<1,>=0.9; extra == \"chunking-tokens\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<0.26,>=0.25; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<0.26,>=0.25; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-bash",
+      "requirement": "<0.26,>=0.25; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-c",
+      "requirement": "<0.25,>=0.24; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-c-sharp",
+      "requirement": "<0.24,>=0.23; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-cpp",
+      "requirement": "<0.24,>=0.23; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-go",
+      "requirement": "<0.26,>=0.25; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-java",
+      "requirement": "<0.24,>=0.23; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-javascript",
+      "requirement": "<0.26,>=0.25; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-php",
+      "requirement": "<0.26,>=0.25; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-python",
+      "requirement": "<0.26,>=0.25; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-python",
+      "requirement": "<0.26,>=0.25; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-ruby",
+      "requirement": "<0.24,>=0.23; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-rust",
+      "requirement": "<0.25,>=0.24; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-typescript",
+      "requirement": "<0.24,>=0.23; extra == \"chunking-code\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-defusedxml",
+      "requirement": "<1,>=0.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-hvac",
+      "requirement": "<3,>=2.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-openpyxl",
+      "requirement": "<4,>=3.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-pyyaml",
+      "requirement": "<7,>=6.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-xlrd",
+      "requirement": "<3,>=2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xlrd",
+      "requirement": ">=2.0.1; extra == \"parsers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xlrd",
+      "requirement": ">=2.0.1; extra == \"parsers-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xlrd",
+      "requirement": ">=2.0.1; extra == \"spreadsheet\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/harborrag-adapters/json",
+      "collected_at": "2026-12-17T22:35:07.182461Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

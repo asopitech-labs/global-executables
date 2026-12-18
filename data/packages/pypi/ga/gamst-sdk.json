@@ -1,0 +1,759 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "gamst-sdk",
+  "first_version": {
+    "version": "0.4.0",
+    "published_at": "2026-11-23T05:42:46.870850Z",
+    "source_url": "https://pypi.org/pypi/gamst-sdk/json"
+  },
+  "last_version": {
+    "version": "0.6.0",
+    "published_at": "2026-11-24T17:38:48.179845Z",
+    "source_url": "https://pypi.org/pypi/gamst-sdk/json"
+  },
+  "dependency_version": "0.6.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "einops",
+      "requirement": "==0.4.1; extra == \"video-depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "einops",
+      "requirement": "==0.8.2; extra == \"sparsh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": "<2,>=1.0; extra == \"asr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ftfy",
+      "requirement": "==6.1.1; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "funasr",
+      "requirement": "==1.4.26; extra == \"vocal-expression-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-genai",
+      "requirement": ">=1.0; extra == \"gemini\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1,>=0.27; extra == \"providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<1,>=0.34; extra == \"depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<1,>=0.34; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "==0.36.0; extra == \"food\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "==0.36.0; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": "==1.3.2; extra == \"efficienttam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "iopath",
+      "requirement": ">=0.1.10; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mediapipe",
+      "requirement": "<0.11,>=0.10; extra == \"mediapipe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mediapipe",
+      "requirement": "==0.10.35; extra == \"environment-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mediapipe",
+      "requirement": "==0.10.35; extra == \"gaze\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "moonshine-voice",
+      "requirement": "==0.0.45; extra == \"moonshine\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "num2words",
+      "requirement": "==0.5.14; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2,>=1.26; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "==1.24.0; extra == \"video-depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"ced\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"diarization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"duplex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"efficientphys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"efficienttam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"environment-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"food\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"gaze\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"huggingface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"moonshine\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"rotation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"sparsh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"talknet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"visual-microphone\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"vocal-expression\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"vocal-expression-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"yoloe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": "==2.3.0; extra == \"efficienttam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": "==2.3.0; extra == \"vocal-expression-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnx",
+      "requirement": "==1.18.0; extra == \"vocal-expression-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "==1.23.2; extra == \"ced\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "==1.23.2; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "==1.23.2; extra == \"vocal-expression\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "==1.23.2; extra == \"vocal-expression-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "; extra == \"video-depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "<5,>=4.8; extra == \"gaze\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "<5,>=4.8; extra == \"rotation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "<5,>=4.8; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": ">=4.8; extra == \"efficientphys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpiv",
+      "requirement": "==0.26.1; extra == \"piv\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": "<13,>=10; extra == \"decision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"efficienttam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"food\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"gaze\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"huggingface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"rotation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"sparsh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=10; extra == \"yoloe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pywebrtc-audio",
+      "requirement": "==0.2.0; extra == \"duplex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyYAML",
+      "requirement": "==6.0.3; extra == \"vocal-expression-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "==3.10.0; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rfdetr",
+      "requirement": "==1.12.1; extra == \"detection\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "<1,>=0.4.3; extra == \"depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "<1,>=0.4.3; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "==0.7.0; extra == \"food\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "==0.7.0; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "==0.7.0; extra == \"sparsh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "==0.8.0; extra == \"diarization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.10; extra == \"talknet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.10; extra == \"visual-microphone\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sounddevice",
+      "requirement": "<1,>=0.4; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "timm",
+      "requirement": ">=1.0.17; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.2; extra == \"huggingface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.2; extra == \"vad\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.1.1; extra == \"video-depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.10.0; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"ced\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"diarization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"efficientphys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"efficienttam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"food\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"gaze\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"sparsh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"talknet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"vocal-expression-export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.8.0; extra == \"yoloe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.9.1; extra == \"decision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "==2.8.0; extra == \"ced\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "==0.16.1; extra == \"video-depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "==0.23.0; extra == \"efficienttam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "==0.23.0; extra == \"gaze\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "==0.23.0; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "==0.23.0; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "==0.23.0; extra == \"yoloe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "==0.24.1; extra == \"decision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": "; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": ">=4.66; extra == \"efficienttam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.45; extra == \"huggingface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.57.6; extra == \"depth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.57.6; extra == \"food\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.57.6; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==4.57.6; extra == \"smolvlm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==5.14.1; extra == \"decision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "==5.23.0; extra == \"diarization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing_extensions",
+      "requirement": "; extra == \"sam31-video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ultralytics",
+      "requirement": "==8.4.212; extra == \"yoloe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<16,>=13; extra == \"websocket\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/gamst-sdk/json",
+      "collected_at": "2026-12-17T22:35:07.182461Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}
