@@ -4,15 +4,15 @@
   "package": "eelbrain",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2013-10-07T18:35:10.288568Z",
-    "source_url": "https://pypi.org/pypi/eelbrain/json"
+    "published_at": "2013-10-07T18:35:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.43.0b6",
-    "published_at": "2026-11-23T12:08:06.529108Z",
-    "source_url": "https://pypi.org/pypi/eelbrain/json"
+    "published_at": "2026-11-23T12:08:06Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.41.2",
+  "dependency_version": "0.43.0b6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,6 +58,18 @@
       "optional": true
     },
     {
+      "name": "graphviz",
+      "requirement": "; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5io",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ipdb",
       "requirement": "; extra == \"gui\"",
       "kind": "optional",
@@ -76,12 +88,6 @@
       "optional": false
     },
     {
-      "name": "libclang",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "matplotlib",
       "requirement": ">=3.6",
       "kind": "runtime",
@@ -89,7 +95,13 @@
     },
     {
       "name": "mne",
-      "requirement": ">=1",
+      "requirement": ">=1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mne-bids",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -124,14 +136,14 @@
       "optional": true
     },
     {
-      "name": "psutils",
+      "name": "pymatreader",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pymatreader",
-      "requirement": null,
+      "name": "pyparsing",
+      "requirement": ">=3",
       "kind": "runtime",
       "optional": false
     },
@@ -178,6 +190,12 @@
       "optional": false
     },
     {
+      "name": "statsmodels",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "toml-sort",
       "requirement": "; extra == \"style\"",
       "kind": "optional",
@@ -191,7 +209,7 @@
     },
     {
       "name": "wxpython",
-      "requirement": "!=4.1.0,>=4.0.3; extra == \"gui\"",
+      "requirement": ">4.2.1; extra == \"gui\"",
       "kind": "optional",
       "optional": true
     },
@@ -205,9 +223,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/eelbrain/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

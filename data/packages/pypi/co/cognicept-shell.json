@@ -4,15 +4,15 @@
   "package": "cognicept-shell",
   "first_version": {
     "version": "0.0.9",
-    "published_at": "2020-06-17T02:04:15.731826Z",
-    "source_url": "https://pypi.org/pypi/cognicept-shell/json"
+    "published_at": "2020-06-17T02:04:15Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.8.8.dev0",
-    "published_at": "2025-10-03T09:49:08.671821Z",
-    "source_url": "https://pypi.org/pypi/cognicept-shell/json"
+    "published_at": "2025-10-03T09:49:08Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.8.0",
+  "dependency_version": "1.8.8.dev0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,25 @@
     },
     {
       "name": "boto3",
-      "requirement": ">=1.14.0",
+      "requirement": ">=1.14.0; python_version < \"3.10\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.30.0; python_version >= \"3.10\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "docker",
-      "requirement": "==5.0.3",
+      "requirement": "==5.0.3; python_version < \"3.10\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "docker",
+      "requirement": "==7.0.0; python_version >= \"3.10\"",
       "kind": "runtime",
       "optional": false
     },
@@ -76,6 +88,12 @@
       "optional": false
     },
     {
+      "name": "requests",
+      "requirement": "==2.31.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ruamel.yaml",
       "requirement": null,
       "kind": "runtime",
@@ -89,7 +107,13 @@
     },
     {
       "name": "urllib3",
-      "requirement": "==1.25.4",
+      "requirement": "!=2.2.0,<3,>=2.0.7; python_version >= \"3.10\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<1.27,>=1.25.4; python_version < \"3.10\"",
       "kind": "runtime",
       "optional": false
     },
@@ -103,9 +127,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/cognicept-shell/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

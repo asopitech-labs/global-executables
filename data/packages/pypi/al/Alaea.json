@@ -4,17 +4,23 @@
   "package": "Alaea",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2024-01-29T04:43:18.568641Z",
-    "source_url": "https://pypi.org/pypi/Alaea/json"
+    "published_at": "2024-01-29T04:43:18Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "4.0.1",
-    "published_at": "2026-12-09T10:59:07.181873Z",
-    "source_url": "https://pypi.org/pypi/Alaea/json"
+    "version": "4.3.4",
+    "published_at": "2026-12-18T11:18:18Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "4.0.1",
+  "dependency_version": "4.3.4",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "apscheduler",
+      "requirement": "<4,>=3.11.3",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "cftime",
       "requirement": null,
@@ -40,6 +46,12 @@
       "optional": false
     },
     {
+      "name": "h5py",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "matplotlib",
       "requirement": null,
       "kind": "runtime",
@@ -59,7 +71,7 @@
     },
     {
       "name": "pandas",
-      "requirement": null,
+      "requirement": ">=2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -83,7 +95,7 @@
     },
     {
       "name": "zstandard",
-      "requirement": "; extra == \"zstd\"",
+      "requirement": "; python_version < \"3.14\" and extra == \"zstd\"",
       "kind": "optional",
       "optional": true
     }
@@ -91,9 +103,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/Alaea/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

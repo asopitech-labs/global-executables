@@ -4,15 +4,15 @@
   "package": "holado",
   "first_version": {
     "version": "0.2.1",
-    "published_at": "2025-03-24T10:53:22.603066Z",
-    "source_url": "https://pypi.org/pypi/holado/json"
+    "published_at": "2025-03-24T10:53:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.24.0.dev2",
-    "published_at": "2026-12-16T13:24:27.887607Z",
-    "source_url": "https://pypi.org/pypi/holado/json"
+    "published_at": "2026-12-16T13:24:27Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.23.15",
+  "dependency_version": "0.24.0.dev2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -95,7 +95,13 @@
     },
     {
       "name": "docker",
-      "requirement": "; extra == \"docker\"",
+      "requirement": "; extra == \"container\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docker",
+      "requirement": "; extra == \"container-docker\"",
       "kind": "optional",
       "optional": true
     },
@@ -224,6 +230,24 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "jaraco-docker",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jaraco-docker",
+      "requirement": "; extra == \"container\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jaraco-docker",
+      "requirement": "; extra == \"container-docker\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "lxml",
@@ -370,6 +394,12 @@
       "optional": false
     },
     {
+      "name": "python-on-whales",
+      "requirement": "; extra == \"container-docker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "redis",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
@@ -481,9 +511,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/holado/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

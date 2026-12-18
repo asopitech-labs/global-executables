@@ -4,28 +4,34 @@
   "package": "catboost-dev",
   "first_version": {
     "version": "0.10.2.132",
-    "published_at": "2018-09-29T08:01:32.322964Z",
-    "source_url": "https://pypi.org/pypi/catboost-dev/json"
+    "published_at": "2018-09-29T08:01:32Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.2rc0",
-    "published_at": "2023-04-19T15:55:01.406556Z",
-    "source_url": "https://pypi.org/pypi/catboost-dev/json"
+    "published_at": "2023-04-19T15:55:01Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.26.1",
+  "dependency_version": "1.2rc0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "enum34",
-      "requirement": "; python_version < \"3.4\"",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "graphviz",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ipython",
+      "requirement": "; extra == 'widget'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipywidgets",
+      "requirement": "(<9.0,>=7.0) ; extra == 'widget'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "matplotlib",
@@ -35,13 +41,13 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=1.16.0",
+      "requirement": "(>=1.16.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pandas",
-      "requirement": ">=0.24.0",
+      "requirement": "(>=0.24)",
       "kind": "runtime",
       "optional": false
     },
@@ -62,14 +68,20 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "traitlets",
+      "requirement": "; extra == 'widget'",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/catboost-dev/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

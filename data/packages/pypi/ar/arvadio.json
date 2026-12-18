@@ -4,15 +4,15 @@
   "package": "arvadio",
   "first_version": {
     "version": "0.8.0",
-    "published_at": "2026-12-16T01:03:36.493788Z",
-    "source_url": "https://pypi.org/pypi/arvadio/json"
+    "published_at": "2026-12-16T01:03:36Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-12-16T01:52:21.481140Z",
-    "source_url": "https://pypi.org/pypi/arvadio/json"
+    "version": "0.11.0",
+    "published_at": "2026-12-16T16:46:40Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "filelock",
-      "requirement": "<4,>=3.20",
+      "requirement": "<5,>=4.5.2",
       "kind": "runtime",
       "optional": false
     },
@@ -70,6 +70,12 @@
       "optional": false
     },
     {
+      "name": "langgraph-checkpoint-postgres",
+      "requirement": "<4,>=3; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "langgraph-checkpoint-sqlite",
       "requirement": "<4,>=3.2; extra == \"dev\"",
       "kind": "optional",
@@ -100,6 +106,12 @@
       "optional": true
     },
     {
+      "name": "psycopg",
+      "requirement": "<4,>=3.2; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "PyJWT",
       "requirement": "<3,>=2.10; extra == \"dev\"",
       "kind": "optional",
@@ -113,7 +125,7 @@
     },
     {
       "name": "pypdf",
-      "requirement": "<8,>=5; extra == \"dev\"",
+      "requirement": "<8,>=7.3.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -145,9 +157,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/arvadio/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

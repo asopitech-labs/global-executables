@@ -4,34 +4,34 @@
   "package": "bionemo-ir",
   "first_version": {
     "version": "0.1.0rc0",
-    "published_at": "2026-09-10T02:41:07.756638Z",
-    "source_url": "https://pypi.org/pypi/bionemo-ir/json"
+    "published_at": "2026-09-10T02:41:07Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.3.0rc0",
-    "published_at": "2026-12-14T04:37:35.624373Z",
-    "source_url": "https://pypi.org/pypi/bionemo-ir/json"
+    "published_at": "2026-12-14T04:37:35Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.3.0rc0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiohttp",
-      "requirement": "<4,>=3.14.5",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "<4,>=3.14.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "biopython",
-      "requirement": ">=1.87",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.87; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "biotite",
-      "requirement": "<3,>=1.6.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "<3,>=1.6.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "certifi",
@@ -71,7 +71,7 @@
     },
     {
       "name": "filelock",
-      "requirement": "<4,>=3.32.7",
+      "requirement": "<5,>=4.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -83,9 +83,9 @@
     },
     {
       "name": "gemmi",
-      "requirement": "==0.7.5",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==0.7.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "huggingface_hub",
@@ -95,9 +95,9 @@
     },
     {
       "name": "kalign-python",
-      "requirement": "==3.6.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==3.6.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "lru-dict",
@@ -107,25 +107,55 @@
     },
     {
       "name": "modelcif",
-      "requirement": "==1.6",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==1.6; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "msgpack",
+      "requirement": "<2,>=1.2.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "multidict",
-      "requirement": ">=6.9.1",
+      "requirement": ">=6.9.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "opentelemetry-api",
-      "requirement": ">=1.45.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.45.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-proto",
+      "requirement": ">=1.45.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=13.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyasn1",
+      "requirement": ">=0.6.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": "<3,>=2",
+      "requirement": "<3,>=2.14.2",
       "kind": "runtime",
       "optional": false
     },
@@ -137,25 +167,31 @@
     },
     {
       "name": "ray",
-      "requirement": "==2.56.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==2.56.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rdkit",
-      "requirement": "==2025.9.6",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==2025.9.6; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scipy",
-      "requirement": "<2,>=1.13.1",
+      "requirement": "<2,>=1.13.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": ">=84.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torch",
-      "requirement": ">=2.11",
+      "requirement": ">=2.13",
       "kind": "runtime",
       "optional": false
     },
@@ -173,29 +209,29 @@
     },
     {
       "name": "uvloop",
-      "requirement": "==0.21.0; python_version < \"3.14\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==0.21.0; python_version < \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvloop",
-      "requirement": "==0.23.0; python_version >= \"3.14\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==0.23.0; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "virtualenv",
-      "requirement": ">=21.14.5",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=21.14.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/bionemo-ir/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

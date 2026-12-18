@@ -3,21 +3,33 @@
   "ecosystem": "pypi",
   "package": "damiao-motor",
   "first_version": {
-    "version": "1.0.1",
-    "published_at": "2025-11-28T02:27:46.264545Z",
-    "source_url": "https://pypi.org/pypi/damiao-motor/json"
+    "version": "0.1.0",
+    "published_at": "2025-11-27T11:02:54Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.0.7b2",
-    "published_at": "2026-06-16T05:32:06.850770Z",
-    "source_url": "https://pypi.org/pypi/damiao-motor/json"
+    "published_at": "2026-06-16T05:32:06Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.0.6",
+  "dependency_version": "1.0.7b2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "flask",
       "requirement": "<4.0,>=3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-sock",
+      "requirement": ">=0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gs_usb",
+      "requirement": ">=0.3; sys_platform == \"darwin\"",
       "kind": "runtime",
       "optional": false
     },
@@ -46,6 +58,12 @@
       "optional": false
     },
     {
+      "name": "pyusb",
+      "requirement": ">=1.2; sys_platform == \"darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.15.1; extra == \"docs\"",
       "kind": "optional",
@@ -55,9 +73,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/damiao-motor/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

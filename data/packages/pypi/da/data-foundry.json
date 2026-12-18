@@ -4,15 +4,15 @@
   "package": "data-foundry",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2026-04-29T16:37:27.832103Z",
-    "source_url": "https://pypi.org/pypi/data-foundry/json"
+    "published_at": "2026-04-29T16:37:27Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.0.6.dev20261215003228",
-    "published_at": "2026-12-15T00:33:56.825875Z",
-    "source_url": "https://pypi.org/pypi/data-foundry/json"
+    "published_at": "2026-12-15T00:33:56Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.0.5",
+  "dependency_version": "0.0.6.dev20261215003228",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,26 @@
       "optional": true
     },
     {
-      "name": "fastexcel",
+      "name": "data-foundry",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "data-foundry",
+      "requirement": "; extra == \"probes\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "data-foundry",
+      "requirement": "; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastexcel",
+      "requirement": "; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,6 +64,42 @@
       "optional": true
     },
     {
+      "name": "liac-arff",
+      "requirement": "; extra == \"build\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightgbm",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightgbm",
+      "requirement": "; extra == \"probes\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markdown-it-py",
+      "requirement": "; extra == \"curation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markdown-it-py",
+      "requirement": "; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"build\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": null,
       "kind": "runtime",
@@ -53,25 +107,25 @@
     },
     {
       "name": "openml",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "openpyxl",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pandas",
-      "requirement": null,
+      "requirement": "<4,>=2.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "polars",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
@@ -95,37 +149,67 @@
     },
     {
       "name": "python-calamine",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "<0.8; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pyyaml",
-      "requirement": "; extra == \"dev\"",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rdkit",
+      "requirement": "==2026.3.6; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "ruff",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "==0.15.15; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "scikit-learn",
-      "requirement": "; extra == \"tests\"",
+      "requirement": "<1.8,>=1.6; extra == \"benchmark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<1.8,>=1.6; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "scipy",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == \"benchmark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "seaborn",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "; extra == \"encodings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "skrub",
+      "requirement": "; extra == \"encodings\"",
       "kind": "optional",
       "optional": true
     },
@@ -149,7 +233,7 @@
     },
     {
       "name": "xlrd",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == \"build\"",
       "kind": "optional",
       "optional": true
     }
@@ -157,9 +241,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/data-foundry/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

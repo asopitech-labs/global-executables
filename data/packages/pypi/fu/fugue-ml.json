@@ -4,30 +4,96 @@
   "package": "fugue-ml",
   "first_version": {
     "version": "0.0.2",
-    "published_at": "2023-05-24T07:55:18.871758Z",
-    "source_url": "https://pypi.org/pypi/fugue-ml/json"
+    "published_at": "2023-05-24T07:55:18Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.0.3.dev3",
-    "published_at": "2023-08-20T06:59:43.080169Z",
-    "source_url": "https://pypi.org/pypi/fugue-ml/json"
+    "published_at": "2023-08-20T06:59:43Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.0.2",
+  "dependency_version": "0.0.3.dev3",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "fugue",
-      "requirement": "(>=0.8.4)",
+      "name": "dask-sql",
+      "requirement": "; extra == 'dask'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fsspec",
+      "requirement": ">=2023.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "fugue",
+      "requirement": "; extra == 'dask'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fugue",
+      "requirement": "; extra == 'ray'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fugue",
+      "requirement": "; extra == 'spark'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fugue",
+      "requirement": ">=0.8.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hnswlib",
+      "requirement": "; extra == 'hnswlib'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "; extra == 'openai'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "; extra == 'huggingface'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "threadpoolctl",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tiktoken",
+      "requirement": "; extra == 'openai'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == 'huggingface'",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/fugue-ml/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

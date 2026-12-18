@@ -3,31 +3,67 @@
   "ecosystem": "pypi",
   "package": "claude-worker",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-03-27T15:38:08.183828Z",
-    "source_url": "https://pypi.org/pypi/claude-worker/json"
+    "version": "0.1.1",
+    "published_at": "2025-08-11T07:48:30Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.12",
-    "published_at": "2026-04-04T04:30:25.250811Z",
-    "source_url": "https://pypi.org/pypi/claude-worker/json"
+    "published_at": "2026-04-04T04:30:25Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.12",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "claugs",
-      "requirement": ">=0.5.0",
+      "name": "claude-code-sdk",
+      "requirement": ">=0.0.19",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.100.0; extra == \"server\" or extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastmcp",
+      "requirement": ">=2.0.0; extra == \"mcp\" or extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.25.0; extra == \"mcp\" or extra == \"server\" or extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlmodel",
+      "requirement": ">=0.0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typer",
+      "requirement": ">=0.12.0; extra == \"server\" or extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.23.0; extra == \"server\" or extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/claude-worker/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

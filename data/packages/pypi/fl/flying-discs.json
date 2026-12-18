@@ -4,15 +4,15 @@
   "package": "flying-discs",
   "first_version": {
     "version": "0.0.0",
-    "published_at": "2023-03-11T13:02:37.119583Z",
-    "source_url": "https://pypi.org/pypi/flying-discs/json"
+    "published_at": "2023-03-11T13:02:37Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.6.0a0",
-    "published_at": "2026-03-28T21:41:32.955934Z",
-    "source_url": "https://pypi.org/pypi/flying-discs/json"
+    "published_at": "2026-03-28T21:41:32Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0a0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "; extra == \"style\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "diffrax",
+      "requirement": "==0.*",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "genbadge",
@@ -52,6 +58,12 @@
       "optional": true
     },
     {
+      "name": "jax",
+      "requirement": "; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "jupyter",
       "requirement": "; extra == \"jupyter\"",
       "kind": "optional",
@@ -71,13 +83,7 @@
     },
     {
       "name": "numpy",
-      "requirement": "; python_version > \"3.10\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "numpy",
-      "requirement": "<2.3.0; python_version <= \"3.10\"",
+      "requirement": "==2.*",
       "kind": "runtime",
       "optional": false
     },
@@ -107,13 +113,7 @@
     },
     {
       "name": "scipy",
-      "requirement": "; python_version > \"3.10\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "scipy",
-      "requirement": "<1.16.0; python_version <= \"3.10\"",
+      "requirement": "==1.*",
       "kind": "runtime",
       "optional": false
     },
@@ -127,9 +127,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/flying-discs/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

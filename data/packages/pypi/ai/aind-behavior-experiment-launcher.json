@@ -4,15 +4,15 @@
   "package": "aind-behavior-experiment-launcher",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2024-10-15T21:41:07.341945Z",
-    "source_url": "https://pypi.org/pypi/aind-behavior-experiment-launcher/json"
+    "published_at": "2024-10-15T21:41:07Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.5.0rc1",
-    "published_at": "2025-05-13T18:36:24.981598Z",
-    "source_url": "https://pypi.org/pypi/aind-behavior-experiment-launcher/json"
+    "published_at": "2025-05-13T18:36:24Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.4.2",
+  "dependency_version": "0.5.0rc1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -70,6 +70,12 @@
       "optional": true
     },
     {
+      "name": "cryptography",
+      "requirement": "; extra == \"aind-services\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "furo",
       "requirement": "; extra == \"docs\"",
       "kind": "optional",
@@ -82,8 +88,14 @@
       "optional": false
     },
     {
+      "name": "ms-active-directory",
+      "requirement": "; extra == \"aind-services\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
-      "requirement": "<3.0,>=2.7",
+      "requirement": ">=2.7",
       "kind": "runtime",
       "optional": false
     },
@@ -140,14 +152,20 @@
       "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "winkerberos",
+      "requirement": "; extra == \"aind-services\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/aind-behavior-experiment-launcher/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

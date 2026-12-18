@@ -4,17 +4,23 @@
   "package": "fiduswriter",
   "first_version": {
     "version": "3.7.0a1",
-    "published_at": "2019-07-07T20:46:00.125487Z",
-    "source_url": "https://pypi.org/pypi/fiduswriter/json"
+    "published_at": "2019-07-07T20:46:00Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "5.0.0rc1",
-    "published_at": "2026-12-09T21:54:23.120710Z",
-    "source_url": "https://pypi.org/pypi/fiduswriter/json"
+    "published_at": "2026-12-09T21:54:23Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "4.1.23",
+  "dependency_version": "5.0.0rc1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aethonan",
+      "requirement": "==2.8.5",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "autobahn",
       "requirement": "==26.7.1",
@@ -71,7 +77,7 @@
     },
     {
       "name": "django-npm-mjs",
-      "requirement": "==4.1.8",
+      "requirement": "==5.0.5",
       "kind": "runtime",
       "optional": false
     },
@@ -82,12 +88,6 @@
       "optional": false
     },
     {
-      "name": "fiduswriter-books",
-      "requirement": "~=4.1.5; extra == \"books\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "fiduswriter-citation-api-import",
       "requirement": "~=4.1.1; extra == \"citation-api-import\"",
       "kind": "optional",
@@ -96,12 +96,6 @@
     {
       "name": "fiduswriter-gitrepo-export",
       "requirement": "~=4.1.2; extra == \"gitrepo-export\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "fiduswriter-languagetool",
-      "requirement": "~=4.1.0; extra == \"languagetool\"",
       "kind": "optional",
       "optional": true
     },
@@ -130,16 +124,16 @@
       "optional": true
     },
     {
-      "name": "fiduswriter-website",
-      "requirement": "~=4.1.0; extra == \"website\"",
+      "name": "fiduswriter-vivliostyle",
+      "requirement": "~=5.0.0; extra == \"vivliostyle\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "granian",
-      "requirement": "==2.7.4",
-      "kind": "runtime",
-      "optional": false
+      "name": "fiduswriter-website",
+      "requirement": "~=4.1.0; extra == \"website\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "httpx",
@@ -161,9 +155,15 @@
     },
     {
       "name": "orjson",
-      "requirement": "; extra == \"orjson\"",
+      "requirement": "==3.13.0; platform_python_implementation != \"PyPy\" and extra == \"rust\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "orjson",
+      "requirement": "==3.13.0; platform_python_implementation != \"PyPy\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "Pillow",
@@ -173,25 +173,19 @@
     },
     {
       "name": "prosemirror",
-      "requirement": "; extra == \"prosemirror-python\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "prosemirror",
       "requirement": "==0.6.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "prosemirror-rs",
-      "requirement": "; extra == \"prosemirror-rust\"",
+      "requirement": "==0.5.2; platform_python_implementation != \"PyPy\" and extra == \"rust\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "prosemirror-rs",
-      "requirement": "==0.5.2",
+      "requirement": "==0.5.2; platform_python_implementation != \"PyPy\"",
       "kind": "runtime",
       "optional": false
     },
@@ -235,9 +229,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/fiduswriter/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

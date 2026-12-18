@@ -4,17 +4,23 @@
   "package": "fastcs",
   "first_version": {
     "version": "0.1a1",
-    "published_at": "2023-06-27T11:00:59.813647Z",
-    "source_url": "https://pypi.org/pypi/fastcs/json"
+    "published_at": "2023-06-27T11:00:59Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.15.1a2",
-    "published_at": "2026-12-09T16:00:43.631297Z",
-    "source_url": "https://pypi.org/pypi/fastcs/json"
+    "published_at": "2026-12-09T16:00:43Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.15.0",
+  "dependency_version": "2025.8.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aioca",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "aioserial",
       "requirement": null,
@@ -22,8 +28,8 @@
       "optional": false
     },
     {
-      "name": "fastapi",
-      "requirement": "; extra == \"rest\"",
+      "name": "copier",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -34,38 +40,14 @@
       "optional": false
     },
     {
-      "name": "fastcs",
-      "requirement": "; extra == \"all\"",
+      "name": "httpx",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "fastcs",
-      "requirement": "; extra == \"epics\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "IPython",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "jinja2",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "loguru",
-      "requirement": "~=0.7",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "numpy",
-      "requirement": "; extra == \"rest\"",
+      "name": "myst-parser",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -77,21 +59,33 @@
     },
     {
       "name": "p4p",
-      "requirement": "; extra == \"epicspva\"",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "p4p",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pipdeptree",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pvi",
-      "requirement": "~=0.14.4; extra == \"epicsca\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pvi",
-      "requirement": "~=0.14.4; extra == \"epicspva\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "~=0.10.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pydantic",
@@ -100,40 +94,100 @@
       "optional": false
     },
     {
-      "name": "pygelf",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "pydata-sphinx-theme",
+      "requirement": ">=0.12; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyright",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytango",
-      "requirement": "; extra == \"tango\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ruamel.yaml",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "softioc",
-      "requirement": ">=4.7.1; extra == \"epicsca\"",
+      "name": "pytest",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "stdio-socket",
-      "requirement": ">=1.4.1",
+      "name": "pytest-asyncio",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-benchmark",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-markdown-docs",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "softioc",
+      "requirement": ">=4.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "strawberry-graphql",
-      "requirement": "; extra == \"graphql\"",
+      "name": "sphinx-autobuild",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "sphinx-copybutton",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-design",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-togglebutton",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "strawberry-graphql",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tickit",
@@ -142,14 +196,20 @@
       "optional": true
     },
     {
-      "name": "uvicorn",
-      "requirement": ">=0.12.0; extra == \"graphql\"",
+      "name": "tickit",
+      "requirement": "~=0.4.3; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "uvicorn",
-      "requirement": ">=0.12.0; extra == \"rest\"",
+      "name": "tox-direct",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-mock",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     }
@@ -157,9 +217,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/fastcs/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

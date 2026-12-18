@@ -4,15 +4,15 @@
   "package": "ethnidata",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2025-11-09T00:35:15.269638Z",
-    "source_url": "https://pypi.org/pypi/ethnidata/json"
+    "published_at": "2025-11-09T00:35:15Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "5.1.0",
-    "published_at": "2026-12-06T08:28:05.416075Z",
-    "source_url": "https://pypi.org/pypi/ethnidata/json"
+    "version": "5.1.1",
+    "published_at": "2026-12-17T20:47:16Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "5.1.0",
+  "dependency_version": "5.1.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,13 @@
     },
     {
       "name": "mcp",
-      "requirement": ">=1.0; extra == \"mcp\"",
+      "requirement": "<2.0,>=1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2.0,>=1.0; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -62,6 +68,12 @@
       "requirement": ">=22.3.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
@@ -121,9 +133,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/ethnidata/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

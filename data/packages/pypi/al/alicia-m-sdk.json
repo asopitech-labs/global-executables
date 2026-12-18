@@ -4,22 +4,28 @@
   "package": "alicia-m-sdk",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2026-04-08T10:38:59.159824Z",
-    "source_url": "https://pypi.org/pypi/alicia-m-sdk/json"
+    "published_at": "2026-04-08T10:38:59Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.1.1rc2",
-    "published_at": "2026-05-25T08:33:31.973783Z",
-    "source_url": "https://pypi.org/pypi/alicia-m-sdk/json"
+    "published_at": "2026-05-25T08:33:31Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.1.0",
+  "dependency_version": "1.1.1rc2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "alicia_d_sdk",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alicia_d_sdk",
+      "requirement": "; extra == \"teleop\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "matplotlib",
@@ -59,13 +65,19 @@
     },
     {
       "name": "synria-robocore",
-      "requirement": ">=2.0.0alpha1",
+      "requirement": "<3.0,>=2.5.0rc3; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "synria-robocore",
+      "requirement": "<3.0,>=2.5.0rc3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "synriard",
-      "requirement": ">=1.2.1",
+      "requirement": "<2.0,>=1.2.2",
       "kind": "runtime",
       "optional": false
     },
@@ -85,9 +97,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/alicia-m-sdk/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

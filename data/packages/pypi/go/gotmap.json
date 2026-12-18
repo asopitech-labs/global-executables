@@ -4,26 +4,38 @@
   "package": "gotmap",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-11-20T01:16:42.479646Z",
-    "source_url": "https://pypi.org/pypi/gotmap/json"
+    "published_at": "2026-11-20T01:16:42Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.4.0",
-    "published_at": "2026-11-20T08:56:24.114128Z",
-    "source_url": "https://pypi.org/pypi/gotmap/json"
+    "published_at": "2026-11-20T08:56:24Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "grassmann-ot",
-      "requirement": ">=0.3.1",
+      "name": "anndata",
+      "requirement": ">=0.8",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "matplotlib",
-      "requirement": ">=3.5",
+      "name": "faiss-cpu",
+      "requirement": "; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-gpu",
+      "requirement": "; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grassmann-ot",
+      "requirement": ">=0.3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -32,6 +44,24 @@
       "requirement": ">=1.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scanpy",
@@ -53,17 +83,23 @@
     },
     {
       "name": "torch",
-      "requirement": ">=1.12",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.12; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=1.12; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/gotmap/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

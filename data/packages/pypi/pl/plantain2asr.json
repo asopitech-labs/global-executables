@@ -1,0 +1,735 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "plantain2asr",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-02-22T14:37:00Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "1.0.4",
+    "published_at": "2026-04-01T12:12:11Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "1.0.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"gigaam-v3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.27; extra == \"whisper\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bert-score",
+      "requirement": ">=0.3.13; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bert-score",
+      "requirement": ">=0.3.13; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bert-score",
+      "requirement": ">=0.3.13; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=2.14; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=2.14; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=2.14; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gensim",
+      "requirement": ">=4.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gensim",
+      "requirement": ">=4.3; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gensim",
+      "requirement": ">=4.3; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gigaam",
+      "requirement": ">=0.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gigaam",
+      "requirement": ">=0.1.0; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gigaam",
+      "requirement": ">=0.1.0; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gigaam",
+      "requirement": ">=0.1.0; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gigaam",
+      "requirement": ">=0.1.0; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gigaam",
+      "requirement": ">=0.1.0; extra == \"gigaam-v2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": ">=1.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": ">=1.3; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": ">=1.3; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": ">=1.3; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": ">=1.3; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hydra-core",
+      "requirement": ">=1.3; extra == \"gigaam-v3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jiwer",
+      "requirement": ">=3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "librosa",
+      "requirement": ">=0.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": ">=0.10; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": ">=0.10; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": ">=0.10; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": ">=0.10; extra == \"whisper\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.6; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.6; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.6; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "miniaudio",
+      "requirement": ">=1.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "miniaudio",
+      "requirement": ">=1.2; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "miniaudio",
+      "requirement": ">=1.2; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "miniaudio",
+      "requirement": ">=1.2; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "miniaudio",
+      "requirement": ">=1.2; extra == \"tone\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "miniaudio",
+      "requirement": ">=1.2; extra == \"tone-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "miniaudio",
+      "requirement": ">=1.2; extra == \"tone-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nemo_toolkit",
+      "requirement": ">=1.23; extra == \"canary\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "num2words",
+      "requirement": ">=0.5.13; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "num2words",
+      "requirement": ">=0.5.13; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "num2words",
+      "requirement": ">=0.5.13; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.23; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.23; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.23; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": ">=2.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": ">=2.3; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": ">=2.3; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": ">=2.3; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": ">=2.3; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": ">=2.3; extra == \"gigaam-v3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.16; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.16; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.16; extra == \"tone\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.16; extra == \"tone-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": ">=1.16; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": ">=1.16; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": ">=1.16; extra == \"tone-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1.5; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1.5; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymorphy3",
+      "requirement": ">=1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymorphy3",
+      "requirement": ">=1.0; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymorphy3",
+      "requirement": ">=1.0; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.2; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.2; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "seaborn",
+      "requirement": ">=0.12; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "seaborn",
+      "requirement": ">=0.12; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "seaborn",
+      "requirement": ">=0.12; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.1.99; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.1.99; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.1.99; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.1.99; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.1.99; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.1.99; extra == \"gigaam-v3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"gigaam-v3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<2.6,>=2.5; extra == \"whisper\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "<2.6,>=2.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "<2.6,>=2.5; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "<2.6,>=2.5; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "<2.6,>=2.5; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "<2.6,>=2.5; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "<2.6,>=2.5; extra == \"gigaam-v3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": ">=1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": ">=1.0; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": ">=1.0; extra == \"analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": ">=4.64",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"gigaam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"gigaam-v3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.40; extra == \"whisper\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vosk",
+      "requirement": ">=0.3.45; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vosk",
+      "requirement": ">=0.3.45; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vosk",
+      "requirement": ">=0.3.45; extra == \"asr-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vosk",
+      "requirement": ">=0.3.45; extra == \"asr-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vosk",
+      "requirement": ">=0.3.45; extra == \"vosk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": ">=0.16; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": ">=0.16; extra == \"all-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": ">=0.16; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

@@ -3,223 +3,103 @@
   "ecosystem": "pypi",
   "package": "codedoctor",
   "first_version": {
-    "version": "0.1.2",
-    "published_at": "2026-10-22T15:07:29.304904Z",
-    "source_url": "https://pypi.org/pypi/codedoctor/json"
+    "version": "0.1.0",
+    "published_at": "2026-02-19T13:04:57Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.17",
-    "published_at": "2026-12-16T03:23:48.971692Z",
-    "source_url": "https://pypi.org/pypi/codedoctor/json"
+    "published_at": "2026-12-16T03:23:48Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.17",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "coverage",
-      "requirement": ">=7.17.0; extra == \"coverage\"",
+      "name": "bandit",
+      "requirement": ">=1.7.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "jupytext",
-      "requirement": ">=1.19.6; extra == \"notebook\"",
+      "name": "bandit",
+      "requirement": ">=1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "black",
+      "requirement": ">=24.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "libcst",
-      "requirement": ">=1.9.0; extra == \"mutation\"",
+      "name": "black",
+      "requirement": ">=24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.10.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mutmut",
-      "requirement": ">=3.8.1; extra == \"mutation\"",
-      "kind": "optional",
-      "optional": true
+      "name": "mypy",
+      "requirement": ">=1.8",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "nbstripout",
-      "requirement": ">=0.9.1; sys_platform != \"linux\" and extra == \"notebook\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nbstripout-fast",
-      "requirement": ">=1.1.2; sys_platform == \"linux\" and extra == \"notebook\"",
+      "name": "pre-commit",
+      "requirement": ">=3.7.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": ">=9.2.0; extra == \"mutation\"",
+      "requirement": ">=8.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pyyaml",
-      "requirement": ">=6.0.3",
+      "name": "pytest",
+      "requirement": ">=8",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rignore",
-      "requirement": ">=0.8.1",
+      "name": "rich",
+      "requirement": ">=13.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": ">=13.7",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "ruamel-yaml",
-      "requirement": ">=0.18.6",
+      "name": "ruff",
+      "requirement": ">=0.8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.9",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "tomlkit",
-      "requirement": ">=0.15.2; extra == \"mutation\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tomlkit",
-      "requirement": ">=0.15.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "torch",
-      "requirement": "; extra == \"cpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "; extra == \"cu126\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "; extra == \"cu128\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "; extra == \"cu130\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "; extra == \"cu132\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "; extra == \"cu134\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchao",
-      "requirement": "; extra == \"cpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchao",
-      "requirement": "; extra == \"cu126\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchao",
-      "requirement": "; extra == \"cu128\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchao",
-      "requirement": "; extra == \"cu130\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchao",
-      "requirement": "; extra == \"cu132\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchao",
-      "requirement": "; extra == \"cu134\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": "; extra == \"cpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": "; extra == \"cu126\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": "; extra == \"cu128\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": "; extra == \"cu130\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": "; extra == \"cu132\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": "; extra == \"cu134\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "treekle",
-      "requirement": ">=0.4.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "typing-extensions",
-      "requirement": ">=4.16.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "wrapt",
-      "requirement": ">=2.5.2; extra == \"mutation\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/codedoctor/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

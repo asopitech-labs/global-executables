@@ -4,17 +4,23 @@
   "package": "flow.record",
   "first_version": {
     "version": "0.0",
-    "published_at": "2022-09-16T12:24:03.871656Z",
-    "source_url": "https://pypi.org/pypi/flow.record/json"
+    "published_at": "2022-09-16T12:24:03Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "3.22.dev25",
-    "published_at": "2026-11-19T16:16:40.448943Z",
-    "source_url": "https://pypi.org/pypi/flow.record/json"
+    "published_at": "2026-11-19T16:16:40Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "3.21",
+  "dependency_version": "3.22.dev25",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "backports.zstd",
+      "requirement": "; python_version < \"3.14\" and extra == \"compression\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "duckdb",
       "requirement": "; platform_python_implementation != \"PyPy\" and extra == \"duckdb\"",
@@ -47,7 +53,7 @@
     },
     {
       "name": "lz4",
-      "requirement": "; extra == \"compression\"",
+      "requirement": "; platform_python_implementation != \"PyPy\" and extra == \"compression\"",
       "kind": "optional",
       "optional": true
     },
@@ -92,20 +98,14 @@
       "requirement": "; platform_system == \"Windows\"",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "zstandard",
-      "requirement": "; platform_python_implementation != \"PyPy\" and extra == \"compression\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/flow.record/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

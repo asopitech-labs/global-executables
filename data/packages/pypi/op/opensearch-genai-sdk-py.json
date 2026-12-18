@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "opensearch-genai-sdk-py",
+  "first_version": {
+    "version": "0.2.1",
+    "published_at": "2026-02-26T19:29:45Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.2.5",
+    "published_at": "2026-02-27T07:50:07Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.2.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bandit",
+      "requirement": ">=1.7.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.29.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.29.0; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<2,>=1.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": "<2,>=1.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<2,>=1.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-agno",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-agno",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-alephalpha",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-alephalpha",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-anthropic",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-anthropic",
+      "requirement": ">=0.52.0; extra == \"anthropic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-anthropic",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-bedrock",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-bedrock",
+      "requirement": ">=0.52.0; extra == \"bedrock\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-bedrock",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-chromadb",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-chromadb",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-cohere",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-cohere",
+      "requirement": ">=0.52.0; extra == \"cohere\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-cohere",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-crewai",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-crewai",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-google-generativeai",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-google-generativeai",
+      "requirement": ">=0.52.0; extra == \"google\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-google-generativeai",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-groq",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-groq",
+      "requirement": ">=0.52.0; extra == \"groq\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-groq",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-haystack",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-haystack",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-lancedb",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-lancedb",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-langchain",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-langchain",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-langchain",
+      "requirement": ">=0.52.0; extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-llamaindex",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-llamaindex",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-llamaindex",
+      "requirement": ">=0.52.0; extra == \"llamaindex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-marqo",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-marqo",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-mcp",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-mcp",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-milvus",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-milvus",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-mistralai",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-mistralai",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-mistralai",
+      "requirement": ">=0.52.0; extra == \"mistral\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-ollama",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-ollama",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-ollama",
+      "requirement": ">=0.52.0; extra == \"ollama\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai",
+      "requirement": ">=0.52.0; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai-agents",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai-agents",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-openai-agents",
+      "requirement": ">=0.52.0; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-pinecone",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-pinecone",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-qdrant",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-qdrant",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-replicate",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-replicate",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-sagemaker",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-sagemaker",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-together",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-together",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-transformers",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-transformers",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-vertexai",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-vertexai",
+      "requirement": ">=0.52.0; extra == \"google\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-vertexai",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-voyageai",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-voyageai",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-watsonx",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-watsonx",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-weaviate",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-weaviate",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-writer",
+      "requirement": ">=0.52.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-writer",
+      "requirement": ">=0.52.0; extra == \"instrumentors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2,>=1.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.21; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safety",
+      "requirement": ">=2.3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

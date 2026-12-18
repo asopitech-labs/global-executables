@@ -4,15 +4,15 @@
   "package": "andrew-test-weave",
   "first_version": {
     "version": "0.51.34.dev0",
-    "published_at": "2025-02-13T22:26:32.232596Z",
-    "source_url": "https://pypi.org/pypi/andrew-test-weave/json"
+    "published_at": "2025-02-13T22:26:32Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.52.23.dev0",
-    "published_at": "2025-12-10T00:36:52.088713Z",
-    "source_url": "https://pypi.org/pypi/andrew-test-weave/json"
+    "published_at": "2025-12-10T00:36:52Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.51.37",
+  "dependency_version": "0.52.23.dev0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,26 @@
       "optional": true
     },
     {
+      "name": "autogen-agentchat",
+      "requirement": ">=0.5.7; python_version >= \"3.10\" and extra == \"autogen\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": "<12.26.0,>=12.24.0; extra == \"trace-server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "boto3",
       "requirement": "; extra == \"bedrock\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34.0; extra == \"trace-server\"",
       "kind": "optional",
       "optional": true
     },
@@ -35,19 +53,37 @@
     },
     {
       "name": "chromadb",
-      "requirement": ">=0.5.0; extra == \"langchain\"",
+      "requirement": ">=0.5.0; python_version >= \"3.10\" and extra == \"langchain\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "clickhouse-connect",
-      "requirement": "==0.7.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
+      "name": "click",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "cohere",
-      "requirement": "<5.9.3,>=5.9.1; extra == \"cohere\"",
+      "requirement": ">=5.13.5; extra == \"cohere\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crewai",
+      "requirement": "<=0.108.0,>=0.100.1; (python_version >= \"3.10\" and python_version <= \"3.13\" and platform_python_implementation != \"PyPy\") and extra == \"crewai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crewai-tools",
+      "requirement": ">=0.38.0; (python_version >= \"3.10\" and python_version <= \"3.13\" and platform_python_implementation != \"PyPy\") and extra == \"crewai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ddtrace",
+      "requirement": ">=2.7.0; extra == \"trace-server\"",
       "kind": "optional",
       "optional": true
     },
@@ -59,43 +95,37 @@
     },
     {
       "name": "dspy",
-      "requirement": ">=0.1.5; extra == \"dspy\"",
+      "requirement": ">=3.0.0; python_version >= \"3.10\" and extra == \"dspy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "emoji",
-      "requirement": ">=2.12.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "fastapi",
-      "requirement": ">=0.110.0; extra == \"test\"",
+      "requirement": ">=2.12.1; extra == \"trace-server\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "filelock",
-      "requirement": "; extra == \"test\"",
+      "name": "google-cloud-storage",
+      "requirement": ">=2.7.0; extra == \"trace-server\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "flask",
-      "requirement": "; extra == \"test\"",
+      "name": "google-genai",
+      "requirement": "<=1.23.0,>=1.0.0; python_version >= \"3.10\" and extra == \"google-genai\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "google-generativeai",
-      "requirement": ">=0.8.3; extra == \"google-ai-studio\"",
+      "name": "google-genai",
+      "requirement": ">=1.5.0; extra == \"instructor\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "gql",
-      "requirement": null,
+      "requirement": ">=3.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -106,8 +136,8 @@
       "optional": true
     },
     {
-      "name": "httpx",
-      "requirement": "; extra == \"test\"",
+      "name": "huggingface-hub",
+      "requirement": "<1.0.0,>=0.28.1; extra == \"smolagents\"",
       "kind": "optional",
       "optional": true
     },
@@ -118,14 +148,14 @@
       "optional": true
     },
     {
-      "name": "instructor",
-      "requirement": "<1.7.0,>=1.4.3; python_version <= \"3.9\" and extra == \"instructor\"",
+      "name": "huggingface-hub",
+      "requirement": ">=0.28.1; extra == \"scorers\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "instructor",
-      "requirement": ">=1.4.3; python_version > \"3.9\" and extra == \"instructor\"",
+      "requirement": "<1.11.0,>=1.4.3; extra == \"instructor\"",
       "kind": "optional",
       "optional": true
     },
@@ -136,20 +166,50 @@
       "optional": false
     },
     {
-      "name": "langchain-community",
-      "requirement": ">=0.2.1; extra == \"langchain\"",
+      "name": "langchain-anthropic",
+      "requirement": ">=0.3.15; python_version >= \"3.10\" and extra == \"langchain\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "langchain-core",
-      "requirement": ">=0.2.1; extra == \"langchain\"",
+      "name": "langchain-cohere",
+      "requirement": ">=0.4.5; python_version >= \"3.10\" and extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": ">=0.2.1; python_version >= \"3.10\" and extra == \"langchain\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "langchain-core",
       "requirement": ">=0.2.1; extra == \"langchain-nvidia-ai-endpoints\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-core",
+      "requirement": ">=0.2.1; python_version >= \"3.10\" and extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-genai",
+      "requirement": ">=2.1.5; python_version >= \"3.10\" and extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-google-vertexai",
+      "requirement": ">=2.0.24; (platform_python_implementation != \"PyPy\" and python_version >= \"3.10\") and extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-litellm",
+      "requirement": ">=0.2.2; python_version >= \"3.10\" and extra == \"langchain\"",
       "kind": "optional",
       "optional": true
     },
@@ -161,13 +221,7 @@
     },
     {
       "name": "langchain-openai",
-      "requirement": ">=0.1.7; extra == \"langchain\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "lazydocs",
-      "requirement": "; extra == \"docs\"",
+      "requirement": ">=0.1.7; python_version >= \"3.10\" and extra == \"langchain\"",
       "kind": "optional",
       "optional": true
     },
@@ -179,19 +233,13 @@
     },
     {
       "name": "litellm",
-      "requirement": "<=1.49.1; extra == \"dspy\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "litellm",
-      "requirement": "<=1.49.1; extra == \"notdiamond\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "litellm",
       "requirement": ">=1.36.1; extra == \"litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.36.1; extra == \"trace-server\"",
       "kind": "optional",
       "optional": true
     },
@@ -202,20 +250,26 @@
       "optional": true
     },
     {
+      "name": "litellm",
+      "requirement": ">=1.58; python_version >= \"3.10\" and extra == \"smolagents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "llama-index",
       "requirement": ">=0.10.35; extra == \"llamaindex\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mistralai",
-      "requirement": "<1.0.0,>=0.1.8; extra == \"mistral0\"",
+      "name": "mcp",
+      "requirement": "<1.10.0,>=1.6.0; python_version >= \"3.10\" and extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mistralai",
-      "requirement": ">=1.0.0; extra == \"mistral1\"",
+      "requirement": ">=1.0.0; extra == \"mistral\"",
       "kind": "optional",
       "optional": true
     },
@@ -232,44 +286,92 @@
       "optional": true
     },
     {
-      "name": "nbconvert",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nbformat",
-      "requirement": "; extra == \"docs\"",
+      "name": "moviepy",
+      "requirement": "<=1.0.3; extra == \"video-support\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "notdiamond",
-      "requirement": ">=0.3.21; extra == \"notdiamond\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nox",
-      "requirement": "; extra == \"test\"",
+      "requirement": ">=0.4.9; (platform_python_implementation != \"PyPy\" and python_version > \"3.10\" and python_version < \"3.13\") and extra == \"notdiamond\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": ">1.21.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">1.21.0; extra == \"scorers\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "openai",
-      "requirement": ">=1.0.0; extra == \"openai\"",
+      "requirement": "<1.100.0,>=1.99.9; extra == \"crewai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<1.100.0,>=1.99.9; extra == \"instructor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<1.100.0,>=1.99.9; extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<1.100.0,>=1.99.9; extra == \"litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<1.100.0,>=1.99.9; extra == \"llamaindex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<1.100.0,>=1.99.9; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<1.100.0,>=1.99.9; extra == \"smolagents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai-agents",
+      "requirement": ">=0.0.4; extra == \"openai-agents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openinference-semantic-conventions",
+      "requirement": ">=0.1.17; extra == \"trace-server\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp",
-      "requirement": "; extra == \"langchain\"",
+      "requirement": "; python_version >= \"3.10\" and extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-proto",
+      "requirement": ">=1.12.0; extra == \"trace-server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-semantic-conventions-ai",
+      "requirement": ">=0.4.3; extra == \"trace-server\"",
       "kind": "optional",
       "optional": true
     },
@@ -281,19 +383,49 @@
     },
     {
       "name": "pandas",
-      "requirement": ">=2.2.3; extra == \"pandas-test\"",
+      "requirement": ">=2.0.0; extra == \"notdiamond\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pillow",
-      "requirement": "; extra == \"test\"",
+      "requirement": ">=11.1.0; extra == \"google-genai\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "playwright",
-      "requirement": "; extra == \"docs\"",
+      "name": "pip",
+      "requirement": ">=20.0; extra == \"scorers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polyfile-weave",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "presidio-analyzer",
+      "requirement": "==2.2.357; python_version < \"3.13\" and extra == \"presidio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "presidio-analyzer",
+      "requirement": ">=2.2.0; extra == \"scorers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "presidio-anonymizer",
+      "requirement": "==2.2.357; python_version < \"3.13\" and extra == \"presidio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "presidio-anonymizer",
+      "requirement": ">=2.2.0; extra == \"scorers\"",
       "kind": "optional",
       "optional": true
     },
@@ -305,49 +437,7 @@
     },
     {
       "name": "pysqlite3",
-      "requirement": "; extra == \"langchain\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": ">=8.2.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": ">=0.23.6; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": ">=5.0.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-recording",
-      "requirement": ">=0.13.2; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-rerunfailures",
-      "requirement": ">=12.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-rerunfailures",
-      "requirement": ">=14.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-xdist",
-      "requirement": ">=3.1.0; extra == \"test\"",
+      "requirement": "; (platform_system == \"Linux\" and python_version >= \"3.10\") and extra == \"langchain\"",
       "kind": "optional",
       "optional": true
     },
@@ -359,19 +449,49 @@
     },
     {
       "name": "rich",
-      "requirement": null,
+      "requirement": "; extra == \"rich\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.5.2; extra == \"scorers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=3.3.1; extra == \"scorers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.2.0; extra == \"scorers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentry-sdk",
+      "requirement": "<3.0.0,>=2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "shapely",
-      "requirement": "<=2.0.6; extra == \"vertexai\"",
+      "requirement": "<=2.0.6; platform_python_implementation != \"PyPy\" and extra == \"vertexai\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sqlparse",
-      "requirement": "==0.5.0; extra == \"test\"",
+      "name": "smolagents",
+      "requirement": "<1.19.0,>=1.17.0; python_version >= \"3.10\" and extra == \"smolagents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.38; extra == \"smolagents\"",
       "kind": "optional",
       "optional": true
     },
@@ -382,30 +502,60 @@
       "optional": false
     },
     {
-      "name": "uvicorn",
-      "requirement": ">=0.27.0; extra == \"test\"",
+      "name": "torch",
+      "requirement": ">=2.4.1; extra == \"scorers\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "vcrpy",
-      "requirement": ">=7.0.0; extra == \"test\"",
+      "name": "transformers",
+      "requirement": ">=4.51.1; extra == \"scorers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tzdata",
+      "requirement": "; platform_system == \"Windows\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "verdict",
+      "requirement": ">=0.2.3; (platform_python_implementation != \"PyPy\" and python_version < \"3.13\") and extra == \"verdict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "verifiers",
+      "requirement": "<0.1.4,>=0.1.3.post0; python_version >= \"3.11\" and extra == \"verifiers\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "vertexai",
-      "requirement": ">=1.70.0; extra == \"vertexai\"",
+      "requirement": ">=1.70.0; (platform_python_implementation != \"PyPy\" and python_version < \"3.13\") and extra == \"vertexai\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": ">=0.17.1; extra == \"wandb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": ">=0.17.1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/andrew-test-weave/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

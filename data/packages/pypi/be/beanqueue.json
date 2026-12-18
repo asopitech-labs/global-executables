@@ -4,15 +4,15 @@
   "package": "beanqueue",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2024-05-17T01:52:14.282095Z",
-    "source_url": "https://pypi.org/pypi/beanqueue/json"
+    "published_at": "2024-05-17T01:52:14Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.0.0rc2",
-    "published_at": "2026-09-30T06:50:51.372795Z",
-    "source_url": "https://pypi.org/pypi/beanqueue/json"
+    "published_at": "2026-09-30T06:50:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.2.0",
+  "dependency_version": "2.0.0rc2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "click",
       "requirement": "<9,>=8.1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4,>=3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -46,6 +52,18 @@
       "optional": false
     },
     {
+      "name": "starlette",
+      "requirement": "<2,>=0.27; extra == \"metrics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1,>=0.30.0; extra == \"metrics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "venusian",
       "requirement": "<4,>=3.1.0",
       "kind": "runtime",
@@ -55,9 +73,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/beanqueue/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

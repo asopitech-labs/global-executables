@@ -4,15 +4,15 @@
   "package": "brightpath",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2025-11-07T17:06:33.584370Z",
-    "source_url": "https://pypi.org/pypi/brightpath/json"
+    "published_at": "2025-11-07T17:06:33Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.0.0a17",
-    "published_at": "2026-11-26T14:14:02.005767Z",
-    "source_url": "https://pypi.org/pypi/brightpath/json"
+    "published_at": "2026-11-26T14:14:02Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.0.4",
+  "dependency_version": "1.0.0a17",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -46,8 +46,26 @@
       "optional": true
     },
     {
-      "name": "prettytable",
-      "requirement": ">=3",
+      "name": "jsonschema",
+      "requirement": "<5,>=4.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lxml",
+      "requirement": "<7,>=4.9.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "olca-schema",
+      "requirement": "<3,>=2.6.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyecospold",
+      "requirement": "<5,>=4",
       "kind": "runtime",
       "optional": false
     },
@@ -88,6 +106,18 @@
       "optional": true
     },
     {
+      "name": "Sphinx",
+      "requirement": "<9,>=7.2; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": ">=6.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "XlsxWriter",
       "requirement": ">=3",
       "kind": "runtime",
@@ -97,9 +127,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/brightpath/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

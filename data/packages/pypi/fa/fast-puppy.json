@@ -3,71 +3,83 @@
   "ecosystem": "pypi",
   "package": "fast-puppy",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-06-06T08:45:48.361735Z",
-    "source_url": "https://pypi.org/pypi/fast-puppy/json"
+    "version": "0.0.498",
+    "published_at": "2026-05-09T06:14:14Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.11.0",
-    "published_at": "2026-06-08T20:13:11.761241Z",
-    "source_url": "https://pypi.org/pypi/fast-puppy/json"
+    "published_at": "2026-06-08T20:13:11Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "1.5.9",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "aiofiles",
+      "requirement": ">=24.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "anthropic",
-      "requirement": "<0.80.0,>=0.79.0",
+      "requirement": "<1,>=0.100.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "azure-identity",
+      "requirement": ">=1.25.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.35.0; extra == \"bedrock\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cython",
+      "requirement": ">=3.2.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "httpx",
-      "requirement": ">=0.24.1",
+      "requirement": ">=0.28.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "json-repair",
-      "requirement": ">=0.46.2",
+      "requirement": ">=0.59.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "mcp",
-      "requirement": ">=1.9.4",
+      "name": "mitmproxy",
+      "requirement": ">=11.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "openai",
-      "requirement": ">=1.99.1",
+      "requirement": ">=2.36.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pillow",
-      "requirement": ">=10.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pillow",
-      "requirement": ">=10.0.0; extra == \"images\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=12.2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "playwright",
-      "requirement": ">=1.40.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "playwright",
-      "requirement": ">=1.40.0; extra == \"browser\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.59.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "prompt-toolkit",
@@ -77,43 +89,49 @@
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.13",
+      "requirement": ">=2.13.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic-ai-slim",
-      "requirement": "==1.56.0",
+      "requirement": ">=1.93.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyfiglet",
+      "requirement": ">=1.0.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "python-dotenv",
-      "requirement": ">=1.0.0",
+      "requirement": ">=1.2.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rapidfuzz",
-      "requirement": ">=3.13.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "requests",
-      "requirement": ">=2.28.0",
+      "requirement": ">=3.14.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rich",
-      "requirement": ">=13.4.2",
+      "requirement": ">=15.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ripgrep",
-      "requirement": "==14.1.0",
+      "requirement": "<16,>=14.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "setuptools",
+      "requirement": ">=82.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -124,8 +142,38 @@
       "optional": false
     },
     {
+      "name": "tree-sitter",
+      "requirement": ">=0.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tree-sitter-go",
+      "requirement": ">=0.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tree-sitter-javascript",
+      "requirement": ">=0.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tree-sitter-python",
+      "requirement": ">=0.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "typer",
-      "requirement": ">=0.12.0",
+      "requirement": ">=0.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=15.0",
       "kind": "runtime",
       "optional": false
     }
@@ -133,9 +181,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/fast-puppy/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

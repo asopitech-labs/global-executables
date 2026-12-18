@@ -4,20 +4,26 @@
   "package": "atropos",
   "first_version": {
     "version": "1.0",
-    "published_at": "2016-07-28T17:43:22.028774Z",
-    "source_url": "https://pypi.org/pypi/atropos/json"
+    "published_at": "2016-07-28T17:43:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.1.32",
-    "published_at": "2023-12-07T17:58:51.046912Z",
-    "source_url": "https://pypi.org/pypi/atropos/json"
+    "published_at": "2023-12-07T17:58:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.1.32",
+  "dependency_version": "2.0.0a7",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "cython",
-      "requirement": ">=0.25.2",
+      "name": "bamnostic",
+      "requirement": "; extra == 'bamnostic'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Cython",
+      "requirement": "(>=0.25.2)",
       "kind": "runtime",
       "optional": false
     },
@@ -34,36 +40,54 @@
       "optional": true
     },
     {
+      "name": "loguru",
+      "requirement": "(>=0.4.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ngstream",
+      "requirement": "(>=0.2.2) ; extra == 'sra'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pokrok",
+      "requirement": "(>=0.2.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "progressbar2",
       "requirement": "; extra == 'progressbar'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pysam",
-      "requirement": "; extra == 'pysam'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "srastream",
-      "requirement": ">=0.1.3 ; extra == 'sra'",
-      "kind": "optional",
-      "optional": true
+      "name": "setuptools",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tqdm",
       "requirement": "; extra == 'tqdm'",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "xphyle",
+      "requirement": "(>=4.2.2)",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/atropos/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

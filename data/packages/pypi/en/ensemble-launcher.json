@@ -4,15 +4,15 @@
   "package": "ensemble-launcher",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-08-23T20:01:21.853032Z",
-    "source_url": "https://pypi.org/pypi/ensemble-launcher/json"
+    "published_at": "2026-08-23T20:01:21Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.2.0rc2",
-    "published_at": "2026-11-21T01:55:49.211286Z",
-    "source_url": "https://pypi.org/pypi/ensemble-launcher/json"
+    "version": "0.2.1",
+    "published_at": "2026-12-18T04:20:39Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -82,8 +82,20 @@
       "optional": true
     },
     {
+      "name": "pre-commit",
+      "requirement": "; extra == \"dev-core\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "py-spy",
+      "requirement": "; extra == \"profiling\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
-      "requirement": null,
+      "requirement": ">=2.10",
       "kind": "runtime",
       "optional": false
     },
@@ -110,6 +122,12 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": ">=5; extra == \"mailbox\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "typer",
@@ -139,9 +157,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/ensemble-launcher/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

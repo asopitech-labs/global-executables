@@ -4,15 +4,15 @@
   "package": "colmena-graph-mcp",
   "first_version": {
     "version": "0.2.1",
-    "published_at": "2026-12-17T21:21:48.211258Z",
-    "source_url": "https://pypi.org/pypi/colmena-graph-mcp/json"
+    "published_at": "2026-12-17T21:21:48Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.2.3",
-    "published_at": "2026-12-17T22:24:54.956536Z",
-    "source_url": "https://pypi.org/pypi/colmena-graph-mcp/json"
+    "version": "0.4.0",
+    "published_at": "2026-12-17T23:31:19Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.2.3",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,14 +22,8 @@
       "optional": true
     },
     {
-      "name": "duckdb",
-      "requirement": ">=2.0.0; extra == \"analytics\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "duckdb",
-      "requirement": ">=2.0.0; extra == \"dev\"",
+      "name": "fastembed",
+      "requirement": ">=0.10.0; extra == \"semantic\"",
       "kind": "optional",
       "optional": true
     },
@@ -41,9 +35,15 @@
     },
     {
       "name": "mcp",
-      "requirement": ">=2.3.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.3.0; extra == \"bench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": ">=2.3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "mypy",
@@ -65,9 +65,9 @@
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.0.0; extra == \"memory\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2.12.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pytest",
@@ -122,44 +122,14 @@
       "requirement": ">=0.7.0; extra == \"bench\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "tree-sitter",
-      "requirement": ">=0.22.0; extra == \"polyglot\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tree-sitter-go",
-      "requirement": "; extra == \"polyglot\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tree-sitter-javascript",
-      "requirement": "; extra == \"polyglot\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tree-sitter-rust",
-      "requirement": "; extra == \"polyglot\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tree-sitter-typescript",
-      "requirement": "; extra == \"polyglot\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/colmena-graph-mcp/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -4,15 +4,15 @@
   "package": "baseplate",
   "first_version": {
     "version": "0.13.1.1",
-    "published_at": "2016-08-07T22:21:20.002049Z",
-    "source_url": "https://pypi.org/pypi/baseplate/json"
+    "published_at": "2016-08-07T22:21:20Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.7.2b4",
-    "published_at": "2025-01-21T16:47:38.467392Z",
-    "source_url": "https://pypi.org/pypi/baseplate/json"
+    "published_at": "2025-01-21T16:47:38Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.7.1",
+  "dependency_version": "2.7.2b4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,13 @@
     },
     {
       "name": "confluent-kafka",
-      "requirement": ">=2.3.0; extra == \"kafka\"",
+      "requirement": ">=2.3.0; python_version < \"3.13\" and extra == \"kafka\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "confluent-kafka",
+      "requirement": ">=2.6.0; python_version >= \"3.13\" and extra == \"kafka\"",
       "kind": "optional",
       "optional": true
     },
@@ -47,7 +53,25 @@
     },
     {
       "name": "gevent",
-      "requirement": ">=23.9.1",
+      "requirement": ">=23.9.1; python_version < \"3.13\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gevent",
+      "requirement": ">=24.10.3; python_version >= \"3.13\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "greenlet",
+      "requirement": ">=3.1.1; python_version >= \"3.13\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grpcio",
+      "requirement": ">=1.66.2; python_version >= \"3.13\"",
       "kind": "runtime",
       "optional": false
     },
@@ -62,6 +86,12 @@
       "requirement": ">=5.3.3; extra == \"amqp\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "legacy-cgi",
+      "requirement": "; python_version >= \"3.13\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "objgraph",
@@ -131,9 +161,21 @@
     },
     {
       "name": "psycopg2",
-      "requirement": "<3.0.0,>=2.0.0; extra == \"psycopg2\"",
+      "requirement": ">=2.0.0; python_version < \"3.13\" and extra == \"psycopg2\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "psycopg2",
+      "requirement": ">=2.9.10; python_version >= \"3.13\" and extra == \"psycopg2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-core",
+      "requirement": ">=2.20.0; python_version >= \"3.13\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pymemcache",
@@ -185,7 +227,7 @@
     },
     {
       "name": "sentry-sdk",
-      "requirement": "<2.0,>=1.35.0; extra == \"sentry\"",
+      "requirement": "<2.0,>=1.40.6; extra == \"sentry\"",
       "kind": "optional",
       "optional": true
     },
@@ -211,9 +253,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/baseplate/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

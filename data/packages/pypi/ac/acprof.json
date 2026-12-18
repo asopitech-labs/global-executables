@@ -4,15 +4,15 @@
   "package": "acprof",
   "first_version": {
     "version": "0.3.0",
-    "published_at": "2026-10-25T06:38:51.285711Z",
-    "source_url": "https://pypi.org/pypi/acprof/json"
+    "published_at": "2026-10-25T06:38:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.4.0a11",
-    "published_at": "2026-11-21T01:32:13.658564Z",
-    "source_url": "https://pypi.org/pypi/acprof/json"
+    "published_at": "2026-11-21T01:32:13Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0a11",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "huggingface-hub",
-      "requirement": "<2,>=1.0",
+      "requirement": "<2,>=1.28",
       "kind": "runtime",
       "optional": false
     },
@@ -76,6 +76,18 @@
       "optional": false
     },
     {
+      "name": "prometheus-client",
+      "requirement": "<1,>=0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": "<8,>=7.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "requests",
       "requirement": "<3,>=2.31",
       "kind": "runtime",
@@ -86,14 +98,20 @@
       "requirement": "<9,>=8.2.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "<1,>=0.21; extra == \"streaming-tokenizer\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/acprof/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

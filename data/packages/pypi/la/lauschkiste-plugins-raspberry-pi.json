@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "lauschkiste-plugins-raspberry-pi",
+  "first_version": {
+    "version": "0.1.0a7",
+    "published_at": "2026-10-13T12:28:07Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.1.0a10",
+    "published_at": "2026-11-26T22:01:09Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.1.0a10",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "gpiozero",
+      "requirement": "; extra == \"gpio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lauschkiste-core",
+      "requirement": "==0.1.0a10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lgpio",
+      "requirement": "; (platform_machine == \"armv6l\" or platform_machine == \"armv7l\" or platform_machine == \"aarch64\") and extra == \"gpio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pi-ina219",
+      "requirement": "; extra == \"battery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "smbus2",
+      "requirement": "; extra == \"battery\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

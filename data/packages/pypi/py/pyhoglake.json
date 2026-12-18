@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "pyhoglake",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2026-09-14T10:37:08Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "1.4.12",
+    "published_at": "2026-11-17T23:27:43Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "1.4.12",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "boto3",
+      "requirement": ">=1.43.119; extra == \"fast-upload\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=26.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyhoglake-variant-codec",
+      "requirement": "==0.1.1; (platform_python_implementation == \"CPython\" and ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or (sys_platform == \"darwin\" and (platform_machine == \"x86_64\" or platform_machine == \"arm64\")) or (sys_platform == \"win32\" and platform_machine == \"AMD64\"))) and extra == \"variant-codec\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "<1,>=0.22.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

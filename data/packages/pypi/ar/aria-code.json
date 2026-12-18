@@ -4,15 +4,15 @@
   "package": "aria-code",
   "first_version": {
     "version": "4.1.3",
-    "published_at": "2026-06-23T15:58:42.394426Z",
-    "source_url": "https://pypi.org/pypi/aria-code/json"
+    "published_at": "2026-06-23T15:58:42Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.171.0",
-    "published_at": "2026-12-07T01:26:53.611989Z",
-    "source_url": "https://pypi.org/pypi/aria-code/json"
+    "published_at": "2026-12-07T01:26:53Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.171.0",
+  "dependency_version": "4.4.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -48,6 +48,24 @@
     {
       "name": "akshare",
       "requirement": ">=1.14.68; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alpaca-py",
+      "requirement": ">=0.35.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alpaca-py",
+      "requirement": ">=0.35.0; extra == \"alpaca\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alpaca-py",
+      "requirement": ">=0.35.0; extra == \"brokers\"",
       "kind": "optional",
       "optional": true
     },
@@ -143,13 +161,7 @@
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.110.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "fastapi",
-      "requirement": ">=0.110.0; extra == \"service\"",
+      "requirement": ">=0.115.0; extra == \"service\"",
       "kind": "optional",
       "optional": true
     },
@@ -160,40 +172,70 @@
       "optional": true
     },
     {
+      "name": "futu-api",
+      "requirement": ">=9.1.5108; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "futu-api",
+      "requirement": ">=9.1.5108; extra == \"brokers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "futu-api",
+      "requirement": ">=9.1.5108; extra == \"futu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "google-adk",
       "requirement": ">=2.6.3; extra == \"adk\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "google-genai",
-      "requirement": ">=1.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "google-genai",
-      "requirement": ">=1.0.0; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "google-genai",
-      "requirement": ">=1.0.0; extra == \"google\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "google-genai",
-      "requirement": ">=1.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "httpx",
       "requirement": ">=0.27.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ib_insync",
+      "requirement": ">=0.9.86; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ib_insync",
+      "requirement": ">=0.9.86; extra == \"brokers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ib_insync",
+      "requirement": ">=0.9.86; extra == \"ibkr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "longbridge",
+      "requirement": ">=1.0.22; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "longbridge",
+      "requirement": ">=1.0.22; extra == \"brokers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "longbridge",
+      "requirement": ">=1.0.22; extra == \"longbridge\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "markdown",
@@ -203,19 +245,19 @@
     },
     {
       "name": "mplfinance",
-      "requirement": ">=0.12.10b0; extra == \"all\"",
+      "requirement": ">=0.12.9; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mplfinance",
-      "requirement": ">=0.12.10b0; extra == \"charts\"",
+      "requirement": ">=0.12.9; extra == \"charts\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mplfinance",
-      "requirement": ">=0.12.10b0; extra == \"full\"",
+      "requirement": ">=0.12.9; extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
@@ -239,33 +281,9 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=1.26.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": ">=1.26.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": ">=1.26.0; extra == \"finance\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": ">=1.26.0; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": ">=1.26.0; extra == \"sports\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.26.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opencv-python",
@@ -299,81 +317,15 @@
     },
     {
       "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"charts\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"cn\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"crypto\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"data\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"files\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"finance\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2.2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pandas_ta",
-      "requirement": ">=0.4.67b0; python_version >= \"3.12\" and extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas_ta",
-      "requirement": ">=0.4.67b0; python_version >= \"3.12\" and extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas_ta",
-      "requirement": ">=0.4.67b0; python_version >= \"3.12\" and extra == \"finance\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas_ta",
-      "requirement": ">=0.4.67b0; python_version >= \"3.12\" and extra == \"full\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.4.67b0; python_version >= \"3.12\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pdfplumber",
@@ -408,18 +360,6 @@
     {
       "name": "Pillow",
       "requirement": ">=10.4.0; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "Pillow",
-      "requirement": ">=10.4.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pillow",
-      "requirement": ">=10.0; extra == \"desktop\"",
       "kind": "optional",
       "optional": true
     },
@@ -484,12 +424,6 @@
       "optional": true
     },
     {
-      "name": "pyperclip",
-      "requirement": ">=1.9; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pytest",
       "requirement": ">=8.2.0; extra == \"all\"",
       "kind": "optional",
@@ -514,12 +448,6 @@
       "optional": true
     },
     {
-      "name": "pytest-timeout",
-      "requirement": ">=2.3.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "python-docx",
       "requirement": ">=1.1.2; extra == \"all\"",
       "kind": "optional",
@@ -540,12 +468,6 @@
     {
       "name": "python-lsp-server",
       "requirement": ">=1.10.0; extra == \"lsp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "python-multipart",
-      "requirement": ">=0.0.9; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -599,25 +521,25 @@
     },
     {
       "name": "scipy",
-      "requirement": ">=1.13.0; extra == \"all\"",
+      "requirement": ">=1.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tigeropen",
+      "requirement": ">=3.2.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "scipy",
-      "requirement": ">=1.13.0; extra == \"dev\"",
+      "name": "tigeropen",
+      "requirement": ">=3.2.0; extra == \"brokers\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "scipy",
-      "requirement": ">=1.13.0; extra == \"finance\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scipy",
-      "requirement": ">=1.13.0; extra == \"full\"",
+      "name": "tigeropen",
+      "requirement": ">=3.2.0; extra == \"tiger\"",
       "kind": "optional",
       "optional": true
     },
@@ -634,6 +556,12 @@
       "optional": true
     },
     {
+      "name": "truststore",
+      "requirement": ">=0.9; python_version >= \"3.10\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "understat",
       "requirement": ">=0.1.0; extra == \"all\"",
       "kind": "optional",
@@ -647,13 +575,19 @@
     },
     {
       "name": "uvicorn",
-      "requirement": ">=0.29.0; extra == \"dev\"",
+      "requirement": ">=0.30.0; extra == \"service\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "uvicorn",
-      "requirement": ">=0.29.0; extra == \"service\"",
+      "name": "vectorbt",
+      "requirement": ">=0.26.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vectorbt",
+      "requirement": ">=0.26.2; extra == \"backtest\"",
       "kind": "optional",
       "optional": true
     },
@@ -664,36 +598,24 @@
       "optional": false
     },
     {
-      "name": "yfinance",
-      "requirement": ">=0.2.55; extra == \"all\"",
+      "name": "webull",
+      "requirement": ">=0.3.14; extra == \"webull\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "yfinance",
-      "requirement": ">=0.2.55; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "yfinance",
-      "requirement": ">=0.2.55; extra == \"finance\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "yfinance",
-      "requirement": ">=0.2.55; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.2.55",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/aria-code/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

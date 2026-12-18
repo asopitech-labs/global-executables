@@ -3,87 +3,45 @@
   "ecosystem": "pypi",
   "package": "cronstable",
   "first_version": {
-    "version": "1.2.12",
-    "published_at": "2026-07-08T05:59:10.791569Z",
-    "source_url": "https://pypi.org/pypi/cronstable/json"
+    "version": "1.2.11",
+    "published_at": "2026-07-08T05:31:42Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.2.77",
-    "published_at": "2026-12-07T09:13:07.148667Z",
-    "source_url": "https://pypi.org/pypi/cronstable/json"
+    "published_at": "2026-12-07T09:13:07Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.2.77",
+  "dependency_version": "1.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiohttp",
-      "requirement": "<4,>=3.14.4",
+      "requirement": "<4,>=3.10",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aiosmtplib",
-      "requirement": "<6,>=5.1.3",
+      "requirement": "<6,>=3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "bandit",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "crontab",
-      "requirement": "<2,>=1.0.5; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "cryptography",
-      "requirement": "<51,>=50.0.2; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or (sys_platform == \"darwin\" and platform_machine == \"arm64\") or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": "<51,>=50.0.2; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or (sys_platform == \"darwin\" and platform_machine == \"arm64\") or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"push\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "hypothesis",
-      "requirement": ">=6.168.5; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "isal",
-      "requirement": ">=1.9.0; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or sys_platform == \"darwin\" or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "isal",
-      "requirement": ">=1.9.0; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or sys_platform == \"darwin\" or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"speedups\"",
+      "requirement": "; (platform_machine != \"ARM64\" or sys_platform != \"win32\") and extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "jinja2",
-      "requirement": "<4,>=3.1.6",
+      "requirement": "<4,>=3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "jsonschema",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "kubernetes",
-      "requirement": ">=27.2.0; extra == \"kubernetes\"",
+      "requirement": ">=27; extra == \"kubernetes\"",
       "kind": "optional",
       "optional": true
     },
@@ -94,46 +52,22 @@
       "optional": true
     },
     {
-      "name": "openapi-spec-validator",
+      "name": "mypy-extensions",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "orjson",
-      "requirement": ">=3.11.6; (platform_machine != \"ARM64\" or sys_platform != \"win32\") and extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "orjson",
-      "requirement": ">=3.11.6; extra == \"speedups\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "playwright",
-      "requirement": "; (platform_machine != \"ARM64\" or sys_platform != \"win32\") and extra == \"dev\"",
+      "requirement": ">=3.9; extra == \"speedups\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "psutil",
-      "requirement": ">=5.9.4",
+      "requirement": ">=5.9",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "pynacl",
-      "requirement": ">=1.6.2; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pynacl",
-      "requirement": ">=1.6.2; extra == \"push\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "pytest",
@@ -154,18 +88,6 @@
       "optional": true
     },
     {
-      "name": "pytest-randomly",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-timeout",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "ruff",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
@@ -173,13 +95,13 @@
     },
     {
       "name": "sentry-sdk",
-      "requirement": "<4,>=2.8.0",
+      "requirement": "<3,>=2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "strictyaml",
-      "requirement": "<2,>=1.7.3",
+      "requirement": "<2,>=1.7",
       "kind": "runtime",
       "optional": false
     },
@@ -203,19 +125,7 @@
     },
     {
       "name": "uvloop",
-      "requirement": ">=0.19.0; sys_platform != \"win32\" and extra == \"speedups\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "zeroconf",
-      "requirement": ">=0.149.16; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "zeroconf",
-      "requirement": ">=0.149.16; extra == \"discovery\"",
+      "requirement": ">=0.19; sys_platform != \"win32\" and extra == \"speedups\"",
       "kind": "optional",
       "optional": true
     }
@@ -223,9 +133,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/cronstable/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

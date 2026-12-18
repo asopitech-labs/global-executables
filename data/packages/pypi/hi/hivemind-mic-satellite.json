@@ -4,15 +4,15 @@
   "package": "hivemind-mic-satellite",
   "first_version": {
     "version": "0.2.0a1",
-    "published_at": "2024-10-25T03:09:49.202843Z",
-    "source_url": "https://pypi.org/pypi/hivemind-mic-satellite/json"
+    "published_at": "2024-10-25T03:09:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.10.4a1",
-    "published_at": "2026-11-13T06:52:12.872932Z",
-    "source_url": "https://pypi.org/pypi/hivemind-mic-satellite/json"
+    "published_at": "2026-11-13T06:52:12Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.7.1",
+  "dependency_version": "0.10.4a1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,35 +23,119 @@
     },
     {
       "name": "hivemind-bus-client",
-      "requirement": "<1.0.0,>=0.1.0",
+      "requirement": ">=1.2.1a1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "hivemind-core",
+      "requirement": ">=4.13.18a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivemind-json-db-plugin",
+      "requirement": ">=0.0.4a7; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivemind-mic-satellite",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivemind-ovos-agent-plugin",
+      "requirement": ">=0.3.10a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivemind-plugin-manager",
+      "requirement": ">=0.9.0a7; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivemind-sqlite-database",
+      "requirement": ">=0.4.3a5; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivemind-websocket-protocol",
+      "requirement": ">=0.2.9a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivescope",
+      "requirement": ">=0.8.0a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "json-database",
+      "requirement": ">=1.0.4a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ovos-audio",
-      "requirement": "<1.0.0",
+      "requirement": "<2.0.0,>=1.2.3a1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ovos-bus-client",
+      "requirement": "<3.0.0,>=2.9.1a1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ovos-plugin-manager",
-      "requirement": "<1.0.0",
+      "requirement": "<3.0.0,>=2.11.6a1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ovos-utils",
+      "requirement": ">=0.13.15a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ovos-workshop",
+      "requirement": ">=8.0.0a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pybase64",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": "; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/hivemind-mic-satellite/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

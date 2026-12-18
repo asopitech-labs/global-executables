@@ -4,32 +4,44 @@
   "package": "django-api-forms",
   "first_version": {
     "version": "0.7.0",
-    "published_at": "2020-03-03T14:02:25.689474Z",
-    "source_url": "https://pypi.org/pypi/django-api-forms/json"
+    "published_at": "2020-03-03T14:02:25Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.0.0rc11",
-    "published_at": "2024-08-16T00:09:51.490170Z",
-    "source_url": "https://pypi.org/pypi/django-api-forms/json"
+    "published_at": "2024-08-16T00:09:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.21.0",
+  "dependency_version": "1.0.0rc11",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "Django",
-      "requirement": "(>=2.0)",
+      "requirement": ">=2.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "gdal",
+      "requirement": "==3.8.4; extra == \"gdal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "msgpack",
-      "requirement": "; extra == 'msgpack'",
+      "requirement": "; extra == \"msgpack\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "Pillow",
-      "requirement": "(>=2.1) ; extra == 'pillow'",
+      "requirement": ">=2.1; extra == \"pillow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dateutil",
+      "requirement": "<3.0.0,>=2.8.2; extra == \"rrule\"",
       "kind": "optional",
       "optional": true
     }
@@ -37,9 +49,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/django-api-forms/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

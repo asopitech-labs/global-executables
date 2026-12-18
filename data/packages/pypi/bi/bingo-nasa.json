@@ -4,25 +4,19 @@
   "package": "bingo-nasa",
   "first_version": {
     "version": "0.2.2",
-    "published_at": "2019-05-15T15:54:12.729035Z",
-    "source_url": "https://pypi.org/pypi/bingo-nasa/json"
+    "published_at": "2019-05-15T15:54:12Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.6.0rc3",
-    "published_at": "2026-11-25T17:03:32.685383Z",
-    "source_url": "https://pypi.org/pypi/bingo-nasa/json"
+    "published_at": "2026-11-25T17:03:32Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.5.7",
+  "dependency_version": "0.6.0rc3",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "coverage",
-      "requirement": "; extra == \"tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "coveralls",
       "requirement": "; extra == \"tests\"",
       "kind": "optional",
       "optional": true
@@ -35,9 +29,9 @@
     },
     {
       "name": "mpi4py",
-      "requirement": ">=4.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=4.0; extra == \"mpi\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
@@ -94,10 +88,16 @@
       "optional": false
     },
     {
+      "name": "setuptools",
+      "requirement": "; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "smcpy",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"evidence\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "sympy",
@@ -109,9 +109,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/bingo-nasa/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

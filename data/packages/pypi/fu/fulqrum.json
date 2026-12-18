@@ -4,22 +4,70 @@
   "package": "fulqrum",
   "first_version": {
     "version": "0.4.2",
-    "published_at": "2026-09-09T14:44:59.981655Z",
-    "source_url": "https://pypi.org/pypi/fulqrum/json"
+    "published_at": "2026-09-09T14:44:59Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.0.0rc1",
-    "published_at": "2026-11-11T16:10:09.164315Z",
-    "source_url": "https://pypi.org/pypi/fulqrum/json"
+    "published_at": "2026-11-11T16:10:09Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "1.0.0rc1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "cupy-cuda13x",
+      "requirement": "<15,>=14; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter-sphinx",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbsphinx",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "numpy",
       "requirement": ">=2.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "openfermion",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openfermion",
+      "requirement": "; extra == \"openfermion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openfermion",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "orjson",
@@ -28,10 +76,70 @@
       "optional": false
     },
     {
+      "name": "primme",
+      "requirement": ">=3.2.3; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "primme",
+      "requirement": ">=3.2.3; extra == \"primme\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "primme",
+      "requirement": ">=3.2.3; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "psutil",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pycodestyle",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydata_sphinx_theme",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pylatexenc",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pylint",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyscf",
+      "requirement": "; extra == \"chemistry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyscf",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyscf",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyscf",
@@ -40,18 +148,84 @@
       "optional": false
     },
     {
+      "name": "pytest",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-benchmark",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit",
+      "requirement": ">=1.2; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit",
+      "requirement": ">=1.2; extra == \"qiskit\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit",
+      "requirement": ">=1.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit-nature",
+      "requirement": ">=0.7.2; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit-nature",
+      "requirement": ">=0.7.2; extra == \"qiskit\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit-nature",
+      "requirement": ">=0.7.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit-sphinx-theme",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "<0.16; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "scipy",
       "requirement": ">=1.14.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "Sphinx",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/fulqrum/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

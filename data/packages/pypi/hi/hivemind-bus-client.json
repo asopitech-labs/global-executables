@@ -4,20 +4,20 @@
   "package": "hivemind-bus-client",
   "first_version": {
     "version": "0.0.1a1",
-    "published_at": "2021-04-22T18:09:02.769047Z",
-    "source_url": "https://pypi.org/pypi/hivemind-bus-client/json"
+    "published_at": "2021-04-22T18:09:02Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.3.1a1",
-    "published_at": "2026-12-07T22:54:41.519408Z",
-    "source_url": "https://pypi.org/pypi/hivemind-bus-client/json"
+    "published_at": "2026-12-07T22:54:41Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.4.4",
+  "dependency_version": "1.3.1a1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bitstring",
-      "requirement": ">=4.1.1",
+      "requirement": ">=4.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -28,22 +28,40 @@
       "optional": false
     },
     {
+      "name": "hivemind-core",
+      "requirement": "<6.0.0,>=5.1.0a2; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hivescope",
+      "requirement": ">=0.8.6a1; extra == \"e2e\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ovos_bus_client",
-      "requirement": ">=0.0.6a19",
+      "requirement": "<3.0.0,>=1.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ovos_utils",
-      "requirement": ">=0.0.38",
+      "requirement": ">=0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "poorman-handshake",
-      "requirement": "<2.0.0,>=1.0.0",
+      "requirement": "<3.0.0,>=2.0.2a1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9; extra == \"benchmark\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "py-cpuinfo",
@@ -64,6 +82,66 @@
       "optional": false
     },
     {
+      "name": "pytest",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=10.0; extra == \"async\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=10.0; extra == \"benchmark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=10.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=10.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "z85base91",
       "requirement": "<1.0.0,>=0.0.5",
       "kind": "runtime",
@@ -73,9 +151,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/hivemind-bus-client/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

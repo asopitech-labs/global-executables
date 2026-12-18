@@ -4,17 +4,83 @@
   "package": "dander-platform",
   "first_version": {
     "version": "0.1.0rc1",
-    "published_at": "2026-08-02T01:03:28.257608Z",
-    "source_url": "https://pypi.org/pypi/dander-platform/json"
+    "published_at": "2026-08-02T01:03:28Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.9.0rc20",
-    "published_at": "2026-08-14T15:34:36.517864Z",
-    "source_url": "https://pypi.org/pypi/dander-platform/json"
+    "published_at": "2026-08-14T15:34:36Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.7.1",
+  "dependency_version": "0.9.0rc20",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "azure-identity",
+      "requirement": "<2,>=1.19; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": "<2,>=1.19; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-keyvault-secrets",
+      "requirement": "<5,>=4.9; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-keyvault-secrets",
+      "requirement": "<5,>=4.9; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": "<13,>=12.28; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": "<13,>=12.28; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<2,>=1.35.69; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<2,>=1.35.69; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "<2,>=1.35; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dlt",
+      "requirement": ">=1.0; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dlt",
+      "requirement": ">=1.0; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "dlt",
       "requirement": ">=1.0",
@@ -23,7 +89,19 @@
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.115; extra == \"dev\"",
+      "requirement": ">=0.115",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-auth",
+      "requirement": ">=2.35; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": ">=2.35; extra == \"runtime-all\"",
       "kind": "optional",
       "optional": true
     },
@@ -35,9 +113,33 @@
     },
     {
       "name": "google-cloud-bigquery",
+      "requirement": ">=3.25; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.25; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
       "requirement": ">=3.25",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.30; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.30; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "google-cloud-bigquery-storage",
@@ -47,15 +149,51 @@
     },
     {
       "name": "google-cloud-dataplex",
+      "requirement": "<3,>=2.20; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-dataplex",
+      "requirement": "<3,>=2.20; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-dataplex",
       "requirement": "<3,>=2.20",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "google-cloud-secret-manager",
+      "requirement": ">=2.20; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-secret-manager",
+      "requirement": ">=2.20; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-secret-manager",
       "requirement": ">=2.20",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": "<4,>=3.4; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": "<4,>=3.4; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "httpx",
@@ -70,8 +208,26 @@
       "optional": false
     },
     {
+      "name": "jsonschema",
+      "requirement": ">=4.23; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "mypy",
       "requirement": ">=1.11; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "oci",
+      "requirement": "<3,>=2.184.1; extra == \"oci\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "oci",
+      "requirement": "<3,>=2.184.1; extra == \"runtime-all\"",
       "kind": "optional",
       "optional": true
     },
@@ -82,6 +238,48 @@
       "optional": false
     },
     {
+      "name": "psycopg",
+      "requirement": "<4,>=3.2; sys_platform != \"linux\" and extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4,>=3.2; sys_platform != \"linux\" and extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4,>=3.2; sys_platform == \"linux\" and extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4,>=3.2; sys_platform == \"linux\" and extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<26,>=19; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<26,>=19; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<26,>=19; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
       "requirement": ">=2.12",
       "kind": "runtime",
@@ -90,6 +288,12 @@
     {
       "name": "pydantic-settings",
       "requirement": ">=2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": "<3,>=2.13",
       "kind": "runtime",
       "optional": false
     },
@@ -112,6 +316,18 @@
       "optional": false
     },
     {
+      "name": "redshift-connector",
+      "requirement": "<3,>=2.1; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redshift-connector",
+      "requirement": "<3,>=2.1; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "requests",
       "requirement": ">=2.32",
       "kind": "runtime",
@@ -120,6 +336,18 @@
     {
       "name": "ruff",
       "requirement": ">=0.6; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": "<5,>=3.12; extra == \"runtime-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": "<5,>=3.12; extra == \"snowflake\"",
       "kind": "optional",
       "optional": true
     },
@@ -142,6 +370,12 @@
       "optional": false
     },
     {
+      "name": "types-jsonschema",
+      "requirement": ">=4.23; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "types-protobuf",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
@@ -155,17 +389,17 @@
     },
     {
       "name": "uvicorn",
-      "requirement": ">=0.30; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.30",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dander-platform/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

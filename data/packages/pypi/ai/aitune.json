@@ -4,20 +4,20 @@
   "package": "aitune",
   "first_version": {
     "version": "0.0.0.dev0",
-    "published_at": "2025-06-11T17:32:46.476433Z",
-    "source_url": "https://pypi.org/pypi/aitune/json"
+    "published_at": "2025-06-11T17:32:46Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-07T12:42:57.734662Z",
-    "source_url": "https://pypi.org/pypi/aitune/json"
+    "version": "0.8.0",
+    "published_at": "2026-12-18T15:33:09Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "ai-dynamo-runtime",
-      "requirement": ">=0.1; extra == \"dynamo\"",
+      "requirement": "<1.7.0,>=0.1; extra == \"dynamo\"",
       "kind": "optional",
       "optional": true
     },
@@ -167,6 +167,12 @@
     },
     {
       "name": "torch",
+      "requirement": "<2.16,>=2.15.0a0; extra == \"torch215\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
       "requirement": "<2.9,>=2.8.0a0; python_version < \"3.14\" and extra == \"torch28\"",
       "kind": "optional",
       "optional": true
@@ -216,6 +222,12 @@
     {
       "name": "torch-tensorrt",
       "requirement": "<2.15,>=2.14.0a0; extra == \"torch214\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch-tensorrt",
+      "requirement": "<2.16,>=2.15.0a0; extra == \"torch215\"",
       "kind": "optional",
       "optional": true
     },
@@ -281,6 +293,12 @@
     },
     {
       "name": "torchao",
+      "requirement": ">=0.17; extra == \"torch215\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchao",
       "requirement": ">=0.12",
       "kind": "runtime",
       "optional": false
@@ -313,9 +331,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/aitune/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

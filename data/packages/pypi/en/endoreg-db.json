@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "endoreg-db",
   "first_version": {
-    "version": "0.2.0",
-    "published_at": "2024-02-13T21:15:13.958116Z",
-    "source_url": "https://pypi.org/pypi/endoreg-db/json"
+    "version": "0.1.0",
+    "published_at": "2024-02-02T18:05:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "2.0.0",
-    "published_at": "2026-12-16T15:32:16.185869Z",
-    "source_url": "https://pypi.org/pypi/endoreg-db/json"
+    "version": "2.0.1",
+    "published_at": "2026-12-18T14:52:48Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.0.0",
+  "dependency_version": "2.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -100,6 +100,12 @@
       "optional": true
     },
     {
+      "name": "django-stubs-ext",
+      "requirement": ">=5.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "djangorestframework",
       "requirement": ">=3.18.2",
       "kind": "runtime",
@@ -116,6 +122,30 @@
       "requirement": ">=0.28.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "endoreg-db",
+      "requirement": "; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "endoreg-db",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "endoreg-db",
+      "requirement": "; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "endoreg-db",
+      "requirement": "; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "faker",
@@ -148,6 +178,12 @@
       "optional": false
     },
     {
+      "name": "huggingface-hub",
+      "requirement": "<1,>=0.23.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "icecream",
       "requirement": ">=2.1.4",
       "kind": "runtime",
@@ -161,13 +197,19 @@
     },
     {
       "name": "lightning-fabric",
-      "requirement": ">=2.6.5",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.6.5; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "linkify-it-py",
       "requirement": ">=2.0.3; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lx-ai-core",
+      "requirement": "; extra == \"processing\"",
       "kind": "optional",
       "optional": true
     },
@@ -179,13 +221,25 @@
     },
     {
       "name": "lx-anonymizer",
-      "requirement": "==1.1.6",
+      "requirement": "; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lx-anonymizer",
+      "requirement": "; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lx-anonymizer",
+      "requirement": "==1.1.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "lx-dtypes",
-      "requirement": "==0.9.3",
+      "requirement": "==0.9.4",
       "kind": "runtime",
       "optional": false
     },
@@ -220,8 +274,14 @@
       "optional": false
     },
     {
+      "name": "opencv-python",
+      "requirement": "==4.13.0.92; extra == \"processing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "opencv-python-headless",
-      "requirement": ">=4.11.0.86",
+      "requirement": "==4.13.0.92",
       "kind": "runtime",
       "optional": false
     },
@@ -262,6 +322,12 @@
       "optional": false
     },
     {
+      "name": "psycopg",
+      "requirement": ">=3.2.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pydantic",
       "requirement": ">=2.12",
       "kind": "runtime",
@@ -284,6 +350,12 @@
       "requirement": ">=4.0.5; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "pymupdf",
+      "requirement": "<2,>=1.27.2.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pyright",
@@ -353,9 +425,9 @@
     },
     {
       "name": "pytorch-lightning",
-      "requirement": ">=2.5.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.5.1; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyyaml",
@@ -366,6 +438,12 @@
     {
       "name": "radon",
       "requirement": ">=6.0.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": "==3.8.3; extra == \"processing\"",
       "kind": "optional",
       "optional": true
     },
@@ -406,10 +484,16 @@
       "optional": false
     },
     {
+      "name": "scipy-stubs",
+      "requirement": ">=1.17.1.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "snakemake",
-      "requirement": "==9.23.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==9.23.1; extra == \"processing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "spacy",
@@ -443,15 +527,15 @@
     },
     {
       "name": "torch",
-      "requirement": "==2.11.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==2.11.0; extra == \"processing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.26.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==0.26.0; extra == \"processing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tqdm",
@@ -461,9 +545,9 @@
     },
     {
       "name": "transformers",
-      "requirement": "==4.45.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==4.45.0; extra == \"processing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "twine",
@@ -523,9 +607,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/endoreg-db/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

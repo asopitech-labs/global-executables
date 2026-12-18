@@ -4,386 +4,104 @@
   "package": "analysis3054",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2025-11-05T04:38:50.639924Z",
-    "source_url": "https://pypi.org/pypi/analysis3054/json"
+    "published_at": "2025-11-05T04:38:50Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.5.2",
-    "published_at": "2026-02-18T07:41:33.030596Z",
-    "source_url": "https://pypi.org/pypi/analysis3054/json"
+    "published_at": "2026-02-18T07:41:33Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.5.2",
+  "dependency_version": "2.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "arch",
-      "requirement": ">=8.0.0; extra == \"all\"",
+      "name": "accelerate",
+      "requirement": ">=0.20; extra == \"dl\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "arch",
-      "requirement": ">=8.0.0; extra == \"stats\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "autogluon",
-      "requirement": "==1.5.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "autogluon",
-      "requirement": "==1.5.0; extra == \"autogluon\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=5.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "autogluon.timeseries",
-      "requirement": "==1.5.0",
+      "requirement": ">=1.0; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.5",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "beautifulsoup4",
-      "requirement": ">=4.12.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "catboost",
-      "requirement": ">=1.2.8; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "catboost",
-      "requirement": ">=1.2.8; extra == \"ml\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "chronos-forecasting",
-      "requirement": "==2.2.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "google-genai",
-      "requirement": ">=1.56.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "google-genai",
-      "requirement": ">=1.56.0; extra == \"gemini\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "h2",
-      "requirement": ">=4.1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "holidays",
-      "requirement": ">=0.87",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.28.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "joblib",
-      "requirement": ">=1.3.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "lightgbm",
-      "requirement": ">=4.6.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "lightgbm",
-      "requirement": ">=4.6.0; extra == \"ml\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "neuralprophet",
-      "requirement": ">=0.8.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "neuralprophet",
-      "requirement": ">=0.8.0; extra == \"prophet\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "<2.4.0,>=1.25.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "openpyxl",
-      "requirement": ">=3.1.2",
+      "requirement": ">=1.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pandas",
-      "requirement": ">=2.3.3",
+      "requirement": ">=1.3",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "pandas_datareader",
-      "requirement": ">=0.10.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pdfplumber",
-      "requirement": ">=0.11.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "Pillow",
-      "requirement": ">=10.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "playwright",
-      "requirement": ">=1.57.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "playwright",
-      "requirement": ">=1.57.0; extra == \"playwright\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "plotly",
-      "requirement": ">=6.5.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "plotly",
-      "requirement": ">=6.5.0; extra == \"plot\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "plotly",
-      "requirement": ">=6.5.0",
+      "requirement": ">=5.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "pmdarima",
-      "requirement": ">=2.1.1; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pmdarima",
-      "requirement": ">=2.1.1; extra == \"stats\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "prophet",
-      "requirement": ">=1.2.1; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "prophet",
-      "requirement": ">=1.2.1; extra == \"prophet\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pycountry",
-      "requirement": ">=24.6.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pypdf",
-      "requirement": ">=3.17.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "PyWavelets",
-      "requirement": ">=1.9.0; extra == \"all\"",
+      "requirement": ">=1.1; extra == \"prophet\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "PyWavelets",
-      "requirement": ">=1.9.0; extra == \"physics\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pywin32",
-      "requirement": ">=306; platform_system == \"Windows\" and extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pywin32",
-      "requirement": ">=306; platform_system == \"Windows\" and extra == \"windows\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "requests",
-      "requirement": ">=2.32.5",
+      "requirement": ">=1.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "scikit-learn",
-      "requirement": ">=1.8.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scikit-learn",
-      "requirement": ">=1.8.0; extra == \"ml\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "scipy",
-      "requirement": ">=1.16.3",
+      "requirement": ">=1.7",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "selenium",
-      "requirement": ">=4.27.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "seleniumbase",
-      "requirement": ">=4.45.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "seleniumbase",
-      "requirement": ">=4.45.0; extra == \"seleniumbase\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "statsmodels",
-      "requirement": ">=0.14.6",
+      "requirement": ">=0.13",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "stealthenium",
-      "requirement": ">=1.1.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tbats",
-      "requirement": ">=1.1.3; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tbats",
-      "requirement": ">=1.1.3; extra == \"tbats\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tensorflow",
-      "requirement": ">=2.20.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tensorflow",
-      "requirement": ">=2.20.0; extra == \"dl\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "torch",
-      "requirement": ">=2.9.1; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": ">=2.9.1; extra == \"physics\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchdiffeq",
-      "requirement": ">=0.2.5; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchdiffeq",
-      "requirement": ">=0.2.5; extra == \"physics\"",
+      "requirement": ">=2.0; extra == \"dl\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "transformers",
-      "requirement": ">=4.50.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "transformers",
-      "requirement": ">=4.50.0; extra == \"dl\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "websocket-client",
-      "requirement": ">=1.8.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "xgboost",
-      "requirement": ">=3.1.2; extra == \"all\"",
+      "requirement": ">=4.30; extra == \"dl\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "xgboost",
-      "requirement": ">=3.1.2; extra == \"ml\"",
+      "requirement": ">=1.5; extra == \"xgboost\"",
       "kind": "optional",
       "optional": true
     }
@@ -391,9 +109,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/analysis3054/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

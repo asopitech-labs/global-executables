@@ -3,21 +3,21 @@
   "ecosystem": "pypi",
   "package": "atlas-rag",
   "first_version": {
-    "version": "0.0.1",
-    "published_at": "2025-06-06T19:35:25.252538Z",
-    "source_url": "https://pypi.org/pypi/atlas-rag/json"
+    "version": "2025.0.0",
+    "published_at": "2025-06-06T07:36:52Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.0.5.post1",
-    "published_at": "2026-01-14T06:58:46.933897Z",
-    "source_url": "https://pypi.org/pypi/atlas-rag/json"
+    "published_at": "2026-01-14T06:58:46Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.0.5.post1",
+  "dependency_version": "2025.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accelerate",
-      "requirement": ">=1.7.0",
+      "requirement": "<=1.7.0,>=0.26.0",
       "kind": "runtime",
       "optional": false
     },
@@ -40,13 +40,13 @@
       "optional": false
     },
     {
-      "name": "graphdatascience",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "flash-attn",
+      "requirement": ">=2.2.0; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "json_repair",
+      "name": "graphdatascience",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -77,7 +77,7 @@
     },
     {
       "name": "numpy",
-      "requirement": null,
+      "requirement": "<2.0.0,>=1.26.0",
       "kind": "runtime",
       "optional": false
     },
@@ -95,21 +95,33 @@
     },
     {
       "name": "sentence-transformers",
-      "requirement": "==2.7.0; extra == \"nvembed\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sentence-transformers",
-      "requirement": ">=2.7.0",
+      "requirement": "<=3.0.0,>=2.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tenacity",
-      "requirement": ">=9.1.2",
+      "requirement": ">=8.2.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.5.1; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": ">=2.5.1; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": ">=0.20.1; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tqdm",
@@ -119,13 +131,7 @@
     },
     {
       "name": "transformers",
-      "requirement": "<=4.47.1,>=4.42.4; extra == \"nvembed\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "transformers",
-      "requirement": null,
+      "requirement": "<=4.45.1,>=4.42.4",
       "kind": "runtime",
       "optional": false
     },
@@ -139,9 +145,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/atlas-rag/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

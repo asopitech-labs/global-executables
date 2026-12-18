@@ -4,17 +4,23 @@
   "package": "gaia-lang",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-04-03T08:33:26.136404Z",
-    "source_url": "https://pypi.org/pypi/gaia-lang/json"
+    "published_at": "2026-04-03T08:33:26Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.5.0a10",
-    "published_at": "2026-11-25T07:23:36.462260Z",
-    "source_url": "https://pypi.org/pypi/gaia-lang/json"
+    "published_at": "2026-11-25T07:23:36Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.4.4",
+  "dependency_version": "0.5.0a10",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "commitizen",
+      "requirement": "<5,>=4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "faiss-cpu",
       "requirement": ">=1.7",
@@ -28,6 +34,36 @@
       "optional": false
     },
     {
+      "name": "litellm",
+      "requirement": ">=1.72.2; extra == \"llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": "<2,>=1.6; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": ">=9.6; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": ">=0.29; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=2.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": "<2.4,>=1.26",
       "kind": "runtime",
@@ -38,6 +74,24 @@
       "requirement": ">=3.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pint",
+      "requirement": ">=0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=4.6.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
@@ -64,10 +118,52 @@
       "optional": true
     },
     {
+      "name": "pytest-xdist",
+      "requirement": ">=3.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.3; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.12; extra == \"stats\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scipy-stubs",
+      "requirement": ">=1.17.1.4; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sympy",
+      "requirement": "<2,>=1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syrupy",
+      "requirement": ">=5.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomli-w",
+      "requirement": ">=1.2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "typer",
@@ -79,9 +175,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/gaia-lang/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

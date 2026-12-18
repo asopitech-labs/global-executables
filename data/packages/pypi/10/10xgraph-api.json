@@ -4,26 +4,26 @@
   "package": "10xgraph-api",
   "first_version": {
     "version": "0.7.0",
-    "published_at": "2026-10-10T14:49:34.171481Z",
-    "source_url": "https://pypi.org/pypi/10xgraph-api/json"
+    "published_at": "2026-10-10T14:49:34Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.1.0rc3",
-    "published_at": "2026-12-08T06:53:30.763180Z",
-    "source_url": "https://pypi.org/pypi/10xgraph-api/json"
+    "published_at": "2026-12-08T06:53:30Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "1.1.0rc3",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "10xgraph",
-      "requirement": "<2.0,>=1.0.0; extra == \"images\"",
+      "requirement": "<2.0,>=1.1.0rc2; extra == \"images\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "10xgraph",
-      "requirement": "<2.0,>=1.0.0",
+      "requirement": "<2.0,>=1.1.0rc2",
       "kind": "runtime",
       "optional": false
     },
@@ -50,6 +50,18 @@
       "requirement": "; extra == \"gcloud\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "httptools",
+      "requirement": "<1.0,>=0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "injectq",
+      "requirement": "<0.8,>=0.7.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "oauth2client",
@@ -250,6 +262,12 @@
       "optional": false
     },
     {
+      "name": "uvloop",
+      "requirement": "<1.0,>=0.22; sys_platform != \"win32\" and sys_platform != \"cygwin\" and platform_python_implementation != \"PyPy\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "websockets",
       "requirement": "<17,>=13.0; extra == \"websocket\"",
       "kind": "optional",
@@ -259,9 +277,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/10xgraph-api/json",
-      "collected_at": "2026-12-12T00:29:49.501004Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "axiomize-quantum-skills-2.0",
   "first_version": {
-    "version": "1.0.0",
-    "published_at": "2026-09-19T20:41:36.831512Z",
-    "source_url": "https://pypi.org/pypi/axiomize-quantum-skills-2.0/json"
+    "version": "2.1.0",
+    "published_at": "2026-09-19T18:43:02Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.2.8",
-    "published_at": "2026-12-05T17:59:02.853480Z",
-    "source_url": "https://pypi.org/pypi/axiomize-quantum-skills-2.0/json"
+    "published_at": "2026-12-05T17:59:02Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.2.8",
+  "dependency_version": "2.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -83,15 +83,9 @@
     },
     {
       "name": "pytest",
-      "requirement": ">=9.0.3; extra == \"dev\"",
+      "requirement": ">=8.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "pyyaml",
-      "requirement": ">=6.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "ruff",
@@ -119,7 +113,13 @@
     },
     {
       "name": "z3-solver",
-      "requirement": "<6,>=4.12",
+      "requirement": "<5,>=4.13; sys_platform == \"darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "z3-solver",
+      "requirement": ">=4.12; sys_platform != \"darwin\"",
       "kind": "runtime",
       "optional": false
     }
@@ -127,9 +127,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/axiomize-quantum-skills-2.0/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

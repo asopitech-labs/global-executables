@@ -3,273 +3,285 @@
   "ecosystem": "pypi",
   "package": "frequenz-sdk",
   "first_version": {
-    "version": "0.11.0rc1",
-    "published_at": "2022-10-06T10:18:46.775144Z",
-    "source_url": "https://pypi.org/pypi/frequenz-sdk/json"
+    "version": "0.11.0a0",
+    "published_at": "2022-10-05T11:05:41Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.0.0rc2216",
-    "published_at": "2026-11-24T13:08:26.322585Z",
-    "source_url": "https://pypi.org/pypi/frequenz-sdk/json"
+    "published_at": "2026-11-24T13:08:26Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.25.2",
+  "dependency_version": "1.0.0rc2216",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-solipsism",
-      "requirement": "==0.5 ; extra == 'dev-pytest'",
+      "requirement": "==0.10; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "black",
-      "requirement": "==23.7.0 ; extra == 'dev-formatting'",
+      "requirement": "==26.10.1; extra == \"dev-formatting\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "darglint",
-      "requirement": "==1.8.1 ; extra == 'dev-docstrings'",
+      "name": "black",
+      "requirement": "==26.10.1; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "frequenz-api-microgrid",
-      "requirement": "<0.16.0,>=0.15.1",
-      "kind": "runtime",
-      "optional": false
+      "name": "flake8",
+      "requirement": "==7.5.0; extra == \"dev-flake8\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8-datetimez",
+      "requirement": "==26.8.1; extra == \"dev-flake8\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8-docstrings",
+      "requirement": "==1.7.0; extra == \"dev-flake8\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8-pyproject",
+      "requirement": "==1.2.4; extra == \"dev-flake8\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "frequenz-channels",
-      "requirement": "<0.17.0,>=0.16.0",
+      "requirement": "<3.0.0,>=1.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frequenz-client-common",
+      "requirement": "<0.5.0,>=0.3.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frequenz-client-microgrid",
+      "requirement": "<0.19.0,>=0.18.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frequenz-microgrid-component-graph",
+      "requirement": "<0.7,>=0.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "frequenz-quantities",
+      "requirement": "<2.0.0,>=1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "frequenz-repo-config",
-      "requirement": "==0.5.2 ; extra == 'dev-mkdocs'",
+      "requirement": "==0.19.0; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "frequenz-repo-config",
-      "requirement": "==0.5.2 ; extra == 'dev-noxfile'",
+      "requirement": "==0.19.0; extra == \"dev-noxfile\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "frequenz-repo-config",
-      "requirement": "==0.5.2 ; extra == 'dev-pytest'",
+      "requirement": "==0.19.0; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "frequenz-sdk",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "frequenz-sdk",
-      "requirement": "; extra == 'dev-mypy'",
+      "requirement": "; extra == \"dev-mypy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "frequenz-sdk",
-      "requirement": "; extra == 'dev-pylint'",
+      "requirement": "; extra == \"dev-pylint\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "frequenz-sdk",
-      "requirement": "; extra == 'dev-pytest'",
+      "name": "hypothesis",
+      "requirement": "==6.170.13; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "google-api-python-client",
-      "requirement": "<3,>=2.71",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "grpc-stubs",
-      "requirement": "==1.24.12 ; extra == 'dev-mypy'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio",
-      "requirement": "<2,>=1.54.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "grpcio-tools",
-      "requirement": "<2,>=1.54.2",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "isort",
-      "requirement": "==5.12.0 ; extra == 'dev-formatting'",
+      "requirement": "==9.0.2; extra == \"dev-formatting\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "Markdown",
+      "requirement": "==3.11.2; extra == \"dev-mkdocs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "marshmallow",
+      "requirement": "<5,>=3.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marshmallow_dataclass",
+      "requirement": "<9,>=8.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "mike",
-      "requirement": "==1.1.2 ; extra == 'dev-mkdocs'",
+      "requirement": "==2.2.0; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-gen-files",
-      "requirement": "==0.5.0 ; extra == 'dev-mkdocs'",
+      "requirement": "==0.6.1; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-literate-nav",
-      "requirement": "==0.6.0 ; extra == 'dev-mkdocs'",
+      "requirement": "==0.6.3; extra == \"dev-mkdocs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-macros-plugin",
+      "requirement": "==1.5.0; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-material",
-      "requirement": "==9.2.5 ; extra == 'dev-mkdocs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mkdocs-section-index",
-      "requirement": "==0.3.5 ; extra == 'dev-mkdocs'",
+      "requirement": "==9.8.0; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocstrings",
-      "requirement": "==0.22.0 ; extra == 'dev-mkdocs'",
+      "requirement": "==1.0.8; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mypy",
-      "requirement": "==1.5.1 ; extra == 'dev-mypy'",
+      "name": "mkdocstrings-python",
+      "requirement": "==2.0.10; extra == \"dev-mkdocs\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "networkx",
-      "requirement": "<4,>=2.8",
+      "name": "more-itertools",
+      "requirement": "<12,>=10.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "mypy",
+      "requirement": "==2.4.1; extra == \"dev-mypy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "nox",
-      "requirement": "==2023.4.22 ; extra == 'dev-noxfile'",
+      "requirement": "==2026.10.20; extra == \"dev-noxfile\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "<2,>=1.24.2",
+      "requirement": "<3,>=2.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "polars",
-      "requirement": "==0.18.15 ; extra == 'dev-examples'",
+      "name": "pydoclint",
+      "requirement": "==0.12.0; extra == \"dev-flake8\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "protobuf",
-      "requirement": "<5,>=4.21.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pydantic",
-      "requirement": "<2,>=1.9",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "pydocstyle",
-      "requirement": "==6.3.0 ; extra == 'dev-docstrings'",
+      "requirement": "==6.3.0; extra == \"dev-flake8\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pylint",
-      "requirement": "==2.17.5 ; extra == 'dev-pylint'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pylint",
-      "requirement": "==2.17.5 ; extra == 'dev-pytest'",
+      "requirement": "==4.1.3; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "==7.4.0 ; extra == 'dev-pytest'",
+      "requirement": "==9.2.0; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": "==0.21.1 ; extra == 'dev-pytest'",
+      "requirement": "==1.4.1; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-mock",
-      "requirement": "==3.11.1 ; extra == 'dev-pytest'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sybil",
-      "requirement": "==5.0.3 ; extra == 'dev-pytest'",
+      "requirement": "==3.17.0; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "time-machine",
-      "requirement": "==2.12.0 ; extra == 'dev-pytest'",
+      "requirement": "==2.16.0; extra == \"dev-pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "tomli",
-      "requirement": "==2.0.1 ; extra == 'dev-docstrings'",
+      "name": "types-Markdown",
+      "requirement": "==3.11.2.20261029; extra == \"dev-mypy\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "tqdm",
-      "requirement": "<5,>=4.38.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "types-protobuf",
-      "requirement": "==4.24.0.1 ; extra == 'dev-mypy'",
+      "requirement": "==7.35.1.20260906; extra == \"dev-mypy\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "typing-extensions",
-      "requirement": "<5,>=4.4.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "types-setuptools",
+      "requirement": "==84.0.0.20261006; extra == \"dev-mypy\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "watchfiles",
-      "requirement": ">=0.15.0",
+      "name": "typing_extensions",
+      "requirement": "<5,>=4.16.0",
       "kind": "runtime",
       "optional": false
     }
@@ -277,9 +289,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/frequenz-sdk/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

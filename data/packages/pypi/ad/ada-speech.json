@@ -4,15 +4,15 @@
   "package": "ada-speech",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-12-09T06:53:30.830971Z",
-    "source_url": "https://pypi.org/pypi/ada-speech/json"
+    "published_at": "2026-12-09T06:53:30Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-12T10:23:07.528180Z",
-    "source_url": "https://pypi.org/pypi/ada-speech/json"
+    "version": "0.3.0",
+    "published_at": "2026-12-18T10:22:16Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,6 +34,12 @@
       "optional": true
     },
     {
+      "name": "ctranslate2",
+      "requirement": ">=4.4; extra == \"translate\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "datasets",
       "requirement": "<4.0,>=3.0; extra == \"train\"",
       "kind": "optional",
@@ -44,6 +50,18 @@
       "requirement": ">=1.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "huggingface_hub",
+      "requirement": ">=0.20; extra == \"translate\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "indic-nlp-library-itt",
+      "requirement": ">=0.1; extra == \"mt\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "jiwer",
@@ -88,8 +106,38 @@
       "optional": true
     },
     {
+      "name": "regex",
+      "requirement": ">=2023.0; extra == \"mt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": ">=2023.0; extra == \"translate\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sacrebleu",
+      "requirement": ">=2.4; extra == \"mt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sacremoses",
+      "requirement": ">=0.1; extra == \"mt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sacremoses",
+      "requirement": ">=0.1; extra == \"translate\"",
       "kind": "optional",
       "optional": true
     },
@@ -102,6 +150,18 @@
     {
       "name": "scipy",
       "requirement": ">=1.10; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.2; extra == \"mt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.2; extra == \"translate\"",
       "kind": "optional",
       "optional": true
     },
@@ -131,6 +191,12 @@
     },
     {
       "name": "transformers",
+      "requirement": ">=4.46; extra == \"mt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
       "requirement": ">=4.46; extra == \"train\"",
       "kind": "optional",
       "optional": true
@@ -139,9 +205,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/ada-speech/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

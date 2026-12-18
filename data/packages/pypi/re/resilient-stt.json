@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "resilient-stt",
+  "first_version": {
+    "version": "0.4.2",
+    "published_at": "2026-05-25T06:07:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.4.3",
+    "published_at": "2026-05-25T06:18:12Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.4.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "httpx",
+      "requirement": "<1,>=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyannote.audio",
+      "requirement": "<5,>=4.0; (platform_machine != \"x86_64\" or sys_platform != \"darwin\") and extra == \"diarization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote.audio",
+      "requirement": "<5,>=4.0; (platform_machine != \"x86_64\" or sys_platform != \"darwin\") and extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3,>=2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2,>=1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "silero-vad",
+      "requirement": ">=5.1; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "silero-vad",
+      "requirement": ">=5.1; extra == \"silero\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": ">=0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.8; (platform_machine != \"x86_64\" or sys_platform != \"darwin\") and extra == \"diarization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.8; (platform_machine != \"x86_64\" or sys_platform != \"darwin\") and extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.8; (platform_machine != \"x86_64\" or sys_platform != \"darwin\") and extra == \"silero\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "webrtcvad",
+      "requirement": ">=2.0.10",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

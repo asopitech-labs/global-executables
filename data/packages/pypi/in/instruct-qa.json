@@ -4,64 +4,118 @@
   "package": "instruct-qa",
   "first_version": {
     "version": "0.0.1rc6",
-    "published_at": "2023-08-09T21:52:26.747736Z",
-    "source_url": "https://pypi.org/pypi/instruct-qa/json"
+    "published_at": "2023-08-09T21:52:26Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.0.3rc6",
-    "published_at": "2024-05-29T16:58:16.666832Z",
-    "source_url": "https://pypi.org/pypi/instruct-qa/json"
+    "published_at": "2024-05-29T16:58:16Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.0.2",
+  "dependency_version": "0.0.3rc6",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accelerate",
-      "requirement": null,
+      "requirement": "==0.20.3; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": ">=0.20.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "allennlp",
-      "requirement": "; extra == 'evaluation'",
+      "requirement": "==2.10.1; extra == \"evaluation-reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "allennlp",
+      "requirement": ">=2.10.1; extra == \"evaluation\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "allennlp-models",
-      "requirement": "; extra == 'evaluation'",
+      "requirement": "==2.10.1; extra == \"evaluation-reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "allennlp-models",
+      "requirement": ">=2.10.1; extra == \"evaluation\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "bert-score",
-      "requirement": "; extra == 'evaluation'",
+      "requirement": "==0.3.13; extra == \"evaluation-reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bert-score",
+      "requirement": ">=0.3.13; extra == \"evaluation\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "datasets",
-      "requirement": null,
+      "requirement": "==2.13.1; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=2.13.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "evaluate",
-      "requirement": null,
+      "requirement": "==0.4.0; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "evaluate",
+      "requirement": ">=0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "faiss-cpu",
-      "requirement": null,
+      "requirement": "==1.7.4; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": ">=1.7.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flask",
-      "requirement": null,
+      "requirement": "==2.2.5; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": ">=2.2.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "gunicorn",
+      "requirement": "; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "gunicorn",
@@ -71,9 +125,21 @@
     },
     {
       "name": "jsonlines",
+      "requirement": "; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonlines",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nltk",
+      "requirement": "; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "nltk",
@@ -83,37 +149,91 @@
     },
     {
       "name": "openai",
-      "requirement": null,
+      "requirement": "==0.27.8; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=0.27.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "protobuf",
-      "requirement": "==3.20.*",
+      "requirement": "==3.20.*; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "protobuf",
+      "requirement": ">=3.20.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyserini",
-      "requirement": null,
+      "requirement": "==0.19.0; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyserini",
+      "requirement": ">=0.19.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rouge-score",
-      "requirement": null,
+      "requirement": "==0.1.2; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rouge-score",
+      "requirement": ">=0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sentence-transformers",
-      "requirement": null,
+      "requirement": "==2.2.2; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=2.2.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tensorflow",
+      "requirement": "==2.9.0; extra == \"evaluation-reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow",
+      "requirement": ">=2.9.0; extra == \"evaluation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tensorflow-text",
-      "requirement": "; extra == 'evaluation'",
+      "requirement": "==2.9.0; extra == \"evaluation-reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow-text",
+      "requirement": ">=2.9.0; extra == \"evaluation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"reproduce\"",
       "kind": "optional",
       "optional": true
     },
@@ -125,13 +245,25 @@
     },
     {
       "name": "transformers",
-      "requirement": null,
+      "requirement": "==4.29.1; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.29.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wget",
-      "requirement": null,
+      "requirement": "==3.2; extra == \"reproduce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wget",
+      "requirement": ">=3.2",
       "kind": "runtime",
       "optional": false
     }
@@ -139,9 +271,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/instruct-qa/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

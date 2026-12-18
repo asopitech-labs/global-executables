@@ -4,15 +4,15 @@
   "package": "gel",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2024-01-27T20:15:13.783342Z",
-    "source_url": "https://pypi.org/pypi/gel/json"
+    "published_at": "2024-01-27T20:15:13Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "4.0.0b1",
-    "published_at": "2025-07-16T08:16:21.046184Z",
-    "source_url": "https://pypi.org/pypi/gel/json"
+    "published_at": "2025-07-16T08:16:21Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "3.1.0",
+  "dependency_version": "4.0.0b1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,8 +28,32 @@
       "optional": true
     },
     {
+      "name": "fastapi",
+      "requirement": "; extra == \"fastapi\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "httpx",
-      "requirement": "~=0.27.0; extra == \"ai\"",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0; extra == \"ai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0; extra == \"auth\"",
       "kind": "optional",
       "optional": true
     },
@@ -40,26 +64,50 @@
       "optional": true
     },
     {
+      "name": "mypy",
+      "requirement": ">=1.17.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "psycopg2-binary",
       "requirement": ">=2.9.10; extra == \"sqltest\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pycodestyle",
-      "requirement": "~=2.11.1; extra == \"test\"",
+      "name": "pydantic",
+      "requirement": "<3.0.0,>=2.11.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": "; extra == \"fastapi\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pyflakes",
-      "requirement": "~=3.2.0; extra == \"test\"",
+      "name": "pyjwt",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyright",
+      "requirement": ">=1.1.400; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
       "requirement": ">=3.6.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.12.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -94,6 +142,18 @@
       "optional": true
     },
     {
+      "name": "typing-extensions",
+      "requirement": ">=4.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing-inspection",
+      "requirement": ">=0.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "uvloop",
       "requirement": ">=0.15.1; platform_system != \"Windows\" and extra == \"test\"",
       "kind": "optional",
@@ -103,9 +163,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/gel/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

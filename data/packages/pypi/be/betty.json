@@ -4,26 +4,26 @@
   "package": "betty",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2020-09-25T17:26:47.887203Z",
-    "source_url": "https://pypi.org/pypi/betty/json"
+    "published_at": "2020-09-25T17:26:47Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.5.0a58",
-    "published_at": "2026-12-08T01:23:34.830644Z",
-    "source_url": "https://pypi.org/pypi/betty/json"
+    "published_at": "2026-12-08T01:23:34Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.4.47",
+  "dependency_version": "0.5.0a58",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiofiles",
-      "requirement": "~=24.1",
+      "requirement": "~=25.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aiohttp",
-      "requirement": "~=3.12; extra == \"test\"",
+      "requirement": "~=3.12; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -34,14 +34,20 @@
       "optional": false
     },
     {
+      "name": "aiohttp-client-cache",
+      "requirement": "~=0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "aioresponses",
-      "requirement": "~=0.7; extra == \"test\"",
+      "requirement": "~=0.7.8; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "asyncclick",
-      "requirement": "~=8.2",
+      "name": "aiosqlite",
+      "requirement": "~=0.22.0",
       "kind": "runtime",
       "optional": false
     },
@@ -52,62 +58,32 @@
       "optional": false
     },
     {
-      "name": "basedmypy",
-      "requirement": "~=2.6; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "betty",
-      "requirement": "; extra == \"ci\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "betty",
-      "requirement": "; extra == \"development\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "betty",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "build",
-      "requirement": "~=1.2.2; extra == \"setuptools\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "codecov",
-      "requirement": "~=2.1; extra == \"ci\"",
+      "requirement": "~=1.3; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "coverage",
-      "requirement": "~=7.6; extra == \"test\"",
+      "requirement": "~=7.6; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "furo",
-      "requirement": "==2025.7.19",
+      "name": "docutils",
+      "requirement": "~=0.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "flake8-lazy",
+      "requirement": "~=0.11.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "geopy",
       "requirement": "~=2.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "html5lib",
-      "requirement": "~=1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -118,20 +94,8 @@
       "optional": false
     },
     {
-      "name": "jsonschema",
-      "requirement": "~=4.23",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "langcodes",
-      "requirement": "~=3.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "lxml",
-      "requirement": "<8,>=6.0.0",
+      "requirement": "~=7.0.0b1",
       "kind": "runtime",
       "optional": false
     },
@@ -142,14 +106,8 @@
       "optional": false
     },
     {
-      "name": "multidict",
-      "requirement": "~=6.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "packaging",
-      "requirement": "~=25.0; extra == \"test\"",
+      "requirement": "~=26.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -161,7 +119,13 @@
     },
     {
       "name": "Pillow",
-      "requirement": "<14,>=11",
+      "requirement": "~=13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "platformdirs",
+      "requirement": "~=4.3",
       "kind": "runtime",
       "optional": false
     },
@@ -173,43 +137,55 @@
     },
     {
       "name": "puremagic",
-      "requirement": "~=1.28; extra == \"test\"",
+      "requirement": "~=2.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "~=8.3; extra == \"test\"",
+      "requirement": "~=9.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-aioresponses",
-      "requirement": "~=0.2; extra == \"test\"",
+      "requirement": "~=0.3.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": "~=1.0; extra == \"test\"",
+      "requirement": "~=1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-mock",
-      "requirement": "~=3.14; extra == \"test\"",
+      "requirement": "~=3.14; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-order",
+      "requirement": "~=1.3; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-playwright-asyncio",
-      "requirement": "~=0.7; extra == \"test\"",
+      "requirement": "~=0.10.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest-repeat",
-      "requirement": "~=0.9; extra == \"development\"",
+      "name": "pytest-timeout",
+      "requirement": "~=2.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": "~=3.8; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -220,110 +196,140 @@
       "optional": false
     },
     {
-      "name": "referencing",
-      "requirement": "~=0.36.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "requests",
-      "requirement": "~=2.32; extra == \"test\"",
+      "requirement": "~=2.32; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "rich",
+      "requirement": "~=15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich-argparse",
+      "requirement": "~=1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ruff",
-      "requirement": "~=0.15.0; extra == \"test\"",
+      "requirement": "~=0.17.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "shibuya",
+      "requirement": "==2026.7.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "slotscheck",
+      "requirement": "~=0.21; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx",
-      "requirement": "~=8.1",
+      "requirement": "~=8.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sphinx-design",
-      "requirement": "~=0.6.1",
+      "requirement": "~=0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "twine",
-      "requirement": "~=6.0; extra == \"setuptools\"",
+      "requirement": "~=7.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "types-aiofiles",
-      "requirement": "~=24.1; extra == \"test\"",
+      "name": "ty",
+      "requirement": "==0.0.95; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "ty-extensions",
+      "requirement": "==0.4.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "types-babel",
-      "requirement": "~=2.11; extra == \"test\"",
+      "requirement": "~=2.11; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "types-html5lib",
-      "requirement": "~=1.1; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-jsonschema",
-      "requirement": "~=4.23; extra == \"test\"",
+      "name": "types-docutils",
+      "requirement": "~=0.21; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-lxml",
-      "requirement": ">=2024.9.16; extra == \"test\"",
+      "requirement": ">=2024.9.16; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-polib",
-      "requirement": "~=1.2; extra == \"test\"",
+      "requirement": "~=1.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-pyyaml",
-      "requirement": "~=6.0; extra == \"test\"",
+      "requirement": "~=6.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-requests",
-      "requirement": "~=2.32; extra == \"test\"",
+      "requirement": "~=2.32; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-setuptools",
-      "requirement": "~=80.0; extra == \"test\"",
+      "requirement": "~=84.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "typing_extensions",
-      "requirement": "~=4.12",
+      "requirement": "~=4.16",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "virtualenv",
-      "requirement": "~=20.27; extra == \"test\"",
+      "requirement": "~=21.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "wheel",
-      "requirement": "~=0.44; extra == \"setuptools\"",
+      "name": "winuvloop",
+      "requirement": "~=0.2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yappi",
+      "requirement": "~=1.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "yarl",
+      "requirement": "~=1.22; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     }
@@ -331,9 +337,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/betty/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -4,38 +4,38 @@
   "package": "archivebox",
   "first_version": {
     "version": "0.4.6",
-    "published_at": "2020-07-28T10:18:03.730705Z",
-    "source_url": "https://pypi.org/pypi/archivebox/json"
+    "published_at": "2020-07-28T10:18:03Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.9.80rc5",
-    "published_at": "2026-12-11T23:39:09.158435Z",
-    "source_url": "https://pypi.org/pypi/archivebox/json"
+    "version": "0.9.80rc294",
+    "published_at": "2026-12-18T03:12:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.9.77",
+  "dependency_version": "0.9.80rc294",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "abx-dl",
-      "requirement": "==1.13.277",
+      "requirement": "==1.14.55",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "abx-plugins",
-      "requirement": "==1.13.578",
+      "requirement": "==1.14.122",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "abxbus",
-      "requirement": "==2.5.79",
+      "requirement": "==2.5.109",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "abxpkg",
-      "requirement": "==1.13.73",
+      "requirement": "==1.13.221",
       "kind": "runtime",
       "optional": false
     },
@@ -46,8 +46,20 @@
       "optional": true
     },
     {
+      "name": "archivebox",
+      "requirement": "; extra == \"saml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "atomicwrites",
       "requirement": "==1.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "autobahn",
+      "requirement": ">=26.10.1",
       "kind": "runtime",
       "optional": false
     },
@@ -95,7 +107,7 @@
     },
     {
       "name": "django",
-      "requirement": ">=6.1.2",
+      "requirement": ">=6.1.4",
       "kind": "runtime",
       "optional": false
     },
@@ -104,6 +116,18 @@
       "requirement": ">=0.4.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "django-allauth",
+      "requirement": "<66,>=65.22.1; extra == \"allauth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "django-allauth",
+      "requirement": "<66,>=65.22.1; extra == \"saml\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "django-auth-ldap",
@@ -131,7 +155,7 @@
     },
     {
       "name": "django-ninja",
-      "requirement": ">=1.5.1",
+      "requirement": ">=1.7.3",
       "kind": "runtime",
       "optional": false
     },
@@ -178,6 +202,12 @@
       "optional": false
     },
     {
+      "name": "pillow",
+      "requirement": ">=12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "platformdirs",
       "requirement": ">=4.3.6",
       "kind": "runtime",
@@ -191,7 +221,13 @@
     },
     {
       "name": "psycopg",
-      "requirement": ">=3.2",
+      "requirement": ">=3.2; platform_python_implementation != \"PyPy\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.2; platform_python_implementation == \"PyPy\"",
       "kind": "runtime",
       "optional": false
     },
@@ -202,8 +238,14 @@
       "optional": false
     },
     {
+      "name": "pyasn1",
+      "requirement": ">=0.6.5; extra == \"ldap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
-      "requirement": ">=2.8.0",
+      "requirement": ">=2.14.2",
       "kind": "runtime",
       "optional": false
     },
@@ -218,6 +260,12 @@
       "requirement": ">=3.4.3; extra == \"ldap\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": ">=2024.11.6",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "requests",
@@ -262,6 +310,12 @@
       "optional": false
     },
     {
+      "name": "tldextract",
+      "requirement": ">=5.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "toml",
       "requirement": ">=0.10.2",
       "kind": "runtime",
@@ -301,9 +355,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/archivebox/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

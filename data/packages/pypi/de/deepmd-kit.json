@@ -4,13 +4,13 @@
   "package": "deepmd-kit",
   "first_version": {
     "version": "1.1.2",
-    "published_at": "2020-01-01T00:49:50.978111Z",
-    "source_url": "https://pypi.org/pypi/deepmd-kit/json"
+    "published_at": "2020-01-01T00:49:50Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "3.2.1",
-    "published_at": "2026-12-09T16:42:40.591976Z",
-    "source_url": "https://pypi.org/pypi/deepmd-kit/json"
+    "published_at": "2026-12-09T16:42:40Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "dependency_version": "3.2.1",
   "dependency_status": "known",
@@ -137,6 +137,18 @@
     },
     {
       "name": "h5py",
+      "requirement": "!=3.11.0,>=3.6.0; platform_system == \"Linux\" and platform_machine == \"aarch64\" and extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": "!=3.11.0,>=3.6.0; platform_system == \"Linux\" and platform_machine == \"aarch64\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -204,12 +216,6 @@
     {
       "name": "mpi4py",
       "requirement": "; extra == \"mpi\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mpich",
-      "requirement": "; extra == \"torch\"",
       "kind": "optional",
       "optional": true
     },
@@ -443,19 +449,25 @@
     },
     {
       "name": "tensorflow",
-      "requirement": "==2.18.1; (platform_machine == \"aarch64\" or (platform_machine == \"arm64\" and platform_system == \"Darwin\")) and extra == \"cpu\"",
+      "requirement": "; (platform_machine == \"aarch64\" or (platform_machine == \"arm64\" and platform_system == \"Darwin\")) and extra == \"cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "tensorflow",
-      "requirement": "==2.18.1; extra == \"gpu\"",
+      "requirement": "; extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "tensorflow-cpu",
-      "requirement": "==2.18.1; platform_machine != \"aarch64\" and (platform_machine != \"arm64\" or platform_system != \"Darwin\") and extra == \"cpu\"",
+      "requirement": "!=2.15.*,<2.20; platform_system == \"Windows\" and extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow-cpu",
+      "requirement": "; platform_machine != \"aarch64\" and (platform_machine != \"arm64\" or platform_system != \"Darwin\") and extra == \"cpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -479,19 +491,7 @@
     },
     {
       "name": "torch",
-      "requirement": "; platform_machine == \"x86_64\" and platform_system == \"Darwin\" and extra == \"torch\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "==2.11.0.*; extra == \"torch\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "==2.11.0; (platform_machine != \"x86_64\" or platform_system != \"Darwin\") and extra == \"torch\"",
+      "requirement": ">=2.1.0; extra == \"torch\"",
       "kind": "optional",
       "optional": true
     },
@@ -535,9 +535,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/deepmd-kit/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

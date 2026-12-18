@@ -4,20 +4,50 @@
   "package": "codeclone",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2026-01-15T17:34:43.852156Z",
-    "source_url": "https://pypi.org/pypi/codeclone/json"
+    "published_at": "2026-01-15T17:34:43Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.0.3",
-    "published_at": "2026-10-28T13:48:09.477887Z",
-    "source_url": "https://pypi.org/pypi/codeclone/json"
+    "published_at": "2026-10-28T13:48:09Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.0.3",
+  "dependency_version": "2.1.0a1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "build",
       "requirement": ">=1.4.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "defusedxml",
+      "requirement": "<0.8,>=0.7.1; extra == \"coverage-xml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastembed",
+      "requirement": "<0.9,>=0.8.0; extra == \"analytics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastembed",
+      "requirement": "<0.9,>=0.8.0; extra == \"semantic-fastembed\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastembed",
+      "requirement": "<0.9,>=0.8.0; extra == \"semantic-local\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hdbscan",
+      "requirement": ">=0.8.0; extra == \"analytics\"",
       "kind": "optional",
       "optional": true
     },
@@ -28,26 +58,62 @@
       "optional": true
     },
     {
+      "name": "jsonschema",
+      "requirement": ">=4.23.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lancedb",
+      "requirement": ">=0.33.0; extra == \"semantic-lancedb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lancedb",
+      "requirement": ">=0.33.0; extra == \"semantic-local\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lancedb",
+      "requirement": ">=0.34.0; extra == \"analytics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llvmlite",
+      "requirement": "<0.48,>=0.44.0; python_version < \"3.14\" and extra == \"analytics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "mcp",
-      "requirement": "<2,>=1.30.0; extra == \"mcp\"",
+      "requirement": "<2,>=1.28.1; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": ">=1.20.1; extra == \"dev\"",
+      "requirement": ">=2.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": "<0.66,>=0.61.0; python_version < \"3.14\" and extra == \"analytics\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "orjson",
-      "requirement": "<4,>=3.11.9",
+      "requirement": ">=3.11.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "packaging",
-      "requirement": "<27,>=24.0",
+      "requirement": ">=24.0",
       "kind": "runtime",
       "optional": false
     },
@@ -58,14 +124,32 @@
       "optional": true
     },
     {
-      "name": "pygments",
-      "requirement": "<3,>=2.20.0",
+      "name": "psutil",
+      "requirement": "<8,>=7; extra == \"perf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.13.4",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "pygments",
+      "requirement": ">=2.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pynndescent",
+      "requirement": ">=0.6.0; python_version < \"3.14\" and extra == \"analytics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest",
-      "requirement": ">=9.0.3; extra == \"dev\"",
+      "requirement": ">=9.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -76,20 +160,44 @@
       "optional": true
     },
     {
+      "name": "PyYAML",
+      "requirement": ">=6.0.2; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "rich",
-      "requirement": "<16,>=15.0.0",
+      "requirement": ">=15.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ruff",
-      "requirement": ">=0.15.13; extra == \"dev\"",
+      "requirement": ">=0.15.20; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.5.0; extra == \"analytics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": ">=0.13.0; extra == \"token-bench\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "tomli",
-      "requirement": "<3,>=2.0.1; python_version < \"3.11\"",
+      "requirement": ">=2.0.1; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tomlkit",
+      "requirement": ">=0.13.2",
       "kind": "runtime",
       "optional": false
     },
@@ -101,13 +209,25 @@
     },
     {
       "name": "ty",
-      "requirement": "==0.0.84; extra == \"dev\"",
+      "requirement": ">=0.0.57; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-jsonschema",
+      "requirement": ">=4.23.0.20250516; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-PyYAML",
-      "requirement": ">=6.0.12; extra == \"dev\"",
+      "requirement": ">=6.0.12.20250915; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "umap-learn",
+      "requirement": ">=0.5.6; python_version < \"3.14\" and extra == \"analytics\"",
       "kind": "optional",
       "optional": true
     }
@@ -115,9 +235,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/codeclone/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

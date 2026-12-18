@@ -4,15 +4,15 @@
   "package": "hdh",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2025-06-19T15:08:45.145011Z",
-    "source_url": "https://pypi.org/pypi/hdh/json"
+    "published_at": "2025-06-19T15:08:45Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.4.0",
-    "published_at": "2026-12-17T12:21:13.614931Z",
-    "source_url": "https://pypi.org/pypi/hdh/json"
+    "version": "1.5.0",
+    "published_at": "2026-12-18T15:13:27Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.4.0",
+  "dependency_version": "1.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,20 @@
       "optional": true
     },
     {
+      "name": "kahip",
+      "requirement": ">=3.15; extra == \"kahip\" or extra == \"external-tier1\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "kahypar",
       "requirement": "<2.0.0,>=1.3.6; extra == \"kahypar\" or extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kaminpar",
+      "requirement": ">=3.0; extra == \"kaminpar\" or extra == \"external-tier1\"",
       "kind": "optional",
       "optional": true
     },
@@ -52,6 +64,12 @@
       "optional": true
     },
     {
+      "name": "mtkahypar",
+      "requirement": ">=1.5; extra == \"mtkahypar\" or extra == \"external-tier1\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "networkx",
       "requirement": "<4.0,>=3.0",
       "kind": "runtime",
@@ -64,14 +82,50 @@
       "optional": true
     },
     {
+      "name": "pymetis",
+      "requirement": ">=2023.1; extra == \"pymetis\" or extra == \"external-tier1\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qcut",
+      "requirement": ">=2.0; extra == \"qcut\" or extra == \"external-tier1\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qdislib",
+      "requirement": ">=2.0; extra == \"qdislib\" or extra == \"external-tier1\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qevedo-compiler",
+      "requirement": ">=0.4; extra == \"qevedo\" or extra == \"external-tier1\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "qiskit",
       "requirement": "<3.0,>=1.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "qiskit-addon-cutting",
+      "requirement": ">=0.10; extra == \"qiskit-cutting\" or extra == \"external-tier1\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "qiskit-aer",
-      "requirement": "<1.0,>=0.17; extra == \"aer\" or extra == \"all\"",
+      "requirement": "<1.0,>=0.17; extra == \"aer\" or extra == \"qiskit-cutting\" or extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.10; extra == \"scipy\" or extra == \"external-tier1\"",
       "kind": "optional",
       "optional": true
     }
@@ -79,9 +133,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/hdh/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

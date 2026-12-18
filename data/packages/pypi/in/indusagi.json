@@ -3,87 +3,231 @@
   "ecosystem": "pypi",
   "package": "indusagi",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-06-12T17:52:09.837863Z",
-    "source_url": "https://pypi.org/pypi/indusagi/json"
+    "version": "0.2.0",
+    "published_at": "2026-01-06T06:45:26Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.5",
-    "published_at": "2026-07-24T03:42:34.949627Z",
-    "source_url": "https://pypi.org/pypi/indusagi/json"
+    "published_at": "2026-07-24T03:42:34Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.5",
+  "dependency_version": "0.2.1.2",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "httpx",
-      "requirement": ">=0.27",
+      "name": "anthropic",
+      "requirement": "<1.0.0,>=0.35.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "markdown-it-py",
-      "requirement": ">=3.0; extra == \"tui\"",
+      "name": "black",
+      "requirement": "<25.0.0,>=23.0.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mcp",
-      "requirement": ">=1.0; extra == \"mcp\"",
+      "name": "black",
+      "requirement": "<25.0.0,>=23.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1.0.0,>=0.25.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ipdb",
+      "requirement": "<1.0.0,>=0.13.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipdb",
+      "requirement": "<1.0.0,>=0.13.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": "<9.0.0,>=8.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": "<9.0.0,>=8.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": "<2.0.0,>=1.5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": "<2.0.0,>=1.5.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": "<10.0.0,>=9.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": "<10.0.0,>=9.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": "<1.0.0,>=0.24.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": "<1.0.0,>=0.24.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<2.0.0,>=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pre-commit",
+      "requirement": "<4.0.0,>=3.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": "<4.0.0,>=3.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.7",
+      "requirement": "<3.0.0,>=2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pygments",
-      "requirement": ">=2.18; extra == \"tui\"",
+      "name": "pydantic-settings",
+      "requirement": "<3.0.0,>=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": "<8.0.0,>=7.0.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": ">=8; extra == \"dev\"",
+      "requirement": "<8.0.0,>=7.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": ">=0.24; extra == \"dev\"",
+      "requirement": "<1.0.0,>=0.21.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "python-ulid",
-      "requirement": ">=2.7",
+      "name": "pytest-asyncio",
+      "requirement": "<1.0.0,>=0.21.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "<5.0.0,>=4.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "<5.0.0,>=4.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "<4.0.0,>=3.12.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "<4.0.0,>=3.12.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "<2.0.0,>=1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "regex",
-      "requirement": ">=2024.4.16",
+      "name": "rich",
+      "requirement": "<14.0.0,>=13.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "respx",
-      "requirement": ">=0.21; extra == \"dev\"",
+      "name": "ruff",
+      "requirement": "<1.0.0,>=0.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "<1.0.0,>=0.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "textual",
-      "requirement": ">=0.80; extra == \"tui\"",
+      "requirement": "<1.0.0,>=0.40.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "wcwidth",
-      "requirement": ">=0.2.13",
+      "name": "textual",
+      "requirement": "<1.0.0,>=0.40.0; extra == \"tui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typer",
+      "requirement": "<1.0.0,>=0.9.0",
       "kind": "runtime",
       "optional": false
     }
@@ -91,9 +235,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/indusagi/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

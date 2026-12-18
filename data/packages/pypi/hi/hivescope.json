@@ -4,26 +4,50 @@
   "package": "hivescope",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-05-13T15:19:34.884519Z",
-    "source_url": "https://pypi.org/pypi/hivescope/json"
+    "published_at": "2026-05-13T15:19:34Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.8.14a1",
-    "published_at": "2026-11-27T15:23:55.985824Z",
-    "source_url": "https://pypi.org/pypi/hivescope/json"
+    "published_at": "2026-11-27T15:23:55Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.8.14a1",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "cryptography",
+      "requirement": "<51",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hivemind-bus-client",
-      "requirement": ">=0.7.0a2",
+      "requirement": ">=0.9.2a1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hivemind-core",
-      "requirement": ">=4.0",
+      "requirement": "<6.0.0,>=4.12.3a1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"plot\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "; extra == \"plot\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ovos-bus-client",
+      "requirement": "<3.0.0,>=2.0.0a3",
       "kind": "runtime",
       "optional": false
     },
@@ -52,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "pytest-timeout",
+      "requirement": ">=2.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "websockets",
       "requirement": ">=11",
       "kind": "runtime",
@@ -61,9 +91,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/hivescope/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

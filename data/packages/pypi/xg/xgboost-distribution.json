@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "xgboost-distribution",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2021-06-20T18:32:11Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2025-03-22T17:50:44Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "pandas",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "setuptools",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xgboost",
+      "requirement": ">=3.0.0; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xgboost",
+      "requirement": ">=3.0.0; platform_machine != \"x86_64\" or (platform_system != \"Windows\" and platform_system != \"Linux\")",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xgboost-cpu",
+      "requirement": ">=3.0.0; platform_machine == \"x86_64\" and (platform_system == \"Windows\" or platform_system == \"Linux\")",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

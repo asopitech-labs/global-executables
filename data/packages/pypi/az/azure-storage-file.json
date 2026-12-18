@@ -4,26 +4,38 @@
   "package": "azure-storage-file",
   "first_version": {
     "version": "0.37.0",
-    "published_at": "2017-10-05T00:54:22.318851Z",
-    "source_url": "https://pypi.org/pypi/azure-storage-file/json"
+    "published_at": "2017-10-05T00:54:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "12.0.0b4",
-    "published_at": "2019-10-09T00:08:57.898342Z",
-    "source_url": "https://pypi.org/pypi/azure-storage-file/json"
+    "published_at": "2019-10-09T00:08:57Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.1.0",
+  "dependency_version": "12.0.0b4",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "azure-common",
-      "requirement": "(>=1.1.5)",
+      "name": "azure-core",
+      "requirement": "(<2.0.0,>=1.0.0b4)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "azure-storage-common",
-      "requirement": "(~=2.1)",
+      "name": "azure-storage-nspkg",
+      "requirement": "(<4.0.0,>=3.0.0) ; python_version<'3.0'",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": "(>=2.1.4)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "enum34",
+      "requirement": "(>=1.0.4) ; python_version<'3.4'",
       "kind": "runtime",
       "optional": false
     },
@@ -32,14 +44,26 @@
       "requirement": "; python_version<'3.0'",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "msrest",
+      "requirement": "(>=0.6.10)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing",
+      "requirement": "; python_version<'3.5'",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/azure-storage-file/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

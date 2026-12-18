@@ -4,17 +4,23 @@
   "package": "bokeh",
   "first_version": {
     "version": "0.2",
-    "published_at": "2013-10-25T21:00:28.011228Z",
-    "source_url": "https://pypi.org/pypi/bokeh/json"
+    "published_at": "2013-10-25T21:00:28Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "4.0.0.dev11",
-    "published_at": "2026-12-01T00:57:55.220106Z",
-    "source_url": "https://pypi.org/pypi/bokeh/json"
+    "published_at": "2026-12-01T00:57:55Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "3.10.2",
+  "dependency_version": "4.0.0.dev11",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anywidget",
+      "requirement": ">=0.11; extra == \"notebook\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "bokeh",
       "requirement": "; extra == \"all\"",
@@ -23,7 +29,7 @@
     },
     {
       "name": "bokeh_sampledata",
-      "requirement": ">=2025.0; extra == \"sampledata\"",
+      "requirement": ">=2026.3; extra == \"sampledata\"",
       "kind": "optional",
       "optional": true
     },
@@ -47,7 +53,7 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=1.16",
+      "requirement": ">=2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -70,22 +76,28 @@
       "optional": false
     },
     {
+      "name": "playwright",
+      "requirement": ">=1.49; extra == \"export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyyaml",
       "requirement": ">=3.10",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "selenium",
-      "requirement": "~=4.2; extra == \"export\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "tornado",
-      "requirement": ">=6.2; sys_platform != \"emscripten\"",
+      "requirement": ">=6.4.2; sys_platform != \"emscripten\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.30; sys_platform != \"emscripten\" and extra == \"notebook\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "xyzservices",
@@ -97,9 +109,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/bokeh/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

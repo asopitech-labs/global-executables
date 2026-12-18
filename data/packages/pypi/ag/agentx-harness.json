@@ -4,15 +4,15 @@
   "package": "agentx-harness",
   "first_version": {
     "version": "1.0.7",
-    "published_at": "2026-10-12T22:14:59.149047Z",
-    "source_url": "https://pypi.org/pypi/agentx-harness/json"
+    "published_at": "2026-10-12T22:14:59Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.0.14",
-    "published_at": "2026-11-13T20:23:58.915266Z",
-    "source_url": "https://pypi.org/pypi/agentx-harness/json"
+    "version": "1.1.1",
+    "published_at": "2026-12-18T15:45:37Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.0.14",
+  "dependency_version": "1.1.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,37 @@
     },
     {
       "name": "aiohttp",
-      "requirement": "~=3.13.3",
+      "requirement": "<4,>=3.14.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": ">=0.19.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "black",
       "requirement": ">=25.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.34.0; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.34.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.34.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -47,9 +71,21 @@
     },
     {
       "name": "crick",
-      "requirement": "~=0.0.8",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "~=0.0.8; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crick",
+      "requirement": "~=0.0.8; extra == \"tdigest\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crick",
+      "requirement": "~=0.0.8; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "cyclopts",
@@ -83,7 +119,7 @@
     },
     {
       "name": "fastapi",
-      "requirement": "<1,>=0.115",
+      "requirement": "<0.142,>=0.115",
       "kind": "runtime",
       "optional": false
     },
@@ -95,7 +131,7 @@
     },
     {
       "name": "filelock",
-      "requirement": ">=3.13",
+      "requirement": ">=4.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -184,6 +220,18 @@
       "optional": false
     },
     {
+      "name": "kopf",
+      "requirement": ">=1.42.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kubernetes-asyncio",
+      "requirement": "<33.0,>=32.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "latex2sympy2-extended",
       "requirement": ">=1.0.6; extra == \"accuracy\"",
       "kind": "optional",
@@ -215,13 +263,13 @@
     },
     {
       "name": "mlflow",
-      "requirement": "<4.0.0,>=3.10.0; extra == \"dev\"",
+      "requirement": "<4.0.0,>=3.17.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mlflow",
-      "requirement": "<4.0.0,>=3.10.0; extra == \"mlflow\"",
+      "requirement": "<4.0.0,>=3.17.2; extra == \"mlflow\"",
       "kind": "optional",
       "optional": true
     },
@@ -242,6 +290,36 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<1.46.0,>=1.24.0; extra == \"accuracy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<1.46.0,>=1.24.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<1.46.0,>=1.24.0; extra == \"mlflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<1.46.0,>=1.24.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "<1.46.0,>=1.24.0; extra == \"wandb\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-http",
@@ -292,6 +370,12 @@
       "optional": false
     },
     {
+      "name": "packaging",
+      "requirement": ">=23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pandas",
       "requirement": "~=2.3.3",
       "kind": "runtime",
@@ -299,7 +383,7 @@
     },
     {
       "name": "pillow",
-      "requirement": "~=12.3.0",
+      "requirement": "~=13.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -365,13 +449,13 @@
     },
     {
       "name": "pytest-asyncio",
-      "requirement": "; extra == \"dev\"",
+      "requirement": ">=1.4.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": "; extra == \"test\"",
+      "requirement": ">=1.4.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -422,6 +506,12 @@
       "requirement": ">=3.8.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.22",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pyzmq",
@@ -478,6 +568,12 @@
       "optional": false
     },
     {
+      "name": "soupsieve",
+      "requirement": ">=4.0.0; extra == \"accuracy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "starlette-compress",
       "requirement": ">=1.0.1",
       "kind": "runtime",
@@ -491,7 +587,7 @@
     },
     {
       "name": "textual",
-      "requirement": "~=5.3.0",
+      "requirement": "~=6.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -503,13 +599,13 @@
     },
     {
       "name": "torch",
-      "requirement": ">=2.0; extra == \"botorch\"",
+      "requirement": "<2.16,>=2.0; extra == \"botorch\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torch",
-      "requirement": ">=2.0; extra == \"optuna\"",
+      "requirement": "<2.16,>=2.0; extra == \"optuna\"",
       "kind": "optional",
       "optional": true
     },
@@ -571,9 +667,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/agentx-harness/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

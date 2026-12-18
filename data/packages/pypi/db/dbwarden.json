@@ -3,75 +3,57 @@
   "ecosystem": "pypi",
   "package": "dbwarden",
   "first_version": {
-    "version": "0.1.1",
-    "published_at": "2026-02-08T18:55:21.535896Z",
-    "source_url": "https://pypi.org/pypi/dbwarden/json"
+    "version": "1.0.0",
+    "published_at": "2026-02-08T07:34:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.20.11",
-    "published_at": "2026-10-15T16:53:31.826148Z",
-    "source_url": "https://pypi.org/pypi/dbwarden/json"
+    "published_at": "2026-10-15T16:53:31Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.20.11",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "aiohttp",
-      "requirement": ">=3.14.1; extra == \"clickhouse\"",
+      "name": "aiosqlite",
+      "requirement": ">=0.22.1; extra == \"sqlite-async\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "attrs",
-      "requirement": ">=24.2.0",
+      "name": "aiosqlite",
+      "requirement": ">=0.22.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "cattrs",
-      "requirement": ">=24.1.0",
+      "name": "asyncpg",
+      "requirement": "<0.32.0,>=0.29.0; extra == \"postgres-async\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": "<0.32.0,>=0.29.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "clickhouse-connect",
-      "requirement": ">=0.7.15; extra == \"clickhouse\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx2",
-      "requirement": ">=2.4.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "packaging",
-      "requirement": ">=24.0",
+      "requirement": ">=25.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pglast",
-      "requirement": "<9,>=8.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "prometheus-client",
-      "requirement": ">=0.21.0; extra == \"dev\"",
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.11; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "psycopg2-binary",
-      "requirement": ">=2.9.11; extra == \"postgres\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pymysql",
-      "requirement": ">=1.1.0; extra == \"mysql\"",
+      "requirement": ">=2.9.11; extra == \"postgres-sync\"",
       "kind": "optional",
       "optional": true
     },
@@ -88,14 +70,14 @@
       "optional": true
     },
     {
-      "name": "pytest-cov",
-      "requirement": ">=6.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "name": "python-dotenv",
+      "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pyyaml",
-      "requirement": ">=6.0.3",
+      "requirement": ">=6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -106,26 +88,14 @@
       "optional": false
     },
     {
-      "name": "seoslug",
-      "requirement": ">=2.1.0; extra == \"dev\"",
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.10; extra == \"postgres-async\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sqlalchemy",
-      "requirement": "<2.1,>=2.0.10",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sqlglot",
-      "requirement": "<30.20,>=30.19",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tomli",
-      "requirement": ">=2.0; python_version < \"3.11\"",
+      "requirement": ">=2.0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -134,26 +104,14 @@
       "requirement": ">=0.12.3",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "typing-extensions",
-      "requirement": ">=4.0; python_version < \"3.11\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "zensical",
-      "requirement": ">=0.0.44; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dbwarden/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

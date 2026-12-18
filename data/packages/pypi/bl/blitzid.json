@@ -4,15 +4,15 @@
   "package": "blitzid",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-10-01T16:23:59.693615Z",
-    "source_url": "https://pypi.org/pypi/blitzid/json"
+    "published_at": "2026-10-01T16:23:59Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.5.2",
-    "published_at": "2026-12-10T10:58:11.050562Z",
-    "source_url": "https://pypi.org/pypi/blitzid/json"
+    "version": "0.6.0",
+    "published_at": "2026-12-17T17:01:36Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.5.2",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -95,9 +95,15 @@
     },
     {
       "name": "omegaconf",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": "; extra == \"scripts\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "onnxruntime",
@@ -108,6 +114,12 @@
     {
       "name": "opencv-python-headless",
       "requirement": ">=5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openvino",
+      "requirement": ">=2026.5.1",
       "kind": "runtime",
       "optional": false
     },
@@ -166,7 +178,7 @@
       "optional": false
     },
     {
-      "name": "pydantic-ai",
+      "name": "pydantic-ai-slim",
       "requirement": ">=2.71",
       "kind": "runtime",
       "optional": false
@@ -307,9 +319,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/blitzid/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

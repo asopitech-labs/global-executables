@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "cupy-cuda90",
   "first_version": {
-    "version": "4.0.0",
-    "published_at": "2018-04-17T07:39:08.643201Z",
-    "source_url": "https://pypi.org/pypi/cupy-cuda90/json"
+    "version": "4.0.0b4",
+    "published_at": "2018-02-20T07:32:52Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "8.6.0",
-    "published_at": "2021-03-25T03:22:56.622598Z",
-    "source_url": "https://pypi.org/pypi/cupy-cuda90/json"
+    "published_at": "2021-03-25T03:22:56Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "8.6.0",
+  "dependency_version": "9.0.0a2",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "attrs",
+      "requirement": "(<19.2.0) ; extra == 'appveyor'",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "attrs",
       "requirement": "(<19.2.0) ; extra == 'jenkins'",
@@ -29,7 +35,13 @@
     },
     {
       "name": "autopep8",
-      "requirement": "(==1.5.5) ; extra == 'stylecheck'",
+      "requirement": "(==1.4.4) ; extra == 'stylecheck'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "autopep8",
+      "requirement": "(==1.4.4) ; extra == 'travis'",
       "kind": "optional",
       "optional": true
     },
@@ -40,20 +52,8 @@
       "optional": true
     },
     {
-      "name": "coverage",
-      "requirement": "(<5) ; extra == 'jenkins'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "coveralls",
       "requirement": "; extra == 'jenkins'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "Cython",
-      "requirement": "(>=0.29.22) ; extra == 'setup'",
       "kind": "optional",
       "optional": true
     },
@@ -71,7 +71,19 @@
     },
     {
       "name": "flake8",
-      "requirement": "(==3.8.4) ; extra == 'stylecheck'",
+      "requirement": "(==3.7.9) ; extra == 'stylecheck'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flake8",
+      "requirement": "(==3.7.9) ; extra == 'travis'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == 'doctest'",
       "kind": "optional",
       "optional": true
     },
@@ -82,14 +94,38 @@
       "optional": false
     },
     {
+      "name": "optuna",
+      "requirement": "; extra == 'doctest'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pbr",
-      "requirement": "(==5.5.1) ; extra == 'stylecheck'",
+      "requirement": "(==4.0.4) ; extra == 'stylecheck'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pbr",
+      "requirement": "(==4.0.4) ; extra == 'travis'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pycodestyle",
-      "requirement": "(==2.6.0) ; extra == 'stylecheck'",
+      "requirement": "(==2.5.0) ; extra == 'stylecheck'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycodestyle",
+      "requirement": "(==2.5.0) ; extra == 'travis'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "(<4.2.0) ; extra == 'appveyor'",
       "kind": "optional",
       "optional": true
     },
@@ -107,7 +143,7 @@
     },
     {
       "name": "pytest-cov",
-      "requirement": "(<2.10) ; extra == 'jenkins'",
+      "requirement": "; extra == 'jenkins'",
       "kind": "optional",
       "optional": true
     },
@@ -116,14 +152,38 @@
       "requirement": "; extra == 'jenkins'",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "(==3.0.4) ; extra == 'docs'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "(==3.0.4) ; extra == 'travis'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-rtd-theme",
+      "requirement": "; extra == 'docs'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-rtd-theme",
+      "requirement": "; extra == 'travis'",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/cupy-cuda90/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

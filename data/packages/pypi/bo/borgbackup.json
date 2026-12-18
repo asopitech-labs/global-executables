@@ -4,17 +4,71 @@
   "package": "borgbackup",
   "first_version": {
     "version": "0.23.0",
-    "published_at": "2015-06-11T21:09:50.255168Z",
-    "source_url": "https://pypi.org/pypi/borgbackup/json"
+    "published_at": "2015-06-11T21:09:50Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.4.6rc1",
-    "published_at": "2026-11-16T18:56:40.595432Z",
-    "source_url": "https://pypi.org/pypi/borgbackup/json"
+    "published_at": "2026-11-16T18:56:40Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.4.5",
+  "dependency_version": "2.0.0b25",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "backports-zstd",
+      "requirement": "; python_version < \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": "!=1.0.9,>=1.0; sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": ">=1.0; sys_platform != \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "borghash",
+      "requirement": "~=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "borgstore",
+      "requirement": "~=0.7.0; extra == \"rclone\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "borgstore",
+      "requirement": "~=0.7.0; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "borgstore",
+      "requirement": "~=0.7.0; extra == \"sftp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "borgstore",
+      "requirement": "~=0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonargparse",
+      "requirement": ">=4.47.0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "llfuse",
       "requirement": ">=1.3.8; extra == \"llfuse\"",
@@ -22,8 +76,14 @@
       "optional": true
     },
     {
+      "name": "mfusepy",
+      "requirement": "<4.0.0,>=3.1.0; extra == \"mfusepy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "msgpack",
-      "requirement": "<=1.2.1,>=1.0.3",
+      "requirement": "<=1.2.2,>=1.0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -34,18 +94,60 @@
       "optional": false
     },
     {
+      "name": "platformdirs",
+      "requirement": "<5.0.0,>=2.6.0; sys_platform != \"darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "platformdirs",
+      "requirement": "<5.0.0,>=3.0.0; sys_platform == \"darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pyfuse3",
       "requirement": ">=3.1.1; extra == \"pyfuse3\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "PyYAML",
+      "requirement": ">=6.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shtab",
+      "requirement": ">=1.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "textual",
+      "requirement": ">=6.8.0; extra == \"cockpit\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tzdata",
+      "requirement": "; sys_platform == \"haiku\" or sys_platform == \"haiku1\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tzdata",
+      "requirement": "; sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/borgbackup/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

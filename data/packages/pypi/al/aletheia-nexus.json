@@ -4,15 +4,15 @@
   "package": "aletheia-nexus",
   "first_version": {
     "version": "0.6.1",
-    "published_at": "2026-09-24T07:46:13.368522Z",
-    "source_url": "https://pypi.org/pypi/aletheia-nexus/json"
+    "published_at": "2026-09-24T07:46:13Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.8.1",
-    "published_at": "2026-10-30T11:02:59.288957Z",
-    "source_url": "https://pypi.org/pypi/aletheia-nexus/json"
+    "version": "0.9.0",
+    "published_at": "2026-12-17T04:30:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.8.1",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,14 @@
       "optional": true
     },
     {
+      "name": "mypy",
+      "requirement": "<2,>=1.14; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "nicegui",
-      "requirement": "<4,>=3.18; extra == \"ui\"",
+      "requirement": "<4,>=3.19; extra == \"ui\"",
       "kind": "optional",
       "optional": true
     },
@@ -88,6 +94,12 @@
       "optional": true
     },
     {
+      "name": "pre-commit",
+      "requirement": "<5,>=4; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pypdf",
       "requirement": "<7,>=6.19",
       "kind": "runtime",
@@ -110,14 +122,26 @@
       "requirement": "<1,>=0.12; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<18,>=17; extra == \"browser\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<18,>=17; extra == \"ui\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/aletheia-nexus/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

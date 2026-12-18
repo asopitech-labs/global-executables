@@ -4,40 +4,112 @@
   "package": "jobmon-server",
   "first_version": {
     "version": "3.2.2",
-    "published_at": "2023-07-27T21:00:22.518958Z",
-    "source_url": "https://pypi.org/pypi/jobmon-server/json"
+    "published_at": "2023-07-27T21:00:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "3.4.8.dev3",
-    "published_at": "2025-03-04T20:07:21.686114Z",
-    "source_url": "https://pypi.org/pypi/jobmon-server/json"
+    "published_at": "2025-03-04T20:07:21Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "3.2.2",
+  "dependency_version": "3.4.8.dev3",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "elastic-apm",
+      "name": "alembic",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "flask",
+      "name": "authlib",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "flask-cors",
+      "name": "fastapi",
+      "requirement": ">=0.103.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi-plugins",
+      "requirement": ">=0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "jobmon-core",
-      "requirement": "(==3.2.2)",
+      "name": "importlib_resources",
+      "requirement": "; python_version <= \"3.12\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "itsdangerous",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jobmon_core",
+      "requirement": "; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jobmon_core",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mysqlclient",
+      "requirement": "; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nltk",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": "; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-fastapi",
+      "requirement": "; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-sqlalchemy",
+      "requirement": "; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pandas",
@@ -46,13 +118,13 @@
       "optional": false
     },
     {
-      "name": "polars",
+      "name": "pymysql",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pymysql",
+      "name": "scikit-learn",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -65,12 +137,12 @@
     },
     {
       "name": "sqlalchemy",
-      "requirement": null,
+      "requirement": ">=2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sqlalchemy-utils",
+      "name": "sqlalchemy_utils",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -80,14 +152,20 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/jobmon-server/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -4,17 +4,23 @@
   "package": "endura-sdk",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2025-05-02T01:52:24.146386Z",
-    "source_url": "https://pypi.org/pypi/endura-sdk/json"
+    "published_at": "2025-05-02T01:52:24Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.8",
-    "published_at": "2025-05-20T00:58:38.441884Z",
-    "source_url": "https://pypi.org/pypi/endura-sdk/json"
+    "published_at": "2025-05-20T00:58:38Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.7",
+  "dependency_version": "0.1.8",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "numpy",
       "requirement": null,
@@ -28,10 +34,22 @@
       "optional": false
     },
     {
-      "name": "requests",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "pytest",
+      "requirement": ">=8.1.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "torch",
@@ -43,9 +61,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/endura-sdk/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

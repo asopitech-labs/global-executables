@@ -4,17 +4,23 @@
   "package": "dissect.archive",
   "first_version": {
     "version": "0.0",
-    "published_at": "2023-10-27T12:01:22.490859Z",
-    "source_url": "https://pypi.org/pypi/dissect.archive/json"
+    "published_at": "2023-10-27T12:01:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.9.dev11",
-    "published_at": "2026-12-14T10:13:59.839659Z",
-    "source_url": "https://pypi.org/pypi/dissect.archive/json"
+    "published_at": "2026-12-14T10:13:59Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.8",
+  "dependency_version": "1.9.dev11",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "backports.zstd",
+      "requirement": "; python_version < \"3.14\" and extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "dissect.archive",
       "requirement": "; extra == \"dev\"",
@@ -23,27 +29,33 @@
     },
     {
       "name": "dissect.cstruct",
-      "requirement": "<5.0.dev,>=4.0.dev; extra == \"dev\"",
+      "requirement": "<6.0.dev,>=5.0.dev; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "dissect.cstruct",
-      "requirement": "<5,>=4",
+      "requirement": "<6,>=5.0.dev",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dissect.util",
-      "requirement": "<4.0.dev,>=3.22.dev; extra == \"dev\"",
+      "requirement": "<4.0.dev,>=3.25.dev20; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "dissect.util",
-      "requirement": "<4,>=3.22",
+      "requirement": "<4,>=3.25.dev20",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pycryptodome",
+      "requirement": "; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rich",
@@ -55,9 +67,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dissect.archive/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

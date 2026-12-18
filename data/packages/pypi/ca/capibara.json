@@ -3,127 +3,571 @@
   "ecosystem": "pypi",
   "package": "capibara",
   "first_version": {
-    "version": "2.1.5",
-    "published_at": "2025-05-06T14:41:31.168920Z",
-    "source_url": "https://pypi.org/pypi/capibara/json"
+    "version": "2.1.0",
+    "published_at": "2025-05-04T18:22:30Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "2.1.8",
-    "published_at": "2025-05-15T10:56:54.635879Z",
-    "source_url": "https://pypi.org/pypi/capibara/json"
+    "version": "2.1.9",
+    "published_at": "2025-06-04T17:38:04Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.1.8",
+  "dependency_version": "2.1.9",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accelerate",
-      "requirement": ">=0.20.0",
+      "requirement": ">=0.29.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aiohttp",
+      "requirement": ">=3.9.3; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiohttp",
+      "requirement": ">=3.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bitsandbytes",
-      "requirement": ">=0.41.0; extra == \"quantization\"",
+      "requirement": ">=0.43.0; extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "capibara-gpt",
-      "requirement": "; extra == \"all\"",
+      "name": "black",
+      "requirement": "<25.0.0,>=24.2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chex",
+      "requirement": ">=0.1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cloud-tpu-client",
+      "requirement": "<1.0,>=0.10; extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "datasets",
-      "requirement": ">=2.12.0",
+      "requirement": ">=2.18.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "einops",
-      "requirement": ">=0.6.1",
+      "name": "faiss-cpu",
+      "requirement": ">=1.7.4; extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": ">=1.7.4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "mamba-ssm",
-      "requirement": ">=1.0.0",
+      "name": "fastapi",
+      "requirement": ">=0.110.0; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.110.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "flake8",
+      "requirement": "<8.0.0,>=7.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flax",
+      "requirement": ">=0.8.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gputil",
+      "requirement": ">=1.4.0; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gputil",
+      "requirement": ">=1.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": ">=0.20.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "isort",
+      "requirement": "<6.0.0,>=5.13.2; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax",
+      "requirement": ">=0.4.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jaxlib",
+      "requirement": ">=0.4.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "keras",
+      "requirement": "==3.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "langchain",
+      "requirement": ">=0.0.267; extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain",
+      "requirement": ">=0.0.267",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libtpu",
+      "requirement": "<2.0.0,>=1.0.0; extra == \"tpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "<2.0.0,>=1.8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
-      "requirement": ">=1.24.0",
+      "requirement": ">=1.26.4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "optimum",
-      "requirement": ">=1.12.0; extra == \"quantization\"",
+      "name": "onnxruntime",
+      "requirement": ">=1.17.0; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": ">=1.17.0; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": ">=1.23.0; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": ">=1.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-fastapi",
+      "requirement": ">=0.44b0; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-fastapi",
+      "requirement": ">=0.44b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.23.0; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "optax",
+      "requirement": ">=0.1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "orbax-checkpoint",
+      "requirement": ">=0.5.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=2.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.19.0; extra == \"monitoring\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "prometheus-client",
-      "requirement": ">=0.17.0; extra == \"monitoring\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": ">=4.25.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "psutil",
-      "requirement": ">=5.9.0; extra == \"monitoring\"",
+      "requirement": ">=5.9.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.7.0; extra == \"integration\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytorch-lightning",
-      "requirement": ">=2.0.0; extra == \"training\"",
+      "name": "pydantic",
+      "requirement": ">=2.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": "<9.0.0,>=8.0.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.23.5; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=4.1.0; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": ">=3.12.0; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": ">=1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.9; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "PyYAML",
+      "requirement": ">=6.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.31.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": ">=13.7.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "safetensors",
-      "requirement": ">=0.3.1",
+      "requirement": ">=0.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.15.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=2.2.2; extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=2.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentry-sdk",
+      "requirement": ">=2.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tensorboard",
-      "requirement": ">=2.13.0; extra == \"training\"",
+      "requirement": ">=2.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensorboard-data-server",
+      "requirement": ">=0.7.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensorflow",
+      "requirement": ">=2.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensorflow-hub",
+      "requirement": ">=0.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensorflow-probability",
+      "requirement": ">=0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensorflow-text",
+      "requirement": ">=2.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": ">=0.15.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.2.2; extra == \"cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torch",
-      "requirement": ">=2.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.2.2; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": ">=0.17.2; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": ">=0.17.2; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": ">=0.17.2; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": ">=0.17.2; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tqdm",
-      "requirement": ">=4.65.0",
+      "requirement": ">=4.66.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "transformers",
-      "requirement": ">=4.30.0",
+      "requirement": ">=4.40.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "types-faiss-cpu",
+      "requirement": ">=1.7.4; extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-langchain",
+      "requirement": ">=0.0.267; extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-protobuf",
+      "requirement": ">=4.24.0.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-psutil",
+      "requirement": ">=5.9.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-PyYAML",
+      "requirement": ">=6.0.12.12; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-requests",
+      "requirement": ">=2.31.0.20240218; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-sentence-transformers",
+      "requirement": ">=2.2.2; extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-setuptools",
+      "requirement": ">=69.1.0.20240302; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-tensorflow",
+      "requirement": ">=2.16.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-tqdm",
+      "requirement": ">=4.66.0.20240106; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.27.1; extra == \"integration\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.27.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wandb",
-      "requirement": ">=0.15.0; extra == \"training\"",
+      "requirement": ">=0.16.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=12.0; extra == \"integration\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=12.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/capibara/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

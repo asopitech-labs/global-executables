@@ -4,23 +4,17 @@
   "package": "ewoksdata",
   "first_version": {
     "version": "0.0.1a0",
-    "published_at": "2022-09-29T13:25:24.861146Z",
-    "source_url": "https://pypi.org/pypi/ewoksdata/json"
+    "published_at": "2022-09-29T13:25:24Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.3.0rc6",
-    "published_at": "2026-12-03T13:21:37.266703Z",
-    "source_url": "https://pypi.org/pypi/ewoksdata/json"
+    "published_at": "2026-12-03T13:21:37Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.2.1",
+  "dependency_version": "2.3.0rc6",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "black",
-      "requirement": ">=25; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
     {
       "name": "blissdata",
       "requirement": "; extra == \"online\"",
@@ -30,6 +24,12 @@
     {
       "name": "blissdata",
       "requirement": ">=0.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "esrf-pathlib",
+      "requirement": ">=1.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -52,12 +52,6 @@
       "optional": true
     },
     {
-      "name": "flake8",
-      "requirement": ">=4; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "h5py",
       "requirement": ">=2.8",
       "kind": "runtime",
@@ -68,12 +62,6 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "isort",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "packaging",
@@ -89,7 +77,19 @@
     },
     {
       "name": "pytest",
-      "requirement": ">=7; extra == \"test\"",
+      "requirement": "<9.2,>=7; python_full_version == \"3.10.0\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7; python_full_version != \"3.10.0\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": "; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -118,6 +118,12 @@
       "optional": false
     },
     {
+      "name": "ruff",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "silx",
       "requirement": ">=1.1.0",
       "kind": "runtime",
@@ -139,9 +145,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/ewoksdata/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

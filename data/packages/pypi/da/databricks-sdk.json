@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "databricks-sdk",
   "first_version": {
-    "version": "0.0.6",
-    "published_at": "2023-03-24T17:37:34.047634Z",
-    "source_url": "https://pypi.org/pypi/databricks-sdk/json"
+    "version": "0.0.5",
+    "published_at": "2023-03-24T17:33:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.177.0",
-    "published_at": "2026-12-16T05:24:11.662389Z",
-    "source_url": "https://pypi.org/pypi/databricks-sdk/json"
+    "version": "0.178.0",
+    "published_at": "2026-12-17T05:24:02Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.177.0",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,13 +22,13 @@
       "optional": true
     },
     {
-      "name": "certifi",
-      "requirement": ">=2026.10.19",
-      "kind": "runtime",
-      "optional": false
+      "name": "check-manifest",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "check-manifest",
+      "name": "databricks-connect",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
@@ -38,18 +38,6 @@
       "requirement": "~=2.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "grpcio",
-      "requirement": "<2,>=1.81.1; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio",
-      "requirement": "<2,>=1.81.1; extra == \"sandbox\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "httpx",
@@ -113,15 +101,15 @@
     },
     {
       "name": "protobuf",
-      "requirement": "<8.0,>=6.33.5; extra == \"sandbox\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "protobuf",
-      "requirement": "!=5.26.*,!=5.27.*,!=5.28.*,!=5.29.0,!=5.29.1,!=5.29.2,!=5.29.3,!=5.29.4,!=6.30.0,!=6.30.1,!=6.31.0,<8.0,>=4.25.8",
+      "requirement": "!=5.26.*,!=5.27.*,!=5.28.*,!=5.29.0,!=5.29.1,!=5.29.2,!=5.29.3,!=5.29.4,!=6.30.0,!=6.30.1,!=6.31.0,<7.0,>=4.25.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pycodestyle",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyfakefs",
@@ -143,6 +131,12 @@
     },
     {
       "name": "pytest-mock",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-rerunfailures",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
@@ -187,9 +181,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/databricks-sdk/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

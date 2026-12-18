@@ -4,15 +4,15 @@
   "package": "ai_api_unified",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2025-06-13T00:05:12.497847Z",
-    "source_url": "https://pypi.org/pypi/ai_api_unified/json"
+    "published_at": "2025-06-13T00:05:12Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "4.17.0",
-    "published_at": "2026-12-14T16:26:20.821935Z",
-    "source_url": "https://pypi.org/pypi/ai_api_unified/json"
+    "version": "4.20.4",
+    "published_at": "2026-12-18T13:34:42Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "4.17.0",
+  "dependency_version": "4.20.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -94,6 +94,12 @@
       "optional": true
     },
     {
+      "name": "google-adk",
+      "requirement": "<3.0.0,>=2.10.0; extra == \"adk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "google-cloud-speech",
       "requirement": "<3.0.0,>=2.25.0; extra == \"google-gemini\"",
       "kind": "optional",
@@ -137,7 +143,13 @@
     },
     {
       "name": "numpy",
-      "requirement": "==2.2.6; extra == \"similarity-score\"",
+      "requirement": "<3,>=2.2.6; python_version < \"3.14\" and extra == \"similarity-score\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=2.3.2; python_version >= \"3.14\" and extra == \"similarity-score\"",
       "kind": "optional",
       "optional": true
     },
@@ -173,7 +185,13 @@
     },
     {
       "name": "Pillow",
-      "requirement": "<12.0.0,>=11.0.0; extra == \"video-frames\"",
+      "requirement": "<12.0.0,>=11.0.0; python_version < \"3.14\" and extra == \"video-frames\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": "<12.0.0,>=11.3.0; python_version >= \"3.14\" and extra == \"video-frames\"",
       "kind": "optional",
       "optional": true
     },
@@ -257,7 +275,13 @@
     },
     {
       "name": "PyYAML",
-      "requirement": "<7.0.0,>=6.0.1",
+      "requirement": "<7.0.0,>=6.0.1; python_version < \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "PyYAML",
+      "requirement": "<7.0.0,>=6.0.3; python_version >= \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
@@ -269,19 +293,37 @@
     },
     {
       "name": "spacy",
-      "requirement": "!=3.7.0,<4.0.0,>=3.4.4; extra == \"middleware-pii-redaction\"",
+      "requirement": "!=3.7.0,<4.0.0,>=3.4.4; python_version < \"3.14\" and extra == \"middleware-pii-redaction\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "spacy",
-      "requirement": "!=3.7.0,<4.0.0,>=3.4.4; extra == \"middleware-pii-redaction-large\"",
+      "requirement": "!=3.7.0,<4.0.0,>=3.4.4; python_version < \"3.14\" and extra == \"middleware-pii-redaction-large\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "spacy",
-      "requirement": "!=3.7.0,<4.0.0,>=3.4.4; extra == \"middleware-pii-redaction-small\"",
+      "requirement": "!=3.7.0,<4.0.0,>=3.4.4; python_version < \"3.14\" and extra == \"middleware-pii-redaction-small\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spacy",
+      "requirement": "!=3.8.20,<4.0.0,>=3.8.16; python_version >= \"3.14\" and extra == \"middleware-pii-redaction\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spacy",
+      "requirement": "!=3.8.20,<4.0.0,>=3.8.16; python_version >= \"3.14\" and extra == \"middleware-pii-redaction-large\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spacy",
+      "requirement": "!=3.8.20,<4.0.0,>=3.8.16; python_version >= \"3.14\" and extra == \"middleware-pii-redaction-small\"",
       "kind": "optional",
       "optional": true
     },
@@ -325,9 +367,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/ai_api_unified/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

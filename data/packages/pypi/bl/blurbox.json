@@ -4,26 +4,50 @@
   "package": "blurbox",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-09-24T16:25:20.685806Z",
-    "source_url": "https://pypi.org/pypi/blurbox/json"
+    "published_at": "2026-09-24T16:25:20Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-15T22:10:46.579398Z",
-    "source_url": "https://pypi.org/pypi/blurbox/json"
+    "version": "0.6.0",
+    "published_at": "2026-12-16T11:16:42Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "av",
-      "requirement": ">=18",
+      "requirement": ">=19",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "darkdetect",
       "requirement": ">=0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "onnxruntime-directml",
+      "requirement": ">=1.24; sys_platform == \"win32\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": ">=1.32; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": ">=5.1",
       "kind": "runtime",
       "optional": false
     },
@@ -49,9 +73,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/blurbox/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

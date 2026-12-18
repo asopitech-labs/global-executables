@@ -3,27 +3,21 @@
   "ecosystem": "pypi",
   "package": "bib-ami",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-09-10T16:37:17.452163Z",
-    "source_url": "https://pypi.org/pypi/bib-ami/json"
+    "version": "0.0.1",
+    "published_at": "2025-07-03T01:09:45Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.3",
-    "published_at": "2026-09-14T16:00:33.642973Z",
-    "source_url": "https://pypi.org/pypi/bib-ami/json"
+    "published_at": "2026-09-14T16:00:33Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.3",
+  "dependency_version": "0.21.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "build",
-      "requirement": ">=1.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "click",
-      "requirement": ">=8.1.0",
+      "name": "bibtexparser",
+      "requirement": ">=1.4.1",
       "kind": "runtime",
       "optional": false
     },
@@ -38,6 +32,12 @@
       "requirement": "<3.8.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pytest",
@@ -64,6 +64,18 @@
       "optional": true
     },
     {
+      "name": "rapidfuzz",
+      "requirement": ">=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratelimit",
+      "requirement": ">=2.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sphinx",
       "requirement": ">=7.0.0; extra == \"dev\"",
       "kind": "optional",
@@ -74,20 +86,14 @@
       "requirement": ">=2.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "twine",
-      "requirement": ">=5.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/bib-ami/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

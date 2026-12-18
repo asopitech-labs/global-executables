@@ -4,17 +4,23 @@
   "package": "combupy",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-12-13T15:20:05.108973Z",
-    "source_url": "https://pypi.org/pypi/combupy/json"
+    "published_at": "2026-12-13T15:20:05Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-14T20:05:04.706788Z",
-    "source_url": "https://pypi.org/pypi/combupy/json"
+    "version": "0.3.0",
+    "published_at": "2026-12-18T11:04:45Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "a2wsgi",
+      "requirement": ">=1.10; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "alembic",
       "requirement": "<2,>=1.20",
@@ -26,6 +32,18 @@
       "requirement": ">=3.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=26; extra == \"arrow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.12; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
@@ -40,18 +58,30 @@
       "optional": false
     },
     {
+      "name": "starlette",
+      "requirement": ">=1.10; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tzdata",
       "requirement": ">=2024.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.57; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/combupy/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

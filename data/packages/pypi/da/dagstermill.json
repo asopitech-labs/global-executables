@@ -4,72 +4,84 @@
   "package": "dagstermill",
   "first_version": {
     "version": "0.3.0a13",
-    "published_at": "2018-12-14T23:58:00.757169Z",
-    "source_url": "https://pypi.org/pypi/dagstermill/json"
+    "published_at": "2018-12-14T23:58:00Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.29.34",
-    "published_at": "2026-12-15T19:06:38.693660Z",
-    "source_url": "https://pypi.org/pypi/dagstermill/json"
+    "published_at": "2026-12-15T19:06:38Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.29.34",
+  "dependency_version": "1.0.5",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "dagster",
-      "requirement": "==1.13.34",
+      "requirement": "(==1.0.5)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ipykernel",
-      "requirement": "!=5.4.0,!=5.4.1,>=4.9.0",
+      "requirement": "(!=5.4.0,!=5.4.1,>=4.9.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ipython-genutils",
-      "requirement": ">=0.2.0",
+      "requirement": "(>=0.2.0)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "jupyter-client",
-      "requirement": "<8",
-      "kind": "runtime",
-      "optional": false
+      "name": "matplotlib",
+      "requirement": "; extra == 'test'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "nbconvert",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == 'test'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "packaging",
-      "requirement": ">=20.9",
+      "requirement": "(>=20.5)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "papermill",
-      "requirement": ">=2.0.0",
+      "requirement": "(>=1.0.0)",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "scikit-learn",
+      "requirement": "(>=0.19.0) ; extra == 'test'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "scrapbook",
-      "requirement": ">=0.5.0",
+      "requirement": "(>=0.5.0)",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tqdm",
+      "requirement": "(<=4.48) ; extra == 'test'",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dagstermill/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

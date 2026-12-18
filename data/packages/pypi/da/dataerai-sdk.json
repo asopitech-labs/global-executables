@@ -4,20 +4,26 @@
   "package": "dataerai-sdk",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-06-18T14:20:10.269179Z",
-    "source_url": "https://pypi.org/pypi/dataerai-sdk/json"
+    "published_at": "2026-06-18T14:20:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.3.2b5",
-    "published_at": "2026-12-16T19:34:46.446328Z",
-    "source_url": "https://pypi.org/pypi/dataerai-sdk/json"
+    "published_at": "2026-12-16T19:34:46Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.3.2b5",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accelerate",
       "requirement": "<2,>=1.0; extra == \"ml-transformers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "av",
+      "requirement": "==16.1.0; extra == \"video-inputs\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,6 +52,18 @@
       "optional": true
     },
     {
+      "name": "certifi",
+      "requirement": ">=2026.10.18; extra == \"ci\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "certifi",
+      "requirement": ">=2026.10.18; extra == \"rest\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "cryptography",
       "requirement": ">=42; extra == \"chat-capture\"",
       "kind": "optional",
@@ -59,6 +77,12 @@
     },
     {
       "name": "cryptography",
+      "requirement": ">=42; extra == \"recorded-training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
       "requirement": ">=42; extra == \"watermark\"",
       "kind": "optional",
       "optional": true
@@ -66,6 +90,12 @@
     {
       "name": "cupy-cuda12x",
       "requirement": ">=13; extra == \"ml-gpu-cu12\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cupy-cuda13x",
+      "requirement": ">=14; extra == \"ml-gpu-cu13\"",
       "kind": "optional",
       "optional": true
     },
@@ -167,6 +197,12 @@
     },
     {
       "name": "dataerai-sdk",
+      "requirement": "; extra == \"ml-gpu-cu13\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dataerai-sdk",
       "requirement": "; extra == \"ml-hls4ml\"",
       "kind": "optional",
       "optional": true
@@ -202,6 +238,30 @@
       "optional": true
     },
     {
+      "name": "dataerai-sdk",
+      "requirement": "; extra == \"tiering\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dataerai-sdk",
+      "requirement": "; extra == \"tiering-gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dataerai-sdk",
+      "requirement": "; extra == \"tiering-ingest\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dataerai-sdk",
+      "requirement": "; extra == \"video-inputs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "h5py",
       "requirement": ">=3.7; extra == \"instruments\"",
       "kind": "optional",
@@ -220,20 +280,20 @@
       "optional": true
     },
     {
-      "name": "httpx",
-      "requirement": ">=0.27; extra == \"chat-capture\"",
+      "name": "httpx2",
+      "requirement": ">=2.12.0; extra == \"chat-capture\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "httpx",
-      "requirement": ">=0.27; extra == \"ci\"",
+      "name": "httpx2",
+      "requirement": ">=2.12.0; extra == \"ci\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "httpx",
-      "requirement": ">=0.27; extra == \"rest\"",
+      "name": "httpx2",
+      "requirement": ">=2.12.0; extra == \"rest\"",
       "kind": "optional",
       "optional": true
     },
@@ -298,8 +358,14 @@
       "optional": true
     },
     {
+      "name": "kvikio-cu13",
+      "requirement": ">=26.10; extra == \"ml-gpu-cu13\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "lightning",
-      "requirement": "<3,>=2.4; extra == \"ml-lightning\"",
+      "requirement": "<3,>=2.6.6; extra == \"ml-lightning\"",
       "kind": "optional",
       "optional": true
     },
@@ -383,6 +449,12 @@
     },
     {
       "name": "numpy",
+      "requirement": ">=1.26; extra == \"recorded-training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
       "requirement": ">=1.26; extra == \"serve\"",
       "kind": "optional",
       "optional": true
@@ -450,6 +522,12 @@
     {
       "name": "pillow",
       "requirement": ">=10; extra == \"ml-keras\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10; extra == \"recorded-training\"",
       "kind": "optional",
       "optional": true
     },
@@ -532,8 +610,20 @@
       "optional": true
     },
     {
+      "name": "pytorch-lightning",
+      "requirement": "<3,>=2.6.6; extra == \"ml-lightning\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyyaml",
       "requirement": ">=6; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6; extra == \"tiering-ingest\"",
       "kind": "optional",
       "optional": true
     },
@@ -623,19 +713,25 @@
     },
     {
       "name": "torch",
-      "requirement": "; extra == \"ml-stream-train\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
       "requirement": ">=2.10; extra == \"ml\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torch",
+      "requirement": ">=2.10; extra == \"ml-stream-train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
       "requirement": ">=2.10; extra == \"nn-pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.10; extra == \"recorded-training\"",
       "kind": "optional",
       "optional": true
     },
@@ -668,14 +764,20 @@
       "requirement": ">=3; extra == \"ml-stream\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "zarr",
+      "requirement": ">=3; extra == \"tiering-ingest\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dataerai-sdk/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

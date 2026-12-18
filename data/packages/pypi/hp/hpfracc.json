@@ -3,115 +3,289 @@
   "ecosystem": "pypi",
   "package": "hpfracc",
   "first_version": {
-    "version": "0.1.0.post1",
-    "published_at": "2026-12-10T01:43:46.570760Z",
-    "source_url": "https://pypi.org/pypi/hpfracc/json"
+    "version": "0.1.0",
+    "published_at": "2025-08-21T11:35:08Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.0.post1",
-    "published_at": "2026-12-10T01:43:46.570760Z",
-    "source_url": "https://pypi.org/pypi/hpfracc/json"
+    "published_at": "2026-12-10T01:43:46Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.0.post1",
+  "dependency_version": "3.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "hypothesis",
-      "requirement": ">=6.100; extra == \"dev\"",
+      "name": "black",
+      "requirement": ">=22.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "hypothesis",
-      "requirement": ">=6.100; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jax",
-      "requirement": ">=0.4.30; (sys_platform == \"linux\" and platform_machine == \"x86_64\") and extra == \"cuda13\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jax",
-      "requirement": ">=0.4.30",
+      "name": "black",
+      "requirement": ">=22.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "mkdocs",
-      "requirement": ">=1.6; extra == \"dev\"",
+      "name": "cudf",
+      "requirement": ">=21.0.0; extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mkdocs",
-      "requirement": ">=1.6; extra == \"docs\"",
+      "name": "cupy",
+      "requirement": ">=10.0.0; extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mkdocs-material",
-      "requirement": ">=9.5; extra == \"dev\"",
+      "name": "flake8",
+      "requirement": ">=4.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mkdocs-material",
-      "requirement": ">=9.5; extra == \"docs\"",
+      "name": "flake8",
+      "requirement": ">=4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ipykernel",
+      "requirement": ">=6.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mpmath",
-      "requirement": ">=1.3; extra == \"dev\"",
+      "name": "jax",
+      "requirement": ">=0.4.35; extra == \"ml\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mpmath",
-      "requirement": ">=1.3; extra == \"test\"",
+      "name": "jax",
+      "requirement": ">=0.4.35",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jaxlib",
+      "requirement": ">=0.4.35; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jaxlib",
+      "requirement": ">=0.4.35",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "joblib",
+      "requirement": ">=1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jupyter",
+      "requirement": ">=1.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "multiprocessing-logging",
+      "requirement": ">=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=0.950; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=0.950",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "myst_parser",
+      "requirement": ">=0.18.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.56.0; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.56.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpyro",
+      "requirement": ">=0.13.0; extra == \"probabilistic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optax",
+      "requirement": ">=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=2.15.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=2.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pygments",
+      "requirement": ">=2.10.0; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": ">=8.0; extra == \"dev\"",
+      "requirement": ">=6.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": ">=8.0; extra == \"test\"",
+      "requirement": ">=6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest-benchmark",
+      "requirement": ">=3.4.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "ruff",
-      "requirement": ">=0.16.7; extra == \"dev\"",
+      "name": "pytest-benchmark",
+      "requirement": ">=3.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=3.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pywavelets",
+      "requirement": ">=1.0.0; extra == \"examples\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "scipy",
-      "requirement": ">=1.12; extra == \"dev\"",
+      "requirement": ">=1.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "seaborn",
+      "requirement": ">=0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sphinx",
+      "requirement": ">=4.0.0; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "scipy",
-      "requirement": ">=1.12; extra == \"test\"",
+      "name": "sphinx",
+      "requirement": ">=4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sphinx-autodoc-typehints",
+      "requirement": ">=1.12.0; extra == \"docs\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "sphinx-rtd-theme",
+      "requirement": ">=1.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-rtd-theme",
+      "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sympy",
+      "requirement": ">=1.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=1.12.0; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=1.12.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/hpfracc/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

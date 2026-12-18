@@ -4,15 +4,15 @@
   "package": "dlt-core",
   "first_version": {
     "version": "202603.12.0rc0",
-    "published_at": "2026-03-12T04:52:12.957725Z",
-    "source_url": "https://pypi.org/pypi/dlt-core/json"
+    "published_at": "2026-03-12T04:52:12Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "202612.14.0",
-    "published_at": "2026-12-14T10:30:05.425706Z",
-    "source_url": "https://pypi.org/pypi/dlt-core/json"
+    "version": "202612.18.0",
+    "published_at": "2026-12-18T11:55:37Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "202612.14.0",
+  "dependency_version": "202612.18.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -70,6 +70,18 @@
       "optional": true
     },
     {
+      "name": "cdcx",
+      "requirement": "; python_version >= \"3.11\" and extra == \"mysql-replication\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cdcx",
+      "requirement": "; python_version >= \"3.11\" and extra == \"pg-replication\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "click",
       "requirement": ">=7.1",
       "kind": "runtime",
@@ -88,24 +100,6 @@
       "optional": true
     },
     {
-      "name": "connectorx",
-      "requirement": ">=0.4.6; extra == \"mysql-replication\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "connectorx",
-      "requirement": ">=0.4.6; extra == \"pg-replication\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "connectorx",
-      "requirement": ">=0.4.6; extra == \"spanner-replication\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "cron-descriptor",
       "requirement": ">=1.2.32; extra == \"cli\"",
       "kind": "optional",
@@ -116,12 +110,6 @@
       "requirement": ">=6.0.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=41.0; extra == \"mysql-replication\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "databricks-sdk",
@@ -263,19 +251,13 @@
     },
     {
       "name": "google-cloud-bigquery-storage",
-      "requirement": ">=2.32; extra == \"bigquery\"",
+      "requirement": ">=2.32.0; extra == \"bigquery\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "google-cloud-bigquery-storage",
-      "requirement": ">=2.32; extra == \"gcp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "google-cloud-spanner",
-      "requirement": ">=3.70; extra == \"spanner-replication\"",
+      "requirement": ">=2.32.0; extra == \"gcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -346,34 +328,16 @@
       "optional": false
     },
     {
-      "name": "mysql-replication",
-      "requirement": ">=1.0; extra == \"mysql-replication\"",
-      "kind": "optional",
-      "optional": true
+      "name": "meteorjson",
+      "requirement": "<4,>=3.13; platform_python_implementation != \"PyPy\" and sys_platform != \"emscripten\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "oracledb",
       "requirement": ">=3.4.1; extra == \"oracle\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "orjson",
-      "requirement": "!=3.10.1,!=3.9.11,!=3.9.12,!=3.9.13,!=3.9.14,<4,>=3.6.7; platform_python_implementation != \"PyPy\" and sys_platform != \"emscripten\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "orjson",
-      "requirement": ">=3.10.1; platform_python_implementation != \"PyPy\" and sys_platform != \"emscripten\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "orjson",
-      "requirement": ">=3.11.0; python_version > \"3.13\" and platform_python_implementation != \"PyPy\" and sys_platform != \"emscripten\"",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "packaging",
@@ -383,7 +347,7 @@
     },
     {
       "name": "paramiko",
-      "requirement": "<5,>=3.3.0; extra == \"sftp\"",
+      "requirement": ">=3.3.0; extra == \"sftp\"",
       "kind": "optional",
       "optional": true
     },
@@ -412,12 +376,6 @@
       "optional": true
     },
     {
-      "name": "plpygis",
-      "requirement": ">=0.6; extra == \"mysql-replication\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pluggy",
       "requirement": ">=1.3.0",
       "kind": "runtime",
@@ -425,7 +383,7 @@
     },
     {
       "name": "pointblank",
-      "requirement": "<2,>=1.3; extra == \"data-quality\"",
+      "requirement": "<2,>=1.3.0; extra == \"data-quality\"",
       "kind": "optional",
       "optional": true
     },
@@ -533,19 +491,7 @@
     },
     {
       "name": "pyarrow",
-      "requirement": ">=16.0.0; extra == \"mysql-replication\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pyarrow",
       "requirement": ">=16.0.0; extra == \"parquet\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pyarrow",
-      "requirement": ">=16.0.0; extra == \"pg-replication\"",
       "kind": "optional",
       "optional": true
     },
@@ -557,13 +503,19 @@
     },
     {
       "name": "pyarrow",
-      "requirement": ">=16.0.0; extra == \"spanner-replication\"",
+      "requirement": ">=16.0.0; extra == \"synapse\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pyarrow",
-      "requirement": ">=16.0.0; extra == \"synapse\"",
+      "requirement": ">=19.0.0; extra == \"mysql-replication\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=19.0.0; extra == \"pg-replication\"",
       "kind": "optional",
       "optional": true
     },
@@ -593,7 +545,7 @@
     },
     {
       "name": "pyiceberg",
-      "requirement": ">=0.10; extra == \"pyiceberg\"",
+      "requirement": ">=0.10.0; extra == \"pyiceberg\"",
       "kind": "optional",
       "optional": true
     },
@@ -617,7 +569,13 @@
     },
     {
       "name": "pymysql",
-      "requirement": "<2,>=1.1; extra == \"doris\"",
+      "requirement": "<2,>=1.1.0; extra == \"doris\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": "<2,>=1.1; extra == \"mysql-replication\"",
       "kind": "optional",
       "optional": true
     },
@@ -761,12 +719,6 @@
     },
     {
       "name": "sqlglot",
-      "requirement": ">=30.22; extra == \"mysql-replication\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sqlglot",
       "requirement": ">=26.32.0",
       "kind": "runtime",
       "optional": false
@@ -811,9 +763,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dlt-core/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

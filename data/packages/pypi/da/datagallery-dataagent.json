@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "datagallery-dataagent",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-08-29T07:33:55.734218Z",
-    "source_url": "https://pypi.org/pypi/datagallery-dataagent/json"
+    "version": "0.1.0.20260626",
+    "published_at": "2026-06-26T08:02:46Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.0",
-    "published_at": "2026-08-29T07:33:55.734218Z",
-    "source_url": "https://pypi.org/pypi/datagallery-dataagent/json"
+    "published_at": "2026-08-29T07:33:55Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.1.0.20260626",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,13 +28,13 @@
       "optional": true
     },
     {
-      "name": "datagallery-dataagent",
+      "name": "dataagent",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "datagallery-dataagent",
+      "name": "dataagent",
       "requirement": "; extra == \"test\"",
       "kind": "optional",
       "optional": true
@@ -42,6 +42,12 @@
     {
       "name": "diff-cover",
       "requirement": ">=7.5; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "elasticsearch",
+      "requirement": "<8,>=7.17.12; extra == \"server\"",
       "kind": "optional",
       "optional": true
     },
@@ -56,12 +62,6 @@
       "requirement": ">=1.60.0; extra == \"a2a-server\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": "==0.28.1",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "jieba",
@@ -82,10 +82,10 @@
       "optional": false
     },
     {
-      "name": "lightgbm",
-      "requirement": ">=4.5.0; extra == \"data-analysis\"",
-      "kind": "optional",
-      "optional": true
+      "name": "litellm",
+      "requirement": "==1.80.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "loguru",
@@ -134,12 +134,6 @@
       "requirement": "==3.4.2",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "numpy",
-      "requirement": ">=2.0.0; extra == \"data-analysis\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "openjiuwen",
@@ -256,12 +250,6 @@
       "optional": false
     },
     {
-      "name": "requests",
-      "requirement": ">=2.32.0; extra == \"data-analysis\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "rich",
       "requirement": ">=13.0.0",
       "kind": "runtime",
@@ -269,19 +257,7 @@
     },
     {
       "name": "scikit-learn",
-      "requirement": ">=1.5.0; extra == \"data-analysis\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scikit-learn",
       "requirement": ">=1.9.0; extra == \"wps\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scipy",
-      "requirement": ">=1.14.0; extra == \"data-analysis\"",
       "kind": "optional",
       "optional": true
     },
@@ -331,9 +307,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/datagallery-dataagent/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -4,20 +4,26 @@
   "package": "alfarouqai",
   "first_version": {
     "version": "0.3.0a1",
-    "published_at": "2026-11-19T13:57:15.521848Z",
-    "source_url": "https://pypi.org/pypi/alfarouqai/json"
+    "published_at": "2026-11-19T13:57:15Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.3.0a2",
-    "published_at": "2026-11-19T15:01:04.417440Z",
-    "source_url": "https://pypi.org/pypi/alfarouqai/json"
+    "version": "0.3.0a3",
+    "published_at": "2026-12-18T14:07:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.3.0a2",
+  "dependency_version": "0.3.0a3",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accelerate",
       "requirement": "<2,>=1; extra == \"diffusion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alfarouqai",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -53,7 +59,7 @@
     },
     {
       "name": "faster-whisper",
-      "requirement": "<2,>=1.1; extra == \"speech\"",
+      "requirement": "<2,>=1.1; (python_version < \"3.14\" or sys_platform != \"darwin\") and extra == \"speech\"",
       "kind": "optional",
       "optional": true
     },
@@ -95,7 +101,7 @@
     },
     {
       "name": "onnxruntime",
-      "requirement": "<2,>=1.20; extra == \"onnx\"",
+      "requirement": "<2,>=1.20; (python_version < \"3.14\" or sys_platform != \"darwin\") and extra == \"onnx\"",
       "kind": "optional",
       "optional": true
     },
@@ -137,7 +143,19 @@
     },
     {
       "name": "Pillow",
+      "requirement": "<14,>=10.4; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
       "requirement": "<14,>=10.4; extra == \"torchvision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": "<14,>=10.4; extra == \"vision\"",
       "kind": "optional",
       "optional": true
     },
@@ -233,7 +251,7 @@
     },
     {
       "name": "tensorflow-cpu",
-      "requirement": "<3,>=2.20; extra == \"tensorflow\"",
+      "requirement": "<3,>=2.20; sys_platform != \"darwin\" and extra == \"tensorflow\"",
       "kind": "optional",
       "optional": true
     },
@@ -307,9 +325,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/alfarouqai/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

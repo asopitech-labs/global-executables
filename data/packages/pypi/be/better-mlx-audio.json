@@ -4,20 +4,272 @@
   "package": "better-mlx-audio",
   "first_version": {
     "version": "0.2.8",
-    "published_at": "2025-12-07T11:24:29.628445Z",
-    "source_url": "https://pypi.org/pypi/better-mlx-audio/json"
+    "published_at": "2025-12-07T11:24:29Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.2.8",
-    "published_at": "2025-12-07T11:24:29.628445Z",
-    "source_url": "https://pypi.org/pypi/better-mlx-audio/json"
+    "published_at": "2025-12-07T11:24:29Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "dependency_version": "0.2.8",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "dacite",
+      "requirement": ">=1.9.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "einops",
+      "requirement": ">=0.8.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "einops",
+      "requirement": ">=0.8.1; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "einx",
+      "requirement": "==0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "einx",
+      "requirement": "==0.3.0; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espeakng-loader",
+      "requirement": ">=0.2.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "espeakng-loader",
+      "requirement": ">=0.2.4; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface_hub",
+      "requirement": ">=0.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "importlib_resources",
       "requirement": "; extra == \"py38\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "loguru",
+      "requirement": ">=0.7.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "loguru",
+      "requirement": ">=0.7.3; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "misaki",
+      "requirement": ">=0.8.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "misaki",
+      "requirement": ">=0.8.2; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistral-common",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistral-common",
+      "requirement": "; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx",
+      "requirement": ">=0.25.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mlx-vlm",
+      "requirement": ">=0.1.27; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-vlm",
+      "requirement": ">=0.1.27; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "num2words",
+      "requirement": ">=0.5.14; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "num2words",
+      "requirement": ">=0.5.14; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.60.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.60.0; extra == \"stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "omegaconf",
+      "requirement": "==2.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
+      "requirement": "==2.3.0; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "phonemizer-fork",
+      "requirement": ">=3.3.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "phonemizer-fork",
+      "requirement": ">=3.3.2; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyloudnorm",
+      "requirement": ">=0.1.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyloudnorm",
+      "requirement": ">=0.1.1; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": ">=0.2.0; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sounddevice",
+      "requirement": ">=0.5.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sounddevice",
+      "requirement": ">=0.5.1; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": ">=0.13.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": ">=0.13.1; extra == \"stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": ">=0.13.1; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spacy",
+      "requirement": ">=3.8.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spacy",
+      "requirement": ">=3.8.4; extra == \"tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": ">=0.9.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": ">=0.9.0; extra == \"stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": ">=4.67.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.49.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.49.0; extra == \"tts\"",
       "kind": "optional",
       "optional": true
     }
@@ -25,9 +277,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/better-mlx-audio/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

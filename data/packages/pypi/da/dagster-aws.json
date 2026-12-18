@@ -4,15 +4,15 @@
   "package": "dagster-aws",
   "first_version": {
     "version": "0.4.0rc2",
-    "published_at": "2019-04-17T16:47:00.398590Z",
-    "source_url": "https://pypi.org/pypi/dagster-aws/json"
+    "published_at": "2019-04-17T16:47:00Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.29.34",
-    "published_at": "2026-12-15T19:04:25.366849Z",
-    "source_url": "https://pypi.org/pypi/dagster-aws/json"
+    "published_at": "2026-12-15T19:04:25Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.29.34",
+  "dependency_version": "1.0.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,20 +22,20 @@
       "optional": false
     },
     {
-      "name": "boto3-stubs-lite",
-      "requirement": "; extra == \"stubs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "dagster",
-      "requirement": "==1.13.34",
+      "requirement": "(==1.0.5)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dagster-pyspark",
-      "requirement": "==0.29.34; extra == \"pyspark\"",
+      "requirement": "; extra == 'pyspark'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "moto",
+      "requirement": "(>=2.2.8) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
@@ -47,7 +47,7 @@
     },
     {
       "name": "psycopg2-binary",
-      "requirement": "; extra == \"redshift\"",
+      "requirement": "; extra == 'redshift'",
       "kind": "optional",
       "optional": true
     },
@@ -56,14 +56,26 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "requests-mock",
+      "requirement": "; extra == 'test'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xmltodict",
+      "requirement": "(==0.12.0) ; extra == 'test'",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dagster-aws/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

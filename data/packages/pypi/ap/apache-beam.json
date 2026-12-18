@@ -4,15 +4,15 @@
   "package": "apache-beam",
   "first_version": {
     "version": "0.6.0",
-    "published_at": "2017-03-14T22:00:08.385999Z",
-    "source_url": "https://pypi.org/pypi/apache-beam/json"
+    "published_at": "2017-03-14T22:00:08Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "2.79.0rc1",
-    "published_at": "2026-12-11T13:40:51.697230Z",
-    "source_url": "https://pypi.org/pypi/apache-beam/json"
+    "version": "2.79.0rc2",
+    "published_at": "2026-12-16T18:20:39Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.78.0",
+  "dependency_version": "2.79.0rc2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -77,7 +77,7 @@
     },
     {
       "name": "beartype",
-      "requirement": "<0.23.0,>=0.21.0",
+      "requirement": "<0.24.0,>=0.21.0",
       "kind": "runtime",
       "optional": false
     },
@@ -132,30 +132,6 @@
     {
       "name": "dask",
       "requirement": ">=2024.4.2; extra == \"dask\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "datatable",
-      "requirement": "; extra == \"ml-test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "datatable",
-      "requirement": "<2,>=1.1.0; extra == \"p311-ml-test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "datatable",
-      "requirement": "<2,>=1.1.0; extra == \"p312-ml-test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "datatable",
-      "requirement": "<2,>=1.1.0; extra == \"xgboost\"",
       "kind": "optional",
       "optional": true
     },
@@ -305,7 +281,7 @@
     },
     {
       "name": "google-cloud-aiplatform",
-      "requirement": "<2.0,>=1.26.0; extra == \"gcp\"",
+      "requirement": "<3.0,>=1.26.0; extra == \"gcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -520,25 +496,25 @@
       "optional": true
     },
     {
-      "name": "langchain",
+      "name": "langchain-text-splitters",
       "requirement": "; extra == \"ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "langchain",
+      "name": "langchain-text-splitters",
       "requirement": "; extra == \"p311-ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "langchain",
+      "name": "langchain-text-splitters",
       "requirement": "; extra == \"p312-ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "langchain",
+      "name": "langchain-text-splitters",
       "requirement": "; extra == \"p313-ml-test\"",
       "kind": "optional",
       "optional": true
@@ -689,43 +665,43 @@
     },
     {
       "name": "openai",
-      "requirement": "==1.107.1; extra == \"vllm\"",
+      "requirement": "<3.0.0,>=2.25.0; extra == \"vllm\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-api",
-      "requirement": "<1.43,>=1.36.0; extra == \"p311-ml-test\"",
+      "requirement": "<2.0,>=1.36.0; extra == \"p311-ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-api",
-      "requirement": "<1.43,>=1.36.0; extra == \"p312-ml-test\"",
+      "requirement": "<2.0,>=1.36.0; extra == \"p312-ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": "<1.43,>=1.36.0; extra == \"p311-ml-test\"",
+      "requirement": "<2.0,>=1.36.0; extra == \"p311-ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": "<1.43,>=1.36.0; extra == \"p312-ml-test\"",
+      "requirement": "<2.0,>=1.36.0; extra == \"p312-ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-sdk",
-      "requirement": "<1.43,>=1.36.0; extra == \"p311-ml-test\"",
+      "requirement": "<2.0,>=1.36.0; extra == \"p311-ml-test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-sdk",
-      "requirement": "<1.43,>=1.36.0; extra == \"p312-ml-test\"",
+      "requirement": "<2.0,>=1.36.0; extra == \"p312-ml-test\"",
       "kind": "optional",
       "optional": true
     },
@@ -827,7 +803,7 @@
     },
     {
       "name": "protobuf",
-      "requirement": "!=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*,<7.0.0.dev0,>=3.20.3",
+      "requirement": "!=4.0.*,!=4.21.*,!=4.22.0,!=4.23.*,!=4.24.*,<8.0.0.dev0,>=3.20.3",
       "kind": "runtime",
       "optional": false
     },
@@ -839,7 +815,7 @@
     },
     {
       "name": "pyarrow",
-      "requirement": "<26.0.0,>=14.0.1",
+      "requirement": "<27.0.0,>=14.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -917,7 +893,7 @@
     },
     {
       "name": "pyrefly",
-      "requirement": "==1.1.1; extra == \"dev\"",
+      "requirement": "==1.5.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -1025,7 +1001,7 @@
     },
     {
       "name": "ruff",
-      "requirement": "==0.15.22; extra == \"dev\"",
+      "requirement": "==0.17.6; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -1367,19 +1343,19 @@
     },
     {
       "name": "torch",
-      "requirement": "==2.8.0+cpu; extra == \"ml-cpu\"",
+      "requirement": "==2.13.0+cpu; extra == \"ml-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "!=4.56.*,<5.21.0,>=4.41.0; extra == \"ml-cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "transformers",
       "requirement": "!=4.56.*,<5.21.0,>=4.41.0; extra == \"transformers\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "transformers",
-      "requirement": "<4.56.0,>=4.28.0; extra == \"ml-cpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -1404,12 +1380,6 @@
     {
       "name": "transformers",
       "requirement": "<4.56.0,>=4.28.0; extra == \"p313-ml-test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "triton",
-      "requirement": "==3.3.1; extra == \"vllm\"",
       "kind": "optional",
       "optional": true
     },
@@ -1451,7 +1421,7 @@
     },
     {
       "name": "vllm",
-      "requirement": "==0.10.1.1; extra == \"vllm\"",
+      "requirement": "==0.32.0; extra == \"vllm\"",
       "kind": "optional",
       "optional": true
     },
@@ -1489,9 +1459,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/apache-beam/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

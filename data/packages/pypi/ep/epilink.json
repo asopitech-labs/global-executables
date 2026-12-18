@@ -3,21 +3,21 @@
   "ecosystem": "pypi",
   "package": "epilink",
   "first_version": {
-    "version": "0.1.2",
-    "published_at": "2026-03-15T12:26:47.935583Z",
-    "source_url": "https://pypi.org/pypi/epilink/json"
+    "version": "1.0.0",
+    "published_at": "2026-03-02T16:48:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.6",
-    "published_at": "2026-11-08T13:08:45.503231Z",
-    "source_url": "https://pypi.org/pypi/epilink/json"
+    "published_at": "2026-11-08T13:08:45Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.6",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "biopython",
-      "requirement": ">=1.85; extra == \"phylogeny\"",
+      "name": "black",
+      "requirement": ">=24.1; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -28,8 +28,56 @@
       "optional": true
     },
     {
-      "name": "matplotlib",
-      "requirement": ">=3.8; extra == \"benchmark\"",
+      "name": "black",
+      "requirement": ">=24.1; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llvmlite",
+      "requirement": "<0.44,>=0.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mkdocs",
+      "requirement": ">=1.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": ">=1.5; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": ">=9.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": ">=9.5; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": ">=0.24; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": ">=0.24; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.4; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -40,20 +88,32 @@
       "optional": true
     },
     {
+      "name": "mypy",
+      "requirement": ">=1.4; extra == \"type-check\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "networkx",
-      "requirement": ">=3.0",
+      "requirement": "<4.0,>=3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numba",
+      "requirement": "<0.61,>=0.58",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": ">=2.0",
+      "requirement": "<2.0,>=1.22",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pandas",
-      "requirement": ">=2.0",
+      "requirement": "<3.0,>=2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -65,7 +125,25 @@
     },
     {
       "name": "pytest",
+      "requirement": ">=7.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
       "requirement": ">=7.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.3; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=4.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -76,14 +154,50 @@
       "optional": true
     },
     {
+      "name": "pytest-cov",
+      "requirement": ">=4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": ">=3.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": ">=3.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": ">=3.10; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.5; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "ruff",
+      "requirement": ">=0.5; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "scipy",
-      "requirement": ">=1.14",
+      "requirement": "<2.0,>=1.9",
       "kind": "runtime",
       "optional": false
     }
@@ -91,9 +205,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/epilink/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

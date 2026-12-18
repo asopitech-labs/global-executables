@@ -4,15 +4,15 @@
   "package": "digitalkin",
   "first_version": {
     "version": "0.1.1",
-    "published_at": "2025-03-25T10:05:18.680279Z",
-    "source_url": "https://pypi.org/pypi/digitalkin/json"
+    "published_at": "2025-03-25T10:05:18Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.1.0.dev9",
-    "published_at": "2026-12-16T10:24:46.272684Z",
-    "source_url": "https://pypi.org/pypi/digitalkin/json"
+    "version": "1.1.0.dev11",
+    "published_at": "2026-12-18T13:28:09Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.0.6",
+  "dependency_version": "1.2.0.dev0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "agentic-mesh-protocol",
-      "requirement": "==1.2.0",
+      "requirement": "==1.4.0.dev0",
       "kind": "runtime",
       "optional": false
     },
@@ -40,38 +40,44 @@
       "optional": false
     },
     {
-      "name": "cel-python",
-      "requirement": ">=0.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "grpcio-health-checking",
-      "requirement": "==1.82.1",
+      "requirement": "==1.85.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "grpcio-reflection",
-      "requirement": "==1.82.1",
+      "requirement": "==1.85.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "grpcio-status",
-      "requirement": "==1.82.1",
+      "requirement": "==1.85.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "httpx",
-      "requirement": ">=0.28.1; extra == \"litellm\"",
+      "requirement": "<1,>=0.28.1; extra == \"litellm\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "httpx",
+      "requirement": "<1,>=0.28.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "langfuse",
       "requirement": ">=4.11.0; extra == \"langfuse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.85.0; extra == \"agno\"",
       "kind": "optional",
       "optional": true
     },
@@ -113,7 +119,7 @@
     },
     {
       "name": "protovalidate",
-      "requirement": "<2,>=1.2.0",
+      "requirement": "<3,>=2.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -136,10 +142,28 @@
       "optional": true
     },
     {
+      "name": "pyoxigraph",
+      "requirement": ">=0.5.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rdflib",
+      "requirement": "<8,>=7.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "redis",
       "requirement": "<9,>=7.4.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "semantic-text-splitter",
+      "requirement": ">=0.27; extra == \"agno\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvloop",
@@ -163,9 +187,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/digitalkin/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -4,50 +4,38 @@
   "package": "acryl-datahub-gx-plugin",
   "first_version": {
     "version": "0.14.0.3rc1",
-    "published_at": "2024-08-22T08:43:04.873582Z",
-    "source_url": "https://pypi.org/pypi/acryl-datahub-gx-plugin/json"
+    "published_at": "2024-08-22T08:43:04Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.9.0.5",
-    "published_at": "2026-12-14T07:40:34.949510Z",
-    "source_url": "https://pypi.org/pypi/acryl-datahub-gx-plugin/json"
+    "version": "1.9.0.7rc1",
+    "published_at": "2026-12-18T14:43:26Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.9.0.5",
+  "dependency_version": "15.0.5rc2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"dev\"",
+      "requirement": "==15.0.5rc2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"dev-gx1\"",
+      "requirement": "==15.0.5rc2; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "acryl-datahub",
-      "requirement": "==1.9.0.5",
+      "requirement": "==15.0.5rc2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "build",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "build",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -65,31 +53,19 @@
     },
     {
       "name": "coverage",
-      "requirement": ">=5.1; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "coverage",
       "requirement": ">=5.1; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "deepdiff",
-      "requirement": "<9.0.0,>=8.6.2; extra == \"dev\"",
+      "requirement": "!=8.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "deepdiff",
-      "requirement": "<9.0.0,>=8.6.2; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "deepdiff",
-      "requirement": "<9.0.0,>=8.6.2; extra == \"integration-tests\"",
+      "requirement": "!=8.0.0; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
@@ -101,37 +77,25 @@
     },
     {
       "name": "freezegun",
-      "requirement": "; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "freezegun",
       "requirement": "; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "great-expectations",
-      "requirement": "<1.0.0,>=0.17.15; extra == \"dev\"",
+      "requirement": "<1.0.0,>=0.15.12; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "great-expectations",
-      "requirement": "<1.0.0,>=0.17.15; extra == \"integration-tests\"",
+      "requirement": "<1.0.0,>=0.15.12; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "great-expectations",
-      "requirement": "<2.0.0,>=1.0.0; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "great-expectations",
-      "requirement": ">=0.17.15",
+      "requirement": "<1.0.0,>=0.15.12",
       "kind": "runtime",
       "optional": false
     },
@@ -143,43 +107,25 @@
     },
     {
       "name": "jsonpickle",
-      "requirement": "; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jsonpickle",
       "requirement": "; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": "==1.17.1; extra == \"dev\"",
+      "requirement": ">=1.4.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": "==1.17.1; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mypy",
-      "requirement": "==1.17.1; extra == \"integration-tests\"",
+      "requirement": ">=1.4.0; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "packaging",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "packaging",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -197,27 +143,15 @@
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.1.0; extra == \"dev\"",
+      "requirement": "!=1.10.3,>=1.10.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.1.0; extra == \"dev-gx1\"",
+      "requirement": "!=1.10.3,>=1.10.0; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "pydantic",
-      "requirement": ">=2.1.0; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pydantic",
-      "requirement": ">=2.1.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "pyspark",
@@ -227,31 +161,19 @@
     },
     {
       "name": "pytest",
-      "requirement": "<10.0.0,>=6.2.2; extra == \"dev\"",
+      "requirement": ">=6.2.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "<10.0.0,>=6.2.2; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": "<10.0.0,>=6.2.2; extra == \"integration-tests\"",
+      "requirement": ">=6.2.2; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
       "requirement": ">=0.16.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": ">=0.16.0; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -269,19 +191,7 @@
     },
     {
       "name": "pytest-cov",
-      "requirement": ">=2.8.1; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
       "requirement": ">=2.8.1; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-docker",
-      "requirement": ">=1.1.0; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -299,12 +209,6 @@
     },
     {
       "name": "requests",
-      "requirement": "; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "requests",
       "requirement": "; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
@@ -323,12 +227,6 @@
     },
     {
       "name": "requests-mock",
-      "requirement": "; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "requests-mock",
       "requirement": "; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
@@ -336,12 +234,6 @@
     {
       "name": "requests_file",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "requests_file",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -359,55 +251,49 @@
     },
     {
       "name": "ruff",
-      "requirement": "==0.15.22; extra == \"dev\"",
+      "requirement": "==0.9.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "ruff",
-      "requirement": "==0.15.22; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ruff",
-      "requirement": "==0.15.22; extra == \"integration-tests\"",
+      "requirement": "==0.9.1; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sqlalchemy",
-      "requirement": "<2.1,>=1.4.39; extra == \"dev\"",
+      "requirement": "<2,>=1.4.39; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sqlalchemy",
-      "requirement": "<2.1,>=1.4.39; extra == \"dev-gx1\"",
+      "requirement": "<2,>=1.4.39; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sqlalchemy",
-      "requirement": "<2.1,>=1.4.39; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sqlalchemy",
-      "requirement": "<2.1,>=1.4.39",
+      "requirement": "<2,>=1.4.39",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tox",
+      "name": "sqlalchemy-stubs",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "sqlalchemy-stubs",
+      "requirement": "; extra == \"integration-tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tox",
-      "requirement": "; extra == \"dev-gx1\"",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -419,37 +305,25 @@
     },
     {
       "name": "traitlets",
-      "requirement": "!=5.2.2; extra == \"dev\"",
+      "requirement": "<5.2.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "traitlets",
-      "requirement": "!=5.2.2; extra == \"dev-gx1\"",
+      "requirement": "<5.2.2; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "traitlets",
-      "requirement": "!=5.2.2; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "traitlets",
-      "requirement": "!=5.2.2",
+      "requirement": "<5.2.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "twine",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "twine",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -462,12 +336,6 @@
     {
       "name": "types-cachetools",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-cachetools",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -485,12 +353,6 @@
     },
     {
       "name": "types-click",
-      "requirement": "==0.1.12; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-click",
       "requirement": "==0.1.12; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
@@ -503,12 +365,6 @@
     },
     {
       "name": "types-dataclasses",
-      "requirement": "; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-dataclasses",
       "requirement": "; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
@@ -521,12 +377,6 @@
     },
     {
       "name": "types-freezegun",
-      "requirement": "; extra == \"dev-gx1\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-freezegun",
       "requirement": "; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
@@ -534,12 +384,6 @@
     {
       "name": "types-python-dateutil",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-python-dateutil",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -552,12 +396,6 @@
     {
       "name": "types-pytz",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-pytz",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -570,12 +408,6 @@
     {
       "name": "types-PyYAML",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-PyYAML",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -588,12 +420,6 @@
     {
       "name": "types-requests",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-requests",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -606,12 +432,6 @@
     {
       "name": "types-setuptools",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-setuptools",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -624,12 +444,6 @@
     {
       "name": "types-six",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-six",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -642,12 +456,6 @@
     {
       "name": "types-tabulate",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-tabulate",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -660,12 +468,6 @@
     {
       "name": "types-toml",
       "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "types-toml",
-      "requirement": "; extra == \"dev-gx1\"",
       "kind": "optional",
       "optional": true
     },
@@ -679,9 +481,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/acryl-datahub-gx-plugin/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

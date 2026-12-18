@@ -4,26 +4,44 @@
   "package": "hydromt-fiat",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2021-05-20T16:24:51.870472Z",
-    "source_url": "https://pypi.org/pypi/hydromt-fiat/json"
+    "published_at": "2021-05-20T16:24:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.0.0rc7",
-    "published_at": "2026-12-02T15:11:46.199472Z",
-    "source_url": "https://pypi.org/pypi/hydromt-fiat/json"
+    "version": "1.0.0rc8",
+    "published_at": "2026-12-18T10:55:05Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.5.10",
+  "dependency_version": "1.0.0rc8",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "census",
+      "name": "affine",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "dask",
+      "name": "boto3",
       "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "build",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cartopy",
+      "requirement": "; extra == \"examples\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "certifi",
+      "requirement": ">=2026.10.23",
       "kind": "runtime",
       "optional": false
     },
@@ -34,16 +52,40 @@
       "optional": false
     },
     {
-      "name": "geopy",
-      "requirement": null,
+      "name": "hydromt",
+      "requirement": ">=1.5.0rc2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "hydromt",
-      "requirement": "<1.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "jupyterlab",
+      "requirement": "; extra == \"examples\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbconvert",
+      "requirement": "==7.17.1; extra == \"examples\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbsphinx",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "notebook",
+      "requirement": "; extra == \"examples\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
@@ -52,14 +94,8 @@
       "optional": false
     },
     {
-      "name": "openpyxl",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "osmnx",
-      "requirement": "<3,>=2",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -70,22 +106,22 @@
       "optional": false
     },
     {
+      "name": "pandoc",
+      "requirement": "; extra == \"examples\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pint",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pyarrow",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pycountry-convert",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "pre-commit",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
@@ -94,14 +130,26 @@
       "optional": false
     },
     {
-      "name": "pyogrio",
+      "name": "pydata-sphinx-theme",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyproj",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyquadkey2",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pytest",
-      "requirement": ">=2.7.3; extra == \"test\"",
+      "requirement": ">=9.2.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -112,6 +160,30 @@
       "optional": true
     },
     {
+      "name": "pytest-mock",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-magic",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rasterio",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "responses",
       "requirement": "; extra == \"test\"",
       "kind": "optional",
@@ -119,36 +191,42 @@
     },
     {
       "name": "ruff",
-      "requirement": "==0.6.8; extra == \"doc\"",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sphinx",
-      "requirement": "; extra == \"doc\"",
+      "name": "sbom4python",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sphinx_rtd_theme",
-      "requirement": "; extra == \"doc\"",
-      "kind": "optional",
-      "optional": true
+      "name": "scipy",
+      "requirement": ">=1.14",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "testpath",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tomli",
+      "name": "shapely",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tomli-w",
+      "name": "sphinx",
+      "requirement": ">=9.1.1; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx_design",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomlkit",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -160,19 +238,7 @@
       "optional": false
     },
     {
-      "name": "us",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "xarray",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "xarray-spatial",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -181,9 +247,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/hydromt-fiat/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

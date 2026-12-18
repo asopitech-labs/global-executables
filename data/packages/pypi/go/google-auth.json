@@ -4,38 +4,32 @@
   "package": "google-auth",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2016-10-10T20:38:41.262239Z",
-    "source_url": "https://pypi.org/pypi/google-auth/json"
+    "published_at": "2016-10-10T20:38:41Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.63.7",
-    "published_at": "2026-12-15T19:15:47.048006Z",
-    "source_url": "https://pypi.org/pypi/google-auth/json"
+    "published_at": "2026-12-15T19:15:47Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.63.7",
+  "dependency_version": "3.0.0.dev0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiohttp",
-      "requirement": "<4.0.0,>=3.8.0; python_version < \"3.14\" and extra == \"aiohttp\"",
+      "requirement": "<3.10.0; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "aiohttp",
-      "requirement": "<4.0.0,>=3.8.0; python_version < \"3.14\" and extra == \"testing\"",
+      "requirement": "<4.0.0,>=3.6.2; extra == \"aiohttp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "aiohttp",
-      "requirement": "<4.0.0,>=3.9.0; python_version >= \"3.14\" and extra == \"aiohttp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "aiohttp",
-      "requirement": "<4.0.0,>=3.9.0; python_version >= \"3.14\" and extra == \"testing\"",
+      "requirement": "<4.0.0,>=3.6.2; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,50 +40,20 @@
       "optional": true
     },
     {
-      "name": "cryptography",
-      "requirement": ">=38.0.3; python_version < \"3.14\" and extra == \"cryptography\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=38.0.3; python_version < \"3.14\" and extra == \"enterprise-cert\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=38.0.3; python_version < \"3.14\" and extra == \"pyopenssl\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=41.0.5; python_version >= \"3.14\" and extra == \"cryptography\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=41.0.5; python_version >= \"3.14\" and extra == \"enterprise-cert\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=41.0.5; python_version >= \"3.14\" and extra == \"pyopenssl\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=38.0.3; python_version < \"3.14\"",
+      "name": "cachetools",
+      "requirement": "<7.0,>=2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cryptography",
-      "requirement": ">=41.0.5; python_version >= \"3.14\"",
+      "requirement": "<39.0.0; python_version < \"3.8\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=38.0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -107,37 +71,31 @@
     },
     {
       "name": "grpcio",
-      "requirement": "<2.0.0,>=1.59.0; python_version < \"3.14\" and extra == \"grpc\"",
+      "requirement": "; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "grpcio",
-      "requirement": "<2.0.0,>=1.59.0; python_version < \"3.14\" and extra == \"testing\"",
+      "name": "mock",
+      "requirement": "; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "grpcio",
-      "requirement": "<2.0.0,>=1.75.1; python_version >= \"3.14\" and extra == \"grpc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio",
-      "requirement": "<2.0.0,>=1.75.1; python_version >= \"3.14\" and extra == \"testing\"",
+      "name": "oauth2client",
+      "requirement": "; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "packaging",
-      "requirement": ">=20.0; extra == \"testing\"",
+      "requirement": "; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "packaging",
-      "requirement": ">=20.0; extra == \"urllib3\"",
+      "requirement": "; extra == \"urllib3\"",
       "kind": "optional",
       "optional": true
     },
@@ -156,6 +114,30 @@
     {
       "name": "pyjwt",
       "requirement": ">=2.0; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyopenssl",
+      "requirement": "; extra == \"enterprise-cert\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyopenssl",
+      "requirement": "<24.3.0; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyopenssl",
+      "requirement": ">=20.0.0; extra == \"pyopenssl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyopenssl",
+      "requirement": ">=20.0.0; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
@@ -197,19 +179,19 @@
     },
     {
       "name": "requests",
-      "requirement": "<3.0.0,>=2.30.0; extra == \"aiohttp\"",
+      "requirement": "<3.0.0,>=2.20.0; extra == \"aiohttp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "requests",
-      "requirement": "<3.0.0,>=2.30.0; extra == \"requests\"",
+      "requirement": "<3.0.0,>=2.20.0; extra == \"requests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "requests",
-      "requirement": "<3.0.0,>=2.30.0; extra == \"testing\"",
+      "requirement": "<3.0.0,>=2.20.0; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
@@ -221,13 +203,13 @@
     },
     {
       "name": "urllib3",
-      "requirement": "<3.0.0,>=1.26.15; extra == \"testing\"",
+      "requirement": "; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "urllib3",
-      "requirement": "<3.0.0,>=1.26.15; extra == \"urllib3\"",
+      "requirement": "; extra == \"urllib3\"",
       "kind": "optional",
       "optional": true
     }
@@ -235,9 +217,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/google-auth/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

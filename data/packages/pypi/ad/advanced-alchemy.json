@@ -4,17 +4,29 @@
   "package": "advanced-alchemy",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2023-09-17T17:39:42.067363Z",
-    "source_url": "https://pypi.org/pypi/advanced-alchemy/json"
+    "published_at": "2023-09-17T17:39:42Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.13.0b5",
-    "published_at": "2026-12-07T02:05:28.242649Z",
-    "source_url": "https://pypi.org/pypi/advanced-alchemy/json"
+    "published_at": "2026-12-07T02:05:28Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.12.0",
+  "dependency_version": "1.13.0b5",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aioodbc",
+      "requirement": ">=0.5.0; extra == \"aioodbc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": ">=0.20.0; extra == \"aiosqlite\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "alembic",
       "requirement": ">=1.12.0",
@@ -22,8 +34,50 @@
       "optional": false
     },
     {
+      "name": "alembic-postgresql-enum",
+      "requirement": ">=1.10.0; extra == \"asyncpg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alembic-postgresql-enum",
+      "requirement": ">=1.10.0; extra == \"psycopg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alembic-postgresql-enum",
+      "requirement": ">=1.10.0; extra == \"psycopg2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "argon2-cffi",
       "requirement": "; extra == \"argon2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncmy",
+      "requirement": ">=0.2.9; extra == \"asyncmy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": ">=0.29.0; extra == \"asyncpg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": ">=0.29.0; extra == \"cockroachdb-asyncpg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bcrypt",
+      "requirement": ">=5.0.0; extra == \"bcrypt\"",
       "kind": "optional",
       "optional": true
     },
@@ -40,6 +94,18 @@
       "optional": true
     },
     {
+      "name": "duckdb",
+      "requirement": ">=1.1.2; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb-engine",
+      "requirement": ">=0.13.4; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "eval-type-backport",
       "requirement": "; python_full_version < \"3.10\"",
       "kind": "runtime",
@@ -52,8 +118,26 @@
       "optional": false
     },
     {
+      "name": "fastapi",
+      "requirement": ">=0.115.3; extra == \"fastapi\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "fastnanoid",
       "requirement": ">=0.4.1; extra == \"nanoid\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": "; extra == \"flask\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-sqlalchemy",
+      "requirement": ">=3.1.1; extra == \"flask\"",
       "kind": "optional",
       "optional": true
     },
@@ -70,8 +154,20 @@
       "optional": false
     },
     {
+      "name": "litestar",
+      "requirement": ">=2.23.0; extra == \"litestar\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "obstore",
       "requirement": "; extra == \"obstore\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "oracledb",
+      "requirement": ">=2.4.1; extra == \"oracledb\"",
       "kind": "optional",
       "optional": true
     },
@@ -82,8 +178,38 @@
       "optional": true
     },
     {
+      "name": "pgvector",
+      "requirement": "; extra == \"pgvector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.2.3; extra == \"cockroachdb-psycopg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.2.3; extra == \"psycopg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.10; extra == \"psycopg2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pwdlib",
       "requirement": "; extra == \"pwdlib\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyodbc",
+      "requirement": ">=5.2.0; extra == \"pyodbc\"",
       "kind": "optional",
       "optional": true
     },
@@ -94,8 +220,26 @@
       "optional": true
     },
     {
+      "name": "pytz",
+      "requirement": ">=2024.2; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "rich-click",
       "requirement": "; extra == \"cli\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sanic",
+      "requirement": "; extra == \"sanic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sanic",
+      "requirement": ">=24.6.0; extra == \"sanic\"",
       "kind": "optional",
       "optional": true
     },
@@ -104,6 +248,30 @@
       "requirement": ">=2.0.41",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sqlalchemy-cockroachdb",
+      "requirement": ">=2.0.2; extra == \"cockroachdb-asyncpg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-cockroachdb",
+      "requirement": ">=2.0.2; extra == \"cockroachdb-psycopg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy-spanner",
+      "requirement": ">=1.7.0; extra == \"spanner\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": "; extra == \"starlette\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "typing-extensions",
@@ -121,9 +289,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/advanced-alchemy/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

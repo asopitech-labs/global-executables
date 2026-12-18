@@ -3,18 +3,30 @@
   "ecosystem": "pypi",
   "package": "cupy-cuda12x",
   "first_version": {
-    "version": "11.5.0",
-    "published_at": "2023-01-19T07:51:37.946934Z",
-    "source_url": "https://pypi.org/pypi/cupy-cuda12x/json"
+    "version": "0.0.1",
+    "published_at": "2022-05-21T11:01:26Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "14.2.0",
-    "published_at": "2026-08-20T02:39:33.341337Z",
-    "source_url": "https://pypi.org/pypi/cupy-cuda12x/json"
+    "version": "14.3.0",
+    "published_at": "2026-12-17T13:30:23Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "14.2.0",
+  "dependency_version": "14.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "cuda-bindings",
+      "requirement": "<13,>=12.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cuda-core",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "cuda-pathfinder",
       "requirement": "==1.*,>=1.3.4",
@@ -47,7 +59,13 @@
     },
     {
       "name": "numpy",
-      "requirement": "<2.6,>=2.0",
+      "requirement": "<2.7,>=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvmath-python",
+      "requirement": "<2,>=1.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -71,7 +89,13 @@
     },
     {
       "name": "scipy",
-      "requirement": "<1.18,>=1.14; extra == \"all\"",
+      "requirement": "<1.19,>=1.14; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": ">=77; extra == \"test\"",
       "kind": "optional",
       "optional": true
     }
@@ -79,9 +103,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/cupy-cuda12x/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

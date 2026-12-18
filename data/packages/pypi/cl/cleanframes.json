@@ -4,17 +4,29 @@
   "package": "cleanframes",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2025-10-26T09:25:43.137916Z",
-    "source_url": "https://pypi.org/pypi/cleanframes/json"
+    "published_at": "2025-10-26T09:25:43Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.3.15",
-    "published_at": "2025-10-28T15:24:55.089049Z",
-    "source_url": "https://pypi.org/pypi/cleanframes/json"
+    "published_at": "2025-10-28T15:24:55Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.3.8",
+  "dependency_version": "0.3.15",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "faiss-cpu",
+      "requirement": "; platform_system == \"Darwin\" or platform_system == \"Windows\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faiss-gpu",
+      "requirement": "; platform_system == \"Linux\"",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "hdbscan",
       "requirement": null,
@@ -40,8 +52,14 @@
       "optional": false
     },
     {
+      "name": "onnxruntime",
+      "requirement": ">=1.17.0; platform_system == \"Darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "onnxruntime-gpu",
-      "requirement": ">=1.17.0",
+      "requirement": ">=1.17.0; platform_system != \"Darwin\"",
       "kind": "runtime",
       "optional": false
     },
@@ -59,12 +77,6 @@
     },
     {
       "name": "pillow",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rich",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -121,9 +133,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/cleanframes/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

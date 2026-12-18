@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "blaxel",
   "first_version": {
-    "version": "0.0.64",
-    "published_at": "2025-02-18T19:40:34.083265Z",
-    "source_url": "https://pypi.org/pypi/blaxel/json"
+    "version": "0.64.0",
+    "published_at": "2025-02-18T17:08:23Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.4.34",
-    "published_at": "2026-12-15T22:53:25.738079Z",
-    "source_url": "https://pypi.org/pypi/blaxel/json"
+    "version": "0.4.35",
+    "published_at": "2026-12-18T00:55:12Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.4.34",
+  "dependency_version": "0.64.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "asgi-correlation-id",
+      "requirement": "<5.0.0,>=4.3.4",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "attrs",
       "requirement": ">=21.3.0",
@@ -22,256 +28,202 @@
       "optional": false
     },
     {
-      "name": "crewai",
-      "requirement": ">=1.9.3; extra == \"crewai\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "dockerfile-parse",
-      "requirement": ">=2.0.0",
+      "name": "fastapi",
+      "requirement": "<0.116.0,>=0.115.4",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "google-adk",
-      "requirement": ">=2.5.0; extra == \"googleadk\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "httpx",
-      "requirement": ">=0.27.0",
+      "requirement": "<0.28.0,>=0.20.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "langchain-anthropic",
-      "requirement": ">=0.3.10; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "langchain-cohere",
-      "requirement": ">=0.4.3; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "langchain-community",
-      "requirement": ">=0.3.3; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<0.4.0,>=0.3.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "langchain-core",
-      "requirement": ">=0.3.13; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "langchain-openai",
-      "requirement": ">=0.3.10; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "langchain-xai",
-      "requirement": ">=0.2.2; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<0.4.0,>=0.3.13",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "langgraph",
-      "requirement": ">=0.2.40; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "litellm",
-      "requirement": "<1.106.0,>=1.63.11; extra == \"googleadk\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "livekit-agents",
-      "requirement": "~=1.0; extra == \"livekit\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "livekit-plugins-noise-cancellation",
-      "requirement": "~=0.2; extra == \"livekit\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index",
-      "requirement": ">=0.14.13; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-anthropic",
-      "requirement": ">=0.6.14; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-cerebras",
-      "requirement": ">=0.2.2; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-cohere",
-      "requirement": ">=0.4.1; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-deepseek",
-      "requirement": ">=0.1.1; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-google-genai",
-      "requirement": ">=0.1.13; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-groq",
-      "requirement": ">=0.3.1; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-mistralai",
-      "requirement": "<0.10.0,>=0.4.0; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "llama-index-llms-openai",
-      "requirement": ">=0.3.42; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<0.3.0,>=0.2.40",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "mcp",
-      "requirement": "<3.0.0,>=1.9.4",
+      "requirement": ">=1.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "openai-agents",
-      "requirement": ">=0.18.3; extra == \"openai\"",
-      "kind": "optional",
-      "optional": true
+      "name": "opentelemetry-api",
+      "requirement": ">=1.28.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-exporter-otlp",
-      "requirement": ">=1.28.0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.28.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-anthropic",
-      "requirement": ">=0.41.0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-chromadb",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-cohere",
-      "requirement": ">=0.41.0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-instrumentation-crewai",
-      "requirement": ">=0.41.0; extra == \"crewai\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-fastapi",
-      "requirement": ">=0.55b0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.49b2",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "opentelemetry-instrumentation-google-generativeai",
-      "requirement": ">=0.41.0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
+      "name": "opentelemetry-instrumentation-groq",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-httpx",
+      "requirement": ">=0.49b2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-lancedb",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-langchain",
-      "requirement": ">=0.35.0; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-llamaindex",
-      "requirement": ">=0.40.7; extra == \"llamaindex\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-marqo",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-milvus",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-mistralai",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-ollama",
-      "requirement": ">=0.41.0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-openai",
-      "requirement": ">=0.41.0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "orjson",
-      "requirement": "<4.0,>=3.11.6; extra == \"googleadk\"",
-      "kind": "optional",
-      "optional": true
+      "name": "opentelemetry-instrumentation-pinecone",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "pillow",
-      "requirement": ">=10.0.0; extra == \"langgraph\"",
-      "kind": "optional",
-      "optional": true
+      "name": "opentelemetry-instrumentation-qdrant",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-replicate",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-system-metrics",
+      "requirement": ">=0.50b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-together",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-watsonx",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-weaviate",
+      "requirement": ">=0.35.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.28.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.0.0",
+      "requirement": "<2.11.0,>=2.10.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pydantic-ai",
-      "requirement": ">=1.0.8; extra == \"pydantic\"",
-      "kind": "optional",
-      "optional": true
+      "name": "pydantic-settings",
+      "requirement": "<2.7.0,>=2.6.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pyjwt",
-      "requirement": ">=2.0.0",
+      "requirement": ">=2.10.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "pyright",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "python-dateutil",
@@ -281,37 +233,25 @@
     },
     {
       "name": "pyyaml",
-      "requirement": ">=6.0.0",
+      "requirement": "<6.1.0,>=6.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "requests",
-      "requirement": ">=2.32.3",
+      "requirement": "<2.33.0,>=2.32.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "ruff",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tomli",
-      "requirement": ">=2.0.2",
+      "name": "websocket",
+      "requirement": ">=0.2.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "uv",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "websockets",
-      "requirement": "<18.0.0",
+      "requirement": ">=14.1",
       "kind": "runtime",
       "optional": false
     }
@@ -319,9 +259,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/blaxel/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

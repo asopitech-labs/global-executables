@@ -3,57 +3,561 @@
   "ecosystem": "pypi",
   "package": "cads-sdk",
   "first_version": {
-    "version": "0.0.14rc0",
-    "published_at": "2023-04-27T09:52:20.650305Z",
-    "source_url": "https://pypi.org/pypi/cads-sdk/json"
+    "version": "0.0.1",
+    "published_at": "2022-12-27T07:09:19Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.0.28",
-    "published_at": "2024-10-10T08:05:36.520482Z",
-    "source_url": "https://pypi.org/pypi/cads-sdk/json"
+    "published_at": "2024-10-10T08:05:36Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.0.28",
+  "dependency_version": "0.1.0rc3",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "ipywidgets",
+      "name": "cryptography",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datahub",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "findspark",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "findspark",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "findspark",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "findspark",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "findspark",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "findspark",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fsspec",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hmsclient",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hmsclient",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hmsclient",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hmsclient",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hmsclient",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hmsclient",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ipython",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ipywidgets",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipywidgets",
+      "requirement": "; extra == \"nosql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipywidgets",
+      "requirement": "; extra == \"nosql-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipywidgets",
+      "requirement": "; extra == \"nosql-image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipywidgets",
+      "requirement": "; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opencv-python",
-      "requirement": null,
+      "requirement": "; extra == \"nosql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "; extra == \"nosql-image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=1.5.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=1.5.3; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=1.5.3; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=1.5.3; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=1.5.3; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=1.5.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "paramiko",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "petastorm",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "petastorm",
+      "requirement": "; extra == \"nosql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "petastorm",
+      "requirement": "; extra == \"nosql-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "petastorm",
+      "requirement": "; extra == \"nosql-image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "petastorm",
+      "requirement": "; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": "; extra == \"nosql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": "; extra == \"nosql-image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pure-sasl",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pure-sasl",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pure-sasl",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pure-sasl",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pure-sasl",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pure-sasl",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "Pillow",
+      "name": "pyarrow",
+      "requirement": ">=4.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0.0; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0.0; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0.0; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0.0; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pycryptodome",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycryptodome",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycryptodome",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycryptodome",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycryptodome",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycryptodome",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydub",
+      "requirement": "; extra == \"nosql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydub",
+      "requirement": "; extra == \"nosql-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyiceberg",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyiceberg",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyiceberg",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyiceberg",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyiceberg",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyiceberg",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.0.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.0.2; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.0.2; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.0.2; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.0.2; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytorch",
+      "requirement": "; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scipy",
+      "requirement": "; extra == \"nosql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"nosql-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "spark-sdk",
-      "requirement": ">=0.4.23",
+      "name": "thrift",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thrift-sasl",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift-sasl",
+      "requirement": "; extra == \"base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift-sasl",
+      "requirement": "; extra == \"cads-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift-sasl",
+      "requirement": "; extra == \"de-operator\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift-sasl",
+      "requirement": "; extra == \"spark-sdk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "thrift-sasl",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     }
@@ -61,9 +565,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/cads-sdk/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

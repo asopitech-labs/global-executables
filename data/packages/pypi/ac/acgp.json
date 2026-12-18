@@ -4,100 +4,130 @@
   "package": "acgp",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-01-04T13:41:49.832690Z",
-    "source_url": "https://pypi.org/pypi/acgp/json"
+    "published_at": "2026-01-04T13:41:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.0.0a7",
-    "published_at": "2026-11-10T19:02:38.447298Z",
-    "source_url": "https://pypi.org/pypi/acgp/json"
+    "published_at": "2026-11-10T19:02:38Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.4",
+  "dependency_version": "1.0.0a7",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "anthropic",
-      "requirement": ">=0.17.0; extra == \"all\"",
+      "name": "acgp-langchain",
+      "requirement": "<2,>=1.0.0-alpha.2; python_version >= \"3.10\" and extra == \"frameworks\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "anthropic",
-      "requirement": ">=0.17.0; extra == \"anthropic\"",
+      "name": "acgp-langchain",
+      "requirement": "<2,>=1.0.0-alpha.2; python_version >= \"3.10\" and extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "acgp-langgraph",
+      "requirement": "<2,>=1.0.0-alpha.2; python_version >= \"3.10\" and extra == \"frameworks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "acgp-langgraph",
+      "requirement": "<2,>=1.0.0-alpha.2; python_version >= \"3.10\" and extra == \"langgraph\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "black",
-      "requirement": ">=23.0.0; extra == \"dev\"",
+      "requirement": ">=23.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "crewai",
-      "requirement": ">=0.28.0; extra == \"all\"",
+      "name": "build",
+      "requirement": ">=1.2; extra == \"release\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "crewai",
-      "requirement": ">=0.28.0; extra == \"crewai\"",
+      "name": "cryptography",
+      "requirement": "<51,>=44; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "httpx",
-      "requirement": ">=0.25.0",
+      "name": "eval-type-backport",
+      "requirement": ">=0.2.2; python_version < \"3.10\"",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "langchain",
-      "requirement": ">=0.1.0; extra == \"all\"",
+      "name": "fastapi",
+      "requirement": "<1,>=0.115; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "langchain",
-      "requirement": ">=0.1.0; extra == \"langchain\"",
+      "name": "google-re2",
+      "requirement": ">=1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jcs",
+      "requirement": ">=0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mcp",
+      "requirement": "==2.3.0; python_version >= \"3.10\" and extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": ">=1.0.0; extra == \"dev\"",
+      "requirement": ">=1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": "<4,>=3.2; extra == \"postgres\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.0.0",
+      "requirement": ">=2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pytest",
-      "requirement": ">=7.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": ">=0.21.0; extra == \"dev\"",
+      "requirement": ">=7.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-cov",
-      "requirement": ">=4.0.0; extra == \"dev\"",
+      "requirement": ">=4.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "python-dotenv",
-      "requirement": ">=1.0.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "pyyaml",
@@ -106,18 +136,48 @@
       "optional": false
     },
     {
+      "name": "readme-renderer",
+      "requirement": ">=44.0; extra == \"release\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "tomli",
+      "requirement": ">=2.0; python_version < \"3.11\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": ">=6.0; extra == \"release\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4.5",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/acgp/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

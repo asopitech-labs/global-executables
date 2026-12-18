@@ -4,26 +4,20 @@
   "package": "ads-agent-bridge",
   "first_version": {
     "version": "0.1.0a17",
-    "published_at": "2026-08-05T08:14:17.402145Z",
-    "source_url": "https://pypi.org/pypi/ads-agent-bridge/json"
+    "published_at": "2026-08-05T08:14:17Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.6.0a6",
-    "published_at": "2026-12-12T16:09:09.195483Z",
-    "source_url": "https://pypi.org/pypi/ads-agent-bridge/json"
+    "version": "0.6.0a8.post2",
+    "published_at": "2026-12-17T07:47:45Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.6.0a6",
+  "dependency_version": "0.6.0a8.post2",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "beautifulsoup4",
-      "requirement": "<5,>=4.12; extra == \"rich\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "eda-bridge-runtime",
-      "requirement": "<0.7,>=0.6.0a6",
+      "requirement": "<0.7,>=0.6.0a8",
       "kind": "runtime",
       "optional": false
     },
@@ -34,8 +28,14 @@
       "optional": true
     },
     {
+      "name": "mss",
+      "requirement": "<11,>=10.2; python_version < \"3.11\" and extra == \"rich\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pillow",
-      "requirement": "<13,>=11.2.1; extra == \"rich\"",
+      "requirement": "<14,>=13.0.0; python_version >= \"3.11\" and extra == \"rich\"",
       "kind": "optional",
       "optional": true
     },
@@ -50,14 +50,20 @@
       "requirement": "<1,>=0.33; sys_platform == \"linux\" and extra == \"rich\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "selectolax",
+      "requirement": "<2,>=1.0.2; extra == \"rich\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/ads-agent-bridge/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

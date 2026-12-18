@@ -4,86 +4,80 @@
   "package": "apilot",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2025-04-14T03:49:55.962365Z",
-    "source_url": "https://pypi.org/pypi/apilot/json"
+    "published_at": "2025-04-14T03:49:55Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.1.32",
-    "published_at": "2025-05-04T09:48:37.715790Z",
-    "source_url": "https://pypi.org/pypi/apilot/json"
+    "version": "0.5.0",
+    "published_at": "2026-12-18T15:56:05Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.32",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "ccxt",
-      "requirement": null,
+      "name": "apilot",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.42.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "eth-account",
+      "requirement": ">=0.13.0; extra == \"hyperliquid\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hyperliquid-python-sdk",
+      "requirement": "==0.24.0; extra == \"hyperliquid\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightgbm",
+      "requirement": ">=4.6.0; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
-      "requirement": null,
+      "requirement": ">=2.4.2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pandas",
-      "requirement": null,
+      "name": "polars",
+      "requirement": "<2,>=1.38.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "plotly",
-      "requirement": null,
+      "name": "pyarrow",
+      "requirement": ">=23.0.0; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.12.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pytest",
-      "requirement": "; extra == \"all\"",
+      "requirement": ">=9.0.3; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": "; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "python-dotenv",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ruff",
-      "requirement": "; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ruff",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tqdm",
-      "requirement": null,
+      "name": "requests",
+      "requirement": ">=2.33.0",
       "kind": "runtime",
       "optional": false
     }
@@ -91,9 +85,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/apilot/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

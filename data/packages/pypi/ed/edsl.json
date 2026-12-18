@@ -4,15 +4,15 @@
   "package": "edsl",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2023-12-20T17:18:07.965087Z",
-    "source_url": "https://pypi.org/pypi/edsl/json"
+    "published_at": "2023-12-20T17:18:07Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.0.9",
-    "published_at": "2026-10-06T16:53:29.838564Z",
-    "source_url": "https://pypi.org/pypi/edsl/json"
+    "version": "1.0.10",
+    "published_at": "2026-12-17T12:17:30Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.0.9",
+  "dependency_version": "1.0.10",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,10 +58,28 @@
       "optional": false
     },
     {
+      "name": "datasets",
+      "requirement": "<5,>=3.0; extra == \"hf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "email-validator",
+      "requirement": "<3.0.0,>=2.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "fastapi",
       "requirement": "<0.113.0,>=0.112.1; extra == \"full\" or extra == \"services\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": "<5,>=3.20",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "google-cloud-storage",
@@ -86,6 +104,12 @@
       "requirement": ">=0.24.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2,>=0.25; extra == \"hf\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "jinja2",
@@ -156,6 +180,12 @@
     {
       "name": "psutil",
       "requirement": "<7.0.0,>=6.1.0; extra == \"full\" or extra == \"notebook\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=15; extra == \"hf\"",
       "kind": "optional",
       "optional": true
     },
@@ -245,7 +275,13 @@
     },
     {
       "name": "simpleeval",
-      "requirement": "<0.10.0,>=0.9.13",
+      "requirement": "<2.0.0,>=1.0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snowballstemmer",
+      "requirement": "<4.0.0,>=3.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -283,9 +319,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/edsl/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

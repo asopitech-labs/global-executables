@@ -4,58 +4,64 @@
   "package": "gennova",
   "first_version": {
     "version": "0.1.0a1",
-    "published_at": "2026-11-09T12:01:15.056934Z",
-    "source_url": "https://pypi.org/pypi/gennova/json"
+    "published_at": "2026-11-09T12:01:15Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.4.0",
-    "published_at": "2026-12-14T11:48:30.936525Z",
-    "source_url": "https://pypi.org/pypi/gennova/json"
+    "published_at": "2026-12-14T11:48:30Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.2.3",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiohttp",
-      "requirement": "==3.14.5",
+      "requirement": "<4,>=3.14.5",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "einops",
-      "requirement": "==0.8.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "huggingface-hub",
-      "requirement": "==0.36.2",
+      "name": "Jinja2",
+      "requirement": "==3.1.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": "==1.26.4",
+      "requirement": ">=1.26",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "PyYAML",
-      "requirement": "==6.0.3",
+      "requirement": ">=6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "regex",
-      "requirement": "==2026.7.19",
-      "kind": "runtime",
-      "optional": false
+      "name": "rdkit",
+      "requirement": "==2026.9.3; extra == \"intern-s2-chem\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "safetensors",
-      "requirement": "==0.8.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "sentencepiece",
+      "requirement": "==0.2.3; extra == \"intern-s2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "==0.2.3; extra == \"intern-s2-chem\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": "==0.12.0; extra == \"qwen4\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tokenizers",
@@ -64,14 +70,8 @@
       "optional": false
     },
     {
-      "name": "tqdm",
-      "requirement": "==4.70.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "transformers",
-      "requirement": "==4.57.1",
+      "requirement": "==5.5.4",
       "kind": "runtime",
       "optional": false
     }
@@ -79,9 +79,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/gennova/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

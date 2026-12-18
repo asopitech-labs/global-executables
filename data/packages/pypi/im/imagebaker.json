@@ -4,86 +4,74 @@
   "package": "imagebaker",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2025-03-30T00:55:10.456298Z",
-    "source_url": "https://pypi.org/pypi/imagebaker/json"
+    "published_at": "2025-03-30T00:55:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.0.73",
-    "published_at": "2026-11-23T12:03:41.252812Z",
-    "source_url": "https://pypi.org/pypi/imagebaker/json"
+    "published_at": "2026-11-23T12:03:41Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.0.73",
+  "dependency_version": "0.52",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "black",
+      "requirement": ">=23.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flake8",
+      "requirement": ">=6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "loguru",
-      "requirement": ">=0.7.0",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mkdocs",
-      "requirement": ">=1.5.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mkdocs",
-      "requirement": ">=1.5.0; extra == \"docs\"",
+      "requirement": ">=1.4; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-awesome-pages-plugin",
-      "requirement": ">=2.9.0; extra == \"docs\"",
+      "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-material",
-      "requirement": ">=9.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mkdocs-material",
-      "requirement": ">=9.0.0; extra == \"docs\"",
+      "requirement": ">=9.0; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocstrings",
-      "requirement": ">=0.24.0; extra == \"docs\"",
+      "requirement": ">=0.21; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "<2,>=1.24.0; extra == \"plugins\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": ">=1.24.0",
+      "requirement": ">=1.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "opencv-python",
-      "requirement": "<4.10,>=4.8.0; extra == \"plugins\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opencv-python",
-      "requirement": ">=4.8.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pillow",
-      "requirement": ">=12.3.0",
+      "requirement": ">=4.5",
       "kind": "runtime",
       "optional": false
     },
@@ -95,7 +83,7 @@
     },
     {
       "name": "pymdown-extensions",
-      "requirement": "<10.14,>=10.0; extra == \"docs\"",
+      "requirement": ">=8.0; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
@@ -106,128 +94,8 @@
       "optional": false
     },
     {
-      "name": "pytest",
-      "requirement": ">=7.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": ">=7.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": ">=4.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": ">=4.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "rfdetr",
-      "requirement": "; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "rfdetr",
-      "requirement": "; extra == \"models\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "rfdetr",
-      "requirement": "; extra == \"rfdetr\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ruff",
-      "requirement": ">=0.1.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ruff",
-      "requirement": ">=0.1.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sam2",
-      "requirement": "; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sam2",
-      "requirement": "; extra == \"models\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sam2",
-      "requirement": "; extra == \"sam2\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "smokesim",
-      "requirement": "==0.0.33; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "smokesim",
-      "requirement": "==0.0.33; extra == \"plugins\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": ">=2.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": ">=2.0.0; extra == \"models\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": ">=2.0.0; extra == \"torch\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": ">=0.15.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": ">=0.15.0; extra == \"models\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": ">=0.15.0; extra == \"torch\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "typer",
-      "requirement": ">=0.9.0",
+      "requirement": ">=0.9",
       "kind": "runtime",
       "optional": false
     }
@@ -235,9 +103,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/imagebaker/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

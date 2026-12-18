@@ -1,0 +1,2253 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "kedro-datasets",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2022-06-22T16:50:47Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "10.0.0",
+    "published_at": "2026-11-03T16:36:11Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "10.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": "<0.32; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "adlfs",
+      "requirement": ">=2023.1; extra == \"spark-azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "adlfs",
+      "requirement": "~=2023.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "apache-flink",
+      "requirement": "; extra == \"ibis-flink\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "backports.strenum",
+      "requirement": "; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bandit",
+      "requirement": "<2.0,>=1.6.2; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "biopython",
+      "requirement": "~=1.73; extra == \"biosequence-biosequencedataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "biopython",
+      "requirement": "~=1.73; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "black",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "black",
+      "requirement": "~=22.0; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "blacken-docs",
+      "requirement": "==1.9.2; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": ">=1.0.0; extra == \"chromadb-dataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": ">=1.0.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": ">=1.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cloudpickle",
+      "requirement": ">=3.1.2; python_version >= \"3.14\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cloudpickle",
+      "requirement": "~=2.2.1; python_version < \"3.14\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "compress-pickle",
+      "requirement": "~=2.1.0; extra == \"pickle-pickledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "compress-pickle",
+      "requirement": "~=2.1.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=7.2.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=3.1; extra == \"pypdf-pdfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dask",
+      "requirement": ">=2021.10; extra == \"dask-csvdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dask",
+      "requirement": ">=2021.10; extra == \"dask-parquetdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dask",
+      "requirement": ">=2021.10; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dask",
+      "requirement": ">=2021.10; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "; extra == \"huggingface-arrowdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "; extra == \"huggingface-csvdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "; extra == \"huggingface-hfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "; extra == \"huggingface-jsondataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": "; extra == \"huggingface-parquetdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=3.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "delta-spark",
+      "requirement": "<3.0,>=1.0; python_version <= \"3.11\" and extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "delta-spark",
+      "requirement": "<3.0,>=1.0; python_version <= \"3.11\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "delta-spark",
+      "requirement": "<4.1,>=4.0; python_version >= \"3.12\" and extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "delta-spark",
+      "requirement": "<4.1,>=4.0; python_version >= \"3.12\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "delta-spark",
+      "requirement": "<5.0,>=1.0; extra == \"delta-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deltalake",
+      "requirement": ">=0.10.0; extra == \"pandas-deltatabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deltalake",
+      "requirement": ">=0.10.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deltalake",
+      "requirement": ">=0.6.2; extra == \"polars-eagerpolarsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deltalake",
+      "requirement": ">=0.6.2; extra == \"polars-lazypolarsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "detect-secrets",
+      "requirement": "~=1.5.0; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dill",
+      "requirement": "~=0.3.1; python_version < \"3.14\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dill",
+      "requirement": "~=0.4.1; python_version >= \"3.14\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": "<2.0,>=1.4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": "; extra == \"faiss-dataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastexcel",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "feast",
+      "requirement": ">=0.64.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "feast",
+      "requirement": ">=0.64.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "feast",
+      "requirement": ">=0.64.0; extra == \"feast\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": "<4.0,>=3.4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fiona",
+      "requirement": "<2.0,>=1.8; python_version < \"3.14\" and extra == \"geopandas-genericdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fiona",
+      "requirement": "<2.0,>=1.8; python_version < \"3.14\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gcsfs",
+      "requirement": ">=2023.1; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gcsfs",
+      "requirement": ">=2023.1; extra == \"spark-gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gcsfs",
+      "requirement": ">=2023.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "geopandas",
+      "requirement": "<2.0,>=0.8.0; extra == \"geopandas-genericdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "geopandas",
+      "requirement": "<2.0,>=0.8.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "griffe",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5netcdf",
+      "requirement": ">=1.2.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5netcdf",
+      "requirement": ">=1.2.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5netcdf",
+      "requirement": ">=1.2.0; extra == \"netcdf-netcdfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hdfs",
+      "requirement": "<3.0,>=2.5.8; extra == \"hdfs-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hdfs",
+      "requirement": "<3.0,>=2.5.8; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "holoviews",
+      "requirement": ">=1.13.0; extra == \"holoviews-holoviewswriter\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "holoviews",
+      "requirement": ">=1.13.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface_hub",
+      "requirement": "; extra == \"huggingface-hfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface_hub",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-athena\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-clickhouse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-datafusion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-druid\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-exasol\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-flink\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-impala\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-materialize\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-mssql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-oracle\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-polars\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-pyspark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-risingwave\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-singlestoredb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-sqlite\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"ibis-trino\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "<10.0; extra == \"ibis-dask\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": "<10.0; extra == \"ibis-pandas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "import-linter",
+      "requirement": "==1.2.6; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipykernel",
+      "requirement": "<7.0,>=5.3; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": "<8.0,>=7.31.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Jinja2",
+      "requirement": "<3.2.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Jinja2",
+      "requirement": "<3.2.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "joblib",
+      "requirement": ">=0.14; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "<5.0,>=4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter",
+      "requirement": "~=1.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyterlab",
+      "requirement": ">=3.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro",
+      "requirement": "<2.0.0,>=1.0.0rc1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"biosequence\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"chromadb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"darts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"dask\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"databricks-externaltabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"databricks-managedtabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"faiss\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"geopandas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"holoviews\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"huggingface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"json\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"langfuse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"matlab\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"matplotlib\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"netcdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"networkx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"networkx-gmldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"networkx-graphmldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"networkx-jsondataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"openxml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"opik\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"optuna\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-csvdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-deltatabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-exceldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-featherdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-gbqquerydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-gbqtabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-genericdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-hdfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-jsondataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-parquetdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-sqlquerydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-sqltabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pandas-xmldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pickle\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pillow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"plotly\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"plotly-htmldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"plotly-jsondataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"plotly-plotlydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"polars\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"polars-csvdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"polars-eagerpolarsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"polars-lazypolarsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"prophet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pypdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"rioxarray\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"safetensors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-cloud\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-deltatabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-gbqquerydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-sparkdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-sparkhivedataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-sparkjdbcdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"spark-sparkstreamingdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"svmlight\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"tensorflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"text\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"weaviate\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"yaml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kedro-datasets",
+      "requirement": "; extra == \"yaml-yamldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain",
+      "requirement": "<1.0,>=0.2.0; extra == \"langfuse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain",
+      "requirement": ">=0.2.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain",
+      "requirement": ">=0.2.0; extra == \"opik\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain",
+      "requirement": ">=0.3.0; extra == \"langchain-promptdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": ">=0.1.13; extra == \"langchain-chatanthropicdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": ">=0.1.13; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cohere",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cohere",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cohere",
+      "requirement": ">=0.1.5; extra == \"langchain-chatcoheredataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-cohere",
+      "requirement": ">=0.1.5; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": ">=0.2.0; extra == \"langchain-chatanthropicdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": ">=0.2.0; extra == \"langchain-chatcoheredataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": ">=0.2.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": ">=0.1.7; extra == \"langchain-chatopenaidataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": ">=0.1.7; extra == \"langchain-openaiembeddingsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-openai",
+      "requirement": ">=0.1.7; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": "<4.10,>=3.14.0; extra == \"langfuse-evaluationdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": ">=2.0.0; extra == \"langfuse-promptdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": ">=2.0.0; extra == \"langfuse-tracedataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langfuse",
+      "requirement": ">=2.0.0; extra == \"langfuse-tracedataset-autogen\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lazy_loader",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "linkchecker",
+      "requirement": ">=10.2.1; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": "<1.80.12; python_version >= \"3.14\" and extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "<7.0,>=6.1; python_version >= \"3.13\" and extra == \"pandas-xmldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "<7.0,>=6.1; python_version >= \"3.14\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "~=4.6; python_version < \"3.13\" and extra == \"pandas-xmldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": "~=5.0; python_version < \"3.14\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "<4.0,>=3.0.3; extra == \"matplotlib-matplotlibdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "<4.0,>=3.5; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "memory_profiler",
+      "requirement": "<1.0,>=0.50.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-autorefs",
+      "requirement": ">=1.4.1; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": ">=1.0.7; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings-python",
+      "requirement": ">=1.0.2; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlrun",
+      "requirement": ">=1.10.0; extra == \"mlrun\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "moto",
+      "requirement": "==5.0.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "moto",
+      "requirement": "==5.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "~=1.0; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "netcdf4",
+      "requirement": "<1.7.4,>=1.6.4; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "netcdf4",
+      "requirement": ">=1.6.4; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "netcdf4",
+      "requirement": ">=1.6.4; extra == \"netcdf-netcdfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "==3.4; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "~=3.4; extra == \"networkx-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "; extra == \"safetensors-safetensorsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.5; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.5; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=2.3.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=2.3.0; extra == \"langfuse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=2.3.0; extra == \"opik\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "~=4.13.0.92; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "~=4.13.0.92; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "~=4.13.0.92; extra == \"video-videodataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "<4.0,>=3.0.3; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "<4.0,>=3.0.6; extra == \"pandas-exceldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "; extra == \"langfuse-tracedataset-autogen\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "; extra == \"opik-tracedataset-autogen\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "; extra == \"langfuse-tracedataset-autogen\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "; extra == \"opik-tracedataset-autogen\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opik",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opik",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opik",
+      "requirement": ">=1.11.0; extra == \"opik-tracedataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opik",
+      "requirement": ">=1.11.0; extra == \"opik-tracedataset-autogen\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opik",
+      "requirement": ">=1.8.0; extra == \"opik-evaluationdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opik",
+      "requirement": ">=1.8.0; extra == \"opik-promptdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": "; extra == \"optuna-studydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<4.0,>=1.3; extra == \"pandas-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=2.0; python_version < \"3.11\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=3.0; python_version >= \"3.11\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas-gbq",
+      "requirement": ">=0.12.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas-gbq",
+      "requirement": ">=0.12.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas-gbq",
+      "requirement": ">=0.12.0; extra == \"pandas-gbqquerydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas-gbq",
+      "requirement": ">=0.12.0; extra == \"pandas-gbqtabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas-gbq",
+      "requirement": ">=0.12.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": "<13.0,>=12.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
+      "requirement": ">=9.0; extra == \"pillow-imagedataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "plotly",
+      "requirement": "<6.0,>=4.8.0; extra == \"plotly-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "plotly",
+      "requirement": "<6.0,>=4.8.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": ">=0.18.0; extra == \"polars-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": ">=1.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": ">=1.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "polars",
+      "requirement": ">=1.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=2.9.2; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prophet",
+      "requirement": ">=1.1.5; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prophet",
+      "requirement": ">=1.1.5; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prophet",
+      "requirement": ">=1.1.5; extra == \"prophet-dataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=1.0; python_version < \"3.11\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0; extra == \"polars-eagerpolarsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0; extra == \"polars-lazypolarsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=6.0; extra == \"pandas-parquetdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=7.0; extra == \"spark-hdfs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=7.0; python_version >= \"3.11\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyodbc",
+      "requirement": ">=4.0; extra == \"pandas-sqlquerydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyodbc",
+      "requirement": "~=5.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyOpenSSL",
+      "requirement": ">=22.1.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=3.0.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=3.0.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=3.0.0; extra == \"pypdf-pdfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "<4.0,>=3.3; python_version < \"3.11\" and extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "<4.0,>=3.3; python_version < \"3.11\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "<4.0,>=3.4; python_version == \"3.11\" and extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "<4.0,>=3.4; python_version == \"3.11\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "<4.1,>=4.0; python_version >= \"3.12\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "<5.0,>=3.3; extra == \"spark-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": "<5.0,>=3.3; extra == \"spark-local\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=4.0; python_version >= \"3.12\" and extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "~=7.2; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "~=7.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "<8.0,>=7.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "<8.0,>=7.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "<2.0,>=1.7.1; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "<2.0,>=1.7.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": "<4.0,>=3.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": "<4.0,>=3.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-docx",
+      "requirement": "; extra == \"openxml-docxdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-docx",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-pptx",
+      "requirement": "; extra == \"openxml-pptxdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-pptx",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyYAML",
+      "requirement": "<7.0,>=4.2; extra == \"yaml-yamldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "~=4.1; extra == \"redis-pickledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "~=4.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "reportlab",
+      "requirement": ">=3.6.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "reportlab",
+      "requirement": ">=3.6.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "~=2.20; extra == \"api-apidataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "~=2.20; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests-mock",
+      "requirement": "~=1.6; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rioxarray",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rioxarray",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rioxarray",
+      "requirement": ">=0.15.0; extra == \"rioxarray-geotiffdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "~=0.14.4; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": ">=2021.04; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": ">=2021.04; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": ">=2021.4; extra == \"s3fs-base\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": ">=2021.4; extra == \"spark-s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safetensors",
+      "requirement": "; extra == \"safetensors-safetensorsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2,>=1.0.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.0.2; extra == \"svmlight-svmlightdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"matlab-matlabdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.16.0; python_version >= \"3.14\" and extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.7.3; extra == \"svmlight-svmlightdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.7.3; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-snowpark-python",
+      "requirement": ">=1.23; extra == \"snowflake-snowparktabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-snowpark-python",
+      "requirement": ">=1.23; python_version < \"3.12\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "SQLAlchemy",
+      "requirement": "<3.0,>=1.4; extra == \"pandas-sqlquerydataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "SQLAlchemy",
+      "requirement": "<3.0,>=1.4; extra == \"pandas-sqltabledataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "SQLAlchemy",
+      "requirement": ">=1.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "SQLAlchemy",
+      "requirement": ">=1.4; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "SQLAlchemy",
+      "requirement": ">=1.4; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "<30.18.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tables",
+      "requirement": ">=3.6; extra == \"pandas-hdfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tables",
+      "requirement": ">=3.6; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow",
+      "requirement": "~=2.0; ((platform_system != \"Darwin\" or platform_machine != \"arm64\") and python_version < \"3.14\") and extra == \"tensorflow-tensorflowmodeldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow",
+      "requirement": "~=2.0; ((platform_system != \"Darwin\" or platform_machine != \"arm64\") and python_version < \"3.14\") and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow-macos",
+      "requirement": "~=2.0; (platform_system == \"Darwin\" and platform_machine == \"arm64\" and python_version < \"3.14\") and extra == \"tensorflow-tensorflowmodeldataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow-macos",
+      "requirement": "~=2.0; (platform_system == \"Darwin\" and platform_machine == \"arm64\" and python_version < \"3.14\") and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"pytorch-dataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"huggingface-hftransformerpipelinedataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "triad",
+      "requirement": "<2.0,>=0.6.7; extra == \"dask-parquetdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "triad",
+      "requirement": "<2.0,>=0.6.7; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-cachetools",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-decorator",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-PyYAML",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-redis",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-requests",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-six",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-tabulate",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "u8darts",
+      "requirement": "; extra == \"darts-torch-model-dataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "u8darts",
+      "requirement": "; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "u8darts",
+      "requirement": "; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "weaviate-client",
+      "requirement": ">=4.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "weaviate-client",
+      "requirement": ">=4.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "weaviate-client",
+      "requirement": ">=4.0; extra == \"weaviate-dataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xarray",
+      "requirement": ">=2023.1.0; extra == \"experimental\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xarray",
+      "requirement": ">=2023.1.0; extra == \"experimental-test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xarray",
+      "requirement": ">=2023.1.0; extra == \"netcdf-netcdfdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xarray",
+      "requirement": ">=2023.1.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xlsx2csv",
+      "requirement": ">=0.8.0; extra == \"polars-eagerpolarsdataset\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xlsxwriter",
+      "requirement": "~=1.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zensical",
+      "requirement": ">=0.0.58; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

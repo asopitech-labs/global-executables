@@ -4,104 +4,98 @@
   "package": "fondant",
   "first_version": {
     "version": "0.1.dev0",
-    "published_at": "2023-04-14T09:22:28.675345Z",
-    "source_url": "https://pypi.org/pypi/fondant/json"
+    "published_at": "2023-04-14T09:22:28Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.12.1",
-    "published_at": "2024-04-22T10:57:27.552432Z",
-    "source_url": "https://pypi.org/pypi/fondant/json"
+    "published_at": "2024-04-22T10:57:27Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.12.1",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "adlfs",
-      "requirement": ">=2023.4.0; extra == \"azure\" or extra == \"all\"",
+      "requirement": "(>=2023.4.0) ; extra == \"azure\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "boto3",
-      "requirement": "==1.28.64; extra == \"sagemaker\" or extra == \"all\"",
+      "requirement": "(==1.28.64) ; extra == \"sagemaker\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "dask",
-      "requirement": "<2024.3.0,>=2023.4.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "dask-cuda",
-      "requirement": ">=23.4.1; extra == \"gpu\" or extra == \"all\"",
+      "requirement": "(>=2023.4.1) ; extra == \"component\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "docker",
-      "requirement": ">=6.1.3",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=6.1.3) ; extra == \"kfp\" or extra == \"vertex\" or extra == \"docker\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fsspec",
-      "requirement": ">=2023.4.0",
+      "requirement": "(>=2023.4.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "gcsfs",
-      "requirement": ">=2023.10.0; extra == \"gcp\" or extra == \"all\"",
+      "requirement": "(>=2023.10.0) ; extra == \"gcp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "google-cloud-aiplatform",
-      "requirement": "==1.34.0; extra == \"vertex\" or extra == \"all\"",
+      "requirement": "(==1.34.0) ; extra == \"vertex\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "importlib-resources",
-      "requirement": ">=1.3; python_version < \"3.9\"",
+      "requirement": "(>=1.3) ; python_version < \"3.9\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "jsonschema",
-      "requirement": ">=4.18",
+      "requirement": "(>=4.18)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kfp",
-      "requirement": "==2.6.0; extra == \"kfp\" or extra == \"vertex\" or extra == \"all\"",
+      "requirement": "(==2.6.0) ; extra == \"kfp\" or extra == \"vertex\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pyarrow",
-      "requirement": ">=11.0.0",
+      "requirement": "(>=11.0.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyyaml",
-      "requirement": ">=5.3.1",
+      "requirement": "(>=5.3.1)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "s3fs",
-      "requirement": ">=2023.4.0; extra == \"aws\" or extra == \"all\"",
+      "requirement": "(>=2023.4.0) ; extra == \"aws\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sagemaker",
-      "requirement": ">=2.197.0; extra == \"sagemaker\" or extra == \"all\"",
+      "requirement": "(>=2.197.0) ; extra == \"sagemaker\"",
       "kind": "optional",
       "optional": true
     }
@@ -109,9 +103,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/fondant/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

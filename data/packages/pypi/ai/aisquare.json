@@ -3,59 +3,35 @@
   "ecosystem": "pypi",
   "package": "aisquare",
   "first_version": {
-    "version": "1.0.3",
-    "published_at": "2026-04-03T08:37:21.335537Z",
-    "source_url": "https://pypi.org/pypi/aisquare/json"
+    "version": "1.0.0",
+    "published_at": "2026-04-03T05:50:28Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.1.0rc3",
-    "published_at": "2026-11-20T13:30:51.074858Z",
-    "source_url": "https://pypi.org/pypi/aisquare/json"
+    "published_at": "2026-11-20T13:30:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.3.0",
+  "dependency_version": "2.1.0rc3",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "agno",
-      "requirement": ">=0.1; extra == \"agno\"",
+      "requirement": ">=3.0.11; extra == \"agno\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "agno",
-      "requirement": ">=0.1; extra == \"all\"",
+      "requirement": ">=3.0.11; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "aiosqlite",
-      "requirement": "<1.0,>=0.20; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "aiosqlite",
-      "requirement": "<1.0,>=0.20; extra == \"claude\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "aiosqlite",
-      "requirement": "<1.0,>=0.20; extra == \"explainability\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "aiosqlite",
-      "requirement": "<1.0,>=0.20; extra == \"gateway\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "aiosqlite",
-      "requirement": "<1.0,>=0.20; extra == \"pydantic-ai\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<1.0,>=0.20",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "asyncpg",
@@ -64,8 +40,26 @@
       "optional": true
     },
     {
+      "name": "boto3",
+      "requirement": "<2,>=1.36; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "cryptography",
-      "requirement": "<45.0,>=42.0; extra == \"gateway\"",
+      "requirement": "<45.0,>=42.0.4; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": "<51.0,>=42.0.4; extra == \"verify\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<0.159.1,>=0.130; extra == \"gateway\"",
       "kind": "optional",
       "optional": true
     },
@@ -76,20 +70,26 @@
       "optional": true
     },
     {
-      "name": "fastapi",
-      "requirement": "<1.0,>=0.111; extra == \"gateway\"",
+      "name": "gmpy2",
+      "requirement": "<3,>=2.2; extra == \"gateway\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "google-adk",
-      "requirement": ">=1.32; extra == \"adk\"",
+      "requirement": "<2.12,>=1.32; extra == \"adk\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "google-adk",
-      "requirement": ">=1.32; extra == \"all\"",
+      "requirement": "<2.12,>=1.32; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-re2",
+      "requirement": "==1.1.20251105; extra == \"gateway\"",
       "kind": "optional",
       "optional": true
     },
@@ -107,37 +107,19 @@
     },
     {
       "name": "httpx",
-      "requirement": "<1.0,>=0.27; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": "<1.0,>=0.27; extra == \"claude\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": "<1.0,>=0.27; extra == \"explainability\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": "<1.0,>=0.27; extra == \"gateway\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": "<1.0,>=0.27; extra == \"pydantic-ai\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<1.0,>=0.27",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "idna",
-      "requirement": "==3.10; extra == \"gateway\"",
+      "requirement": "==3.20; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "<5,>=4.20; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -154,38 +136,62 @@
       "optional": true
     },
     {
+      "name": "mcp",
+      "requirement": "<3,>=2.3; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "neo4j",
       "requirement": "<6.0,>=5.20; extra == \"gateway\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "numpy",
+      "requirement": "<3,>=1.26; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "openai",
-      "requirement": "<2.0,>=1.30; extra == \"gateway\"",
+      "requirement": "<4,>=1.30; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai-agents",
+      "requirement": "<1,>=0.23.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai-agents",
+      "requirement": "<1,>=0.23.1; extra == \"openai-agents\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "openinference-instrumentation-agno",
-      "requirement": ">=0.1; extra == \"agno\"",
+      "requirement": ">=1.0.0; extra == \"agno\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "openinference-instrumentation-agno",
-      "requirement": ">=0.1; extra == \"all\"",
+      "requirement": ">=1.0.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "openinference-instrumentation-google-adk",
-      "requirement": ">=0.1; extra == \"adk\"",
+      "requirement": ">=0.1.11; extra == \"adk\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "openinference-instrumentation-google-adk",
-      "requirement": ">=0.1; extra == \"all\"",
+      "requirement": ">=0.1.11; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -202,6 +208,18 @@
       "optional": true
     },
     {
+      "name": "openinference-instrumentation-openai-agents",
+      "requirement": ">=2.5.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openinference-instrumentation-openai-agents",
+      "requirement": ">=2.5.2; extra == \"openai-agents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "openpyxl",
       "requirement": "<4,>=3.1; extra == \"gateway\"",
       "kind": "optional",
@@ -209,73 +227,37 @@
     },
     {
       "name": "opentelemetry-api",
-      "requirement": "<2.0,>=1.24; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": "<2.0,>=1.24; extra == \"claude\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": "<2.0,>=1.24; extra == \"explainability\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": "<2.0,>=1.24; extra == \"gateway\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": "<2.0,>=1.24; extra == \"pydantic-ai\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<2.0,>=1.24",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": "<2.0,>=1.24; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<2.0,>=1.24",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": "<2.0,>=1.24; extra == \"otlp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-sdk",
-      "requirement": "<2.0,>=1.24; extra == \"all\"",
+      "name": "opentelemetry-instrumentation-httpx",
+      "requirement": "<1.0,>=0.44b0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-sdk",
-      "requirement": "<2.0,>=1.24; extra == \"claude\"",
+      "requirement": "<2.0,>=1.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "requirement": ">=0.58b0; extra == \"adk\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "opentelemetry-sdk",
-      "requirement": "<2.0,>=1.24; extra == \"explainability\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-sdk",
-      "requirement": "<2.0,>=1.24; extra == \"gateway\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-sdk",
-      "requirement": "<2.0,>=1.24; extra == \"pydantic-ai\"",
+      "name": "opentelemetry-semantic-conventions",
+      "requirement": ">=0.58b0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -299,13 +281,19 @@
     },
     {
       "name": "pydantic-ai-slim",
-      "requirement": "<3,>=2.0; extra == \"all\"",
+      "requirement": "<3,>=2.52; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic-ai-slim",
-      "requirement": "<3,>=2.0; extra == \"pydantic-ai\"",
+      "requirement": "<3,>=2.52; extra == \"pydantic-ai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pynacl",
+      "requirement": "<2,>=1.5; extra == \"gateway\"",
       "kind": "optional",
       "optional": true
     },
@@ -317,7 +305,7 @@
     },
     {
       "name": "pytest",
-      "requirement": ">=8.0; extra == \"dev\"",
+      "requirement": "<9.2,>=8.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -336,6 +324,12 @@
     {
       "name": "pytest-timeout",
       "requirement": ">=2.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": "<4,>=3.5; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -364,6 +358,12 @@
       "optional": true
     },
     {
+      "name": "pyyaml",
+      "requirement": "<7,>=6.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "redis",
       "requirement": "<6.0,>=5.0; extra == \"gateway\"",
       "kind": "optional",
@@ -382,8 +382,26 @@
       "optional": true
     },
     {
+      "name": "rfc3339-validator",
+      "requirement": ">=0.1.4; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rfc8785",
+      "requirement": "==0.1.4; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.4; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": "<3,>=2.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -394,8 +412,32 @@
       "optional": true
     },
     {
+      "name": "starlette",
+      "requirement": "<2.0,>=0.46; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "striprtf",
       "requirement": "<1,>=0.0.26; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": "<1,>=0.7; extra == \"gateway\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomli",
+      "requirement": ">=2.0; python_version < \"3.11\" and extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tzdata",
+      "requirement": ">=2025.2; extra == \"gateway\"",
       "kind": "optional",
       "optional": true
     },
@@ -421,9 +463,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/aisquare/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

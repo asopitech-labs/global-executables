@@ -4,15 +4,15 @@
   "package": "dryml",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2022-10-10T18:57:22.944817Z",
-    "source_url": "https://pypi.org/pypi/dryml/json"
+    "published_at": "2022-10-10T18:57:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.3.0b4",
-    "published_at": "2026-11-12T13:58:10.609270Z",
-    "source_url": "https://pypi.org/pypi/dryml/json"
+    "published_at": "2026-11-12T13:58:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.3.0b4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,10 +34,88 @@
       "optional": false
     },
     {
+      "name": "jax",
+      "requirement": "; extra == \"jax\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jaxlib",
+      "requirement": "; extra == \"jax\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ml_dtypes",
+      "requirement": ">=0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "netCDF4",
+      "requirement": ">=1.7.4; extra == \"netcdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "netCDF4",
+      "requirement": ">=1.7.4; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "==2.1.3; extra == \"statsmodels\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "==2.1.3; extra == \"xgboost\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "==3.0.5; extra == \"statsmodels\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "==3.0.5; extra == \"xgboost\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=2.3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=25.0.1; extra == \"parquet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=25.0.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
@@ -52,20 +130,8 @@
       "optional": true
     },
     {
-      "name": "pytorch",
-      "requirement": "; extra == \"torch\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ray-core",
-      "requirement": "; extra == \"ray\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ray-tune",
-      "requirement": "; extra == \"ray\"",
+      "name": "ray",
+      "requirement": "==2.56.0; extra == \"ray\"",
       "kind": "optional",
       "optional": true
     },
@@ -77,13 +143,43 @@
     },
     {
       "name": "scikit-learn",
-      "requirement": "; extra == \"xgboost\"",
+      "requirement": "==1.9.0; extra == \"xgboost\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "==1.18.0; extra == \"statsmodels\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "==1.18.0; extra == \"xgboost\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "statsmodels",
+      "requirement": "==0.15.0; extra == \"statsmodels\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "tensorflow",
-      "requirement": "; extra == \"tf\"",
+      "requirement": "; python_version < \"3.14\" and extra == \"tf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow-datasets",
+      "requirement": "; python_version < \"3.14\" and extra == \"tf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"torch\"",
       "kind": "optional",
       "optional": true
     },
@@ -95,7 +191,7 @@
     },
     {
       "name": "xgboost",
-      "requirement": "; extra == \"xgboost\"",
+      "requirement": "==3.4.1; extra == \"xgboost\"",
       "kind": "optional",
       "optional": true
     }
@@ -103,9 +199,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dryml/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

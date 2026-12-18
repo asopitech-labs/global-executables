@@ -4,15 +4,15 @@
   "package": "aiyou-litellm",
   "first_version": {
     "version": "1.102.0",
-    "published_at": "2026-09-14T08:42:51.402035Z",
-    "source_url": "https://pypi.org/pypi/aiyou-litellm/json"
+    "published_at": "2026-09-14T08:42:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.113.4",
-    "published_at": "2026-12-13T07:09:44.959793Z",
-    "source_url": "https://pypi.org/pypi/aiyou-litellm/json"
+    "version": "1.114.1",
+    "published_at": "2026-12-18T06:08:29Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.113.4",
+  "dependency_version": "1.114.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -138,6 +138,12 @@
     {
       "name": "boto3",
       "requirement": "<2.0,>=1.43.117",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cachetools",
+      "requirement": "<8.0,>=7.1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -371,13 +377,13 @@
     },
     {
       "name": "litellm-enterprise",
-      "requirement": "==0.1.92; extra == \"proxy\"",
+      "requirement": "==0.1.94.post1; extra == \"proxy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "litellm-proxy-extras",
-      "requirement": "==0.4.123.post2; extra == \"proxy\"",
+      "requirement": "==0.4.126.post2; extra == \"proxy\"",
       "kind": "optional",
       "optional": true
     },
@@ -593,7 +599,7 @@
     },
     {
       "name": "pypdf",
-      "requirement": "<7.0,>=6.21.2; extra == \"proxy-runtime\"",
+      "requirement": "<8.0,>=7.0.0; extra == \"proxy-runtime\"",
       "kind": "optional",
       "optional": true
     },
@@ -743,7 +749,13 @@
     },
     {
       "name": "tokenizers",
-      "requirement": "<1.0,>=0.21.0",
+      "requirement": "<1.0,>=0.21.0; python_full_version < \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "<2.0,>=1.0.0; python_full_version >= \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
@@ -756,6 +768,12 @@
     {
       "name": "tomlkit",
       "requirement": "<1.0,>=0.13.3; extra == \"proxy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "truststore",
+      "requirement": "<1.0,>=0.10.4; extra == \"cli\"",
       "kind": "optional",
       "optional": true
     },
@@ -779,7 +797,7 @@
     },
     {
       "name": "uvloop",
-      "requirement": "<1.0,>=0.22.1; sys_platform != \"win32\" and extra == \"proxy\"",
+      "requirement": "<1.0,>=0.23.0; sys_platform != \"win32\" and extra == \"proxy\"",
       "kind": "optional",
       "optional": true
     },
@@ -793,9 +811,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/aiyou-litellm/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

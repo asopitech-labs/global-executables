@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "chemsmart",
   "first_version": {
-    "version": "0.1.16",
-    "published_at": "2025-12-13T09:36:31.468130Z",
-    "source_url": "https://pypi.org/pypi/chemsmart/json"
+    "version": "0.1.0",
+    "published_at": "2025-03-03T05:04:57Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "3.4.10",
-    "published_at": "2026-11-03T06:08:11.929368Z",
-    "source_url": "https://pypi.org/pypi/chemsmart/json"
+    "version": "3.6.3",
+    "published_at": "2026-12-18T16:43:08Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "3.4.10",
+  "dependency_version": "3.6.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,7 +22,7 @@
       "optional": false
     },
     {
-      "name": "basis-set-exchange",
+      "name": "basis_set_exchange",
       "requirement": "==0.11",
       "kind": "runtime",
       "optional": false
@@ -76,8 +76,32 @@
       "optional": true
     },
     {
+      "name": "geometric",
+      "requirement": "; extra == \"pyscf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "geometric",
+      "requirement": "; sys_platform != \"win32\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "gitchangelog",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": ">=3.8.0; extra == \"pyscf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": ">=3.8.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -172,6 +196,18 @@
       "optional": false
     },
     {
+      "name": "pyscf",
+      "requirement": "!=2.15.1,>=2.14.0; extra == \"pyscf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyscf",
+      "requirement": "!=2.15.1,>=2.14.0; sys_platform != \"win32\" and extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest",
       "requirement": "; extra == \"test\"",
       "kind": "optional",
@@ -196,7 +232,7 @@
       "optional": true
     },
     {
-      "name": "pytest-mock",
+      "name": "pytest_mock",
       "requirement": ">=3.14.0",
       "kind": "runtime",
       "optional": false
@@ -307,9 +343,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/chemsmart/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

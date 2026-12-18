@@ -4,40 +4,46 @@
   "package": "datasette-comments",
   "first_version": {
     "version": "0.0.1a2",
-    "published_at": "2023-09-28T01:14:53.908010Z",
-    "source_url": "https://pypi.org/pypi/datasette-comments/json"
+    "published_at": "2023-09-28T01:14:53Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.1.2a6",
-    "published_at": "2026-05-13T00:10:05.944882Z",
-    "source_url": "https://pypi.org/pypi/datasette-comments/json"
+    "published_at": "2026-05-13T00:10:05Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.1.2a6",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "datasette",
-      "requirement": ">=1.0a6",
+      "requirement": ">=1.0a21",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pytest",
-      "requirement": "; extra == 'test'",
-      "kind": "optional",
-      "optional": true
+      "name": "datasette-plugin-router",
+      "requirement": ">=0.0.1a2",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "pytest-asyncio",
-      "requirement": "; extra == 'test'",
-      "kind": "optional",
-      "optional": true
+      "name": "datasette-user-profiles",
+      "requirement": ">=0.1.0a6",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "pytest-playwright",
-      "requirement": "; extra == 'test'",
-      "kind": "optional",
-      "optional": true
+      "name": "datasette-vite",
+      "requirement": ">=0.0.1a4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "python-ulid",
@@ -50,20 +56,14 @@
       "requirement": "==0.1b0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "syrupy",
-      "requirement": "; extra == 'test'",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/datasette-comments/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

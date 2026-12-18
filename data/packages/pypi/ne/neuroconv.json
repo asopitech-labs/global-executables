@@ -1,0 +1,921 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "neuroconv",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-07-21T14:57:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.11.0",
+    "published_at": "2026-12-17T04:55:41Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.11.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "av",
+      "requirement": ">=10.0.0; extra == \"sleap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "click",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dandi",
+      "requirement": ">=0.82.0; extra == \"dandi\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docstring-parser",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "h5py",
+      "requirement": ">=3; extra == \"doric-events\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": ">=3; extra == \"doric-fp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": ">=3.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hdf5plugin",
+      "requirement": "; extra == \"compressors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hdmf",
+      "requirement": ">=6.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hdmf_zarr",
+      "requirement": ">=0.14; python_version >= \"3.12\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "isx",
+      "requirement": ">=2.0; ((sys_platform != \"darwin\" or platform_machine != \"arm64\") and python_version < \"3.13\") and extra == \"inscopix\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lxml",
+      "requirement": ">=4.6.5; extra == \"neuroscope\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lxml",
+      "requirement": ">=4.9.4; extra == \"openephys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "MEArec",
+      "requirement": ">=1.8.0; extra == \"mearec\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "natsort",
+      "requirement": "; extra == \"brukertiff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "natsort",
+      "requirement": "; extra == \"scanimage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "natsort",
+      "requirement": "; extra == \"suite2p\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "natsort",
+      "requirement": ">=7.1.1; extra == \"ecephys-minimal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "natsort",
+      "requirement": ">=7.1.1; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "natsort",
+      "requirement": ">=7.1.1; extra == \"neuralynx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "natsort",
+      "requirement": ">=8.3.1; extra == \"miniscope\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-dandi-icephys",
+      "requirement": ">=0.4.0; extra == \"abf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-ethogram",
+      "requirement": ">=0.2.0; extra == \"behavior-minimal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-events",
+      "requirement": "==0.2.2; extra == \"medpc-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-facemap-motionsvd",
+      "requirement": ">=0.2.0; extra == \"facemap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-fiber-photometry",
+      "requirement": "<0.3,>=0.2.3; extra == \"fiber-photometry-minimal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-guppy",
+      "requirement": ">=0.2.1; extra == \"guppy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-miniscope",
+      "requirement": ">=0.5.1; extra == \"behavior\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-miniscope",
+      "requirement": ">=0.5.1; extra == \"miniscope\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-pose",
+      "requirement": ">=0.2.2; extra == \"sleap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-pose",
+      "requirement": ">=0.2; extra == \"deeplabcut\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-pose",
+      "requirement": ">=0.2; extra == \"lightningpose\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-pose",
+      "requirement": ">=0.4.0; extra == \"anipose\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-pose",
+      "requirement": ">=0.4.0; extra == \"dannce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-pose",
+      "requirement": ">=0.4.0; extra == \"optitrack\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-sound",
+      "requirement": ">=0.3.0; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ndx-vame",
+      "requirement": ">=0.3.2; extra == \"vame\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neo",
+      "requirement": ">=0.13.2; extra == \"abf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neo",
+      "requirement": ">=0.14.6; extra == \"ecephys-minimal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"alphaomega\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"axon\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"axona\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"behavior\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"biocam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"blackrock\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"boris\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"brukertiff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"bsoid\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"caiman\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"cellexplorer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"cnmfe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"csv-fp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"dannce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"doric-fp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"ecephys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"edf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"ethovision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"events\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"extract\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"facemap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"femtonics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"fiber-photometry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"guppy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"hdf5imaging\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"icephys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"inscopix\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"intan\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"kilosort\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"lightningpose\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"maxwell\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"mcsraw\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"mda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"mearec\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"micromanagertiff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"minian\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"miniscope\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"moseq\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"neuralynx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"neuroexplorer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"neuroscope\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"npm-fp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"openephys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"ophys\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"ophys-tiff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"phy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"plexon\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"plexon2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"pyphotometry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"pyphotometry-fp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"scanbox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"scanimage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"scanimage-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"sima\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"spike2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"spikegadgets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"spikeglx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"suite2p\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"tdt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"tdt-fp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"text\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"thor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"tiff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"vame\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"whitematter\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "neuroconv",
+      "requirement": "; extra == \"xclust\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numcodecs",
+      "requirement": ">=0.16.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": "<4.13,>=4.8.1.78; (platform_system == \"Darwin\" and platform_machine == \"x86_64\") and extra == \"video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": ">=4.8.1.78; (platform_system != \"Darwin\" or platform_machine != \"x86_64\") and extra == \"video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "; extra == \"ethovision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "; extra == \"excel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parse",
+      "requirement": ">=1.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "probeinterface",
+      "requirement": ">=0.3.1; extra == \"spikeglx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyedflib",
+      "requirement": ">=0.1.36; extra == \"edf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymatreader",
+      "requirement": ">=0.0.32; extra == \"cellexplorer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymatreader",
+      "requirement": ">=0.0.32; extra == \"dannce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pynwb",
+      "requirement": ">=4.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "PyYAML",
+      "requirement": ">=5.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "referencing",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "roiextractors",
+      "requirement": ">=0.11.0; extra == \"ophys-minimal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scanimage-tiff-reader",
+      "requirement": ">=1.4.1; extra == \"scanimage-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"caiman\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"cnmfe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"dannce\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"facemap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": "; python_version >= \"3.12\" and extra == \"mearec\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sleap-io",
+      "requirement": ">=0.5.2; extra == \"sleap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sonpy",
+      "requirement": "; (platform_system == \"Windows\" or (python_version >= \"3.14\" and platform_machine == \"x86_64\")) and extra == \"spike2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spikeinterface",
+      "requirement": ">=0.106.0; extra == \"ecephys-minimal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tables",
+      "requirement": "; extra == \"guppy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tables",
+      "requirement": "; platform_system != \"Darwin\" and extra == \"deeplabcut\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tables",
+      "requirement": ">=3.10.1; (platform_system == \"Darwin\" and python_version >= \"3.10\") and extra == \"deeplabcut\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tdt",
+      "requirement": "; extra == \"tdt-events\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tdt",
+      "requirement": "; extra == \"tdt-fp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tifffile",
+      "requirement": ">=2023.3.21; extra == \"ophys-tiff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": ">=4.60.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing_extensions",
+      "requirement": ">=4.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xlrd",
+      "requirement": "; extra == \"excel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zarr",
+      "requirement": ">=3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zugbruecke",
+      "requirement": ">=0.2.1; platform_system != \"Windows\" and extra == \"plexon2\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

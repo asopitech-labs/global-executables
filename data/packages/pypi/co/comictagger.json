@@ -4,32 +4,110 @@
   "package": "comictagger",
   "first_version": {
     "version": "1.1.12-beta",
-    "published_at": "2014-03-23T22:20:59.205277Z",
-    "source_url": "https://pypi.org/pypi/comictagger/json"
+    "published_at": "2014-03-23T22:20:59Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.6.0b11.dev0",
-    "published_at": "2025-12-07T20:59:29.329635Z",
-    "source_url": "https://pypi.org/pypi/comictagger/json"
+    "published_at": "2025-12-07T20:59:29Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.5.5",
+  "dependency_version": "1.6.0b11.dev0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "beautifulsoup4",
-      "requirement": "(>=4.1)",
+      "name": "appdirs",
+      "requirement": "==1.4.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chardet",
+      "requirement": "<6,>=5.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comicfn2dict",
+      "requirement": ">=0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comicinfoxml",
+      "requirement": "==0.5.*; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "comicinfoxml",
+      "requirement": "==0.5.*; extra == \"cix\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "comicinfoxml",
+      "requirement": "==0.5.*; extra == \"pyinstaller\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ct-archived-tags",
+      "requirement": "; extra == \"archived-tags\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gcd-talker",
+      "requirement": ">0.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gcd-talker",
+      "requirement": ">0.1.0; extra == \"gcd\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "importlib-metadata",
-      "requirement": "(>=3.3.0)",
+      "requirement": ">=3.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "isocodes",
+      "requirement": ">=2025.8.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metron-talker",
+      "requirement": ">0.1.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "metron-talker",
+      "requirement": ">0.1.5; extra == \"metron\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "natsort",
-      "requirement": "(>=8.1.0)",
+      "requirement": ">=8.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=20",
       "kind": "runtime",
       "optional": false
     },
@@ -41,55 +119,151 @@
     },
     {
       "name": "pillow",
-      "requirement": "(>=9.1.0)",
+      "requirement": ">=9.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "py7zr",
-      "requirement": "; extra == '7z'",
+      "name": "pillow-avif-plugin",
+      "requirement": ">=1.4.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow-avif-plugin",
+      "requirement": ">=1.4.1; extra == \"avif\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow-avif-plugin",
+      "requirement": ">=1.4.1; extra == \"pyinstaller\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow-jxl-plugin",
+      "requirement": ">=1.2.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow-jxl-plugin",
+      "requirement": ">=1.2.5; extra == \"jxl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow-jxl-plugin",
+      "requirement": ">=1.2.5; extra == \"pyinstaller\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "py7zr",
-      "requirement": "; extra == 'all'",
+      "requirement": "<1; extra == \"7z\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pycountry",
+      "name": "py7zr",
+      "requirement": "<1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "py7zr",
+      "requirement": "<1; extra == \"pyinstaller\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyicu",
+      "requirement": "; platform_system != \"Windows\" and extra == \"icu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyicu",
+      "requirement": "; platform_system != \"Windows\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "PyQt6",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyQt6",
+      "requirement": "; extra == \"gui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyQt6",
+      "requirement": "; extra == \"pyinstaller\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyQt6",
+      "requirement": "; extra == \"qtw\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyQt6-WebEngine",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyQt6-WebEngine",
+      "requirement": "; extra == \"qtw\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyrate-limiter",
+      "requirement": "<3,>=2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pyicu",
-      "requirement": "; sys_platform == \"linux\" or sys_platform == \"darwin\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "PyQt5",
-      "requirement": "; extra == 'all'",
+      "name": "rarfile",
+      "requirement": ">=4.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "PyQt5",
-      "requirement": "; extra == 'gui'",
+      "name": "rarfile",
+      "requirement": ">=4.0; extra == \"cbr\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "rapidfuzz",
-      "requirement": "(>=2.12.0)",
-      "kind": "runtime",
-      "optional": false
+      "name": "rarfile",
+      "requirement": ">=4.0; extra == \"pyinstaller\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "requests",
-      "requirement": "(==2.*)",
+      "requirement": "==2.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "settngs",
+      "requirement": "==0.11.0",
       "kind": "runtime",
       "optional": false
     },
@@ -101,24 +275,18 @@
     },
     {
       "name": "typing-extensions",
+      "requirement": ">=4.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wordninja",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "unrar-cffi",
-      "requirement": "(>=0.2.2) ; extra == 'all'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "unrar-cffi",
-      "requirement": "(>=0.2.2) ; extra == 'cbr'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "wordninja",
+      "name": "zipremove",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -127,9 +295,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/comictagger/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

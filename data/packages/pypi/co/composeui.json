@@ -4,15 +4,15 @@
   "package": "composeui",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-10-27T17:24:15.330947Z",
-    "source_url": "https://pypi.org/pypi/composeui/json"
+    "published_at": "2026-10-27T17:24:15Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-11-19T10:17:56.756686Z",
-    "source_url": "https://pypi.org/pypi/composeui/json"
+    "version": "0.5.0",
+    "published_at": "2026-12-17T17:35:36Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,6 +58,36 @@
       "optional": false
     },
     {
+      "name": "numpy",
+      "requirement": ">=1.22; extra == \"mesh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.22; extra == \"vtk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pygments",
+      "requirement": ">=2.17; extra == \"pyside6\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pygments",
+      "requirement": ">=2.17; extra == \"tui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pygments",
+      "requirement": ">=2.17; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyqtgraph",
       "requirement": ">=0.13.7; extra == \"pyside6\"",
       "kind": "optional",
@@ -71,7 +101,13 @@
     },
     {
       "name": "python-multipart",
-      "requirement": ">=0.0.20; extra == \"web\"",
+      "requirement": ">=0.0.20; python_version < \"3.10\" and extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.31; python_version >= \"3.10\" and extra == \"web\"",
       "kind": "optional",
       "optional": true
     },
@@ -83,7 +119,13 @@
     },
     {
       "name": "starlette",
-      "requirement": ">=0.49.3; extra == \"web\"",
+      "requirement": ">=0.49.3; python_version < \"3.10\" and extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": ">=1.3.1; python_version >= \"3.10\" and extra == \"web\"",
       "kind": "optional",
       "optional": true
     },
@@ -118,8 +160,20 @@
       "optional": false
     },
     {
+      "name": "tzdata",
+      "requirement": ">=2025.2; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "uvicorn",
       "requirement": ">=0.39.0; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vtk",
+      "requirement": ">=9.6; extra == \"vtk\"",
       "kind": "optional",
       "optional": true
     },
@@ -133,9 +187,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/composeui/json",
-      "collected_at": "2026-12-17T00:40:32.998222Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

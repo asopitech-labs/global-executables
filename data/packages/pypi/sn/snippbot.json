@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "snippbot",
+  "first_version": {
+    "version": "0.1.0b1",
+    "published_at": "2026-06-17T19:15:43Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.17.0",
+    "published_at": "2026-12-10T01:19:06Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.17.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aiofiles",
+      "requirement": ">=23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aiohttp",
+      "requirement": ">=3.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aioquic",
+      "requirement": ">=1.7; extra == \"mesh-direct\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": ">=0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anthropic",
+      "requirement": ">=0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "av",
+      "requirement": "<19,>=11; sys_platform != \"darwin\" or (platform_machine == \"arm64\" and (python_version < \"3.13\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version and (python_version == \"3.13\" or \"Darwin Kernel Version 22.\" not in platform_version)))) or (platform_machine == \"x86_64\" and \"Darwin Kernel Version 1\" not in platform_version and (python_version < \"3.13\" or (python_version == \"3.13\" and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version)))",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bcrypt",
+      "requirement": ">=4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click",
+      "requirement": ">=8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "croniter",
+      "requirement": ">=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=41.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ddgs",
+      "requirement": ">=9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "docker",
+      "requirement": ">=7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "esp-idf-nvs-partition-gen",
+      "requirement": ">=0.1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "esptool",
+      "requirement": ">=4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": ">=1.0.0; sys_platform != \"darwin\" or (platform_machine == \"arm64\" and (python_version < \"3.13\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version and (python_version == \"3.13\" or \"Darwin Kernel Version 22.\" not in platform_version)))) or (platform_machine == \"x86_64\" and \"Darwin Kernel Version 1\" not in platform_version and (python_version < \"3.13\" or (python_version == \"3.13\" and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version)))",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-api-python-client",
+      "requirement": ">=2.100.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-auth",
+      "requirement": ">=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": ">=1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": ">=0.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonpath-ng",
+      "requirement": ">=1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=4.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "keyring",
+      "requirement": ">=24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kokoro",
+      "requirement": ">=0.9.4; (python_version < \"3.13\" and (sys_platform != \"darwin\" or platform_machine == \"arm64\")) and extra == \"realtime-voice\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kokoro-onnx",
+      "requirement": ">=0.6.1; python_version < \"3.14\" and (sys_platform != \"darwin\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version))",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "livekit-agents",
+      "requirement": "<2,>=1.8.9; (sys_platform != \"darwin\" or (platform_machine == \"arm64\" and (python_version < \"3.13\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version and (python_version == \"3.13\" or \"Darwin Kernel Version 22.\" not in platform_version)))) or (platform_machine == \"x86_64\" and \"Darwin Kernel Version 1\" not in platform_version and (python_version < \"3.13\" or (python_version == \"3.13\" and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version)))) and extra == \"realtime-voice\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-api",
+      "requirement": "<2,>=1.2.2; extra == \"realtime-voice\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markdown-it-py",
+      "requirement": ">=3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2,>=1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nh3",
+      "requirement": ">=0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ocrmac",
+      "requirement": ">=0.5.0; sys_platform == \"darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.17; sys_platform != \"darwin\" or (platform_machine == \"arm64\" and (python_version < \"3.13\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version and (python_version == \"3.13\" or \"Darwin Kernel Version 22.\" not in platform_version)))) or (platform_machine == \"x86_64\" and \"Darwin Kernel Version 1\" not in platform_version and (python_version < \"3.13\" or (python_version == \"3.13\" and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version)))",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "piper-tts",
+      "requirement": ">=1.2.0; sys_platform != \"darwin\" or (platform_machine == \"arm64\" and (python_version < \"3.13\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version and (python_version == \"3.13\" or \"Darwin Kernel Version 22.\" not in platform_version)))) or (platform_machine == \"x86_64\" and \"Darwin Kernel Version 1\" not in platform_version and (python_version < \"3.13\" or (python_version == \"3.13\" and \"Darwin Kernel Version 20.\" not in platform_version and \"Darwin Kernel Version 21.\" not in platform_version)))",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "playwright",
+      "requirement": ">=1.40.0; sys_platform != \"darwin\" or python_version < \"3.13\" or \"Darwin Kernel Version 1\" not in platform_version",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "podman",
+      "requirement": ">=4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "preshed",
+      "requirement": "<3.0.14; (python_version < \"3.13\" and (sys_platform != \"darwin\" or platform_machine == \"arm64\")) and extra == \"realtime-voice\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "py7zr",
+      "requirement": ">=1.0; extra == \"archives\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pynacl",
+      "requirement": ">=1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyngrok",
+      "requirement": "<8,>=7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyotp",
+      "requirement": ">=2.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyserial",
+      "requirement": ">=3.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.10; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dateutil",
+      "requirement": ">=2.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-docx",
+      "requirement": ">=1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-pptx",
+      "requirement": ">=0.6.21; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-pptx",
+      "requirement": ">=0.6.21; extra == \"design\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": ">=13.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.4; (sys_platform != \"darwin\" or platform_machine != \"arm64\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version)) and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.4; (sys_platform != \"darwin\" or platform_machine != \"arm64\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version)) and extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.4; (sys_platform != \"darwin\" or platform_machine != \"arm64\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version)) and extra == \"visualization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=3.0; (sys_platform != \"darwin\" or platform_machine != \"x86_64\" or python_version < \"3.14\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=3.0; (sys_platform != \"darwin\" or platform_machine != \"x86_64\" or python_version < \"3.14\") and extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=3.0; (sys_platform != \"darwin\" or platform_machine != \"x86_64\" or python_version < \"3.14\") and extra == \"semantic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sherpa-onnx",
+      "requirement": "<2,>=1.13.8; extra == \"stt-bark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "solders",
+      "requirement": ">=0.21; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "solders",
+      "requirement": ">=0.21; extra == \"wallet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spake2",
+      "requirement": "==0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlite-vec",
+      "requirement": ">=0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "starlette",
+      "requirement": "<1.0,>=0.35",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": ">=0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": ">=0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "umap-learn",
+      "requirement": ">=0.5; ((sys_platform != \"darwin\" or platform_machine != \"x86_64\" or python_version < \"3.14\") and (sys_platform != \"darwin\" or platform_machine != \"arm64\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version))) and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "umap-learn",
+      "requirement": ">=0.5; ((sys_platform != \"darwin\" or platform_machine != \"x86_64\" or python_version < \"3.14\") and (sys_platform != \"darwin\" or platform_machine != \"arm64\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version))) and extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "umap-learn",
+      "requirement": ">=0.5; ((sys_platform != \"darwin\" or platform_machine != \"x86_64\" or python_version < \"3.14\") and (sys_platform != \"darwin\" or platform_machine != \"arm64\" or (\"Darwin Kernel Version 1\" not in platform_version and \"Darwin Kernel Version 20.\" not in platform_version))) and extra == \"visualization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "watchdog",
+      "requirement": ">=4.0; sys_platform == \"linux\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "watchfiles",
+      "requirement": ">=0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "winocr",
+      "requirement": ">=0.0.5; sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroconf",
+      "requirement": ">=0.131",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

@@ -4,68 +4,32 @@
   "package": "armory-testbed",
   "first_version": {
     "version": "0.3.3",
-    "published_at": "2020-02-10T17:35:05.585989Z",
-    "source_url": "https://pypi.org/pypi/armory-testbed/json"
+    "published_at": "2020-02-10T17:35:05Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.19.2",
-    "published_at": "2023-11-14T19:03:35.319806Z",
-    "source_url": "https://pypi.org/pypi/armory-testbed/json"
+    "published_at": "2023-11-14T19:03:35Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.19.2",
+  "dependency_version": "23.7",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "adversarial-robustness-toolbox",
-      "requirement": "==1.16.0; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "==1.14.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "apache-beam",
-      "requirement": ">=2.22.0; extra == 'datasets-builder'",
+      "requirement": ">=2.22.0; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "armory-testbed",
       "requirement": "; extra == 'all'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "armory-testbed",
-      "requirement": "; extra == 'datasets'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "armory-testbed",
-      "requirement": "; extra == 'datasets-builder'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "armory-testbed",
-      "requirement": "; extra == 'deepspeech'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "armory-testbed",
-      "requirement": "; extra == 'pytorch'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "armory-testbed",
-      "requirement": "; extra == 'tensorflow'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "armory-testbed",
-      "requirement": "; extra == 'yolo'",
       "kind": "optional",
       "optional": true
     },
@@ -77,39 +41,27 @@
     },
     {
       "name": "black",
-      "requirement": "==22.*; extra == 'developer'",
+      "requirement": "; extra == 'developer'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "boto3",
-      "requirement": "; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "botocore",
-      "requirement": "; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cairosvg",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "docker",
+      "name": "botocore",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ffmpeg-python",
-      "requirement": "; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "flake8",
@@ -119,31 +71,13 @@
     },
     {
       "name": "google-cloud-storage",
-      "requirement": "; extra == 'deepspeech'",
+      "requirement": "; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "hatch",
       "requirement": "; extra == 'developer'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "hydra-core",
-      "requirement": "; extra == 'deepspeech'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "hydra-core",
-      "requirement": "; extra == 'developer'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ipywidgets",
-      "requirement": "; extra == 'jupyter'",
       "kind": "optional",
       "optional": true
     },
@@ -160,20 +94,8 @@
       "optional": false
     },
     {
-      "name": "jupyterlab",
-      "requirement": "; extra == 'jupyter'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jupyterlab-widgets",
-      "requirement": "; extra == 'jupyter'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "librosa",
-      "requirement": "; extra == 'deepspeech'",
+      "requirement": "; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
@@ -185,51 +107,63 @@
     },
     {
       "name": "matplotlib",
-      "requirement": "; extra == 'math'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "matplotlib",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "numpy",
-      "requirement": "; extra == 'math'",
+      "name": "mkdocs",
+      "requirement": "; extra == 'documentation'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-exclude",
+      "requirement": "; extra == 'documentation'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": "; extra == 'documentation'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": "; extra == 'documentation'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlflow",
+      "requirement": "; extra == 'tracking'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "==1.23.4; extra == 'yolo'",
-      "kind": "optional",
-      "optional": true
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opencv-python",
-      "requirement": "==4.5.5.62; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "==4.5.5.62",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opencv-python-headless",
-      "requirement": "==4.5.5.62; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "==4.5.5.62",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pandas",
-      "requirement": "; extra == 'math'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pillow",
-      "requirement": "; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pillow",
@@ -238,40 +172,46 @@
       "optional": false
     },
     {
+      "name": "pre-commit",
+      "requirement": "; extra == 'developer'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "protobuf",
-      "requirement": "; extra == 'datasets'",
+      "requirement": "; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydub",
-      "requirement": "; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "pytest",
+      "requirement": "; extra == 'developer'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "python-levenshtein",
-      "requirement": "; extra == 'deepspeech'",
+      "requirement": "; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytorch-lightning",
-      "requirement": "<1.5.0; extra == 'deepspeech'",
+      "requirement": "<1.5.0; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytorchyolo",
-      "requirement": "; extra == 'yolo'",
-      "kind": "optional",
-      "optional": true
+      "name": "pyyaml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "requests",
@@ -281,15 +221,15 @@
     },
     {
       "name": "scikit-learn",
-      "requirement": "<1.2.0,>=0.22.2; extra == 'math'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<1.2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "scipy",
-      "requirement": ">=1.4.1; extra == 'math'",
-      "kind": "optional",
-      "optional": true
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "setuptools-scm",
@@ -299,73 +239,73 @@
     },
     {
       "name": "sox",
-      "requirement": "; extra == 'deepspeech'",
+      "requirement": "; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "svg-py",
+      "name": "tensorboardx",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tensorboardx",
-      "requirement": "; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "tensorflow",
-      "requirement": "; extra == 'tensorflow'",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2.11.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tensorflow-datasets",
-      "requirement": "!=4.9.0,>=4.6.0; extra == 'datasets'",
+      "requirement": "!=4.9.0,>=4.6.0; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "tf-models-official",
-      "requirement": ">=2.13.1; extra == 'tensorflow'",
-      "kind": "optional",
-      "optional": true
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tidecv",
-      "requirement": "; extra == 'engine'",
-      "kind": "optional",
-      "optional": true
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "torch",
-      "requirement": "<=1.13.1,>=1.12.0; extra == 'pytorch'",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "torchaudio",
-      "requirement": "; extra == 'pytorch'",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2.0.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "torchmetrics",
-      "requirement": "<0.8.0; extra == 'deepspeech'",
+      "requirement": "<0.8.0; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "; extra == 'pytorch'",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.15.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "transformers",
-      "requirement": "; extra == 'deepspeech'",
+      "requirement": "; extra == 'extras'",
       "kind": "optional",
       "optional": true
     },
@@ -379,9 +319,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/armory-testbed/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

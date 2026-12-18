@@ -3,173 +3,161 @@
   "ecosystem": "pypi",
   "package": "ipoly",
   "first_version": {
-    "version": "0.1.1",
-    "published_at": "2022-10-27T13:20:13.875529Z",
-    "source_url": "https://pypi.org/pypi/ipoly/json"
+    "version": "0.0.1",
+    "published_at": "2022-10-17T14:47:23Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.1.5",
-    "published_at": "2023-04-04T08:35:43.509778Z",
-    "source_url": "https://pypi.org/pypi/ipoly/json"
+    "version": "0.2.1",
+    "published_at": "2023-05-31T13:55:09Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.1.5",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "albumentations",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "appdirs",
-      "requirement": "(>=1.3.0)",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=1.3) ; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "beautifulsoup4",
-      "requirement": null,
+      "requirement": "(>=4.10,<5.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "colorama",
-      "requirement": null,
+      "requirement": "(>=0.4,<0.5)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "glob2",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "haversine",
-      "requirement": null,
+      "requirement": "(>=0.7,<0.8)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "IPython",
-      "requirement": null,
+      "requirement": "(>=8.11)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "lazypredict",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=0.2) ; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "nptyping",
-      "requirement": null,
+      "requirement": "(>=1.4,<2.0)",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "(<1.24)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvsmi",
+      "requirement": "(>=0.4) ; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opencv-python",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=4.7) ; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "openpyxl",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=3.1) ; extra == \"table\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pandas",
-      "requirement": null,
+      "requirement": "(>=2.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "plyer",
-      "requirement": null,
+      "requirement": "(>=2.0,<3.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "polars",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=0.18.0) ; extra == \"table\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyarrow",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=12.0) ; extra == \"table\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "pylatex",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pyparsing",
-      "requirement": "(==2.4.7)",
-      "kind": "runtime",
-      "optional": false
+      "name": "pydicom",
+      "requirement": "(>=2.3) ; extra == \"dicom\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scikit-image",
-      "requirement": "(>=0.20.0)",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=0.20.0) ; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scipy",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=1.10) ; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "seaborn",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=0.12) ; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "selenium",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "slicer",
-      "requirement": null,
+      "requirement": "(>=4.6,<5.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tensorflow",
-      "requirement": null,
+      "requirement": "(>=2.7,<3.0)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "threadpoolctl",
-      "requirement": "(>=2.0.0)",
+      "name": "tensorflow-io-gcs-filesystem",
+      "requirement": "(==0.31.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torch",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=2.0) ; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "transformers",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=4.0) ; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "typeguard",
@@ -179,41 +167,29 @@
     },
     {
       "name": "ultralytics",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "urllib3",
-      "requirement": "(==1.26.6)",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=8.0) ; extra == \"image\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "webdriver-manager",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "wget",
-      "requirement": null,
+      "requirement": "(>=3.5,<4.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "xlrd",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(>=2.0) ; extra == \"table\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/ipoly/json",
-      "collected_at": "2026-12-18T05:59:44.665922Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

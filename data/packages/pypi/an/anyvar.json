@@ -4,15 +4,15 @@
   "package": "anyvar",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2026-02-06T19:10:12.891629Z",
-    "source_url": "https://pypi.org/pypi/anyvar/json"
+    "published_at": "2026-02-06T19:10:12Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.0.0a2",
-    "published_at": "2026-11-25T18:12:57.069446Z",
-    "source_url": "https://pypi.org/pypi/anyvar/json"
+    "published_at": "2026-11-25T18:12:57Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "2.0.0a2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,7 +28,25 @@
       "optional": true
     },
     {
+      "name": "alembic",
+      "requirement": "; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alembic",
+      "requirement": "; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "anyio",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "biocommons.seqrepo",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -41,51 +59,45 @@
     },
     {
       "name": "celery",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "celery",
       "requirement": "~=5.5.0; extra == \"queueing\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "cool-seq-tool",
+      "requirement": "~=0.17.0; extra == \"projection\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": "~=2.0.0; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb-engine",
+      "requirement": "; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "fastapi",
-      "requirement": ">=0.95.0",
+      "requirement": ">=0.103.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ga4gh.cat_vrs",
+      "requirement": ">=0.7.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ga4gh.vrs",
-      "requirement": "<3.0,>=2.2.0",
+      "requirement": "<3.0,>=2.3.2",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "httpx",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ipykernel",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jsonschema",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pre-commit",
-      "requirement": ">=4.2.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "psycopg",
@@ -94,34 +106,16 @@
       "optional": true
     },
     {
-      "name": "pysam",
+      "name": "pyjwt",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pytest",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-mock",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
+      "name": "pysam",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "python-dotenv",
@@ -137,69 +131,9 @@
     },
     {
       "name": "pyyaml",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pyyaml",
       "requirement": null,
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "ruff",
-      "requirement": "==0.12.8; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "snowflake-sqlalchemy",
-      "requirement": "~=1.8.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sphinx",
-      "requirement": "==8.2.3; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-autobuild",
-      "requirement": "==2024.10.3; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-autodoc-typehints",
-      "requirement": "==3.2.0; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-copybutton",
-      "requirement": "==0.5.2; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-github-changelog",
-      "requirement": "==1.7.1; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx_rtd_theme",
-      "requirement": "==3.0.2; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinxext-opengraph",
-      "requirement": "==0.10.0; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "sqlalchemy",
@@ -217,9 +151,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/anyvar/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

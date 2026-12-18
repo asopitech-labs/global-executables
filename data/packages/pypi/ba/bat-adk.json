@@ -4,26 +4,26 @@
   "package": "bat-adk",
   "first_version": {
     "version": "2025.12rc1",
-    "published_at": "2026-01-20T13:22:46.283655Z",
-    "source_url": "https://pypi.org/pypi/bat-adk/json"
+    "published_at": "2026-01-20T13:22:46Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2026.12.14rc1",
-    "published_at": "2026-12-14T09:24:32.491018Z",
-    "source_url": "https://pypi.org/pypi/bat-adk/json"
+    "published_at": "2026-12-14T09:24:32Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2026.10",
+  "dependency_version": "2026.12.14rc1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "a2a-sdk",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.2.3; extra == \"sqlite\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "a2a-sdk",
-      "requirement": ">=1.0.0",
+      "requirement": ">=1.2.3",
       "kind": "runtime",
       "optional": false
     },
@@ -41,7 +41,7 @@
     },
     {
       "name": "langchain",
-      "requirement": ">=1.0",
+      "requirement": ">=1.4",
       "kind": "runtime",
       "optional": false
     },
@@ -64,6 +64,12 @@
       "optional": false
     },
     {
+      "name": "langchain-meta",
+      "requirement": "; extra == \"meta\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "langchain-nvidia-ai-endpoints",
       "requirement": "; extra == \"nvidia\"",
       "kind": "optional",
@@ -83,9 +89,21 @@
     },
     {
       "name": "langgraph",
-      "requirement": ">=1.2",
+      "requirement": ">=1.2.16",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "langgraph-checkpoint-postgres",
+      "requirement": ">=3.2.0; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langgraph-checkpoint-sqlite",
+      "requirement": ">=3.1.3; extra == \"sqlite\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "mcp",
@@ -101,15 +119,15 @@
     },
     {
       "name": "openinference-instrumentation-langchain",
-      "requirement": ">=0.1.68; extra == \"telemetry\"",
+      "requirement": ">=0.1.73; extra == \"telemetry\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-api",
-      "requirement": ">=1.27.0; extra == \"telemetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.27.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "opentelemetry-exporter-otlp",
@@ -124,8 +142,20 @@
       "optional": true
     },
     {
+      "name": "psycopg",
+      "requirement": "; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
       "requirement": ">=2.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": ">=1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -134,6 +164,12 @@
       "requirement": ">=6.0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvicorn",
@@ -145,9 +181,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/bat-adk/json",
-      "collected_at": "2026-12-16T03:12:04.181186Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

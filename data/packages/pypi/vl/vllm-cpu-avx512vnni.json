@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "vllm-cpu-avx512vnni",
+  "first_version": {
+    "version": "0.11.0",
+    "published_at": "2025-11-21T18:58:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.16.0",
+    "published_at": "2026-04-05T20:38:55Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.16.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aiohttp",
+      "requirement": ">=3.13.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anthropic",
+      "requirement": ">=0.71.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cachetools",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cbor2",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cloudpickle",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "compressed-tensors",
+      "requirement": "==0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datasets",
+      "requirement": "; extra == \"bench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "depyf",
+      "requirement": "==0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "diskcache",
+      "requirement": "==5.6.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "einops",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.115.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastsafetensors",
+      "requirement": ">=0.2.2; extra == \"fastsafetensors\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=3.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gguf",
+      "requirement": ">=0.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grpcio",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "grpcio-reflection",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "helion",
+      "requirement": "; extra == \"helion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ijson",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "intel-openmp",
+      "requirement": "==2024.2.1; platform_machine == \"x86_64\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lark",
+      "requirement": "==1.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "librosa",
+      "requirement": "; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llguidance",
+      "requirement": "<1.4.0,>=1.3.0; platform_machine == \"x86_64\" or platform_machine == \"arm64\" or platform_machine == \"aarch64\" or platform_machine == \"s390x\" or platform_machine == \"ppc64le\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lm-format-enforcer",
+      "requirement": "==0.11.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"bench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mistral_common",
+      "requirement": "; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistral_common",
+      "requirement": ">=1.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "model-hosting-container-standards",
+      "requirement": "<1.0.0,>=0.1.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "msgspec",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ninja",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numba",
+      "requirement": "==0.61.2; platform_machine != \"s390x\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.99.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openai-harmony",
+      "requirement": ">=0.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": ">=4.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": ">=1.26.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.26.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.26.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-semantic-conventions-ai",
+      "requirement": ">=0.4.1; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "outlines_core",
+      "requirement": "==0.2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "; extra == \"bench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "partial-json-parser",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "petit-kernel",
+      "requirement": "; extra == \"petit-kernel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prometheus-fastapi-instrumentator",
+      "requirement": ">=7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prometheus_client",
+      "requirement": ">=0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": "!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "py-cpuinfo",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "py-cpuinfo",
+      "requirement": "; platform_machine == \"aarch64\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pybase64",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-json-logger",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyzmq",
+      "requirement": ">=25.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.26.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "runai-model-streamer",
+      "requirement": ">=0.15.3; extra == \"runai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == \"bench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "seaborn",
+      "requirement": "; extra == \"bench\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "setproctitle",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "setuptools",
+      "requirement": "<81.0.0,>=77.0.3; python_version > \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "setuptools",
+      "requirement": "==77.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "six",
+      "requirement": ">=1.16.0; python_version > \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "soundfile",
+      "requirement": "; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorizer",
+      "requirement": "==2.10.1; extra == \"tensorizer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": ">=0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": ">=0.21.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.10.0+cpu; platform_machine == \"x86_64\" or platform_machine == \"s390x\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.10.0; platform_machine == \"aarch64\" or platform_system == \"Darwin\" or platform_machine == \"ppc64le\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "; platform_machine != \"s390x\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; platform_machine != \"s390x\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tqdm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5,>=4.56.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing_extensions",
+      "requirement": ">=4.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "watchfiles",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "xgrammar",
+      "requirement": "==0.1.29; platform_machine == \"x86_64\" or platform_machine == \"aarch64\" or platform_machine == \"arm64\" or platform_machine == \"s390x\" or platform_machine == \"ppc64le\"",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

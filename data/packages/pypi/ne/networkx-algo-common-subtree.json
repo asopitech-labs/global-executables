@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "networkx-algo-common-subtree",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2022-07-09T22:13:13Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.2.2",
+    "published_at": "2025-03-06T17:51:35Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.2.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cmake",
+      "requirement": "==3.21.2; extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cmake",
+      "requirement": "==3.21.2; extra == \"build-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cmake",
+      "requirement": ">=3.21.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cmake",
+      "requirement": ">=3.21.2; extra == \"build\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.1.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.1.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.12\" and python_version >= \"3.10\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.12\" and python_version >= \"3.10\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==6.5.0; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==7.3.0; (python_version < \"4.0\" and python_version >= \"3.12\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "==7.3.0; (python_version < \"4.0\" and python_version >= \"3.12\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.1.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.1.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.12\" and python_version >= \"3.10\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.12\" and python_version >= \"3.10\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=6.5.0; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=7.3.0; (python_version < \"4.0\" and python_version >= \"3.12\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": ">=7.3.0; (python_version < \"4.0\" and python_version >= \"3.12\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cython",
+      "requirement": "==0.29.24; extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cython",
+      "requirement": "==0.29.24; extra == \"build-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cython",
+      "requirement": ">=0.29.24; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cython",
+      "requirement": ">=0.29.24; extra == \"build\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "myst_parser",
+      "requirement": "==0.18.0; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "myst_parser",
+      "requirement": ">=0.18.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.5.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.5.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"runtime-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.6.2; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.6.2; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"runtime-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.7; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.7; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"runtime-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.7; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,==2.7; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"runtime-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.5.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.5.1; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"runtime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.6.2; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.6.2; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"runtime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.7; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.7; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"runtime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.7; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.7; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"runtime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "==2.7; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "==2.7; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"runtime-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "==2.7; (python_version < \"4.0\" and python_version >= \"3.11\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "==2.7; (python_version < \"4.0\" and python_version >= \"3.11\") and extra == \"runtime-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=2.7; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=2.7; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"runtime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=2.7; (python_version < \"4.0\" and python_version >= \"3.11\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=2.7; (python_version < \"4.0\" and python_version >= \"3.11\") and extra == \"runtime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.5.1; python_version < \"3.7\" and python_version >= \"3.6\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.6.2; python_version < \"3.8\" and python_version >= \"3.7\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.7; python_version < \"3.10\" and python_version >= \"3.9\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3.0,>=2.7; python_version < \"3.9\" and python_version >= \"3.8\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=2.7; python_version < \"3.11\" and python_version >= \"3.10\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=2.7; python_version < \"4.0\" and python_version >= \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ninja",
+      "requirement": "==1.10.2; extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ninja",
+      "requirement": "==1.10.2; extra == \"build-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ninja",
+      "requirement": ">=1.10.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ninja",
+      "requirement": ">=1.10.2; extra == \"build\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pygments",
+      "requirement": "==2.9.0; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pygments",
+      "requirement": ">=2.9.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==6.2.5; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==6.2.5; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.12\" and python_version >= \"3.11\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.12\" and python_version >= \"3.11\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.13\" and python_version >= \"3.12\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.13\" and python_version >= \"3.12\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"4.0\" and python_version >= \"3.13\") and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "==7.4.4; (python_version < \"4.0\" and python_version >= \"3.13\") and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=6.2.5; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=6.2.5; (python_version < \"3.7\" and python_version >= \"3.6\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.10\" and python_version >= \"3.9\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.11\" and python_version >= \"3.10\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.12\" and python_version >= \"3.11\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.12\" and python_version >= \"3.11\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.13\" and python_version >= \"3.12\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.13\" and python_version >= \"3.12\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.8\" and python_version >= \"3.7\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"3.9\" and python_version >= \"3.8\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"4.0\" and python_version >= \"3.13\") and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.4; (python_version < \"4.0\" and python_version >= \"3.13\") and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "==3.0.0; python_version >= \"3.6.0\" and extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "==3.0.0; python_version >= \"3.6.0\" and extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=3.0.0; python_version >= \"3.6.0\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=3.0.0; python_version >= \"3.6.0\" and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-build",
+      "requirement": "==0.11.1; extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-build",
+      "requirement": "==0.11.1; extra == \"build-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-build",
+      "requirement": ">=0.11.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-build",
+      "requirement": ">=0.11.1; extra == \"build\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "==5.0.1; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": ">=5.0.1; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-autoapi",
+      "requirement": "==1.8.4; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-autoapi",
+      "requirement": ">=1.8.4; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-autobuild",
+      "requirement": "==2021.3.14; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-autobuild",
+      "requirement": ">=2021.3.14; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-reredirects",
+      "requirement": "==0.0.1; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-reredirects",
+      "requirement": ">=0.0.1; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx_rtd_theme",
+      "requirement": "==1.0.0; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx_rtd_theme",
+      "requirement": ">=1.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinxcontrib-napoleon",
+      "requirement": "==0.7; extra == \"docs-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinxcontrib-napoleon",
+      "requirement": ">=0.7; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ubelt",
+      "requirement": "==1.3.4; extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ubelt",
+      "requirement": "==1.3.4; extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ubelt",
+      "requirement": ">=1.3.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ubelt",
+      "requirement": ">=1.3.4; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xdoctest",
+      "requirement": "==1.1.3; extra == \"all-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xdoctest",
+      "requirement": "==1.1.3; extra == \"tests-strict\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xdoctest",
+      "requirement": ">=1.1.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xdoctest",
+      "requirement": ">=1.1.3; extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

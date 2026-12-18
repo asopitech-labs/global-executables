@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "h5rdmtoolbox",
   "first_version": {
-    "version": "0.10.0",
-    "published_at": "2023-09-26T13:12:31.355664Z",
-    "source_url": "https://pypi.org/pypi/h5rdmtoolbox/json"
+    "version": "0.8.1",
+    "published_at": "2023-09-07T12:23:35Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "3.0.0b1",
-    "published_at": "2026-12-01T16:38:58.944546Z",
-    "source_url": "https://pypi.org/pypi/h5rdmtoolbox/json"
+    "published_at": "2026-12-01T16:38:58Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2.9.0",
+  "dependency_version": "3.0.0b1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,12 +34,6 @@
       "optional": false
     },
     {
-      "name": "fastapi",
-      "requirement": ">=0.95; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "h5py",
       "requirement": "~=3.8",
       "kind": "runtime",
@@ -47,31 +41,13 @@
     },
     {
       "name": "h5rdmtoolbox",
-      "requirement": "; extra == \"complete\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "h5rdmtoolbox",
-      "requirement": "; extra == \"complete-with-docs\"",
+      "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "h5rdmtoolbox",
       "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "h5rdmtoolbox",
-      "requirement": "; extra == \"test-server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": "; extra == \"test-server\"",
       "kind": "optional",
       "optional": true
     },
@@ -83,25 +59,7 @@
     },
     {
       "name": "IPython",
-      "requirement": ">=7.34.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "jinja2",
-      "requirement": ">=3.1.6; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "matplotlib",
-      "requirement": ">=3.5.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "mongomock",
-      "requirement": "==4.3.0; extra == \"test-core\"",
+      "requirement": ">=7.34.0; extra == \"notebook\"",
       "kind": "optional",
       "optional": true
     },
@@ -119,7 +77,7 @@
     },
     {
       "name": "ontolutils",
-      "requirement": "<0.28.0,>=0.27.5",
+      "requirement": "==1.0.0b1",
       "kind": "runtime",
       "optional": false
     },
@@ -131,7 +89,7 @@
     },
     {
       "name": "pandas",
-      "requirement": ">=1.4.3; extra == \"csv\"",
+      "requirement": ">=1.4.3; extra == \"catalog\"",
       "kind": "optional",
       "optional": true
     },
@@ -149,31 +107,19 @@
     },
     {
       "name": "pydantic",
-      "requirement": "~=2.8",
+      "requirement": "<3,>=2.12; python_version >= \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": "~=2.8; python_version < \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pylint",
       "requirement": "; extra == \"test-core\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pymongo",
-      "requirement": "<=4.10.1,>=4.6.3; extra == \"database\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pypandoc",
-      "requirement": ">=1.11; extra == \"snt\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "PyQt5",
-      "requirement": "==5.15.10; extra == \"gui\"",
       "kind": "optional",
       "optional": true
     },
@@ -196,22 +142,10 @@
       "optional": true
     },
     {
-      "name": "python-forge",
-      "requirement": "==18.6.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "python-gitlab",
-      "requirement": "; extra == \"snt\"",
+      "name": "pyyaml",
+      "requirement": ">=6.0; extra == \"test-core\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "pyyaml",
-      "requirement": ">=6.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "rdflib",
@@ -292,24 +226,6 @@
       "optional": true
     },
     {
-      "name": "ssnolib",
-      "requirement": "<3.0.0,>=2.2.0.2; extra == \"test-core\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tabulate",
-      "requirement": "<=0.9.0,>=0.8.10; extra == \"layout-validation\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tabulate",
-      "requirement": "<=0.9.0,>=0.8.10; extra == \"snt\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "toml",
       "requirement": ">0.10.0; extra == \"test-core\"",
       "kind": "optional",
@@ -322,12 +238,6 @@
       "optional": false
     },
     {
-      "name": "uvicorn",
-      "requirement": ">=0.22; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "wheel",
       "requirement": "; extra == \"test-core\"",
       "kind": "optional",
@@ -338,20 +248,14 @@
       "requirement": ">=2022.3.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "xmltodict",
-      "requirement": "<=0.13.0; extra == \"snt\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/h5rdmtoolbox/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

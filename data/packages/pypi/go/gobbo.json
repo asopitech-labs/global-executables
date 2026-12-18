@@ -3,21 +3,33 @@
   "ecosystem": "pypi",
   "package": "gobbo",
   "first_version": {
-    "version": "3.0.1",
-    "published_at": "2026-12-15T16:42:05.938688Z",
-    "source_url": "https://pypi.org/pypi/gobbo/json"
+    "version": "2.0.0",
+    "published_at": "2026-07-14T13:46:51Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "3.0.1",
-    "published_at": "2026-12-15T16:42:05.938688Z",
-    "source_url": "https://pypi.org/pypi/gobbo/json"
+    "version": "3.1.1",
+    "published_at": "2026-12-18T16:47:31Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "3.0.1",
+  "dependency_version": "3.1.1",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "cfgrib",
+      "requirement": "; extra == \"grids\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "laspy",
       "requirement": "; extra == \"geospatial\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<3,>=2; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -34,6 +46,12 @@
       "optional": true
     },
     {
+      "name": "netCDF4",
+      "requirement": "; extra == \"grids\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": ">=1.19; extra == \"gnss\"",
       "kind": "optional",
@@ -41,13 +59,7 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=1.19; extra == \"nav\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opencv-python-headless",
-      "requirement": "; extra == \"nav\"",
+      "requirement": ">=1.19; extra == \"grids\"",
       "kind": "optional",
       "optional": true
     },
@@ -88,14 +100,20 @@
       "optional": true
     },
     {
+      "name": "requests",
+      "requirement": ">=2.28.0; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "shapely",
       "requirement": "; extra == \"geospatial\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "ultralytics",
-      "requirement": "; extra == \"nav\"",
+      "name": "xarray",
+      "requirement": "; extra == \"grids\"",
       "kind": "optional",
       "optional": true
     }
@@ -103,9 +121,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/gobbo/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -4,26 +4,20 @@
   "package": "chi-som",
   "first_version": {
     "version": "1.0",
-    "published_at": "2026-03-05T12:42:17.366937Z",
-    "source_url": "https://pypi.org/pypi/chi-som/json"
+    "published_at": "2026-03-05T12:42:17Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.1.1",
-    "published_at": "2026-08-19T20:55:08.731473Z",
-    "source_url": "https://pypi.org/pypi/chi-som/json"
+    "version": "1.1.1.dev1",
+    "published_at": "2026-08-19T20:55:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.1.1",
+  "dependency_version": "2.0.0.dev2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "matplotlib",
       "requirement": ">=3.10.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "networkx",
-      "requirement": ">=3.6.1",
       "kind": "runtime",
       "optional": false
     },
@@ -34,20 +28,20 @@
       "optional": false
     },
     {
-      "name": "numba-cuda-mlir",
-      "requirement": ">=0.4.2; extra == \"cu12\"",
+      "name": "numba-cuda",
+      "requirement": "<0.25.0,>=0.20.0; extra == \"cu12\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "numba-cuda-mlir",
-      "requirement": ">=0.4.2; extra == \"cu13\"",
+      "name": "numba-cuda",
+      "requirement": "<0.25.0,>=0.20.0; extra == \"cu13\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "<2.4,>=2",
+      "requirement": "<2.4",
       "kind": "runtime",
       "optional": false
     },
@@ -58,22 +52,16 @@
       "optional": false
     },
     {
-      "name": "pyarrow",
-      "requirement": ">=25.0.1; extra == \"gui\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pyqtgraph",
-      "requirement": ">=0.13.7; extra == \"gui\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.13.7",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pyside6",
-      "requirement": ">=6.10.0; extra == \"gui\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=6.10.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "rdkit",
@@ -98,14 +86,20 @@
       "requirement": ">=4.65",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zarr",
+      "requirement": ">=3.0.8",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/chi-som/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

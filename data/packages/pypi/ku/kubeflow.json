@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "kubeflow",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2019-08-30T09:44:40Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "0.5.0",
+    "published_at": "2026-08-10T10:05:37Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "0.5.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "docker",
+      "requirement": ">=6.1.3; extra == \"docker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kfp",
+      "requirement": "<2.18,>=2.17.0; extra == \"pipelines\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubeflow-katib-api",
+      "requirement": "<0.20,>=0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kubeflow-spark-api",
+      "requirement": "<2.5,>=2.4.0; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubeflow-trainer-api",
+      "requirement": "<2.4,>=2.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kubernetes",
+      "requirement": "<36.0.0,>=27.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "model-registry",
+      "requirement": "<0.4,>=0.3.14; extra == \"hub\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "podman",
+      "requirement": ">=5.6.0; extra == \"podman\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyspark-connect",
+      "requirement": "==4.2.0; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.25.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

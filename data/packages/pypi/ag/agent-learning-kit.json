@@ -4,15 +4,15 @@
   "package": "agent-learning-kit",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-09-12T07:39:46.845516Z",
-    "source_url": "https://pypi.org/pypi/agent-learning-kit/json"
+    "published_at": "2026-09-12T07:39:46Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "0.3.8",
-    "published_at": "2026-12-01T09:54:28.672707Z",
-    "source_url": "https://pypi.org/pypi/agent-learning-kit/json"
+    "version": "0.3.9",
+    "published_at": "2026-12-15T21:37:49Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.3.8",
+  "dependency_version": "0.3.9",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "aiohttp",
       "requirement": ">=3.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiohttp",
+      "requirement": ">=3.10; extra == \"harness-browser\"",
       "kind": "optional",
       "optional": true
     },
@@ -100,6 +106,12 @@
       "optional": false
     },
     {
+      "name": "datasets",
+      "requirement": ">=3; extra == \"trainer-trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "fastapi",
       "requirement": "<1,>=0.115; extra == \"harness-ui\"",
       "kind": "optional",
@@ -110,6 +122,12 @@
       "requirement": ">=0.1.16",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "futureagi",
+      "requirement": ">=0.10.0; extra == \"platform\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "gepa",
@@ -298,14 +316,32 @@
       "optional": true
     },
     {
+      "name": "publicsuffixlist",
+      "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pydantic",
-      "requirement": "<3,>=2.0",
+      "requirement": "<3,>=2.11",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pypdf",
-      "requirement": "<7,>=6.21; extra == \"documents\"",
+      "requirement": "<8,>=7.0.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": "<8,>=7.0.1; extra == \"documents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": "<8,>=7.0.1; extra == \"environment-inputs\"",
       "kind": "optional",
       "optional": true
     },
@@ -370,6 +406,18 @@
       "optional": false
     },
     {
+      "name": "tinker-cookbook",
+      "requirement": "==0.8.0; python_version >= \"3.11\" and extra == \"trainer-tinker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomli",
+      "requirement": "; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "torch",
       "requirement": "<3,>=2.10.0; extra == \"all\"",
       "kind": "optional",
@@ -400,6 +448,12 @@
       "optional": true
     },
     {
+      "name": "trl",
+      "requirement": "==1.19.0; python_version >= \"3.11\" and extra == \"trainer-trl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "typer",
       "requirement": "<1.0.0,>=0.9.0",
       "kind": "runtime",
@@ -410,14 +464,20 @@
       "requirement": "<1,>=0.30; extra == \"harness-ui\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "verl",
+      "requirement": "==0.9.0; python_version >= \"3.11\" and extra == \"trainer-verl\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/agent-learning-kit/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

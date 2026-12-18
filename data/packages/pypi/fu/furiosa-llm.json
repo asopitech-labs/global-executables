@@ -4,15 +4,15 @@
   "package": "furiosa-llm",
   "first_version": {
     "version": "2024.1.0",
-    "published_at": "2024-10-11T07:14:25.125745Z",
-    "source_url": "https://pypi.org/pypi/furiosa-llm/json"
+    "published_at": "2024-10-11T07:14:25Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2026.6.0b1",
-    "published_at": "2026-12-10T06:48:34.775366Z",
-    "source_url": "https://pypi.org/pypi/furiosa-llm/json"
+    "published_at": "2026-12-10T06:48:34Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "2026.4.1",
+  "dependency_version": "2026.6.0b1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,19 +35,19 @@
     },
     {
       "name": "furiosa-llm-native",
-      "requirement": "==2026.4.*; extra == \"mooncake\"",
+      "requirement": "==2026.6.0b1; extra == \"mooncake\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "furiosa-llm-native",
-      "requirement": "==2026.4.1",
+      "requirement": "==2026.6.0b1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "furiosa-native-llm-common",
-      "requirement": "==2026.4.1",
+      "requirement": "==2026.6.0b1",
       "kind": "runtime",
       "optional": false
     },
@@ -89,7 +89,7 @@
     },
     {
       "name": "mooncake-transfer-engine-non-cuda",
-      "requirement": "==0.3.12.post1+furiosa; extra == \"test\"",
+      "requirement": "==0.3.14; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -110,6 +110,12 @@
       "requirement": "; extra == \"test\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "openai",
@@ -167,7 +173,13 @@
     },
     {
       "name": "pytest",
-      "requirement": "; extra == \"test\"",
+      "requirement": "==9.1.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "==1.4.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -196,6 +208,12 @@
       "optional": true
     },
     {
+      "name": "python-multipart",
+      "requirement": "<0.1,>=0.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "PyYAML",
       "requirement": null,
       "kind": "runtime",
@@ -204,6 +222,12 @@
     {
       "name": "ruff",
       "requirement": "==0.16.5; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soxr",
+      "requirement": ">=0.5.0; extra == \"audio\"",
       "kind": "optional",
       "optional": true
     },
@@ -226,6 +250,18 @@
       "optional": false
     },
     {
+      "name": "torchcodec",
+      "requirement": "==0.10.*; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchcodec",
+      "requirement": "==0.10.*; extra == \"video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "torchvision",
       "requirement": "==0.25.*",
       "kind": "runtime",
@@ -236,6 +272,12 @@
       "requirement": ">=4.70.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=5.19.0; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "transformers",
@@ -317,7 +359,7 @@
     },
     {
       "name": "xgrammar",
-      "requirement": "==0.2.3",
+      "requirement": "==0.2.9",
       "kind": "runtime",
       "optional": false
     },
@@ -331,9 +373,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/furiosa-llm/json",
-      "collected_at": "2026-12-17T22:35:07.182461Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

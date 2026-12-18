@@ -4,40 +4,28 @@
   "package": "dragonfly2",
   "first_version": {
     "version": "0.8.0",
-    "published_at": "2018-09-27T12:38:10.935157Z",
-    "source_url": "https://pypi.org/pypi/dragonfly2/json"
+    "published_at": "2018-09-27T12:38:10Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.0.0rc2",
-    "published_at": "2023-10-08T09:51:02.675469Z",
-    "source_url": "https://pypi.org/pypi/dragonfly2/json"
+    "published_at": "2023-10-08T09:51:02Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.35.0",
+  "dependency_version": "1.0.0rc2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "comtypes",
-      "requirement": "; platform_system == \"Windows\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "decorator",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; (platform_system == \"Windows\") and extra == 'accessibility'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "enum34",
-      "requirement": "; python_version < \"3.4\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "json-rpc",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; (python_version < \"3.4\") and extra == 'accessibility'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "kaldi-active-grammar",
@@ -59,7 +47,7 @@
     },
     {
       "name": "psutil",
-      "requirement": "(>=5.5.1) ; platform_system == \"Linux\"",
+      "requirement": "(>=5.5.1) ; os_name == \"posix\"",
       "kind": "runtime",
       "optional": false
     },
@@ -70,20 +58,14 @@
       "optional": false
     },
     {
-      "name": "pyaudio",
-      "requirement": "; extra == 'sphinx'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pyjsgf",
-      "requirement": "(>=1.7.0) ; extra == 'sphinx'",
+      "requirement": "(==1.9.*) ; extra == 'sphinx'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pynput",
-      "requirement": "(>=1.4.2) ; platform_system == \"Darwin\"",
+      "requirement": "(>=1.7.6) ; os_name == \"posix\"",
       "kind": "runtime",
       "optional": false
     },
@@ -95,9 +77,15 @@
     },
     {
       "name": "pyperclip",
-      "requirement": "(>=1.7.0)",
+      "requirement": "(>=1.7.0) ; os_name == \"posix\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": "(==3.9.*) ; extra == 'test'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pywin32",
@@ -107,15 +95,15 @@
     },
     {
       "name": "regex",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(<2022.1.18) ; (python_version <= \"2.7\") and extra == 'accessibility'",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "requests",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "regex",
+      "requirement": "; (python_version > \"2.7\") and extra == 'accessibility'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "setuptools",
@@ -131,13 +119,25 @@
     },
     {
       "name": "sounddevice",
+      "requirement": "(==0.3.*) ; (os_name == \"posix\") and extra == 'playsound'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sounddevice",
       "requirement": "(==0.3.*) ; extra == 'kaldi'",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "sounddevice",
+      "requirement": "(==0.3.*) ; extra == 'sphinx'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "sphinxwrapper",
-      "requirement": "(>=1.2.0) ; extra == 'sphinx'",
+      "requirement": "(>=1.3.0) ; extra == 'sphinx'",
       "kind": "optional",
       "optional": true
     },
@@ -146,20 +146,14 @@
       "requirement": "(==2.0.*) ; extra == 'kaldi'",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "Werkzeug",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/dragonfly2/json",
-      "collected_at": "2026-12-17T06:43:03.104942Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

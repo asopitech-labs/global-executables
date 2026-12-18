@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "kumo-engine",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2026-10-17T04:27:32Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "last_version": {
+    "version": "1.2.0",
+    "published_at": "2026-12-01T20:26:07Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+  },
+  "dependency_version": "1.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "antlr4-python3-runtime",
+      "requirement": "==4.9.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "azure-core",
+      "requirement": "<2,>=1.31; extra == \"adls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": "<2,>=1.25; extra == \"adls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-file-datalake",
+      "requirement": "<13,>=12.22; extra == \"adls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": "<2,>=1.34; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": "<2,>=1.34; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=50; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "databricks-sdk",
+      "requirement": ">=0.49; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "databricks-sdk",
+      "requirement": ">=0.68; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "databricks-sql-connector",
+      "requirement": ">=4.5.0; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": "==1.14.3; (sys_platform != \"linux\" or platform_machine != \"x86_64\") and extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faiss-cpu",
+      "requirement": "==1.14.3; sys_platform == \"darwin\" or sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faiss-gpu",
+      "requirement": "==1.14.3; sys_platform == \"linux\" and platform_machine == \"x86_64\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=3.13.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=3.29.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fsspec",
+      "requirement": "; extra == \"adls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fsspec",
+      "requirement": "; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fsspec",
+      "requirement": ">=2023.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-api-core",
+      "requirement": "<3,>=2; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-api-core",
+      "requirement": "<3,>=2; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3,>=2.14.1; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery",
+      "requirement": ">=3.36; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-bigquery-storage",
+      "requirement": ">=2.39; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=2.14; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=3.1.0; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-resumable-media",
+      "requirement": "<3,>=2; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-resumable-media",
+      "requirement": "<3,>=2; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kumo-glove-6b-50d",
+      "requirement": "<2,>=1.0.0; extra == \"text\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.10.0; extra == \"plots\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mlflow-skinny",
+      "requirement": "<4,>=3.5; extra == \"mlflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlflow-skinny",
+      "requirement": "<4,>=3.5; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=1.26; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=1.26; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvidia-ml-py",
+      "requirement": "; extra == \"mlflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvidia-ml-py",
+      "requirement": "; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": "<5,>=4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "<3,>=1.5; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "<3,>=1.5; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "<3,>=1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": "==7.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<25,>=15; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<25,>=16; extra == \"adls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14; extra == \"bigquery\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<25,>=15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": "<25,>=16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.11; extra == \"databricks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.11; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.11; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.11; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=1.10.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-core",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-core",
+      "requirement": "<3,>=2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytorch-frame",
+      "requirement": "==0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytorch-lightning",
+      "requirement": "==2.6.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "<3,>=2.31; extra == \"adls\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.31; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sagemaker-mlflow",
+      "requirement": ">=0.5.0; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": ">=4.3; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-ml-python",
+      "requirement": "<3,>=2.0; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-snowpark-python",
+      "requirement": "; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": "==30.17.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tabulate",
+      "requirement": "<1,>=0.8.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tabulate",
+      "requirement": "==0.8.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensorboard",
+      "requirement": "<3,>=2.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "<1,>=0.22; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.7; extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch-geometric",
+      "requirement": "<3,>=2.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "==1.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing_extensions",
+      "requirement": ">=4.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing_extensions",
+      "requirement": ">=4.5.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
+    }
+  ]
+}

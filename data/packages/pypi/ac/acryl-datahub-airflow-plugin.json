@@ -3,104 +3,80 @@
   "ecosystem": "pypi",
   "package": "acryl-datahub-airflow-plugin",
   "first_version": {
-    "version": "0.8.35.6",
-    "published_at": "2022-05-26T10:11:20.243052Z",
-    "source_url": "https://pypi.org/pypi/acryl-datahub-airflow-plugin/json"
+    "version": "0.0.0rc1",
+    "published_at": "2022-05-02T20:06:22Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
-    "version": "1.9.0.5",
-    "published_at": "2026-12-14T07:37:51.174313Z",
-    "source_url": "https://pypi.org/pypi/acryl-datahub-airflow-plugin/json"
+    "version": "1.9.0.7rc1",
+    "published_at": "2026-12-18T14:41:19Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.9.0.5",
+  "dependency_version": "15.0.5rc2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"datahub-file\"",
+      "requirement": "==15.0.5rc2; extra == \"datahub-file\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"datahub-kafka\"",
+      "requirement": "==15.0.5rc2; extra == \"datahub-kafka\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"datahub-rest\"",
+      "requirement": "==15.0.5rc2; extra == \"datahub-rest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"dev\"",
+      "requirement": "==15.0.5rc2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5; extra == \"integration-tests\"",
+      "requirement": "==15.0.5rc2; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "acryl-datahub",
-      "requirement": "==1.9.0.5",
+      "requirement": "==15.0.5rc2; extra == \"plugin-v2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "acryl-datahub",
+      "requirement": "==15.0.5rc2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "apache-airflow",
-      "requirement": "<4.0.0,>=3.0.0; extra == \"dev\"",
+      "requirement": ">=2.0.2; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "apache-airflow",
-      "requirement": "<4.0.0,>=3.0.0",
+      "requirement": ">=2.3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "apache-airflow",
+      "requirement": ">=2.3.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "apache-airflow-providers-amazon",
-      "requirement": "; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "apache-airflow-providers-google",
-      "requirement": "; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "apache-airflow-providers-openlineage",
-      "requirement": ">=2.1.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "apache-airflow-providers-openlineage",
-      "requirement": ">=2.1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "apache-airflow-providers-snowflake",
-      "requirement": "; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "apache-airflow-providers-sqlite",
-      "requirement": "; extra == \"integration-tests\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "apache-airflow-providers-teradata",
       "requirement": "; extra == \"integration-tests\"",
       "kind": "optional",
       "optional": true
@@ -112,6 +88,18 @@
       "optional": true
     },
     {
+      "name": "connexion",
+      "requirement": "<3.0; extra == \"test-airflow23\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "connexion",
+      "requirement": "<3.0; extra == \"test-airflow24\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "coverage",
       "requirement": ">=5.1; extra == \"dev\"",
       "kind": "optional",
@@ -119,15 +107,51 @@
     },
     {
       "name": "deepdiff",
-      "requirement": "<9.0.0,>=8.6.2; extra == \"dev\"",
+      "requirement": "!=8.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Flask-Session",
+      "requirement": "<0.6.0; extra == \"test-airflow23\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Flask-Session",
+      "requirement": "<0.6.0; extra == \"test-airflow24\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "marshmallow",
+      "requirement": "<3.24.0; extra == \"test-airflow24\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": "==1.17.1; extra == \"dev\"",
+      "requirement": "==1.10.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "openlineage-airflow",
+      "requirement": "<=1.25.0,>=1.2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openlineage-airflow",
+      "requirement": "<=1.25.0,>=1.2.0; extra == \"plugin-v2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openlineage-airflow",
+      "requirement": "<=1.25.0,>=1.2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "packaging",
@@ -136,20 +160,26 @@
       "optional": true
     },
     {
-      "name": "pydantic",
-      "requirement": ">=2.4.0; extra == \"dev\"",
+      "name": "pendulum",
+      "requirement": "<3.0; extra == \"test-airflow23\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pendulum",
+      "requirement": "<3.0; extra == \"test-airflow24\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.4.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "<10.0.0,>=6.2.2; extra == \"dev\"",
+      "requirement": ">=6.2.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -161,7 +191,7 @@
     },
     {
       "name": "ruff",
-      "requirement": "==0.15.22; extra == \"dev\"",
+      "requirement": "==0.9.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -271,9 +301,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/acryl-datahub-airflow-plugin/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

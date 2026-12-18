@@ -3,18 +3,36 @@
   "ecosystem": "pypi",
   "package": "feastmo",
   "first_version": {
-    "version": "0.34.1.0",
-    "published_at": "2023-11-13T02:50:41.481835Z",
-    "source_url": "https://pypi.org/pypi/feastmo/json"
+    "version": "0.34.1",
+    "published_at": "2023-11-11T14:54:03Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "0.36.0.0",
-    "published_at": "2024-03-11T03:24:27.644044Z",
-    "source_url": "https://pypi.org/pypi/feastmo/json"
+    "published_at": "2024-03-11T03:24:27Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "0.36.0.0",
+  "dependency_version": "0.341.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "adlfs",
+      "requirement": "==0.5.9 ; extra == 'ci'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "adlfs",
+      "requirement": "==0.5.9 ; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "adlfs",
+      "requirement": "==0.5.9 ; extra == 'docs'",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "assertpy",
       "requirement": "==1.1 ; extra == 'ci'",
@@ -227,19 +245,19 @@
     },
     {
       "name": "cryptography",
-      "requirement": "<43,>=35.0 ; extra == 'ci'",
+      "requirement": "<42,>=35.0 ; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "cryptography",
-      "requirement": "<43,>=35.0 ; extra == 'dev'",
+      "requirement": "<42,>=35.0 ; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "cryptography",
-      "requirement": "<43,>=35.0 ; extra == 'docs'",
+      "requirement": "<42,>=35.0 ; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
@@ -287,7 +305,13 @@
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.68.0",
+      "requirement": "<0.100,>=0.68.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastavro",
+      "requirement": "<2,>=1.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -328,32 +352,26 @@
       "optional": true
     },
     {
-      "name": "fsspec",
-      "requirement": "<=2024.1.0 ; extra == 'aws'",
+      "name": "gcsfs",
+      "requirement": "; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "fsspec",
-      "requirement": "<=2024.1.0 ; extra == 'ci'",
+      "name": "gcsfs",
+      "requirement": "; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "fsspec",
-      "requirement": "<=2024.1.0 ; extra == 'dev'",
+      "name": "gcsfs",
+      "requirement": "; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "fsspec",
-      "requirement": "<=2024.1.0 ; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "fsspec",
-      "requirement": "<=2024.1.0 ; extra == 'gcp'",
+      "name": "gcsfs",
+      "requirement": "; extra == 'gcp'",
       "kind": "optional",
       "optional": true
     },
@@ -383,25 +401,25 @@
     },
     {
       "name": "google-cloud-bigquery",
-      "requirement": "<3.13.0,>=2 ; extra == 'ci'",
+      "requirement": "<4,>=2 ; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "google-cloud-bigquery",
-      "requirement": "<3.13.0,>=2 ; extra == 'dev'",
+      "requirement": "<4,>=2 ; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "google-cloud-bigquery",
-      "requirement": "<3.13.0,>=2 ; extra == 'docs'",
+      "requirement": "<4,>=2 ; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "google-cloud-bigquery",
-      "requirement": "<3.13.0,>=2 ; extra == 'gcp'",
+      "requirement": "<4,>=2 ; extra == 'gcp'",
       "kind": "optional",
       "optional": true
     },
@@ -527,99 +545,45 @@
     },
     {
       "name": "great-expectations",
-      "requirement": ">=0.15.41 ; extra == 'ci'",
+      "requirement": "<0.16.0,>=0.15.41 ; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "great-expectations",
-      "requirement": ">=0.15.41 ; extra == 'dev'",
+      "requirement": "<0.16.0,>=0.15.41 ; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "great-expectations",
-      "requirement": ">=0.15.41 ; extra == 'docs'",
+      "requirement": "<0.16.0,>=0.15.41 ; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "great-expectations",
-      "requirement": ">=0.15.41 ; extra == 'ge'",
+      "requirement": "<0.16.0,>=0.15.41 ; extra == 'ge'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "grpcio",
-      "requirement": "<2,>=1.56.2 ; extra == 'ci'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio",
-      "requirement": "<2,>=1.56.2 ; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio",
-      "requirement": "<2,>=1.56.2 ; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio",
-      "requirement": "<2,>=1.56.2 ; extra == 'grpcio'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<2,>=1.56.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "grpcio-health-checking",
-      "requirement": "<2,>=1.56.2 ; extra == 'ci'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-health-checking",
-      "requirement": "<2,>=1.56.2 ; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-health-checking",
-      "requirement": "<2,>=1.56.2 ; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-health-checking",
-      "requirement": "<2,>=1.56.2 ; extra == 'grpcio'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<2,>=1.56.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "grpcio-reflection",
-      "requirement": "<2,>=1.56.2 ; extra == 'ci'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-reflection",
-      "requirement": "<2,>=1.56.2 ; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-reflection",
-      "requirement": "<2,>=1.56.2 ; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-reflection",
-      "requirement": "<2,>=1.56.2 ; extra == 'grpcio'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<2,>=1.56.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "grpcio-testing",
@@ -647,27 +611,9 @@
     },
     {
       "name": "grpcio-tools",
-      "requirement": "<2,>=1.56.2 ; extra == 'ci'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-tools",
-      "requirement": "<2,>=1.56.2 ; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-tools",
-      "requirement": "<2,>=1.56.2 ; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "grpcio-tools",
-      "requirement": "<2,>=1.56.2 ; extra == 'grpcio'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<2,>=1.56.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "gunicorn",
@@ -752,60 +698,6 @@
       "requirement": ">=0.23.3",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "ibis-framework",
-      "requirement": "; extra == 'ci'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-framework",
-      "requirement": "; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-framework",
-      "requirement": "; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-framework",
-      "requirement": "; extra == 'duckdb'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-framework",
-      "requirement": "; extra == 'ibis'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-substrait",
-      "requirement": "; extra == 'ci'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-substrait",
-      "requirement": "; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-substrait",
-      "requirement": "; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ibis-substrait",
-      "requirement": "; extra == 'ibis'",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "importlib-metadata",
@@ -917,37 +809,37 @@
     },
     {
       "name": "moto",
-      "requirement": "<5 ; extra == 'ci'",
+      "requirement": "; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "moto",
-      "requirement": "<5 ; extra == 'dev'",
+      "requirement": "; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "moto",
-      "requirement": "<5 ; extra == 'docs'",
+      "requirement": "; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": ">=1.4.1 ; extra == 'ci'",
+      "requirement": "<0.990,>=0.981 ; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": ">=1.4.1 ; extra == 'dev'",
+      "requirement": "<0.990,>=0.981 ; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": ">=1.4.1 ; extra == 'docs'",
+      "requirement": "<0.990,>=0.981 ; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
@@ -964,6 +856,24 @@
       "optional": false
     },
     {
+      "name": "mysqlclient",
+      "requirement": "; extra == 'ci'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mysqlclient",
+      "requirement": "; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mysqlclient",
+      "requirement": "; extra == 'mysql'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": "<1.25,>=1.22",
       "kind": "runtime",
@@ -971,25 +881,13 @@
     },
     {
       "name": "pandas",
-      "requirement": "<2,>=1.4.3 ; (python_version < \"3.9\") and extra == 'ci'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": "<2,>=1.4.3 ; (python_version < \"3.9\") and extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": "<2,>=1.4.3 ; (python_version < \"3.9\") and extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
       "requirement": "<3,>=1.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandavro",
+      "requirement": "~=1.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -1103,7 +1001,7 @@
     },
     {
       "name": "pyarrow",
-      "requirement": ">=4",
+      "requirement": "<12,>=4",
       "kind": "runtime",
       "optional": false
     },
@@ -1127,7 +1025,7 @@
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.0.0",
+      "requirement": "<2,>=1",
       "kind": "runtime",
       "optional": false
     },
@@ -1456,6 +1354,30 @@
       "optional": true
     },
     {
+      "name": "s3fs",
+      "requirement": "; extra == 'aws'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": "; extra == 'ci'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": "; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3fs",
+      "requirement": "; extra == 'docs'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "snowflake-connector-python",
       "requirement": "<4,>=3 ; extra == 'ci'",
       "kind": "optional",
@@ -1595,7 +1517,7 @@
     },
     {
       "name": "typeguard",
-      "requirement": ">=4.0.0",
+      "requirement": "==2.13.3",
       "kind": "runtime",
       "optional": false
     },
@@ -1709,19 +1631,19 @@
     },
     {
       "name": "types-requests",
-      "requirement": "<2.31.0 ; extra == 'ci'",
+      "requirement": "; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-requests",
-      "requirement": "<2.31.0 ; extra == 'dev'",
+      "requirement": "; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-requests",
-      "requirement": "<2.31.0 ; extra == 'docs'",
+      "requirement": "; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
@@ -1763,19 +1685,19 @@
     },
     {
       "name": "urllib3",
-      "requirement": "<3,>=1.25.4 ; extra == 'ci'",
+      "requirement": "<2,>=1.25.4 ; extra == 'ci'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "urllib3",
-      "requirement": "<3,>=1.25.4 ; extra == 'dev'",
+      "requirement": "<2,>=1.25.4 ; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "urllib3",
-      "requirement": "<3,>=1.25.4 ; extra == 'docs'",
+      "requirement": "<2,>=1.25.4 ; extra == 'docs'",
       "kind": "optional",
       "optional": true
     },
@@ -1825,9 +1747,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/feastmo/json",
-      "collected_at": "2026-12-17T13:51:57.353674Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

@@ -4,13 +4,13 @@
   "package": "captcha-ocr-devkit",
   "first_version": {
     "version": "1.20250921.0",
-    "published_at": "2025-09-21T16:38:39.522193Z",
-    "source_url": "https://pypi.org/pypi/captcha-ocr-devkit/json"
+    "published_at": "2025-09-21T16:38:39Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "1.20250921.926",
-    "published_at": "2025-09-27T03:12:23.820857Z",
-    "source_url": "https://pypi.org/pypi/captcha-ocr-devkit/json"
+    "published_at": "2025-09-27T03:12:23Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "dependency_version": "1.20250921.926",
   "dependency_status": "known",
@@ -22,10 +22,28 @@
       "optional": true
     },
     {
+      "name": "click",
+      "requirement": ">=8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.95.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "flake8",
       "requirement": ">=6.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.24.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "isort",
@@ -112,6 +130,12 @@
       "optional": true
     },
     {
+      "name": "pydantic",
+      "requirement": ">=1.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pytesseract",
       "requirement": ">=0.3.10; extra == \"all\"",
       "kind": "optional",
@@ -140,6 +164,18 @@
       "requirement": ">=4.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.31.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "seaborn",
@@ -206,14 +242,20 @@
       "requirement": ">=4.64.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.20.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/captcha-ocr-devkit/json",
-      "collected_at": "2026-12-16T17:40:52.559254Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }

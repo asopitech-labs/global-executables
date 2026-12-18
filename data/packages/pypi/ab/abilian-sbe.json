@@ -4,17 +4,23 @@
   "package": "abilian-sbe",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2015-03-31T13:36:11.164683Z",
-    "source_url": "https://pypi.org/pypi/abilian-sbe/json"
+    "published_at": "2015-03-31T13:36:11Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
   "last_version": {
     "version": "2.0.0rc3",
-    "published_at": "2026-12-04T16:20:33.458856Z",
-    "source_url": "https://pypi.org/pypi/abilian-sbe/json"
+    "published_at": "2026-12-04T16:20:33Z",
+    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
   },
-  "dependency_version": "1.1.15",
+  "dependency_version": "2.0.0rc3",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "alembic",
+      "requirement": ">=1.20.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "apscheduler",
       "requirement": "<4.0.0,>=3.10.4",
@@ -35,7 +41,7 @@
     },
     {
       "name": "bcrypt",
-      "requirement": null,
+      "requirement": "==4.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -52,12 +58,6 @@
       "optional": false
     },
     {
-      "name": "certifi",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "chardet",
       "requirement": null,
       "kind": "runtime",
@@ -70,38 +70,14 @@
       "optional": false
     },
     {
-      "name": "closure",
-      "requirement": "==20161201",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "cssmin",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "defusedxml",
       "requirement": "<0.8.0,>=0.7.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "deprecated",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "devtools",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "dramatiq",
-      "requirement": "<2.0.0,>=1.15.0",
+      "requirement": ">=1.15.0",
       "kind": "runtime",
       "optional": false
     },
@@ -113,37 +89,31 @@
     },
     {
       "name": "filelock",
-      "requirement": "<4.0,>=3.15",
+      "requirement": ">=3.15",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flask",
-      "requirement": "<3.1.0,>=3.0.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "flask-assets",
-      "requirement": "==2.1.0",
+      "requirement": ">=3.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flask-babel",
-      "requirement": "<1.1.0,>=1.0.0",
+      "requirement": "<2.0.0,>=1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flask-dramatiq",
-      "requirement": "<0.7.0,>=0.6.0",
+      "requirement": ">=0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flask-login",
-      "requirement": "<0.7.0,>=0.6.3",
+      "requirement": ">=0.6.3",
       "kind": "runtime",
       "optional": false
     },
@@ -155,13 +125,13 @@
     },
     {
       "name": "flask-migrate",
-      "requirement": "<4.1.0,>=4.0.5",
+      "requirement": ">=4.0.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flask-sqlalchemy",
-      "requirement": "==3.0.1",
+      "requirement": "<3.2,>=3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -173,13 +143,19 @@
     },
     {
       "name": "flask-talisman",
-      "requirement": "<1.2.0,>=1.1.0",
+      "requirement": ">=1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flask-vite",
+      "requirement": ">=0.6.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flask-wtf",
-      "requirement": "==1.2.0",
+      "requirement": ">=1.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -191,7 +167,7 @@
     },
     {
       "name": "html2text",
-      "requirement": "<2025,>=2024",
+      "requirement": ">=2024",
       "kind": "runtime",
       "optional": false
     },
@@ -209,13 +185,7 @@
     },
     {
       "name": "jinja2",
-      "requirement": "<3.2.0,>=3.1.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "jsmin",
-      "requirement": null,
+      "requirement": ">=3.1.3",
       "kind": "runtime",
       "optional": false
     },
@@ -232,12 +202,6 @@
       "optional": false
     },
     {
-      "name": "lxml",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "markdown",
       "requirement": "<4,>=3",
       "kind": "runtime",
@@ -245,7 +209,7 @@
     },
     {
       "name": "markupsafe",
-      "requirement": "<2.2.0,>=2.1.4",
+      "requirement": ">=2.1.4",
       "kind": "runtime",
       "optional": false
     },
@@ -256,20 +220,8 @@
       "optional": false
     },
     {
-      "name": "numpy",
-      "requirement": "<2.0.0,>=1.26.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "openpyxl",
       "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=2.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -280,8 +232,14 @@
       "optional": false
     },
     {
-      "name": "psycopg2",
-      "requirement": "<3.0.0,>=2.9.9",
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.13; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymysql",
+      "requirement": "<2.0.0,>=1.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -293,19 +251,13 @@
     },
     {
       "name": "python-dateutil",
-      "requirement": "<3.0.0,>=2.8.2",
+      "requirement": ">=2.8.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "python-dotenv",
-      "requirement": ">=1.0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "python-magic",
-      "requirement": null,
+      "requirement": ">=1.2.4",
       "kind": "runtime",
       "optional": false
     },
@@ -317,7 +269,7 @@
     },
     {
       "name": "redis",
-      "requirement": "<5.0,>=4.6.0",
+      "requirement": ">=4.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -329,7 +281,7 @@
     },
     {
       "name": "sqlalchemy",
-      "requirement": "==1.4.35",
+      "requirement": "<2.1,>=2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -358,14 +310,8 @@
       "optional": false
     },
     {
-      "name": "webassets",
-      "requirement": "==2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "werkzeug",
-      "requirement": "<3.2,>=3.1.0",
+      "requirement": ">=3.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -377,19 +323,19 @@
     },
     {
       "name": "wtforms",
-      "requirement": "==3.1.2",
+      "requirement": ">=3.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wtforms-alchemy",
-      "requirement": "==0.18.0",
+      "requirement": ">=0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wtforms-sqlalchemy",
-      "requirement": "<0.5.0,>=0.4.1",
+      "requirement": ">=0.4.1",
       "kind": "runtime",
       "optional": false
     },
@@ -403,9 +349,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://pypi.org/pypi/abilian-sbe/json",
-      "collected_at": "2026-12-15T02:44:28.006227Z",
-      "method": "pypi-project-json"
+      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
+      "collected_at": "2026-12-18T18:23:48Z",
+      "method": "pypi-bigquery-distribution-metadata"
     }
   ]
 }
