@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "horde-engine",
+  "first_version": {
+    "version": "2.8.2",
+    "published_at": "2024-05-05T14:25:39.465310Z",
+    "source_url": "https://pypi.org/pypi/horde-engine/json"
+  },
+  "last_version": {
+    "version": "7.14.2",
+    "published_at": "2026-11-13T21:41:44.040359Z",
+    "source_url": "https://pypi.org/pypi/horde-engine/json"
+  },
+  "dependency_version": "7.14.2",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": ">=1.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "addict",
+      "requirement": ">=2.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aiohttp",
+      "requirement": ">=3.11.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "albumentations",
+      "requirement": "; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "alembic",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "av",
+      "requirement": ">=17.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake3",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comfy-aimdo",
+      "requirement": "==0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comfy-angle",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comfy-kitchen",
+      "requirement": "==0.2.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comfyui-embedded-docs",
+      "requirement": "==0.5.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comfyui-frontend-package",
+      "requirement": "==1.58.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "comfyui-workflow-templates",
+      "requirement": "==0.11.106",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "diffusers",
+      "requirement": ">=0.25.0; extra == \"layerdiffuse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "distro",
+      "requirement": ">=1.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "einops",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filelock",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ftfy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fuzzywuzzy",
+      "requirement": ">=0.18.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fvcore",
+      "requirement": "; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gitpython",
+      "requirement": ">=3.1.45",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "horde-model-reference",
+      "requirement": "<9.0.0,>=8.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "horde-sdk",
+      "requirement": "<0.33.0,>=0.32.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kornia",
+      "requirement": ">=0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lightgbm",
+      "requirement": ">=4.5; extra == \"kudos-training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "logfire",
+      "requirement": "==4.14.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loguru",
+      "requirement": ">=0.7.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lpips",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.10.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mediapipe",
+      "requirement": ">=0.10; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.5,>=1.25.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvidia-ml-py",
+      "requirement": ">=12.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "omegaconf",
+      "requirement": ">=2.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.16; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-contrib-python",
+      "requirement": ">=4.11.0.86",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opencv-python",
+      "requirement": ">=4.11.0.86",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-aiohttp-client",
+      "requirement": ">=0.59b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-requests",
+      "requirement": ">=0.59b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "optuna",
+      "requirement": ">=4.0; extra == \"kudos-training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=2.2; extra == \"kudos-training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=17.0; extra == \"kudos-training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "~=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": "~=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": ">=1.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qrcode",
+      "requirement": "==7.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rembg",
+      "requirement": ">=2.0.67; extra == \"rembg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "safetensors",
+      "requirement": ">=0.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-image",
+      "requirement": ">=0.25.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "simpleeval",
+      "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spandrel",
+      "requirement": ">=0.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "spandrel-extra-arches",
+      "requirement": ">=0.2.0; extra == \"upscale-extra\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "strenum",
+      "requirement": ">=0.4.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "timm",
+      "requirement": "; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "timm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokenizers",
+      "requirement": ">=0.13.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"cu130\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"cu132\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchdiffeq",
+      "requirement": ">=0.2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torchsde",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"cu130\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"cu132\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "<0.30,>=0.24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tqdm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.50.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "trimesh",
+      "requirement": "; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unidecode",
+      "requirement": ">=1.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yacs",
+      "requirement": "; extra == \"controlnet\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "yapf",
+      "requirement": ">=0.43.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yarl",
+      "requirement": ">=1.18.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/horde-engine/json",
+      "collected_at": "2026-12-18T05:59:44.665922Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}

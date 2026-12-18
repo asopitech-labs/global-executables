@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "ecosystem": "pypi",
+  "package": "inference-exp",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2025-07-15T17:49:33.633045Z",
+    "source_url": "https://pypi.org/pypi/inference-exp/json"
+  },
+  "last_version": {
+    "version": "0.17.3",
+    "published_at": "2025-12-16T12:51:22.783644Z",
+    "source_url": "https://pypi.org/pypi/inference-exp/json"
+  },
+  "dependency_version": "0.17.3",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": "<2.0.0,>=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "backoff",
+      "requirement": "~=2.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitsandbytes",
+      "requirement": "<0.48.0,>=0.42.0; sys_platform != \"darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "easyocr",
+      "requirement": "~=1.7.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "einops",
+      "requirement": "<1.0.0,>=0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filelock",
+      "requirement": "<4.0.0,>=3.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num2words",
+      "requirement": "~=0.5.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.0.0; (platform_system == \"Linux\" and platform_machine == \"aarch64\" and python_version >= \"3.10\") and extra == \"onnx-jp6-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.0.0; extra == \"torch-jp6-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "<1.23.0,>=1.15.1; extra == \"onnx-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": "<1.23.0,>=1.15.1; platform_system != \"darwin\" and extra == \"onnx-cu118\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": "<1.23.0,>=1.17.0; platform_system != \"darwin\" and extra == \"onnx-cu12\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-gpu",
+      "requirement": "<1.24.0,>=1.17.0; (platform_system == \"Linux\" and platform_machine == \"aarch64\" and python_version >= \"3.10\") and extra == \"onnx-jp6-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": ">=4.8.1.78",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=24.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "peft",
+      "requirement": "<0.18.0,>=0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pybase64",
+      "requirement": "~=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; (platform_system != \"darwin\" and python_version >= \"3.10\") and extra == \"torch-cu118\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; (platform_system != \"darwin\" and python_version >= \"3.10\") and extra == \"torch-cu124\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; (platform_system != \"darwin\" and python_version >= \"3.10\") and extra == \"torch-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; (platform_system != \"darwin\" and python_version >= \"3.10\") and extra == \"torch-cu128\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; (platform_system != \"darwin\" and python_version >= \"3.10\") and extra == \"trt10\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; (platform_system == \"Linux\" and platform_machine == \"aarch64\" and python_version >= \"3.10\") and extra == \"onnx-jp6-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; extra == \"torch-jp6-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; platform_system != \"darwin\" and extra == \"onnx-cu118\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pycuda",
+      "requirement": "<2026.0.0,>=2025.0.0; platform_system != \"darwin\" and extra == \"onnx-cu12\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3.0.0,>=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": "==2.4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-doctr",
+      "requirement": "<=0.11.0,>=0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyvips",
+      "requirement": "<3.0.0,>=2.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "<3.0.0,>=2.32.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests-mock",
+      "requirement": ">=1.12.1; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rf-clip",
+      "requirement": "==1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rf-mediapipe",
+      "requirement": "<0.11.0,>=0.9; extra == \"mediapipe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rf_groundingdino",
+      "requirement": "==0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": "<15.0.0,>=13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": "<15.0.0,>=14.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-image",
+      "requirement": "<0.26.0,>=0.24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "segmentation-models-pytorch",
+      "requirement": "<1.0.0,>=0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "<0.3.0,>=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "supervision",
+      "requirement": ">=0.26.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensorrt-cu12",
+      "requirement": "<11.0.0,>=10.0.0; (platform_system == \"Linux\" or platform_system == \"Windows\") and extra == \"trt10\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorrt-lean-cu12",
+      "requirement": "<11.0.0,>=10.0.0; (platform_system == \"Linux\" or platform_system == \"Windows\") and extra == \"trt10\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "timm",
+      "requirement": "<2.0.0,>=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tldextract",
+      "requirement": "~=5.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0.0,>=2.0.0; extra == \"torch-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0.0,>=2.0.0; extra == \"torch-cu118\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0.0,>=2.0.0; extra == \"torch-cu124\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0.0,>=2.0.0; extra == \"torch-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0.0,>=2.0.0; extra == \"torch-cu128\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0.0,>=2.0.0; extra == \"torch-jp6-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "<3.0.0,>=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"torch-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"torch-cu118\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"torch-cu124\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"torch-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"torch-cu128\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"torch-jp6-cu126\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.0.0,>=4.56.0",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://pypi.org/pypi/inference-exp/json",
+      "collected_at": "2026-12-18T05:59:44.665922Z",
+      "method": "pypi-project-json"
+    }
+  ]
+}
