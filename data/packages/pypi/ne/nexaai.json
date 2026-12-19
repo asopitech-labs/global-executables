@@ -3,20 +3,26 @@
   "ecosystem": "pypi",
   "package": "nexaai",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2024-01-05T04:01:09Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.0.19",
+    "published_at": "2025-10-15T02:50:32.291632Z",
+    "source_url": "https://pypi.org/pypi/nexaai/json"
   },
   "last_version": {
     "version": "1.0.45rc1",
-    "published_at": "2026-02-19T23:33:12Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-02-19T23:33:12.366997Z",
+    "source_url": "https://pypi.org/pypi/nexaai/json"
   },
-  "dependency_version": "1.2.21rc14",
+  "dependency_version": "1.0.44",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "httpx",
+      "name": "dacite",
+      "requirement": "; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -29,13 +35,13 @@
     },
     {
       "name": "mlx",
-      "requirement": "; extra == \"mlx\"",
+      "requirement": "==0.29.4; extra == \"mlx\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mlx-embeddings",
-      "requirement": "; extra == \"mlx\"",
+      "requirement": "==0.0.5; extra == \"mlx\"",
       "kind": "optional",
       "optional": true
     },
@@ -47,15 +53,33 @@
     },
     {
       "name": "mlx-vlm",
+      "requirement": "==0.3.7; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
       "requirement": "; extra == \"mlx\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "numpy",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "nvidia-cublas-cu12",
+      "requirement": "; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvidia-cuda-runtime-cu12",
+      "requirement": "; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "requirement": "; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opencv-python",
@@ -100,24 +124,30 @@
       "optional": true
     },
     {
+      "name": "tiktoken",
+      "requirement": "; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tokenizers",
       "requirement": "; extra == \"mlx\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "tqdm",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "transformers",
+      "requirement": "==4.57.1; extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/nexaai/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

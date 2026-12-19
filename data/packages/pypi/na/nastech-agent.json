@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "nastech-agent",
   "first_version": {
-    "version": "0.16.0",
-    "published_at": "2026-06-08T17:35:10Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.18.1",
+    "published_at": "2026-07-04T07:35:04.023609Z",
+    "source_url": "https://pypi.org/pypi/nastech-agent/json"
   },
   "last_version": {
     "version": "0.20.0",
-    "published_at": "2026-08-10T20:08:49Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-10T20:08:49.897833Z",
+    "source_url": "https://pypi.org/pypi/nastech-agent/json"
   },
-  "dependency_version": "18.1.2",
+  "dependency_version": "0.20.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,32 +22,44 @@
       "optional": true
     },
     {
-      "name": "aiohttp",
-      "requirement": "==3.14.1; extra == \"homeassistant\"",
+      "name": "ai-edge-litert",
+      "requirement": "==2.1.6; platform_system == \"Darwin\" and extra == \"wake\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "aiohttp",
-      "requirement": "==3.14.1; extra == \"messaging\"",
+      "requirement": "==3.14.3; extra == \"homeassistant\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "aiohttp",
-      "requirement": "==3.14.1; extra == \"slack\"",
+      "requirement": "==3.14.3; extra == \"matrix\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "aiohttp",
-      "requirement": "==3.14.1; extra == \"sms\"",
+      "requirement": "==3.14.3; extra == \"messaging\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "aiohttp",
-      "requirement": "==3.14.1; extra == \"teams\"",
+      "requirement": "==3.14.3; extra == \"slack\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiohttp",
+      "requirement": "==3.14.3; extra == \"sms\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiohttp",
+      "requirement": "==3.14.3; extra == \"teams\"",
       "kind": "optional",
       "optional": true
     },
@@ -114,6 +126,12 @@
     {
       "name": "croniter",
       "requirement": "==6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": "==48.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -208,6 +226,18 @@
       "optional": true
     },
     {
+      "name": "google-auth",
+      "requirement": "==2.55.1; extra == \"google\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "==2.55.1; extra == \"vertex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "google-auth-httplib2",
       "requirement": "==0.3.1; extra == \"google\"",
       "kind": "optional",
@@ -227,7 +257,13 @@
     },
     {
       "name": "honcho-ai",
-      "requirement": "==2.0.1; extra == \"honcho\"",
+      "requirement": "==2.2.0; extra == \"honcho\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httplib2",
+      "requirement": "==0.32.0; extra == \"google\"",
       "kind": "optional",
       "optional": true
     },
@@ -245,7 +281,7 @@
     },
     {
       "name": "lark-oapi",
-      "requirement": "==1.5.3; extra == \"feishu\"",
+      "requirement": "==1.6.8; extra == \"feishu\"",
       "kind": "optional",
       "optional": true
     },
@@ -263,19 +299,25 @@
     },
     {
       "name": "mcp",
-      "requirement": "==1.26.0; extra == \"computer-use\"",
+      "requirement": "==1.28.1; extra == \"computer-use\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mcp",
-      "requirement": "==1.26.0; extra == \"dev\"",
+      "requirement": "==1.28.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mcp",
-      "requirement": "==1.26.0; extra == \"mcp\"",
+      "requirement": "==1.28.1; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mem0ai",
+      "requirement": "==2.0.10; extra == \"mem0\"",
       "kind": "optional",
       "optional": true
     },
@@ -317,9 +359,9 @@
     },
     {
       "name": "nemo-relay",
-      "requirement": "==0.3; extra == \"nemo-relay\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<0.8,>=0.7.1; (sys_platform == \"darwin\" and platform_machine == \"arm64\") or (sys_platform == \"linux\" and platform_machine == \"x86_64\" and \"android\" not in platform_release) or (sys_platform == \"linux\" and platform_machine == \"aarch64\" and \"android\" not in platform_release) or (sys_platform == \"win32\" and platform_machine == \"AMD64\") or (sys_platform == \"win32\" and platform_machine == \"ARM64\")",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "numpy",
@@ -328,10 +370,40 @@
       "optional": true
     },
     {
+      "name": "numpy",
+      "requirement": "==2.4.3; extra == \"wake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": "==1.27.0; extra == \"wake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "openai",
       "requirement": "==2.24.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "==1.39.1; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "==1.39.1; extra == \"otlp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openwakeword",
+      "requirement": "==0.6.0; extra == \"wake\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "packaging",
@@ -353,7 +425,7 @@
     },
     {
       "name": "Pillow",
-      "requirement": "==12.2.0",
+      "requirement": "==12.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -376,6 +448,18 @@
       "optional": false
     },
     {
+      "name": "pvporcupine",
+      "requirement": "==4.0.3; extra == \"wake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyasn1",
+      "requirement": "==0.6.4; extra == \"google\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
       "requirement": "==2.13.4",
       "kind": "runtime",
@@ -389,19 +473,13 @@
     },
     {
       "name": "pytest",
-      "requirement": "==9.0.3; extra == \"dev\"",
+      "requirement": "==9.1.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
       "requirement": "==1.3.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-timeout",
-      "requirement": "==2.4.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -413,7 +491,7 @@
     },
     {
       "name": "python-multipart",
-      "requirement": "==0.0.20; extra == \"web\"",
+      "requirement": "==0.0.32; extra == \"web\"",
       "kind": "optional",
       "optional": true
     },
@@ -434,6 +512,12 @@
       "requirement": "==22.6; extra == \"termux\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "pywin32",
+      "requirement": "<312,>=306; sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pywinpty",
@@ -490,8 +574,20 @@
       "optional": true
     },
     {
+      "name": "sentencepiece",
+      "requirement": "==0.2.2; extra == \"wake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "setuptools",
-      "requirement": "==82.0.1; extra == \"dev\"",
+      "requirement": "==83.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sherpa-onnx",
+      "requirement": "==1.13.4; extra == \"wake\"",
       "kind": "optional",
       "optional": true
     },
@@ -503,31 +599,37 @@
     },
     {
       "name": "slack-bolt",
-      "requirement": "==1.27.0; extra == \"messaging\"",
+      "requirement": "==1.29.0; extra == \"messaging\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "slack-bolt",
-      "requirement": "==1.27.0; extra == \"slack\"",
+      "requirement": "==1.29.0; extra == \"slack\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "slack-sdk",
-      "requirement": "==3.40.1; extra == \"messaging\"",
+      "requirement": "==3.43.0; extra == \"messaging\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "slack-sdk",
-      "requirement": "==3.40.1; extra == \"slack\"",
+      "requirement": "==3.43.0; extra == \"slack\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sounddevice",
       "requirement": "==0.5.5; extra == \"voice\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sounddevice",
+      "requirement": "==0.5.5; extra == \"wake\"",
       "kind": "optional",
       "optional": true
     },
@@ -552,6 +654,12 @@
     {
       "name": "starlette",
       "requirement": "==1.3.1; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "supermemory",
+      "requirement": "==3.50.0; extra == \"supermemory\"",
       "kind": "optional",
       "optional": true
     },
@@ -592,6 +700,12 @@
       "optional": false
     },
     {
+      "name": "vercel",
+      "requirement": "==0.7.2; extra == \"vercel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "websockets",
       "requirement": "==15.0.1",
       "kind": "runtime",
@@ -607,9 +721,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/nastech-agent/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

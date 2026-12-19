@@ -4,15 +4,15 @@
   "package": "mship-engine",
   "first_version": {
     "version": "0.7.12",
-    "published_at": "2026-08-15T14:58:10Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-15T14:58:10.599563Z",
+    "source_url": "https://pypi.org/pypi/mship-engine/json"
   },
   "last_version": {
-    "version": "0.14.0",
-    "published_at": "2026-12-14T16:48:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.15.0",
+    "published_at": "2026-12-19T09:25:29.398911Z",
+    "source_url": "https://pypi.org/pypi/mship-engine/json"
   },
-  "dependency_version": "0.14.0",
+  "dependency_version": "0.15.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -215,13 +215,13 @@
     },
     {
       "name": "nvidia-cublas",
-      "requirement": ">=13.0; extra == \"cuda\"",
+      "requirement": "<13.5,>=13.4; extra == \"cuda\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "nvidia-cuda-runtime",
-      "requirement": ">=13.0; extra == \"cuda\"",
+      "requirement": "<13.3,>=13.2; extra == \"cuda\"",
       "kind": "optional",
       "optional": true
     },
@@ -257,13 +257,19 @@
     },
     {
       "name": "opentelemetry-exporter-otlp",
-      "requirement": ">=1.20.0; extra == \"otel\"",
+      "requirement": ">=1.46.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-logging",
+      "requirement": ">=0.67b0; extra == \"otel\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-sdk",
-      "requirement": ">=1.20.0; extra == \"otel\"",
+      "requirement": ">=1.46.0; extra == \"otel\"",
       "kind": "optional",
       "optional": true
     },
@@ -491,7 +497,7 @@
     },
     {
       "name": "torchaudio",
-      "requirement": "==2.11.0+cpu; sys_platform == \"linux\" and extra == \"vllm-cpu\"",
+      "requirement": "==2.11.1+cpu; sys_platform == \"linux\" and extra == \"vllm-cpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -502,8 +508,14 @@
       "optional": true
     },
     {
+      "name": "torchcodec",
+      "requirement": ">=0.16; sys_platform == \"linux\" and extra == \"vllm-cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "torchvision",
-      "requirement": "==0.29.0+cpu; sys_platform == \"linux\" and extra == \"vllm-cpu\"",
+      "requirement": "==0.29.2+cpu; sys_platform == \"linux\" and extra == \"vllm-cpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -569,13 +581,13 @@
     },
     {
       "name": "vllm",
-      "requirement": "==0.33.0+cpu; sys_platform == \"linux\" and extra == \"vllm-cpu\"",
+      "requirement": "==0.35.0+cpu; sys_platform == \"linux\" and extra == \"vllm-cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "vllm",
-      "requirement": "==0.33.0; extra == \"vllm\"",
+      "requirement": "==0.35.0; extra == \"vllm\"",
       "kind": "optional",
       "optional": true
     }
@@ -583,9 +595,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/mship-engine/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

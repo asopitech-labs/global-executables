@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "ncatbot",
   "first_version": {
-    "version": "1.0.0",
-    "published_at": "2024-10-13T13:57:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.1.0",
+    "published_at": "2025-02-08T12:08:47.453791Z",
+    "source_url": "https://pypi.org/pypi/ncatbot/json"
   },
   "last_version": {
     "version": "4.4.1.post1",
-    "published_at": "2026-01-06T05:16:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-01-06T05:16:15.636216Z",
+    "source_url": "https://pypi.org/pypi/ncatbot/json"
   },
-  "dependency_version": "4.5.0rc7",
+  "dependency_version": "4.4.1.post1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,40 +22,28 @@
       "optional": false
     },
     {
-      "name": "black",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "build",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "colorama",
       "requirement": ">=0.4.6; platform_system == \"Windows\"",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "isort",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "name": "httpx",
+      "requirement": ">=0.28.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "mypy",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "name": "importlib-metadata",
+      "requirement": ">=4.0; python_version < \"3.9\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "ncatbot",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "name": "importlib-metadata",
+      "requirement": ">=8.6.1; python_version >= \"3.9\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "packaging",
@@ -64,56 +52,14 @@
       "optional": false
     },
     {
-      "name": "pip-tools",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pre-commit",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "psutil",
-      "requirement": ">=5.9",
+      "requirement": ">=6.1.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "pydantic",
-      "requirement": ">=2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pytest",
-      "requirement": ">=7.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": ">=0.21; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": ">=4.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-html",
-      "requirement": ">=4.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "pyyaml",
-      "requirement": ">=6.0",
+      "requirement": ">=6.0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -125,7 +71,7 @@
     },
     {
       "name": "requests",
-      "requirement": ">=2.28",
+      "requirement": ">=2.32.3",
       "kind": "runtime",
       "optional": false
     },
@@ -134,12 +80,6 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "ruff",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "schedule",
@@ -154,34 +94,10 @@
       "optional": false
     },
     {
-      "name": "tomli",
-      "requirement": ">=1.1.0; python_version < \"3.11\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tox",
-      "requirement": ">=4.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tox-uv",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "tqdm",
-      "requirement": ">=4.60",
+      "requirement": ">=4.67.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "twine",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "typing-extensions",
@@ -190,10 +106,10 @@
       "optional": false
     },
     {
-      "name": "uv",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "name": "urllib3",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "websockets",
@@ -205,9 +121,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/ncatbot/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

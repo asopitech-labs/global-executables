@@ -4,15 +4,15 @@
   "package": "napari-ndev",
   "first_version": {
     "version": "0.0.3",
-    "published_at": "2023-01-31T17:35:45Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-01-31T17:35:45.474487Z",
+    "source_url": "https://pypi.org/pypi/napari-ndev/json"
   },
   "last_version": {
     "version": "1.0.0a1",
-    "published_at": "2026-05-18T21:38:31Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-05-18T21:38:31.761702Z",
+    "source_url": "https://pypi.org/pypi/napari-ndev/json"
   },
-  "dependency_version": "1.0.0a1",
+  "dependency_version": "0.11.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,72 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bioio",
+      "requirement": ">=1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bioio-base",
+      "requirement": "==1.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bioio-czi",
+      "requirement": ">=1.0.1; extra == \"gpl-extras\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bioio-czi",
+      "requirement": ">=1.0.1; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bioio-imageio",
+      "requirement": ">=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bioio-lif",
+      "requirement": ">=1; extra == \"gpl-extras\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bioio-nd2",
+      "requirement": ">=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bioio-ome-tiff",
+      "requirement": ">=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bioio-ome-zarr",
+      "requirement": ">=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bioio-tifffile",
+      "requirement": ">=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "black",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "dask",
@@ -40,26 +106,92 @@
       "optional": false
     },
     {
-      "name": "matplotlib",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "matplotlib-scalebar",
       "requirement": ">=0.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "napari",
-      "requirement": "; extra == \"extras\"",
+      "name": "mkdocs",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-autorefs",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-jupyter",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-literate-nav",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-pdf",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-spellcheck",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-table-reader-plugin",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings-python",
+      "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "napari",
-      "requirement": "; extra == \"qtpy-backend\"",
+      "requirement": "; extra == \"pyqt5\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "napari",
+      "requirement": "; extra == \"pyqt6\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "napari",
+      "requirement": "; extra == \"pyside\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "napari",
+      "requirement": "; extra == \"testing\"",
       "kind": "optional",
       "optional": true
     },
@@ -70,22 +202,40 @@
       "optional": false
     },
     {
-      "name": "napari-assistant",
-      "requirement": "; extra == \"extras\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "napari-ndev",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "napari-segment-blobs-and-things-with-membranes",
-      "requirement": "; extra == \"extras\"",
+      "name": "napari-ndev",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "napari-ndev",
+      "requirement": "; extra == \"qtpy-backend\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "napari-ndev",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "napari-pyclesperanto-assistant",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "napari-segment-blobs-and-things-with-membranes",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "napari-simpleitk-image-processing",
@@ -94,40 +244,34 @@
       "optional": true
     },
     {
+      "name": "napari-workflows",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "natsort",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nbatch",
-      "requirement": ">=0.0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ndev-themes",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ndev-workflows",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ndevio",
-      "requirement": ">=0.6.0",
+      "name": "ngff-zarr",
+      "requirement": ">0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": ">=1.26",
+      "requirement": "<2.0,>=1.26",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pre-commit",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyclesperanto",
@@ -136,10 +280,40 @@
       "optional": false
     },
     {
-      "name": "pyclesperanto_prototype",
-      "requirement": "<0.24.5",
+      "name": "pyclesperanto-prototype",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pyqt5",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-qt",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scikit-image",
@@ -148,8 +322,44 @@
       "optional": false
     },
     {
+      "name": "seaborn",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "siphash24",
+      "requirement": ">=1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "stackview",
       "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tifffile",
+      "requirement": "<2025.2.18,>=2023.3.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tox",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tox-uv",
+      "requirement": "; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zarr",
+      "requirement": "<3",
       "kind": "runtime",
       "optional": false
     }
@@ -157,9 +367,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/napari-ndev/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -3,61 +3,103 @@
   "ecosystem": "pypi",
   "package": "muso",
   "first_version": {
-    "version": "1.0.0",
-    "published_at": "2022-03-03T17:24:19Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.1a3",
+    "published_at": "2024-07-11T10:33:30.494294Z",
+    "source_url": "https://pypi.org/pypi/muso/json"
   },
   "last_version": {
     "version": "0.0.1a78",
-    "published_at": "2025-09-01T19:42:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-09-01T19:42:52.890400Z",
+    "source_url": "https://pypi.org/pypi/muso/json"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "0.0.1a78",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "cachetools",
-      "requirement": "(>=5.0.0,<6.0.0)",
+      "name": "aiomysql",
+      "requirement": "; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "apispec",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pandas",
-      "requirement": "(>=1.4.1,<2.0.0)",
+      "name": "marshmallow",
+      "requirement": "<4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pydantic",
-      "requirement": "(>=1.9.0,<2.0.0)",
+      "name": "orjson",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "requests",
-      "requirement": "(>=2.27.1,<3.0.0)",
+      "name": "psycopg",
+      "requirement": "; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-multipart",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rich",
-      "requirement": "(>=11.2.0,<12.0.0)",
+      "name": "redis",
+      "requirement": "; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": "<1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "typer",
-      "requirement": "(>=0.4.0,<0.5.0)",
+      "name": "tzlocal",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "; extra == \"uvicorn-standard\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvloop",
+      "requirement": "; platform_system != \"Windows\" and extra == \"uvicorn-standard\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "valkey",
+      "requirement": "; extra == \"valkey\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/muso/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

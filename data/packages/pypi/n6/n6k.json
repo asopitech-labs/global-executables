@@ -4,15 +4,15 @@
   "package": "n6k",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-03-08T14:34:43Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-03-08T14:34:43.160029Z",
+    "source_url": "https://pypi.org/pypi/n6k/json"
   },
   "last_version": {
-    "version": "0.13.3",
-    "published_at": "2026-12-10T13:26:59Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.14.0",
+    "published_at": "2026-12-19T01:18:53.369595Z",
+    "source_url": "https://pypi.org/pypi/n6k/json"
   },
-  "dependency_version": "0.13.3",
+  "dependency_version": "0.14.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,15 +23,9 @@
     },
     {
       "name": "duckdb",
-      "requirement": "==2.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "duckdb-virtual-catalog",
-      "requirement": ">=0.2.3",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==2.0.0; extra == \"selftest\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fastapi",
@@ -46,34 +40,34 @@
       "optional": false
     },
     {
+      "name": "mcp",
+      "requirement": "<3,>=2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "mistune",
       "requirement": ">=3.4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "n6k-duckdb",
-      "requirement": ">=0.13.5",
+      "name": "n6k-fusion",
+      "requirement": ">=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pandas",
-      "requirement": ">=3.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "psycopg",
-      "requirement": ">=3.3.6; extra == \"postgres\"",
+      "requirement": ">=3.1; extra == \"kernel\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pyarrow",
-      "requirement": ">=26",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=26; extra == \"kernel\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyjwt",
@@ -97,9 +91,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/n6k/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -3,55 +3,367 @@
   "ecosystem": "pypi",
   "package": "mypythontools-cicd",
   "first_version": {
-    "version": "1.0.0",
-    "published_at": "2022-03-13T22:24:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.4",
+    "published_at": "2022-03-18T08:57:47.716195Z",
+    "source_url": "https://pypi.org/pypi/mypythontools-cicd/json"
   },
   "last_version": {
     "version": "0.0.35",
-    "published_at": "2022-08-14T08:33:40Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2022-08-14T08:33:40.475552Z",
+    "source_url": "https://pypi.org/pypi/mypythontools-cicd/json"
   },
-  "dependency_version": "2.1.0",
+  "dependency_version": "0.0.35",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "IPython",
-      "requirement": "; extra == 'plots'",
+      "name": "bandit",
+      "requirement": "; extra == 'all'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "matplotlib",
-      "requirement": "; extra == 'plots'",
+      "name": "bandit",
+      "requirement": "; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "plotly",
-      "requirement": "; extra == 'plots'",
+      "name": "black",
+      "requirement": "; extra == 'all'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "tabulate",
-      "requirement": null,
+      "name": "black",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "black",
+      "requirement": "; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "black",
+      "requirement": "; extra == 'misc'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "build",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "build",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "build",
+      "requirement": "; extra == 'deploy'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "EelForkExcludeFiles",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "EelForkExcludeFiles",
+      "requirement": "; extra == 'build'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "EelForkExcludeFiles",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "GitPython",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "GitPython",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "GitPython",
+      "requirement": "; extra == 'git'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "line-profiler",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "line-profiler",
+      "requirement": "; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "memory-profiler",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "memory-profiler",
+      "requirement": "; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mylogging",
+      "requirement": "(~=4.0.6) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mylogging",
+      "requirement": "(~=4.0.6)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "typeguard",
-      "requirement": null,
+      "name": "mypythontools",
+      "requirement": "(~=3.0.2) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypythontools",
+      "requirement": "(~=3.0.2)",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nbmake",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbmake",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbmake",
+      "requirement": "; extra == 'tests'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "phmdoctest",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "phmdoctest",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "phmdoctest",
+      "requirement": "; extra == 'tests'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pip-tools",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pip-tools",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pip-tools",
+      "requirement": "; extra == 'tests'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydocstyle",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydocstyle",
+      "requirement": "; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyinstaller",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyinstaller",
+      "requirement": "; extra == 'build'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyinstaller",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pylint",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pylint",
+      "requirement": "; extra == 'dev'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == 'tests'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == 'tests'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": "; extra == 'packages'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "; extra == 'docs'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": "; extra == 'deploy'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wheel",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wheel",
+      "requirement": "; extra == 'cicd'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wheel",
+      "requirement": "; extra == 'deploy'",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/mypythontools-cicd/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -3,31 +3,55 @@
   "ecosystem": "pypi",
   "package": "monitored-ioloop",
   "first_version": {
-    "version": "0.1.6",
-    "published_at": "2024-02-27T14:06:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.2",
+    "published_at": "2024-02-27T14:40:45.778630Z",
+    "source_url": "https://pypi.org/pypi/monitored-ioloop/json"
   },
   "last_version": {
     "version": "0.0.23",
-    "published_at": "2026-06-11T07:42:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-06-11T07:42:54.720902Z",
+    "source_url": "https://pypi.org/pypi/monitored-ioloop/json"
   },
-  "dependency_version": "0.1.8",
+  "dependency_version": "0.0.23",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "uvloop",
-      "requirement": "(>=0.19.0,<0.20.0) ; extra == \"uvloop\"",
+      "name": "fastapi",
+      "requirement": ">=0.115.7; extra == \"fastapi\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4.0.0; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvloop",
+      "requirement": "<0.22,>=0.17.0; python_version < \"3.14\" and extra == \"uvloop\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvloop",
+      "requirement": ">=0.22; python_version >= \"3.14\" and extra == \"uvloop\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wrapt",
+      "requirement": "<2,>=1.17.2",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/monitored-ioloop/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

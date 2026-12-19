@@ -4,26 +4,20 @@
   "package": "NREL-sup3r",
   "first_version": {
     "version": "0.0.0",
-    "published_at": "2022-07-07T21:31:46Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2022-07-07T21:31:46.143719Z",
+    "source_url": "https://pypi.org/pypi/NREL-sup3r/json"
   },
   "last_version": {
     "version": "0.2.4.1",
-    "published_at": "2026-09-10T21:06:45Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-09-10T21:06:45.501254Z",
+    "source_url": "https://pypi.org/pypi/NREL-sup3r/json"
   },
-  "dependency_version": "2.5.0",
+  "dependency_version": "0.2.7",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "build",
-      "requirement": "<2,>=1.2.2; extra == \"build\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "build",
-      "requirement": ">=0.5; extra == \"dev\"",
+      "requirement": "~=1.3.0; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
@@ -40,12 +34,6 @@
       "optional": false
     },
     {
-      "name": "flake8",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "h5netcdf",
       "requirement": ">=1.1.0",
       "kind": "runtime",
@@ -59,7 +47,13 @@
     },
     {
       "name": "netCDF4",
-      "requirement": "<1.7,>=1.5.8",
+      "requirement": "<1.7.0,>=1.5.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "NLR-phygnn",
+      "requirement": ">=0.0.35",
       "kind": "runtime",
       "optional": false
     },
@@ -72,12 +66,6 @@
     {
       "name": "NREL-gaps",
       "requirement": ">=0.6.13",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "NREL-phygnn",
-      "requirement": ">=0.0.32",
       "kind": "runtime",
       "optional": false
     },
@@ -130,14 +118,20 @@
       "optional": true
     },
     {
-      "name": "pytest",
-      "requirement": ">=5.2",
-      "kind": "runtime",
-      "optional": false
+      "name": "pytest-cov",
+      "requirement": ">=5.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest-env",
       "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.4; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -152,12 +146,6 @@
       "requirement": ">=7.0; extra == \"doc\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "sphinx",
-      "requirement": ">=7.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "sphinx-book-theme",
@@ -179,7 +167,7 @@
     },
     {
       "name": "twine",
-      "requirement": "<7,>=6.1.0; extra == \"build\"",
+      "requirement": ">=5.0; extra == \"build\"",
       "kind": "optional",
       "optional": true
     },
@@ -188,14 +176,26 @@
       "requirement": ">=2023.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zarr",
+      "requirement": "<4,>=2.18.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zarr",
+      "requirement": "<4,>=2.18.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/NREL-sup3r/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }

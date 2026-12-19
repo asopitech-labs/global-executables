@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "nao-core",
   "first_version": {
-    "version": "0.0.1",
-    "published_at": "2026-01-05T14:18:33Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.55",
+    "published_at": "2026-03-10T09:33:27.495380Z",
+    "source_url": "https://pypi.org/pypi/nao-core/json"
   },
   "last_version": {
     "version": "0.4.15",
-    "published_at": "2026-12-16T13:36:41Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-16T13:36:41.467183Z",
+    "source_url": "https://pypi.org/pypi/nao-core/json"
   },
-  "dependency_version": "3.40",
+  "dependency_version": "0.4.15",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -54,6 +54,12 @@
     {
       "name": "azure-identity",
       "requirement": ">=1.19.0; extra == \"fabric\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": ">=1.19.0; extra == \"mssql\"",
       "kind": "optional",
       "optional": true
     },
@@ -107,7 +113,7 @@
     },
     {
       "name": "cryptography",
-      "requirement": ">=46.0.3",
+      "requirement": ">=44.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -116,6 +122,18 @@
       "requirement": ">=4.4.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "dbt-charts",
+      "requirement": "<0.14,>=0.13.0; python_version >= \"3.11\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dbt-charts",
+      "requirement": "<0.14,>=0.13.0; python_version >= \"3.11\" and extra == \"dbt-charts\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "dotenv",
@@ -200,6 +218,24 @@
       "requirement": ">=0.27.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": ">=12.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": ">=12.0.0; extra == \"all-databases\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ibis-framework",
+      "requirement": ">=12.0.0; extra == \"oracle\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "ibis-framework",
@@ -436,6 +472,12 @@
       "optional": true
     },
     {
+      "name": "opentelemetry-api",
+      "requirement": "!=1.46.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "orjson",
       "requirement": ">=3.10.0",
       "kind": "runtime",
@@ -452,6 +494,42 @@
       "requirement": ">=2.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "paramiko",
+      "requirement": "<4,>=3.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paramiko",
+      "requirement": "<4,>=3.5; extra == \"all-databases\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paramiko",
+      "requirement": "<4,>=3.5; extra == \"mssql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paramiko",
+      "requirement": "<4,>=3.5; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paramiko",
+      "requirement": "<4,>=3.5; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "paramiko",
+      "requirement": "<4,>=3.5; extra == \"redshift\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "posthog",
@@ -539,19 +617,19 @@
     },
     {
       "name": "snowflake-connector-python",
-      "requirement": ">=4.2.0; extra == \"all\"",
+      "requirement": ">=3.17.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "snowflake-connector-python",
-      "requirement": ">=4.2.0; extra == \"all-databases\"",
+      "requirement": ">=3.17.0; extra == \"all-databases\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "snowflake-connector-python",
-      "requirement": ">=4.2.0; extra == \"snowflake\"",
+      "requirement": ">=3.17.0; extra == \"snowflake\"",
       "kind": "optional",
       "optional": true
     },
@@ -575,6 +653,24 @@
     },
     {
       "name": "sshtunnel",
+      "requirement": ">=0.4.0; extra == \"mssql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sshtunnel",
+      "requirement": ">=0.4.0; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sshtunnel",
+      "requirement": ">=0.4.0; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sshtunnel",
       "requirement": ">=0.4.0; extra == \"redshift\"",
       "kind": "optional",
       "optional": true
@@ -589,9 +685,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/nao-core/json",
+      "collected_at": "2026-12-19T21:46:15.193767Z",
+      "method": "pypi-project-json"
     }
   ]
 }
