@@ -4,15 +4,15 @@
   "package": "ldp",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2024-09-04T22:42:59Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-09-04T22:42:59.905746Z",
+    "source_url": "https://pypi.org/pypi/ldp/json"
   },
   "last_version": {
     "version": "1.12.1",
-    "published_at": "2026-12-14T20:03:58Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-14T20:03:58.673731Z",
+    "source_url": "https://pypi.org/pypi/ldp/json"
   },
-  "dependency_version": "33.1",
+  "dependency_version": "1.12.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "dask-cuda",
-      "requirement": ">=24.8.2; extra == \"nn\"",
+      "requirement": "<25.10.0,>=24.8.2; extra == \"nn\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,8 +46,26 @@
       "optional": true
     },
     {
+      "name": "deptry",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "distributed",
+      "requirement": "; extra == \"nn\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "dm-tree",
-      "requirement": "; extra == \"scg\"",
+      "requirement": "; python_version < \"3.14\" and extra == \"scg\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dm-tree",
+      "requirement": ">=0.1.10; python_version >= \"3.14\" and extra == \"scg\"",
       "kind": "optional",
       "optional": true
     },
@@ -65,7 +83,7 @@
     },
     {
       "name": "fhaviary",
-      "requirement": ">=0.20.0",
+      "requirement": ">=0.34.0",
       "kind": "runtime",
       "optional": false
     },
@@ -83,6 +101,18 @@
     },
     {
       "name": "httpx",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "; extra == \"typing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx-aiohttp",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -106,14 +136,8 @@
       "optional": true
     },
     {
-      "name": "litellm",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "mypy",
-      "requirement": ">=1.8; extra == \"dev\"",
+      "requirement": ">=1.19; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -130,8 +154,8 @@
       "optional": false
     },
     {
-      "name": "pre-commit",
-      "requirement": ">=3.4; extra == \"dev\"",
+      "name": "prek",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -167,7 +191,7 @@
     },
     {
       "name": "pytest",
-      "requirement": ">=8; extra == \"dev\"",
+      "requirement": ">=9; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -191,12 +215,6 @@
     },
     {
       "name": "pytest-rerunfailures",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-subtests",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
@@ -244,20 +262,8 @@
       "optional": false
     },
     {
-      "name": "tiktoken",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tokenizers",
-      "requirement": ">0.20; extra == \"nn\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "torch",
-      "requirement": "<2.6,>=2.5; extra == \"nn\"",
+      "requirement": "==2.13.0,>=2.13; extra == \"nn\"",
       "kind": "optional",
       "optional": true
     },
@@ -275,7 +281,7 @@
     },
     {
       "name": "transformers",
-      "requirement": "<4.51,>=4.46; extra == \"nn\"",
+      "requirement": "<5,>=4.51; extra == \"nn\"",
       "kind": "optional",
       "optional": true
     },
@@ -305,7 +311,7 @@
     },
     {
       "name": "vcrpy",
-      "requirement": ">=6; extra == \"dev\"",
+      "requirement": ">=8.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -325,9 +331,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/ldp/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

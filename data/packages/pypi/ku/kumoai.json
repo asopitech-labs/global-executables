@@ -4,22 +4,40 @@
   "package": "kumoai",
   "first_version": {
     "version": "1.2.4",
-    "published_at": "2025-03-18T00:23:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-03-18T00:23:52.403600Z",
+    "source_url": "https://pypi.org/pypi/kumoai/json"
   },
   "last_version": {
     "version": "3.0.0b3",
-    "published_at": "2026-10-15T20:33:57Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-10-15T20:33:57.803288Z",
+    "source_url": "https://pypi.org/pypi/kumoai/json"
   },
-  "dependency_version": "3.0.0b3",
+  "dependency_version": "2.22.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "adbc_driver_sqlite",
+      "requirement": "; extra == \"sqlite\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "aiohttp",
       "requirement": ">=3.10.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "boto3",
+      "requirement": "<2.0,>=1.30.0; extra == \"sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": ">=1.5.0; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "graphviz",
@@ -28,80 +46,32 @@
       "optional": true
     },
     {
-      "name": "kumo-api",
-      "requirement": "==3.0.0b3",
+      "name": "jinja2",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "kumo-bigquery",
-      "requirement": ">=0.1.0.dev1; extra == \"bigquery\"",
-      "kind": "optional",
-      "optional": true
+      "name": "kumo-api",
+      "requirement": "<1.0.0,>=0.87.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "kumo-core",
-      "requirement": ">=0.1.0.dev1; extra == \"core\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumo-databricks-connector",
-      "requirement": ">=0.1.0.dev1; extra == \"databricks\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumo-gcs",
-      "requirement": ">=0.1.0.dev1; extra == \"gcs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumo-s3",
-      "requirement": ">=0.1.0.dev1; extra == \"s3\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumo-snowflake",
-      "requirement": ">=0.1.0.dev1; extra == \"snowflake\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumoai",
-      "requirement": "; extra == \"bigquery\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumoai",
-      "requirement": "; extra == \"databricks\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumoai",
-      "requirement": "; extra == \"gcs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumoai",
-      "requirement": "; extra == \"s3\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kumoai",
-      "requirement": "; extra == \"snowflake\"",
+      "name": "mermaid-py",
+      "requirement": "; extra == \"doc\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mermaid-py",
-      "requirement": "; extra == \"doc\"",
+      "requirement": "; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.0; extra == \"snowflake\"",
       "kind": "optional",
       "optional": true
     },
@@ -116,6 +86,12 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": "<4.0.0; extra == \"test-sagemaker\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyarrow",
@@ -142,6 +118,12 @@
       "optional": true
     },
     {
+      "name": "pyyaml",
+      "requirement": "; extra == \"snowflake\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "requests",
       "requirement": ">=2.28.2",
       "kind": "runtime",
@@ -150,6 +132,24 @@
     {
       "name": "requests-mock",
       "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": ">=9.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sagemaker",
+      "requirement": "<3.0; extra == \"test-sagemaker\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "snowflake-connector-python",
+      "requirement": "; extra == \"snowflake\"",
       "kind": "optional",
       "optional": true
     },
@@ -199,9 +199,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/kumoai/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

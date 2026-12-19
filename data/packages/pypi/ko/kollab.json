@@ -4,17 +4,29 @@
   "package": "kollab",
   "first_version": {
     "version": "0.5.3",
-    "published_at": "2026-04-09T01:10:22Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-04-09T01:10:22.885500Z",
+    "source_url": "https://pypi.org/pypi/kollab/json"
   },
   "last_version": {
     "version": "0.33.0",
-    "published_at": "2026-12-16T00:19:39Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-16T00:19:39.867379Z",
+    "source_url": "https://pypi.org/pypi/kollab/json"
   },
-  "dependency_version": "1.0.1",
+  "dependency_version": "0.33.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "a2a-sdk",
+      "requirement": "==1.4.0; extra == \"a2a\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "agent-client-protocol",
+      "requirement": "==1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "aiohttp",
       "requirement": ">=3.10.11",
@@ -28,6 +40,24 @@
       "optional": true
     },
     {
+      "name": "cryptography",
+      "requirement": ">=47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dnspython",
+      "requirement": "<3,>=2.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hatchling",
+      "requirement": ">=1.27; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "httpx",
       "requirement": ">=0.27.0",
       "kind": "runtime",
@@ -35,55 +65,61 @@
     },
     {
       "name": "kollabor-agent",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-ai",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-config",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-engine",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-events",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-plugins",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-rpc",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-tui",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kollabor-webui",
-      "requirement": ">=1.0.1",
+      "requirement": ">=0.33.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mcp",
+      "requirement": "<3,>=2.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -112,6 +148,12 @@
       "optional": false
     },
     {
+      "name": "pynacl",
+      "requirement": ">=1.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pytest",
       "requirement": ">=7.0.0; extra == \"dev\"",
       "kind": "optional",
@@ -124,8 +166,26 @@
       "optional": true
     },
     {
+      "name": "pytest-xdist",
+      "requirement": ">=3.8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyyaml",
       "requirement": ">=6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": "<9,>=6.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rfc8785",
+      "requirement": "<1,>=0.1.4",
       "kind": "runtime",
       "optional": false
     },
@@ -134,14 +194,20 @@
       "requirement": ">=0.7.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1,>=0.30; extra == \"a2a\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/kollab/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

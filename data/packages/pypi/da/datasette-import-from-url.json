@@ -4,15 +4,15 @@
   "package": "datasette-import-from-url",
   "first_version": {
     "version": "0.1a0",
-    "published_at": "2026-12-18T07:28:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-18T07:28:56.038921Z",
+    "source_url": "https://pypi.org/pypi/datasette-import-from-url/json"
   },
   "last_version": {
-    "version": "0.1a0",
-    "published_at": "2026-12-18T07:28:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1a1",
+    "published_at": "2026-12-18T21:17:31.268252Z",
+    "source_url": "https://pypi.org/pypi/datasette-import-from-url/json"
   },
-  "dependency_version": "0.1a0",
+  "dependency_version": "0.1a1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,13 @@
     },
     {
       "name": "ijson",
-      "requirement": ">=3.4",
+      "requirement": ">=3.4; sys_platform != \"emscripten\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ijson-pyodide",
+      "requirement": "; sys_platform == \"emscripten\"",
       "kind": "runtime",
       "optional": false
     },
@@ -67,9 +73,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/datasette-import-from-url/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

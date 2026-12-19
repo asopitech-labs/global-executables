@@ -4,20 +4,26 @@
   "package": "latentport",
   "first_version": {
     "version": "0.2.0",
-    "published_at": "2026-11-14T02:10:53Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-14T02:10:53.230542Z",
+    "source_url": "https://pypi.org/pypi/latentport/json"
   },
   "last_version": {
-    "version": "0.4.17",
-    "published_at": "2026-12-04T20:39:18Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.4.19",
+    "published_at": "2026-12-18T22:48:52.189503Z",
+    "source_url": "https://pypi.org/pypi/latentport/json"
   },
-  "dependency_version": "0.4.17",
+  "dependency_version": "0.4.19",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accelerate",
       "requirement": "<2,>=1.15; extra == \"bf16\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "<2,>=1.15; extra == \"muse\"",
       "kind": "optional",
       "optional": true
     },
@@ -30,6 +36,12 @@
     {
       "name": "accelerate",
       "requirement": "<2,>=1.15; extra == \"reference\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bitsandbytes",
+      "requirement": "<0.51,>=0.50.2; extra == \"muse-nf4\"",
       "kind": "optional",
       "optional": true
     },
@@ -108,6 +120,18 @@
     {
       "name": "latentport",
       "requirement": "; extra == \"compact\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "latentport",
+      "requirement": "; extra == \"muse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "latentport",
+      "requirement": "; extra == \"muse-nf4\"",
       "kind": "optional",
       "optional": true
     },
@@ -199,9 +223,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/latentport/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

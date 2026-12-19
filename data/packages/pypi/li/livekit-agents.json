@@ -4,23 +4,17 @@
   "package": "livekit-agents",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2023-11-14T01:13:16Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-11-14T01:13:16.754159Z",
+    "source_url": "https://pypi.org/pypi/livekit-agents/json"
   },
   "last_version": {
-    "version": "1.9.5",
-    "published_at": "2026-12-17T19:57:05Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.9.6",
+    "published_at": "2026-12-18T19:37:03.430957Z",
+    "source_url": "https://pypi.org/pypi/livekit-agents/json"
   },
-  "dependency_version": "2.0.0b2",
+  "dependency_version": "1.9.6",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "a2a-sdk",
-      "requirement": "<2,>=1.1.2",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "aiofiles",
       "requirement": ">=24",
@@ -34,8 +28,32 @@
       "optional": false
     },
     {
+      "name": "async-timeout",
+      "requirement": ">=4.0; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "av",
+      "requirement": ">=14.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "certifi",
       "requirement": ">=2025.6.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click",
+      "requirement": "~=8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "colorama",
+      "requirement": ">=0.4.6",
       "kind": "runtime",
       "optional": false
     },
@@ -46,14 +64,26 @@
       "optional": false
     },
     {
+      "name": "eval-type-backport",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "httpx2",
       "requirement": "<3,>=2.12",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "json-repair",
+      "requirement": "==0.63.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "livekit",
-      "requirement": "==1.3.0",
+      "requirement": "==1.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -64,448 +94,574 @@
       "optional": false
     },
     {
-      "name": "livekit-local-inference",
-      "requirement": ">=0.2.7",
+      "name": "livekit-blingfire",
+      "requirement": "<2,~=1.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "livekit-local-inference",
+      "requirement": "<0.4,>=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "livekit-plugins-aircaps",
+      "requirement": ">=1.9.6; extra == \"aircaps\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "livekit-plugins-anam",
-      "requirement": ">=2.0.0b2; extra == \"anam\"",
+      "requirement": ">=1.9.6; extra == \"anam\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-anthropic",
-      "requirement": ">=2.0.0b2; extra == \"anthropic\"",
+      "requirement": ">=1.9.6; extra == \"anthropic\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-assemblyai",
-      "requirement": ">=2.0.0b2; extra == \"assemblyai\"",
+      "requirement": ">=1.9.6; extra == \"assemblyai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-asyncai",
-      "requirement": ">=2.0.0b2; extra == \"asyncai\"",
+      "requirement": ">=1.9.6; extra == \"asyncai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-atmee",
+      "requirement": ">=1.9.6; extra == \"atmee\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-avatario",
-      "requirement": ">=2.0.0b2; extra == \"avatario\"",
+      "requirement": ">=1.9.6; extra == \"avatario\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-avatartalk",
-      "requirement": ">=2.0.0b2; extra == \"avatartalk\"",
+      "requirement": ">=1.9.6; extra == \"avatartalk\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-aws",
-      "requirement": ">=2.0.0b2; extra == \"aws\"",
+      "requirement": ">=1.9.6; extra == \"aws\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-azure",
-      "requirement": ">=2.0.0b2; extra == \"azure\"",
+      "requirement": ">=1.9.6; extra == \"azure\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-baseten",
-      "requirement": ">=2.0.0b2; extra == \"baseten\"",
+      "requirement": ">=1.9.6; extra == \"baseten\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-bey",
-      "requirement": ">=2.0.0b2; extra == \"bey\"",
+      "requirement": ">=1.9.6; extra == \"bey\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-bithuman",
-      "requirement": ">=2.0.0b2; extra == \"bithuman\"",
+      "requirement": ">=1.9.6; extra == \"bithuman\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-bland",
-      "requirement": ">=2.0.0b2; extra == \"bland\"",
+      "requirement": ">=1.9.6; extra == \"bland\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-boson-ai",
+      "requirement": ">=1.9.6; extra == \"boson-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-boson-avatar",
-      "requirement": ">=2.0.0b2; extra == \"boson-avatar\"",
+      "requirement": ">=1.9.6; extra == \"boson-avatar\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-cambai",
-      "requirement": ">=2.0.0b2; extra == \"cambai\"",
+      "requirement": ">=1.9.6; extra == \"cambai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-cartesia",
-      "requirement": ">=2.0.0b2; extra == \"cartesia\"",
+      "requirement": ">=1.9.6; extra == \"cartesia\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-cerebras",
-      "requirement": ">=2.0.0b2; extra == \"cerebras\"",
+      "requirement": ">=1.9.6; extra == \"cerebras\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-clova",
-      "requirement": ">=2.0.0b2; extra == \"clova\"",
+      "requirement": ">=1.9.6; extra == \"clova\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-deepgram",
-      "requirement": ">=2.0.0b2; extra == \"deepgram\"",
+      "requirement": ">=1.9.6; extra == \"deepgram\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-did",
-      "requirement": ">=2.0.0b2; extra == \"did\"",
+      "requirement": ">=1.9.6; extra == \"did\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-elevenlabs",
-      "requirement": ">=2.0.0b2; extra == \"elevenlabs\"",
+      "requirement": ">=1.9.6; extra == \"elevenlabs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-fal",
-      "requirement": ">=2.0.0b2; extra == \"fal\"",
+      "requirement": ">=1.9.6; extra == \"fal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-finesse",
+      "requirement": ">=1.9.6; extra == \"finesse\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-fireworksai",
-      "requirement": ">=2.0.0b2; extra == \"fireworksai\"",
+      "requirement": ">=1.9.6; extra == \"fireworksai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-fishaudio",
-      "requirement": ">=2.0.0b2; extra == \"fishaudio\"",
+      "requirement": ">=1.9.6; extra == \"fishaudio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-fonadalabs",
+      "requirement": ">=1.9.6; extra == \"fonadalabs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-gladia",
-      "requirement": ">=2.0.0b2; extra == \"gladia\"",
+      "requirement": ">=1.9.6; extra == \"gladia\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-gnani",
-      "requirement": ">=2.0.0b2; extra == \"gnani\"",
+      "requirement": ">=1.9.6; extra == \"gnani\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-google",
-      "requirement": ">=2.0.0b2; extra == \"google\"",
+      "requirement": ">=1.9.6; extra == \"google\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-gradium",
-      "requirement": ">=2.0.0b2; extra == \"gradium\"",
+      "requirement": ">=1.9.6; extra == \"gradium\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-groq",
-      "requirement": ">=2.0.0b2; extra == \"groq\"",
+      "requirement": ">=1.9.6; extra == \"groq\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-hamming",
+      "requirement": ">=1.9.6; extra == \"hamming\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-hume",
-      "requirement": ">=2.0.0b2; extra == \"hume\"",
+      "requirement": ">=1.9.6; extra == \"hume\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-inworld",
-      "requirement": ">=2.0.0b2; extra == \"inworld\"",
+      "requirement": ">=1.9.6; extra == \"inworld\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-kalpa",
+      "requirement": ">=1.9.6; extra == \"kalpa\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-keyframe",
-      "requirement": ">=2.0.0b2; extra == \"keyframe\"",
+      "requirement": ">=1.9.6; extra == \"keyframe\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-langchain",
-      "requirement": ">=2.0.0b2; extra == \"langchain\"",
+      "requirement": ">=1.9.6; extra == \"langchain\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-lemonslice",
-      "requirement": ">=2.0.0b2; extra == \"lemonslice\"",
+      "requirement": ">=1.9.6; extra == \"lemonslice\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-liveavatar",
-      "requirement": ">=2.0.0b2; extra == \"liveavatar\"",
+      "requirement": ">=1.9.6; extra == \"liveavatar\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-lmnt",
-      "requirement": ">=2.0.0b2; extra == \"lmnt\"",
+      "requirement": ">=1.9.6; extra == \"lmnt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-lokutor",
+      "requirement": ">=1.9.6; extra == \"lokutor\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-meta",
-      "requirement": ">=2.0.0b2; extra == \"meta\"",
+      "requirement": ">=1.9.6; extra == \"meta\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-microsoft-ai",
-      "requirement": ">=2.0.0b2; extra == \"microsoft-ai\"",
+      "requirement": ">=1.9.6; extra == \"microsoft-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-minimax-ai",
-      "requirement": ">=2.0.0b2; extra == \"minimax\"",
+      "requirement": ">=1.9.6; extra == \"minimax\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-mistralai",
-      "requirement": ">=2.0.0b2; extra == \"mistralai\"",
+      "requirement": ">=1.9.6; extra == \"mistralai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-murf",
-      "requirement": ">=2.0.0b2; extra == \"murf\"",
+      "requirement": ">=1.9.6; extra == \"murf\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-nabrah",
-      "requirement": ">=2.0.0b2; extra == \"nabrah\"",
+      "requirement": ">=1.9.6; extra == \"nabrah\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-neuphonic",
-      "requirement": ">=2.0.0b2; extra == \"neuphonic\"",
+      "requirement": ">=1.9.6; extra == \"neuphonic\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-nltk",
-      "requirement": ">=2.0.0b2; extra == \"nltk\"",
+      "requirement": ">=1.9.6; extra == \"nltk\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-nvidia",
-      "requirement": ">=2.0.0b2; extra == \"nvidia\"",
+      "requirement": ">=1.9.6; extra == \"nvidia\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-openai",
-      "requirement": ">=2.0.0b2; extra == \"openai\"",
+      "requirement": ">=1.9.6; extra == \"openai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-palabra",
-      "requirement": ">=2.0.0b2; extra == \"palabra\"",
+      "requirement": ">=1.9.6; extra == \"palabra\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-perplexity",
-      "requirement": ">=2.0.0b2; extra == \"perplexity\"",
+      "requirement": ">=1.9.6; extra == \"perplexity\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-phonic",
-      "requirement": ">=2.0.0b2; extra == \"phonic\"",
+      "requirement": ">=1.9.6; extra == \"phonic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-plivo",
+      "requirement": ">=1.9.6; extra == \"plivo\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-protoface",
-      "requirement": ">=2.0.0b2; extra == \"protoface\"",
+      "requirement": ">=1.9.6; extra == \"protoface\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-resemble",
-      "requirement": ">=2.0.0b2; extra == \"resemble\"",
+      "requirement": ">=1.9.6; extra == \"resemble\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-reson8",
+      "requirement": ">=1.9.6; extra == \"reson8\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-respeecher",
-      "requirement": ">=2.0.0b2; extra == \"respeecher\"",
+      "requirement": ">=1.9.6; extra == \"respeecher\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-rime",
-      "requirement": ">=2.0.0b2; extra == \"rime\"",
+      "requirement": ">=1.9.6; extra == \"rime\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-rtzr",
-      "requirement": ">=2.0.0b2; extra == \"rtzr\"",
+      "requirement": ">=1.9.6; extra == \"rtzr\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-runway",
-      "requirement": ">=2.0.0b2; extra == \"runway\"",
+      "requirement": ">=1.9.6; extra == \"runway\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-sarvam",
-      "requirement": ">=2.0.0b2; extra == \"sarvam\"",
+      "requirement": ">=1.9.6; extra == \"sarvam\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-silero",
-      "requirement": ">=2.0.0b2; extra == \"silero\"",
+      "requirement": ">=1.9.6; extra == \"silero\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-silma",
+      "requirement": ">=1.9.6; extra == \"silma\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-simli",
-      "requirement": ">=2.0.0b2; extra == \"simli\"",
+      "requirement": ">=1.9.6; extra == \"simli\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-simplismart",
-      "requirement": ">=2.0.0b2; extra == \"simplismart\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "livekit-plugins-slng",
-      "requirement": ">=2.0.0b2; extra == \"slng\"",
+      "requirement": ">=1.9.6; extra == \"simplismart\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-smallestai",
-      "requirement": ">=2.0.0b2; extra == \"smallestai\"",
+      "requirement": ">=1.9.6; extra == \"smallestai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-soniox",
-      "requirement": ">=2.0.0b2; extra == \"soniox\"",
+      "requirement": ">=1.9.6; extra == \"soniox\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-spatialreal-ai",
+      "requirement": ">=1.9.6; extra == \"spatialreal-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-spatius",
-      "requirement": ">=2.0.0b2; extra == \"spatius\"",
+      "requirement": ">=1.9.6; extra == \"spatius\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-speechify",
-      "requirement": ">=2.0.0b2; extra == \"speechify\"",
+      "requirement": ">=1.9.6; extra == \"speechify\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-speechmatics",
-      "requirement": ">=2.0.0b2; extra == \"speechmatics\"",
+      "requirement": ">=1.9.6; extra == \"speechmatics\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-spitch",
-      "requirement": ">=2.0.0b2; extra == \"spitch\"",
+      "requirement": ">=1.9.6; extra == \"spitch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-stepfun",
+      "requirement": ">=1.9.6; extra == \"stepfun\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-synthesia",
-      "requirement": ">=2.0.0b2; extra == \"synthesia\"",
+      "requirement": ">=1.9.6; extra == \"synthesia\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-tavus",
-      "requirement": ">=2.0.0b2; extra == \"tavus\"",
+      "requirement": ">=1.9.6; extra == \"tavus\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "livekit-plugins-trugen",
-      "requirement": ">=2.0.0b2; extra == \"trugen\"",
+      "name": "livekit-plugins-thunderphone",
+      "requirement": ">=1.9.6; extra == \"thunderphone\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-turn-detector",
+      "requirement": ">=1.9.6; extra == \"turn-detector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-typecast",
+      "requirement": ">=1.9.6; extra == \"typecast\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-typesafe",
+      "requirement": ">=1.9.6; extra == \"typesafe\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-ultravox",
-      "requirement": ">=2.0.0b2; extra == \"ultravox\"",
+      "requirement": ">=1.9.6; extra == \"ultravox\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-upliftai",
-      "requirement": ">=2.0.0b2; extra == \"upliftai\"",
+      "requirement": ">=1.9.6; extra == \"upliftai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-vakyam",
-      "requirement": ">=2.0.0b2; extra == \"vakyam\"",
+      "requirement": ">=1.9.6; extra == \"vakyam\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-vlmrun",
+      "requirement": ">=1.9.6; extra == \"vlmrun\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-plugins-xai",
-      "requirement": ">=2.0.0b2; extra == \"xai\"",
+      "requirement": ">=1.9.6; extra == \"xai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-plugins-zoom-ai",
+      "requirement": ">=1.9.6; extra == \"zoom-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "livekit-protocol",
-      "requirement": "<3,>=2.0.1",
+      "requirement": "==2.0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "mcp",
+      "requirement": "<3,>=2.2; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nest-asyncio",
+      "requirement": ">=1.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26.0; extra == \"codecs\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
@@ -514,8 +670,44 @@
       "optional": false
     },
     {
+      "name": "openai",
+      "requirement": "<4,>=3.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "opentelemetry-api",
       "requirement": "<1.46,>=1.45",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": "<1.46,>=1.45",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<1.46,>=1.45",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.3.0; python_version < \"3.11\" and extra == \"images\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=13.0.0; python_version >= \"3.11\" and extra == \"images\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -538,8 +730,32 @@
       "optional": false
     },
     {
-      "name": "starlette",
-      "requirement": ">=0.40",
+      "name": "pyjwt",
+      "requirement": ">=2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sounddevice",
+      "requirement": ">=0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typer",
+      "requirement": ">=0.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "types-protobuf",
+      "requirement": ">=4",
       "kind": "runtime",
       "optional": false
     },
@@ -548,14 +764,20 @@
       "requirement": ">=4.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "watchfiles",
+      "requirement": ">=1.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/livekit-agents/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

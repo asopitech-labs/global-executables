@@ -4,26 +4,26 @@
   "package": "khoj",
   "first_version": {
     "version": "1.16.1.dev16",
-    "published_at": "2024-07-16T16:44:02Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-07-16T16:44:02.575758Z",
+    "source_url": "https://pypi.org/pypi/khoj/json"
   },
   "last_version": {
     "version": "2.0.0b29.dev12",
-    "published_at": "2026-08-02T01:59:16Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-02T01:59:16.133090Z",
+    "source_url": "https://pypi.org/pypi/khoj/json"
   },
-  "dependency_version": "2.0.0b29.dev12",
+  "dependency_version": "1.42.10",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiohttp",
-      "requirement": "~=3.14.1",
+      "requirement": "~=3.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "anthropic",
-      "requirement": "==0.75.0",
+      "requirement": "==0.52.0",
       "kind": "runtime",
       "optional": false
     },
@@ -41,7 +41,7 @@
     },
     {
       "name": "authlib",
-      "requirement": "==1.6.12",
+      "requirement": "==1.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -50,6 +50,12 @@
       "requirement": "~=4.12.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "black",
+      "requirement": ">=23.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "boto3",
@@ -62,12 +68,6 @@
       "requirement": ">=1.34.57; extra == \"prod\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "click",
-      "requirement": "<8.2.2",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "cron-descriptor",
@@ -95,7 +95,7 @@
     },
     {
       "name": "django",
-      "requirement": "==5.1.15",
+      "requirement": "==5.1.10",
       "kind": "runtime",
       "optional": false
     },
@@ -173,7 +173,7 @@
     },
     {
       "name": "google-genai",
-      "requirement": "==1.52.0",
+      "requirement": "==1.11.0",
       "kind": "runtime",
       "optional": false
     },
@@ -215,19 +215,25 @@
     },
     {
       "name": "langchain-community",
-      "requirement": "==0.3.31",
+      "requirement": "==0.3.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "langchain-text-splitters",
-      "requirement": "==0.3.11",
+      "requirement": "==0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "llama-cpp-python",
+      "requirement": "==0.2.88",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "lxml",
-      "requirement": "==6.1.0",
+      "requirement": "==4.9.3",
       "kind": "runtime",
       "optional": false
     },
@@ -245,13 +251,7 @@
     },
     {
       "name": "markdownify",
-      "requirement": "~=0.14.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "mcp",
-      "requirement": ">=1.23.0",
+      "requirement": "~=0.11.6",
       "kind": "runtime",
       "optional": false
     },
@@ -263,7 +263,7 @@
     },
     {
       "name": "openai",
-      "requirement": "<3.0.0,>=2.0.0",
+      "requirement": ">=1.86.0",
       "kind": "runtime",
       "optional": false
     },
@@ -305,7 +305,7 @@
     },
     {
       "name": "pillow",
-      "requirement": ">=12.2.0",
+      "requirement": "~=10.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -324,12 +324,6 @@
     {
       "name": "psycopg2-binary",
       "requirement": "==2.9.9",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pyasn1",
-      "requirement": ">=0.6.3",
       "kind": "runtime",
       "optional": false
     },
@@ -377,7 +371,7 @@
     },
     {
       "name": "python-multipart",
-      "requirement": ">=0.0.31",
+      "requirement": ">=0.0.7",
       "kind": "runtime",
       "optional": false
     },
@@ -395,19 +389,19 @@
     },
     {
       "name": "rapidocr-onnxruntime",
-      "requirement": "==1.4.4",
+      "requirement": "==1.3.24",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "requests",
-      "requirement": ">=2.33.0",
+      "requirement": ">=2.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "resend",
-      "requirement": "==1.2.0",
+      "requirement": "==1.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -416,12 +410,6 @@
       "requirement": ">=13.3.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "ruff",
-      "requirement": ">=0.12.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "schedule",
@@ -467,7 +455,7 @@
     },
     {
       "name": "transformers",
-      "requirement": ">=4.53.0",
+      "requirement": ">=4.51.0",
       "kind": "runtime",
       "optional": false
     },
@@ -491,7 +479,7 @@
     },
     {
       "name": "uvicorn",
-      "requirement": ">=0.31.1",
+      "requirement": "==0.30.6",
       "kind": "runtime",
       "optional": false
     },
@@ -505,9 +493,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/khoj/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

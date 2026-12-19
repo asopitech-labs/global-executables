@@ -4,15 +4,15 @@
   "package": "llmslim",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-06-15T21:06:26Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-06-15T21:06:26.122853Z",
+    "source_url": "https://pypi.org/pypi/llmslim/json"
   },
   "last_version": {
     "version": "1.0.0rc1",
-    "published_at": "2026-12-07T07:40:50Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-07T07:40:50.243563Z",
+    "source_url": "https://pypi.org/pypi/llmslim/json"
   },
-  "dependency_version": "1.0.0rc1",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,7 @@
     },
     {
       "name": "gptme",
-      "requirement": ">=0.34; extra == \"gptme\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "griffe",
-      "requirement": "==2.3.0; extra == \"dev\"",
+      "requirement": ">=0.34; python_version >= \"3.10\" and extra == \"gptme\"",
       "kind": "optional",
       "optional": true
     },
@@ -65,37 +59,25 @@
     },
     {
       "name": "httpx",
-      "requirement": "<1,>=0.27; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
       "requirement": "<1,>=0.27; extra == \"zoho\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "httpx2",
-      "requirement": "<3,>=2.5; extra == \"agents\"",
+      "requirement": "<3,>=2.5; python_version >= \"3.10\" and extra == \"agents\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "httpx2",
-      "requirement": "<3,>=2.5; extra == \"all\"",
+      "requirement": "<3,>=2.5; python_version >= \"3.10\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "httpx2",
-      "requirement": "<3,>=2.5; extra == \"mcp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "hypothesis",
-      "requirement": ">=6.100; extra == \"dev\"",
+      "requirement": "<3,>=2.5; python_version >= \"3.10\" and extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -107,13 +89,13 @@
     },
     {
       "name": "langchain",
-      "requirement": "<2,>=1.0; extra == \"all\"",
+      "requirement": "<2,>=1.0; python_version >= \"3.10\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "langchain",
-      "requirement": "<2,>=1.0; extra == \"langchain-agents\"",
+      "requirement": "<2,>=1.0; python_version >= \"3.10\" and extra == \"langchain-agents\"",
       "kind": "optional",
       "optional": true
     },
@@ -131,31 +113,31 @@
     },
     {
       "name": "llama-index-core",
-      "requirement": ">=0.12; extra == \"all\"",
+      "requirement": ">=0.12; python_version >= \"3.10\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "llama-index-core",
-      "requirement": ">=0.12; extra == \"llamaindex\"",
+      "requirement": ">=0.12; python_version >= \"3.10\" and extra == \"llamaindex\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mcp",
-      "requirement": "<3,>=2.0; extra == \"agents\"",
+      "requirement": "<3,>=2.0; python_version >= \"3.10\" and extra == \"agents\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mcp",
-      "requirement": "<3,>=2.0; extra == \"all\"",
+      "requirement": "<3,>=2.0; python_version >= \"3.10\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mcp",
-      "requirement": "<3,>=2.0; extra == \"mcp\"",
+      "requirement": "<3,>=2.0; python_version >= \"3.10\" and extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -197,13 +179,13 @@
     },
     {
       "name": "openai-agents",
-      "requirement": "<1,>=0.11; extra == \"agents\"",
+      "requirement": "<1,>=0.11; python_version >= \"3.10\" and extra == \"agents\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "openai-agents",
-      "requirement": "<1,>=0.11; extra == \"all\"",
+      "requirement": "<1,>=0.11; python_version >= \"3.10\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -233,25 +215,37 @@
     },
     {
       "name": "pydantic-ai-slim",
-      "requirement": ">=1.0; extra == \"all\"",
+      "requirement": ">=1.0; python_version >= \"3.10\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic-ai-slim",
-      "requirement": ">=1.0; extra == \"pydantic-ai\"",
+      "requirement": ">=1.0; python_version >= \"3.10\" and extra == \"pydantic-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pymongo",
-      "requirement": "<5,>=4.13; extra == \"all\"",
+      "requirement": "<4.13,>=4.10; python_version < \"3.9\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pymongo",
-      "requirement": "<5,>=4.13; extra == \"mongodb\"",
+      "requirement": "<4.13,>=4.10; python_version < \"3.9\" and extra == \"mongodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymongo",
+      "requirement": "<5,>=4.13; python_version >= \"3.9\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymongo",
+      "requirement": "<5,>=4.13; python_version >= \"3.9\" and extra == \"mongodb\"",
       "kind": "optional",
       "optional": true
     },
@@ -281,7 +275,7 @@
     },
     {
       "name": "ruff",
-      "requirement": "==0.17.5; extra == \"dev\"",
+      "requirement": "==0.16.10; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -365,13 +359,13 @@
     },
     {
       "name": "torch",
-      "requirement": ">=2.0; extra == \"transformers-cache\"",
+      "requirement": ">=2.0; python_version >= \"3.10\" and extra == \"transformers-cache\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "transformers",
-      "requirement": "<6,>=4.53; extra == \"transformers-cache\"",
+      "requirement": "<6,>=4.53; python_version >= \"3.10\" and extra == \"transformers-cache\"",
       "kind": "optional",
       "optional": true
     },
@@ -397,9 +391,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/llmslim/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

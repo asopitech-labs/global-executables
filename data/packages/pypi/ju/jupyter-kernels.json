@@ -4,15 +4,15 @@
   "package": "jupyter-kernels",
   "first_version": {
     "version": "0.0.2",
-    "published_at": "2023-01-19T14:21:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-01-19T14:21:36.468892Z",
+    "source_url": "https://pypi.org/pypi/jupyter-kernels/json"
   },
   "last_version": {
     "version": "1.2.23",
-    "published_at": "2026-09-16T04:54:51Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-09-16T04:54:51.953441Z",
+    "source_url": "https://pypi.org/pypi/jupyter-kernels/json"
   },
-  "dependency_version": "1.10.0",
+  "dependency_version": "1.2.23",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,14 +22,20 @@
       "optional": true
     },
     {
-      "name": "datalayer",
+      "name": "datalayer-core",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "jupyter-client",
-      "requirement": "==8.6.0",
+      "requirement": ">=8.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jupyter-console",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -41,13 +47,19 @@
     },
     {
       "name": "jupyter-server",
-      "requirement": ">=2.10",
+      "requirement": "<3,>=2.10",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "jupyterlab",
+      "name": "keyring",
       "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prompt-toolkit",
+      "requirement": ">=3.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -80,14 +92,38 @@
       "requirement": "; extra == \"test\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "questionary",
+      "requirement": ">=2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rich",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "websocket-client",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/jupyter-kernels/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

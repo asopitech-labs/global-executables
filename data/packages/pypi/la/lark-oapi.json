@@ -4,17 +4,29 @@
   "package": "lark-oapi",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2023-07-19T06:18:28Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-07-19T06:18:28.140628Z",
+    "source_url": "https://pypi.org/pypi/lark-oapi/json"
   },
   "last_version": {
     "version": "1.9.0",
-    "published_at": "2026-11-25T03:13:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-25T03:13:20.447683Z",
+    "source_url": "https://pypi.org/pypi/lark-oapi/json"
   },
-  "dependency_version": "2.0.0.dev4",
+  "dependency_version": "1.9.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aiohttp",
+      "requirement": ">=3.8; extra == \"aiohttp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.100; extra == \"fastapi\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "Flask",
       "requirement": ">=2; extra == \"flask\"",
@@ -34,6 +46,18 @@
       "optional": false
     },
     {
+      "name": "pytest",
+      "requirement": ">=7; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.21; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "requests",
       "requirement": ">=2.25",
       "kind": "runtime",
@@ -46,8 +70,14 @@
       "optional": false
     },
     {
+      "name": "uvicorn",
+      "requirement": ">=0.23; extra == \"fastapi\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "websockets",
-      "requirement": "<14,>=11",
+      "requirement": "<16,>=11",
       "kind": "runtime",
       "optional": false
     }
@@ -55,9 +85,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/lark-oapi/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

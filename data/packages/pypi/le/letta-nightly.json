@@ -4,158 +4,110 @@
   "package": "letta-nightly",
   "first_version": {
     "version": "0.1.7.dev20240924104148",
-    "published_at": "2024-09-24T10:41:50Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-09-24T10:41:50.921762Z",
+    "source_url": "https://pypi.org/pypi/letta-nightly/json"
   },
   "last_version": {
     "version": "0.16.8.dev20260815104337",
-    "published_at": "2026-08-15T10:43:42Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-15T10:43:42.521103Z",
+    "source_url": "https://pypi.org/pypi/letta-nightly/json"
   },
-  "dependency_version": "0.16.8.dev20260815104337",
+  "dependency_version": "0.11.5",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aioboto3",
-      "requirement": ">=14.3.0; extra == \"bedrock\"",
+      "requirement": "<15.0.0,>=14.3.0; extra == \"bedrock\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "aiofiles",
-      "requirement": ">=24.1.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "aiomultiprocess",
-      "requirement": ">=0.9.1",
+      "requirement": "<0.10.0,>=0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "aiosqlite",
-      "requirement": ">=0.21.0; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "aiosqlite",
-      "requirement": ">=0.21.0; extra == \"sqlite\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "alembic",
-      "requirement": ">=1.13.3",
+      "requirement": "<2.0.0,>=1.13.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "anthropic",
-      "requirement": ">=0.75.0",
+      "requirement": "<0.50.0,>=0.49.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "apscheduler",
-      "requirement": ">=3.11.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "async-lru",
-      "requirement": ">=2.0.5; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "async-lru",
-      "requirement": ">=2.0.5",
+      "requirement": "<4.0.0,>=3.11.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "asyncpg",
-      "requirement": ">=0.30.0; extra == \"postgres\"",
+      "requirement": "<0.31.0,>=0.30.0; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "autoflake",
+      "requirement": "<3.0.0,>=2.3.0; extra == \"dev\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "black",
-      "requirement": ">=24.2.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "<25.0.0,>=24.2.0; extra == \"dev\" or extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "boto3",
-      "requirement": ">=1.36.24; extra == \"bedrock\"",
+      "requirement": "<2.0.0,>=1.36.24; extra == \"bedrock\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "brotli",
-      "requirement": ">=1.1.0",
+      "requirement": "<2.0.0,>=1.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "certifi",
-      "requirement": ">=2025.6.15",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "clickhouse-connect",
-      "requirement": ">=0.10.0",
+      "requirement": "<2026.0.0,>=2025.6.15",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "colorama",
-      "requirement": ">=0.4.6",
+      "requirement": "<0.5.0,>=0.4.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "datadog",
-      "requirement": ">=0.49.1",
+      "name": "composio-core",
+      "requirement": "<0.8.0,>=0.7.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "datamodel-code-generator",
-      "requirement": ">=0.25.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ddtrace",
-      "requirement": ">=4.2.1; extra == \"profiling\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ddtrace",
-      "requirement": ">=4.2.1",
+      "requirement": "<0.26.0,>=0.25.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "demjson3",
-      "requirement": ">=3.0.6",
+      "requirement": "<4.0.0,>=3.0.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "docker",
-      "requirement": ">=7.1.0; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "docker",
-      "requirement": ">=7.1.0; extra == \"external-tools\"",
+      "requirement": "<8.0.0,>=7.1.0; extra == \"external-tools\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -167,205 +119,175 @@
     },
     {
       "name": "e2b-code-interpreter",
-      "requirement": ">=1.0.3; extra == \"cloud-tool-sandbox\"",
+      "requirement": "<2.0.0,>=1.0.3; extra == \"cloud-tool-sandbox\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "exa-py",
-      "requirement": ">=1.15.4; extra == \"external-tools\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "exa-py",
-      "requirement": ">=1.15.4",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "faker",
-      "requirement": ">=36.1.0",
+      "requirement": "<37.0.0,>=36.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.115.6; extra == \"desktop\"",
+      "requirement": "<0.116.0,>=0.115.6; extra == \"server\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "fastapi",
-      "requirement": ">=0.115.6; extra == \"server\"",
+      "name": "firecrawl-py",
+      "requirement": "<3.0.0,>=2.8.0; extra == \"external-tools\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "fastmcp",
-      "requirement": ">=2.12.5",
-      "kind": "runtime",
-      "optional": false
+      "name": "google-cloud-profiler",
+      "requirement": "<5.0.0,>=4.1.0; extra == \"experimental\" or extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "google-genai",
-      "requirement": ">=1.52.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "<2.0.0,>=1.15.0; extra == \"google\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "granian",
-      "requirement": ">=2.3.2; extra == \"experimental\"",
+      "requirement": "<3.0.0,>=2.3.2; extra == \"experimental\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "grpcio",
-      "requirement": ">=1.68.1",
+      "requirement": "<2.0.0,>=1.68.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "grpcio-tools",
-      "requirement": ">=1.68.1",
+      "requirement": "<2.0.0,>=1.68.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "html2text",
-      "requirement": ">=2020.1.16",
+      "requirement": "<2021.0.0,>=2020.1.16",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "httpx",
-      "requirement": ">=0.28.0",
+      "requirement": "<0.29.0,>=0.28.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "httpx-sse",
-      "requirement": ">=0.4.0",
+      "requirement": "<0.5.0,>=0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "ipdb",
-      "requirement": ">=0.13.13; extra == \"dev\"",
+      "name": "isort",
+      "requirement": "<6.0.0,>=5.13.2; extra == \"dev\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "ipykernel",
-      "requirement": ">=6.29.5; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "langchain",
-      "requirement": ">=0.3.7; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
+      "name": "jinja2",
+      "requirement": "<4.0.0,>=3.1.5",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "langchain",
-      "requirement": ">=0.3.7; extra == \"external-tools\"",
+      "requirement": "<0.4.0,>=0.3.7; extra == \"external-tools\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "langchain-community",
-      "requirement": ">=0.3.7; extra == \"desktop\"",
+      "requirement": "<0.4.0,>=0.3.7; extra == \"external-tools\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "langchain-community",
-      "requirement": ">=0.3.7; extra == \"external-tools\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "letta-client",
-      "requirement": ">=1.7.12",
+      "name": "letta_client",
+      "requirement": "<0.2.0,>=0.1.277",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "llama-index",
-      "requirement": ">=0.12.2",
+      "requirement": "<0.13.0,>=0.12.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "llama-index-embeddings-openai",
-      "requirement": ">=0.3.1",
+      "requirement": "<0.4.0,>=0.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "locust",
-      "requirement": ">=2.31.5; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "magika",
-      "requirement": ">=0.6.2; extra == \"desktop\"",
+      "requirement": "<3.0.0,>=2.31.5; extra == \"dev\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "markitdown",
-      "requirement": ">=0.1.2",
+      "requirement": "<0.2.0,>=0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marshmallow-sqlalchemy",
-      "requirement": ">=1.4.1",
+      "requirement": "<2.0.0,>=1.4.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "matplotlib",
-      "requirement": ">=3.10.1",
+      "requirement": "<4.0.0,>=3.10.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mcp",
-      "requirement": ">=1.9.4",
+      "requirement": "<2.0.0,>=1.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mistralai",
-      "requirement": ">=1.8.1",
+      "requirement": "<2.0.0,>=1.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "modal",
-      "requirement": ">=1.1.0; extra == \"modal\"",
+      "requirement": "<2.0.0,>=1.1.0; extra == \"cloud-tool-sandbox\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "nltk",
-      "requirement": ">=3.8.1",
+      "requirement": "<4.0.0,>=3.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": ">=2.1.0",
+      "requirement": "<3.0.0,>=2.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "openai",
-      "requirement": ">=2.24.0",
+      "requirement": "<2.0.0,>=1.99.9",
       "kind": "runtime",
       "optional": false
     },
@@ -401,181 +323,139 @@
     },
     {
       "name": "orjson",
-      "requirement": ">=3.11.1",
+      "requirement": "<4.0.0,>=3.11.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pathvalidate",
-      "requirement": ">=3.2.1",
+      "requirement": "<4.0.0,>=3.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pexpect",
-      "requirement": ">=4.9.0; extra == \"dev\"",
+      "requirement": "<5.0.0,>=4.9.0; extra == \"dev\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pg8000",
-      "requirement": ">=1.30.3; extra == \"postgres\"",
+      "requirement": "<2.0.0,>=1.30.3; extra == \"postgres\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pgvector",
-      "requirement": ">=0.2.3; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pgvector",
-      "requirement": ">=0.2.3; extra == \"postgres\"",
+      "requirement": "<0.3.0,>=0.2.3; extra == \"postgres\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pinecone",
-      "requirement": ">=7.3.0; extra == \"pinecone\"",
+      "requirement": "<8.0.0,>=7.3.0; extra == \"pinecone\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pre-commit",
-      "requirement": ">=3.5.0; extra == \"dev\"",
+      "requirement": "<4.0.0,>=3.5.0; extra == \"dev\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "prettytable",
-      "requirement": ">=3.9.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "psutil",
-      "requirement": ">=5.9.0",
+      "requirement": "<4.0.0,>=3.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "psycopg2",
-      "requirement": ">=2.9.10; extra == \"postgres\"",
+      "requirement": "<3.0.0,>=2.9.10; extra == \"postgres\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "psycopg2-binary",
-      "requirement": ">=2.9.10; extra == \"postgres\"",
+      "requirement": "<3.0.0,>=2.9.10; extra == \"postgres\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.10.6",
+      "requirement": "<3.0.0,>=2.10.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic-settings",
-      "requirement": ">=2.2.1",
+      "requirement": "<3.0.0,>=2.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyhumps",
-      "requirement": ">=3.8.0",
+      "requirement": "<4.0.0,>=3.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyright",
-      "requirement": ">=1.1.347; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "<2.0.0,>=1.1.347; extra == \"dev\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": ">=0.24.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-json-report",
-      "requirement": ">=1.5.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-mock",
-      "requirement": ">=3.14.0; extra == \"dev\"",
+      "requirement": "<0.25.0,>=0.24.0; extra == \"dev\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-order",
-      "requirement": ">=1.2.0; extra == \"dev\"",
+      "requirement": "<2.0.0,>=1.2.0; extra == \"dev\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "python-box",
-      "requirement": ">=7.1.1",
+      "requirement": "<8.0.0,>=7.1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "python-multipart",
-      "requirement": ">=0.0.19",
+      "requirement": "<0.0.20,>=0.0.19",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pytz",
-      "requirement": ">=2023.3.post1",
+      "requirement": "<2024.0,>=2023.3.post1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyyaml",
-      "requirement": ">=6.0.1",
+      "requirement": "<7.0.0,>=6.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "questionary",
-      "requirement": ">=2.0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "readability-lxml",
-      "requirement": null,
+      "requirement": "<3.0.0,>=2.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "redis",
-      "requirement": ">=6.2.0; extra == \"redis\"",
+      "requirement": "<7.0.0,>=6.2.0; extra == \"redis\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "rich",
-      "requirement": ">=13.9.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ruff",
-      "requirement": ">=0.12.10",
+      "requirement": "<14.0.0,>=13.9.4",
       "kind": "runtime",
       "optional": false
     },
@@ -587,139 +467,85 @@
     },
     {
       "name": "setuptools",
-      "requirement": ">=70",
+      "requirement": "<71,>=70",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sqlalchemy",
-      "requirement": ">=2.0.41",
+      "requirement": "<3.0.0,>=2.0.41",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sqlalchemy-json",
-      "requirement": ">=0.7.0",
+      "requirement": "<0.8.0,>=0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sqlalchemy-utils",
-      "requirement": ">=0.41.2",
+      "requirement": "<0.42.0,>=0.41.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sqlite-vec",
-      "requirement": ">=0.1.7a2; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sqlite-vec",
-      "requirement": ">=0.1.7a2; extra == \"sqlite\"",
+      "requirement": "<0.2.0,>=0.1.7a2; extra == \"desktop\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sqlmodel",
-      "requirement": ">=0.0.16",
+      "requirement": "<0.0.17,>=0.0.16",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "structlog",
-      "requirement": ">=25.4.0",
+      "requirement": "<26.0.0,>=25.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tavily-python",
-      "requirement": ">=0.7.2",
+      "requirement": "<0.8.0,>=0.7.2",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "temporalio",
-      "requirement": ">=1.8.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tiktoken",
-      "requirement": ">=0.11.0; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "tqdm",
-      "requirement": ">=4.66.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "trafilatura",
-      "requirement": null,
+      "requirement": "<5.0.0,>=4.66.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "turbopuffer",
-      "requirement": ">=0.5.17; extra == \"external-tools\"",
+      "requirement": "<0.6.0,>=0.5.17; extra == \"all\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "ty",
-      "requirement": ">=0.0.17",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "typer",
-      "requirement": ">=0.15.2",
+      "requirement": "<0.16.0,>=0.15.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "uvicorn",
-      "requirement": "==0.29.0; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "uvicorn",
-      "requirement": "==0.29.0; extra == \"server\"",
+      "requirement": "<0.25.0,>=0.24.0.post1; extra == \"server\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "uvloop",
-      "requirement": ">=0.21.0; extra == \"experimental\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "websockets",
-      "requirement": "; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "websockets",
-      "requirement": "; extra == \"server\"",
+      "requirement": "<0.22.0,>=0.21.0; sys_platform != \"win32\" and (extra == \"experimental\" or extra == \"all\")",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "wikipedia",
-      "requirement": ">=1.4.0; extra == \"desktop\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "wikipedia",
-      "requirement": ">=1.4.0; extra == \"external-tools\"",
+      "requirement": "<2.0.0,>=1.4.0; extra == \"external-tools\" or extra == \"tests\" or extra == \"desktop\" or extra == \"all\"",
       "kind": "optional",
       "optional": true
     }
@@ -727,9 +553,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/letta-nightly/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

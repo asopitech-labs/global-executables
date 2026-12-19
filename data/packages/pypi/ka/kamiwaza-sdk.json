@@ -4,15 +4,15 @@
   "package": "kamiwaza-sdk",
   "first_version": {
     "version": "0.5.0",
-    "published_at": "2025-08-28T22:35:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-08-28T22:35:13.938161Z",
+    "source_url": "https://pypi.org/pypi/kamiwaza-sdk/json"
   },
   "last_version": {
-    "version": "1.4.3",
-    "published_at": "2026-12-09T00:29:38Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.5.0",
+    "published_at": "2026-12-18T17:56:53.902497Z",
+    "source_url": "https://pypi.org/pypi/kamiwaza-sdk/json"
   },
-  "dependency_version": "1.4.3",
+  "dependency_version": "1.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -53,13 +53,25 @@
     },
     {
       "name": "fastapi",
-      "requirement": "<1.0.0,>=0.136.3; extra == \"connector\"",
+      "requirement": "<1.0.0,>=0.136.3; python_version < \"3.11\" and extra == \"connector\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "fastapi",
-      "requirement": "<1.0.0,>=0.136.3",
+      "requirement": "<1.0.0,>=0.163.2; python_version >= \"3.11\" and extra == \"connector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0.0,>=0.136.3; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0.0,>=0.163.2; python_version >= \"3.11\"",
       "kind": "runtime",
       "optional": false
     },
@@ -199,9 +211,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/kamiwaza-sdk/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

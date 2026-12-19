@@ -4,15 +4,15 @@
   "package": "lm-eval",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2021-09-02T02:28:24Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-09-02T02:28:24.540829Z",
+    "source_url": "https://pypi.org/pypi/lm-eval/json"
   },
   "last_version": {
     "version": "0.4.13",
-    "published_at": "2026-08-31T20:42:37Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-31T20:42:37.071106Z",
+    "source_url": "https://pypi.org/pypi/lm-eval/json"
   },
-  "dependency_version": "0.5.0.dev1",
+  "dependency_version": "0.4.13",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,6 +30,12 @@
     {
       "name": "aiohttp",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiohttp",
+      "requirement": "; extra == \"litellm\"",
       "kind": "optional",
       "optional": true
     },
@@ -62,6 +68,12 @@
       "requirement": "==2.14.0; extra == \"japanese-leaderboard\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "evaluate",
+      "requirement": ">=0.4.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "fugashi",
@@ -142,6 +154,12 @@
       "optional": true
     },
     {
+      "name": "litellm",
+      "requirement": "<1.85,>=1.60; extra == \"litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "lm_eval",
       "requirement": "; extra == \"tasks\"",
       "kind": "optional",
@@ -185,6 +203,18 @@
     },
     {
       "name": "numpy",
+      "requirement": "; extra == \"onnxruntime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "; extra == \"onnxruntime-genai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
       "requirement": "; extra == \"wandb\"",
       "kind": "optional",
       "optional": true
@@ -196,8 +226,26 @@
       "optional": false
     },
     {
+      "name": "onnxruntime",
+      "requirement": ">=1.23; extra == \"onnxruntime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime-genai",
+      "requirement": "; extra == \"onnxruntime-genai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "optimum",
       "requirement": "; extra == \"optimum\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optimum-habana",
+      "requirement": "; extra == \"habana\"",
       "kind": "optional",
       "optional": true
     },
@@ -232,6 +280,12 @@
       "optional": true
     },
     {
+      "name": "pillow",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pycountry",
       "requirement": "; extra == \"multilingual\"",
       "kind": "optional",
@@ -251,7 +305,7 @@
     },
     {
       "name": "pytest",
-      "requirement": "; extra == \"dev\"",
+      "requirement": ">=9.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -282,6 +336,12 @@
     {
       "name": "requests",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "; extra == \"litellm\"",
       "kind": "optional",
       "optional": true
     },
@@ -382,6 +442,12 @@
       "optional": true
     },
     {
+      "name": "tenacity",
+      "requirement": "; extra == \"litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tiktoken",
       "requirement": "; extra == \"api\"",
       "kind": "optional",
@@ -413,9 +479,33 @@
     },
     {
       "name": "tqdm",
+      "requirement": "; extra == \"litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tqdm",
       "requirement": ">=4.59.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "trackio",
+      "requirement": ">=0.23.0; extra == \"trackio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"onnxruntime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"onnxruntime-genai\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "transformers",
@@ -437,7 +527,7 @@
     },
     {
       "name": "vllm",
-      "requirement": ">=0.4.2; extra == \"vllm\"",
+      "requirement": ">=0.18; extra == \"vllm\"",
       "kind": "optional",
       "optional": true
     },
@@ -475,9 +565,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/lm-eval/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -3,361 +3,91 @@
   "ecosystem": "pypi",
   "package": "julep",
   "first_version": {
-    "version": "0.2.1",
-    "published_at": "2010-01-30T17:30:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0",
+    "published_at": "2024-01-23T09:33:58.516800Z",
+    "source_url": "https://pypi.org/pypi/julep/json"
   },
   "last_version": {
     "version": "3.0.0rc6",
-    "published_at": "2026-07-29T13:37:55Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-07-29T13:37:55.509703Z",
+    "source_url": "https://pypi.org/pypi/julep/json"
   },
-  "dependency_version": "3.0.0rc6",
+  "dependency_version": "2.21.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "any-llm-sdk",
-      "requirement": ">=1.17; python_version >= \"3.11\" and extra == \"provider-smoke\"",
+      "name": "aiohttp",
+      "requirement": "; extra == \"aiohttp\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "any-llm-sdk",
-      "requirement": ">=1.17; python_version >= \"3.11\" and extra == \"providers\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "any-llm-sdk",
-      "requirement": ">=1.17; python_version >= \"3.11\" and extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "boto3",
-      "requirement": ">=1.34; extra == \"store\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "click",
-      "requirement": ">=8.1",
+      "name": "anyio",
+      "requirement": "<5,>=3.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "cryptography",
-      "requirement": ">=42; extra == \"mcp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=42; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=42; extra == \"store\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=42; extra == \"temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=42; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "dbos",
-      "requirement": ">=2.18; python_version >= \"3.11\" and extra == \"dbos\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "dbos",
-      "requirement": ">=2.18; python_version >= \"3.11\" and extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "fastapi",
-      "requirement": ">=0.115; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "fastapi",
-      "requirement": ">=0.115; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.24; extra == \"cma\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.24; extra == \"http\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.24; extra == \"mcp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.24; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.24; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jinja2",
-      "requirement": ">=3.1; extra == \"dotctx\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jinja2",
-      "requirement": ">=3.1; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jsonschema",
-      "requirement": ">=4.21",
+      "name": "distro",
+      "requirement": "<2,>=1.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "julep",
-      "requirement": "; extra == \"dev\"",
+      "name": "httpx",
+      "requirement": "<1,>=0.23.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx-aiohttp",
+      "requirement": ">=0.1.8; extra == \"aiohttp\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "julep",
-      "requirement": "; extra == \"provider-smoke\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "litellm",
-      "requirement": "<2,>=1.61; extra == \"litellm\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mcp",
-      "requirement": "<2,>=1.9; extra == \"mcp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mcp",
-      "requirement": "<2,>=1.9; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mypy",
-      "requirement": ">=1.10; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": ">=1.20; extra == \"langfuse\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": ">=1.20; extra == \"otel\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": ">=1.20; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": ">=1.20; extra == \"langfuse\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": ">=1.20; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-sdk",
-      "requirement": ">=1.20; extra == \"langfuse\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-sdk",
-      "requirement": ">=1.20; extra == \"otel\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-sdk",
-      "requirement": ">=1.20; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "psycopg",
-      "requirement": ">=3.2; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "psycopg",
-      "requirement": ">=3.2; extra == \"test-no-temporal\"",
+      "name": "julep-cli",
+      "requirement": ">=0.1.11; python_version >= \"3.11\" and extra == \"cli\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": ">=2; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "PyJWT",
-      "requirement": ">=2.8; extra == \"mcp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "PyJWT",
-      "requirement": ">=2.8; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": ">=7; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "PyYAML",
-      "requirement": ">=6.0",
+      "requirement": "<3,>=1.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "ruff",
-      "requirement": ">=0.5; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sse-starlette",
-      "requirement": ">=2; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sse-starlette",
-      "requirement": ">=2; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "temporalio",
-      "requirement": ">=1.20; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "temporalio",
-      "requirement": ">=1.20; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "temporalio",
-      "requirement": ">=1.20; extra == \"temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "typer",
-      "requirement": ">=0.12; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "typer",
-      "requirement": ">=0.12",
+      "name": "python-dotenv",
+      "requirement": "<1.1,>=1.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "types-PyYAML",
-      "requirement": ">=6.0; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
+      "name": "ruamel-yaml",
+      "requirement": "<0.19,>=0.18.6",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "uvicorn",
-      "requirement": ">=0.30; extra == \"server\"",
-      "kind": "optional",
-      "optional": true
+      "name": "sniffio",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "uvicorn",
-      "requirement": ">=0.30; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "wasmtime",
-      "requirement": "<46,>=45; extra == \"test-no-temporal\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "wasmtime",
-      "requirement": "<46,>=45; extra == \"wasm\"",
-      "kind": "optional",
-      "optional": true
+      "name": "typing-extensions",
+      "requirement": "<5,>=4.10",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/julep/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

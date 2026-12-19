@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "koyeb-sdk",
   "first_version": {
-    "version": "2025.7.0",
-    "published_at": "2025-10-23T07:30:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.0.1",
+    "published_at": "2025-10-29T16:23:47.066280Z",
+    "source_url": "https://pypi.org/pypi/koyeb-sdk/json"
   },
   "last_version": {
     "version": "1.7.0",
-    "published_at": "2026-11-26T10:05:50Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-26T10:05:50.779436Z",
+    "source_url": "https://pypi.org/pypi/koyeb-sdk/json"
   },
-  "dependency_version": "2025.7.0",
+  "dependency_version": "1.7.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "httpx",
+      "requirement": ">=0.28.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "pydantic",
       "requirement": ">=2",
@@ -22,10 +28,22 @@
       "optional": false
     },
     {
+      "name": "PySocks",
+      "requirement": ">=1.7.1; extra == \"socks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "python-dateutil",
       "requirement": ">=2.8.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "socksio",
+      "requirement": ">=1.0.0; extra == \"socks\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "typing-extensions",
@@ -38,14 +56,20 @@
       "requirement": "<3.0.0,>=2.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "websockets",
+      "requirement": ">=15.0.1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/koyeb-sdk/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

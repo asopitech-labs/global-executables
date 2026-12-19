@@ -4,56 +4,56 @@
   "package": "khive",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2025-04-22T05:18:06Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-04-22T05:18:06.876145Z",
+    "source_url": "https://pypi.org/pypi/khive/json"
   },
   "last_version": {
     "version": "0.28.0",
-    "published_at": "2026-12-10T03:33:42Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-10T03:33:42.761840Z",
+    "source_url": "https://pypi.org/pypi/khive/json"
   },
-  "dependency_version": "1.0.0rc1",
+  "dependency_version": "0.28.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "httpx",
-      "requirement": "<1,>=0.27",
-      "kind": "runtime",
-      "optional": false
+      "name": "blake3",
+      "requirement": ">=1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "mypy",
-      "requirement": ">=1.10; extra == \"dev\"",
+      "name": "httpx",
+      "requirement": ">=0.27; extra == \"cloud\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2,>=1.2; extra == \"cloud\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": "<3,>=2.0",
+      "requirement": ">=2.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pytest",
-      "requirement": ">=8.0; extra == \"dev\"",
+      "requirement": ">=8; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest-asyncio",
-      "requirement": ">=0.23; extra == \"dev\"",
+      "name": "starlette",
+      "requirement": ">=0.37; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "respx",
-      "requirement": ">=0.21; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ruff",
-      "requirement": ">=0.4; extra == \"dev\"",
+      "name": "uvicorn",
+      "requirement": ">=0.30; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     }
@@ -61,9 +61,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/khive/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }

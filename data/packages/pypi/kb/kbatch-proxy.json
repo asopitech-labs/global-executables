@@ -4,15 +4,15 @@
   "package": "kbatch-proxy",
   "first_version": {
     "version": "0.2.0",
-    "published_at": "2021-11-05T21:32:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-11-05T21:32:21.498519Z",
+    "source_url": "https://pypi.org/pypi/kbatch-proxy/json"
   },
   "last_version": {
     "version": "0.5.0b1",
-    "published_at": "2025-05-02T11:13:10Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-05-02T11:13:10.791401Z",
+    "source_url": "https://pypi.org/pypi/kbatch-proxy/json"
   },
-  "dependency_version": "0.5.0b1",
+  "dependency_version": "0.4.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,7 +29,13 @@
     },
     {
       "name": "gunicorn",
-      "requirement": "==23.*; extra == \"dev\"",
+      "requirement": "==20.1.0 ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gunicorn",
+      "requirement": "==20.1.0 ; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
@@ -41,15 +47,9 @@
     },
     {
       "name": "jupyterhub",
-      "requirement": ">=3",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "kbatch-proxy",
-      "requirement": "; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "kubernetes",
@@ -58,68 +58,56 @@
       "optional": false
     },
     {
-      "name": "myst-parser",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pydantic",
-      "requirement": "<3,>=2",
+      "requirement": "<2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pydantic-settings",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pydata-sphinx-theme",
-      "requirement": "; extra == \"dev\"",
+      "name": "pytest",
+      "requirement": "; extra == 'all'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "; extra == \"test\"",
+      "requirement": "; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-mock",
-      "requirement": "; extra == \"test\"",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": "; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "rich",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == 'all'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "rich",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sphinx",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-click",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == 'dev'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "uvicorn",
-      "requirement": "; extra == \"dev\"",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "; extra == 'dev'",
       "kind": "optional",
       "optional": true
     }
@@ -127,9 +115,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/kbatch-proxy/json",
+      "collected_at": "2026-12-18T22:31:43.063343Z",
+      "method": "pypi-project-json"
     }
   ]
 }
