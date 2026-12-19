@@ -60,7 +60,7 @@ or a point could not be confirmed.
 | Source | Hosts | What we take | Data license | Terms and usage policy | Attribution required | Status |
 |---|---|---|---|---|---|---|
 | npm registry | registry.npmjs.org, api.npmjs.org, replicate.npmjs.com | Monthly-download-ranked high-value seed from registry search, abbreviated/full packuments, downloads API, `bin`, factual package creation/release times and selected-version direct dependency declarations; ID-only change feed and package-name index. Published package-universe records carry the exact source URL and UTC acquisition time. | Not stated for factual registry metadata; package contents remain under each package's license and are not copied into package-universe records | npm Open-Source Terms; Public APIs allowed; under 5 million requests a month | No | OK |
-| PyPI | pypi.org, files.pythonhosted.org; BigQuery `bigquery-public-data.pypi.distribution_metadata` evaluated but not used | Simple JSON project list, project JSON release upload times and current `requires_dist`, entry points read from wheels and sdists | HTTP metadata license not stated; files under each project's license; BigQuery table and data under CC BY 4.0 | PyPI Terms of Service and API policies | BigQuery-derived data would require attribution, license link, and change notice | OK; production uses only authentication-free PyPI HTTP APIs |
+| PyPI | pypi.org, files.pythonhosted.org; optional authenticated seed from BigQuery `bigquery-public-data.pypi.distribution_metadata` via cloudresourcemanager.googleapis.com, with provenance and license links to console.cloud.google.com and creativecommons.org | Simple JSON project list, project JSON release upload times and current `requires_dist`, entry points read from wheels and sdists | HTTP metadata license not stated; files under each project's license; BigQuery table and data under CC BY 4.0 | PyPI Terms of Service and API policies | BigQuery-derived records carry attribution, license link, provenance, and a change notice in the dictionary | OK; recurring production uses only authentication-free PyPI HTTP APIs |
 | crates.io | static.crates.io, index.crates.io, crates.io | `bin_names`, version publication times and current direct dependencies from the daily database dump | Not stated in the dump | crates.io Data Access Policy | No | OK |
 | Go module mirror and index | proxy.golang.org, index.golang.org | Module list, versions, `.mod` files, module zips (`package main` directories) | Each module's own license | Go module services page; `/cached-only` for bulk use | No | OK |
 | pkg.go.dev API | pkg.go.dev | `name == "main"` packages of a module | Not stated | API documentation: 45 queries per second per IP block | No | OK; terms of service **unverified** |
@@ -170,8 +170,12 @@ or a point could not be confirmed.
   shrinkage, and publishes records before advancing the checkpoint.
   Actions identifies the public repository in the User-Agent. A local booster
   may add a contact value explicitly through `CONTACT`.
-  `tools/pypi_distribution_metadata.sql` is a dry-run projection of the public
-  BigQuery metadata table. No BigQuery-derived rows have been published.
+  `tools/pypi_distribution_metadata.sql` is the bounded projection of the public
+  BigQuery metadata table. `tools/pypi_bigquery_after_auth.sh` can use it for an
+  authenticated initial seed after a dry run, a fixed 100 GiB billing ceiling,
+  live Simple-name intersection, and PEP 440 selection. The seed writes CC BY
+  4.0 attribution and a transformation notice beside the PyPI package records;
+  the recurring production lane remains the authentication-free HTTP path.
   A 2026-12-15 alternative-route probe also evaluated deps.dev. Its BigQuery
   dataset requires a Google Cloud account and the BigQuery API. Its
   unauthenticated HTTP API has no full-package enumeration and needs a second
