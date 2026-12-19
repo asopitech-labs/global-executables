@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.1.2",
-    "published_at": "2026-12-09T02:18:47.297147Z",
+    "version": "1.4.0",
+    "published_at": "2026-12-18T11:24:53.757239Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.1.2",
+  "dependency_version": "1.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "^0.5",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "capnp",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "cc",
@@ -100,9 +106,27 @@
       "optional": true
     },
     {
+      "name": "rgconf",
+      "requirement": "=0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rgdesc-core",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rgpot-core",
       "requirement": "^3.4.0",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rgsafemath-core",
+      "requirement": "=0.6.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -128,7 +152,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

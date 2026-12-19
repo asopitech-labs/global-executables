@@ -8,22 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-10-31T23:21:58.888145Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-18T09:06:17.035763Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "agent-first-data",
-      "requirement": "^0.36.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "agent-first-slug",
-      "requirement": "^0.9.0",
+      "requirement": "^0.43.0",
       "kind": "runtime",
       "optional": false
     },
@@ -34,26 +28,32 @@
       "optional": true
     },
     {
+      "name": "base64",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "blake3",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "cap-fs-ext",
-      "requirement": "^4.0.3",
+      "name": "bytes",
+      "requirement": "^1",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "cap-std",
-      "requirement": "^4.0.3",
-      "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "dirs",
       "requirement": "^7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "event-listener",
+      "requirement": "^5",
       "kind": "runtime",
       "optional": false
     },
@@ -73,7 +73,7 @@
       "name": "getrandom",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "hex",
@@ -84,8 +84,20 @@
     {
       "name": "hyper",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "hyper-util",
@@ -94,10 +106,16 @@
       "optional": true
     },
     {
+      "name": "jsonschema",
+      "requirement": "^0.66",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true,
+      "optional": false,
       "target": "cfg(unix)"
     },
     {
@@ -105,6 +123,54 @@
       "requirement": "^3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "perceive-color",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "prost-build",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "prost-reflect",
+      "requirement": "^0.16",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "protox",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "scraper",
@@ -125,10 +191,34 @@
       "optional": false
     },
     {
+      "name": "serde_path_to_error",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "subtle",
       "requirement": "^2",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "syn",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tempfile",
@@ -155,14 +245,8 @@
       "optional": false
     },
     {
-      "name": "tokio-tungstenite",
-      "requirement": "^0.30",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tokio-tungstenite",
-      "requirement": "^0.30",
+      "name": "tokio-util",
+      "requirement": "^0.7",
       "kind": "runtime",
       "optional": true
     },
@@ -173,17 +257,42 @@
       "optional": true
     },
     {
-      "name": "walkdir",
+      "name": "url",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "walkdir",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "yawc",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "yawc",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

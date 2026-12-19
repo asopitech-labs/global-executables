@@ -8,18 +8,121 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-12-17T12:09:41.422989Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-19T00:38:30.787940Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.1",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.25.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "accesskit_winit",
+      "requirement": "^0.34.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fontique",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", not(target_env = \"ohos\")))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parley",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "resvg",
+      "requirement": "^0.49",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ruvis-accesskit-windows",
+      "requirement": "=0.35.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "ruvis-dwrite",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "ruvis-gles",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(windows, target_os = \"linux\", target_os = \"macos\", target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ruvis-surface-win",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "swash",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "taffy",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

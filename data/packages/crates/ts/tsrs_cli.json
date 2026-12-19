@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "7.1.0-rc.5",
-    "published_at": "2026-12-15T15:41:07.668507Z",
+    "version": "7.1.0",
+    "published_at": "2026-12-18T16:12:21.505558Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.24.0",
+  "dependency_version": "7.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,70 +23,90 @@
     },
     {
       "name": "mimalloc-safe",
-      "requirement": "^0.1.67",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "tsrs_api",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsrs_api_transport",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsrs_compiler",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsrs_contentmapper",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsrs_core",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsrs_execute",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tsrs_incremental",
+      "requirement": "^7.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tsrs_lint",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsrs_lsp",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsrs_vfs",
-      "requirement": "^0.24.0",
+      "requirement": "^7.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,47 +8,61 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-1.19.8",
-    "published_at": "2026-11-06T12:23:34.593282Z",
+    "version": "0.1.0-2.0.0",
+    "published_at": "2026-12-18T17:18:56.510991Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-1.19.8",
+  "dependency_version": "0.1.0-2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "acpi_tables",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "krun-arch-gen",
-      "requirement": "=0.1.0-1.19.8",
+      "requirement": "=0.1.0-2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "krun-smbios",
-      "requirement": "=0.1.0-1.19.8",
+      "requirement": "=0.1.0-2.0.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
     },
     {
       "name": "krun-utils",
-      "requirement": "=0.1.0-1.19.8",
+      "requirement": "=0.1.0-2.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "krun-utils",
-      "requirement": "=0.1.0-1.19.8",
+      "requirement": "=0.1.0-2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "krun-whp",
+      "requirement": "=0.1.0-2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "kvm-bindings",
-      "requirement": "^0.12",
+      "requirement": "^0.14.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "kvm-ioctls",
-      "requirement": "^0.22",
+      "requirement": "^0.25",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -60,21 +74,47 @@
       "optional": false
     },
     {
+      "name": "linux-loader",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", target_os = \"linux\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tdx",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "vm-memory",
-      "requirement": "^0.17",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vmm-sys-util",
-      "requirement": "^0.14",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zerocopy",
+      "requirement": "^0.8.26",
       "kind": "runtime",
       "optional": false
     }
@@ -83,7 +123,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

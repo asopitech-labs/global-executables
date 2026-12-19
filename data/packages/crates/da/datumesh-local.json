@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.2",
-    "published_at": "2026-12-14T00:33:02.047064Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-19T00:32:02.045706Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.2",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,13 @@
     },
     {
       "name": "datumesh-core",
-      "requirement": "^0.4.0",
+      "requirement": "^0.4.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "datumesh-core",
-      "requirement": "^0.4.0",
+      "requirement": "^0.4.1",
       "kind": "runtime",
       "optional": false
     },
@@ -48,6 +48,12 @@
     {
       "name": "datumesh-http",
       "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "datumesh-pycache",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": true
     },
@@ -82,6 +88,12 @@
       "optional": true
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tokio",
       "requirement": "^1.53",
       "kind": "runtime",
@@ -110,13 +122,25 @@
       "requirement": "^0.2.129",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "=50.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime-wasi",
+      "requirement": "=50.0.1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

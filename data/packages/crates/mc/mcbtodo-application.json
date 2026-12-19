@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-11-23T04:56:54.250978Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-19T01:37:45.638771Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,26 +34,68 @@
       "optional": false
     },
     {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "mcbtodo-domain",
-      "requirement": "^0.1.0",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mcbtodo-meros-adapter",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "mcbtodo-platform",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mcbtodo-ports",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mcbtodo-vault",
-      "requirement": "^0.1.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mcbtodo-workflow",
-      "requirement": "^0.1.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde",
-      "requirement": "^1",
+      "requirement": "^1.0.230",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -68,13 +110,19 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

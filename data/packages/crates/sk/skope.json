@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-09-14T10:25:52.662321Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-18T16:37:59.098095Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,56 +22,62 @@
       "optional": false
     },
     {
+      "name": "binseq",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "clap",
       "requirement": "^4.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "csv",
       "requirement": "^1.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "flate2",
       "requirement": "^1.1",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "indicatif",
       "requirement": "^0.18",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "niffler",
-      "requirement": "^3",
+      "name": "liblzma",
+      "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "nix",
-      "requirement": "^0.31",
+      "requirement": "^0.32",
       "kind": "build",
       "optional": false
     },
     {
       "name": "packed-seq",
-      "requirement": "^4.4.2",
+      "requirement": "^5.1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "paraseq",
-      "requirement": "^0.4.13",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -85,11 +91,17 @@
       "name": "rayon",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "simd-minimizers",
-      "requirement": "^2.3.1",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sirocco",
+      "requirement": "^0.4.2",
       "kind": "runtime",
       "optional": false
     },
@@ -101,7 +113,13 @@
     },
     {
       "name": "wincode",
-      "requirement": "^0.5.5",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zefiro",
+      "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
     }
@@ -110,7 +128,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

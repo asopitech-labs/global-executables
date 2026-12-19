@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.5",
-    "published_at": "2026-12-15T12:40:37.291070Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-18T06:58:44.705880Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.5",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,14 +22,8 @@
       "optional": false
     },
     {
-      "name": "brotlic",
-      "requirement": "^0.8.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "chrono",
-      "requirement": "^0.4.45",
+      "name": "brotli-decompressor",
+      "requirement": "^6.2",
       "kind": "runtime",
       "optional": false
     },
@@ -37,23 +31,11 @@
       "name": "clru",
       "requirement": "^0.6.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "flate2",
       "requirement": "^1.1.11",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "futures-channel",
-      "requirement": "^0.3.28",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "http",
-      "requirement": "^0.2.11",
       "kind": "runtime",
       "optional": false
     },
@@ -67,13 +49,7 @@
       "name": "md5",
       "requirement": "^0.7",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "native-tls",
-      "requirement": "^0.2.0",
-      "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "prost",
@@ -85,25 +61,25 @@
       "name": "prost-build",
       "requirement": "^0.13",
       "kind": "development",
-      "optional": false
+      "optional": true
     },
     {
       "name": "protoc-bin-vendored",
       "requirement": "^3",
       "kind": "development",
-      "optional": false
-    },
-    {
-      "name": "regex",
-      "requirement": "^1.13.1",
-      "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "reqwest",
       "requirement": "^0.11.17",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.21.12",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -118,23 +94,35 @@
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tungstenite",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "url",
       "requirement": "^2.3.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^0.25.4",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

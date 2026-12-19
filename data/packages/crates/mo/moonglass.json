@@ -8,35 +8,41 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-12T23:51:39.818984Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-18T22:27:33.520546Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "gpui",
+      "requirement": "=0.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "gpui",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "gpui-base",
-      "requirement": "^0.13.0",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "gpui-pre",
-      "requirement": "=0.3.16",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "gpui-pre-platform",
-      "requirement": "=0.3.16",
+      "name": "gpui_platform",
+      "requirement": "=0.3.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\")))"
     },
     {
-      "name": "gpui-pre-web",
-      "requirement": "=0.3.16",
+      "name": "gpui_platform_web",
+      "requirement": "=0.3.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_family = \"wasm\")"
@@ -52,7 +58,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.9",
-    "published_at": "2026-12-17T16:59:59.766456Z",
+    "version": "0.7.10",
+    "published_at": "2026-12-18T21:07:37.469933Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.9",
+  "dependency_version": "0.7.10",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "allocation-counter",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "cadmpeg-derive",
-      "requirement": "=0.7.9",
+      "requirement": "=0.7.10",
       "kind": "runtime",
       "optional": false
     },
@@ -32,6 +38,13 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rayon-core",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "roxmltree",
@@ -98,7 +111,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

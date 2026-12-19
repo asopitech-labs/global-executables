@@ -8,13 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.2",
-    "published_at": "2026-12-16T20:24:03.872291Z",
+    "version": "0.0.3",
+    "published_at": "2026-12-19T00:57:20.683735Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.2",
+  "dependency_version": "0.0.3",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "bzip2",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "getrandom",
       "requirement": "^0.4",
@@ -23,21 +35,68 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mise-pkg-brew",
+      "requirement": "=0.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "mise-pkg-conda",
+      "requirement": "=0.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
       "name": "mise-pkg-core",
-      "requirement": "=0.0.2",
+      "requirement": "=0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "mise-pkg-env",
+      "requirement": "=0.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "mise-pkg-index",
+      "requirement": "=0.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mise-pkg-nix-eval",
+      "requirement": "=0.0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
       "name": "mise-pkg-relocate",
-      "requirement": "=0.0.2",
+      "requirement": "=0.0.3",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "mise-pkg-store",
-      "requirement": "=0.0.2",
+      "requirement": "=0.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "rattler_conda_types",
+      "requirement": "^0.58",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
@@ -50,8 +109,27 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
       "name": "serde_json",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
       "kind": "build",
       "optional": false
     },
@@ -66,15 +144,14 @@
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

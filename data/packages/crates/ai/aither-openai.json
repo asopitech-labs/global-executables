@@ -8,28 +8,29 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.31.0",
-    "published_at": "2026-11-15T01:07:14.252453Z",
+    "version": "0.32.0",
+    "published_at": "2026-12-18T16:00:52.088298Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.31.0",
+  "dependency_version": "0.32.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aither-attachments",
-      "requirement": "^0.31.0",
+      "requirement": "^0.32.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "aither-core",
-      "requirement": "^0.31.0",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aither-models",
-      "requirement": "^0.31.0",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
@@ -71,10 +72,24 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "mime_guess",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "schemars",
@@ -91,6 +106,12 @@
     {
       "name": "serde_json",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -123,7 +144,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

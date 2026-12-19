@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.1.0",
-    "published_at": "2026-12-17T18:01:00.310525Z",
+    "version": "1.1.1",
+    "published_at": "2026-12-18T11:02:17.959118Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.1.0",
+  "dependency_version": "1.1.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
     {
       "name": "reqwest",
       "requirement": "^0.13",
@@ -47,61 +54,61 @@
     },
     {
       "name": "supabase-client-auth",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "supabase-client-codegen",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "supabase-client-core",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "supabase-client-derive",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "supabase-client-functions",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "supabase-client-graphql",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "supabase-client-query",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "supabase-client-realtime",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "supabase-client-ssr",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "supabase-client-storage",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": true
     },
@@ -140,7 +147,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,17 +8,41 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.1",
-    "published_at": "2026-12-11T17:05:50.050478Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-18T09:46:25.354532Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.1",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bech32",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "blake3",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -32,6 +56,18 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "hkdf",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "md-5",
@@ -136,6 +172,12 @@
       "optional": false
     },
     {
+      "name": "scrypt",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
@@ -184,10 +226,22 @@
       "optional": true
     },
     {
+      "name": "x25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "yaml_serde",
       "requirement": "^0.10",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "zstd",
@@ -200,7 +254,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

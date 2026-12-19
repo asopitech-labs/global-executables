@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.2",
-    "published_at": "2026-12-16T20:23:50.587560Z",
+    "version": "0.0.3",
+    "published_at": "2026-12-19T00:56:35.939410Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.2",
+  "dependency_version": "0.0.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,30 @@
       "optional": false
     },
     {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lzma-rust2",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lzma-rust2",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "rustix",
       "requirement": "^1",
       "kind": "runtime",
@@ -36,10 +60,15 @@
     },
     {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tempfile",
@@ -66,7 +95,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

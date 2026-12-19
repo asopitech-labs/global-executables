@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.15",
-    "published_at": "2026-12-12T07:01:03.162544Z",
+    "version": "0.0.16",
+    "published_at": "2026-12-18T05:18:51.627048Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.15",
+  "dependency_version": "0.0.16",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,14 +30,21 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "oxeon-host",
-      "requirement": "^0.0.15",
+      "requirement": "^0.0.16",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "oxeon-syntax",
-      "requirement": "^0.0.15",
+      "requirement": "^0.0.16",
       "kind": "runtime",
       "optional": false
     },
@@ -47,6 +54,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
     },
     {
       "name": "target-lexicon",
@@ -60,6 +74,13 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "wasm-bindgen",
@@ -107,13 +128,20 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

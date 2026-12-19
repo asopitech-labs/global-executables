@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tpm2-service",
+  "first_version": {
+    "version": "1.6.0",
+    "published_at": "2026-12-18T08:25:37.125084Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.7.0",
+    "published_at": "2026-12-19T00:31:18.601850Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.7.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "tpm2-device",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tpm2-protocol",
+      "requirement": "^1.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.6",
-    "published_at": "2026-11-27T09:23:59.313673Z",
+    "version": "0.0.7",
+    "published_at": "2026-12-18T02:36:46.231249Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.6",
+  "dependency_version": "0.0.7",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bugis",
-      "requirement": "^0.0.3",
+      "requirement": "^0.0.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_os = \"android\"))"
@@ -44,6 +44,13 @@
       "target": "cfg(not(target_os = \"android\"))"
     },
     {
+      "name": "egui-file-dialog",
+      "requirement": "^0.15.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_os = \"android\"), not(target_arch = \"wasm32\")))"
+    },
+    {
       "name": "js-sys",
       "requirement": "^0.3.104",
       "kind": "runtime",
@@ -58,13 +65,19 @@
     },
     {
       "name": "kovan-common",
-      "requirement": "^0.0.7",
+      "requirement": "^0.0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "kovan-core",
+      "requirement": "^0.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "petir",
-      "requirement": "^0.0.6",
+      "requirement": "^0.0.7",
       "kind": "runtime",
       "optional": false
     },
@@ -78,6 +91,18 @@
       "name": "serde_json",
       "requirement": "^1.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "build",
       "optional": false
     },
     {
@@ -127,7 +152,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

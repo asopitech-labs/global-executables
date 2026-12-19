@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-beta.7",
-    "published_at": "2026-12-17T02:20:29.864457Z",
+    "version": "0.1.0-beta.8",
+    "published_at": "2026-12-18T09:41:30.560248Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-beta.7",
+  "dependency_version": "0.1.0-beta.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -151,6 +151,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "ksni",
+      "requirement": "^0.3.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "kurbo",
@@ -308,6 +315,13 @@
       "optional": true
     },
     {
+      "name": "smithay-client-toolkit",
+      "requirement": "^0.21.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
       "name": "softbuffer",
       "requirement": "^0.4.8",
       "kind": "runtime",
@@ -376,6 +390,13 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
+      "name": "wayland-protocols-plasma",
+      "requirement": "^0.3.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
       "name": "winit",
       "requirement": "=0.31.0-beta.3",
       "kind": "runtime",
@@ -393,7 +414,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

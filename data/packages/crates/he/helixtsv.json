@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "helixtsv",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-18T13:26:44.467848Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.1",
+    "published_at": "2026-12-18T16:08:28.934748Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.72",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "csv",
+      "requirement": "^1.3.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "simd-csv",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

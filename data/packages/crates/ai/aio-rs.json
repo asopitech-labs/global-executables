@@ -8,73 +8,75 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.2",
-    "published_at": "2026-12-13T22:16:18.437817Z",
+    "version": "0.8.1",
+    "published_at": "2026-12-18T17:37:59.414390Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.2",
+  "dependency_version": "0.8.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aio-rs-air",
-      "requirement": "^0.7.2",
+      "requirement": "^0.8.1",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "aio-rs-air",
-      "requirement": "^0.7.2",
+      "name": "aio-rs-auth",
+      "requirement": "^0.8.1",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "aio-rs-config",
-      "requirement": "^0.7.2",
+      "requirement": "^0.8.1",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "aio-rs-config",
-      "requirement": "^0.7.2",
+      "name": "aio-rs-core",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "aio-rs-config-macro",
-      "requirement": "^0.7.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "aio-rs-hotpatch",
-      "requirement": "^0.7.2",
+      "name": "aio-rs-kit",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "aio-rs-macros",
-      "requirement": "^0.7.2",
+      "name": "aio-rs-net",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "aio-rs-testing",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "aio-rs-ui",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "axum",
       "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "base64",
       "requirement": "^0.23",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
-    },
-    {
-      "name": "brotli",
-      "requirement": "^8",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "bytes",
@@ -84,61 +86,16 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "curve25519-dalek",
-      "requirement": "^5",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "flate2",
       "requirement": "^1",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "flate2",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "futures-util",
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "futures-util",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "httpdate",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "hyper",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "hyper-util",
-      "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
-      "name": "imbl",
-      "requirement": "^7",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "jiff",
@@ -161,23 +118,10 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "nusb",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
       "name": "percent-encoding",
       "requirement": "^2",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rcgen",
-      "requirement": "^0.14",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "ring",
@@ -206,27 +150,15 @@
       "optional": false
     },
     {
-      "name": "rustls",
-      "requirement": "^0.23",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "serde",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "serde_json",
       "requirement": "^1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.157",
-      "kind": "runtime",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -244,33 +176,15 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
-      "name": "socket2",
-      "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "time",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1",
-      "kind": "runtime",
       "optional": false
     },
     {
@@ -287,23 +201,10 @@
       "optional": false
     },
     {
-      "name": "tokio-rustls",
-      "requirement": "^0.26",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "tokio-tungstenite",
       "requirement": "^0.29",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "tokio-tungstenite",
-      "requirement": "^0.29",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio-util",
@@ -332,16 +233,9 @@
       "optional": false
     },
     {
-      "name": "ureq",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
-    },
-    {
       "name": "uuid",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -377,7 +271,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

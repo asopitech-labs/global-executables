@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-18T00:36:43.341103Z",
+    "version": "0.7.1",
+    "published_at": "2026-12-19T00:50:36.330388Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.7.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,13 @@
     },
     {
       "name": "arkelt-macros",
-      "requirement": "=0.7.0",
+      "requirement": "=0.7.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.20",
       "kind": "runtime",
       "optional": true
     },
@@ -48,12 +54,24 @@
     {
       "name": "bytes",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "clap",
       "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "firestore",
+      "requirement": "=0.69.0",
       "kind": "runtime",
       "optional": true
     },
@@ -90,14 +108,32 @@
     {
       "name": "http-body-util",
       "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "hyper",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "hyper-util",
@@ -214,6 +250,12 @@
       "optional": true
     },
     {
+      "name": "rs-firebase-admin-sdk",
+      "requirement": "=5.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "schemars",
       "requirement": "^1",
       "kind": "runtime",
@@ -252,6 +294,12 @@
     {
       "name": "subtle",
       "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
@@ -302,7 +350,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

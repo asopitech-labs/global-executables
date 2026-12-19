@@ -8,65 +8,79 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.1",
-    "published_at": "2026-12-11T18:28:46.671000Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-18T23:27:43.582471Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.1",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "ironrdp-core",
-      "requirement": "^0.3",
+      "requirement": "^0.3.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     },
     {
       "name": "ironrdp-core",
-      "requirement": "^0.3",
+      "requirement": "^0.3.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "ironrdp-pdu",
-      "requirement": "^0.11.1",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     },
     {
       "name": "ironrdp-pdu",
-      "requirement": "^0.11.1",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "ironrdp-rdpdr",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     },
     {
       "name": "ironrdp-rdpdr",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "ironrdp-rdpexps",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "ironrdp-str",
+      "requirement": "^0.2.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "ironrdp-svc",
-      "requirement": "^0.10.1",
+      "requirement": "^0.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     },
     {
       "name": "ironrdp-svc",
-      "requirement": "^0.10.1",
+      "requirement": "^0.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -77,6 +91,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rstest",
@@ -118,7 +139,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

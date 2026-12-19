@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "18.28.0",
-    "published_at": "2026-12-12T00:38:25.883572Z",
+    "version": "18.29.0",
+    "published_at": "2026-12-18T21:43:19.920855Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "18.28.0",
+  "dependency_version": "18.29.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,49 +23,55 @@
     },
     {
       "name": "atuin-client",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "atuin-common",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "atuin-common",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "atuin-desktop-capture",
+      "requirement": "^18.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "atuin-domain",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "atuin-history",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "atuin-kv",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "atuin-octavo",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "atuin-scripts",
-      "requirement": "^18.28.0",
+      "requirement": "^18.29.0",
       "kind": "runtime",
       "optional": false
     },
@@ -75,6 +81,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "blake3",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "daemonix",
@@ -139,6 +151,12 @@
     },
     {
       "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
@@ -212,6 +230,12 @@
       "optional": false
     },
     {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "regex",
       "requirement": "^1",
       "kind": "build",
@@ -228,6 +252,12 @@
       "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rstest",
@@ -367,13 +397,19 @@
       "requirement": "^1.6",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

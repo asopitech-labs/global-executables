@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.0",
-    "published_at": "2026-11-03T12:10:43.563921Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-18T20:51:31.167926Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -25,6 +25,12 @@
       "name": "anyhow",
       "requirement": "^1.0",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "arc-swap",
+      "requirement": "^1.9",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -47,7 +53,7 @@
     },
     {
       "name": "axum-server",
-      "requirement": "^0.8",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
@@ -66,12 +72,6 @@
     {
       "name": "bytes",
       "requirement": "^1.12",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "chrono",
-      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -101,31 +101,31 @@
     },
     {
       "name": "ferrijs",
-      "requirement": "^0.8.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-bundle",
-      "requirement": "^0.8.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-fetch",
-      "requirement": "^0.8.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-serde",
-      "requirement": "^0.8.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-std",
-      "requirement": "^0.8.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": true
     },
@@ -157,7 +157,7 @@
       "name": "har",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "http",
@@ -191,13 +191,13 @@
     },
     {
       "name": "hyper",
-      "requirement": "^1.12",
+      "requirement": "^1.13",
       "kind": "build",
       "optional": false
     },
     {
       "name": "hyper",
-      "requirement": "^1.12",
+      "requirement": "^1.13",
       "kind": "runtime",
       "optional": true
     },
@@ -232,10 +232,16 @@
       "optional": true
     },
     {
-      "name": "json-patch",
-      "requirement": "^4.2",
+      "name": "jiff",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "json-patch",
+      "requirement": "^6.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "lean_string",
@@ -245,13 +251,19 @@
     },
     {
       "name": "lopdf",
-      "requirement": "^0.46",
+      "requirement": "^0.48",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "lru",
       "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matchit",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -263,13 +275,13 @@
     },
     {
       "name": "notify",
-      "requirement": "^8.2",
+      "requirement": "^9.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -329,13 +341,13 @@
     },
     {
       "name": "rquickjs",
-      "requirement": "^0.14",
+      "requirement": "^0.15",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rust-embed",
-      "requirement": "^8.13",
+      "requirement": "^8.14",
       "kind": "runtime",
       "optional": true
     },
@@ -383,7 +395,7 @@
     },
     {
       "name": "serial_test",
-      "requirement": "^3.5",
+      "requirement": "^4.0",
       "kind": "build",
       "optional": false
     },
@@ -424,12 +436,6 @@
       "optional": false
     },
     {
-      "name": "tera-contrib",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "thiserror",
       "requirement": "^2.0",
       "kind": "runtime",
@@ -437,31 +443,37 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.54",
+      "requirement": "^1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.54",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tokio-tungstenite",
-      "requirement": "^0.30",
+      "requirement": "^0.29",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio-tungstenite",
-      "requirement": "^0.30",
+      "requirement": "^0.29",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tower-http",
-      "requirement": "^0.7",
+      "requirement": "^0.6",
       "kind": "runtime",
       "optional": true
     },
@@ -500,7 +512,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

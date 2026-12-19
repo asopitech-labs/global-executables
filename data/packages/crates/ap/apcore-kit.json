@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.1",
-    "published_at": "2026-12-07T08:53:30.417888Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-18T07:26:11.570168Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.1",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "apcore",
-      "requirement": ">=0.34.1, <0.35",
+      "requirement": ">=0.35.0, <0.36.0",
       "kind": "runtime",
       "optional": false
     },
@@ -56,6 +56,12 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "base64",
@@ -88,10 +94,28 @@
       "optional": true
     },
     {
+      "name": "dashmap",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "dirs",
       "requirement": "^5",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "futures",
@@ -163,7 +187,7 @@
       "name": "indexmap",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "jsonschema",
@@ -202,10 +226,10 @@
       "optional": true
     },
     {
-      "name": "notify-types",
-      "requirement": "=2.1.0",
+      "name": "parking_lot",
+      "requirement": "^0.12",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "pbkdf2",
@@ -217,7 +241,7 @@
       "name": "percent-encoding",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "referencing",
@@ -229,7 +253,7 @@
       "name": "regex",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "reqwest",
@@ -272,6 +296,12 @@
       "name": "serde_yaml_ng",
       "requirement": "^0.10",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "build",
       "optional": false
     },
     {
@@ -302,6 +332,12 @@
       "name": "syn",
       "requirement": "^2",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "build",
       "optional": false
     },
     {
@@ -383,10 +419,16 @@
       "optional": true
     },
     {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "ureq",
       "requirement": "^3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "uuid",
@@ -398,7 +440,7 @@
       "name": "walkdir",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "windows-sys",
@@ -412,7 +454,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

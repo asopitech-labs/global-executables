@@ -8,22 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.31.0",
-    "published_at": "2026-11-15T01:12:56.501697Z",
+    "version": "0.32.0",
+    "published_at": "2026-12-18T17:40:08.089947Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.31.0",
+  "dependency_version": "0.32.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aither-core",
-      "requirement": "^0.31.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "anyhow",
-      "requirement": "^1.0",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
@@ -52,10 +46,34 @@
       "optional": false
     },
     {
-      "name": "futures",
+      "name": "async-fs",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "async-lock",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blocking",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "instant-distance",
@@ -79,13 +97,13 @@
       "name": "redb",
       "requirement": "^2.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rkyv",
       "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "schemars",
@@ -124,22 +142,16 @@
       "optional": false
     },
     {
-      "name": "tokio",
-      "requirement": "^1.53",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "tree-sitter",
       "requirement": "^0.22.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tree-sitter-rust",
       "requirement": "^0.21.2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "unicode-segmentation",
@@ -158,7 +170,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

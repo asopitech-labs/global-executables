@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.27.0",
-    "published_at": "2026-12-10T14:38:09.201829Z",
+    "version": "0.28.0",
+    "published_at": "2026-12-18T22:51:47.175853Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.27.0",
+  "dependency_version": "0.28.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -47,67 +47,73 @@
     },
     {
       "name": "cumulus-client-bootnodes",
-      "requirement": "^0.14.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-client-cli",
-      "requirement": "^0.35.0",
+      "requirement": "^0.37.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-client-collator",
-      "requirement": "^0.35.0",
+      "requirement": "^0.38.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cumulus-client-collator-discovery",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-client-consensus-aura",
-      "requirement": "^0.35.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-client-consensus-common",
-      "requirement": "^0.35.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-client-consensus-relay-chain",
-      "requirement": "^0.35.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-client-parachain-inherent",
-      "requirement": "^0.29.0",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-client-service",
-      "requirement": "^0.45.0",
+      "requirement": "^0.46.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-primitives-aura",
-      "requirement": "^0.24.0",
+      "requirement": "^0.27.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-primitives-core",
-      "requirement": "^0.26.0",
+      "requirement": "^0.29.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cumulus-relay-chain-interface",
-      "requirement": "^0.35.0",
+      "requirement": "^0.38.0",
       "kind": "runtime",
       "optional": false
     },
@@ -119,13 +125,13 @@
     },
     {
       "name": "frame-benchmarking",
-      "requirement": "^49.0.0",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "frame-benchmarking-cli",
-      "requirement": "^62.0.0",
+      "requirement": "^66.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -137,25 +143,25 @@
     },
     {
       "name": "frame-support",
-      "requirement": "^48.1.2",
+      "requirement": "^51.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "frame-system-rpc-runtime-api",
-      "requirement": "^43.0.0",
+      "requirement": "^46.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "frame-try-runtime",
-      "requirement": "^0.54.0",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "futures",
-      "requirement": "^0.3.31",
+      "requirement": "^0.3.34",
       "kind": "runtime",
       "optional": false
     },
@@ -167,7 +173,7 @@
     },
     {
       "name": "jsonrpsee",
-      "requirement": "^0.24.11",
+      "requirement": "^0.26.2",
       "kind": "runtime",
       "optional": false
     },
@@ -185,193 +191,211 @@
     },
     {
       "name": "pallet-transaction-payment",
-      "requirement": "^49.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pallet-transaction-payment-rpc",
       "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "pallet-transaction-payment-rpc",
+      "requirement": "^55.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pallet-transaction-payment-rpc-runtime-api",
-      "requirement": "^49.0.0",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "parachains-common-types",
-      "requirement": "^0.4.0",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "parity-scale-codec",
-      "requirement": "^3.7.5",
+      "requirement": "^3.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "polkadot-cli",
-      "requirement": "^45.0.0",
+      "requirement": "^46.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "polkadot-primitives",
-      "requirement": "^25.0.0",
+      "requirement": "^28.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sc-basic-authorship",
-      "requirement": "^0.58.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-chain-spec",
-      "requirement": "^54.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-cli",
+      "name": "sc-authority-discovery",
       "requirement": "^0.64.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sc-client-api",
-      "requirement": "^49.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-client-db",
-      "requirement": "^0.56.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-consensus",
+      "name": "sc-basic-authorship",
       "requirement": "^0.60.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sc-consensus-aura",
-      "requirement": "^0.61.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-consensus-manual-seal",
-      "requirement": "^0.62.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-executor",
-      "requirement": "^0.50.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-hop",
-      "requirement": "^0.4.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-keystore",
-      "requirement": "^42.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-network",
-      "requirement": "^0.61.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-network-statement",
-      "requirement": "^0.44.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-network-sync",
-      "requirement": "^0.60.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sc-offchain",
+      "name": "sc-chain-spec",
       "requirement": "^56.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sc-rpc",
-      "requirement": "^57.0.0",
+      "name": "sc-cli",
+      "requirement": "^0.66.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sc-runtime-utilities",
-      "requirement": "^0.10.0",
+      "name": "sc-client-api",
+      "requirement": "^51.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sc-service",
+      "name": "sc-client-db",
+      "requirement": "^0.58.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-consensus",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-consensus-aura",
       "requirement": "^0.63.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "sc-consensus-manual-seal",
+      "requirement": "^0.64.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-executor",
+      "requirement": "^0.53.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-hop",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-keystore",
+      "requirement": "^45.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-network",
+      "requirement": "^0.63.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-network-statement",
+      "requirement": "^0.46.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-network-sync",
+      "requirement": "^0.62.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-offchain",
+      "requirement": "^58.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-rpc",
+      "requirement": "^59.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-rpc-spec-v2",
+      "requirement": "^0.64.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-runtime-utilities",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-service",
+      "requirement": "^0.65.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sc-statement-store",
-      "requirement": "^33.0.0",
+      "requirement": "^35.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sc-storage-chain-sync",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sc-storage-monitor",
-      "requirement": "^0.31.0",
+      "requirement": "^0.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sc-sysinfo",
-      "requirement": "^50.0.0",
+      "requirement": "^53.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sc-telemetry",
-      "requirement": "^33.0.0",
+      "requirement": "^34.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sc-tracing",
-      "requirement": "^49.0.0",
+      "requirement": "^51.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sc-transaction-pool",
-      "requirement": "^49.0.0",
+      "requirement": "^51.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sc-transaction-pool-api",
-      "requirement": "^48.0.0",
+      "requirement": "^50.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -395,79 +419,91 @@
     },
     {
       "name": "sp-api",
-      "requirement": "^43.0.0",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-authority-discovery",
+      "requirement": "^46.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sp-block-builder",
-      "requirement": "^43.0.0",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-blockchain",
+      "requirement": "^49.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sp-consensus",
-      "requirement": "^0.49.0",
+      "requirement": "^0.52.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sp-consensus-aura",
-      "requirement": "^0.49.0",
+      "requirement": "^0.52.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sp-core",
-      "requirement": "^43.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-genesis-builder",
-      "requirement": "^0.24.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-hop",
-      "requirement": "^0.3.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-inherents",
-      "requirement": "^43.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-keystore",
-      "requirement": "^0.49.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-offchain",
-      "requirement": "^43.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-runtime",
-      "requirement": "^48.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-session",
       "requirement": "^45.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "sp-genesis-builder",
+      "requirement": "^0.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-hop",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-inherents",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-keystore",
+      "requirement": "^0.51.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-offchain",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-runtime",
+      "requirement": "^51.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-session",
+      "requirement": "^48.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sp-statement-store",
-      "requirement": "^28.0.0",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -479,43 +515,43 @@
     },
     {
       "name": "sp-timestamp",
-      "requirement": "^43.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-transaction-pool",
-      "requirement": "^43.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-transaction-storage-proof",
-      "requirement": "^43.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sp-version",
       "requirement": "^46.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "sp-transaction-pool",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-transaction-storage-proof",
+      "requirement": "^46.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sp-version",
+      "requirement": "^49.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sp-weights",
-      "requirement": "^36.0.0",
+      "requirement": "^37.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "staging-chain-spec-builder",
-      "requirement": "^22.0.0",
+      "requirement": "^24.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "substrate-frame-rpc-system",
-      "requirement": "^56.0.0",
+      "requirement": "^58.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -527,19 +563,19 @@
     },
     {
       "name": "substrate-state-trie-migration-rpc",
-      "requirement": "^55.0.0",
+      "requirement": "^57.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "subxt-metadata",
-      "requirement": "^0.44",
+      "requirement": "^0.51",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.43.1",
+      "requirement": "^1.45.0",
       "kind": "build",
       "optional": false
     },
@@ -554,7 +590,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

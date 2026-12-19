@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.23.11",
-    "published_at": "2026-11-27T13:53:23.736681Z",
+    "version": "0.22.7",
+    "published_at": "2026-12-18T12:56:07.506935Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.23.11",
+  "dependency_version": "0.23.12",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,6 +58,13 @@
       "optional": false
     },
     {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "reqwest",
       "requirement": "^0.13",
       "kind": "build",
@@ -89,99 +96,99 @@
     },
     {
       "name": "tract-api",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tract-core",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tract-cuda",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"windows\"))"
     },
     {
       "name": "tract-data",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tract-data",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tract-extra",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tract-gpu",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tract-libcli",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tract-metal",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_vendor = \"apple\"))"
     },
     {
       "name": "tract-nnef",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tract-onnx",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tract-onnx-opl",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tract-pulse",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tract-pulse-opl",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tract-transformers",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tract-wgpu",
-      "requirement": "=0.23.11",
+      "requirement": "=0.23.12",
       "kind": "runtime",
       "optional": true
     },
@@ -201,7 +208,7 @@
     },
     {
       "name": "wgpu",
-      "requirement": "^30.0.2",
+      "requirement": "^31.0.1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -211,7 +218,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

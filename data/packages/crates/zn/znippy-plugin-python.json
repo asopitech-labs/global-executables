@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.3",
-    "published_at": "2026-12-14T16:10:44.548151Z",
+    "version": "0.14.4",
+    "published_at": "2026-12-18T03:01:41.698740Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.3",
+  "dependency_version": "0.14.4",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "flate2",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lgz",
+      "requirement": "^0.3.19",
       "kind": "runtime",
       "optional": true
     },
@@ -28,10 +34,22 @@
       "optional": false
     },
     {
+      "name": "ltar",
+      "requirement": "^0.4.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "lzip-parallel",
       "requirement": "^0.2.10",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "miniz_oxide",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "sha2",
@@ -42,8 +60,8 @@
     {
       "name": "tar",
       "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "znippy-common",
@@ -56,7 +74,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

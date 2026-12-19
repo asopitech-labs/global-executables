@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.35",
-    "published_at": "2026-12-17T21:05:29.506561Z",
+    "version": "0.6.41",
+    "published_at": "2026-12-19T00:33:37.570281Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.35",
+  "dependency_version": "0.6.41",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -90,13 +90,13 @@
     },
     {
       "name": "deltaui_macros",
-      "requirement": "^0.6.35",
+      "requirement": "^0.6.41",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "deltaui_reactive",
-      "requirement": "^0.6.35",
+      "requirement": "^0.6.41",
       "kind": "runtime",
       "optional": false
     },
@@ -469,6 +469,13 @@
       "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\", target_arch = \"wasm32\"))))"
     },
     {
+      "name": "x11rb",
+      "requirement": "^0.13.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\", target_arch = \"wasm32\"))))"
+    },
+    {
       "name": "zbus",
       "requirement": "^5.19",
       "kind": "runtime",
@@ -487,7 +494,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]

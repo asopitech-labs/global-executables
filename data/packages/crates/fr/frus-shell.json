@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-11-22T00:27:48.517472Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-18T23:41:25.229920Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -118,26 +118,32 @@
     },
     {
       "name": "frus-gpu",
-      "requirement": "^0.6",
+      "requirement": "^0.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "frus-image",
-      "requirement": "^0.6",
+      "requirement": "^0.7",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\", target_arch = \"wasm32\")))"
     },
     {
       "name": "frus-text",
-      "requirement": "^0.6",
+      "requirement": "^0.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "frus-widgets",
-      "requirement": "^0.6",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -160,6 +166,13 @@
       "requirement": "^0.25",
       "kind": "runtime",
       "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
@@ -175,6 +188,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))))"
     },
     {
       "name": "log",
@@ -201,6 +221,13 @@
       "requirement": "^0.6",
       "kind": "runtime",
       "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
@@ -215,6 +242,13 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
@@ -223,6 +257,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "rfd",
@@ -240,10 +280,30 @@
     },
     {
       "name": "rusqlite",
-      "requirement": "^0.41",
+      "requirement": "^0.43",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_arch = \"wasm32\")))"
     },
     {
       "name": "rxing",
@@ -269,7 +329,7 @@
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "serde_json",
@@ -286,21 +346,28 @@
     },
     {
       "name": "tray-icon",
-      "requirement": "^0.26.1",
+      "requirement": "^0.27.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"android\", target_os = \"ios\"))))"
     },
     {
       "name": "tray-icon",
-      "requirement": "^0.26.1",
+      "requirement": "^0.27.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\", target_arch = \"wasm32\")))"
     },
     {
       "name": "ureq",
-      "requirement": "^3",
+      "requirement": "~3.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_arch = \"wasm32\")))"
+    },
+    {
+      "name": "ureq",
+      "requirement": "~3.5",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -333,6 +400,13 @@
       "optional": false
     },
     {
+      "name": "webpki-roots",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
       "name": "webview2-com",
       "requirement": "^0.39",
       "kind": "runtime",
@@ -341,28 +415,35 @@
     },
     {
       "name": "windows",
-      "requirement": "^0.62",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "windows-collections",
-      "requirement": "^0.3",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "windows-core",
-      "requirement": "^0.62",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "windows-future",
-      "requirement": "^0.3",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -399,7 +480,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-18T12:34:04.239094Z",
+      "collected_at": "2026-12-19T12:04:32.921466Z",
       "method": "crates-io-database-dump"
     }
   ]
