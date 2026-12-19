@@ -42,8 +42,10 @@
 @aws-crypto/crc32c
 @aws-crypto/sha256-js
 @aws-crypto/util
+@aws-sdk/checksums
 @aws-sdk/client-s3
 @aws-sdk/core
+@aws-sdk/crc64-nvme
 @aws-sdk/credential-provider-cognito-identity
 @aws-sdk/credential-provider-node
 @aws-sdk/ec2-metadata-service
@@ -316,9 +318,11 @@
 @expo/ui
 @fastify/accept-negotiator
 @fastify/busboy
+@fastify/error
 @fastify/formbody
 @fastify/forwarded
 @fastify/proxy-addr
+@fastify/swagger
 @fidm/asn1
 @firebase/analytics
 @firebase/app
@@ -342,7 +346,6 @@
 @gar/promise-retry
 @gerrit0/mini-shiki
 @google-cloud/paginator
-@google-cloud/projectify
 @google-cloud/promisify
 @google/genai
 @graphql-codegen/cli
@@ -361,13 +364,13 @@
 @graphql-typed-document-node/core
 @grpc/grpc-js
 @hapi/shot
-@hcaptcha/react-hcaptcha
 @headlessui/tailwindcss
 @headlessui/vue
 @heroicons/react
 @heroui/react-utils
 @heroui/shared-utils
 @heroui/system
+@heroui/theme
 @hotwired/stimulus-webpack-helpers
 @humanwhocodes/retry
 @iarna/toml
@@ -420,6 +423,7 @@
 @jspm/core
 @koromix/koffi-linux-arm64
 @koromix/koffi-linux-x64
+@koromix/koffi-win32-x64
 @kwsites/file-exists
 @lezer/common
 @lezer/cpp
@@ -883,6 +887,7 @@
 @turf/triangle-grid
 @turf/voronoi
 @types/base-64
+@types/buffers
 @types/d3-timer
 @types/earcut
 @types/eslint
@@ -1068,7 +1073,6 @@ browserslist
 browserslist-load-config
 browserslist-to-es-version
 bson
-btoa
 buffer
 buffer-alloc
 buffer-alloc-unsafe
@@ -1103,6 +1107,7 @@ cbor-extract
 cbor-x
 ccount
 ce-la-react
+chain-function
 chalk
 change-case
 changelog-filename-regex
@@ -1357,6 +1362,7 @@ fast-xml-builder
 fast-xml-parser
 fast-xml-validator
 fastestsmallesttextencoderdecoder
+fastify
 fastify-type-provider-zod
 fastparse
 faye-websocket
@@ -1388,6 +1394,7 @@ focus-lock
 focus-trap
 font-atlas
 fontkit
+fontkitten
 for-each
 form-data
 formdata-node
@@ -1753,22 +1760,13 @@ merge-stream
 meshline
 messageformat
 micromark
-micromark-core-commonmark
-micromark-extension-gfm-autolink-literal
-micromark-extension-gfm-footnote
-micromark-extension-gfm-strikethrough
-micromark-extension-gfm-tagfilter
-micromark-factory-destination
-micromark-factory-space
 micromark-util-character
 micromark-util-chunked
+micromark-util-classify-character
 micromark-util-combine-extensions
 micromark-util-decode-numeric-character-reference
-micromark-util-encode
 micromark-util-events-to-acorn
 micromark-util-normalize-identifier
-micromark-util-resolve-all
-micromark-util-sanitize-uri
 micromark-util-symbol
 micromark-util-types
 micromatch
@@ -2048,6 +2046,7 @@ react-native
 react-native-iphone-x-helper
 react-native-quick-base64
 react-native-quick-crypto
+react-native-svg
 react-native-swipe-gestures
 react-native-web
 react-paginate
@@ -2462,6 +2461,7 @@ worker-factory
 wrap-ansi
 write-file-atomic
 ws
+x-default-browser
 x-is-array
 x-is-string
 x-xss-protection
