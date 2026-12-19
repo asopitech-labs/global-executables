@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "mnemebrain-lite",
   "first_version": {
-    "version": "1.0.0a1",
-    "published_at": "2026-03-06T16:44:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0a4",
+    "published_at": "2026-03-08T15:38:10.180052Z",
+    "source_url": "https://pypi.org/pypi/mnemebrain-lite/json"
   },
   "last_version": {
     "version": "0.2.0a1",
-    "published_at": "2026-12-16T10:55:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-16T10:55:20.163609Z",
+    "source_url": "https://pypi.org/pypi/mnemebrain-lite/json"
   },
-  "dependency_version": "1.0.0a2",
+  "dependency_version": "0.2.0a1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "asgi-lifespan",
+      "requirement": ">=2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "fastapi",
       "requirement": ">=0.115; extra == \"all\"",
@@ -40,16 +46,40 @@
       "optional": true
     },
     {
+      "name": "httpx",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "kuzu",
       "requirement": ">=0.8",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "mypy",
+      "requirement": ">=1.19; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
-      "requirement": ">=1.26",
+      "requirement": "<2.0,>=1.26",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.0; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
@@ -83,13 +113,25 @@
     },
     {
       "name": "sentence-transformers",
-      "requirement": "<4.0,>=3.0; extra == \"all\"",
+      "requirement": "<6.0,>=5.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sentence-transformers",
-      "requirement": "<4.0,>=3.0; extra == \"embeddings\"",
+      "requirement": "<6.0,>=5.0; extra == \"embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=5.10; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=5.10; extra == \"embeddings\"",
       "kind": "optional",
       "optional": true
     },
@@ -115,9 +157,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/mnemebrain-lite/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

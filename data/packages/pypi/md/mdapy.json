@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "mdapy",
   "first_version": {
-    "version": "0.7.4",
-    "published_at": "2023-01-06T06:15:32Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.7.6",
+    "published_at": "2023-01-06T11:04:32.716074Z",
+    "source_url": "https://pypi.org/pypi/mdapy/json"
   },
   "last_version": {
-    "version": "2.3.0rc4",
-    "published_at": "2026-12-17T21:03:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "2.3.0",
+    "published_at": "2026-12-18T19:42:59.583899Z",
+    "source_url": "https://pypi.org/pypi/mdapy/json"
   },
-  "dependency_version": "2.3.0rc4",
+  "dependency_version": "2.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,37 +41,25 @@
     },
     {
       "name": "matplotlib",
-      "requirement": ">=3.8; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=3.10.7",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "matplotlib",
-      "requirement": ">=3.8; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "matplotlib",
-      "requirement": ">=3.8; extra == \"plot\"",
+      "name": "mdapy-cuda12",
+      "requirement": "==2.3.0; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"cuda12\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mdapy-cuda12",
-      "requirement": "==2.3.0rc4; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"cuda12\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mdapy-cuda12",
-      "requirement": "==2.3.0rc4; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"cuda12-vendor\"",
+      "requirement": "==2.3.0; ((sys_platform == \"linux\" and (platform_machine == \"x86_64\" or platform_machine == \"aarch64\")) or (sys_platform == \"win32\" and platform_machine == \"AMD64\")) and extra == \"cuda12-vendor\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mdapy-rocm6",
-      "requirement": "==2.3.0rc4; sys_platform == \"linux\" and platform_machine == \"x86_64\" and extra == \"rocm6\"",
+      "requirement": "==2.3.0; sys_platform == \"linux\" and platform_machine == \"x86_64\" and extra == \"rocm6\"",
       "kind": "optional",
       "optional": true
     },
@@ -167,41 +155,23 @@
     },
     {
       "name": "seekpath",
-      "requirement": ">=2.1; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "seekpath",
-      "requirement": ">=2.1; extra == \"symmetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "spglib",
-      "requirement": ">=2.5; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "spglib",
-      "requirement": ">=2.5; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "spglib",
-      "requirement": ">=2.5; extra == \"symmetry\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2.5",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/mdapy/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

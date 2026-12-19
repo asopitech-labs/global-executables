@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "mcp",
   "first_version": {
-    "version": "0.1",
-    "published_at": "2012-08-14T10:29:18Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.9.1",
+    "published_at": "2024-11-20T11:37:34.333286Z",
+    "source_url": "https://pypi.org/pypi/mcp/json"
   },
   "last_version": {
-    "version": "2.3.0",
-    "published_at": "2026-10-02T22:06:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "2.4.0",
+    "published_at": "2026-12-18T23:43:52.174597Z",
+    "source_url": "https://pypi.org/pypi/mcp/json"
   },
-  "dependency_version": "2.3.0",
+  "dependency_version": "2.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "mcp-types",
-      "requirement": "==2.3.0",
+      "requirement": "==2.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +53,13 @@
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.12.0",
+      "requirement": ">=2.12.0; python_version < \"3.15\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.14.0; python_version >= \"3.15\"",
       "kind": "runtime",
       "optional": false
     },
@@ -77,9 +83,21 @@
     },
     {
       "name": "pywin32",
-      "requirement": ">=311; sys_platform == \"win32\"",
+      "requirement": ">=311; sys_platform == \"win32\" and python_version < \"3.15\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pywin32",
+      "requirement": ">=312; sys_platform == \"win32\" and python_version >= \"3.15\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0.2; extra == \"skills\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rich",
@@ -133,9 +151,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/mcp/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

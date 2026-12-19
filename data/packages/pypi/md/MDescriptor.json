@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "MDescriptor",
   "first_version": {
-    "version": "1.0.6",
-    "published_at": "2026-08-24T06:57:24Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0",
+    "published_at": "2026-08-24T08:23:38.813557Z",
+    "source_url": "https://pypi.org/pypi/MDescriptor/json"
   },
   "last_version": {
     "version": "0.3.5",
-    "published_at": "2026-09-30T12:47:41Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-09-30T12:47:41.003889Z",
+    "source_url": "https://pypi.org/pypi/MDescriptor/json"
   },
-  "dependency_version": "1.0.7",
+  "dependency_version": "0.3.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,31 @@
     },
     {
       "name": "ase",
-      "requirement": ">=3.22; extra == \"all\"",
+      "requirement": "==3.26.0; extra == \"reference-deepmd\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ase",
+      "requirement": "==3.26.0; extra == \"reference-dscribe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ase",
+      "requirement": "==3.26.0; extra == \"reference-featomic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ase",
+      "requirement": "==3.26.0; extra == \"reference-nepadapters\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ase",
+      "requirement": "==3.26.0; extra == \"reference-pyxtalff\"",
       "kind": "optional",
       "optional": true
     },
@@ -35,7 +59,49 @@
     },
     {
       "name": "ase",
+      "requirement": ">=3.22; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ase",
       "requirement": ">=3.22; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deepmd-kit",
+      "requirement": "==3.2.0; extra == \"reference-deepmd\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dscribe",
+      "requirement": "==2.1.2; extra == \"reference-dscribe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "featomic",
+      "requirement": "==0.6.6; extra == \"reference-featomic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.13; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nep-adapters",
+      "requirement": "==1.0.2; extra == \"reference-nepadapters\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numba",
+      "requirement": ">=0.50.1; extra == \"reference-pyxtalff\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,38 +112,122 @@
       "optional": false
     },
     {
+      "name": "packaging",
+      "requirement": ">=23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"reference-deepmd\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"reference-dscribe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"reference-featomic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"reference-nepadapters\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=8; extra == \"reference-pyxtalff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest",
       "requirement": ">=8; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sparse",
-      "requirement": ">=0.14; extra == \"all\"",
+      "name": "pytest-cov",
+      "requirement": ">=7; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sparse",
-      "requirement": ">=0.14; extra == \"sparse\"",
+      "name": "pytest-cov",
+      "requirement": ">=7; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sparse",
-      "requirement": ">=0.14; extra == \"test\"",
+      "name": "pyxtal_ff",
+      "requirement": "==0.2.3; extra == \"reference-pyxtalff\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "torch",
-      "requirement": ">=2.0; extra == \"all\"",
+      "name": "ruff",
+      "requirement": ">=0.8; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "torch",
-      "requirement": ">=2.0; extra == \"torch\"",
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"reference-deepmd\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"reference-dscribe\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"reference-featomic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"reference-nepadapters\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"reference-pyxtalff\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"sparse\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.11; extra == \"test\"",
       "kind": "optional",
       "optional": true
     }
@@ -85,9 +235,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/MDescriptor/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

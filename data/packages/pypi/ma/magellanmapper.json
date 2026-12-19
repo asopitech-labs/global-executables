@@ -4,15 +4,15 @@
   "package": "magellanmapper",
   "first_version": {
     "version": "1.6b2",
-    "published_at": "2023-06-22T02:33:16Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-06-22T02:33:16.055529Z",
+    "source_url": "https://pypi.org/pypi/magellanmapper/json"
   },
   "last_version": {
     "version": "1.7a1",
-    "published_at": "2025-12-22T20:17:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-12-22T20:17:04.652219Z",
+    "source_url": "https://pypi.org/pypi/magellanmapper/json"
   },
-  "dependency_version": "1.7a1",
+  "dependency_version": "1.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,19 @@
     },
     {
       "name": "awscli",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "awscli",
       "requirement": "; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bash_kernel",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -38,6 +50,12 @@
       "requirement": "; python_version < \"3.9\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "boto3",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "boto3",
@@ -77,7 +95,25 @@
     },
     {
       "name": "itk-elastix",
+      "requirement": "==0.20; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "itk-elastix",
       "requirement": "==0.20; extra == \"itk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "itk-elastix",
+      "requirement": "==0.20; extra == \"most\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "javabridge",
+      "requirement": "==1.0.19.post4+gbebed64; python_version < \"3.8\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -89,7 +125,31 @@
     },
     {
       "name": "javabridge",
+      "requirement": "==1.0.19.post4+gbebed64; python_version < \"3.8\" and extra == \"most\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "javabridge",
+      "requirement": "==1.0.19.post9+gc8c12b4; python_version >= \"3.8\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "javabridge",
       "requirement": "==1.0.19.post9+gc8c12b4; python_version >= \"3.8\" and extra == \"import\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "javabridge",
+      "requirement": "==1.0.19.post9+gc8c12b4; python_version >= \"3.8\" and extra == \"most\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jinja2",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -101,19 +161,13 @@
     },
     {
       "name": "jupyterlab",
-      "requirement": "; extra == \"jupyter\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "magellanmapper",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "magellanmapper",
-      "requirement": "; extra == \"most\"",
+      "name": "jupyterlab",
+      "requirement": "; extra == \"jupyter\"",
       "kind": "optional",
       "optional": true
     },
@@ -142,8 +196,20 @@
       "optional": true
     },
     {
+      "name": "mayavi",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "myst-parser",
       "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -173,13 +239,43 @@
     },
     {
       "name": "pyface",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyface",
       "requirement": "; extra == \"gui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyface",
+      "requirement": "; extra == \"most\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyQt5",
+      "requirement": "!=5.15.8; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "PyQt5",
       "requirement": "!=5.15.8; extra == \"gui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "PyQt5",
+      "requirement": "!=5.15.8; extra == \"most\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-bioformats",
+      "requirement": "==4.0.5.post2+g51eb88a; python_version < \"3.8\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -191,7 +287,25 @@
     },
     {
       "name": "python-bioformats",
+      "requirement": "==4.0.5.post2+g51eb88a; python_version < \"3.8\" and extra == \"most\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-bioformats",
+      "requirement": "==4.0.7.post5+g52309d1; python_version >= \"3.8\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-bioformats",
       "requirement": "==4.0.7.post5+g52309d1; python_version >= \"3.8\" and extra == \"import\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-bioformats",
+      "requirement": "==4.0.7.post5+g52309d1; python_version >= \"3.8\" and extra == \"most\"",
       "kind": "optional",
       "optional": true
     },
@@ -257,7 +371,19 @@
     },
     {
       "name": "traitsui",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "traitsui",
       "requirement": "; extra == \"gui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "traitsui",
+      "requirement": "; extra == \"most\"",
       "kind": "optional",
       "optional": true
     },
@@ -272,14 +398,20 @@
       "requirement": "<9.3.0; extra == \"3d\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "vtk",
+      "requirement": "<9.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/magellanmapper/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

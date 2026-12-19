@@ -3,35 +3,23 @@
   "ecosystem": "pypi",
   "package": "marin-core",
   "first_version": {
-    "version": "0.99",
-    "published_at": "2026-05-12T21:57:45Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.1.dev202605292307",
+    "published_at": "2026-05-29T23:08:38.233040Z",
+    "source_url": "https://pypi.org/pypi/marin-core/json"
   },
   "last_version": {
-    "version": "0.2.525.dev50312675067",
-    "published_at": "2026-12-18T14:13:32Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.530.dev50451880067",
+    "published_at": "2026-12-19T06:02:01.410639Z",
+    "source_url": "https://pypi.org/pypi/marin-core/json"
   },
-  "dependency_version": "0.99",
+  "dependency_version": "0.2.530.dev50451880067",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "antlr4-python3-runtime",
-      "requirement": "==4.11; extra == \"evalchemy\"",
-      "kind": "optional",
-      "optional": true
-    },
     {
       "name": "backports-zstd",
       "requirement": ">=1.0.0; python_version < \"3.14\"",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "bespokelabs-curator",
-      "requirement": "==0.1.16; extra == \"evalchemy\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "braceexpand",
@@ -40,46 +28,40 @@
       "optional": false
     },
     {
-      "name": "cryptography",
-      "requirement": ">=46.0.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "datasets",
-      "requirement": "<5.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "deepdiff",
-      "requirement": ">=8.6.2",
+      "requirement": "<6,>=5.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "draccus",
-      "requirement": ">=0.11.5",
+      "requirement": ">=0.11.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "fasteners",
-      "requirement": ">=0.19",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "fire",
-      "requirement": "; extra == \"evalchemy\"",
+      "name": "duckdb",
+      "requirement": ">=1.0.0; extra == \"datakit\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "flask",
-      "requirement": ">=3.1.3",
+      "name": "faiss-cpu",
+      "requirement": "; extra == \"datakit\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fasttext-wheel",
+      "requirement": ">=0.9.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "flash-attn-4",
+      "requirement": "<4.1,>=4.0.0b27; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fsspec",
@@ -106,62 +88,62 @@
       "optional": false
     },
     {
-      "name": "google-cloud-storage-transfer",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "google-vizier",
       "requirement": "; extra == \"vizier\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "harbor",
-      "requirement": ">=0.1.42; extra == \"harbor\"",
+      "name": "huggingface-hub",
+      "requirement": "; extra == \"datakit\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "jax",
-      "requirement": "==0.10.0; extra == \"gpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jax",
-      "requirement": "==0.9.2; extra == \"cpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jax",
-      "requirement": "==0.9.2; extra == \"tpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jax",
-      "requirement": "==0.9.2; extra == \"vllm\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jax",
-      "requirement": "<0.11,>=0.9.2",
+      "name": "huggingface-hub",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "jaxlib",
-      "requirement": "==0.9.2; extra == \"tpu\"",
+      "name": "jax",
+      "requirement": "==0.11.1; extra == \"cpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax",
+      "requirement": "==0.11.1; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax",
+      "requirement": "==0.11.1; extra == \"tpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax",
+      "requirement": "<0.13,>=0.9.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jax-cuda13-pjrt",
+      "requirement": "==0.11.1; extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax-triton",
+      "requirement": "==0.3.1; sys_platform == \"linux\" and extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "jaxlib",
-      "requirement": "==0.9.2; extra == \"vllm\"",
+      "requirement": "==0.11.1; extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -173,21 +155,15 @@
     },
     {
       "name": "libtpu",
-      "requirement": "==0.0.38; extra == \"tpu\"",
+      "requirement": "==0.0.46.*; extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "lxml",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "lxml-html-clean",
-      "requirement": ">=0.4.4",
-      "kind": "runtime",
-      "optional": false
+      "name": "luxical",
+      "requirement": "; extra == \"datakit\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "marin-dupekit",
@@ -196,38 +172,80 @@
       "optional": true
     },
     {
+      "name": "marin-evalrecords",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-finestore",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "marin-fray",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-haliax",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-iris",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-levanter",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067; extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "marin-levanter",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-rigging",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-rolloutengine",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-shellbox",
+      "requirement": "==0.2.530.dev50451880067; extra == \"daytona\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "marin-skyrlrecipe",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-taskcompendium",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-zephyr",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
@@ -239,13 +257,13 @@
     },
     {
       "name": "mcp",
-      "requirement": ">=1.25.0",
+      "requirement": ">=2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "multiprocess",
-      "requirement": "==0.70.16",
+      "name": "msgspec",
+      "requirement": ">=0.18.0",
       "kind": "runtime",
       "optional": false
     },
@@ -262,14 +280,26 @@
       "optional": true
     },
     {
+      "name": "nvidia-cutlass-dsl",
+      "requirement": "==4.6.2; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "nvidia-nccl-cu13",
-      "requirement": ">=2.28.3; sys_platform == \"linux\" and extra == \"gpu\"",
+      "requirement": ">=2.32.6; sys_platform == \"linux\" and extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "openai",
       "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openai-harmony",
+      "requirement": ">=0.0.8",
       "kind": "runtime",
       "optional": false
     },
@@ -286,22 +316,16 @@
       "optional": false
     },
     {
-      "name": "prime",
-      "requirement": "; extra == \"rl\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pyarrow",
-      "requirement": ">=22",
+      "requirement": ">=23.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pylatexenc",
-      "requirement": "; extra == \"math\"",
-      "kind": "optional",
-      "optional": true
+      "name": "pydantic",
+      "requirement": "<3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "regex",
@@ -328,110 +352,86 @@
       "optional": false
     },
     {
-      "name": "sqlalchemy",
-      "requirement": "; extra == \"evalchemy\"",
+      "name": "scikit-learn",
+      "requirement": "; extra == \"datakit\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sympy",
-      "requirement": "; extra == \"math\"",
+      "name": "scipy",
+      "requirement": "; extra == \"datakit\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sympy",
-      "requirement": "<1.14,>=1.12.1; extra == \"evalchemy\"",
-      "kind": "optional",
-      "optional": true
+      "name": "shellsim",
+      "requirement": ">=0.1.39",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "sympy",
-      "requirement": "<1.14,>=1.12.1; extra == \"rl\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "toml",
+      "name": "tokenizers",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torch",
-      "requirement": "==2.10.0; extra == \"cpu\"",
+      "requirement": "==2.13.0; extra == \"cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torch",
-      "requirement": "==2.10.0; extra == \"tpu\"",
+      "requirement": "==2.13.0; extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torch",
-      "requirement": "==2.10.0; extra == \"vllm\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torch",
-      "requirement": "==2.11.0; extra == \"gpu\"",
+      "requirement": "==2.13.0; extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.25.0+cpu; (sys_platform == \"linux\" and platform_machine == \"x86_64\") and extra == \"cpu\"",
+      "requirement": "==0.28.0+cpu; (sys_platform == \"linux\" and platform_machine == \"x86_64\") and extra == \"cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.25.0+cpu; (sys_platform == \"linux\" and platform_machine == \"x86_64\") and extra == \"vllm\"",
+      "requirement": "==0.28.0+cpu; (sys_platform == \"linux\" and platform_machine == \"x86_64\") and extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.25.0+cpu; (sys_platform == \"win32\" and platform_machine == \"AMD64\") and extra == \"cpu\"",
+      "requirement": "==0.28.0+cpu; (sys_platform == \"win32\" and platform_machine == \"AMD64\") and extra == \"cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.25.0+cpu; (sys_platform == \"win32\" and platform_machine == \"AMD64\") and extra == \"vllm\"",
+      "requirement": "==0.28.0+cpu; (sys_platform == \"win32\" and platform_machine == \"AMD64\") and extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.25.0; ((sys_platform == \"linux\" and platform_machine == \"aarch64\") or (sys_platform == \"darwin\" and platform_machine == \"arm64\")) and extra == \"cpu\"",
+      "requirement": "==0.28.0; ((sys_platform == \"linux\" and platform_machine == \"aarch64\") or (sys_platform == \"darwin\" and platform_machine == \"arm64\")) and extra == \"cpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.25.0; ((sys_platform == \"linux\" and platform_machine == \"aarch64\") or (sys_platform == \"darwin\" and platform_machine == \"arm64\")) and extra == \"vllm\"",
+      "requirement": "==0.28.0; ((sys_platform == \"linux\" and platform_machine == \"aarch64\") or (sys_platform == \"darwin\" and platform_machine == \"arm64\")) and extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": "==0.25.0; extra == \"tpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "torchvision",
-      "requirement": "==0.26.0; extra == \"gpu\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tpu-inference",
-      "requirement": "==0.18.0; extra == \"vllm\"",
+      "requirement": "==0.28.0; extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -448,20 +448,14 @@
       "optional": false
     },
     {
+      "name": "transformers",
+      "requirement": "<6.0,>=5.5.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "triton",
-      "requirement": "==3.6.0; (platform_system == \"Linux\" and platform_machine == \"x86_64\") and extra == \"vllm\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "verifiers",
-      "requirement": "==0.1.5; extra == \"rl\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vllm-tpu",
-      "requirement": "==0.18.0; extra == \"vllm\"",
+      "requirement": "<3.8,>=3.7.1; sys_platform == \"linux\" and extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -470,20 +464,14 @@
       "requirement": ">0.24.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "warcio",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/marin-core/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

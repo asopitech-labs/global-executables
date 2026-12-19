@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "marin-iris",
   "first_version": {
-    "version": "0.99",
-    "published_at": "2026-05-10T02:45:58Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.1.dev202605292307",
+    "published_at": "2026-05-29T23:08:43.384571Z",
+    "source_url": "https://pypi.org/pypi/marin-iris/json"
   },
   "last_version": {
-    "version": "0.2.525.dev50312675067",
-    "published_at": "2026-12-18T14:13:39Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.530.dev50451880067",
+    "published_at": "2026-12-19T06:02:11.522672Z",
+    "source_url": "https://pypi.org/pypi/marin-iris/json"
   },
-  "dependency_version": "0.99",
+  "dependency_version": "0.2.530.dev50451880067",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -32,12 +32,6 @@
       "requirement": ">=0.9.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "duckdb",
-      "requirement": ">=1.0.0; extra == \"controller\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "fsspec",
@@ -83,27 +77,51 @@
     },
     {
       "name": "kubernetes",
-      "requirement": ">=31.0.0; extra == \"controller\"",
+      "requirement": "!=36.0.0,<37,>=31.0.0; extra == \"controller\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "marin-finelog",
-      "requirement": "==0.99",
+      "requirement": ">=0.2.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-finelog-server",
+      "requirement": ">=0.2.100.dev48888538976; extra == \"controller\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "marin-finestore",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-iris-native",
+      "requirement": ">=0.1.22.dev49602446303",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-rigging",
-      "requirement": "==0.99",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pyarrow",
-      "requirement": ">=19.0.0; extra == \"controller\"",
+      "requirement": "==0.2.530.dev50451880067; extra == \"controller\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "marin-rigging",
+      "requirement": "==0.2.530.dev50451880067; extra == \"iap\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "marin-rigging",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pydantic",
@@ -118,6 +136,12 @@
       "optional": false
     },
     {
+      "name": "pyqwest",
+      "requirement": "<0.7,>=0.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pyyaml",
       "requirement": ">=6.0",
       "kind": "runtime",
@@ -126,6 +150,12 @@
     {
       "name": "s3fs",
       "requirement": ">=2024.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -163,9 +193,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/marin-iris/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

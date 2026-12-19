@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "manimce",
   "first_version": {
-    "version": "2020.6",
-    "published_at": "2020-06-14T12:33:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0",
+    "published_at": "2020-10-22T03:24:09.942684Z",
+    "source_url": "https://pypi.org/pypi/manimce/json"
   },
   "last_version": {
     "version": "0.1.1.post2",
-    "published_at": "2021-05-16T10:52:09Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-05-16T10:52:09.260658Z",
+    "source_url": "https://pypi.org/pypi/manimce/json"
   },
-  "dependency_version": "2020.9.25",
+  "dependency_version": "0.1.1.post2",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "cairocffi",
+      "requirement": "(>=1.1.0,<2.0.0)",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "colour",
       "requirement": null,
@@ -22,14 +28,32 @@
       "optional": false
     },
     {
-      "name": "dataclasses",
-      "requirement": "(>=0.7,<0.8); python_version >= \"3.6\" and python_version < \"3.7\"",
-      "kind": "runtime",
-      "optional": false
+      "name": "grpcio",
+      "requirement": "; extra == \"js_renderer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio-tools",
+      "requirement": "; extra == \"js_renderer\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
       "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pangocairocffi",
+      "requirement": "(>=0.4.0,<0.5.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pangocffi",
+      "requirement": "(>=0.8.0,<0.9.0)",
       "kind": "runtime",
       "optional": false
     },
@@ -47,13 +71,7 @@
     },
     {
       "name": "pycairo",
-      "requirement": "(>=1.19,<2.0); sys_platform != \"win32\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pycairo",
-      "requirement": "(>=1.19,<2.0); sys_platform == \"win32\"",
+      "requirement": "(>=1.19,<2.0)",
       "kind": "runtime",
       "optional": false
     },
@@ -70,14 +88,8 @@
       "optional": false
     },
     {
-      "name": "pyreadline",
-      "requirement": "; sys_platform == \"win32\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "rich",
-      "requirement": "(>=4.2.1)",
+      "requirement": "(>=6.0,<7.0)",
       "kind": "runtime",
       "optional": false
     },
@@ -92,14 +104,20 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "watchdog",
+      "requirement": "; extra == \"js_renderer\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/manimce/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

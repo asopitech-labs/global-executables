@@ -4,17 +4,29 @@
   "package": "markitdown",
   "first_version": {
     "version": "0.0.1a1",
-    "published_at": "2024-11-13T19:46:00Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-11-13T19:46:00.782882Z",
+    "source_url": "https://pypi.org/pypi/markitdown/json"
   },
   "last_version": {
     "version": "0.1.10",
-    "published_at": "2026-12-03T00:02:12Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-03T00:02:12.487241Z",
+    "source_url": "https://pypi.org/pypi/markitdown/json"
   },
-  "dependency_version": "0.2.0a2",
+  "dependency_version": "0.1.10",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "azure-ai-contentunderstanding",
+      "requirement": ">=1.2.0b3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-ai-contentunderstanding",
+      "requirement": ">=1.2.0b3; extra == \"az-content-understanding\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "azure-ai-documentintelligence",
       "requirement": "; extra == \"all\"",
@@ -30,6 +42,12 @@
     {
       "name": "azure-identity",
       "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": "; extra == \"az-content-understanding\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,20 +64,50 @@
       "optional": false
     },
     {
+      "name": "certifi",
+      "requirement": ">=2026.10.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "charset-normalizer",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "mammoth",
+      "name": "defusedxml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "lxml",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "mammoth",
+      "name": "lxml",
       "requirement": "; extra == \"docx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "magika",
+      "requirement": "<2,>=0.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mammoth",
+      "requirement": "<2,>=1.12.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mammoth",
+      "requirement": "<2,>=1.12.2; extra == \"docx\"",
       "kind": "optional",
       "optional": true
     },
@@ -112,28 +160,28 @@
       "optional": true
     },
     {
-      "name": "pathvalidate",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "pdfminer-six",
-      "requirement": "; extra == \"all\"",
+      "requirement": ">=20251230; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pdfminer-six",
-      "requirement": "; extra == \"pdf\"",
+      "requirement": ">=20251230; extra == \"pdf\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "puremagic",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "pdfplumber",
+      "requirement": ">=0.11.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pdfplumber",
+      "requirement": ">=0.11.9; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydub",
@@ -167,13 +215,13 @@
     },
     {
       "name": "speechrecognition",
-      "requirement": "; extra == \"all\"",
+      "requirement": ">=3.10.4; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "speechrecognition",
-      "requirement": "; extra == \"audio-transcription\"",
+      "requirement": ">=3.10.4; extra == \"audio-transcription\"",
       "kind": "optional",
       "optional": true
     },
@@ -191,13 +239,13 @@
     },
     {
       "name": "youtube-transcript-api",
-      "requirement": "; extra == \"all\"",
+      "requirement": "~=1.2.3; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "youtube-transcript-api",
-      "requirement": "; extra == \"youtube-transcription\"",
+      "requirement": "~=1.2.3; extra == \"youtube-transcription\"",
       "kind": "optional",
       "optional": true
     }
@@ -205,9 +253,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/markitdown/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

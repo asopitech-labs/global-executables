@@ -4,23 +4,17 @@
   "package": "minirag-mcp",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-08-08T07:02:48Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-08T07:02:48.524797Z",
+    "source_url": "https://pypi.org/pypi/minirag-mcp/json"
   },
   "last_version": {
     "version": "2.0.0a7",
-    "published_at": "2026-12-11T06:45:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-11T06:45:01.637950Z",
+    "source_url": "https://pypi.org/pypi/minirag-mcp/json"
   },
-  "dependency_version": "2.0.0a7",
+  "dependency_version": "1.1.1",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "anyio",
-      "requirement": ">=4.5",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "charset-normalizer",
       "requirement": ">=3.0",
@@ -41,15 +35,15 @@
     },
     {
       "name": "fastmcp",
-      "requirement": "<4,>=3.4",
+      "requirement": ">=3.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "huggingface-hub",
-      "requirement": ">=0.20",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.20; extra == \"classify\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "lancedb",
@@ -82,6 +76,18 @@
       "optional": false
     },
     {
+      "name": "onnxruntime",
+      "requirement": ">=1.19; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opencv-python",
+      "requirement": ">=4.10.0.84; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pathspec",
       "requirement": ">=0.12",
       "kind": "runtime",
@@ -94,38 +100,26 @@
       "optional": false
     },
     {
-      "name": "pillow",
-      "requirement": ">=10.3; extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "platformdirs",
       "requirement": ">=4.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pyobjc-core",
-      "requirement": ">=13; sys_platform == \"darwin\" and extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pyobjc-framework-quartz",
-      "requirement": ">=13; sys_platform == \"darwin\" and extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pyobjc-framework-vision",
-      "requirement": ">=13; sys_platform == \"darwin\" and extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pypdfium2",
       "requirement": ">=5; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapid-orientation",
+      "requirement": ">=0.0.11; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rapidocr",
+      "requirement": ">=3.9; extra == \"ocr\"",
       "kind": "optional",
       "optional": true
     },
@@ -136,26 +130,8 @@
       "optional": false
     },
     {
-      "name": "starlette",
-      "requirement": ">=0.27",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tesserocr",
-      "requirement": ">=2.13; extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "tokenizers",
       "requirement": ">=0.15",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "uvicorn",
-      "requirement": ">=0.35",
       "kind": "runtime",
       "optional": false
     }
@@ -163,9 +139,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/minirag-mcp/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

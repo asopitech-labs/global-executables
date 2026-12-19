@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "marin-levanter",
   "first_version": {
-    "version": "0.99",
-    "published_at": "2026-05-11T03:00:51Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.1.dev202605292307",
+    "published_at": "2026-05-29T23:08:44.798793Z",
+    "source_url": "https://pypi.org/pypi/marin-levanter/json"
   },
   "last_version": {
-    "version": "0.2.525.dev50312675067",
-    "published_at": "2026-12-18T14:13:41Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.530.dev50451880067",
+    "published_at": "2026-12-19T06:02:13.697189Z",
+    "source_url": "https://pypi.org/pypi/marin-levanter/json"
   },
-  "dependency_version": "0.99",
+  "dependency_version": "0.2.530.dev50451880067",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "datasets",
-      "requirement": "<5.0,>=3.1.0",
+      "requirement": "<6,>=5.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "draccus",
-      "requirement": ">=0.11.5",
+      "requirement": ">=0.11.6",
       "kind": "runtime",
       "optional": false
     },
@@ -77,9 +77,15 @@
     },
     {
       "name": "filelock",
-      "requirement": "~=3.13",
+      "requirement": "<5,>=4.2.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "flash-attn-4",
+      "requirement": "<4.1,>=4.0.0b27; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fsspec",
@@ -90,6 +96,12 @@
     {
       "name": "gcsfs",
       "requirement": "<2027,>=2024.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gitpython",
+      "requirement": ">=3.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -131,25 +143,55 @@
     },
     {
       "name": "jax",
-      "requirement": "==0.10.0; extra == \"gpu\"",
+      "requirement": "==0.11.1; extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "jax",
-      "requirement": "==0.9.2; extra == \"tpu\"",
+      "requirement": "==0.11.1; extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "jax",
-      "requirement": "<0.11,>=0.9.2",
+      "requirement": "==0.12.0; extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax",
+      "requirement": "<0.13,>=0.9.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "jax-rocm10-plugin",
+      "requirement": "==0.12.0; platform_machine == \"x86_64\" and sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax-triton",
+      "requirement": "==0.3.1; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jax-triton",
+      "requirement": "==0.3.1; sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "jaxlib",
-      "requirement": "==0.9.2; extra == \"tpu\"",
+      "requirement": "==0.11.1; extra == \"tpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jaxlib",
+      "requirement": "==0.12.0; extra == \"rocm\"",
       "kind": "optional",
       "optional": true
     },
@@ -172,18 +214,6 @@
       "optional": false
     },
     {
-      "name": "kitoken",
-      "requirement": ">=0.10.2; extra == \"kitoken\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "kitoken",
-      "requirement": ">=0.10.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "lenses",
       "requirement": null,
       "kind": "runtime",
@@ -191,31 +221,49 @@
     },
     {
       "name": "libtpu",
-      "requirement": "==0.0.38; extra == \"tpu\"",
+      "requirement": "==0.0.46.*; extra == \"tpu\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "marin-finelog",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-finestore",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "marin-fray",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-haliax",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "marin-iris",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-rigging",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "marin-zephyr",
-      "requirement": "==0.99",
+      "requirement": "==0.2.530.dev50451880067",
       "kind": "runtime",
       "optional": false
     },
@@ -226,8 +274,14 @@
       "optional": true
     },
     {
+      "name": "nvidia-cutlass-dsl",
+      "requirement": "==4.6.2; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "nvidia-nccl-cu13",
-      "requirement": ">=2.28.3; sys_platform == \"linux\" and extra == \"gpu\"",
+      "requirement": ">=2.32.6; sys_platform == \"linux\" and extra == \"gpu\"",
       "kind": "optional",
       "optional": true
     },
@@ -250,6 +304,12 @@
       "optional": true
     },
     {
+      "name": "pillow",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "protobuf",
       "requirement": ">=6",
       "kind": "runtime",
@@ -257,7 +317,7 @@
     },
     {
       "name": "pyarrow",
-      "requirement": ">=11.0.0",
+      "requirement": ">=23.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -272,6 +332,42 @@
       "requirement": ">=1.1.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "quack-kernels",
+      "requirement": "==0.6.4; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rocm",
+      "requirement": "==10.1.0; platform_machine == \"x86_64\" and sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rocm-sdk-core",
+      "requirement": "==10.1.0; platform_machine == \"x86_64\" and sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rocm-sdk-device-gfx942",
+      "requirement": "==10.1.0; platform_machine == \"x86_64\" and sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rocm-sdk-device-gfx950",
+      "requirement": "==10.1.0; platform_machine == \"x86_64\" and sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rocm-sdk-libraries",
+      "requirement": "==10.1.0; platform_machine == \"x86_64\" and sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "safetensors",
@@ -299,7 +395,7 @@
     },
     {
       "name": "tensorstore",
-      "requirement": "<0.1.82,>=0.1.73",
+      "requirement": "<0.1.85,>=0.1.82",
       "kind": "runtime",
       "optional": false
     },
@@ -317,6 +413,12 @@
     },
     {
       "name": "torch",
+      "requirement": "==2.13.0; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
       "requirement": ">=2.7.0; extra == \"torch-test\"",
       "kind": "optional",
       "optional": true
@@ -329,9 +431,21 @@
     },
     {
       "name": "transformers",
-      "requirement": "<5.0,>=4.57.1",
+      "requirement": "<6.0,>=5.10.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "triton",
+      "requirement": "<3.8,>=3.7.1; sys_platform == \"linux\" and extra == \"gpu\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "triton",
+      "requirement": "==3.6.0; sys_platform == \"linux\" and extra == \"rocm\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvicorn",
@@ -361,9 +475,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/marin-levanter/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

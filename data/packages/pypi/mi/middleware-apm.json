@@ -4,15 +4,15 @@
   "package": "middleware-apm",
   "first_version": {
     "version": "0.1.5",
-    "published_at": "2022-10-27T07:17:43Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2022-10-27T07:17:43.193042Z",
+    "source_url": "https://pypi.org/pypi/middleware-apm/json"
   },
   "last_version": {
     "version": "2.0.0rc0",
-    "published_at": "2024-11-14T16:18:00Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-11-14T16:18:00.200351Z",
+    "source_url": "https://pypi.org/pypi/middleware-apm/json"
   },
-  "dependency_version": "2.0.0rc0",
+  "dependency_version": "1.2.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "opentelemetry-api",
       "requirement": "==1.27.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-distro",
+      "requirement": "==0.48b0",
       "kind": "runtime",
       "optional": false
     },
@@ -40,7 +46,19 @@
       "optional": false
     },
     {
-      "name": "opentelemetry-processor-baggage",
+      "name": "opentelemetry-instrumentation-django",
+      "requirement": "==0.48b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-flask",
+      "requirement": "==0.48b0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-instrumentation-wsgi",
       "requirement": "==0.48b0",
       "kind": "runtime",
       "optional": false
@@ -82,32 +100,8 @@
       "optional": false
     },
     {
-      "name": "opentelemetry-resource-detector-azure",
-      "requirement": "==0.1.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "opentelemetry-resourcedetector-docker",
-      "requirement": "==0.4.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "opentelemetry-resourcedetector-gcp",
-      "requirement": "==1.7.0a0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "opentelemetry-sdk",
       "requirement": "==1.27.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "opentelemetry-sdk-extension-aws",
-      "requirement": "==2.0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -130,14 +124,26 @@
       "optional": false
     },
     {
-      "name": "pyroscope-io",
-      "requirement": "==0.8.5; sys_platform != \"win32\" and extra == \"profiling\"",
-      "kind": "optional",
-      "optional": true
+      "name": "PyYAML",
+      "requirement": "==6.0.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "requests",
       "requirement": "==2.32.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thrift",
+      "requirement": "==0.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tomli",
+      "requirement": "==2.0.1",
       "kind": "runtime",
       "optional": false
     }
@@ -145,9 +151,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/middleware-apm/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

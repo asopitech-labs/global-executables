@@ -4,128 +4,572 @@
   "package": "mca-sdk",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2026-01-22T03:18:19Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-01-22T03:18:19.398139Z",
+    "source_url": "https://pypi.org/pypi/mca-sdk/json"
   },
   "last_version": {
     "version": "0.12.1",
-    "published_at": "2026-11-25T20:14:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-25T20:14:36.354710Z",
+    "source_url": "https://pypi.org/pypi/mca-sdk/json"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "0.12.1",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "black",
-      "requirement": ">=23.0.0; extra == \"all\"",
+      "name": "anthropic",
+      "requirement": ">=0.18.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "anthropic",
+      "requirement": ">=0.18.0; extra == \"all-llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "anthropic",
+      "requirement": ">=0.18.0; extra == \"anthropic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "apache-airflow",
+      "requirement": ">=2.7.0; extra == \"airflow\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "black",
-      "requirement": ">=23.0.0; extra == \"dev\"",
+      "requirement": ">=24.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "flake8",
-      "requirement": ">=6.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "flake8",
-      "requirement": ">=6.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "litellm",
-      "requirement": ">=1.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "litellm",
-      "requirement": ">=1.0.0; extra == \"genai\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mypy",
-      "requirement": ">=1.0.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mypy",
-      "requirement": ">=1.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": ">=1.20.0",
+      "name": "cryptography",
+      "requirement": ">=46.0.5",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": ">=1.20.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "opentelemetry-sdk",
-      "requirement": ">=1.20.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pytest",
-      "requirement": ">=7.0.0; extra == \"all\"",
+      "name": "faker",
+      "requirement": ">=33.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest",
-      "requirement": ">=7.0.0; extra == \"dev\"",
+      "name": "faker",
+      "requirement": ">=33.0.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest-asyncio",
-      "requirement": ">=0.21.0; extra == \"all\"",
+      "name": "fastapi",
+      "requirement": ">=0.110.0; extra == \"quickstart\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest-asyncio",
-      "requirement": ">=0.21.0; extra == \"dev\"",
+      "name": "flask",
+      "requirement": ">=3.0.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest-cov",
+      "name": "flask",
+      "requirement": ">=3.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": ">=3.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask",
+      "requirement": ">=3.0.0; extra == \"vendor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "freezegun",
+      "requirement": ">=1.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "freezegun",
+      "requirement": ">=1.4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3.0.0,>=2.27.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3.0.0,>=2.27.0; extra == \"gcp-auth\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "<3.0.0,>=2.27.0; extra == \"gcp-trace\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": ">=2.27.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-logging",
+      "requirement": "<4.0.0,>=3.13.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-logging",
+      "requirement": "<4.0.0,>=3.13.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-logging",
+      "requirement": "<4.0.0,>=3.13.0; extra == \"gcp-logging\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-secret-manager",
+      "requirement": "<3.0.0,>=2.26.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-secret-manager",
+      "requirement": "<3.0.0,>=2.26.0; extra == \"gcp-secrets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-secret-manager",
+      "requirement": ">=2.26.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-trace",
+      "requirement": "<2.0.0,>=1.11.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-trace",
+      "requirement": "<2.0.0,>=1.11.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-trace",
+      "requirement": "<2.0.0,>=1.11.0; extra == \"gcp-trace\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": ">=7.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": ">=7.0; extra == \"jupyter\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": ">=7.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kfp",
+      "requirement": ">=2.0.0; extra == \"kubeflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-core",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-core",
+      "requirement": ">=0.3.0; extra == \"all-llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-core",
+      "requirement": ">=0.3.0; extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lightgbm",
       "requirement": ">=4.0.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "lightgbm",
+      "requirement": ">=4.0.0; extra == \"autolog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.17.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.17.0; extra == \"genai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.17.0; extra == \"otel-litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llama-index-core",
+      "requirement": ">=0.10.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llama-index-core",
+      "requirement": ">=0.10.0; extra == \"all-llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llama-index-core",
+      "requirement": ">=0.10.0; extra == \"llamaindex\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.8.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistune",
+      "requirement": ">=3.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistune",
+      "requirement": ">=3.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.24.0; extra == \"autolog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.0.0; extra == \"all-llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.0.0; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": ">=1.45.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-distro",
+      "requirement": ">=0.66b2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-distro",
+      "requirement": ">=0.66b2; extra == \"instrument\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": ">=1.45.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": ">=0.66b2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": ">=0.66b2; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": ">=0.66b2; extra == \"prometheus\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": ">=0.66b2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation",
+      "requirement": ">=0.66b2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation",
+      "requirement": ">=0.66b2; extra == \"all-llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation",
+      "requirement": ">=0.66b2; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation",
+      "requirement": ">=0.66b2; extra == \"instrument\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation",
+      "requirement": ">=0.66b2; extra == \"otel-litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.45.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "requirement": ">=0.66b2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pdoc",
+      "requirement": ">=14.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pdoc",
+      "requirement": ">=14.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "protobuf",
+      "requirement": "<7.0,>=5.29.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyasn1",
+      "requirement": ">=0.6.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pybreaker",
+      "requirement": ">=1.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.4.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.23.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": ">=0.23.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-benchmark",
+      "requirement": ">=5.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-benchmark",
+      "requirement": ">=5.1.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest-cov",
-      "requirement": ">=4.0.0; extra == \"dev\"",
+      "requirement": ">=4.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=4.1.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-mock",
-      "requirement": ">=3.10.0; extra == \"all\"",
+      "requirement": ">=3.12.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-mock",
-      "requirement": ">=3.10.0; extra == \"dev\"",
+      "requirement": ">=3.12.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-socket",
+      "requirement": ">=0.6.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-socket",
+      "requirement": ">=0.6.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.2.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.5.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0; extra == \"kubeflow\"",
       "kind": "optional",
       "optional": true
     },
@@ -137,13 +581,97 @@
     },
     {
       "name": "requests",
-      "requirement": ">=2.28.0; extra == \"all\"",
+      "requirement": ">=2.32.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests-mock",
+      "requirement": ">=1.11.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "requests",
-      "requirement": ">=2.28.0; extra == \"vendor\"",
+      "name": "requests-mock",
+      "requirement": ">=1.11.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "responses",
+      "requirement": ">=0.24.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "responses",
+      "requirement": ">=0.24.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "==1.7.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "==1.7.2; extra == \"autolog\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "testcontainers",
+      "requirement": ">=4.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "testcontainers",
+      "requirement": ">=4.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.29.0; extra == \"quickstart\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wrapt",
+      "requirement": ">=1.16.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wrapt",
+      "requirement": ">=1.16.0; extra == \"all-llm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wrapt",
+      "requirement": ">=1.16.0; extra == \"otel-litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xgboost",
+      "requirement": ">=2.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xgboost",
+      "requirement": ">=2.0.0; extra == \"autolog\"",
       "kind": "optional",
       "optional": true
     }
@@ -151,9 +679,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/mca-sdk/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }

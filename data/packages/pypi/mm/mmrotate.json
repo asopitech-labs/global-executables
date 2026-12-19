@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "mmrotate",
   "first_version": {
-    "version": "0.0.1",
-    "published_at": "2022-01-04T01:00:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0",
+    "published_at": "2022-02-18T10:13:20.468521Z",
+    "source_url": "https://pypi.org/pypi/mmrotate/json"
   },
   "last_version": {
     "version": "0.3.4",
-    "published_at": "2023-02-01T12:01:38Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-02-01T12:01:38.644794Z",
+    "source_url": "https://pypi.org/pypi/mmrotate/json"
   },
-  "dependency_version": "1.0.0rc1",
+  "dependency_version": "0.3.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -166,38 +166,44 @@
       "optional": false
     },
     {
-      "name": "mmcv",
-      "requirement": "(<2.1.0,>=2.0.0rc2) ; extra == 'mim'",
+      "name": "mmcv-full",
+      "requirement": "(>=1.5.0) ; extra == 'mim'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mmcv-full",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mmcv-full",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mmdet",
+      "requirement": "(<3.0.0,>=2.25.1) ; extra == 'all'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mmdet",
-      "requirement": "(<3.1.0,>=3.0.0rc2) ; extra == 'mim'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mmengine",
-      "requirement": "(>=0.1.0) ; extra == 'mim'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": "(<1.24.0) ; extra == 'all'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": "(<1.24.0) ; extra == 'build'",
-      "kind": "optional",
-      "optional": true
+      "requirement": "(<3.0.0,>=2.25.1)",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "numpy",
       "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "; extra == 'build'",
       "kind": "optional",
       "optional": true
     },
@@ -206,18 +212,6 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "parameterized",
-      "requirement": "; extra == 'all'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "parameterized",
-      "requirement": "; extra == 'tests'",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "pycocotools",
@@ -361,9 +355,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/mmrotate/json",
+      "collected_at": "2026-12-19T05:50:15.913110Z",
+      "method": "pypi-project-json"
     }
   ]
 }
