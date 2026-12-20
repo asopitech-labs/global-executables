@@ -3,23 +3,29 @@
   "ecosystem": "pypi",
   "package": "pawnlogic",
   "first_version": {
-    "version": "1.1",
-    "published_at": "2026-05-25T07:54:29Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.1",
+    "published_at": "2026-05-25T08:20:53.861935Z",
+    "source_url": "https://pypi.org/pypi/pawnlogic/json"
   },
   "last_version": {
     "version": "0.4.9",
-    "published_at": "2026-11-21T05:50:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-21T05:50:15.262089Z",
+    "source_url": "https://pypi.org/pypi/pawnlogic/json"
   },
-  "dependency_version": "1.1",
+  "dependency_version": "0.4.9",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "anthropic",
-      "requirement": ">=0.40",
-      "kind": "runtime",
-      "optional": false
+      "name": "build",
+      "requirement": ">=1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "docker",
+      "requirement": ">=6.0; extra == \"docker\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "httpx",
@@ -34,10 +40,46 @@
       "optional": false
     },
     {
+      "name": "mcp",
+      "requirement": ">=2.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": ">=1.45.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "patchright",
+      "requirement": ">=1.40; extra == \"browser\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pexpect",
+      "requirement": ">=4.8; sys_platform != \"win32\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "prompt_toolkit",
       "requirement": ">=3.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pwntools",
+      "requirement": ">=4.11; extra == \"ctf\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
@@ -46,10 +88,28 @@
       "optional": true
     },
     {
+      "name": "pytest-cov",
+      "requirement": ">=5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "python-dotenv",
-      "requirement": ">=1.0",
+      "requirement": ">=1.2.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "PyYAML",
+      "requirement": ">=6.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rich",
@@ -58,8 +118,26 @@
       "optional": false
     },
     {
+      "name": "ROPgadget",
+      "requirement": ">=7.4; extra == \"ctf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ropper",
+      "requirement": ">=1.13; extra == \"ctf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.4; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scrapling",
+      "requirement": ">=0.4.15; extra == \"browser\"",
       "kind": "optional",
       "optional": true
     }
@@ -67,9 +145,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pawnlogic/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

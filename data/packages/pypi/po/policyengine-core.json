@@ -4,48 +4,222 @@
   "package": "policyengine-core",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2021-09-28T22:02:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-09-28T22:02:20.148990Z",
+    "source_url": "https://pypi.org/pypi/policyengine-core/json"
   },
   "last_version": {
-    "version": "3.49.25",
-    "published_at": "2026-12-18T16:58:46Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "3.49.31",
+    "published_at": "2026-12-20T01:12:56.071685Z",
+    "source_url": "https://pypi.org/pypi/policyengine-core/json"
   },
-  "dependency_version": "35.9.0",
+  "dependency_version": "3.49.31",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "black",
-      "requirement": null,
+      "name": "build",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coverage",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deptry",
+      "requirement": "<0.26,>=0.25.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "furo",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": "; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": "; extra == \"gcs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": "<4,>=3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "linecheck",
-      "requirement": null,
+      "name": "huggingface-hub",
+      "requirement": ">=0.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hypothesis",
+      "requirement": "<7,>=6.62; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": "<9,>=8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jupyter-book",
+      "requirement": "<1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markupsafe",
+      "requirement": "==2.0.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "microdf-python",
+      "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numexpr",
+      "requirement": "<3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": null,
+      "requirement": "<3,>=2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plotly",
+      "requirement": "<6,>=5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": "<7,>=6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pytest",
-      "requirement": "(<6,>=4)",
+      "requirement": "<10,>=8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-rerunfailures",
+      "requirement": "<17,>=16.2; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dateutil",
+      "requirement": ">=2.8.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyvis",
+      "requirement": ">=0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "<3,>=2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruff",
+      "requirement": "==0.16.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "shellcheck-py",
+      "requirement": "==0.11.0.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sortedcontainers",
+      "requirement": "<3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sphinx",
+      "requirement": "==5.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-argparse",
+      "requirement": "==0.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-math-dollar",
+      "requirement": "==1.2.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "standard-imghdr",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "towncrier",
+      "requirement": ">=24.8.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/policyengine-core/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

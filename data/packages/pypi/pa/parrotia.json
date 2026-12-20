@@ -4,15 +4,15 @@
   "package": "parrotia",
   "first_version": {
     "version": "1.1.0",
-    "published_at": "2026-06-06T04:38:27Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-06-06T04:38:27.234188Z",
+    "source_url": "https://pypi.org/pypi/parrotia/json"
   },
   "last_version": {
-    "version": "1.7.1",
-    "published_at": "2026-12-17T20:21:12Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.7.2",
+    "published_at": "2026-12-18T17:12:12.504051Z",
+    "source_url": "https://pypi.org/pypi/parrotia/json"
   },
-  "dependency_version": "1.7.1",
+  "dependency_version": "1.7.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,12 @@
       "requirement": "; sys_platform == \"darwin\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ctranslate2",
+      "requirement": ">=4.6.3; extra == \"cuda\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "customtkinter",
@@ -47,19 +53,7 @@
     },
     {
       "name": "nvidia-cublas-cu12",
-      "requirement": "; extra == \"cuda\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nvidia-cuda-runtime-cu12",
-      "requirement": "; extra == \"cuda\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nvidia-cudnn-cu12",
-      "requirement": "; extra == \"cuda\"",
+      "requirement": "==12.8.4.1; sys_platform != \"darwin\" and extra == \"cuda\"",
       "kind": "optional",
       "optional": true
     },
@@ -115,9 +109,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/parrotia/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

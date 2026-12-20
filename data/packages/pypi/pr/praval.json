@@ -3,29 +3,41 @@
   "ecosystem": "pypi",
   "package": "praval",
   "first_version": {
-    "version": "0.7.6",
-    "published_at": "2025-10-23T11:25:46Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.7.8",
+    "published_at": "2025-10-23T12:37:34.823865Z",
+    "source_url": "https://pypi.org/pypi/praval/json"
   },
   "last_version": {
     "version": "0.8.4",
-    "published_at": "2026-10-09T04:37:51Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-10-09T04:37:51.465963Z",
+    "source_url": "https://pypi.org/pypi/praval/json"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "0.8.4",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aio-pika",
-      "requirement": ">=9.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=9.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aio-pika",
+      "requirement": ">=9.0.0; extra == \"secure\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "aiostomp",
-      "requirement": ">=1.6.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.6.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiostomp",
+      "requirement": ">=1.6.0; extra == \"secure\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "anthropic",
@@ -35,21 +47,75 @@
     },
     {
       "name": "asyncio-mqtt",
-      "requirement": ">=0.16.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.16.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncio-mqtt",
+      "requirement": ">=0.16.0; extra == \"secure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": ">=0.29.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": ">=0.29.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": ">=0.29.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "black",
-      "requirement": ">=23.0.0; extra == \"dev\"",
+      "requirement": "==25.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.26.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.26.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "build",
+      "requirement": ">=1.2.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "chromadb",
-      "requirement": ">=0.4.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.4.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": ">=0.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": ">=0.4.0; extra == \"memory\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "cohere",
@@ -59,25 +125,139 @@
     },
     {
       "name": "flake8",
-      "requirement": ">=6.0.0; extra == \"dev\"",
+      "requirement": "==7.3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<1.13,>=1.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<1.13,>=1.9; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "instructor",
+      "requirement": "<1.13,>=1.9; extra == \"eval-ragas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipykernel",
+      "requirement": "<7,>=6.29; python_version < \"3.10\" and extra == \"notebooks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipykernel",
+      "requirement": "<8,>=7.1; python_version >= \"3.10\" and extra == \"notebooks\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "isort",
-      "requirement": ">=5.12.0; extra == \"dev\"",
+      "requirement": "==6.0.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=4.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jupyterlab",
+      "requirement": "<5,>=4.4; extra == \"notebooks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": "<0.4,>=0.3.27; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": "<0.4,>=0.3.27; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": "<0.4,>=0.3.27; extra == \"eval-ragas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2,>=1.27; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2,>=1.27; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2,>=1.27; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "moto",
+      "requirement": ">=5.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "msgpack",
-      "requirement": ">=1.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "msgpack",
+      "requirement": ">=1.0.0; extra == \"secure\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "mypy",
       "requirement": ">=1.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "myst-parser",
+      "requirement": ">=2.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbclient",
+      "requirement": "==0.10.2; extra == \"notebooks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbconvert",
+      "requirement": "==7.16.6; extra == \"notebooks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbformat",
+      "requirement": "==5.10.4; extra == \"notebooks\"",
       "kind": "optional",
       "optional": true
     },
@@ -88,8 +268,86 @@
       "optional": false
     },
     {
+      "name": "opentelemetry-api",
+      "requirement": "<1.45,>=1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": "<1.45,>=1.44; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": "<1.45,>=1.44; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": "<1.45,>=1.44; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<1.45,>=1.44; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<1.45,>=1.44; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<1.45,>=1.44; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<1.45,>=1.44; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<1.45,>=1.44; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<1.45,>=1.44; extra == \"observability\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pre-commit",
       "requirement": ">=3.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.0; extra == \"storage\"",
       "kind": "optional",
       "optional": true
     },
@@ -107,15 +365,33 @@
     },
     {
       "name": "PyNaCl",
-      "requirement": ">=1.5.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "PyPDF2",
-      "requirement": ">=3.0.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "PyNaCl",
+      "requirement": ">=1.5.0; extra == \"secure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=5.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=5.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=5.0.0; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
@@ -136,30 +412,162 @@
       "optional": true
     },
     {
+      "name": "pytest-timeout",
+      "requirement": "<3,>=2.3.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "python-dotenv",
       "requirement": ">=1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "scikit-learn",
-      "requirement": ">=1.3.0",
+      "name": "qdrant-client",
+      "requirement": ">=1.6.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qdrant-client",
+      "requirement": ">=1.6.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ragas",
+      "requirement": "<0.5,>=0.4.3; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ragas",
+      "requirement": "<0.5,>=0.4.3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ragas",
+      "requirement": "<0.5,>=0.4.3; extra == \"eval-ragas\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": ">=4.5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": ">=4.5.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": ">=2024.11.6",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "reportlab",
+      "requirement": ">=4.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.31.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.3.0; extra == \"memory\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "sentence-transformers",
-      "requirement": ">=2.2.0",
+      "requirement": ">=2.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": ">=2.2.0; extra == \"memory\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": ">=7.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-autodoc-typehints",
+      "requirement": ">=1.24.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-copybutton",
+      "requirement": ">=0.5.2; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-design",
+      "requirement": ">=0.5.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-rtd-theme",
+      "requirement": ">=2.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "testcontainers",
+      "requirement": ">=4.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomli",
+      "requirement": ">=2.0.0; python_version < \"3.11\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "twine",
+      "requirement": ">=5.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-jsonschema",
+      "requirement": ">=4.18; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/praval/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

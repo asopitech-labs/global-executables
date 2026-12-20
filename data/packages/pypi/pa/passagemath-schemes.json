@@ -4,15 +4,15 @@
   "package": "passagemath-schemes",
   "first_version": {
     "version": "10.4.11",
-    "published_at": "2024-10-18T06:14:40Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-10-18T06:14:40.295422Z",
+    "source_url": "https://pypi.org/pypi/passagemath-schemes/json"
   },
   "last_version": {
     "version": "10.8.17",
-    "published_at": "2026-12-17T04:02:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T04:02:04.125905Z",
+    "source_url": "https://pypi.org/pypi/passagemath-schemes/json"
   },
-  "dependency_version": "10.10.1a1",
+  "dependency_version": "10.8.17",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,6 +52,12 @@
       "optional": false
     },
     {
+      "name": "grobx-sage",
+      "requirement": "; python_version >= \"3.12\" and extra == \"grobx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "memory_allocator",
       "requirement": "<0.2",
       "kind": "runtime",
@@ -64,50 +70,56 @@
       "optional": true
     },
     {
-      "name": "passagemath-conf",
-      "requirement": "==10.10.1.alpha1; sys_platform != \"win32\"",
-      "kind": "runtime",
-      "optional": false
+      "name": "passagemath-brial",
+      "requirement": "~=10.8.17.0; extra == \"brial\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "passagemath-brial",
+      "requirement": "~=10.8.17.0; extra == \"grobx\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "passagemath-database-kohel",
-      "requirement": "==10.10.1.alpha1; extra == \"database-kohel\"",
+      "requirement": "~=10.8.17.0; extra == \"database-kohel\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-eclib",
-      "requirement": "==10.10.1.alpha1; extra == \"eclib\"",
+      "requirement": "~=10.8.17.0; extra == \"eclib\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-flint",
-      "requirement": "==10.10.1.alpha1",
+      "requirement": "~=10.8.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "passagemath-graphs",
-      "requirement": "==10.10.1.alpha1; extra == \"toric\"",
+      "requirement": "~=10.8.17.0; extra == \"toric\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-lcalc",
-      "requirement": "==10.10.1.alpha1; extra == \"lcalc\"",
+      "requirement": "~=10.8.17.0; extra == \"lcalc\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-linbox",
-      "requirement": "==10.10.1.alpha1; extra == \"linbox\"",
+      "requirement": "~=10.8.17.0; extra == \"linbox\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-meataxe",
-      "requirement": "==10.10.1.alpha1; extra == \"meataxe\"",
+      "requirement": "~=10.8.17.0; extra == \"meataxe\"",
       "kind": "optional",
       "optional": true
     },
@@ -131,49 +143,49 @@
     },
     {
       "name": "passagemath-modules",
-      "requirement": "==10.10.1.alpha1",
+      "requirement": "~=10.8.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "passagemath-msolve",
-      "requirement": "==10.10.1.alpha1; extra == \"msolve\"",
+      "requirement": "~=10.8.17.0; extra == \"msolve\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-ntl",
-      "requirement": "==10.10.1.alpha1; extra == \"ntl\"",
+      "requirement": "~=10.8.17.0; extra == \"ntl\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-palp",
-      "requirement": "==10.10.1.alpha1; extra == \"palp\"",
+      "requirement": "~=10.8.17.0; extra == \"palp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-palp",
-      "requirement": "==10.10.1.alpha1; extra == \"toric\"",
+      "requirement": "~=10.8.17.0; extra == \"toric\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-pari",
-      "requirement": "==10.10.1.alpha1; extra == \"pari\"",
+      "requirement": "~=10.8.17.0; extra == \"pari\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-polyhedra",
-      "requirement": "==10.10.1.alpha1; extra == \"toric\"",
+      "requirement": "~=10.8.17.0; extra == \"toric\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-polyhedra",
-      "requirement": "==10.10.1.alpha1",
+      "requirement": "~=10.8.17.0",
       "kind": "runtime",
       "optional": false
     },
@@ -185,13 +197,13 @@
     },
     {
       "name": "passagemath-qepcad",
-      "requirement": "==10.10.1.alpha1; extra == \"qepcad\"",
+      "requirement": "~=10.8.17.0; extra == \"qepcad\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "passagemath-repl",
-      "requirement": "==10.10.1.alpha1; extra == \"test\"",
+      "requirement": "~=10.8.17.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -317,13 +329,13 @@
     },
     {
       "name": "passagemath-singular",
-      "requirement": "==10.10.1.alpha1",
+      "requirement": "~=10.8.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "passagemath-sympow",
-      "requirement": "==10.10.1.alpha1; extra == \"sympow\"",
+      "requirement": "~=10.8.17.0; extra == \"sympow\"",
       "kind": "optional",
       "optional": true
     },
@@ -337,9 +349,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/passagemath-schemes/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

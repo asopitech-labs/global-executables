@@ -4,15 +4,15 @@
   "package": "plotnine",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2017-04-25T20:37:59Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2017-04-25T20:37:59.480246Z",
+    "source_url": "https://pypi.org/pypi/plotnine/json"
   },
   "last_version": {
     "version": "0.15.9",
-    "published_at": "2026-11-03T12:09:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-03T12:09:36.402576Z",
+    "source_url": "https://pypi.org/pypi/plotnine/json"
   },
-  "dependency_version": "0.16.0a15",
+  "dependency_version": "0.15.9",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,12 +34,6 @@
       "optional": true
     },
     {
-      "name": "contourpy",
-      "requirement": ">=1.2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "geodatasets",
       "requirement": ">=2024.8.0; extra == \"extra\"",
       "kind": "optional",
@@ -53,7 +47,7 @@
     },
     {
       "name": "griffe",
-      "requirement": "==1.15.0; extra == \"doc\"",
+      "requirement": "<2.0.0; extra == \"doc\"",
       "kind": "optional",
       "optional": true
     },
@@ -71,25 +65,19 @@
     },
     {
       "name": "matplotlib",
-      "requirement": ">=3.11.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "matplotlib",
-      "requirement": ">=3.10.0",
+      "requirement": ">=3.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mizani",
-      "requirement": "~=0.14.5",
+      "requirement": "~=0.14.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": ">=1.25.0",
+      "requirement": ">=1.23.5",
       "kind": "runtime",
       "optional": false
     },
@@ -143,7 +131,7 @@
     },
     {
       "name": "pyright",
-      "requirement": "==1.1.414; extra == \"typing\"",
+      "requirement": "==1.1.404; extra == \"typing\"",
       "kind": "optional",
       "optional": true
     },
@@ -154,20 +142,8 @@
       "optional": true
     },
     {
-      "name": "pytest-sugar",
-      "requirement": ">=1.1.1; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-xdist",
-      "requirement": ">=3.8.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "quartodoc",
-      "requirement": ">=0.11.1; extra == \"doc\"",
+      "requirement": ">=0.7.2; extra == \"doc\"",
       "kind": "optional",
       "optional": true
     },
@@ -191,13 +167,19 @@
     },
     {
       "name": "scipy",
-      "requirement": ">=1.15.0",
+      "requirement": ">=1.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "statsmodels",
-      "requirement": ">=0.14.6",
+      "requirement": "<=0.14.4; sys_platform == \"emscripten\" and python_version < \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "statsmodels",
+      "requirement": ">=0.14.6; sys_platform != \"emscripten\" or python_version >= \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
@@ -217,9 +199,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/plotnine/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

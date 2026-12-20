@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "pharaoh-report",
   "first_version": {
-    "version": "1.1.0",
-    "published_at": "2023-11-10T15:49:57Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.3.0",
+    "published_at": "2023-11-28T14:31:57.905214Z",
+    "source_url": "https://pypi.org/pypi/pharaoh-report/json"
   },
   "last_version": {
     "version": "0.12.0",
-    "published_at": "2026-11-09T07:04:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-09T07:04:20.007761Z",
+    "source_url": "https://pypi.org/pypi/pharaoh-report/json"
   },
-  "dependency_version": "1.1.0",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,37 @@
     },
     {
       "name": "bokeh",
-      "requirement": "<3.3.0,>=3.0.0; python_version >= '3.9' and extra == 'bokeh'",
+      "requirement": "<3.3.0,>=3.0.0; python_version >= \"3.9\" and extra == \"all-plotting\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "bokeh",
-      "requirement": "<3.3.0,>=3.1.0; python_version >= '3.11' and extra == 'bokeh'",
+      "requirement": "<3.3.0,>=3.0.0; python_version >= \"3.9\" and extra == \"bokeh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bokeh",
+      "requirement": "<3.3.0,>=3.0.0; python_version >= \"3.9\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bokeh",
+      "requirement": "<3.3.0,>=3.1.0; python_version >= \"3.11\" and extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bokeh",
+      "requirement": "<3.3.0,>=3.1.0; python_version >= \"3.11\" and extra == \"bokeh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bokeh",
+      "requirement": "<3.3.0,>=3.1.0; python_version >= \"3.11\" and extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -40,20 +64,44 @@
       "optional": false
     },
     {
-      "name": "diff-cover",
-      "requirement": ">=7.7; extra == 'dev'",
+      "name": "click",
+      "requirement": "<8.2; python_version <= \"3.9\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "holoviews",
+      "requirement": "; extra == \"all-plotting\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "holoviews",
-      "requirement": "; extra == 'holoviews'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "holoviews",
-      "requirement": ">=1.16; python_version >= '3.11' and extra == 'holoviews'",
+      "requirement": "; extra == \"holoviews\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "holoviews",
+      "requirement": ">=1.16; python_version >= \"3.11\" and extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "holoviews",
+      "requirement": ">=1.16; python_version >= \"3.11\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "holoviews",
+      "requirement": ">=1.16; python_version >= \"3.11\" and extra == \"holoviews\"",
       "kind": "optional",
       "optional": true
     },
@@ -77,25 +125,91 @@
     },
     {
       "name": "jupyter",
-      "requirement": "; extra == 'jupyter'",
+      "requirement": "; extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter",
+      "requirement": "; extra == \"jupyter\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "jupyter-contrib-nbextensions",
-      "requirement": "; extra == 'jupyter'",
+      "requirement": "; extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter-contrib-nbextensions",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter-contrib-nbextensions",
+      "requirement": "; extra == \"jupyter\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "kaleido",
-      "requirement": "==0.1.0.post1; extra == 'plotly'",
+      "requirement": "<=0.2.1,>=0.2.0; platform_system == \"Linux\" and extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kaleido",
+      "requirement": "<=0.2.1,>=0.2.0; platform_system == \"Linux\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kaleido",
+      "requirement": "<=0.2.1,>=0.2.0; platform_system == \"Linux\" and extra == \"plotly\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kaleido",
+      "requirement": "==0.1.0.post1; platform_system == \"Windows\" and extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kaleido",
+      "requirement": "==0.1.0.post1; platform_system == \"Windows\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kaleido",
+      "requirement": "==0.1.0.post1; platform_system == \"Windows\" and extra == \"plotly\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "matplotlib",
-      "requirement": "; extra == 'matplotlib'",
+      "requirement": "; extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"matplotlib\"",
       "kind": "optional",
       "optional": true
     },
@@ -104,6 +218,12 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "mypy",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "natsort",
@@ -118,18 +238,6 @@
       "optional": false
     },
     {
-      "name": "numpy",
-      "requirement": "<2.0; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "numpy",
-      "requirement": "<2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "omegaconf",
       "requirement": null,
       "kind": "runtime",
@@ -137,25 +245,37 @@
     },
     {
       "name": "pandas",
-      "requirement": ">=1.5; extra == 'pandas'",
+      "requirement": ">=1.5; extra == \"all-plotting\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pharaoh-report",
-      "requirement": "; extra == 'all-plotting'",
+      "name": "pandas",
+      "requirement": ">=1.5; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pharaoh-report",
-      "requirement": "; extra == 'dev'",
+      "name": "pandas",
+      "requirement": ">=1.5; extra == \"pandas\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "plotly",
-      "requirement": "; extra == 'plotly'",
+      "requirement": "<6.1; extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "plotly",
+      "requirement": "<6.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "plotly",
+      "requirement": "<6.1; extra == \"plotly\"",
       "kind": "optional",
       "optional": true
     },
@@ -167,85 +287,109 @@
     },
     {
       "name": "pytest",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-cov",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-mock",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-randomly",
-      "requirement": "; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-session2file",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-sugar",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-timeout",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-xdist",
-      "requirement": "; extra == 'dev'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pyyaml",
-      "requirement": null,
+      "requirement": "!=5.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "selenium",
-      "requirement": ">=4.11; extra == 'bokeh'",
+      "requirement": ">=4.11; extra == \"all-plotting\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "selenium",
+      "requirement": ">=4.11; extra == \"bokeh\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "selenium",
+      "requirement": ">=4.11; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx",
-      "requirement": "<8; extra == 'docs'",
+      "requirement": "<10; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx",
-      "requirement": "<8.0,>=7.2.5",
+      "requirement": "<10; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx",
+      "requirement": "<10,>=7.2.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sphinx-copybutton",
-      "requirement": "; extra == 'docs'",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-copybutton",
+      "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx-design",
-      "requirement": "; extra == 'docs'",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-design",
+      "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
@@ -257,25 +401,43 @@
     },
     {
       "name": "sphinx-jinja",
-      "requirement": "; extra == 'docs'",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-jinja",
+      "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx-rtd-theme",
-      "requirement": "; extra == 'docs'",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx-rtd-theme",
-      "requirement": null,
+      "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinx-rtd-theme",
+      "requirement": "<4,>=3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sphinxcontrib-jquery",
-      "requirement": "; extra == 'docs'",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sphinxcontrib-jquery",
+      "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
@@ -287,23 +449,23 @@
     },
     {
       "name": "sphinxcontrib-svg2pdfconverter",
-      "requirement": "; extra == 'pdf'",
+      "requirement": "; extra == \"pdf\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "tox",
-      "requirement": "; extra == 'dev'",
-      "kind": "optional",
-      "optional": true
+      "name": "wrapt",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pharaoh-report/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

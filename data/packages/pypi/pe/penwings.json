@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "penwings",
   "first_version": {
-    "version": "0.1.1",
-    "published_at": "2026-02-24T21:29:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0",
+    "published_at": "2026-03-03T07:35:04.671196Z",
+    "source_url": "https://pypi.org/pypi/penwings/json"
   },
   "last_version": {
     "version": "0.3.0.dev3",
-    "published_at": "2026-05-14T08:01:55Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-05-14T08:01:55.124053Z",
+    "source_url": "https://pypi.org/pypi/penwings/json"
   },
-  "dependency_version": "0.3.0.dev3",
+  "dependency_version": "0.2.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,8 +28,38 @@
       "optional": false
     },
     {
+      "name": "openpyxl",
+      "requirement": "<4.0,>=3.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openpyxl",
+      "requirement": "<4.0,>=3.1; extra == \"excel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": "<5.0,>=3.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optuna",
+      "requirement": "<5.0,>=3.5; extra == \"optuna\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pandas",
       "requirement": "<4.0,>=2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyodbc",
+      "requirement": "<6.0,>=5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -46,24 +76,42 @@
       "optional": true
     },
     {
-      "name": "sqlalchemy",
-      "requirement": "<3.0,>=2.0; extra == \"dev\"",
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.4; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "<2.0,>=1.4; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "<2.0,>=1.11; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "<2.0,>=1.11; extra == \"scipy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sqlalchemy",
-      "requirement": "<3.0,>=2.0; extra == \"sql\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<3.0,>=2.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/penwings/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

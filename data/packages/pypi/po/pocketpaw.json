@@ -4,17 +4,35 @@
   "package": "pocketpaw",
   "first_version": {
     "version": "0.2.0",
-    "published_at": "2026-02-03T06:33:29Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-02-03T06:33:29.000793Z",
+    "source_url": "https://pypi.org/pypi/pocketpaw/json"
   },
   "last_version": {
     "version": "0.4.18",
-    "published_at": "2026-04-29T07:21:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-04-29T07:21:01.905904Z",
+    "source_url": "https://pypi.org/pypi/pocketpaw/json"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.4.18",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aiomysql",
+      "requirement": ">=0.2.0; extra == \"databases\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiomysql",
+      "requirement": ">=0.2.0; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": ">=0.20.0; extra == \"databases\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "anthropic",
       "requirement": ">=0.45.0",
@@ -28,6 +46,42 @@
       "optional": false
     },
     {
+      "name": "asyncpg",
+      "requirement": ">=0.29.0; extra == \"databases\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": ">=0.29.0; extra == \"postgresql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beanie",
+      "requirement": ">=1.26.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beanie",
+      "requirement": ">=1.26.0; extra == \"mongodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bm25s",
+      "requirement": "; extra == \"knowledge\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bm25s",
+      "requirement": "; extra == \"vector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "botbuilder-core",
       "requirement": ">=4.16.0; extra == \"all\"",
       "kind": "optional",
@@ -72,48 +126,90 @@
     {
       "name": "botbuilder-integration-aiohttp",
       "requirement": ">=4.16.0; extra == \"teams\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": "; extra == \"vector\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "claude-agent-sdk",
-      "requirement": ">=0.1.30",
+      "requirement": ">=0.1.56",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click",
+      "requirement": ">=8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cryptography",
-      "requirement": ">=42.0",
+      "requirement": ">=46.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "discord-py",
-      "requirement": ">=2.3.0; extra == \"all\"",
+      "name": "deepagents",
+      "requirement": ">=0.1.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "discord-py",
-      "requirement": ">=2.3.0; extra == \"all-channels\"",
+      "name": "deepagents",
+      "requirement": ">=0.1.0; extra == \"all-backends\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "discord-py",
-      "requirement": ">=2.3.0; extra == \"channels\"",
+      "name": "deepagents",
+      "requirement": ">=0.1.0; extra == \"deep-agents\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "discord-py",
-      "requirement": ">=2.3.0; extra == \"dev\"",
+      "name": "deepagents",
+      "requirement": ">=0.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "discord-py",
-      "requirement": ">=2.3.0; extra == \"discord\"",
+      "name": "discord-cli-agent",
+      "requirement": ">=0.7.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "discord-cli-agent",
+      "requirement": ">=0.7.0; extra == \"all-channels\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "discord-cli-agent",
+      "requirement": ">=0.7.0; extra == \"channels\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "discord-cli-agent",
+      "requirement": ">=0.7.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "discord-cli-agent",
+      "requirement": ">=0.7.0; extra == \"discord\"",
       "kind": "optional",
       "optional": true
     },
@@ -143,9 +239,15 @@
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.115.0",
+      "requirement": ">=0.134.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "fastapi-users",
+      "requirement": ">=13.0.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "github-copilot-sdk",
@@ -215,6 +317,18 @@
     },
     {
       "name": "google-api-python-client",
+      "requirement": ">=2.100.0; extra == \"drive\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-api-python-client",
+      "requirement": ">=2.100.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-api-python-client",
       "requirement": ">=2.100.0; extra == \"gchat\"",
       "kind": "optional",
       "optional": true
@@ -239,7 +353,49 @@
     },
     {
       "name": "google-auth",
+      "requirement": ">=2.25.0; extra == \"drive\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": ">=2.25.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
       "requirement": ">=2.25.0; extra == \"gchat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": ">=1.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": ">=1.2.0; extra == \"all-channels\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": ">=1.2.0; extra == \"drive\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth-oauthlib",
+      "requirement": ">=1.2.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=2.14.0; extra == \"enterprise\"",
       "kind": "optional",
       "optional": true
     },
@@ -302,6 +458,48 @@
       "requirement": ">=3.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "langchain-mcp-adapters",
+      "requirement": ">=0.1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mcp-adapters",
+      "requirement": ">=0.1.0; extra == \"all-backends\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mcp-adapters",
+      "requirement": ">=0.1.0; extra == \"deep-agents\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-mcp-adapters",
+      "requirement": ">=0.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.40.0; extra == \"all-backends\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.40.0; extra == \"litellm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "livekit-api",
+      "requirement": ">=0.6.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "matrix-nio",
@@ -382,6 +580,18 @@
       "optional": true
     },
     {
+      "name": "motor",
+      "requirement": ">=3.3.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "motor",
+      "requirement": ">=3.3.0; extra == \"mongodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "mypy",
       "requirement": ">=1.8.0; extra == \"dev\"",
       "kind": "optional",
@@ -389,25 +599,37 @@
     },
     {
       "name": "neonize",
-      "requirement": ">=0.3.0; extra == \"all\"",
+      "requirement": ">=0.3.14; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "neonize",
-      "requirement": ">=0.3.0; extra == \"all-channels\"",
+      "requirement": ">=0.3.14; extra == \"all-channels\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "neonize",
-      "requirement": ">=0.3.0; extra == \"dev\"",
+      "requirement": ">=0.3.14; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "neonize",
-      "requirement": ">=0.3.0; extra == \"whatsapp-personal\"",
+      "requirement": ">=0.3.14; extra == \"whatsapp-personal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=3.0; extra == \"all-tools\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=3.0; extra == \"graph\"",
       "kind": "optional",
       "optional": true
     },
@@ -538,6 +760,12 @@
       "optional": true
     },
     {
+      "name": "pwdlib",
+      "requirement": ">=0.2.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyautogui",
       "requirement": ">=0.9.54; extra == \"all\"",
       "kind": "optional",
@@ -580,6 +808,12 @@
       "optional": false
     },
     {
+      "name": "pypdf",
+      "requirement": "; extra == \"knowledge\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytesseract",
       "requirement": ">=0.3.10; extra == \"all\"",
       "kind": "optional",
@@ -611,7 +845,7 @@
     },
     {
       "name": "pytest-asyncio",
-      "requirement": ">=0.23.0; extra == \"dev\"",
+      "requirement": "<1.0.0,>=0.23.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -632,6 +866,12 @@
       "requirement": ">=0.0.22",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "python-socketio",
+      "requirement": ">=5.11.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "python-telegram-bot",
@@ -668,6 +908,12 @@
       "requirement": ">=7.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": ">=5.0.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rich",
@@ -736,6 +982,66 @@
       "optional": true
     },
     {
+      "name": "slowapi",
+      "requirement": ">=0.1.9; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soul-protocol",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soul-protocol",
+      "requirement": ">=0.3.0; extra == \"all-tools\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soul-protocol",
+      "requirement": ">=0.3.0; extra == \"enterprise\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soul-protocol",
+      "requirement": ">=0.3.0; extra == \"soul\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soul-protocol",
+      "requirement": ">=0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0; extra == \"databases\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0; extra == \"postgresql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trafilatura",
+      "requirement": "; extra == \"knowledge\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "uvicorn",
       "requirement": ">=0.31.1",
       "kind": "runtime",
@@ -745,9 +1051,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pocketpaw/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }

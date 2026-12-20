@@ -4,15 +4,15 @@
   "package": "pinhook",
   "first_version": {
     "version": "1.0.1",
-    "published_at": "2017-10-10T21:51:25Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2017-10-10T21:51:25.115923Z",
+    "source_url": "https://pypi.org/pypi/pinhook/json"
   },
   "last_version": {
     "version": "2.0.0rc1",
-    "published_at": "2026-11-22T07:38:11Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-22T07:38:11.975450Z",
+    "source_url": "https://pypi.org/pypi/pinhook/json"
   },
-  "dependency_version": "2.0.0rc1",
+  "dependency_version": "1.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,8 @@
       "optional": false
     },
     {
-      "name": "irctokens",
-      "requirement": "<3,>=2.0.2",
+      "name": "irc",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -35,17 +35,23 @@
     },
     {
       "name": "pyyaml",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"yaml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "; python_version < \"3.11\" and extra == \"toml\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pinhook/json",
+      "collected_at": "2026-12-20T13:03:25.437416Z",
+      "method": "pypi-project-json"
     }
   ]
 }
