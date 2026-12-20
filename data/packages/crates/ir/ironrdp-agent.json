@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-07-10T16:18:53.684863Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-19T02:31:06.646427Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,50 +22,89 @@
       "optional": false
     },
     {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "clap",
       "requirement": "^4.6",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "h2",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "ironrdp-cfg",
-      "requirement": "^0.1",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "ironrdp-client",
-      "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ironrdp-core",
-      "requirement": "^0.2",
+      "name": "ironrdp-daemon",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ironrdp-input",
-      "requirement": "^0.7",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ironrdp-mstsgu",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ironrdp-pdu",
-      "requirement": "^0.9",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ironrdp-propertyset",
-      "requirement": "^0.1",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ironrdp-rdpfile",
-      "requirement": "^0.1",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ironrdp-rpc",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -77,8 +116,33 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "md-5",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "png",
       "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -89,29 +153,18 @@
       "optional": false
     },
     {
-      "name": "tracing",
-      "requirement": "^0.1",
+      "name": "windows",
+      "requirement": "^0.62",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tracing-subscriber",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "whoami",
-      "requirement": "^2.1",
-      "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

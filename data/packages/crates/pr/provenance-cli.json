@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-11-09T22:58:15.183438Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-19T16:45:24.530479Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,6 +31,12 @@
       "name": "axum",
       "requirement": "^0.8",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -61,6 +67,12 @@
       "name": "fs2",
       "requirement": "^0.4",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hegeltest",
+      "requirement": "=0.50.3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -108,67 +120,67 @@
     },
     {
       "name": "provenance-contract",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-core",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-macros",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-mcp",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "provenance-mcp",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-porcelain",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-review",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-ste100",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "provenance-store",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "provenance-transport",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "provenance-transport",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -218,6 +230,12 @@
       "name": "sha2",
       "requirement": "^0.11",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syn",
+      "requirement": "^2.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -277,6 +295,13 @@
     {
       "name": "windows-sys",
       "requirement": "^0.52",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.52",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -286,7 +311,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.21.0",
-    "published_at": "2026-12-17T23:39:03.969568Z",
+    "version": "0.23.0",
+    "published_at": "2026-12-19T17:23:56.588537Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.21.0",
+  "dependency_version": "0.23.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -65,10 +65,24 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "libm",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "nuvec-kernels",
-      "requirement": "^0.21.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "objc2",
@@ -96,7 +110,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

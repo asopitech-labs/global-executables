@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-07T04:24:06.059415Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-19T17:33:25.127842Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -38,8 +38,7 @@
       "name": "async-channel",
       "requirement": "^2.5",
       "kind": "runtime",
-      "optional": true,
-      "target": "cfg(target_family = \"wasm\")"
+      "optional": false
     },
     {
       "name": "bevy",
@@ -62,10 +61,24 @@
       "target": "cfg(target_family = \"wasm\")"
     },
     {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "dark-light",
       "requirement": "^3.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "directories",
+      "requirement": "^6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "divan",
@@ -94,6 +107,20 @@
       "target": "cfg(target_family = \"wasm\")"
     },
     {
+      "name": "icu_datetime",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "icu_locale_core",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "indoc",
       "requirement": "^2.0.7",
       "kind": "runtime",
@@ -120,6 +147,13 @@
       "optional": false
     },
     {
+      "name": "parley",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
       "name": "rand",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -133,22 +167,28 @@
     },
     {
       "name": "resvg",
-      "requirement": "^0.50",
+      "requirement": "^0.51",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rexie",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_family = \"wasm\"))"
+      "optional": false
     },
     {
       "name": "serde_json",
       "requirement": "^1.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "strum",
@@ -160,6 +200,26 @@
       "name": "strum_macros",
       "requirement": "^0.28.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sys-locale",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "ttf-parser",
+      "requirement": "^0.25",
+      "kind": "development",
       "optional": false
     },
     {
@@ -189,13 +249,19 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

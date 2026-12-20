@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-10T10:26:04.074571Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-19T13:18:29.226624Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,38 +23,58 @@
       "target": "cfg(target_os = \"windows\")"
     },
     {
+      "name": "ashpd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "async-channel",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cc",
       "requirement": "^1",
       "kind": "development",
       "optional": false
     },
     {
+      "name": "futures-channel",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "glassloom-gpui",
-      "requirement": "=0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "glassloom-gpui-desktop",
-      "requirement": "=0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
     },
     {
       "name": "glassloom-gpui-linux",
-      "requirement": "=0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
-    },
-    {
-      "name": "image",
-      "requirement": "^0.25",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "image",
@@ -67,27 +87,65 @@
       "requirement": "^0.6",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"macos\")"
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\"))"
+    },
+    {
+      "name": "read-fonts",
+      "requirement": "^0.47",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-bidi",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-linebreak",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "unicode-segmentation",
-      "requirement": "^1.12",
+      "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "windows",
-      "requirement": "^0.61",
+      "requirement": "^0.101",
       "kind": "build",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

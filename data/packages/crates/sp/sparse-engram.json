@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sparse-engram",
+  "first_version": {
+    "version": "12.1.0",
+    "published_at": "2026-12-19T02:23:16.335207Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "13.0.0",
+    "published_at": "2026-12-19T19:06:14.130572Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "13.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "lombok-macros",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"linux\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"linux\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

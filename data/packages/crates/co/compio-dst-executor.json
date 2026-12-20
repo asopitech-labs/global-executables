@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "compio-dst-executor",
+  "first_version": {
+    "version": "0.2.0-beta.2-dst.1",
+    "published_at": "2026-12-20T01:10:27.635560Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0-beta.2-dst.1",
+    "published_at": "2026-12-20T01:10:27.635560Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0-beta.2-dst.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "compio-log",
+      "requirement": "=0.3.0-beta.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "compio-send-wrapper",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "crossbeam-queue",
+      "requirement": "^0.3.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "slotmap",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.18",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "typst-session",
+  "first_version": {
+    "version": "0.0.0",
+    "published_at": "2026-12-19T05:37:26.530591Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.3.0",
+    "published_at": "2026-12-19T05:40:08.562614Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "comemo",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.37",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "typst",
+      "requirement": "=0.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typst-assets",
+      "requirement": "=0.15.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "typst-embed",
+      "requirement": "^0.3.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "typst-embed",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typst-ide",
+      "requirement": "=0.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

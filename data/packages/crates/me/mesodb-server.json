@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.2",
-    "published_at": "2026-11-10T23:37:43.890835Z",
+    "version": "0.3.1",
+    "published_at": "2026-12-19T09:04:28.920964Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,6 +34,18 @@
       "optional": false
     },
     {
+      "name": "chrono",
+      "requirement": "^0.4.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "color-eyre",
       "requirement": "^0.6.5",
       "kind": "runtime",
@@ -47,7 +59,19 @@
     },
     {
       "name": "mesodb-core",
-      "requirement": "^0.2.2",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1.52",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
       "kind": "runtime",
       "optional": false
     },
@@ -76,13 +100,6 @@
       "optional": false
     },
     {
-      "name": "tikv-jemallocator",
-      "requirement": "^0.7.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"linux\")"
-    },
-    {
       "name": "tokio",
       "requirement": "^1.52.2",
       "kind": "runtime",
@@ -91,6 +108,12 @@
     {
       "name": "tokio-stream",
       "requirement": "^0.1.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -117,7 +140,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

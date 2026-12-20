@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.26",
-    "published_at": "2026-12-10T17:52:45.516774Z",
+    "version": "0.0.27",
+    "published_at": "2026-12-19T20:51:22.310040Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.26",
+  "dependency_version": "0.0.27",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "approx",
+      "requirement": "^0.5.1",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "geo-types",
       "requirement": "^0.7.20",
@@ -35,70 +41,114 @@
     },
     {
       "name": "mln-rs-builtins",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-d3d12",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mln-rs-engine",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-gfx",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-gl",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mln-rs-mtl",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mln-rs-plugin",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-style",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-vulkan",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mln-rs-webgpu",
-      "requirement": "=0.0.26",
+      "requirement": "=0.0.27",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "mln-rs-wgpu",
+      "requirement": "=0.0.27",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rstest",
+      "requirement": "^0.29.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

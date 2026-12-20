@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.38.0",
-    "published_at": "2026-12-15T21:50:22.125026Z",
+    "version": "0.39.0",
+    "published_at": "2026-12-19T08:28:38.478945Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.38.0",
+  "dependency_version": "0.39.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "anyhow",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "async-trait",
       "requirement": "^0.1",
@@ -31,7 +25,7 @@
       "name": "axum",
       "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "chrono",
@@ -49,7 +43,7 @@
       "name": "flate2",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "futures",
@@ -58,64 +52,58 @@
       "optional": false
     },
     {
-      "name": "getrandom",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "hex",
       "requirement": "^0.4",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "hyper-util",
       "requirement": "^0.1",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ractor",
-      "requirement": "^0.16.5",
-      "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "reqwest",
       "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ring",
       "requirement": "^0.17",
-      "kind": "runtime",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.39",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "senate-core",
-      "requirement": "^0.38.0",
+      "requirement": "^0.39.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "senate-log",
-      "requirement": "^0.38.0",
-      "kind": "runtime",
+      "requirement": "^0.39.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "senate-observe",
-      "requirement": "^0.38.0",
+      "requirement": "^0.39.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "senate-observe-protocol",
-      "requirement": "^0.38.0",
+      "requirement": "^0.39.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde",
@@ -130,14 +118,14 @@
       "optional": false
     },
     {
-      "name": "sha2",
-      "requirement": "^0.10",
-      "kind": "runtime",
+      "name": "sins",
+      "requirement": "=0.2.0",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "subtle",
-      "requirement": "^2",
+      "name": "sins",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -175,7 +163,7 @@
       "name": "tower",
       "requirement": "^0.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing",
@@ -188,7 +176,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

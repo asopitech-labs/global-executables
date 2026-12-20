@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-15T21:39:31.111892Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-19T16:05:47.922306Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "acadrust",
       "requirement": "=0.6.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aes",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -34,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "calamine",
       "requirement": "^0.40",
       "kind": "runtime",
@@ -46,8 +58,26 @@
       "optional": false
     },
     {
+      "name": "chardetng",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "chrono",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "codepage",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -58,26 +88,62 @@
       "optional": false
     },
     {
+      "name": "csv-core",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "doctwill-core",
-      "requirement": "=0.1.1",
+      "requirement": "=0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "doctwill-layout",
-      "requirement": "=0.1.1",
+      "requirement": "=0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "doctwill-pdf",
+      "requirement": "=0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "doctwill-renderers",
-      "requirement": "=0.1.1",
+      "requirement": "=0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "encoding_rs",
       "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fontdb",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hayro-ccitt",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hayro-jpeg2000",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -100,8 +166,62 @@
       "optional": false
     },
     {
+      "name": "jpeg-xr",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jxl-bitstream",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jxl-coding",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jxl-oxide",
+      "requirement": "^0.12.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libdeflater",
+      "requirement": "^1.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "mail-parser",
       "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "md-5",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oem_cp",
+      "requirement": "^2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -124,8 +244,8 @@
       "optional": false
     },
     {
-      "name": "pdf_oxide",
-      "requirement": "=0.3.78",
+      "name": "png",
+      "requirement": "^0.18",
       "kind": "runtime",
       "optional": false
     },
@@ -142,14 +262,14 @@
       "optional": false
     },
     {
-      "name": "roxmltree",
-      "requirement": "^0.21",
+      "name": "resvg",
+      "requirement": "^0.49",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rtf-parser-tt",
-      "requirement": "^0.7",
+      "name": "roxmltree",
+      "requirement": "^0.21",
       "kind": "runtime",
       "optional": false
     },
@@ -166,8 +286,8 @@
       "optional": false
     },
     {
-      "name": "sha2",
-      "requirement": "^0.10",
+      "name": "sha1",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -178,7 +298,37 @@
       "optional": false
     },
     {
+      "name": "tiff",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tiny-skia",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ttf-parser",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "wait-timeout",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "weezl",
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
@@ -194,7 +344,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0",
-    "published_at": "2026-12-10T17:06:59.273391Z",
+    "version": "0.12.1",
+    "published_at": "2026-12-19T23:32:23.595559Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.12.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bytes",
       "requirement": "^1.12.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.32",
       "kind": "build",
       "optional": false
     },
@@ -34,20 +46,26 @@
       "optional": false
     },
     {
+      "name": "rustnx-data-macros",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rustnx-health-checks",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rustnx-hosting",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rustnx-web",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.1",
       "kind": "build",
       "optional": false
     },
@@ -104,13 +122,19 @@
       "requirement": "^0.1.44",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

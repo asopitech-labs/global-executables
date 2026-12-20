@@ -8,18 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.4",
-    "published_at": "2026-11-06T06:27:50.378068Z",
+    "version": "0.2.5",
+    "published_at": "2026-12-19T12:32:32.912466Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.4",
+  "dependency_version": "0.2.5",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "nix",
       "requirement": "^0.29",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -56,13 +57,20 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "win32job",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

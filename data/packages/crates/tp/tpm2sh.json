@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.7.0",
-    "published_at": "2026-12-19T00:31:20.962468Z",
+    "version": "1.7.3",
+    "published_at": "2026-12-19T07:11:32.183748Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.7.0",
+  "dependency_version": "1.7.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,6 +30,12 @@
     {
       "name": "ctrlc",
       "requirement": "^3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dirs",
+      "requirement": "^6",
       "kind": "runtime",
       "optional": false
     },
@@ -67,6 +73,12 @@
     {
       "name": "openssl",
       "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -110,44 +122,50 @@
     },
     {
       "name": "tpm2-crypto",
-      "requirement": "^1.7.0",
+      "requirement": "^1.7.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-device",
-      "requirement": "^1.7.0",
+      "requirement": "^1.7.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-policy-language",
-      "requirement": "^1.7.0",
+      "requirement": "^1.7.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-protocol",
-      "requirement": "^1.7.0",
+      "requirement": "^1.7.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-service",
-      "requirement": "^1.7.0",
+      "requirement": "^1.7.3",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "tpm2-tpmkey",
-      "requirement": "^1.7.0",
+      "requirement": "^1.7.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-vtpm",
-      "requirement": "^1.7.0",
+      "requirement": "^1.7.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "~3.5.2",
       "kind": "runtime",
       "optional": false
     },
@@ -175,7 +193,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

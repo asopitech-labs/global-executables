@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-19T00:38:30.787940Z",
+    "version": "0.2.2",
+    "published_at": "2026-12-19T21:23:30.819326Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,11 +35,30 @@
       "optional": true
     },
     {
+      "name": "avif-rust",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clipboard-win",
+      "requirement": "^5.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "fontique",
       "requirement": "^0.14",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(all(target_os = \"linux\", not(target_env = \"ohos\")))"
+    },
+    {
+      "name": "i_overlay",
+      "requirement": "^9.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "image",
@@ -48,8 +67,20 @@
       "optional": true
     },
     {
+      "name": "moxcms",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "parley",
       "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "read-fonts",
+      "requirement": "^0.47",
       "kind": "runtime",
       "optional": true
     },
@@ -68,14 +99,14 @@
     },
     {
       "name": "ruvis-dwrite",
-      "requirement": "=0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(windows)"
     },
     {
       "name": "ruvis-gles",
-      "requirement": "=0.1.0",
+      "requirement": "=0.2.1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(windows, target_os = \"linux\", target_os = \"macos\", target_arch = \"wasm32\"))"
@@ -122,7 +153,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

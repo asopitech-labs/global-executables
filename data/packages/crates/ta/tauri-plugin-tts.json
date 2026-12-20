@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.1",
-    "published_at": "2026-09-08T11:57:51.213711Z",
+    "version": "0.3.1",
+    "published_at": "2026-12-19T19:29:31.517922Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.1",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,20 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "serde",
@@ -63,20 +77,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
-    },
-    {
-      "name": "uuid",
-      "requirement": "^1.20",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

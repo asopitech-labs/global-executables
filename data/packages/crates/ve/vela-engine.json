@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "vela-engine",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-19T16:21:36.058425Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.5",
+    "published_at": "2026-12-19T22:58:22.075018Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.5",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "font8x8",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "glam",
+      "requirement": "^0.34.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "naga",
+      "requirement": "^30.0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "tobj",
+      "requirement": "^4.0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tobj",
+      "requirement": "^4.0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "vela-animation",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-audio",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-devtools",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-fluid",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-lighting",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-navigation",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-optics",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-particles",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-physics",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-post",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-shader",
+      "requirement": "^0.1.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "vela-shader",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vela-texture",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-time",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vela-ui",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vela-water",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\", target_os = \"ios\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

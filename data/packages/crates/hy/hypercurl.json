@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1",
-    "published_at": "2026-12-14T16:28:13.481897Z",
+    "version": "0.0.3",
+    "published_at": "2026-12-19T13:21:28.800360Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "0.0.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,16 +40,10 @@
       "optional": false
     },
     {
-      "name": "derive_more",
-      "requirement": "^2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "futures-util",
       "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "http",
@@ -59,13 +53,13 @@
     },
     {
       "name": "hypercurl-proto",
-      "requirement": "^0.0.1",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hypercurl-types",
-      "requirement": "^0.0.1",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -82,6 +76,12 @@
       "optional": true
     },
     {
+      "name": "packvec",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "reqwest",
       "requirement": "^0.13",
       "kind": "build",
@@ -90,12 +90,6 @@
     {
       "name": "reqwest",
       "requirement": "^0.13",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rustls",
-      "requirement": "^0.23",
       "kind": "runtime",
       "optional": true
     },
@@ -118,16 +112,22 @@
       "optional": true
     },
     {
-      "name": "smol_str",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tidecurl-transport",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tidecurl-utils",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tokio",
@@ -144,14 +144,14 @@
     {
       "name": "tokio-tungstenite",
       "requirement": "^0.30",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tungstenite",
       "requirement": "^0.30",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "ureq",
@@ -166,17 +166,17 @@
       "optional": false
     },
     {
-      "name": "webpki-roots",
-      "requirement": "^1",
+      "name": "vitrina",
+      "requirement": "^0.1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

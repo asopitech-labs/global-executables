@@ -8,13 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-10T22:43:29.199181Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-19T05:41:44.237503Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "image",
       "requirement": "^0.25",
@@ -32,62 +45,62 @@
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
       "name": "nsh-core",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nsh-platform-android",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "nsh-platform-ios",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"ios\")"
     },
     {
       "name": "nsh-platform-linux",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "nsh-platform-macos",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "nsh-platform-windows",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
@@ -101,6 +114,13 @@
       "name": "objc2-app-kit",
       "requirement": "^0.3.2",
       "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "build",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
@@ -108,18 +128,39 @@
       "name": "objc2-core-foundation",
       "requirement": "^0.3.2",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
       "name": "objc2-core-graphics",
       "requirement": "^0.3.2",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
       "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "objc2-io-surface",
+      "requirement": "^0.3.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-io-surface",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "objc2-metal",
       "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false,
@@ -129,19 +170,31 @@
       "name": "objc2-quartz-core",
       "requirement": "^0.3.2",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
       "name": "objc2-ui-kit",
       "requirement": "^0.3.2",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pollster",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -158,6 +211,12 @@
       "optional": false
     },
     {
+      "name": "smallvec",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "build",
@@ -165,16 +224,23 @@
     },
     {
       "name": "wgpu",
-      "requirement": "^29",
+      "requirement": "^30",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wgpu",
-      "requirement": "^29",
+      "requirement": "^30",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "windows",
@@ -187,7 +253,7 @@
       "name": "windows-numerics",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(windows)"
     }
   ],
@@ -195,7 +261,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

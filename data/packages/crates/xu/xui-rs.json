@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.0.0",
-    "published_at": "2026-12-11T08:40:11.361689Z",
+    "version": "3.12.0",
+    "published_at": "2026-12-19T22:52:58.481201Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.0.0",
+  "dependency_version": "3.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,14 +24,20 @@
     {
       "name": "futures-util",
       "requirement": "^0.3.34",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "httparse",
       "requirement": "^1.10.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "percent-encoding",
@@ -55,7 +61,7 @@
       "name": "rustls-native-certs",
       "requirement": "^0.8.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "secrecy",
@@ -103,19 +109,19 @@
       "name": "tokio-rustls",
       "requirement": "^0.26.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tokio-socks",
       "requirement": "^0.5.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tokio-tungstenite",
       "requirement": "^0.30.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing",
@@ -145,14 +151,14 @@
       "name": "zstd",
       "requirement": "^0.14.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

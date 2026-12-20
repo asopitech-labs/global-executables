@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.7",
-    "published_at": "2026-12-19T01:53:20.147027Z",
+    "version": "0.1.9",
+    "published_at": "2026-12-19T15:55:37.010905Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.7",
+  "dependency_version": "0.1.9",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -38,14 +38,29 @@
     {
       "name": "diesel",
       "requirement": "^2.3.12",
-      "kind": "build",
-      "optional": false
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "diesel_migrations",
+      "requirement": "^2.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "flate2",
       "requirement": "^1.1.10",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "fs2",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "futures",
@@ -77,69 +92,75 @@
     },
     {
       "name": "mf-chat",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mf-compiler",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mf-protocol",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
     },
     {
       "name": "mf-runtime",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "build",
       "optional": false
     },
     {
       "name": "mf-runtime",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mf-telemetry",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "build",
       "optional": false
     },
     {
       "name": "mf-telemetry",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mf-tui",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mf-web",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
     },
     {
       "name": "mfn-deepseek",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
       "kind": "build",
       "optional": false
     },
     {
       "name": "mfn-llm",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mfn-server",
+      "requirement": "^0.1.9",
       "kind": "build",
       "optional": false
     },
@@ -152,14 +173,16 @@
     {
       "name": "opentelemetry-proto",
       "requirement": "^0.33.0",
-      "kind": "build",
-      "optional": false
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "prost",
       "requirement": "^0.14.4",
-      "kind": "build",
-      "optional": false
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "reqwest",
@@ -244,7 +267,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

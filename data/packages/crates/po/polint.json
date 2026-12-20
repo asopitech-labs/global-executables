@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.3",
-    "published_at": "2026-12-18T09:40:22.316382Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-19T10:19:48.142134Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.3",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -77,6 +77,13 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "mimalloc",
+      "requirement": "^0.1.52",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "oxc_allocator",
       "requirement": "=0.129.0",
       "kind": "runtime",
@@ -84,6 +91,12 @@
     },
     {
       "name": "oxc_ast",
+      "requirement": "=0.129.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "oxc_ast_visit",
       "requirement": "=0.129.0",
       "kind": "runtime",
       "optional": true
@@ -114,7 +127,7 @@
     },
     {
       "name": "polint-macros",
-      "requirement": "^0.6.3",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
@@ -240,7 +253,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "14.0.0",
-    "published_at": "2026-12-17T10:53:18.997706Z",
+    "version": "15.0.0",
+    "published_at": "2026-12-20T01:49:40.891898Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "14.0.0",
+  "dependency_version": "15.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,14 @@
       "optional": false
     },
     {
+      "name": "bald-cache-output-identity",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "bald-input-cache-format",
-      "requirement": "^15.0.0",
+      "requirement": "^16.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -35,7 +41,7 @@
     },
     {
       "name": "bald-input-name",
-      "requirement": "^2.0.0",
+      "requirement": "^2.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -65,7 +71,7 @@
     },
     {
       "name": "bald-relink-args",
-      "requirement": "^2.2.0",
+      "requirement": "^2.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -74,6 +80,20 @@
       "requirement": "^0.2.186",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "tempfile",
@@ -86,7 +106,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

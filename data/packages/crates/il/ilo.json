@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "26.5.0",
-    "published_at": "2026-05-24T07:56:09.905487Z",
+    "version": "26.12.0",
+    "published_at": "2026-12-20T01:52:46.858482Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "26.5.0",
+  "dependency_version": "26.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -78,6 +78,12 @@
     {
       "name": "fastrand",
       "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -178,6 +184,12 @@
       "optional": false
     },
     {
+      "name": "shlex",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "subtle",
       "requirement": "^2",
       "kind": "runtime",
@@ -192,7 +204,7 @@
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -214,6 +226,18 @@
       "optional": true
     },
     {
+      "name": "wasm-encoder",
+      "requirement": "^0.249",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.249",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "wiremock",
       "requirement": "^0.6",
       "kind": "build",
@@ -224,7 +248,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

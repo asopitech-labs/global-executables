@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-18T23:16:06.692321Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-19T22:05:12.204543Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-trait",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -34,10 +40,29 @@
       "optional": false
     },
     {
+      "name": "ignore",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "insta",
       "requirement": "^1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "jsonc-parser",
+      "requirement": "^0.34.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "pulldown-cmark",
@@ -59,7 +84,7 @@
     },
     {
       "name": "servo-agent-sdk",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -67,6 +92,12 @@
       "name": "syntect",
       "requirement": "^5",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -104,7 +135,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

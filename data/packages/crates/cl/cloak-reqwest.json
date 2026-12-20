@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-18T10:50:50.699150Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-20T01:17:18.315109Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,6 +52,18 @@
       "optional": true
     },
     {
+      "name": "cloak-policy",
+      "requirement": "^0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "futures-core",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -62,6 +74,24 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "h2",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hkdf",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "keyring",
@@ -75,6 +105,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "ml-kem",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "rand",
@@ -95,10 +131,28 @@
       "optional": false
     },
     {
+      "name": "rpassword",
+      "requirement": "^7.5.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "rustls",
       "requirement": "^0.23",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "scrypt",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "serde",
@@ -115,6 +169,18 @@
     {
       "name": "sha2",
       "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shake",
+      "requirement": "^0.1",
       "kind": "build",
       "optional": false
     },
@@ -140,6 +206,12 @@
       "name": "tokio",
       "requirement": "^1.54",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
       "optional": false
     },
     {
@@ -190,7 +262,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

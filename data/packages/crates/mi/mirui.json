@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.62.0",
-    "published_at": "2026-12-17T10:09:04.506784Z",
+    "version": "0.63.0",
+    "published_at": "2026-12-19T18:23:45.057437Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.62.0",
+  "dependency_version": "0.63.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -128,19 +128,19 @@
     },
     {
       "name": "mirui-macros",
-      "requirement": "^0.62.0",
+      "requirement": "^0.63.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mirui-schema",
-      "requirement": "^0.62.0",
+      "requirement": "^0.63.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mirx",
-      "requirement": "^0.62.0",
+      "requirement": "^0.63.0",
       "kind": "runtime",
       "optional": false
     },
@@ -170,7 +170,7 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_os = \"ios\")"
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
       "name": "objc2-core-graphics",
@@ -185,6 +185,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "objc2-quartz-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "objc2-ui-kit",
@@ -225,6 +232,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "raw-window-handle",
@@ -298,6 +312,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "softbuffer",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"macos\"))"
     },
     {
       "name": "textflow-rs",
@@ -431,7 +452,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,35 +8,49 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.36.0",
-    "published_at": "2026-12-06T19:34:02.596089Z",
+    "version": "0.37.0",
+    "published_at": "2026-12-19T03:07:32.650220Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.36.0",
+  "dependency_version": "0.37.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "ahash",
-      "requirement": "^0.8.16",
+      "requirement": "^0.8.17",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cranelift",
-      "requirement": "^0.138.0",
+      "requirement": "^0.138.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(not(target_family = \"wasm\"), target_endian = \"little\", target_pointer_width = \"64\", not(any(target_arch = \"mips\", target_arch = \"mips64\", target_os = \"dragonfly\", target_os = \"solaris\"))))"
     },
     {
+      "name": "cranelift-codegen",
+      "requirement": "^0.138.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(target_family = \"wasm\"), target_endian = \"little\", target_pointer_width = \"64\", not(any(target_arch = \"mips\", target_arch = \"mips64\", target_os = \"dragonfly\", target_os = \"solaris\"))))"
+    },
+    {
       "name": "indexmap",
-      "requirement": "^2.14.2",
+      "requirement": "^2.15.0",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "libm",
+      "requirement": "^0.2.16",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_family = \"wasm\"), target_endian = \"little\", target_pointer_width = \"64\", not(any(target_arch = \"mips\", target_arch = \"mips64\", target_os = \"dragonfly\", target_os = \"solaris\"))))"
+    },
+    {
       "name": "ristretto_classfile",
-      "requirement": "^0.36.0",
+      "requirement": "^0.37.0",
       "kind": "runtime",
       "optional": false
     },
@@ -51,7 +65,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

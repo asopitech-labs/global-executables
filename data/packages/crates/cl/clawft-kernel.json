@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.4",
-    "published_at": "2026-10-28T00:06:35.037447Z",
+    "version": "0.8.5",
+    "published_at": "2026-12-19T19:40:32.392452Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.4",
+  "dependency_version": "0.8.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,22 @@
       "optional": false
     },
     {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "blake3",
       "requirement": "^1.5",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.10.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "chrono",
@@ -47,43 +59,43 @@
     },
     {
       "name": "clawft-bvh",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "clawft-core",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "clawft-platform",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "build",
       "optional": false
     },
     {
       "name": "clawft-platform",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "clawft-plugin",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "clawft-plugin-treesitter",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "clawft-substrate",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": false
     },
@@ -95,13 +107,13 @@
     },
     {
       "name": "clawft-types",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "build",
       "optional": false
     },
     {
       "name": "clawft-types",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": false
     },
@@ -131,7 +143,7 @@
     },
     {
       "name": "exo-resource-tree",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": true
     },
@@ -148,6 +160,13 @@
       "optional": true
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
       "name": "half",
       "requirement": "^2",
       "kind": "runtime",
@@ -158,6 +177,12 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "hkdf",
+      "requirement": "^0.12.4",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "insta",
@@ -173,6 +198,12 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "ml-kem",
+      "requirement": "=0.3.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ndarray",
       "requirement": "^0.16",
       "kind": "runtime",
@@ -180,7 +211,7 @@
     },
     {
       "name": "ort",
-      "requirement": "^2.0.0-rc.12",
+      "requirement": "=2.0.0-rc.15",
       "kind": "runtime",
       "optional": true
     },
@@ -275,13 +306,25 @@
       "optional": true
     },
     {
-      "name": "rvf-runtime",
+      "name": "rvf-crypto",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "rvf-runtime",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rvf-types",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rvf-wire",
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
@@ -403,25 +446,31 @@
     },
     {
       "name": "weft-licence-wire",
-      "requirement": "^0.8.4",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "weftos-fsutil",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "weftos-leaf-types",
-      "requirement": "^0.1.1",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "weftos-rvf-crypto",
-      "requirement": "^0.3",
+      "name": "weftos-pq-sign",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "weftos-rvf-wire",
-      "requirement": "^0.2",
+      "name": "weftos-substrate-envelope",
+      "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": true
     },
@@ -430,13 +479,19 @@
       "requirement": "^0.6",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

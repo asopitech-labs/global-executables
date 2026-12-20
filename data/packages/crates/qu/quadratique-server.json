@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.4",
-    "published_at": "2026-12-08T20:41:38.011969Z",
+    "version": "1.0.1",
+    "published_at": "2026-12-19T08:57:58.758473Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.4",
+  "dependency_version": "1.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "acid-cat-core",
-      "requirement": "=0.17.0",
+      "requirement": "=0.23.0",
       "kind": "runtime",
       "optional": false
     },
@@ -30,12 +30,6 @@
     {
       "name": "bytes",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "doltlite",
-      "requirement": "=0.51.13",
       "kind": "runtime",
       "optional": false
     },
@@ -95,22 +89,33 @@
       "optional": false
     },
     {
-      "name": "jsonschema",
-      "requirement": "^0.58",
+      "name": "proptest",
+      "requirement": "^1.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quadratique-core",
+      "requirement": "^1.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quadratique-core",
+      "requirement": "^1.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "libz-sys",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(windows)"
+      "name": "rcgen",
+      "requirement": "^0.14.12",
+      "kind": "build",
+      "optional": false
     },
     {
-      "name": "proptest",
-      "requirement": "^1.7",
-      "kind": "build",
+      "name": "rusqlite",
+      "requirement": "^0.43",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -135,6 +140,12 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "saphyr",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -154,7 +165,13 @@
     },
     {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
       "kind": "runtime",
       "optional": false
     },
@@ -183,6 +200,12 @@
       "optional": false
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio-util",
       "requirement": "^0.7",
       "kind": "build",
@@ -193,13 +216,19 @@
       "requirement": "^0.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

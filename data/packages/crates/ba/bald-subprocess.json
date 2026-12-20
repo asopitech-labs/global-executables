@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.0.0",
-    "published_at": "2026-12-12T16:52:38.016183Z",
+    "version": "3.0.0",
+    "published_at": "2026-12-19T23:11:51.128280Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.0.0",
+  "dependency_version": "3.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bald-env",
-      "requirement": "^2.10.0",
+      "requirement": "^2.13.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -29,8 +29,29 @@
       "optional": false
     },
     {
+      "name": "bald-process-lifetime",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "libc",
       "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
@@ -47,7 +68,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

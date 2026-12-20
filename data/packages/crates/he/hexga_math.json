@@ -8,46 +8,52 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.12-beta.2",
-    "published_at": "2026-11-11T23:30:31.035231Z",
+    "version": "0.0.14-beta.0",
+    "published_at": "2026-12-19T08:14:25.139266Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.12-beta.2",
+  "dependency_version": "0.0.14-beta.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "hexga_array",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_core",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_map_on",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_math_derive",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_number",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hexga_time",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_typedef",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
@@ -55,6 +61,12 @@
       "name": "rayon",
       "requirement": "^1.10.0",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ron",
+      "requirement": "^0.12.2",
+      "kind": "build",
       "optional": false
     },
     {
@@ -62,20 +74,13 @@
       "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "web-time",
-      "requirement": "^1.1.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

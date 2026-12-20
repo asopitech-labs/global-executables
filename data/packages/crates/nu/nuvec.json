@@ -8,47 +8,54 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.21.0",
-    "published_at": "2026-12-17T23:39:09.315420Z",
+    "version": "0.23.0",
+    "published_at": "2026-12-19T17:24:03.550822Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.21.0",
+  "dependency_version": "0.23.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "nuvec-compile",
-      "requirement": "^0.21.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nuvec-core",
-      "requirement": "^0.21.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nuvec-distributed",
-      "requirement": "^0.21.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "nuvec-gpu",
-      "requirement": "^0.21.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nuvec-io",
-      "requirement": "^0.21.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nuvec-macros",
-      "requirement": "^0.21.0",
+      "requirement": "^0.23.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
       "optional": false
     },
     {
@@ -62,7 +69,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

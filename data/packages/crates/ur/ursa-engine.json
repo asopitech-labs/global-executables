@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.15.3",
-    "published_at": "2026-12-13T14:55:22.441519Z",
+    "version": "0.16.0",
+    "published_at": "2026-12-19T06:22:51.268657Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.15.3",
+  "dependency_version": "0.16.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,10 +40,24 @@
       "optional": true
     },
     {
+      "name": "blake3",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "bytes",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "crc32fast",
@@ -85,6 +99,12 @@
     {
       "name": "parking_lot",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
@@ -140,26 +160,26 @@
     },
     {
       "name": "ursa-core",
-      "requirement": "^0.15.3",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ursa-core",
-      "requirement": "^0.15.3",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "ursa-io",
-      "requirement": "^0.15.3",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ursa-viz",
-      "requirement": "^0.15.3",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     }
@@ -168,7 +188,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

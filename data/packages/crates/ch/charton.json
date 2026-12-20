@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.3",
-    "published_at": "2026-12-12T14:45:48.770206Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-19T03:59:16.364173Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.3",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -67,7 +67,8 @@
       "name": "pollster",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "schemars",
@@ -121,7 +122,7 @@
     },
     {
       "name": "wgpu",
-      "requirement": "^29",
+      "requirement": "^31",
       "kind": "runtime",
       "optional": true
     }
@@ -130,7 +131,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

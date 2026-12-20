@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "sparse-engram-gpu",
+  "first_version": {
+    "version": "12.2.0",
+    "published_at": "2026-12-19T06:59:16.634250Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "12.3.0",
+    "published_at": "2026-12-19T09:07:14.257676Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "12.3.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "lombok-macros",
+      "requirement": "^12.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"linux\"))"
+    },
+    {
+      "name": "sparse-engram",
+      "requirement": "^12.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"linux\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

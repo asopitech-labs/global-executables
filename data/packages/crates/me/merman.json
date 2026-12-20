@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.5",
-    "published_at": "2026-12-16T13:19:28.980506Z",
+    "version": "0.13.1",
+    "published_at": "2026-12-19T21:00:12.865389Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.5",
+  "dependency_version": "0.13.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,55 +30,61 @@
     {
       "name": "dhat",
       "requirement": "^0.3.3",
-      "kind": "runtime",
-      "optional": true,
+      "kind": "build",
+      "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "harfrust",
+      "requirement": "^0.15.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "merman-analysis",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "merman-ascii",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "merman-core",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "merman-editor-core",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "merman-export",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "merman-markup",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "merman-model",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "merman-render",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
@@ -90,7 +96,7 @@
     },
     {
       "name": "merman-theme-contract",
-      "requirement": "^0.12.5",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
@@ -109,12 +115,6 @@
     {
       "name": "roxmltree",
       "requirement": "^0.21.2",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "rustybuzz",
-      "requirement": "^0.20.1",
       "kind": "build",
       "optional": false
     },
@@ -159,7 +159,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

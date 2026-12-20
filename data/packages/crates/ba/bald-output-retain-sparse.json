@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "7.0.0",
-    "published_at": "2026-12-16T15:25:41.641416Z",
+    "version": "8.0.0",
+    "published_at": "2026-12-19T19:52:31.799603Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "7.0.0",
+  "dependency_version": "8.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,14 +31,14 @@
     },
     {
       "name": "bald-input-cache-format",
-      "requirement": "^14.0.0",
+      "requirement": "^15.0.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "bald-input-cache-io",
-      "requirement": "^13.0.0",
+      "requirement": "^14.0.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -51,8 +51,15 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "bald-output-lease",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "bald-output-spare",
-      "requirement": "^8.0.0",
+      "requirement": "^9.0.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -72,6 +79,20 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.27.0",
       "kind": "build",
@@ -82,7 +103,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

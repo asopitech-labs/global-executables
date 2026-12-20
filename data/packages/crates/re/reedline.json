@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.53.0",
-    "published_at": "2026-11-09T18:07:59.346327Z",
+    "version": "0.54.0",
+    "published_at": "2026-12-19T11:50:03.674156Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.53.0",
+  "dependency_version": "0.54.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,9 +49,16 @@
     },
     {
       "name": "jiff",
-      "requirement": "^0.2.38",
+      "requirement": "^1.0.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "nu-ansi-term",
@@ -67,15 +74,22 @@
     },
     {
       "name": "rstest",
-      "requirement": "^0.26.1",
+      "requirement": "^0.29.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rusqlite",
-      "requirement": "^0.41.1",
+      "requirement": "^0.43.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "rustix",
@@ -101,6 +115,13 @@
       "requirement": "^1.0.151",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.3.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "strip-ansi-escapes",
@@ -134,7 +155,7 @@
     },
     {
       "name": "vt100",
-      "requirement": "^0.16.2",
+      "requirement": "^0.18.1",
       "kind": "build",
       "optional": false
     }
@@ -143,7 +164,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,23 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.12-beta.2",
-    "published_at": "2026-11-11T23:30:42.681264Z",
+    "version": "0.0.14-beta.0",
+    "published_at": "2026-12-19T08:21:20.652314Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.12-beta.2",
+  "dependency_version": "0.0.14-beta.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "console_error_panic_hook",
       "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_arch = \"wasm32\")"
-    },
-    {
-      "name": "console_log",
-      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -36,44 +29,80 @@
       "optional": false
     },
     {
-      "name": "env_logger",
-      "requirement": "^0.10",
+      "name": "dioxus-devtools",
+      "requirement": "^0.7.0-alpha.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hexga_async",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "hexga_bitflags",
-      "requirement": "^0.0.12-beta.2",
+      "name": "hexga_bit_flags",
+      "requirement": "^0.0.14-beta.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hexga_bit_set",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_core",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hexga_encoding",
+      "requirement": "^0.0.14-beta.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hexga_event",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_image",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hexga_io",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_math",
-      "requirement": "^0.0.12-beta.2",
+      "requirement": "^0.0.14-beta.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hexga_spatial",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hexga_utils",
-      "requirement": "^0.0.12-beta.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "log",
-      "requirement": "^0.4.22",
+      "requirement": "^0.0.14-beta.0",
       "kind": "runtime",
       "optional": false
     },
@@ -84,11 +113,10 @@
       "optional": true
     },
     {
-      "name": "smol",
-      "requirement": "^2.0.2",
+      "name": "subsecond",
+      "requirement": "^0.7.0-alpha.3",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "optional": true
     },
     {
       "name": "wasm-bindgen",
@@ -98,24 +126,24 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
-      "name": "wasm-bindgen-futures",
-      "requirement": "^0.4.30",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_arch = \"wasm32\")"
-    },
-    {
       "name": "winit",
       "requirement": "^0.30.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "winreg",
+      "requirement": "^0.56.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

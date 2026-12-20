@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.117.0",
-    "published_at": "2026-11-10T00:10:00.104119Z",
+    "version": "0.118.0",
+    "published_at": "2026-12-19T23:21:00.882818Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.117.0",
+  "dependency_version": "0.118.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "chrono",
-      "requirement": "^0.4.45",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "crossterm",
       "requirement": "^0.29.0",
@@ -29,8 +23,14 @@
     },
     {
       "name": "fancy-regex",
-      "requirement": "^0.20",
+      "requirement": "^0.21",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "indoc",
+      "requirement": "^2",
+      "kind": "build",
       "optional": false
     },
     {
@@ -40,6 +40,19 @@
       "optional": false
     },
     {
+      "name": "jiff",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.189",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "log",
       "requirement": "^0.4.34",
       "kind": "runtime",
@@ -47,7 +60,7 @@
     },
     {
       "name": "lru",
-      "requirement": "^0.19.0",
+      "requirement": "^0.18.5",
       "kind": "runtime",
       "optional": false
     },
@@ -71,91 +84,85 @@
     },
     {
       "name": "nu-cmd-base",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-cmd-lang",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "nu-color-config",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-command",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "nu-command",
-      "requirement": "^0.117.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "nu-config",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-engine",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-experimental",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-glob",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-parser",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-path",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-plugin-engine",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "nu-protocol",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nu-std",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "nu-utils",
-      "requirement": "^0.117.0",
+      "requirement": "^0.118.0",
       "kind": "runtime",
       "optional": false
     },
@@ -179,13 +186,13 @@
     },
     {
       "name": "reedline",
-      "requirement": "^0.53.0",
+      "requirement": "^0.54.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rstest",
-      "requirement": "^0.28.0",
+      "requirement": "^0.29.0",
       "kind": "build",
       "optional": false
     },
@@ -197,7 +204,7 @@
     },
     {
       "name": "sysinfo",
-      "requirement": "^0.39.6",
+      "requirement": "^0.40.4",
       "kind": "runtime",
       "optional": false
     },
@@ -242,7 +249,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

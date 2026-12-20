@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0-beta.3",
-    "published_at": "2026-12-13T15:36:58.160485Z",
+    "version": "0.4.0-beta.4",
+    "published_at": "2026-12-19T04:49:14.428900Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0-beta.3",
+  "dependency_version": "0.4.0-beta.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -33,6 +33,12 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "h2",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "hex",
@@ -74,58 +80,64 @@
       "optional": true
     },
     {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "ripht-app",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ripht-build",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "build",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     },
     {
       "name": "ripht-build",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     },
     {
       "name": "ripht-host",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ripht-php-ast",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ripht-php-sapi",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ripht-php-worker",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ripht-runtime-manifest",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ripht-terminal",
-      "requirement": "=0.4.0-beta.3",
+      "requirement": "=0.4.0-beta.4",
       "kind": "runtime",
       "optional": true
     },
@@ -185,6 +197,24 @@
       "optional": true
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "windows-sys",
       "requirement": "^0.61.2",
       "kind": "runtime",
@@ -196,7 +226,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

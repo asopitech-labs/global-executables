@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-07-10T16:22:44.449213Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-19T02:33:45.018865Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,25 +35,64 @@
     },
     {
       "name": "ironrdp",
-      "requirement": "^0.17",
+      "requirement": "^0.19.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ironrdp-cfg",
-      "requirement": "^0.1",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ironrdp-cliprdr-native",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "ironrdp-cliprdr-native",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "ironrdp-daemon",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ironrdp-propertyset",
-      "requirement": "^0.1",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "ironrdp-rail",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ironrdp-rdpdr-native",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "ironrdp-rdpfile",
-      "requirement": "^0.1",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ironrdp-rpc",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -107,7 +146,7 @@
     },
     {
       "name": "tracing-subscriber",
-      "requirement": "^0.3",
+      "requirement": "^0.3.16",
       "kind": "runtime",
       "optional": false
     },
@@ -124,6 +163,13 @@
       "optional": false
     },
     {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "winit",
       "requirement": "^0.30",
       "kind": "runtime",
@@ -134,7 +180,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

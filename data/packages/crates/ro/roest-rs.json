@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "20261218.0.0",
-    "published_at": "2026-12-18T17:27:41.546535Z",
+    "version": "20261219.0.0",
+    "published_at": "2026-12-19T21:11:55.566138Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "20261218.0.0",
+  "dependency_version": "20261219.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,14 +40,38 @@
       "optional": false
     },
     {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parquet",
+      "requirement": "^58",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "reqwest",
       "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "rpassword",
+      "requirement": "^7.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rusqlite",
       "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1.2",
       "kind": "runtime",
       "optional": true
     },
@@ -76,6 +100,12 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -98,13 +128,19 @@
       "requirement": "^0.6",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

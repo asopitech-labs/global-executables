@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-11-09T22:51:35.753482Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-19T16:38:48.748542Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -25,12 +25,18 @@
       "name": "base64",
       "requirement": "^0.22.1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "camino",
       "requirement": "^1.1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dunce",
+      "requirement": "^1.0.5",
+      "kind": "build",
       "optional": false
     },
     {
@@ -64,6 +70,12 @@
       "optional": true
     },
     {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hex",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -73,7 +85,7 @@
       "name": "hmac",
       "requirement": "^0.13",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "jsonschema",
@@ -83,33 +95,33 @@
     },
     {
       "name": "libsqlite3-sys",
-      "requirement": "^0.30.1",
+      "requirement": ">=0.39.1, <0.41.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "provenance-core",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-macros",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "provenance-scanner",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "provenance-ste100",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "rustix",
@@ -150,9 +162,21 @@
     },
     {
       "name": "sqlx",
-      "requirement": "^0.9",
+      "requirement": "^0.9.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.10",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tempfile",
@@ -182,6 +206,12 @@
     {
       "name": "tokio",
       "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": true
     },
@@ -207,6 +237,13 @@
     {
       "name": "windows-sys",
       "requirement": "^0.52",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.52",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(windows)"
@@ -216,7 +253,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,24 +8,31 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.6",
-    "published_at": "2026-12-18T15:45:37.181128Z",
+    "version": "0.1.8",
+    "published_at": "2026-12-19T14:48:54.879227Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.6",
+  "dependency_version": "0.1.8",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "chrono",
-      "requirement": "^0.4.45",
+      "name": "clap",
+      "requirement": "^4.5",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "console_error_panic_hook",
       "requirement": "^0.1.7",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "js-sys",
@@ -61,7 +68,7 @@
       "name": "serde_json",
       "requirement": "^1.0.151",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "tsify",
@@ -86,7 +93,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-19T12:04:32.921466Z",
+      "collected_at": "2026-12-20T11:52:19.736350Z",
       "method": "crates-io-database-dump"
     }
   ]
