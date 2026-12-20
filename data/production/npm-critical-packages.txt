@@ -42,10 +42,8 @@
 @aws-crypto/crc32c
 @aws-crypto/sha256-js
 @aws-crypto/util
-@aws-sdk/checksums
 @aws-sdk/client-s3
 @aws-sdk/core
-@aws-sdk/crc64-nvme
 @aws-sdk/credential-provider-cognito-identity
 @aws-sdk/credential-provider-node
 @aws-sdk/ec2-metadata-service
@@ -182,6 +180,7 @@
 @ckeditor/ckeditor5-icons
 @ckeditor/ckeditor5-image
 @ckeditor/ckeditor5-indent
+@ckeditor/ckeditor5-integrations-common
 @ckeditor/ckeditor5-language
 @ckeditor/ckeditor5-link
 @ckeditor/ckeditor5-list
@@ -362,7 +361,6 @@
 @graphql-tools/schema
 @graphql-tools/utils
 @graphql-typed-document-node/core
-@grpc/grpc-js
 @hapi/shot
 @headlessui/tailwindcss
 @headlessui/vue
@@ -440,9 +438,9 @@
 @maplibre/maplibre-gl-style-spec
 @material/material-color-utilities
 @math.gl/core
+@mcp-b/webmcp-polyfill
 @mdx-js/mdx
 @metamask/providers
-@microsoft/eslint-formatter-sarif
 @microsoft/teams.api
 @microsoft/teams.apps
 @microsoft/teams.cards
@@ -510,6 +508,7 @@
 @nodelib/fs.stat
 @nodelib/fs.walk
 @nomicfoundation/edr
+@nomicfoundation/solidity-analyzer
 @npmcli/map-workspaces
 @npmcli/package-json
 @npmcli/promise-spawn
@@ -703,6 +702,7 @@
 @statsig/js-local-overrides
 @statsig/on-device-eval-core
 @statsig/react-bindings
+@statsig/react-native-core
 @statsig/sha256
 @statsig/web-analytics
 @stdlib/array-float64
@@ -725,7 +725,9 @@
 @stdlib/assert-is-uint8array
 @stdlib/buffer-from-string
 @stdlib/complex-float32-ctor
+@stdlib/complex-float32-reim
 @stdlib/complex-float64-ctor
+@stdlib/complex-float64-reim
 @stdlib/constants-float64-eps
 @stdlib/constants-float64-exponent-bias
 @stdlib/constants-float64-high-word-abs-mask
@@ -758,6 +760,7 @@
 @stoplight/json-schema-sampler
 @storybook/builder-vite
 @storybook/vue3
+@sveltejs/adapter-vercel
 @sveltejs/kit
 @svgr/babel-plugin-svg-dynamic-title
 @swagger-api/apidom-ast
@@ -796,6 +799,7 @@
 @syncfusion/ej2-buttons
 @syncfusion/ej2-data
 @syncfusion/ej2-dropdowns
+@syncfusion/ej2-icons
 @syncfusion/ej2-inputs
 @syncfusion/ej2-lists
 @syncfusion/ej2-navigations
@@ -886,7 +890,6 @@
 @turf/transform-translate
 @turf/triangle-grid
 @turf/voronoi
-@types/base-64
 @types/buffers
 @types/d3-timer
 @types/earcut
@@ -934,7 +937,6 @@
 @vitejs/plugin-react
 @vitejs/plugin-vue-jsx
 @vitest/expect
-@vitest/istanbul-lib-coverage
 @volar/typescript
 @vscode/ripgrep
 @vue/babel-plugin-jsx
@@ -985,6 +987,7 @@ ajv-formats
 am-i-vibing
 amqplib
 angular-oauth2-oidc
+angularx-qrcode
 another-json
 anser
 ansi-fragments
@@ -1033,12 +1036,10 @@ babel-plugin-istanbul
 babel-plugin-polyfill-corejs2
 babel-plugin-polyfill-corejs3
 babel-plugin-polyfill-regenerator
-babel-plugin-transform-es2015-literals
 babel-plugin-transform-minify-booleans
 babel-plugin-transform-undefined-to-void
 babel-preset-stage-2
 babel-preset-stage-3
-babel-runtime
 babylon
 backslash
 bail
@@ -1085,6 +1086,7 @@ buffer-xor
 buffers
 buildcheck
 bun-ffi-structs
+bundle-n-require
 bundle-name
 bundle-require
 busboy
@@ -1200,7 +1202,6 @@ csv-parse
 csv-writer
 culori
 cypress
-cytoscape-fcose
 d
 d3-array
 d3-geo
@@ -1290,7 +1291,6 @@ entities
 env-paths
 err-code
 es-abstract
-es-cookie
 es-define-property
 es-errors
 es-module-lexer
@@ -1414,6 +1414,7 @@ fuse.js
 gaxios
 gcp-metadata
 generator-function
+get-assigned-identifiers
 get-east-asian-width
 get-intrinsic
 get-package-type
@@ -1435,7 +1436,6 @@ glsl-tokenizer
 glslify-bundle
 goober
 google-auth-library
-google-gax
 google-logging-utils
 gopd
 got
@@ -1454,6 +1454,7 @@ grunt-legacy-log
 grunt-legacy-log-utils
 gtoken
 guarded-fetch
+gulp-header
 gzip-size
 h3
 hachure-fill
@@ -1513,6 +1514,7 @@ idb
 iframe-resizer
 ignore
 image-q
+img-loader
 immediate
 immer
 immutable
@@ -1559,6 +1561,7 @@ is-fullwidth-code-point
 is-generator
 is-generator-fn
 is-generator-function
+is-gif
 is-git-repository
 is-glob
 is-gzip
@@ -1592,6 +1595,7 @@ is-stream
 is-stream-ended
 is-subdir
 is-symbol
+is-tar
 is-text-path
 is-typed-array
 is-unc-path
@@ -1648,7 +1652,6 @@ jscodeshift
 jsdoc-type-pratt-parser
 jsdom
 jsep
-jsesc
 json-2-csv
 json-diff
 json-pointer
@@ -1749,7 +1752,6 @@ md5-o-matic
 mdast-util-find-and-replace
 mdast-util-phrasing
 mdast-util-to-string
-mdurl
 memfs
 memfs-or-file-map-to-github-branch
 memoize-one
@@ -1764,7 +1766,6 @@ micromark-util-character
 micromark-util-chunked
 micromark-util-classify-character
 micromark-util-combine-extensions
-micromark-util-decode-numeric-character-reference
 micromark-util-events-to-acorn
 micromark-util-normalize-identifier
 micromark-util-symbol
@@ -1819,7 +1820,6 @@ napi-build-utils
 napi-macros
 native-duplexpair
 natural-compare
-negotiator
 neo-async
 nerf-dart
 netmask
@@ -1829,6 +1829,7 @@ ng-mocks
 nice-napi
 nlcst-to-string
 node-addon-api
+node-downloader-helper
 node-fetch
 node-fetch-h2
 node-forge
@@ -1864,7 +1865,6 @@ oauth-sign
 oauth4webapi
 ob1
 object-assign
-object-hash
 object-inspect
 object-is
 object-keys
@@ -1899,6 +1899,7 @@ p-map-series
 p-memoize
 p-pipe
 p-queue
+p-queue-compat
 p-reduce
 p-reflect
 p-retry
@@ -1906,6 +1907,7 @@ p-settle
 p-some
 p-throttle
 p-timeout
+p-timeout-compat
 p-transform
 p-try
 p-wait-for
@@ -1913,7 +1915,6 @@ p-waterfall
 pac-proxy-agent
 pac-resolver
 package-manager-detector
-pacote
 pad-left
 pad-right
 pako
@@ -1982,7 +1983,6 @@ postject
 postman-collection-transformer
 potpack
 preact
-preact-render-to-string
 prefix-style
 prepin
 prettier
@@ -2015,6 +2015,7 @@ ps-tree
 pug-walk
 punycode
 qrcode
+qrcode.vue
 qs
 queue
 quick-format-unescaped
@@ -2041,6 +2042,7 @@ react-dom
 react-focus-lock
 react-ga4
 react-helmet
+react-i18next
 react-is
 react-native
 react-native-iphone-x-helper
@@ -2088,6 +2090,7 @@ repeat-element
 repeat-string
 repeating
 replace-ext
+request-filtering-agent
 requires-port
 reselect
 resize-observer-polyfill
@@ -2127,7 +2130,6 @@ sass
 sass-graph
 scheduler
 schema-utils
-sdp-transform
 secure-compare
 seedrandom
 semver
@@ -2153,7 +2155,6 @@ side-channel-map
 sift
 sigmund
 signal-exit
-simple-git
 simple-plist
 simple-wcswidth
 skmeans
@@ -2185,7 +2186,6 @@ split
 split-on-first
 split-string
 split2
-sql-template-strings
 sst
 stable-hash-x
 stackback
@@ -2312,6 +2312,7 @@ triple-beam
 truncate-json
 ts-api-utils
 ts-deepmerge
+ts-fsrs
 ts-mixer
 ts-proto
 ts-toolbelt
@@ -2370,14 +2371,12 @@ until-async
 untun
 unused-filename
 unzip-crx-3
-upath
 urijs
 url
 url-join
 url-parse
 url-template
 url-to-options
-us-atlas
 use-isomorphic-layout-effect
 use-resize-observer
 use-sync-external-store
@@ -2410,6 +2409,7 @@ vite-plugin-rnw
 vite-plugin-vue-inspector
 vscode-jsonrpc
 vscode-languageserver-textdocument
+vscode-uri
 vue
 vue-component-meta
 vue-component-type-helpers
