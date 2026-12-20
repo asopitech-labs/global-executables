@@ -4,17 +4,41 @@
   "package": "openspeechapi",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-04-20T10:45:59Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-04-20T10:45:59.872927Z",
+    "source_url": "https://pypi.org/pypi/openspeechapi/json"
   },
   "last_version": {
-    "version": "0.9.0a41",
-    "published_at": "2026-12-18T10:16:07Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.9.0a43",
+    "published_at": "2026-12-20T04:54:06.058727Z",
+    "source_url": "https://pypi.org/pypi/openspeechapi/json"
   },
-  "dependency_version": "0.9.0a41",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "; extra == \"qwen3-omni-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "; extra == \"voxtral-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "accelerate",
+      "requirement": "; sys_platform != \"darwin\" and extra == \"gemma4-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "ai-model-manager",
       "requirement": ">=0.2.1; extra == \"aim\"",
@@ -34,20 +58,86 @@
       "optional": true
     },
     {
+      "name": "amazon-transcribe",
+      "requirement": ">=0.6.4; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "amazon-transcribe",
+      "requirement": ">=0.6.4; extra == \"aws-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "audiobox-aesthetics",
       "requirement": "; extra == \"eval\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "cryptography",
-      "requirement": ">=42",
-      "kind": "runtime",
-      "optional": false
+      "name": "backoff",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "; extra == \"aws-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": "; extra == \"aws-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coqui-tts",
+      "requirement": "; extra == \"coqui-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dataoceanai-dolphin",
+      "requirement": "; extra == \"dolphin-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "elevenlabs",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "elevenlabs",
+      "requirement": "; extra == \"elevenlabs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "elevenlabs",
+      "requirement": "; extra == \"elevenlabs-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "f5-tts",
+      "requirement": "==1.1.22; extra == \"f5-tts\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fastapi",
-      "requirement": "; extra == \"all\"",
+      "requirement": "; extra == \"gemma4-stt\"",
       "kind": "optional",
       "optional": true
     },
@@ -58,44 +148,62 @@
       "optional": true
     },
     {
-      "name": "funasr",
-      "requirement": "==1.4.16; extra == \"local-voiceprint\"",
+      "name": "faster-whisper",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": "; extra == \"faster-whisper-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fireredasr",
+      "requirement": "; extra == \"fireredasr-stt\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "funasr",
-      "requirement": "==1.4.16; extra == \"long-recording\"",
+      "requirement": "==1.4.16; extra == \"funasr-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "funasr",
+      "requirement": "==1.4.16; extra == \"paraformer-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "funasr",
+      "requirement": "==1.4.16; extra == \"sensevoice-stt\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "httpx",
-      "requirement": "<1,>=0.27",
+      "requirement": ">=0.27",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "huggingface-hub",
-      "requirement": ">=0.23; extra == \"all\"",
+      "requirement": "; extra == \"vosk-stt\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "huggingface-hub",
-      "requirement": ">=0.23; extra == \"server\"",
+      "name": "kokoro",
+      "requirement": ">=0.9.2; extra == \"kokoro\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "imageio-ffmpeg",
-      "requirement": ">=0.6; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "imageio-ffmpeg",
-      "requirement": ">=0.6; extra == \"server\"",
+      "name": "librosa",
+      "requirement": "; sys_platform != \"darwin\" and extra == \"gemma4-stt\"",
       "kind": "optional",
       "optional": true
     },
@@ -106,8 +214,38 @@
       "optional": false
     },
     {
+      "name": "misaki",
+      "requirement": "; extra == \"kokoro\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistral-common",
+      "requirement": ">=1.8.1; extra == \"voxtral-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-vlm",
+      "requirement": "<0.6.2,>=0.6.1; sys_platform == \"darwin\" and extra == \"gemma4-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-whisper",
+      "requirement": "; sys_platform == \"darwin\" and extra == \"f5-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-whisper",
+      "requirement": "; sys_platform == \"darwin\" and extra == \"mlx-whisper-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "modelscope",
-      "requirement": "<2,>=1.37; extra == \"local-voiceprint\"",
+      "requirement": "; extra == \"qwen3-asr-stt\"",
       "kind": "optional",
       "optional": true
     },
@@ -137,7 +275,7 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=1.26; extra == \"all\"",
+      "requirement": "; extra == \"pyannote-diarization\"",
       "kind": "optional",
       "optional": true
     },
@@ -148,20 +286,56 @@
       "optional": true
     },
     {
+      "name": "numpy",
+      "requirement": ">=1.26; extra == \"smart-turn\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": ">=1.18; extra == \"smart-turn\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "; extra == \"openai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "; extra == \"openai-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "; extra == \"openai-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai-whisper",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai-whisper",
+      "requirement": "; extra == \"whisper-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "opentelemetry-api",
       "requirement": "; extra == \"tracing\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": "<1.46; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-api",
-      "requirement": "<1.46; extra == \"server\"",
       "kind": "optional",
       "optional": true
     },
@@ -178,8 +352,50 @@
       "optional": false
     },
     {
+      "name": "parakeet-mlx",
+      "requirement": "; sys_platform == \"darwin\" and extra == \"parakeet-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": "; sys_platform != \"darwin\" and extra == \"gemma4-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "piper-tts",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "piper-tts",
+      "requirement": "; extra == \"piper-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "playwright",
       "requirement": "<2,>=1.58; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyannote-audio",
+      "requirement": "<4.1,>=4.0; extra == \"pyannote-diarization\"",
       "kind": "optional",
       "optional": true
     },
@@ -221,13 +437,19 @@
     },
     {
       "name": "python-multipart",
-      "requirement": "; extra == \"all\"",
+      "requirement": "; extra == \"server\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "python-multipart",
-      "requirement": "; extra == \"server\"",
+      "name": "pyttsx3",
+      "requirement": "; sys_platform == \"win32\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyttsx3",
+      "requirement": "; sys_platform == \"win32\" and extra == \"windows-native\"",
       "kind": "optional",
       "optional": true
     },
@@ -238,26 +460,56 @@
       "optional": false
     },
     {
+      "name": "qwen-asr",
+      "requirement": "; extra == \"qwen3-asr-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qwen-omni-utils",
+      "requirement": "; extra == \"qwen3-omni-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ruff",
       "requirement": "==0.15.*; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "simplejson",
-      "requirement": "; extra == \"local-voiceprint\"",
+      "name": "scipy",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "; extra == \"nllb-translation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "; extra == \"voxtral-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "setuptools",
+      "requirement": "<81; extra == \"chatterbox-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "silero-vad",
+      "requirement": "==6.2.3; extra == \"silero-vad\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "simplejson",
       "requirement": "; extra == \"local-voiceprint-eres2netv2\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sortedcontainers",
-      "requirement": "; extra == \"local-voiceprint\"",
       "kind": "optional",
       "optional": true
     },
@@ -275,13 +527,25 @@
     },
     {
       "name": "soundfile",
+      "requirement": "; extra == \"chatterbox-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
       "requirement": "; extra == \"eval\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "soundfile",
-      "requirement": "; extra == \"local-voiceprint\"",
+      "requirement": "; extra == \"f5-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": "; extra == \"kokoro\"",
       "kind": "optional",
       "optional": true
     },
@@ -292,8 +556,26 @@
       "optional": true
     },
     {
+      "name": "soundfile",
+      "requirement": "; extra == \"mms-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": "; extra == \"moonshine-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "torch",
-      "requirement": "; extra == \"local-voiceprint\"",
+      "requirement": "; extra == \"kimi-audio-stt\"",
       "kind": "optional",
       "optional": true
     },
@@ -305,13 +587,67 @@
     },
     {
       "name": "torch",
-      "requirement": "==2.11.0; extra == \"long-recording\"",
+      "requirement": "; extra == \"mms-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"moonshine-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"nllb-translation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"qwen3-omni-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"voxtral-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; sys_platform != \"darwin\" and extra == \"gemma4-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.11.0; extra == \"funasr-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.11.0; extra == \"paraformer-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "==2.11.0; extra == \"sensevoice-stt\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchaudio",
-      "requirement": "; extra == \"local-voiceprint\"",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -323,25 +659,127 @@
     },
     {
       "name": "torchaudio",
-      "requirement": "==2.11.0; extra == \"long-recording\"",
+      "requirement": "==2.11.0; extra == \"funasr-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "==2.11.0; extra == \"paraformer-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": "==2.11.0; extra == \"sensevoice-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchcodec",
+      "requirement": "; extra == \"dolphin-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; sys_platform != \"darwin\" and extra == \"gemma4-stt\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "transformers",
-      "requirement": "<5.13,>=4.48; extra == \"long-recording\"",
+      "requirement": "; extra == \"mms-stt\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "uvicorn",
+      "name": "transformers",
+      "requirement": "; extra == \"moonshine-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"phi4-multimodal-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == \"qwen3-omni-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; sys_platform != \"darwin\" and extra == \"gemma4-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.13,>=4.48; extra == \"funasr-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.13,>=4.48; extra == \"paraformer-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.13,>=4.48; extra == \"sensevoice-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<5.13,>=5.5; sys_platform == \"darwin\" and extra == \"gemma4-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "<6,>=4.46; extra == \"nllb-translation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.54.0; extra == \"voxtral-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tts",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "uvicorn",
+      "requirement": "; extra == \"gemma4-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
       "requirement": "; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vosk",
+      "requirement": "; extra == \"vosk-stt\"",
       "kind": "optional",
       "optional": true
     },
@@ -353,7 +791,115 @@
     },
     {
       "name": "websockets",
+      "requirement": "; extra == \"cartesia\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"cartesia-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"cloud\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"deepgram\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"deepgram-realtime\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"deepgram-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"deepgram-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"elevenlabs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"elevenlabs-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"iflytek\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"iflytek-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"iflytek-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"minimax\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"minimax-tts\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
       "requirement": "; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"sherpa-onnx-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"speechmatics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"speechmatics-stt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "; extra == \"whisperlivekit-stt\"",
       "kind": "optional",
       "optional": true
     }
@@ -361,9 +907,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/openspeechapi/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

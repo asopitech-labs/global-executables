@@ -4,17 +4,23 @@
   "package": "openai-agents",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2025-03-04T18:16:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-03-04T18:16:20.752702Z",
+    "source_url": "https://pypi.org/pypi/openai-agents/json"
   },
   "last_version": {
-    "version": "0.27.0",
-    "published_at": "2026-12-09T18:31:07Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.28.0",
+    "published_at": "2026-12-18T17:10:22.742511Z",
+    "source_url": "https://pypi.org/pypi/openai-agents/json"
   },
-  "dependency_version": "0.27.0",
+  "dependency_version": "0.28.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "a2a-sdk",
+      "requirement": "<2,>=1.4.0; extra == \"a2a\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "aiohttp",
       "requirement": "<4,>=3.14.3; extra == \"blaxel\"",
@@ -197,9 +203,15 @@
     },
     {
       "name": "openai",
-      "requirement": "<4,>=3.0.0",
+      "requirement": "<4,>=3.48.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "protobuf",
+      "requirement": "!=6.30.*,!=6.31.*,!=6.32.*,!=6.33.0.*,!=6.33.1.*,!=6.33.2.*,!=6.33.3.*,!=6.33.4.*,>=5.29.6; extra == \"a2a\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "protobuf",
@@ -355,9 +367,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/openai-agents/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

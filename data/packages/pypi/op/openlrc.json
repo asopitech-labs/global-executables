@@ -4,15 +4,15 @@
   "package": "openlrc",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2023-06-08T21:56:57Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-06-08T21:56:57.717493Z",
+    "source_url": "https://pypi.org/pypi/openlrc/json"
   },
   "last_version": {
     "version": "1.7.0a2",
-    "published_at": "2026-08-10T09:15:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-10T09:15:56.568284Z",
+    "source_url": "https://pypi.org/pypi/openlrc/json"
   },
-  "dependency_version": "1.7.0a2",
+  "dependency_version": "1.6.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,8 @@
       "optional": false
     },
     {
-      "name": "dpdfnet",
-      "requirement": ">=0.6.0; extra == \"full\"",
+      "name": "deepfilternet",
+      "requirement": "<0.6,>=0.5.6; extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
@@ -47,7 +47,7 @@
     },
     {
       "name": "ffmpeg-normalize",
-      "requirement": "<2,>=1.36.0",
+      "requirement": "<2,>=1.27.5",
       "kind": "runtime",
       "optional": false
     },
@@ -77,7 +77,7 @@
     },
     {
       "name": "json-repair",
-      "requirement": "<1,>=0.50.0",
+      "requirement": "==0.25.2",
       "kind": "runtime",
       "optional": false
     },
@@ -100,16 +100,16 @@
       "optional": false
     },
     {
-      "name": "litellm",
-      "requirement": "<2,>=1.82; extra == \"litellm\"",
-      "kind": "optional",
-      "optional": true
+      "name": "onnxruntime",
+      "requirement": "<1.24,>=1.20.0; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "numba",
-      "requirement": ">=0.58.0; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
+      "name": "onnxruntime",
+      "requirement": "<2,>=1.20.0; python_version >= \"3.11\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "openai",
@@ -131,15 +131,27 @@
     },
     {
       "name": "spacy",
-      "requirement": "<3.8.14,>=3.8.13",
+      "requirement": "<4,>=3.8.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tiktoken",
-      "requirement": "<0.14,>=0.12.0",
+      "requirement": "<0.9,>=0.8.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.6.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": ">=2.0.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tqdm",
@@ -157,9 +169,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/openlrc/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

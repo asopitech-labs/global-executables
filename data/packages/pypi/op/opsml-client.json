@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "opsml-client",
   "first_version": {
-    "version": "3.0.0rc3",
-    "published_at": "2025-06-10T02:43:22Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "3.0.0rc10",
+    "published_at": "2025-06-24T11:37:59.190550Z",
+    "source_url": "https://pypi.org/pypi/opsml-client/json"
   },
   "last_version": {
     "version": "3.0.0rc16",
-    "published_at": "2025-09-02T21:35:02Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-09-02T21:35:02.798929Z",
+    "source_url": "https://pypi.org/pypi/opsml-client/json"
   },
-  "dependency_version": "3",
+  "dependency_version": "3.0.0rc16",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,25 +29,25 @@
     },
     {
       "name": "onnx",
+      "requirement": ">=1.16.0; python_full_version < \"3.13\" and platform_system == \"Darwin\" and extra == \"onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnx",
+      "requirement": ">=1.16.0; python_full_version < \"3.13\" and platform_system == \"Linux\" and extra == \"onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "onnx",
       "requirement": ">=1.17.0; (python_full_version >= \"3.12\" and platform_system == \"Darwin\" and extra == \"onnx\") or (python_full_version >= \"3.12\" and platform_system == \"Linux\" and extra == \"onnx\")",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "onnx",
-      "requirement": "~=1.16.0; python_full_version < \"3.12\" and platform_system == \"Darwin\" and extra == \"onnx\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "onnx",
-      "requirement": "~=1.16.0; python_full_version < \"3.12\" and platform_system == \"Linux\" and extra == \"onnx\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "onnxmltools",
-      "requirement": "~=1.12; extra == \"sklearn-onnx\"",
+      "requirement": "~=1.14; extra == \"sklearn-onnx\"",
       "kind": "optional",
       "optional": true
     },
@@ -64,12 +64,6 @@
       "optional": true
     },
     {
-      "name": "opsml",
-      "requirement": "; extra == \"tf-onnx\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pyarrow",
       "requirement": ">=18.0.0",
       "kind": "runtime",
@@ -77,19 +71,7 @@
     },
     {
       "name": "skl2onnx",
-      "requirement": "<1.19.0,>=1.16.0; extra == \"sklearn-onnx\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tf2onnx",
-      "requirement": "~=1.16.1; python_full_version < \"3.12\" and platform_system == \"Darwin\" and extra == \"tf-onnx\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tf2onnx",
-      "requirement": "~=1.16.1; python_full_version < \"3.12\" and platform_system == \"Linux\" and extra == \"tf-onnx\"",
+      "requirement": "<1.20.0,>=1.16.0; extra == \"sklearn-onnx\"",
       "kind": "optional",
       "optional": true
     }
@@ -97,9 +79,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/opsml-client/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

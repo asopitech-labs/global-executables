@@ -4,17 +4,23 @@
   "package": "ollama-prompt",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2025-10-26T05:08:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-10-26T05:08:13.017920Z",
+    "source_url": "https://pypi.org/pypi/ollama-prompt/json"
   },
   "last_version": {
     "version": "1.2.1",
-    "published_at": "2026-11-17T19:24:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-17T19:24:13.098846Z",
+    "source_url": "https://pypi.org/pypi/ollama-prompt/json"
   },
-  "dependency_version": "1.7.0",
+  "dependency_version": "1.2.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "llm-fs-tools",
+      "requirement": ">=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "ollama",
       "requirement": null,
@@ -29,7 +35,19 @@
     },
     {
       "name": "pytest",
+      "requirement": ">=7.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
       "requirement": ">=7.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=4.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -38,14 +56,20 @@
       "requirement": ">=4.0.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "ruff",
+      "requirement": ">=0.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/ollama-prompt/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

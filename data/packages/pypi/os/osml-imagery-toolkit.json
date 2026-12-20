@@ -4,15 +4,15 @@
   "package": "osml-imagery-toolkit",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2023-07-19T17:04:12Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-07-19T17:04:12.091069Z",
+    "source_url": "https://pypi.org/pypi/osml-imagery-toolkit/json"
   },
   "last_version": {
     "version": "1.5.0",
-    "published_at": "2026-09-14T19:59:35Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-09-14T19:59:35.133140Z",
+    "source_url": "https://pypi.org/pypi/osml-imagery-toolkit/json"
   },
-  "dependency_version": "2.0.0a1",
+  "dependency_version": "1.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,12 @@
       "optional": false
     },
     {
+      "name": "gdal",
+      "requirement": "<3.14,>=3.7.0; extra == \"gdal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "geojson",
       "requirement": ">=3.1.0",
       "kind": "runtime",
@@ -35,7 +41,13 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=1.23.0",
+      "requirement": "<2.0,>=1.23.0; python_version < \"3.12\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.3.2,>=1.23.0; python_version >= \"3.12\"",
       "kind": "runtime",
       "optional": false
     },
@@ -46,26 +58,14 @@
       "optional": false
     },
     {
-      "name": "osml-imagery-io",
-      "requirement": ">=0.1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "pyproj",
       "requirement": ">=3.6.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pyshp",
-      "requirement": ">=3.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "scipy",
-      "requirement": ">=1.13.0",
+      "requirement": ">=1.10.0",
       "kind": "runtime",
       "optional": false
     },
@@ -74,6 +74,12 @@
       "requirement": ">=2.0.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tox",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "xsdata",
@@ -85,9 +91,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/osml-imagery-toolkit/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

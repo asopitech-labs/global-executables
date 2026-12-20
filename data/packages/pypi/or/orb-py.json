@@ -4,44 +4,128 @@
   "package": "orb-py",
   "first_version": {
     "version": "1.1.0",
-    "published_at": "2026-01-21T12:31:31Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-01-21T12:31:31.704775Z",
+    "source_url": "https://pypi.org/pypi/orb-py/json"
   },
   "last_version": {
     "version": "1.12.0",
-    "published_at": "2026-12-17T18:04:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T18:04:15.957324Z",
+    "source_url": "https://pypi.org/pypi/orb-py/json"
   },
-  "dependency_version": "2.0.0",
+  "dependency_version": "1.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "bandit",
-      "requirement": "<2.0.0,>=1.7.5; extra == \"ci\"",
+      "name": "alembic",
+      "requirement": ">=1.13; extra == \"k8s-legacy\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "bandit-sarif-formatter",
-      "requirement": "<2.0.0,>=1.1.1; extra == \"ci\"",
+      "name": "alembic",
+      "requirement": ">=1.13; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-core",
+      "requirement": ">=1.38.2; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-core",
+      "requirement": ">=1.38.2; extra == \"test-azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": ">=1.27.1; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": ">=1.27.1; extra == \"test-azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-mgmt-compute",
+      "requirement": ">=37.2.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-mgmt-compute",
+      "requirement": ">=37.2.0; extra == \"test-azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-mgmt-network",
+      "requirement": ">=33.2.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-mgmt-resource",
+      "requirement": ">=25.0.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-mgmt-resource",
+      "requirement": ">=25.0.0; extra == \"test-azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-mgmt-resource-subscriptions",
+      "requirement": ">=1.0.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-mgmt-resource-subscriptions",
+      "requirement": ">=1.0.0; extra == \"test-azure\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "boto3",
-      "requirement": ">=1.42.21",
+      "requirement": ">=1.44.23; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.44.23; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.44.23",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "botocore",
-      "requirement": ">=1.42.21",
+      "requirement": ">=1.43.3; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "botocore",
+      "requirement": ">=1.43.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "build",
-      "requirement": "<2.0.0,>=1.0.3; extra == \"ci\"",
+      "requirement": "<2.0.0,>=1.0.3; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -53,7 +137,7 @@
     },
     {
       "name": "coverage",
-      "requirement": "<8.0.0,>=7.3.2; extra == \"ci\"",
+      "requirement": "<8.0.0,>=7.3.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -65,7 +149,13 @@
     },
     {
       "name": "cyclonedx-bom",
-      "requirement": "<8.0.0,>=4.0.0; extra == \"ci\"",
+      "requirement": "<10.0.0,>=9.0.2; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "defusedxml",
+      "requirement": "<1.0.0,>=0.7.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -77,25 +167,79 @@
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.128.0; extra == \"ci\"",
+      "requirement": ">=0.128.0; extra == \"k8s-legacy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "filelock",
-      "requirement": ">=3.20.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "<4.2,>=4.1.0; python_version < \"3.11\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "git-changelog",
-      "requirement": "<3.0.0,>=2.6.0; extra == \"dev\"",
+      "name": "filelock",
+      "requirement": "<4.2,>=4.1.0; python_version < \"3.11\" and extra == \"test-k8s\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=4.3.0; python_version >= \"3.11\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=4.3.0; python_version >= \"3.11\" and extra == \"test-k8s\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gitpython",
+      "requirement": ">=3.1.62; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-api-core",
+      "requirement": ">=2.46.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-auth",
+      "requirement": ">=2.63.5; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-compute",
+      "requirement": ">=1.59.0; extra == \"gcp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "httpx",
-      "requirement": ">=0.27.0; extra == \"ci\"",
+      "requirement": ">=0.29.0; extra == \"azure\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.29.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx2",
+      "requirement": "<3,>=2.13; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "import-linter",
+      "requirement": "<3.0.0,>=2.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -119,13 +263,13 @@
     },
     {
       "name": "jinja2",
-      "requirement": ">=3.1.0; extra == \"ci\"",
+      "requirement": ">=3.1.0; extra == \"k8s-legacy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "joserfc",
-      "requirement": ">=1.6.1; extra == \"ci\"",
+      "requirement": ">=1.6.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -136,14 +280,50 @@
       "optional": false
     },
     {
+      "name": "kmock",
+      "requirement": ">=0.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kmock",
+      "requirement": ">=0.7; extra == \"test-k8s\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubernetes",
+      "requirement": ">=36.0.0; extra == \"k8s\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubernetes",
+      "requirement": ">=36.0.0; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubernetes-stubs-elephant-fork",
+      "requirement": ">=37.0.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "line-profiler",
       "requirement": "<6.0.0,>=4.1.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "marshmallow",
-      "requirement": ">=4.1.2; extra == \"ci\"",
+      "name": "lxml",
+      "requirement": ">=6.2.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<3,>=2.3; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -155,85 +335,115 @@
     },
     {
       "name": "mike",
-      "requirement": "<3.0.0,>=1.1.0; extra == \"ci\"",
+      "requirement": "<3.0.0,>=1.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs",
-      "requirement": "<2.0.0,>=1.5.0; extra == \"ci\"",
+      "requirement": "<2.0.0,>=1.5.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-gen-files",
-      "requirement": "<1.0.0,>=0.5.0; extra == \"ci\"",
+      "requirement": "<1.0.0,>=0.5.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-literate-nav",
-      "requirement": "<1.0.0,>=0.6.0; extra == \"ci\"",
+      "requirement": "<1.0.0,>=0.6.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-material",
-      "requirement": "<10.0.0,>=9.1.0; extra == \"ci\"",
+      "requirement": "<10.0.0,>=9.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocs-section-index",
-      "requirement": "<1.0.0,>=0.3.0; extra == \"ci\"",
+      "requirement": "<1.0.0,>=0.3.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocstrings",
-      "requirement": "<2.0.0,>=0.22.0; extra == \"ci\"",
+      "requirement": "<2.0.0,>=0.22.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mkdocstrings-python",
-      "requirement": "<3.0.0,>=1.1.0; extra == \"ci\"",
+      "requirement": "<3.0.0,>=1.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "moto",
-      "requirement": "<6.0.0,>=5.1.19; extra == \"ci\"",
+      "requirement": "<6.0.0,>=5.2.7; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "nltk",
-      "requirement": ">=3.9.3; extra == \"ci\"",
+      "name": "moto",
+      "requirement": "<6.0.0,>=5.2.7; extra == \"test-aws\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-api",
-      "requirement": ">=1.20.0; extra == \"monitoring\"",
+      "requirement": ">=1.46.1; extra == \"otel\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "opentelemetry-instrumentation-boto",
-      "requirement": ">=0.41b0; extra == \"monitoring\"",
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": ">=1.45.3; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-prometheus",
+      "requirement": "<1.0,>=0.66b3; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-botocore",
+      "requirement": "<1.0,>=0.64b0; extra == \"monitoring-aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-click",
+      "requirement": "<1.0,>=0.64b0; extra == \"monitoring\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-instrumentation-fastapi",
-      "requirement": ">=0.41b0; extra == \"monitoring\"",
+      "requirement": "<1.0,>=0.41b0; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-logging",
+      "requirement": "<1.0,>=0.64b0; extra == \"monitoring\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-instrumentation-sqlalchemy",
-      "requirement": ">=0.41b0; extra == \"monitoring\"",
+      "requirement": "<1.0,>=0.41b0; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-system-metrics",
+      "requirement": "<1.0,>=0.64b0; extra == \"monitoring\"",
       "kind": "optional",
       "optional": true
     },
@@ -251,25 +461,79 @@
     },
     {
       "name": "orb-py",
+      "requirement": "; extra == \"all-providers\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orb-py",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pathspec",
-      "requirement": ">=0.11.0; extra == \"ci\"",
+      "name": "orb-py",
+      "requirement": "; extra == \"kubeswift\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "peewee",
-      "requirement": ">=3.18.3; extra == \"ci\"",
+      "name": "orb-py",
+      "requirement": "; extra == \"monitoring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orb-py",
+      "requirement": "; extra == \"monitoring-aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orb-py",
+      "requirement": "; extra == \"test-aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orb-py",
+      "requirement": "; extra == \"test-gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orb-py",
+      "requirement": "; extra == \"test-k8s\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orb-py",
+      "requirement": "; extra == \"test-kubeswift\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pathspec",
+      "requirement": ">=0.11.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pg8000",
+      "requirement": ">=1.31.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pg8000",
+      "requirement": ">=1.31.0; extra == \"k8s-legacy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pip-audit",
-      "requirement": "<3.0.0,>=2.6.1; extra == \"ci\"",
+      "requirement": "<3.0.0,>=2.6.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -287,6 +551,12 @@
     },
     {
       "name": "prometheus-client",
+      "requirement": ">=0.17.0; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
       "requirement": ">=0.17.0; extra == \"monitoring\"",
       "kind": "optional",
       "optional": true
@@ -296,6 +566,12 @@
       "requirement": ">=5.9.0; extra == \"monitoring\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "py-cpuinfo",
@@ -311,9 +587,21 @@
     },
     {
       "name": "pydantic",
+      "requirement": ">=2.0.0; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
       "requirement": ">=2.0.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": ">=2.0.0; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic-settings",
@@ -323,67 +611,73 @@
     },
     {
       "name": "PyJWT",
-      "requirement": ">=2.8.0",
+      "requirement": ">=2.15.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "PyMySQL",
+      "requirement": ">=1.1; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyright",
-      "requirement": "<2.0.0,>=1.1.408; extra == \"ci\"",
+      "requirement": "<2.0.0,>=1.1.408; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "<10.0.0,>=7.4.3; extra == \"ci\"",
+      "requirement": "<10.0.0,>=7.4.3; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": "<2.0.0,>=0.21.1; extra == \"ci\"",
+      "requirement": "<2.0.0,>=0.21.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-benchmark",
-      "requirement": "<6.0.0,>=5.1.0; extra == \"ci\"",
+      "requirement": "<6.0.0,>=5.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-cov",
-      "requirement": "<8.0.0,>=4.1.0; extra == \"ci\"",
+      "requirement": "<8.0.0,>=4.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-env",
-      "requirement": "<2.0.0,>=1.1.1; extra == \"ci\"",
+      "requirement": "<2.0.0,>=1.1.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-html",
-      "requirement": "<5.0.0,>=4.1.1; extra == \"ci\"",
+      "requirement": "<5.0.0,>=4.1.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-mock",
-      "requirement": "<4.0.0,>=3.12.0; extra == \"ci\"",
+      "requirement": "<4.0.0,>=3.12.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-timeout",
-      "requirement": "<3.0.0,>=2.2.0; extra == \"ci\"",
+      "requirement": "<3.0.0,>=2.2.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-xdist",
-      "requirement": "<4.0.0,>=3.3.1; extra == \"ci\"",
+      "requirement": "<4.0.0,>=3.3.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -406,6 +700,12 @@
       "optional": true
     },
     {
+      "name": "reflex",
+      "requirement": "<0.10,>=0.9; extra == \"ui\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "requests",
       "requirement": ">=2.31.0",
       "kind": "runtime",
@@ -413,19 +713,37 @@
     },
     {
       "name": "requests-mock",
-      "requirement": "<2.0.0,>=1.11.0; extra == \"ci\"",
+      "requirement": "<2.0.0,>=1.11.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests-mock",
+      "requirement": "<2.0.0,>=1.11.0; extra == \"test-aws\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "responses",
-      "requirement": "<1.0.0,>=0.24.0; extra == \"ci\"",
+      "requirement": "<1.0.0,>=0.24.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "responses",
+      "requirement": "<1.0.0,>=0.24.0; extra == \"test-aws\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "rich",
       "requirement": ">=13.3.0; extra == \"cli\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": ">=13.3.0; extra == \"k8s-legacy\"",
       "kind": "optional",
       "optional": true
     },
@@ -437,25 +755,25 @@
     },
     {
       "name": "ruff",
-      "requirement": ">=0.1.0; extra == \"ci\"",
+      "requirement": ">=0.17.7; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "safety",
-      "requirement": "<4.0.0,>=3.7.0; extra == \"ci\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "semgrep",
-      "requirement": "<2.0.0,>=1.45.0; extra == \"ci\"",
+      "name": "setuptools",
+      "requirement": ">=84.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sqlalchemy",
-      "requirement": ">=2.0.0",
+      "requirement": ">=2.0.59; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.59",
       "kind": "runtime",
       "optional": false
     },
@@ -466,8 +784,20 @@
       "optional": true
     },
     {
+      "name": "tenacity",
+      "requirement": ">=9.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tenacity",
+      "requirement": ">=9.0.0; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tomli",
-      "requirement": "<3.0.0,>=2.0.0; extra == \"ci\"",
+      "requirement": "<3.0.0,>=2.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -479,19 +809,25 @@
     },
     {
       "name": "types-python-dateutil",
-      "requirement": "<3.0.0,>=2.8.19.14; extra == \"ci\"",
+      "requirement": "<3.0.0,>=2.8.19.14; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-PyYAML",
-      "requirement": "<7.0.0,>=6.0.12.12; extra == \"ci\"",
+      "requirement": "<7.0.0,>=6.0.12.12; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4.0.0; extra == \"k8s-legacy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "urllib3",
-      "requirement": ">=2.6.3",
+      "requirement": ">=2.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -502,20 +838,38 @@
       "optional": true
     },
     {
+      "name": "uvicorn",
+      "requirement": ">=0.24.0; extra == \"k8s-legacy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "virtualenv",
-      "requirement": ">=20.26.6; extra == \"dev\"",
+      "requirement": ">=21.16.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "watchdog",
+      "requirement": ">=6.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "watchdog",
+      "requirement": ">=6.0.0; extra == \"k8s-legacy\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "werkzeug",
-      "requirement": ">=3.1.6; extra == \"ci\"",
+      "requirement": ">=3.1.6; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "wheel",
-      "requirement": "<1.0.0,>=0.41.3; extra == \"ci\"",
+      "requirement": "<1.0.0,>=0.41.3; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     }
@@ -523,9 +877,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/orb-py/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "openbrowser-ai",
   "first_version": {
-    "version": "0.1.82",
-    "published_at": "2026-01-02T04:26:16Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.1",
+    "published_at": "2026-01-06T22:09:24.168845Z",
+    "source_url": "https://pypi.org/pypi/openbrowser-ai/json"
   },
   "last_version": {
-    "version": "0.1.214",
-    "published_at": "2026-12-18T13:07:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.240",
+    "published_at": "2026-12-20T03:06:58.971616Z",
+    "source_url": "https://pypi.org/pypi/openbrowser-ai/json"
   },
-  "dependency_version": "1.0.4",
+  "dependency_version": "0.1.240",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,14 @@
       "optional": true
     },
     {
-      "name": "boto3",
-      "requirement": "; extra == \"all\"",
+      "name": "av",
+      "requirement": "<19; extra == \"captcha-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "av",
+      "requirement": "<19; extra == \"captcha-audio-onnx\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,10 +52,16 @@
       "optional": true
     },
     {
-      "name": "browser-use",
-      "requirement": "==0.9.5",
-      "kind": "runtime",
-      "optional": false
+      "name": "boto3",
+      "requirement": ">=1.36.0; extra == \"agent\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.36.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "bubus",
@@ -70,10 +82,34 @@
       "optional": false
     },
     {
-      "name": "google-genai",
-      "requirement": ">=0.2.0",
+      "name": "ddgs",
+      "requirement": "<10.0.0,>=9.16.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "faster-whisper",
+      "requirement": ">=1.1.0; extra == \"captcha-audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=3.20.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-genai",
+      "requirement": ">=0.2.0; extra == \"agent\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-genai",
+      "requirement": ">=0.2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "groq",
@@ -106,38 +142,8 @@
       "optional": true
     },
     {
-      "name": "imageio",
-      "requirement": ">=2.37.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "imageio-ffmpeg",
-      "requirement": ">=0.6.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "langchain-core",
-      "requirement": ">=0.3.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "langchain-openai",
-      "requirement": ">=0.2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "langgraph",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "litellm",
-      "requirement": "==1.80.0",
+      "name": "jsonschema",
+      "requirement": ">=4.20.0",
       "kind": "runtime",
       "optional": false
     },
@@ -148,8 +154,44 @@
       "optional": false
     },
     {
+      "name": "mcp",
+      "requirement": "<3.0.0,>=2.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<3.0.0,>=2.3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<3.0.0,>=2.3.0; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "modal",
+      "requirement": ">=1.4.2; extra == \"agent\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "modal",
+      "requirement": ">=1.4.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "; extra == \"captcha-audio-onnx\"",
       "kind": "optional",
       "optional": true
     },
@@ -185,7 +227,19 @@
     },
     {
       "name": "openai",
-      "requirement": "<2.0.0,>=1.99.5",
+      "requirement": "<2.0.0,>=1.99.5; extra == \"agent\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": "<2.0.0,>=1.99.5; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=2.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -197,9 +251,9 @@
     },
     {
       "name": "playwright",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "posthog",
@@ -221,13 +275,19 @@
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.0.0",
+      "requirement": ">=2.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic-settings",
       "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyotp",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -240,6 +300,12 @@
     {
       "name": "pypdf",
       "requirement": "; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyright",
+      "requirement": "==1.1.414; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -258,6 +324,12 @@
     {
       "name": "pytest-cov",
       "requirement": ">=6.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": "==3.8.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -286,6 +358,24 @@
       "optional": false
     },
     {
+      "name": "ruff",
+      "requirement": "==0.17.6; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "selectolax",
+      "requirement": ">=1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sherpa-onnx",
+      "requirement": "<3.0.0,>=2.0.4; extra == \"captcha-audio-onnx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "textual",
       "requirement": ">=3.2.0; extra == \"all\"",
       "kind": "optional",
@@ -294,6 +384,24 @@
     {
       "name": "textual",
       "requirement": ">=3.2.0; extra == \"cli\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typesafe-sdk",
+      "requirement": "<1.0.0,>=0.7.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typesafe-sdk",
+      "requirement": "<1.0.0,>=0.7.0; extra == \"jev\"",
       "kind": "optional",
       "optional": true
     },
@@ -307,9 +415,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/openbrowser-ai/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

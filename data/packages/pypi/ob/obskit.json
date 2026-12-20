@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "obskit",
   "first_version": {
-    "version": "1.0.0",
-    "published_at": "2026-01-14T15:08:11Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.1.0",
+    "published_at": "2026-04-01T18:47:03.499003Z",
+    "source_url": "https://pypi.org/pypi/obskit/json"
   },
   "last_version": {
     "version": "1.1.0",
-    "published_at": "2026-04-01T18:47:03Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-04-01T18:47:03.499003Z",
+    "source_url": "https://pypi.org/pypi/obskit/json"
   },
-  "dependency_version": "3.3.0",
+  "dependency_version": "1.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,14 @@
       "optional": true
     },
     {
+      "name": "grpcio",
+      "requirement": "<2.0.0,>=1.50.0; extra == \"grpc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "httpx",
-      "requirement": "<1.0.0,>=0.25.0; extra == \"httpx\"",
+      "requirement": "<1.0.0,>=0.25.0; extra == \"health-http\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,14 +52,32 @@
       "optional": true
     },
     {
-      "name": "loguru",
-      "requirement": "<1.0.0,>=0.7.0; extra == \"loguru\"",
+      "name": "obskit",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "obskit",
-      "requirement": "; extra == \"all\"",
+      "requirement": "; extra == \"db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "obskit",
+      "requirement": "; extra == \"health-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "obskit",
+      "requirement": "; extra == \"integrations\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "obskit",
+      "requirement": "; extra == \"slo-all\"",
       "kind": "optional",
       "optional": true
     },
@@ -76,56 +100,20 @@
       "optional": true
     },
     {
-      "name": "opentelemetry-instrumentation-aio-pika",
-      "requirement": ">=0.41b0; extra == \"otel-aiopika\"",
+      "name": "opentelemetry-instrumentation-psycopg",
+      "requirement": ">=0.41b0; extra == \"psycopg3\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "opentelemetry-instrumentation-celery",
-      "requirement": ">=0.41b0; extra == \"otel-celery\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-instrumentation-django",
-      "requirement": ">=0.41b0; extra == \"otel-django\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-instrumentation-fastapi",
-      "requirement": ">=0.41b0; extra == \"otel-fastapi\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-instrumentation-grpc",
-      "requirement": ">=0.41b0; extra == \"otel-grpc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-instrumentation-httpx",
-      "requirement": ">=0.41b0; extra == \"otel-httpx\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-instrumentation-redis",
-      "requirement": ">=0.41b0; extra == \"otel-redis\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opentelemetry-instrumentation-requests",
-      "requirement": ">=0.41b0; extra == \"otel-requests\"",
+      "name": "opentelemetry-instrumentation-psycopg2",
+      "requirement": ">=0.41b0; extra == \"psycopg2\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-instrumentation-sqlalchemy",
-      "requirement": ">=0.41b0; extra == \"otel-sqlalchemy\"",
+      "requirement": ">=0.41b0; extra == \"sqlalchemy\"",
       "kind": "optional",
       "optional": true
     },
@@ -148,6 +136,24 @@
       "optional": true
     },
     {
+      "name": "prometheus-client",
+      "requirement": "<1.0.0,>=0.19.0; extra == \"slo-prometheus\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1.0; extra == \"psycopg3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.7.3.1; extra == \"psycopg2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic-settings",
       "requirement": "<3.0.0,>=2.0.0",
       "kind": "runtime",
@@ -158,12 +164,6 @@
       "requirement": "<7.0.0,>=6.0.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "redis",
-      "requirement": "<8.0.0,>=5.0.0; extra == \"redis\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "sqlalchemy",
@@ -193,9 +193,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/obskit/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

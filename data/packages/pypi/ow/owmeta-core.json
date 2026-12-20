@@ -4,50 +4,44 @@
   "package": "owmeta-core",
   "first_version": {
     "version": "0.12.0",
-    "published_at": "2020-09-08T01:25:44Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2020-09-08T01:25:44.471843Z",
+    "source_url": "https://pypi.org/pypi/owmeta-core/json"
   },
   "last_version": {
     "version": "0.14.0.dev20250318160440",
-    "published_at": "2025-03-18T16:04:42Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-03-18T16:04:42.465482Z",
+    "source_url": "https://pypi.org/pypi/owmeta-core/json"
   },
-  "dependency_version": "0.14.0.dev20250318160440",
+  "dependency_version": "0.13.5",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "cachecontrol",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "gitpython",
-      "requirement": ">=2.1.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "importlib-metadata",
-      "requirement": "; python_version <= \"3.7\"",
+      "requirement": "(>=2.1.1)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mysql-connector-python",
-      "requirement": "; extra == \"mysql-source-mysql-connector\"",
+      "requirement": "; extra == 'mysql_source_mysql_connector'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mysqlclient",
-      "requirement": "; extra == \"mysql-source-mysqlclient\"",
+      "requirement": "; extra == 'mysql_source_mysqlclient'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "paramiko",
-      "requirement": ">=1.5.3; extra == \"sftp\"",
+      "requirement": "(>=1.5.3) ; extra == 'sftp'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pg8000",
+      "requirement": "(<=1.16.5) ; extra == 'postgres_source_pg8000'",
       "kind": "optional",
       "optional": true
     },
@@ -59,49 +53,49 @@
     },
     {
       "name": "pow-store-zodb",
-      "requirement": ">=0.2.0.dev0",
+      "requirement": "(>=0.0.11)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "psycopg2",
-      "requirement": "; extra == \"postgres-source-psycopg\"",
+      "requirement": "; extra == 'postgres_source_psycopg'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pyyaml",
-      "requirement": null,
+      "requirement": "(>=5.1)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rdflib",
-      "requirement": "!=6.0.0,>=4.1.2",
+      "requirement": "(<6.0.0,>=4.1.2)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rdflib-sqlalchemy",
-      "requirement": "~=0.5.4; extra == \"mysql-source-mysql-connector\"",
+      "requirement": "(~=0.4.0) ; extra == 'mysql_source_mysql_connector'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "rdflib-sqlalchemy",
-      "requirement": "~=0.5.4; extra == \"mysql-source-mysqlclient\"",
+      "requirement": "(~=0.4.0) ; extra == 'mysql_source_mysqlclient'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "rdflib-sqlalchemy",
-      "requirement": "~=0.5.4; extra == \"postgres-source-pg8000\"",
+      "requirement": "(~=0.4.0) ; extra == 'postgres_source_pg8000'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "rdflib-sqlalchemy",
-      "requirement": "~=0.5.4; extra == \"postgres-source-psycopg\"",
+      "requirement": "(~=0.4.0) ; extra == 'postgres_source_psycopg'",
       "kind": "optional",
       "optional": true
     },
@@ -112,50 +106,38 @@
       "optional": false
     },
     {
-      "name": "setuptools",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "six",
-      "requirement": "~=1.10",
+      "requirement": "(~=1.10)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sqlalchemy",
-      "requirement": "; extra == \"postgres-source-pg8000\"",
+      "requirement": "; extra == 'postgres_source_pg8000'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "termcolor",
-      "requirement": "~=1.1.0",
+      "requirement": "(~=1.1.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tqdm",
-      "requirement": "~=4.23",
+      "requirement": "(~=4.23)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "transaction",
-      "requirement": ">=1.4.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "urllib3",
-      "requirement": "<2",
+      "requirement": "(>=1.4.4)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wrapt",
-      "requirement": null,
+      "requirement": "(~=1.11.1)",
       "kind": "runtime",
       "optional": false
     },
@@ -167,7 +149,7 @@
     },
     {
       "name": "zodb",
-      "requirement": ">=4.1.0",
+      "requirement": "(>=4.1.0)",
       "kind": "runtime",
       "optional": false
     }
@@ -175,9 +157,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/owmeta-core/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

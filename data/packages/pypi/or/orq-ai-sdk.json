@@ -4,17 +4,23 @@
   "package": "orq-ai-sdk",
   "first_version": {
     "version": "2.1.0",
-    "published_at": "2024-03-14T13:57:18Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-03-14T13:57:18.831061Z",
+    "source_url": "https://pypi.org/pypi/orq-ai-sdk/json"
   },
   "last_version": {
-    "version": "4.20.0rc71",
-    "published_at": "2026-12-18T16:04:45Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "4.20.0rc72",
+    "published_at": "2026-12-18T23:33:20.257802Z",
+    "source_url": "https://pypi.org/pypi/orq-ai-sdk/json"
   },
-  "dependency_version": "4.20.0rc71",
+  "dependency_version": "4.19.18",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "google-adk",
+      "requirement": "<3.0.0,>=2.10.0; python_version >= \"3.11\" and extra == \"google-adk\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "httpcore",
       "requirement": ">=1.0.9",
@@ -26,6 +32,24 @@
       "requirement": ">=0.28.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "openinference-instrumentation-google-adk",
+      "requirement": "<2.0.0,>=1.1.2; python_version >= \"3.11\" and extra == \"google-adk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<2.0.0,>=1.20.0; python_version >= \"3.11\" and extra == \"google-adk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2.0.0,>=1.20.0; python_version >= \"3.11\" and extra == \"google-adk\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
@@ -43,9 +67,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/orq-ai-sdk/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }

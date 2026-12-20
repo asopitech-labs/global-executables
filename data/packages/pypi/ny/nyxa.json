@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "nyxa",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-09-29T16:45:58Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.1",
+    "published_at": "2026-11-06T09:37:36.276136Z",
+    "source_url": "https://pypi.org/pypi/nyxa/json"
   },
   "last_version": {
     "version": "0.0.1",
-    "published_at": "2026-11-06T09:37:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-06T09:37:36.276136Z",
+    "source_url": "https://pypi.org/pypi/nyxa/json"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,6 +58,12 @@
       "optional": true
     },
     {
+      "name": "mcp",
+      "requirement": ">=1.23; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "msgspec",
       "requirement": ">=0.19; extra == \"msgspec\"",
       "kind": "optional",
@@ -70,16 +76,28 @@
       "optional": true
     },
     {
+      "name": "nyxa-forms",
+      "requirement": ">=0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nyxa-minijinja",
+      "requirement": ">=0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "nyxa-server",
-      "requirement": ">=0.1; extra == \"server\"",
+      "requirement": ">=0.0.1; extra == \"server\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "nyxa-speedups",
-      "requirement": ">=0.1; extra == \"speed\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.0.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "orjson",
@@ -95,15 +113,21 @@
     },
     {
       "name": "rich",
-      "requirement": ">=13; extra == \"cli\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=13",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "starlette",
       "requirement": ">=0.40; extra == \"starlette\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "textual",
+      "requirement": ">=2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "uvicorn",
@@ -113,17 +137,17 @@
     },
     {
       "name": "watchfiles",
-      "requirement": ">=1.0; extra == \"cli\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/nyxa/json",
+      "collected_at": "2026-12-20T05:43:46.670380Z",
+      "method": "pypi-project-json"
     }
   ]
 }
