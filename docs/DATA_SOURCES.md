@@ -544,10 +544,10 @@ or a point could not be confirmed.
 
 - `tools/usage_measurement.py` reads the existing project's aggregate Web
   Analytics API at `api.vercel.com` once per day. It requests only the
-  `name_check` result classes and referrer hostnames. The browser event and API
-  query omit queried executable-name values. Vercel's Web Analytics API guide
-  is https://vercel.com/docs/analytics/web-analytics-api. No raw-event drain is
-  enabled.
+  `name_check` result classes, referrer hostnames, and `utm_campaign` values.
+  The browser event and API query omit queried executable-name values. Vercel's
+  Web Analytics API guide is
+  https://vercel.com/docs/analytics/web-analytics-api. No raw-event drain is enabled.
 - The same tool reads
   `https://pypistats.org/api/packages/global-executables/recent` once per week
   and retains only `last_week`. PyPI Stats documents that these aggregates come

@@ -9,7 +9,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +18,10 @@ VERCEL_API = "https://api.vercel.com/v1/query/web-analytics"
 PYPISTATS_API = "https://pypistats.org/api/packages/global-executables/recent"
 GITHUB_API = "https://api.github.com/repos/asopitech-labs/global-executables"
 NAME_CHECK_RESULTS = {"collision", "clear_in_index", "unknown", "error"}
+PUBLIC_RETENTION = {
+    "daily": {"days": 90, "files": 90},
+    "weekly": {"days": 182, "files": 26},
+}
 
 
 def utc_now() -> datetime:
@@ -67,6 +71,7 @@ def rows(document: Any, *, source: str) -> list[dict[str, Any]]:
 def build_daily_report(
     event_document: Any,
     referrer_document: Any,
+    campaign_document: Any,
     *,
     day: date,
     generated_at: datetime,
@@ -90,6 +95,15 @@ def build_daily_report(
         referrers.append({"hostname": hostname, "count": count})
     referrers.sort(key=lambda item: (-item["count"], item["hostname"]))
 
+    campaigns = []
+    for item in rows(campaign_document, source="Vercel campaign aggregate"):
+        campaign = item.get("utmCampaign")
+        count = integer(item.get("count"), field="campaign count")
+        if not isinstance(campaign, str) or not campaign:
+            campaign = "none_or_unavailable"
+        campaigns.append({"campaign": campaign, "count": count})
+    campaigns.sort(key=lambda item: (-item["count"], item["campaign"]))
+
     executions = sum(result_counts.values()) + other
     return {
         "schema_version": 1,
@@ -107,6 +121,7 @@ def build_daily_report(
         "errors": result_counts["error"],
         "other_results": other,
         "referrers": referrers,
+        "utm_campaigns": campaigns,
         "privacy": {
             "queried_name_values_collected": False,
             "public_output_contains_aggregates_only": True,
@@ -194,6 +209,42 @@ def write_json(path: Path, document: Any) -> None:
     path.write_text(encoded, encoding="utf-8")
 
 
+def _dated_report_files(directory: Path) -> list[tuple[date, Path]]:
+    reports = []
+    if not directory.exists():
+        return reports
+    for path in directory.glob("*.json"):
+        try:
+            report_date = date.fromisoformat(path.stem)
+        except ValueError:
+            continue
+        if path.name == f"{report_date.isoformat()}.json":
+            reports.append((report_date, path))
+    return reports
+
+
+def prune_public_reports(root: Path, *, as_of: date) -> dict[str, int]:
+    removed = {}
+    for cadence, limits in PUBLIC_RETENTION.items():
+        cutoff = as_of - timedelta(days=limits["days"] - 1)
+        reports = sorted(
+            _dated_report_files(root / cadence),
+            key=lambda item: (item[0], item[1].name),
+            reverse=True,
+        )
+        keep = {
+            path
+            for report_date, path in reports[:limits["files"]]
+            if report_date >= cutoff
+        }
+        removed[cadence] = 0
+        for _, path in reports:
+            if path not in keep:
+                path.unlink()
+                removed[cadence] += 1
+    return removed
+
+
 def validate_destinations(output: Path, debug_dir: Path) -> None:
     output = output.resolve()
     debug_dir = debug_dir.resolve()
@@ -229,11 +280,23 @@ def collect_daily(args: argparse.Namespace) -> None:
         token=token,
         params=common + [("by", "referrerHostname")],
     )
+    campaigns = request_json(
+        f"{VERCEL_API}/events/aggregate",
+        token=token,
+        params=common + [("by", "utmCampaign")],
+    )
     write_json(args.debug_dir / "vercel-name-check-results.json", events)
     write_json(args.debug_dir / "vercel-name-check-referrers.json", referrers)
+    write_json(args.debug_dir / "vercel-name-check-campaigns.json", campaigns)
     write_json(
         args.output,
-        build_daily_report(events, referrers, day=day, generated_at=utc_now()),
+        build_daily_report(
+            events,
+            referrers,
+            campaigns,
+            day=day,
+            generated_at=utc_now(),
+        ),
     )
 
 
@@ -255,6 +318,11 @@ def collect_weekly(args: argparse.Namespace) -> None:
     )
 
 
+def prune(args: argparse.Namespace) -> None:
+    removed = prune_public_reports(args.root, as_of=date.fromisoformat(args.as_of))
+    print(json.dumps({"removed": removed}, sort_keys=True))
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     subparsers = result.add_subparsers(dest="command", required=True)
@@ -267,13 +335,18 @@ def parser() -> argparse.ArgumentParser:
             subparser.set_defaults(run=collect_daily)
         else:
             subparser.set_defaults(run=collect_weekly)
+    prune_parser = subparsers.add_parser("prune")
+    prune_parser.add_argument("--root", type=Path, required=True)
+    prune_parser.add_argument("--as-of", required=True)
+    prune_parser.set_defaults(run=prune)
     return result
 
 
 def main() -> int:
     args = parser().parse_args()
     try:
-        validate_destinations(args.output, args.debug_dir)
+        if args.command in {"daily", "weekly"}:
+            validate_destinations(args.output, args.debug_dir)
         args.run(args)
     except (RuntimeError, ValueError, OSError, json.JSONDecodeError) as error:
         print(f"usage measurement failed: {error}", file=sys.stderr)

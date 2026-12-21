@@ -11,7 +11,7 @@ or change the check itself.
 | Name-check executions | Count of `name_check` custom events; one event is emitted for each name checked | Vercel Web Analytics, one UTC day |
 | Queried names | Aggregate number of names checked; currently equal to name-check executions | Vercel Web Analytics, one UTC day |
 | Collisions / unknowns / clear / errors | `name_check` events grouped by the allow-listed `result` value | Vercel Web Analytics, one UTC day |
-| Referrers | Hostname-level referrers attached to `name_check` events | Vercel Web Analytics, one UTC day |
+| Inflow sources | `utm_campaign` and hostname-level referrers attached to `name_check` events | Vercel Web Analytics, one UTC day |
 | PyPI downloads | `last_week`, which excludes known mirrors | PyPI Stats, rolling 7 days |
 | GitHub views / clones / referrers | Repository traffic totals and daily rows | GitHub traffic API, rolling 14 days |
 
@@ -42,6 +42,12 @@ artifact at 1 MiB, retains the artifact for seven days, and deletes the local co
 after upload. Debug files are never copied to `usage-data`. The API queries are
 aggregate queries and do not request queried names.
 
+The public branch retains at most 90 daily files from the most recent 90 days and
+26 weekly files from the most recent 182 days, plus the two `latest` aliases. The
+workflow caps the complete retained public report directory at 10 MiB. These count,
+age, and size bounds apply on every publication, so old snapshots do not accumulate
+without limit.
+
 Each individual JSON file is capped at 512 KiB by the collector. `.usage-debug/` is
 ignored for local troubleshooting, but operators should prefer a temporary path.
 
@@ -59,6 +65,19 @@ weekly lane each Monday at 06:07 UTC. It requires these repository secrets:
 
 The workflow fails instead of publishing zero when credentials or an upstream
 response are unavailable. A zero therefore means an observed zero.
+
+The repository currently has no Actions secrets for either route. Until the
+credentials above are provisioned, scheduled collection intentionally fails and
+opens or updates the repository's usage-measurement failure issue. The existing
+local GitHub credential can read traffic for an operator's one-time verification,
+but workflows cannot inherit that credential. GitHub's built-in workflow token does
+not expose the required repository Administration read permission.
+
+A first-party counter would require a durable store and authenticated writes. The
+current static Vercel project has neither. Provisioning Vercel Blob or another
+managed store would add a new authenticated service and potentially billable usage,
+so this change does not silently create one. Vercel's existing aggregate API remains
+the no-new-store route once its read credential is supplied.
 
 Local reproduction, with public and debug destinations kept separate:
 
