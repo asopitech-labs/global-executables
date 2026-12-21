@@ -14,7 +14,14 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - run: pip install -e '.[test]'
       - run: python tools/live_smoke.py --output reports/upstream-smoke.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: upstream-smoke-report
-          path: reports/upstream-smoke.json
+      # Artifact uploads are banned (owner order 2026-12-21); the report
+      # goes to the step summary instead.
+      - name: Summarize the smoke report
+        if: always()
+        run: |
+          {
+            echo '## Upstream smoke report'
+            echo '```json'
+            cat reports/upstream-smoke.json 2>/dev/null || echo '{}'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
