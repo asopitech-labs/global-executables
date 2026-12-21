@@ -3,41 +3,41 @@
   "ecosystem": "pypi",
   "package": "pymc-mfm",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-11-22T13:35:05Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.1",
+    "published_at": "2026-11-24T00:19:23.015859Z",
+    "source_url": "https://pypi.org/pypi/pymc-mfm/json"
   },
   "last_version": {
     "version": "0.0.2",
-    "published_at": "2026-11-26T09:05:24Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-26T09:05:24.072240Z",
+    "source_url": "https://pypi.org/pypi/pymc-mfm/json"
   },
-  "dependency_version": "0.1.2",
+  "dependency_version": "0.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "h5netcdf",
-      "requirement": ">=1.4; extra == \"client\"",
-      "kind": "optional",
-      "optional": true
+      "name": "arviz-base",
+      "requirement": "<2,>=1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arviz-stats",
+      "requirement": "<2,>=1.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "h5netcdf",
-      "requirement": ">=1.4; extra == \"draws\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.4",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "h5py",
-      "requirement": ">=3.10; extra == \"client\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "h5py",
-      "requirement": ">=3.10; extra == \"draws\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=3.10",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "httpx",
@@ -46,16 +46,22 @@
       "optional": false
     },
     {
-      "name": "matplotlib",
-      "requirement": ">=3.9; extra == \"client\"",
-      "kind": "optional",
-      "optional": true
+      "name": "huggingface-hub",
+      "requirement": "<3,>=1.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "matplotlib",
-      "requirement": ">=3.9; extra == \"plot\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=3.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mlflow",
+      "requirement": "<4,>=3.10",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "numpy",
@@ -76,24 +82,48 @@
       "optional": false
     },
     {
-      "name": "xarray",
-      "requirement": ">=2024.10; extra == \"client\"",
-      "kind": "optional",
-      "optional": true
+      "name": "plotly",
+      "requirement": "<8,>=6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "safetensors",
+      "requirement": "<1,>=0.6.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": "<3,>=2.6",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "xarray",
-      "requirement": ">=2024.10; extra == \"draws\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=2024.10",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pymc-mfm/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "pypie-lang",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-03-26T03:01:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.2",
+    "published_at": "2026-05-24T17:51:06.657011Z",
+    "source_url": "https://pypi.org/pypi/pypie-lang/json"
   },
   "last_version": {
     "version": "0.0.7",
-    "published_at": "2026-06-14T08:52:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-06-14T08:52:54.282489Z",
+    "source_url": "https://pypi.org/pypi/pypie-lang/json"
   },
-  "dependency_version": "0.1.2",
+  "dependency_version": "0.0.7",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,12 +23,18 @@
     },
     {
       "name": "jax",
-      "requirement": "; extra == \"cuda13-local\"",
+      "requirement": "; extra == \"jax\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "jax",
+      "requirement": "==0.10.1; extra == \"cuda12\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ml-dtypes",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -38,14 +44,26 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nvidia-cudnn-cu12",
+      "requirement": "==9.8.0.87; sys_platform == \"linux\" and extra == \"cuda12\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pypie-lang/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }

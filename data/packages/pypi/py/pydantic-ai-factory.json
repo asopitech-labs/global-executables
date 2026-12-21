@@ -4,17 +4,35 @@
   "package": "pydantic-ai-factory",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-11-17T12:36:03Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-17T12:36:03.685526Z",
+    "source_url": "https://pypi.org/pypi/pydantic-ai-factory/json"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-11-17T12:36:03Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.4.0",
+    "published_at": "2026-12-19T11:04:10.994019Z",
+    "source_url": "https://pypi.org/pypi/pydantic-ai-factory/json"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "asyncpg",
+      "requirement": "<1,>=0.30; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1,>=0.115; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1,>=0.27; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "opentelemetry-api",
       "requirement": "<2,>=1.30",
@@ -28,24 +46,72 @@
       "optional": false
     },
     {
-      "name": "pydantic-ai-slim",
-      "requirement": "<3,>=2.68",
+      "name": "pydantic-ai-factory-evals",
+      "requirement": "<0.5,>=0.4.0; extra == \"evals\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-ai-factory-software",
+      "requirement": "<0.5,>=0.4.0; extra == \"software\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-ai-harness",
+      "requirement": "<0.82,>=0.81; extra == \"coder\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-ai-harness",
+      "requirement": "<0.82,>=0.81",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pydantic-ai-slim",
+      "requirement": "<3,>=2.81; extra == \"dbos\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-ai-slim",
+      "requirement": "<3,>=2.81; extra == \"temporal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-ai-slim",
+      "requirement": "<3,>=2.81",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": "<7,>=6.0; extra == \"ofs\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "typing-extensions",
       "requirement": ">=4.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1,>=0.32; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pydantic-ai-factory/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }

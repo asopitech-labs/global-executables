@@ -4,28 +4,28 @@
   "package": "PyOTA",
   "first_version": {
     "version": "1.0.0b1",
-    "published_at": "2017-01-01T01:02:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2017-01-01T01:02:54.557376Z",
+    "source_url": "https://pypi.org/pypi/PyOTA/json"
   },
   "last_version": {
     "version": "3.1.0b1",
-    "published_at": "2020-06-04T10:10:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2020-06-04T10:10:52.728653Z",
+    "source_url": "https://pypi.org/pypi/PyOTA/json"
   },
-  "dependency_version": "3.1.0b1",
+  "dependency_version": "2.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "aiounittest",
-      "requirement": "; extra == 'test-runner'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": null,
+      "name": "filters",
+      "requirement": "; python_version < \"3.5\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "mock",
+      "requirement": "; (python_version < \"3.0\") and extra == 'test-runner'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "nose",
@@ -35,7 +35,7 @@
     },
     {
       "name": "phx-filters",
-      "requirement": null,
+      "requirement": "; python_version >= \"3.5\"",
       "kind": "runtime",
       "optional": false
     },
@@ -58,14 +58,26 @@
       "optional": false
     },
     {
+      "name": "requests",
+      "requirement": "(>=2.4.1)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "six",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sphinx",
-      "requirement": "(>=2.4.2) ; extra == 'docs-builder'",
+      "requirement": "; extra == 'docs-builder'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx-rtd-theme",
-      "requirement": "(>=0.4.3) ; extra == 'docs-builder'",
+      "requirement": "; extra == 'docs-builder'",
       "kind": "optional",
       "optional": true
     },
@@ -74,14 +86,20 @@
       "requirement": "(>=3.7) ; extra == 'test-runner'",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "typing",
+      "requirement": "; python_version < \"3.0\"",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/PyOTA/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -4,15 +4,15 @@
   "package": "pyhealth",
   "first_version": {
     "version": "0.0.0",
-    "published_at": "2020-08-03T19:44:31Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2020-08-03T19:44:31.655176Z",
+    "source_url": "https://pypi.org/pypi/pyhealth/json"
   },
   "last_version": {
-    "version": "2.1.0",
-    "published_at": "2026-10-17T00:23:42Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "2.2.0",
+    "published_at": "2026-12-18T23:14:05.475652Z",
+    "source_url": "https://pypi.org/pypi/pyhealth/json"
   },
-  "dependency_version": "2.1.0",
+  "dependency_version": "2.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,10 @@
       "optional": false
     },
     {
-      "name": "dask",
-      "requirement": ">=2026.1.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "datasets",
+      "requirement": ">=3.0.0; extra == \"hf\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "einops",
@@ -47,15 +47,21 @@
     },
     {
       "name": "litdata",
-      "requirement": "<0.2.68,>=0.2.64",
+      "requirement": "<0.2.77,>=0.2.71",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mne",
-      "requirement": "~=1.10.0",
+      "requirement": "<2,>=1.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "monai",
+      "requirement": "<2,>=1.6.1; extra == \"imaging\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "more-itertools",
@@ -74,6 +80,18 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "neurokit2",
+      "requirement": ">=0.2.10; extra == \"dreamt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nibabel",
+      "requirement": ">=5.0; extra == \"imaging\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "nltk",
@@ -113,7 +131,7 @@
     },
     {
       "name": "polars",
-      "requirement": "~=1.35.2",
+      "requirement": "~=2.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -126,6 +144,18 @@
     {
       "name": "pydantic",
       "requirement": "<3,>=2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydicom",
+      "requirement": ">=3.0; extra == \"imaging\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -190,6 +220,12 @@
       "optional": false
     },
     {
+      "name": "wfdb",
+      "requirement": ">=4.2.0; extra == \"ptbxl\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "xgboost",
       "requirement": ">=2.0; extra == \"xgboost\"",
       "kind": "optional",
@@ -199,9 +235,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pyhealth/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }

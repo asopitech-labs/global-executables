@@ -4,17 +4,29 @@
   "package": "pybevy",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2025-10-04T11:08:57Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-10-04T11:08:57.149089Z",
+    "source_url": "https://pypi.org/pypi/pybevy/json"
   },
   "last_version": {
     "version": "0.3.0rc1",
-    "published_at": "2026-09-20T13:26:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-09-20T13:26:52.429638Z",
+    "source_url": "https://pypi.org/pypi/pybevy/json"
   },
-  "dependency_version": "0.3.0rc1",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "click",
+      "requirement": "~=8.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "jax",
       "requirement": ">=0.4.30; extra == \"jax\"",
@@ -29,19 +41,19 @@
     },
     {
       "name": "numba",
-      "requirement": ">=0.65.0; extra == \"numba\"",
+      "requirement": ">=0.62.1; extra == \"numba\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "<2.5,>=2.3.2; extra == \"numpy\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "<2.4,>=2.3.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "typing-extensions",
-      "requirement": ">=4.12; python_full_version < \"3.13\"",
+      "name": "watchfiles",
+      "requirement": "~=1.1",
       "kind": "runtime",
       "optional": false
     }
@@ -49,9 +61,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pybevy/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }

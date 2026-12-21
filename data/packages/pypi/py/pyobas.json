@@ -3,123 +3,171 @@
   "ecosystem": "pypi",
   "package": "pyobas",
   "first_version": {
-    "version": "4.0.0",
-    "published_at": "2024-03-23T02:10:37Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.0.0",
+    "published_at": "2024-05-13T10:07:51.837420Z",
+    "source_url": "https://pypi.org/pypi/pyobas/json"
   },
   "last_version": {
     "version": "1.18.20",
-    "published_at": "2025-09-24T14:47:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-09-24T14:47:01.018699Z",
+    "source_url": "https://pypi.org/pypi/pyobas/json"
   },
-  "dependency_version": "4.0.0",
+  "dependency_version": "1.18.20",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "autoapi",
-      "requirement": "~=2.0.1; extra == \"doc\"",
+      "requirement": "<2.1.0,>=2.0.1; extra == \"doc\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "black",
-      "requirement": "~=24.3.0; extra == \"dev\"",
+      "requirement": "<25.2.0,>=25.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "build",
-      "requirement": "~=1.1.1; extra == \"dev\"",
+      "requirement": "<1.3.0,>=1.2.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "cachetools",
+      "requirement": "<5.6.0,>=5.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "dataclasses-json",
-      "requirement": "~=0.6.4",
+      "requirement": "<0.7.0,>=0.6.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datefinder",
+      "requirement": "<0.8,>=0.7.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "isort",
-      "requirement": "~=5.13.0; extra == \"dev\"",
+      "requirement": "<6.1.0,>=6.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "opentelemetry-api",
+      "requirement": "<1.33.0,>=1.32.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<1.33.0,>=1.32.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pika",
-      "requirement": "~=1.3.1",
+      "requirement": "<1.4.0,>=1.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pre-commit",
-      "requirement": "~=3.6.0; extra == \"dev\"",
+      "requirement": "<4.3.0,>=4.2.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "prometheus-client",
-      "requirement": "~=0.20.0",
+      "requirement": "<0.22.0,>=0.21.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<2.12.0,>=2.11.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-magic",
+      "requirement": "<0.5,>=0.4.27; sys_platform == \"linux\" or sys_platform == \"darwin\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-magic-bin",
+      "requirement": "<0.5,>=0.4.14; sys_platform == \"win32\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "python_json_logger",
-      "requirement": "~=2.0.4",
+      "requirement": "<3.4.0,>=3.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pyyaml",
-      "requirement": "~=6.0",
+      "name": "PyYAML",
+      "requirement": "<6.1,>=6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "requests",
-      "requirement": "~=2.31.0",
+      "requirement": "<2.33.0,>=2.32.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "requests-toolbelt",
-      "requirement": "~=1.0.0",
+      "requirement": "<1.1.0,>=1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "setuptools",
-      "requirement": "~=69.2.0",
+      "requirement": "<80.5.0,>=80.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sphinx-autodoc-typehints",
-      "requirement": "~=2.0.0; extra == \"doc\"",
+      "requirement": "<3.3.0,>=3.2.0; extra == \"doc\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sphinx-rtd-theme",
-      "requirement": "~=2.0.0; extra == \"doc\"",
+      "requirement": "<3.1.0,>=3.0.2; extra == \"doc\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "thefuzz",
+      "requirement": "<0.23,>=0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "types-python-dateutil",
-      "requirement": "~=2.9.0; extra == \"dev\"",
+      "requirement": "<2.10.0,>=2.9.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "types-pytz",
-      "requirement": "~=2024.1.0.20240203; extra == \"dev\"",
+      "requirement": "<2025.3.0.0,>=2025.2.0.20250326; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "wheel",
-      "requirement": "~=0.43.0; extra == \"dev\"",
+      "requirement": "<0.46.0,>=0.45.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     }
@@ -127,9 +175,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pyobas/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }

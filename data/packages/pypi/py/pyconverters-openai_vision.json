@@ -4,15 +4,15 @@
   "package": "pyconverters-openai_vision",
   "first_version": {
     "version": "0.5.2",
-    "published_at": "2024-10-22T13:19:09Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-10-22T13:19:09.030233Z",
+    "source_url": "https://pypi.org/pypi/pyconverters-openai_vision/json"
   },
   "last_version": {
     "version": "1.6.127",
-    "published_at": "2026-12-17T14:45:16Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T14:45:16.355983Z",
+    "source_url": "https://pypi.org/pypi/pyconverters-openai_vision/json"
   },
-  "dependency_version": "1.8.64",
+  "dependency_version": "1.6.127",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,18 @@
     {
       "name": "cyclonedx-bom",
       "requirement": "; extra == \"sbom\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deepface",
+      "requirement": "; extra == \"deepface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deepface",
+      "requirement": "; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -41,6 +53,12 @@
     },
     {
       "name": "httpx",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "insightface",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -70,7 +88,31 @@
       "optional": true
     },
     {
+      "name": "numpy",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "onnxruntime",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "openai",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opencv-python-headless",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -89,7 +131,7 @@
     },
     {
       "name": "pymultirole-plugins",
-      "requirement": "<1.9.0,>=1.8.0",
+      "requirement": "<1.7.0,>=1.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -107,6 +149,12 @@
     },
     {
       "name": "pytest-dotenv",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qdrant-client",
       "requirement": "; extra == \"test\"",
       "kind": "optional",
       "optional": true
@@ -152,14 +200,26 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tf-keras",
+      "requirement": "; extra == \"deepface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tf-keras",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/pyconverters-openai_vision/json",
+      "collected_at": "2026-12-20T22:01:40.969046Z",
+      "method": "pypi-project-json"
     }
   ]
 }
