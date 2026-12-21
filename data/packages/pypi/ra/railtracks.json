@@ -4,17 +4,65 @@
   "package": "railtracks",
   "first_version": {
     "version": "1.1.2",
-    "published_at": "2025-09-09T23:54:40Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-09-09T23:54:40.791671Z",
+    "source_url": "https://pypi.org/pypi/railtracks/json"
   },
   "last_version": {
     "version": "1.9.1",
-    "published_at": "2026-12-17T23:02:12Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T23:02:12.701286Z",
+    "source_url": "https://pypi.org/pypi/railtracks/json"
   },
-  "dependency_version": "1.115",
+  "dependency_version": "1.9.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "apple-fm-sdk",
+      "requirement": ">=0.1.0; extra == \"apple\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
+      "requirement": ">=0.29; extra == \"stores-vector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-core",
+      "requirement": ">=1.30.0; extra == \"azure-blob\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-identity",
+      "requirement": ">=1.15.0; extra == \"azure-blob\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-storage-blob",
+      "requirement": ">=12.0.0; extra == \"azure-blob\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.26.0; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "certifi",
+      "requirement": ">=2024.7.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chromadb",
+      "requirement": ">=1.3.0; extra == \"stores-chroma\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "colorama",
       "requirement": ">=0.4.6",
@@ -22,40 +70,76 @@
       "optional": false
     },
     {
+      "name": "datasets",
+      "requirement": "<6,>=2.14.0; extra == \"huggingface\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "duckdb",
+      "requirement": "<1.5.5,>=1.5.0; extra == \"visual\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "fastapi",
-      "requirement": ">=0.104.0; extra == \"chat\"",
+      "requirement": ">=0.121.0; extra == \"visual\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=4.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glmocr",
+      "requirement": "~=0.1.1; extra == \"glm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-storage",
+      "requirement": ">=2.0.0; extra == \"gcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27.0; extra == \"websearch\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "litellm",
-      "requirement": ">=1.70.2; extra == \"rag\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "litellm",
-      "requirement": ">=1.70.2",
+      "requirement": "<1.109,>=1.108.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mcp",
-      "requirement": ">=1.9.0",
+      "requirement": "<2,>=1.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "openai",
-      "requirement": "<1.100.0; extra == \"rag\"",
+      "name": "numpy",
+      "requirement": ">=1.24; extra == \"retrieval-core\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "openai",
-      "requirement": "<1.100.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "pgvector",
+      "requirement": ">=0.3; extra == \"stores-vector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=10.0.0; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "portkey_ai",
@@ -65,15 +149,45 @@
     },
     {
       "name": "pydantic",
-      "requirement": "<3,>=2.5.3",
+      "requirement": "<3,>=2.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pypdf",
+      "requirement": "<7,>=6.21.4; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": "<7,>=6.21.4; extra == \"pdf\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdfium2",
+      "requirement": ">=4.30.0; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytesseract",
+      "requirement": ">=0.3.10; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "python-dotenv",
       "requirement": ">=1.0.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pytz",
+      "requirement": ">=2024.1; extra == \"visual\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "PyYAML",
@@ -89,13 +203,67 @@
     },
     {
       "name": "railtracks",
-      "requirement": "; extra == \"core\"",
+      "requirement": "; extra == \"chroma\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "railtracks",
-      "requirement": "; extra == \"integrations\"",
+      "requirement": "; extra == \"retrieval\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "railtracks",
+      "requirement": "; extra == \"retrieval-core\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "railtracks",
+      "requirement": "; extra == \"stores-all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": ">=13.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": ">=1.3.0; extra == \"semantic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tavily-python",
+      "requirement": ">=0.5.0; extra == \"websearch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trafilatura",
+      "requirement": ">=2.4.0; extra == \"websearch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "turbovec",
+      "requirement": ">=1.1.2; extra == \"stores-turbovec\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.24.0; extra == \"visual\"",
       "kind": "optional",
       "optional": true
     }
@@ -103,9 +271,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/railtracks/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

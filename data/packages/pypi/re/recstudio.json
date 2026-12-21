@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "recstudio",
   "first_version": {
-    "version": "0.0.1",
-    "published_at": "2022-04-13T15:28:41Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.1a3",
+    "published_at": "2022-04-16T16:18:55.518831Z",
+    "source_url": "https://pypi.org/pypi/recstudio/json"
   },
   "last_version": {
     "version": "0.0.2a1",
-    "published_at": "2022-09-03T08:01:40Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2022-09-03T08:01:40.450316Z",
+    "source_url": "https://pypi.org/pypi/recstudio/json"
   },
-  "dependency_version": "0.0.8",
+  "dependency_version": "0.0.2a1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,8 +28,14 @@
       "optional": false
     },
     {
-      "name": "nni",
-      "requirement": "(==2.6.1)",
+      "name": "dgl-cu102",
+      "requirement": "(==0.9.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "faiss-gpu",
+      "requirement": "(==1.7.2)",
       "kind": "runtime",
       "optional": false
     },
@@ -40,20 +46,26 @@
       "optional": false
     },
     {
-      "name": "pandas",
-      "requirement": "(>=1.3.0)",
+      "name": "nvidia-ml-py3",
+      "requirement": "(==7.352.0)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pytorch-lightning",
-      "requirement": "(==1.4.9)",
+      "name": "pandas",
+      "requirement": "(>=1.4.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyyaml",
       "requirement": "(>=5.1.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "(>=1.0.0)",
       "kind": "runtime",
       "optional": false
     },
@@ -70,8 +82,20 @@
       "optional": false
     },
     {
+      "name": "tensorboard",
+      "requirement": "(>=2.9.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "torch",
       "requirement": "(>=1.9.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torchmetrics",
+      "requirement": "(==0.7.3)",
       "kind": "runtime",
       "optional": false
     },
@@ -85,9 +109,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/recstudio/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

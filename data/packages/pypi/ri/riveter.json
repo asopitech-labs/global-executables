@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "riveter",
   "first_version": {
-    "version": "0.3.0",
-    "published_at": "2025-10-24T15:23:03Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.27",
+    "published_at": "2026-04-29T01:13:23.038734Z",
+    "source_url": "https://pypi.org/pypi/riveter/json"
   },
   "last_version": {
     "version": "0.2.40",
-    "published_at": "2026-05-02T01:58:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-05-02T01:58:54.305069Z",
+    "source_url": "https://pypi.org/pypi/riveter/json"
   },
-  "dependency_version": "0.13.14",
+  "dependency_version": "0.2.40",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anthropic",
+      "requirement": ">=0.25.0; extra == \"ai\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "bandit",
       "requirement": ">=1.7.10; extra == \"dev\"",
@@ -23,27 +29,15 @@
     },
     {
       "name": "black",
-      "requirement": ">=24.0; extra == \"dev\"",
+      "requirement": ">=26.3.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "click",
-      "requirement": ">=8.0",
+      "requirement": "<9.0,>=8.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "cryptography",
-      "requirement": ">=41.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "importlib-metadata",
-      "requirement": ">=6.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "isort",
@@ -54,6 +48,12 @@
     {
       "name": "mypy",
       "requirement": ">=1.13; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pip-audit",
+      "requirement": ">=2.7; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -83,37 +83,25 @@
     },
     {
       "name": "python-hcl2",
-      "requirement": ">=4.0",
+      "requirement": "<5.0,>=4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyyaml",
-      "requirement": ">=6.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "requests",
-      "requirement": ">=2.25.0",
+      "requirement": "<7.0,>=6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rich",
-      "requirement": ">=13.0",
+      "requirement": "<15.0,>=13.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ruff",
       "requirement": ">=0.8.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tomli-w",
-      "requirement": ">=1.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -127,9 +115,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/riveter/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

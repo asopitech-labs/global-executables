@@ -4,32 +4,44 @@
   "package": "rapid-table",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2022-12-19T06:05:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2022-12-19T06:05:04.046483Z",
+    "source_url": "https://pypi.org/pypi/rapid-table/json"
   },
   "last_version": {
     "version": "3.0.2",
-    "published_at": "2026-04-23T10:49:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-04-23T10:49:15.216671Z",
+    "source_url": "https://pypi.org/pypi/rapid-table/json"
   },
-  "dependency_version": "3.6",
+  "dependency_version": "3.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "colorlog",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "numpy",
-      "requirement": "(>=1.21.6)",
+      "requirement": ">=1.21.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "omegaconf",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "onnxruntime",
-      "requirement": "(>=1.7.0)",
+      "requirement": ">1.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "opencv-python",
-      "requirement": "(>=4.5.1.48)",
+      "name": "opencv_python",
+      "requirement": ">=4.5.1.48",
       "kind": "runtime",
       "optional": false
     },
@@ -40,24 +52,36 @@
       "optional": false
     },
     {
-      "name": "PyYAML",
-      "requirement": "(>=6.0)",
+      "name": "requests",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rapidocr-onnxruntime",
-      "requirement": "(>=1.1.18)",
-      "kind": "runtime",
-      "optional": false
+      "name": "tokenizers",
+      "requirement": "; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/rapid-table/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

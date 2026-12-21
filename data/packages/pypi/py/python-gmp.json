@@ -4,25 +4,37 @@
   "package": "python-gmp",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2024-12-02T09:44:06Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-12-02T09:44:06.077749Z",
+    "source_url": "https://pypi.org/pypi/python-gmp/json"
   },
   "last_version": {
     "version": "0.5.6",
-    "published_at": "2026-12-11T22:57:45Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-11T22:57:45.752817Z",
+    "source_url": "https://pypi.org/pypi/python-gmp/json"
   },
-  "dependency_version": "0.6.0a3",
+  "dependency_version": "0.5.6",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "hypothesis",
+      "requirement": "; implementation_name != \"pypy\" and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "hypothesis",
+      "requirement": "<=6.150.0; implementation_name == \"pypy\" and extra == \"tests\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mpmath",
       "requirement": "; extra == \"tests\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "prek",
+      "name": "pre-commit",
       "requirement": "; extra == \"develop\"",
       "kind": "optional",
       "optional": true
@@ -59,7 +71,7 @@
     },
     {
       "name": "sphinx",
-      "requirement": "; extra == \"develop\"",
+      "requirement": ">=8.2; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     }
@@ -67,9 +79,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/python-gmp/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

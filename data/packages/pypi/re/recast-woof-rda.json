@@ -4,15 +4,15 @@
   "package": "recast-woof-rda",
   "first_version": {
     "version": "1.2.3",
-    "published_at": "2026-12-09T20:54:39Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-09T20:54:39.724812Z",
+    "source_url": "https://pypi.org/pypi/recast-woof-rda/json"
   },
   "last_version": {
-    "version": "1.2.7",
-    "published_at": "2026-12-17T16:08:32Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.2.10",
+    "published_at": "2026-12-20T17:35:00.589220Z",
+    "source_url": "https://pypi.org/pypi/recast-woof-rda/json"
   },
-  "dependency_version": "1.2.7",
+  "dependency_version": "1.2.10",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,12 @@
       "requirement": ">=2.37",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "gcsfs",
+      "requirement": ">=2024.2; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "netCDF4",
@@ -59,7 +65,7 @@
     },
     {
       "name": "recast-woof",
-      "requirement": "==1.2.7",
+      "requirement": "==1.2.10",
       "kind": "runtime",
       "optional": false
     },
@@ -70,18 +76,48 @@
       "optional": false
     },
     {
+      "name": "safetensors",
+      "requirement": ">=0.4; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "scipy",
       "requirement": ">=1.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.4; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=5.26; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "xarray",
+      "requirement": ">=2024.1; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "zarr",
+      "requirement": ">=2.17; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/recast-woof-rda/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

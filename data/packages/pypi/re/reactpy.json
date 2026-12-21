@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "reactpy",
   "first_version": {
-    "version": "0.0.1",
-    "published_at": "2022-03-28T14:27:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.45.0",
+    "published_at": "2023-03-01T22:32:43.708002Z",
+    "source_url": "https://pypi.org/pypi/reactpy/json"
   },
   "last_version": {
     "version": "2.0.0b13",
-    "published_at": "2026-07-14T02:02:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-07-14T02:02:04.710147Z",
+    "source_url": "https://pypi.org/pypi/reactpy/json"
   },
-  "dependency_version": "2.0.0b13",
+  "dependency_version": "1.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,26 +22,32 @@
       "optional": false
     },
     {
-      "name": "asgi-tools",
-      "requirement": "; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "asgi-tools",
-      "requirement": "; extra == \"asgi\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "asgiref",
-      "requirement": "; extra == \"all\"",
+      "requirement": ">=3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "colorlog",
+      "requirement": ">=6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "exceptiongroup",
+      "requirement": ">=1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.63.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "asgiref",
-      "requirement": "; extra == \"asgi\"",
+      "name": "fastapi",
+      "requirement": ">=0.63.0; extra == \"fastapi\"",
       "kind": "optional",
       "optional": true
     },
@@ -52,28 +58,46 @@
       "optional": false
     },
     {
-      "name": "jinja2",
-      "requirement": ">=3; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jinja2",
-      "requirement": ">=3; extra == \"jinja\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jinja2-simple-tags",
+      "name": "flask",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "jinja2-simple-tags",
-      "requirement": "; extra == \"jinja\"",
+      "name": "flask",
+      "requirement": "; extra == \"flask\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "flask-cors",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-cors",
+      "requirement": "; extra == \"flask\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-sock",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flask-sock",
+      "requirement": "; extra == \"flask\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonpatch",
+      "requirement": ">=1.32",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "lxml",
@@ -82,16 +106,22 @@
       "optional": false
     },
     {
-      "name": "orjson",
-      "requirement": "; extra == \"all\"",
+      "name": "markupsafe",
+      "requirement": "<2.1,>=1.1.1; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "orjson",
-      "requirement": "; extra == \"asgi\"",
+      "name": "markupsafe",
+      "requirement": "<2.1,>=1.1.1; extra == \"flask\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "mypy-extensions",
+      "requirement": ">=0.4.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "playwright",
@@ -112,26 +142,104 @@
       "optional": false
     },
     {
-      "name": "servestatic",
+      "name": "sanic",
+      "requirement": ">=21; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sanic",
+      "requirement": ">=21; extra == \"sanic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sanic-cors",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "servestatic",
-      "requirement": "; extra == \"asgi\"",
+      "name": "sanic-cors",
+      "requirement": "; extra == \"sanic\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "uvicorn",
+      "name": "setuptools",
       "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "setuptools",
+      "requirement": "; extra == \"sanic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": ">=0.13.6; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": ">=0.13.6; extra == \"starlette\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tornado",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tornado",
+      "requirement": "; extra == \"tornado\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tracerite",
+      "requirement": ">=1.1.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tracerite",
+      "requirement": ">=1.1.1; extra == \"sanic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=3.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "uvicorn",
-      "requirement": "; extra == \"testing\"",
+      "requirement": ">=0.19.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.19.0; extra == \"fastapi\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.19.0; extra == \"sanic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.19.0; extra == \"starlette\"",
       "kind": "optional",
       "optional": true
     }
@@ -139,9 +247,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/reactpy/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

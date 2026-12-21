@@ -4,17 +4,29 @@
   "package": "QPyth",
   "first_version": {
     "version": "0.3.3",
-    "published_at": "2026-03-24T17:19:18Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-03-24T17:19:18.043988Z",
+    "source_url": "https://pypi.org/pypi/QPyth/json"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-03-27T23:08:55Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.5.1",
+    "published_at": "2026-12-20T15:03:43.289635Z",
+    "source_url": "https://pypi.org/pypi/QPyth/json"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "fastapi",
+      "requirement": "<1.0.0,>=0.115.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1.0.0,>=0.115.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "fastapi",
       "requirement": "<1.0.0,>=0.115.0; extra == \"web\"",
@@ -22,8 +34,44 @@
       "optional": true
     },
     {
+      "name": "geometric-resonance-engine",
+      "requirement": ">=0.1.0; extra == \"fractal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "httpx",
       "requirement": ">=0.27.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": "<2.0.0,>=1.5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": "<2.0.0,>=1.5.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": "<10.0.0,>=9.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": "<10.0.0,>=9.0.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": ">=1.10.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -35,13 +83,43 @@
     },
     {
       "name": "pandas",
-      "requirement": ">=2.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=2.0.0; extra == \"pandas\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pre-commit",
       "requirement": ">=3.7.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.9; extra == \"database\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymdown-extensions",
+      "requirement": ">=10.0.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymdown-extensions",
+      "requirement": ">=10.0.0; extra == \"docs\"",
       "kind": "optional",
       "optional": true
     },
@@ -64,6 +142,12 @@
       "optional": true
     },
     {
+      "name": "python-dotenv",
+      "requirement": ">=1.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "qiskit",
       "requirement": ">=1.1.0",
       "kind": "runtime",
@@ -77,13 +161,19 @@
     },
     {
       "name": "qiskit-algorithms",
+      "requirement": ">=0.3.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "qiskit-algorithms",
       "requirement": ">=0.3.0; extra == \"physical\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "qiskit-ibm-runtime",
-      "requirement": ">=0.28.0; extra == \"hardware\"",
+      "name": "qiskit-nature",
+      "requirement": ">=0.7.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -101,7 +191,25 @@
     },
     {
       "name": "slowapi",
+      "requirement": ">=0.1.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "slowapi",
+      "requirement": ">=0.1.9; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "slowapi",
       "requirement": ">=0.1.9; extra == \"web\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1.0.0,>=0.32.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -115,9 +223,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/QPyth/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

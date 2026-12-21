@@ -4,15 +4,15 @@
   "package": "python-can",
   "first_version": {
     "version": "1.4",
-    "published_at": "2015-10-04T03:51:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2015-10-04T03:51:36.963579Z",
+    "source_url": "https://pypi.org/pypi/python-can/json"
   },
   "last_version": {
-    "version": "4.6.1",
-    "published_at": "2025-08-12T07:44:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "4.7.0",
+    "published_at": "2026-12-19T14:10:29.985473Z",
+    "source_url": "https://pypi.org/pypi/python-can/json"
   },
-  "dependency_version": "4.6.1",
+  "dependency_version": "4.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -47,7 +47,7 @@
     },
     {
       "name": "msgpack",
-      "requirement": "~=1.1.0; extra == \"multicast\"",
+      "requirement": "==1.*; extra == \"multicast\"",
       "kind": "optional",
       "optional": true
     },
@@ -88,8 +88,32 @@
       "optional": true
     },
     {
+      "name": "python-can-cansub",
+      "requirement": "; extra == \"cansub\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "python-can-cvector",
       "requirement": "; extra == \"cvector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-can-damiao",
+      "requirement": "; extra == \"damiao\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-can-flexible-serial",
+      "requirement": ">=0.2.4; extra == \"flexible-serial\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-can-hub",
+      "requirement": "; extra == \"canhub\"",
       "kind": "optional",
       "optional": true
     },
@@ -112,20 +136,32 @@
       "optional": true
     },
     {
+      "name": "pyusb",
+      "requirement": ">=1.0.2; extra == \"gs-usb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pywin32",
-      "requirement": ">=305; (platform_system == \"Windows\" and platform_python_implementation == \"CPython\") and extra == \"pywin32\"",
+      "requirement": ">=305; (platform_system == \"Windows\" and platform_python_implementation == \"CPython\") and extra == \"usb2can\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rp1210",
+      "requirement": ">=1.0.1; extra == \"rp1210\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "typing_extensions",
-      "requirement": ">=3.10.0.0",
+      "requirement": ">=3.10.0.0; python_version < \"3.12\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "uptime",
-      "requirement": "~=3.0.1; extra == \"pcan\"",
+      "requirement": "~=3.0.1; (platform_system != \"Windows\" and platform_system != \"Linux\") and extra == \"pcan\"",
       "kind": "optional",
       "optional": true
     },
@@ -137,7 +173,7 @@
     },
     {
       "name": "wrapt",
-      "requirement": "~=1.10",
+      "requirement": "<3,>=1.10",
       "kind": "runtime",
       "optional": false
     },
@@ -151,9 +187,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/python-can/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }

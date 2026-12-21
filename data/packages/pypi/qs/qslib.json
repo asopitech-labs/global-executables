@@ -4,17 +4,29 @@
   "package": "qslib",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2021-08-09T20:57:10Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-08-09T20:57:10.884515Z",
+    "source_url": "https://pypi.org/pypi/qslib/json"
   },
   "last_version": {
     "version": "0.16.0a1",
-    "published_at": "2026-12-01T16:44:29Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-01T16:44:29.713451Z",
+    "source_url": "https://pypi.org/pypi/qslib/json"
   },
-  "dependency_version": "1.8.2",
+  "dependency_version": "0.15.3",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aiohttp",
+      "requirement": "~=3.9.0b0; python_full_version >= \"3.12\" and extra == \"monitor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "altair",
+      "requirement": "; extra == \"altair\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "attrs",
       "requirement": null,
@@ -23,7 +35,13 @@
     },
     {
       "name": "click",
-      "requirement": "(<9.0,>=8.0)",
+      "requirement": "<9.0,>=8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click-aliases",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -34,32 +52,14 @@
       "optional": false
     },
     {
-      "name": "hypothesis",
-      "requirement": "; extra == 'testing'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "influxdb-client",
-      "requirement": "; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "influxdb-client",
-      "requirement": "; extra == 'monitor'",
+      "requirement": "; extra == \"monitor\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "lxml",
-      "requirement": "; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "lxml",
-      "requirement": "; extra == 'monitor'",
+      "requirement": "; extra == \"monitor\"",
       "kind": "optional",
       "optional": true
     },
@@ -77,31 +77,25 @@
     },
     {
       "name": "matrix-nio",
-      "requirement": "; extra == 'monitor'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "myst-parser",
-      "requirement": "; extra == 'docs'",
+      "requirement": "; extra == \"monitor\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "nest-asyncio",
-      "requirement": "(>=1.5)",
+      "requirement": ">=1.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": "(>=1)",
+      "requirement": ">=1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pandas",
-      "requirement": "(>=1)",
+      "requirement": ">=2",
       "kind": "runtime",
       "optional": false
     },
@@ -112,64 +106,22 @@
       "optional": false
     },
     {
-      "name": "pyparsing",
-      "requirement": "(>=3)",
+      "name": "polars",
+      "requirement": "~=1.21",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pytest",
-      "requirement": "; extra == 'testing'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": "; extra == 'testing'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": "; extra == 'testing'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "setuptools",
-      "requirement": "; extra == 'testing'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-autodoc-typehints",
-      "requirement": "; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-click",
-      "requirement": "; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
+      "name": "pyarrow",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tabulate",
-      "requirement": "(>=0.8)",
+      "requirement": ">=0.9",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "toml",
-      "requirement": "; extra == 'docs'",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "toml",
-      "requirement": "; extra == 'monitor'",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "toml",
@@ -179,17 +131,35 @@
     },
     {
       "name": "typeguard",
-      "requirement": "(>=2)",
+      "requirement": "<5,>=2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vegafusion",
+      "requirement": "; extra == \"altair\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vl-convert-python",
+      "requirement": "; extra == \"altair\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/qslib/json",
+      "collected_at": "2026-12-21T06:26:55.536932Z",
+      "method": "pypi-project-json"
     }
   ]
 }
