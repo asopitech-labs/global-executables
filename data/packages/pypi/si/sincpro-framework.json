@@ -4,17 +4,41 @@
   "package": "sincpro-framework",
   "first_version": {
     "version": "1.0.1",
-    "published_at": "2024-10-02T23:55:24Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-10-02T23:55:24.430339Z",
+    "source_url": "https://pypi.org/pypi/sincpro-framework/json"
   },
   "last_version": {
-    "version": "3.58.0",
-    "published_at": "2026-12-17T21:35:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "3.59.2",
+    "published_at": "2026-12-21T16:34:24.598437Z",
+    "source_url": "https://pypi.org/pypi/sincpro-framework/json"
   },
-  "dependency_version": "4.0.0",
+  "dependency_version": "3.59.2",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "alembic",
+      "requirement": ">=1.16; extra == \"migrations\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "argon2-cffi",
+      "requirement": ">=23.1; extra == \"argon2\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.35; extra == \"aws\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=44; extra == \"jwt\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "dependency-injector",
       "requirement": "<5.0.0,>=4.49.1",
@@ -22,46 +46,130 @@
       "optional": false
     },
     {
+      "name": "duckdb-engine",
+      "requirement": "<0.18.0,>=0.17.0; extra == \"duckdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.115; extra == \"fastapi\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "fastmcp",
-      "requirement": "<4,>=3.0; extra == \"mcp\"",
+      "requirement": "<5,>=3.4.10; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "faststream",
+      "requirement": "<0.8,>=0.7; extra == \"faststream\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio",
+      "requirement": ">=1.60; extra == \"grpc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio-health-checking",
+      "requirement": ">=1.60; extra == \"grpc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio-reflection",
+      "requirement": ">=1.60; extra == \"grpc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio-status",
+      "requirement": ">=1.60; extra == \"grpc\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-api",
-      "requirement": ">=1.20; extra == \"opentelemetry\"",
+      "requirement": ">=1.45.1; extra == \"opentelemetry\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-grpc",
-      "requirement": ">=1.20; extra == \"opentelemetry\"",
+      "requirement": ">=1.45.1; extra == \"opentelemetry\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": ">=1.20; extra == \"opentelemetry\"",
+      "requirement": ">=1.45.1; extra == \"opentelemetry\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-sdk",
-      "requirement": ">=1.20; extra == \"opentelemetry\"",
+      "requirement": ">=1.45.1; extra == \"opentelemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=11; extra == \"images\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.20; extra == \"prometheus\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "protobuf",
+      "requirement": ">=4.25; extra == \"grpc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=17; extra == \"data-analysis\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": "<3.0.0,>=2.13.5",
+      "requirement": "<3.0.0,>=2.14.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.10; extra == \"jwt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymemcache",
+      "requirement": ">=4; extra == \"memcached\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyyaml",
       "requirement": ">=6.0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": ">=5; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "sentry-sdk",
@@ -71,19 +179,25 @@
     },
     {
       "name": "sincpro-log",
-      "requirement": "<2.0.0,>=1.2.1",
+      "requirement": "<2.0.0,>=1.2.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0; extra == \"sqlalchemy\" or extra == \"duckdb\" or extra == \"migrations\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "starlette",
-      "requirement": ">=1.0; extra == \"rpc\"",
+      "requirement": ">=1.0; extra == \"rpc\" or extra == \"rest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "uvicorn",
-      "requirement": ">=0.35; extra == \"rpc\"",
+      "requirement": ">=0.35; extra == \"rpc\" or extra == \"rest\" or extra == \"fastapi\"",
       "kind": "optional",
       "optional": true
     }
@@ -91,9 +205,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/sincpro-framework/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

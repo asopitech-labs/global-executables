@@ -4,15 +4,15 @@
   "package": "senselab",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2024-05-06T21:21:29Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-05-06T21:21:29.281346Z",
+    "source_url": "https://pypi.org/pypi/senselab/json"
   },
   "last_version": {
     "version": "1.4.0a15",
-    "published_at": "2026-12-17T17:41:40Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T17:41:40.473402Z",
+    "source_url": "https://pypi.org/pypi/senselab/json"
   },
-  "dependency_version": "1.4.0a15",
+  "dependency_version": "1.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,349 +23,235 @@
     },
     {
       "name": "audiomentations",
-      "requirement": ">=0.42",
+      "requirement": "<1.0,>=0.42",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "av",
-      "requirement": ">=15; extra == \"all\"",
+      "requirement": "<15.1,>=15; extra == \"video\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "av",
-      "requirement": ">=15; extra == \"video\"",
-      "kind": "optional",
-      "optional": true
+      "name": "coqui-tts",
+      "requirement": "<1.0,>=0.27",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "datasets",
-      "requirement": ">=3.6",
+      "requirement": "<4.0,>=3.6",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "filelock",
-      "requirement": "<4.3,>=3.20",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "g2p-en",
-      "requirement": ">=2.1; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "g2p-en",
-      "requirement": ">=2.1; extra == \"nlp\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "huggingface-hub",
-      "requirement": ">=1.3",
+      "requirement": "<1.0,>=0.34",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ipykernel",
-      "requirement": "~=7.1; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ipykernel",
-      "requirement": "~=7.1; extra == \"senselab-ai\"",
+      "requirement": "<8.0,>=7.1; extra == \"senselab-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "ipywidgets",
-      "requirement": "~=8.1; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ipywidgets",
-      "requirement": "~=8.1; extra == \"senselab-ai\"",
+      "requirement": "<9.0,>=8.1; extra == \"senselab-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "iso639",
-      "requirement": ">=0.1",
+      "requirement": "<1.0,>=0.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "jiwer",
-      "requirement": ">=3.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jiwer",
-      "requirement": ">=3.0; extra == \"nlp\"",
-      "kind": "optional",
-      "optional": true
+      "name": "joblib",
+      "requirement": "<2.0,>=1.5",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "jupyterlab",
-      "requirement": "~=4.4; extra == \"all\"",
+      "requirement": "<5.0,>=4.4; extra == \"senselab-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "jupyterlab",
-      "requirement": "~=4.4; extra == \"senselab-ai\"",
-      "kind": "optional",
-      "optional": true
+      "name": "lightning",
+      "requirement": "<2.5.0,>=2.4.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "librosa",
-      "requirement": ">=0.11",
+      "name": "matplotlib",
+      "requirement": "<4.0,>=3.10",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nbformat",
-      "requirement": "~=5.10; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nbformat",
-      "requirement": "~=5.10; extra == \"senselab-ai\"",
+      "requirement": "<6.0,>=5.10; extra == \"senselab-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "nbss-upload",
-      "requirement": "~=0.1; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nbss-upload",
-      "requirement": "~=0.1; extra == \"senselab-ai\"",
+      "requirement": "<1.0,>=0.1; extra == \"senselab-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "nest-asyncio",
-      "requirement": ">=1.6",
+      "requirement": "<2.0,>=1.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nltk",
-      "requirement": ">=3.9; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nltk",
-      "requirement": ">=3.9; extra == \"nlp\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "notebook-intelligence",
-      "requirement": "~=2.3.2; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "notebook-intelligence",
-      "requirement": "~=2.3.2; extra == \"senselab-ai\"",
+      "requirement": "<2.4.0,>=2.3.2; extra == \"senselab-ai\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opencv-python-headless",
-      "requirement": ">=4.11; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "opencv-python-headless",
-      "requirement": ">=4.11; extra == \"video\"",
+      "requirement": "<5.0,>=4.11; extra == \"video\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opensmile",
-      "requirement": ">=2.6",
+      "requirement": "<3.0,>=2.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "peft",
-      "requirement": ">=0.13",
+      "name": "ppgs",
+      "requirement": "<0.0.10,>=0.0.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "praat-parselmouth",
-      "requirement": ">=0.4.3",
+      "requirement": "<1.0,>=0.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyannote-audio",
-      "requirement": ">=4.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pyarrow",
-      "requirement": ">=17",
+      "requirement": "<4.1,>=4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pycountry",
-      "requirement": ">=24.6",
+      "requirement": "<25.0,>=24.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.11",
+      "requirement": "<3.0,>=2.11",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pylangacq",
-      "requirement": ">=0.20; extra == \"all\"",
+      "requirement": "<1.0,>=0.19; extra == \"text\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pylangacq",
-      "requirement": ">=0.20; extra == \"text\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pyloudnorm",
-      "requirement": ">=0.1.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "python-dotenv",
-      "requirement": ">=1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pyyaml",
-      "requirement": ">=6.0",
+      "name": "python-ffmpeg",
+      "requirement": "<3.0,>=2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "scikit-learn",
-      "requirement": ">=1.7",
+      "requirement": "<2.0,>=1.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sentence-transformers",
-      "requirement": ">=5.1; extra == \"all\"",
+      "requirement": "<6.0,>=5.1; extra == \"text\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sentence-transformers",
-      "requirement": ">=5.1; extra == \"text\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "soundfile",
-      "requirement": ">=0.12",
+      "name": "snorkel",
+      "requirement": "<0.11.0,>=0.10.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "speech-articulatory-coding",
+      "requirement": "<1.0,>=0.1; extra == \"articulatory\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "speechbrain",
-      "requirement": ">=1.0",
+      "requirement": "<1.1,>=1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torch",
-      "requirement": ">=2.8; sys_platform != \"darwin\" or platform_machine == \"arm64\"",
+      "requirement": "<2.9.0,>=2.8.0; sys_platform != \"darwin\" or platform_machine == \"arm64\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "torch-audiomentations",
+      "requirement": "<1.0,>=0.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torchaudio",
-      "requirement": ">=2.8",
+      "requirement": "<2.9.0,>=2.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torchcodec",
-      "requirement": ">=0.7",
+      "requirement": "<0.8.0,>=0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torchvision",
-      "requirement": ">=0.23",
+      "requirement": "<0.24.0,>=0.23.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "transformers",
-      "requirement": ">=5.3",
+      "requirement": "<4.54.0,>=4.53.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ultralytics",
-      "requirement": ">=8.3; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "ultralytics",
-      "requirement": ">=8.3; extra == \"video\"",
+      "requirement": "<9.0,>=8.3; extra == \"video\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "umap-learn",
-      "requirement": ">=0.5.4",
+      "requirement": "<1.0,>=0.5",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "uroman",
-      "requirement": ">=1.3; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "uroman",
-      "requirement": ">=1.3; extra == \"nlp\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "vocos",
-      "requirement": ">=0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "xxhash",
-      "requirement": ">=3.5",
+      "requirement": "<1.0,>=0.1",
       "kind": "runtime",
       "optional": false
     }
@@ -373,9 +259,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/senselab/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

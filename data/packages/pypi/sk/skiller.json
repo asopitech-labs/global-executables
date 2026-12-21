@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "skiller",
   "first_version": {
-    "version": "1.0.0a8",
-    "published_at": "2026-04-10T19:49:10Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0b1",
+    "published_at": "2026-06-01T18:00:02.370304Z",
+    "source_url": "https://pypi.org/pypi/skiller/json"
   },
   "last_version": {
     "version": "0.1.0b58",
-    "published_at": "2026-12-04T00:24:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-04T00:24:21.154673Z",
+    "source_url": "https://pypi.org/pypi/skiller/json"
   },
-  "dependency_version": "1.0.0b9",
+  "dependency_version": "0.1.0b58",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "boto3",
+      "requirement": ">=1.43.0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "fastapi",
       "requirement": ">=0.115.0",
@@ -28,14 +34,20 @@
       "optional": false
     },
     {
-      "name": "openai",
-      "requirement": ">=1.0.0",
+      "name": "httpx",
+      "requirement": ">=0.27.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ollama",
+      "requirement": ">=0.6.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "prompt-toolkit",
-      "requirement": ">=3.0.36",
+      "name": "openai",
+      "requirement": ">=1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -79,9 +91,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/skiller/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

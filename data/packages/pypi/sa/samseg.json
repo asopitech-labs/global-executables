@@ -3,23 +3,29 @@
   "ecosystem": "pypi",
   "package": "samseg",
   "first_version": {
-    "version": "1.0b0",
-    "published_at": "2023-03-31T16:03:48Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.3a0",
+    "published_at": "2023-05-11T16:56:04.300451Z",
+    "source_url": "https://pypi.org/pypi/samseg/json"
   },
   "last_version": {
     "version": "0.4a0",
-    "published_at": "2024-10-11T06:18:10Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-10-11T06:18:10.713218Z",
+    "source_url": "https://pypi.org/pypi/samseg/json"
   },
-  "dependency_version": "1.0b0",
+  "dependency_version": "0.4a0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "numpy",
-      "requirement": null,
+      "requirement": "<2.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scikit-learn",
@@ -32,14 +38,20 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tensorflow",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/samseg/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

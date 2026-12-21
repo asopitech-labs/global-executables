@@ -4,44 +4,74 @@
   "package": "sherlock",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2014-01-31T22:17:42Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2014-01-31T22:17:42.464618Z",
+    "source_url": "https://pypi.org/pypi/sherlock/json"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2023-02-18T14:50:51Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.5.1",
+    "published_at": "2026-12-20T10:00:54.942728Z",
+    "source_url": "https://pypi.org/pypi/sherlock/json"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "filelock",
-      "requirement": "(>=3.7.1,<4.0.0) ; extra == \"all\" or extra == \"filelock\"",
+      "requirement": ">=3.12; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=3.12; extra == \"filelock\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "kubernetes",
-      "requirement": "(>=24.2.0,<25.0.0) ; extra == \"all\" or extra == \"kubernetes\"",
+      "requirement": ">=28.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kubernetes",
+      "requirement": ">=28.0; extra == \"kubernetes\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pylibmc",
-      "requirement": "(>=1.6.1,<2.0.0) ; extra == \"all\" or extra == \"memcached\"",
+      "requirement": ">=1.8.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "python-etcd",
-      "requirement": "(>=0.4.5,<0.5.0) ; extra == \"etcd\"",
+      "name": "pylibmc",
+      "requirement": ">=1.8.0; extra == \"memcached\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "redis",
-      "requirement": "(>=4.3.4,<5.0.0) ; extra == \"all\" or extra == \"redis\"",
+      "requirement": ">=5.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": ">=5.0; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "valkey",
+      "requirement": ">=6.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "valkey",
+      "requirement": ">=6.0; extra == \"valkey\"",
       "kind": "optional",
       "optional": true
     }
@@ -49,9 +79,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/sherlock/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

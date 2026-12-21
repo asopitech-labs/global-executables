@@ -4,17 +4,23 @@
   "package": "sbctl",
   "first_version": {
     "version": "0.0.0",
-    "published_at": "2025-04-24T08:37:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-04-24T08:37:21.575246Z",
+    "source_url": "https://pypi.org/pypi/sbctl/json"
   },
   "last_version": {
     "version": "26.4.0b7.post2",
-    "published_at": "2026-12-17T12:05:23Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T12:05:23.915316Z",
+    "source_url": "https://pypi.org/pypi/sbctl/json"
   },
-  "dependency_version": "26.4.0b7.post2",
+  "dependency_version": "26.3.4",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "argcomplete",
+      "requirement": "<3.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "boto3",
       "requirement": null,
@@ -24,6 +30,12 @@
     {
       "name": "botocore",
       "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "certifi",
+      "requirement": ">=2026.10.19",
       "kind": "runtime",
       "optional": false
     },
@@ -100,6 +112,18 @@
       "optional": false
     },
     {
+      "name": "mock",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oauthlib",
+      "requirement": ">=4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "paramiko",
       "requirement": null,
       "kind": "runtime",
@@ -148,8 +172,8 @@
       "optional": false
     },
     {
-      "name": "pykmip",
-      "requirement": ">=0.11",
+      "name": "pytest",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -161,19 +185,13 @@
     },
     {
       "name": "requests",
-      "requirement": ">=2.33.0",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sentry-sdk",
       "requirement": ">=1.40",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sse-starlette",
-      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -185,7 +203,13 @@
     },
     {
       "name": "urllib3",
-      "requirement": ">=2.8.0",
+      "requirement": "<1.27,>=1.25.4; python_version < \"3.10\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urllib3",
+      "requirement": "<3,>=2.8.0; python_version >= \"3.10\"",
       "kind": "runtime",
       "optional": false
     },
@@ -194,14 +218,20 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "werkzeug",
+      "requirement": ">=3.1.9",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/sbctl/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

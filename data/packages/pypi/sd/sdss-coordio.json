@@ -4,20 +4,26 @@
   "package": "sdss-coordio",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2021-05-03T19:50:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-05-03T19:50:54.971211Z",
+    "source_url": "https://pypi.org/pypi/sdss-coordio/json"
   },
   "last_version": {
     "version": "1.19.0b2",
-    "published_at": "2026-10-30T05:45:18Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-10-30T05:45:18.289988Z",
+    "source_url": "https://pypi.org/pypi/sdss-coordio/json"
   },
-  "dependency_version": "1.19.0b2",
+  "dependency_version": "1.18.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "astropy",
-      "requirement": ">=5.0.0",
+      "requirement": "<5.0.0; python_version <= \"3.7\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "astropy",
+      "requirement": ">=5.0.0; python_version > \"3.7\"",
       "kind": "runtime",
       "optional": false
     },
@@ -59,7 +65,13 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=2.0.0",
+      "requirement": "<1.23.0; python_version <= \"3.7\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2,>=1.23.0; python_version > \"3.7\"",
       "kind": "runtime",
       "optional": false
     },
@@ -71,7 +83,7 @@
     },
     {
       "name": "pyarrow",
-      "requirement": ">=15.0.0",
+      "requirement": ">=15.0.0; python_version > \"3.7\"",
       "kind": "runtime",
       "optional": false
     },
@@ -125,7 +137,13 @@
     },
     {
       "name": "sdsstools",
-      "requirement": ">=1.0.0",
+      "requirement": "<1.0.0; python_version <= \"3.7\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sdsstools",
+      "requirement": ">=1.0.0; python_version > \"3.7\"",
       "kind": "runtime",
       "optional": false
     },
@@ -163,9 +181,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/sdss-coordio/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

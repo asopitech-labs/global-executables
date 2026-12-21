@@ -4,152 +4,110 @@
   "package": "scarf",
   "first_version": {
     "version": "0.9.0",
-    "published_at": "2021-07-10T13:20:57Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-07-10T13:20:57.087772Z",
+    "source_url": "https://pypi.org/pypi/scarf/json"
   },
   "last_version": {
-    "version": "0.36.0",
-    "published_at": "2026-12-04T13:12:14Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.37.0",
+    "published_at": "2026-12-20T03:39:49.183544Z",
+    "source_url": "https://pypi.org/pypi/scarf/json"
   },
-  "dependency_version": "1.0.0rc19",
+  "dependency_version": "0.37.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "anndata",
-      "requirement": ">=0.12; extra == \"extra\"",
+      "name": "cytearc",
+      "requirement": "<2,>=1.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dask",
+      "requirement": "<=2024.7.1,>=2024.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "datashader",
+      "requirement": "; extra == \"extra\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "anndata",
-      "requirement": ">=0.12; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "duckdb",
-      "requirement": ">=1.5.5; extra == \"cytebase\"",
-      "kind": "optional",
-      "optional": true
+      "name": "fsspec",
+      "requirement": ">=2025.9.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "h5py",
-      "requirement": ">=3.11",
+      "requirement": ">=3.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "hnswlib",
-      "requirement": ">=0.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.28.1; extra == \"cytebase\"",
+      "name": "harmonypy",
+      "requirement": "==0.0.10; extra == \"harmony\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "huggingface-hub",
-      "requirement": ">=2.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "igraph",
-      "requirement": ">=1.0.0",
+      "name": "hnswlib",
+      "requirement": "==0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ipython-autotime",
-      "requirement": ">=0.3; extra == \"extra\"",
+      "requirement": "; extra == \"extra\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "ipywidgets",
-      "requirement": ">=8; extra == \"extra\"",
+      "requirement": "; extra == \"extra\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "jedi",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jinja2",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jupyter-cache",
-      "requirement": ">=1.0.1; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
+      "name": "joblib",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "kneed",
-      "requirement": ">=0.8; extra == \"extra\"",
+      "requirement": "; extra == \"extra\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "leidenalg",
-      "requirement": ">=0.12",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==0.10.2; extra == \"leiden\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "loguru",
-      "requirement": ">=0.7",
+      "requirement": "<0.9,>=0.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "matplotlib",
-      "requirement": ">=3.9; extra == \"cytebase\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "matplotlib",
-      "requirement": ">=3.9; extra == \"extra\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "myst-nb",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "myst-parser",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "nbclient",
-      "requirement": "; extra == \"docs\"",
+      "requirement": "; extra == \"extra\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "networkx",
-      "requirement": ">=3",
+      "requirement": ">=3.4.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numba",
-      "requirement": ">=0.60",
+      "requirement": ">=0.61.2",
       "kind": "runtime",
       "optional": false
     },
@@ -161,13 +119,7 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "obstore",
-      "requirement": ">=0.5.1",
+      "requirement": ">=1.26.4",
       "kind": "runtime",
       "optional": false
     },
@@ -179,187 +131,91 @@
     },
     {
       "name": "pandas",
-      "requirement": ">=2.2.2",
+      "requirement": "<3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pydantic-ai-slim",
-      "requirement": ">=2.51.0; extra == \"agent\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pydantic-ai-slim",
-      "requirement": ">=2.51.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": ">=7.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": ">=4; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-xdist",
-      "requirement": ">=3; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytz",
-      "requirement": ">=2026.3.post1; extra == \"cytebase\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "rdata",
-      "requirement": ">=1.1.0; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scikit-learn",
-      "requirement": ">=1.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "scikit-network",
-      "requirement": ">=0.33.1; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scipy",
-      "requirement": "!=1.17.0,>=1.15",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "seaborn",
-      "requirement": ">=0.13; extra == \"cytebase\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "seaborn",
-      "requirement": ">=0.13; extra == \"extra\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "setuptools",
-      "requirement": ">=61",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sgtsnepi",
+      "name": "polars",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sphinx",
-      "requirement": "; extra == \"docs\"",
+      "name": "pyarrow",
+      "requirement": "<26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "; extra == \"extra\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sphinx-book-theme",
-      "requirement": "; extra == \"docs\"",
+      "name": "scikit-learn",
+      "requirement": ">=1.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-network",
+      "requirement": ">=0.33.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "seaborn",
+      "requirement": "; extra == \"extra\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "sphinx-copybutton",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-external-toc",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-reredirects",
-      "requirement": ">=1.1.0; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-tabs",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx_autodoc_typehints",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinxcontrib-mermaid",
-      "requirement": ">=2.1.0; extra == \"docs\"",
+      "name": "sgtsnepi",
+      "requirement": ">=0.7; extra == \"tsne\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "statsmodels",
-      "requirement": ">=0.14.5",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "threadpoolctl",
-      "requirement": ">=3.5.0",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "topacedo",
-      "requirement": "; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "topacedo",
-      "requirement": ">=0.2.10; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "tqdm",
-      "requirement": ">=4.60",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "umap-learn",
-      "requirement": ">=0.5.12",
+      "requirement": "<0.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zarr",
-      "requirement": ">=3.2.0",
+      "requirement": ">=3.4.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zstandard",
-      "requirement": ">=0.25.0",
+      "requirement": ">=0.22.0",
       "kind": "runtime",
       "optional": false
     }
@@ -367,9 +223,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/scarf/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -4,15 +4,15 @@
   "package": "secator",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2023-12-06T10:03:06Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-12-06T10:03:06.659167Z",
+    "source_url": "https://pypi.org/pypi/secator/json"
   },
   "last_version": {
     "version": "0.66.0",
-    "published_at": "2026-12-14T10:37:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-14T10:37:54.087905Z",
+    "source_url": "https://pypi.org/pypi/secator/json"
   },
-  "dependency_version": "2.999.0",
+  "dependency_version": "0.66.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "<=5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "celery",
+      "requirement": "<6; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "celery",
@@ -64,12 +70,6 @@
       "optional": false
     },
     {
-      "name": "eventlet",
-      "requirement": "<1; extra == \"worker\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "flake8",
       "requirement": "<8; extra == \"dev\"",
       "kind": "optional",
@@ -92,6 +92,12 @@
       "requirement": "<3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "gevent",
+      "requirement": "; extra == \"worker\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "google-api-python-client",
@@ -143,7 +149,13 @@
     },
     {
       "name": "litellm",
-      "requirement": "<2; extra == \"ai\"",
+      "requirement": "==1.106.0; extra == \"ai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<3,>=2.2.0; extra == \"ai\"",
       "kind": "optional",
       "optional": true
     },
@@ -154,10 +166,28 @@
       "optional": true
     },
     {
+      "name": "mongomock",
+      "requirement": "<5; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orjson",
+      "requirement": "<4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "packaging",
       "requirement": "<25",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "phonenumberslite",
+      "requirement": "<10,>=9.0.44; extra == \"ai\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pillow",
@@ -196,6 +226,12 @@
       "optional": true
     },
     {
+      "name": "pytest-timeout",
+      "requirement": "<3; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "python-dotenv",
       "requirement": "<2",
       "kind": "runtime",
@@ -206,12 +242,6 @@
       "requirement": "<7",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "redis",
-      "requirement": "<6; extra == \"redis\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "requests",
@@ -227,7 +257,7 @@
     },
     {
       "name": "rich",
-      "requirement": "<14",
+      "requirement": "<16,>=14.2",
       "kind": "runtime",
       "optional": false
     },
@@ -236,6 +266,18 @@
       "requirement": "<1.9",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "shfmt-py",
+      "requirement": "; extra == \"ai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "textual",
+      "requirement": "<9,>=6.6.0; extra == \"ai\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tldextract",
@@ -251,7 +293,7 @@
     },
     {
       "name": "validators",
-      "requirement": "<1",
+      "requirement": "<1,>=0.34",
       "kind": "runtime",
       "optional": false
     },
@@ -271,9 +313,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/secator/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

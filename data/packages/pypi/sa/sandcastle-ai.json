@@ -4,17 +4,23 @@
   "package": "sandcastle-ai",
   "first_version": {
     "version": "0.3.1",
-    "published_at": "2026-02-16T08:13:22Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-02-16T08:13:22.252239Z",
+    "source_url": "https://pypi.org/pypi/sandcastle-ai/json"
   },
   "last_version": {
     "version": "0.47.0",
-    "published_at": "2026-08-26T15:23:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-26T15:23:13.223346Z",
+    "source_url": "https://pypi.org/pypi/sandcastle-ai/json"
   },
-  "dependency_version": "0.2666",
+  "dependency_version": "0.47.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "accelerate",
+      "requirement": ">=1.0; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "aioboto3",
       "requirement": ">=13",
@@ -47,13 +53,13 @@
     },
     {
       "name": "anthropic",
-      "requirement": ">=0.50; extra == \"memory\"",
+      "requirement": ">=0.95; extra == \"memory\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "apscheduler",
-      "requirement": ">=3.10",
+      "requirement": "<4,>=3.10",
       "kind": "runtime",
       "optional": false
     },
@@ -70,14 +76,26 @@
       "optional": false
     },
     {
-      "name": "cryptography",
-      "requirement": ">=42.0; extra == \"dev\"",
+      "name": "chandra-ocr",
+      "requirement": "<0.3,>=0.2; extra == \"ocr\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "cryptography",
-      "requirement": ">=42.0; extra == \"security\"",
+      "requirement": ">=43.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=43.0; extra == \"security\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "datasets",
+      "requirement": ">=3.0; extra == \"training\"",
       "kind": "optional",
       "optional": true
     },
@@ -95,7 +113,7 @@
     },
     {
       "name": "fastembed",
-      "requirement": "<0.4,>=0.3.6; extra == \"memory\"",
+      "requirement": ">=0.3.6; extra == \"memory\"",
       "kind": "optional",
       "optional": true
     },
@@ -106,8 +124,14 @@
       "optional": false
     },
     {
+      "name": "grpcio",
+      "requirement": "!=1.78.1; extra == \"memory\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "httpx",
-      "requirement": ">=0.27",
+      "requirement": ">=0.28",
       "kind": "runtime",
       "optional": false
     },
@@ -118,20 +142,50 @@
       "optional": false
     },
     {
+      "name": "hypothesis",
+      "requirement": ">=6.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jinja2",
+      "requirement": ">=3.1.6; extra == \"report\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "markdown",
+      "requirement": ">=3.5; extra == \"report\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "matplotlib",
-      "requirement": ">=3.8",
+      "requirement": ">=3.9.2; extra == \"report\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.9.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mcp",
-      "requirement": ">=1.0; extra == \"dev\"",
+      "requirement": "<2,>=1.24; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mcp",
-      "requirement": ">=1.0; extra == \"mcp\"",
+      "requirement": "<2,>=1.24; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
@@ -149,19 +203,19 @@
     },
     {
       "name": "opentelemetry-api",
-      "requirement": ">=1.20; extra == \"otel\"",
+      "requirement": ">=1.40; extra == \"otel\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-http",
-      "requirement": ">=1.20; extra == \"otel\"",
+      "requirement": ">=1.40; extra == \"otel\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opentelemetry-sdk",
-      "requirement": ">=1.20; extra == \"otel\"",
+      "requirement": ">=1.40; extra == \"otel\"",
       "kind": "optional",
       "optional": true
     },
@@ -172,20 +226,26 @@
       "optional": false
     },
     {
+      "name": "peft",
+      "requirement": ">=0.13; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
-      "requirement": ">=2.0",
+      "requirement": ">=2.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic-settings",
-      "requirement": ">=2.0",
+      "requirement": ">=2.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pymupdf",
-      "requirement": ">=1.25; extra == \"parse\"",
+      "requirement": ">=1.26; extra == \"parse\"",
       "kind": "optional",
       "optional": true
     },
@@ -202,6 +262,12 @@
       "optional": true
     },
     {
+      "name": "pytest-timeout",
+      "requirement": ">=2.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "python-docx",
       "requirement": ">=1.0; extra == \"parse\"",
       "kind": "optional",
@@ -214,8 +280,14 @@
       "optional": false
     },
     {
+      "name": "python-multipart",
+      "requirement": ">=0.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pyyaml",
-      "requirement": ">=6.0",
+      "requirement": ">=6.0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -245,23 +317,41 @@
     },
     {
       "name": "sqlalchemy",
-      "requirement": ">=2.0",
+      "requirement": ">=2.0.40",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.6; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.45; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvicorn",
       "requirement": ">=0.30",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "weasyprint",
+      "requirement": ">=68; extra == \"report\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/sandcastle-ai/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

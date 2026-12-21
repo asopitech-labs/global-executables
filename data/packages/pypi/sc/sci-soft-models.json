@@ -3,21 +3,27 @@
   "ecosystem": "pypi",
   "package": "sci-soft-models",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2024-09-20T16:42:08Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.0",
+    "published_at": "2025-10-20T22:05:32.950151Z",
+    "source_url": "https://pypi.org/pypi/sci-soft-models/json"
   },
   "last_version": {
     "version": "0.2.0",
-    "published_at": "2025-10-20T22:05:32Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-10-20T22:05:32.950151Z",
+    "source_url": "https://pypi.org/pypi/sci-soft-models/json"
   },
-  "dependency_version": "0.3.3",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "autotrain-advanced",
-      "requirement": "<0.9,>=0.8; extra == \"training\"",
+      "name": "bokeh",
+      "requirement": "<4,>=3; extra == \"coiled\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coiled",
+      "requirement": "<2,>=1.76; extra == \"coiled\"",
       "kind": "optional",
       "optional": true
     },
@@ -34,6 +40,30 @@
       "optional": true
     },
     {
+      "name": "distributed",
+      "requirement": "; extra == \"coiled\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dvuploader",
+      "requirement": ">=0.3.0; extra == \"data\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "easyDataverse",
+      "requirement": "<0.5,>=0.4; extra == \"data\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "einops",
+      "requirement": "<0.9,>=0.8; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ipython",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
@@ -46,6 +76,18 @@
       "optional": true
     },
     {
+      "name": "matplotlib",
+      "requirement": "<4,>=3; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pandas",
       "requirement": "<3,>=1; extra == \"training\"",
       "kind": "optional",
@@ -54,6 +96,12 @@
     {
       "name": "pre-commit",
       "requirement": ">=2.20.0; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "protobuf",
+      "requirement": "<6,>=5; extra == \"training\"",
       "kind": "optional",
       "optional": true
     },
@@ -82,7 +130,19 @@
       "optional": false
     },
     {
+      "name": "scikit-learn",
+      "requirement": "<2,>=1; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tabulate",
+      "requirement": "<0.10,>=0.9; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tiktoken",
       "requirement": "<0.10,>=0.9; extra == \"training\"",
       "kind": "optional",
       "optional": true
@@ -101,17 +161,23 @@
     },
     {
       "name": "transformers",
-      "requirement": "<5,>=4",
+      "requirement": "<5,>=4.48",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "typer",
+      "requirement": "<0.16,>=0.15; extra == \"training\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/sci-soft-models/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

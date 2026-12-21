@@ -3,31 +3,619 @@
   "ecosystem": "pypi",
   "package": "seed-autogen",
   "first_version": {
-    "version": "0.5.0",
-    "published_at": "2025-01-10T06:49:07Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.1",
+    "published_at": "2025-01-10T07:17:48.163503Z",
+    "source_url": "https://pypi.org/pypi/seed-autogen/json"
   },
   "last_version": {
     "version": "0.1.21",
-    "published_at": "2025-01-22T09:42:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-01-22T09:42:56.636128Z",
+    "source_url": "https://pypi.org/pypi/seed-autogen/json"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.1.21",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "seed_pyautogen",
-      "requirement": "==0.5.0",
+      "name": "anthropic",
+      "requirement": ">=0.23.1; extra == \"anthropic\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncer",
+      "requirement": "==0.0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "azure-cosmos",
+      "requirement": ">=4.2.0; extra == \"cosmosdb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": "; extra == \"retrievechat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": "; extra == \"websurfer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "boto3",
+      "requirement": ">=1.34.149; extra == \"bedrock\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cerebras-cloud-sdk",
+      "requirement": ">=1.0.0; extra == \"cerebras\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": "; extra == \"autobuild\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": "; extra == \"teachable\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": "==0.5.3; extra == \"retrievechat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cohere",
+      "requirement": ">=5.5.8; extra == \"cohere\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "crewai",
+      "requirement": "<1,>=0.86; (python_version >= \"3.10\" and python_version < \"3.13\") and extra == \"interop-crewai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "diskcache",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "docker",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "docx2txt",
+      "requirement": "==0.8; extra == \"neo4j\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "falkordb",
+      "requirement": ">=1.0.10; extra == \"graph-rag-falkor-db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fast-depends",
+      "requirement": "<3,>=2.4.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1,>=0.115.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "<1,>=0.115.0; extra == \"twilio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastembed",
+      "requirement": ">=0.3.1; extra == \"retrievechat-qdrant\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fix-busted-json",
+      "requirement": ">=0.0.18; extra == \"ollama\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flaml",
+      "requirement": "; extra == \"blendsearch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "flaml",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "google-auth",
+      "requirement": "; extra == \"gemini\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-cloud-aiplatform",
+      "requirement": "; extra == \"gemini\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "google-generativeai",
+      "requirement": "<1,>=0.5; extra == \"gemini\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "graphrag-sdk",
+      "requirement": "==0.3.3; extra == \"graph-rag-falkor-db\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "groq",
+      "requirement": ">=0.9.0; extra == \"groq\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "; extra == \"autobuild\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipykernel",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipykernel",
+      "requirement": ">=6.29.0; extra == \"jupyter-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": "; extra == \"retrievechat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jsonschema",
+      "requirement": "; extra == \"gemini\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter-client",
+      "requirement": ">=8.6.0; extra == \"jupyter-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jupyter-kernel-gateway",
+      "requirement": "; extra == \"jupyter-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": "<1,>=0.3.12; extra == \"interop-langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llama-index",
+      "requirement": "==0.12.5; extra == \"neo4j\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llama-index-core",
+      "requirement": "==0.12.5; extra == \"neo4j\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llama-index-graph-stores-neo4j",
+      "requirement": "==0.4.2; extra == \"neo4j\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llama-index-readers-web",
+      "requirement": "==0.3.3; extra == \"neo4j\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "llmlingua",
+      "requirement": "<0.3; extra == \"long-context\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markdownify",
+      "requirement": "; extra == \"retrievechat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "markdownify",
+      "requirement": "; extra == \"websurfer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
+      "requirement": "; extra == \"graph\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mistralai",
+      "requirement": ">=1.0.1; extra == \"mistral\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "==1.9.0; extra == \"types\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbconvert",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nbformat",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "; extra == \"graph\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<2.0.0,>=1.24.0; python_version < \"3.13\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=2.1; python_version >= \"3.13\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ollama",
+      "requirement": ">=0.3.3; extra == \"ollama\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.58",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "; extra == \"captainagent\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pathvalidate",
+      "requirement": "; extra == \"websurfer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pdfminer-six",
+      "requirement": "; extra == \"websurfer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pgvector",
+      "requirement": ">=0.2.5; extra == \"retrievechat-pgvector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": "; extra == \"gemini\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": "; extra == \"lmm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "protobuf",
+      "requirement": "==4.25.3; extra == \"retrievechat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1.18; (platform_system == \"Windows\" or platform_system == \"Darwin\") and extra == \"retrievechat-pgvector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1.18; platform_system == \"Linux\" and extra == \"retrievechat-pgvector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyautogen",
+      "requirement": "; extra == \"captainagent\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyautogen",
+      "requirement": "; extra == \"interop\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyautogen",
+      "requirement": "; extra == \"retrievechat-mongodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyautogen",
+      "requirement": "; extra == \"retrievechat-pgvector\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyautogen",
+      "requirement": "; extra == \"retrievechat-qdrant\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyautogen",
+      "requirement": "; extra == \"types\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "; extra == \"gemini\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "==1.10.9; extra == \"mathchat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "!=2.6.0,<3,>=1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-ai",
+      "requirement": "==0.0.13; extra == \"interop-pydantic-ai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymongo",
+      "requirement": ">=4.0.0; extra == \"retrievechat-mongodb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pypdf",
+      "requirement": "; extra == \"retrievechat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pysqlite3-binary",
+      "requirement": "; extra == \"autobuild\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "<9,>=8; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-asyncio",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=5; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qdrant-client",
+      "requirement": "; extra == \"retrievechat-qdrant\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "replicate",
+      "requirement": "; extra == \"lmm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "requests",
+      "requirement": "; extra == \"jupyter-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "; extra == \"autobuild\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "; extra == \"retrievechat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sympy",
+      "requirement": "; extra == \"mathchat\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "termcolor",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tiktoken",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "together",
+      "requirement": ">=1.2; extra == \"together\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twilio",
+      "requirement": ">=9.3.2; extra == \"twilio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "<1,>=0.30.6; extra == \"twilio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "weaviate-client",
+      "requirement": "==4.10.2; (python_version >= \"3.10\" and python_version < \"3.13\") and extra == \"interop-crewai\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websocket-client",
+      "requirement": "; extra == \"jupyter-executor\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<15,>=14.0; extra == \"websockets\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "websockets",
+      "requirement": "<15,>=14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wolframalpha",
+      "requirement": "; extra == \"mathchat\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/seed-autogen/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

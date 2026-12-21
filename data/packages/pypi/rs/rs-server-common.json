@@ -4,15 +4,15 @@
   "package": "rs-server-common",
   "first_version": {
     "version": "0.2a4.post95.dev0",
-    "published_at": "2024-10-03T15:05:07Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-10-03T15:05:07.343912Z",
+    "source_url": "https://pypi.org/pypi/rs-server-common/json"
   },
   "last_version": {
     "version": "1.0a17",
-    "published_at": "2026-12-17T13:02:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T13:02:04.878922Z",
+    "source_url": "https://pypi.org/pypi/rs-server-common/json"
   },
-  "dependency_version": "99.99",
+  "dependency_version": "0.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,37 +23,37 @@
     },
     {
       "name": "authlib",
-      "requirement": "<2.0.0,>=1.3.1",
+      "requirement": "<2.0.0,>=1.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boto3",
-      "requirement": ">=1.35.40",
+      "requirement": ">=1.38.34",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "botocore",
-      "requirement": ">=1.35.40",
+      "requirement": ">=1.38.34",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cachetools",
-      "requirement": ">=5.3",
+      "requirement": ">=5.5.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "eodag",
-      "requirement": "==3.0.0",
+      "requirement": "==v3.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fastapi",
-      "requirement": "<0.116.0,>=0.115.0",
+      "requirement": "<0.117.0,>=0.116.1",
       "kind": "runtime",
       "optional": false
     },
@@ -64,8 +64,14 @@
       "optional": false
     },
     {
+      "name": "geojson-pydantic",
+      "requirement": "==1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "httpx",
-      "requirement": "<0.28.0,>=0.27.2",
+      "requirement": "<0.29.0,>=0.28.1",
       "kind": "runtime",
       "optional": false
     },
@@ -77,55 +83,55 @@
     },
     {
       "name": "markdown",
-      "requirement": "<4.0,>=3.6",
+      "requirement": "<4.0.0,>=3.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "opentelemetry-distro",
-      "requirement": "<0.49,>=0.48b0",
+      "requirement": "<0.58,>=0.57b0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "opentelemetry-exporter-otlp",
-      "requirement": "<2.0.0,>=1.27.0",
+      "requirement": "<2.0.0,>=1.36.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "opentelemetry-instrumentation-aws-lambda",
-      "requirement": "<0.49,>=0.48b0",
+      "requirement": "<0.58,>=0.57b0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "opentelemetry-test-utils",
-      "requirement": "<0.49,>=0.48b0",
+      "requirement": "<0.58,>=0.57b0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "orjson",
-      "requirement": "<3.10.0; python_version >= \"3.12\" and platform_system == \"Windows\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "orjson",
-      "requirement": "<4.0,>=3.10; python_version < \"3.12\" or platform_system != \"Windows\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "psycopg2",
-      "requirement": "<3.0.0,>=2.9.9",
+      "name": "protobuf",
+      "requirement": ">=5.29.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.9.2",
+      "requirement": "<2.12.0,>=2.9.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": "!=2.9.0,<3.0.0,>2.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pygeofilter",
+      "requirement": ">=0.3.1.post1",
       "kind": "runtime",
       "optional": false
     },
@@ -143,13 +149,19 @@
     },
     {
       "name": "python-keycloak",
-      "requirement": "<5.0.0,>=4.5.0",
+      "requirement": "<6.0,>=5.3.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "python-logging-loki",
       "requirement": "<0.4.0,>=0.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": "<3.0.0,>=2.32.4",
       "kind": "runtime",
       "optional": false
     },
@@ -161,19 +173,37 @@
     },
     {
       "name": "stac-fastapi-pgstac",
-      "requirement": "==3.0.0",
+      "requirement": "<6.0.0,>=5.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stac-fastapi-types",
+      "requirement": "==5.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "stac-pydantic",
-      "requirement": "<4.0.0,>=3.1.2",
+      "requirement": "<4.0.0,>=3.1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "starlette",
+      "requirement": "<0.48,>=0.47.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urllib3",
+      "requirement": ">=2.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "uvicorn",
-      "requirement": "<0.33,>=0.31",
+      "requirement": "<0.35,>=0.34.3",
       "kind": "runtime",
       "optional": false
     }
@@ -181,9 +211,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/rs-server-common/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }

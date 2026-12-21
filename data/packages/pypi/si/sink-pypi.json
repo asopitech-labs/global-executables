@@ -4,20 +4,26 @@
   "package": "sink-pypi",
   "first_version": {
     "version": "0.2.2",
-    "published_at": "2023-04-18T20:03:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-04-18T20:03:56.977979Z",
+    "source_url": "https://pypi.org/pypi/sink-pypi/json"
   },
   "last_version": {
     "version": "1.21.0b39",
-    "published_at": "2026-07-08T02:06:39Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-07-08T02:06:39.069752Z",
+    "source_url": "https://pypi.org/pypi/sink-pypi/json"
   },
-  "dependency_version": "1.22.0b7",
+  "dependency_version": "1.19.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyio",
       "requirement": "<5,>=3.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cached-property",
+      "requirement": "; python_version < '3.8'",
       "kind": "runtime",
       "optional": false
     },
@@ -46,8 +52,20 @@
       "optional": false
     },
     {
+      "name": "structlog",
+      "requirement": ">=23; extra == 'logging'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "typing-extensions",
-      "requirement": "<5,>=4.10",
+      "requirement": "<5,>=4.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urllib3",
+      "requirement": ">=1",
       "kind": "runtime",
       "optional": false
     }
@@ -55,9 +73,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/sink-pypi/json",
+      "collected_at": "2026-12-21T16:21:10.048126Z",
+      "method": "pypi-project-json"
     }
   ]
 }
