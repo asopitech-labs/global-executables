@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: usage-measurement-publish
@@ -36,7 +37,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           fetch-depth: 1
 
       - uses: actions/setup-python@v5
@@ -134,6 +134,11 @@ jobs:
           fi
           mkdir -p "$publish_dir/reports/usage"
           cp -R "$RUNNER_TEMP/usage-public/." "$publish_dir/reports/usage/"
+          python tools/usage_measurement.py prune \
+            --root "$publish_dir/reports/usage" \
+            --as-of "$(date -u +%F)"
+          retained_kib=$(du -sk "$publish_dir/reports/usage" | cut -f1)
+          test "$retained_kib" -le 10240
           git -C "$publish_dir" config user.name github-actions[bot]
           git -C "$publish_dir" config user.email 41898282+github-actions[bot]@users.noreply.github.com
           git -C "$publish_dir" add reports/usage
@@ -145,3 +150,23 @@ jobs:
       - name: Delete local debug responses
         if: always()
         run: rm -rf "$RUNNER_TEMP/usage-debug" "$RUNNER_TEMP/usage-public"
+
+  alert-usage-measurement-failure:
+    needs: collect
+    if: always() && (needs.collect.result == 'failure' || needs.collect.result == 'cancelled')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update the usage-measurement failure alert
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Alert: usage measurement failed"
+          run_url="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          body="The usage measurement did not complete (${{ needs.collect.result }}): ${run_url}"
+          issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open \
+            --search "$title in:title" --json number --jq '.[0].number // empty')
+          if test -n "$issue"; then
+            gh issue comment "$issue" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
