@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 
-VERCEL_API = "https://api.vercel.com/v1/query/web-analytics"
+D1_API = "https://api.cloudflare.com/client/v4/accounts"
 PYPISTATS_API = "https://pypistats.org/api/packages/global-executables/recent"
 GITHUB_API = "https://api.github.com/repos/asopitech-labs/global-executables"
 NAME_CHECK_RESULTS = {"collision", "clear_in_index", "unknown", "error"}
@@ -37,6 +37,7 @@ def request_json(
     *,
     token: str | None = None,
     params: list[tuple[str, str]] | None = None,
+    payload: dict[str, Any] | None = None,
 ) -> Any:
     if params:
         url = f"{url}?{urllib.parse.urlencode(params)}"
@@ -46,7 +47,11 @@ def request_json(
     }
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    request = urllib.request.Request(url, headers=headers)
+    data = None
+    if payload is not None:
+        headers["Content-Type"] = "application/json"
+        data = json.dumps(payload).encode()
+    request = urllib.request.Request(url, headers=headers, data=data)
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             return json.load(response)
@@ -60,57 +65,26 @@ def integer(value: Any, *, field: str) -> int:
     return value
 
 
-def rows(document: Any, *, source: str) -> list[dict[str, Any]]:
-    if not isinstance(document, dict) or not isinstance(document.get("data"), list):
-        raise ValueError(f"{source} response does not contain a data array")
-    if not all(isinstance(item, dict) for item in document["data"]):
-        raise ValueError(f"{source} data rows must be objects")
-    return document["data"]
-
-
 def build_daily_report(
-    event_document: Any,
-    referrer_document: Any,
-    campaign_document: Any,
+    counts: list[dict[str, Any]],
     *,
     day: date,
     generated_at: datetime,
 ) -> dict[str, Any]:
-    result_counts = {result: 0 for result in sorted(NAME_CHECK_RESULTS)}
-    other = 0
-    for item in rows(event_document, source="Vercel event aggregate"):
-        result = item.get("eventData")
-        count = integer(item.get("count"), field="event count")
-        if result in result_counts:
-            result_counts[result] += count
-        else:
-            other += count
+    result_counts = dict.fromkeys(NAME_CHECK_RESULTS, 0)
+    for item in counts:
+        result = item["result"]
+        if result not in result_counts:
+            raise ValueError("unexpected result in daily counters")
+        result_counts[result] += integer(item["count"], field="event count")
 
-    referrers = []
-    for item in rows(referrer_document, source="Vercel referrer aggregate"):
-        hostname = item.get("referrerHostname")
-        count = integer(item.get("count"), field="referrer count")
-        if not isinstance(hostname, str) or not hostname:
-            hostname = "direct_or_unavailable"
-        referrers.append({"hostname": hostname, "count": count})
-    referrers.sort(key=lambda item: (-item["count"], item["hostname"]))
-
-    campaigns = []
-    for item in rows(campaign_document, source="Vercel campaign aggregate"):
-        campaign = item.get("utmCampaign")
-        count = integer(item.get("count"), field="campaign count")
-        if not isinstance(campaign, str) or not campaign:
-            campaign = "none_or_unavailable"
-        campaigns.append({"campaign": campaign, "count": count})
-    campaigns.sort(key=lambda item: (-item["count"], item["campaign"]))
-
-    executions = sum(result_counts.values()) + other
+    executions = sum(result_counts.values())
     return {
         "schema_version": 1,
         "generated_at": iso(generated_at),
         "date": day.isoformat(),
         "timezone": "UTC",
-        "source": "vercel_web_analytics_aggregate_api",
+        "source": "first_party_name_check_counter",
         "name_check_executions": executions,
         "queried_names": executions,
         "distinct_queried_names": None,
@@ -119,9 +93,10 @@ def build_daily_report(
         "unknowns": result_counts["unknown"],
         "clear_in_index": result_counts["clear_in_index"],
         "errors": result_counts["error"],
-        "other_results": other,
-        "referrers": referrers,
-        "utm_campaigns": campaigns,
+        "other_results": 0,
+        "referrers": [],
+        "utm_campaigns": [],
+        "attribution_status": "not_collected",
         "privacy": {
             "queried_name_values_collected": False,
             "public_output_contains_aggregates_only": True,
@@ -255,49 +230,32 @@ def validate_destinations(output: Path, debug_dir: Path) -> None:
 
 
 def collect_daily(args: argparse.Namespace) -> None:
-    token = os.environ.get("VERCEL_TOKEN")
-    project = os.environ.get("VERCEL_PROJECT_ID")
-    if not token or not project:
-        raise ValueError("VERCEL_TOKEN and VERCEL_PROJECT_ID are required")
+    account = os.environ.get("USAGE_D1_ACCOUNT_ID")
+    database = os.environ.get("USAGE_D1_DATABASE_ID")
+    token = os.environ.get("USAGE_D1_TOKEN")
+    start = os.environ.get("USAGE_COUNTER_START_DATE")
+    if not all((account, database, token, start)):
+        raise ValueError("daily counters require USAGE_D1_ACCOUNT_ID, USAGE_D1_DATABASE_ID, "
+                         "USAGE_D1_TOKEN and USAGE_COUNTER_START_DATE")
     day = date.fromisoformat(args.date)
-    common = [
-        ("projectId", project),
-        ("since", day.isoformat()),
-        ("until", day.isoformat()),
-        ("limit", "50"),
-        ("filter", "eventName eq 'name_check'"),
-    ]
-    team = os.environ.get("VERCEL_TEAM_ID")
-    if team:
-        common.append(("teamId", team))
-    events = request_json(
-        f"{VERCEL_API}/events/aggregate",
-        token=token,
-        params=common + [("by", "eventData/result")],
-    )
-    referrers = request_json(
-        f"{VERCEL_API}/events/aggregate",
-        token=token,
-        params=common + [("by", "referrerHostname")],
-    )
-    campaigns = request_json(
-        f"{VERCEL_API}/events/aggregate",
-        token=token,
-        params=common + [("by", "utmCampaign")],
-    )
-    write_json(args.debug_dir / "vercel-name-check-results.json", events)
-    write_json(args.debug_dir / "vercel-name-check-referrers.json", referrers)
-    write_json(args.debug_dir / "vercel-name-check-campaigns.json", campaigns)
-    write_json(
-        args.output,
-        build_daily_report(
-            events,
-            referrers,
-            campaigns,
-            day=day,
-            generated_at=utc_now(),
-        ),
-    )
+    now = utc_now()
+    oldest = max(date.fromisoformat(start), now.date() - timedelta(days=90))
+    if not oldest <= day < now.date():
+        raise ValueError("daily counters require a completed UTC day within the collection window")
+    url = f"{D1_API}/{urllib.parse.quote(account, safe='')}/d1/database/"
+    url += f"{urllib.parse.quote(database, safe='')}/query"
+
+    def query(sql: str, params: list[str]) -> list[dict[str, Any]]:
+        document = request_json(url, token=token, payload={"sql": sql, "params": params})
+        results = document.get("result")
+        if not document.get("success") or not results or not results[0].get("success"):
+            raise RuntimeError("D1 daily counter query failed")
+        return results[0]["results"]
+
+    query("DELETE FROM name_check_daily WHERE day < date('now', '-90 days')", [])
+    counts = query("SELECT result, count FROM name_check_daily WHERE day = ?", [day.isoformat()])
+    write_json(args.debug_dir / "name-check-counts.json", counts)
+    write_json(args.output, build_daily_report(counts, day=day, generated_at=now))
 
 
 def collect_weekly(args: argparse.Namespace) -> None:

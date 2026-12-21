@@ -8,10 +8,10 @@ or change the check itself.
 
 | Metric | Definition | Source and window |
 |---|---|---|
-| Name-check executions | Count of `name_check` custom events; one event is emitted for each name checked | Vercel Web Analytics, one UTC day |
-| Queried names | Aggregate number of names checked; currently equal to name-check executions | Vercel Web Analytics, one UTC day |
-| Collisions / unknowns / clear / errors | `name_check` events grouped by the allow-listed `result` value | Vercel Web Analytics, one UTC day |
-| Inflow sources | `utm_campaign` and hostname-level referrers attached to `name_check` events | Vercel Web Analytics, one UTC day |
+| Name-check executions | Count of accepted first-party submissions, one per name checked | First-party counter, one UTC day |
+| Queried names | Aggregate number of names checked; currently equal to name-check executions | First-party counter, one UTC day |
+| Collisions / unknowns / clear / errors | Counters grouped by the allow-listed result value | First-party counter, one UTC day |
+| Inflow sources | Daily attribution is disabled | — |
 | PyPI downloads | `last_week`, which excludes known mirrors | PyPI Stats, rolling 7 days |
 | GitHub views / clones / referrers | Repository traffic totals and daily rows | GitHub traffic API, rolling 14 days |
 
@@ -20,11 +20,14 @@ class. Batch Playground checks emit one aggregate event per name, without the na
 Consequently, the number of distinct queried names is deliberately unmeasurable.
 The aggregate queried-name event count is the alternative indicator.
 
-Vercel Analytics is an existing third-party aggregate. The collector queries its
-aggregate API; it does not enable a raw-event drain or another paid route. The CLI
-and MCP server run on users' machines, so their executions cannot be centrally
-counted without adding telemetry. PyPI downloads are the alternative adoption
-indicator for those surfaces.
+The production browser posts only a fixed result category to a same-origin
+function, with cookies and referrer omitted. The function increments one D1 row
+atomically. D1 stores the UTC day, the category, and the count. Writes and the
+scheduled collector prune dates older than the 90 completed UTC days. Browser
+delivery is best effort, so counts measure accepted submissions.
+
+The CLI and MCP server run on users' machines. PyPI downloads remain the
+adoption indicator for those surfaces.
 
 ## Public and debug outputs
 
@@ -54,45 +57,42 @@ ignored for local troubleshooting, but operators should prefer a temporary path.
 ## Scheduled collection
 
 `.github/workflows/usage-measurement.yml` runs the daily lane at 05:37 UTC and the
-weekly lane each Monday at 06:07 UTC. It requires these repository secrets:
+weekly lane each Monday at 06:07 UTC.
 
-- `VERCEL_TOKEN`: a token able to read Web Analytics for the existing project.
-- `VERCEL_PROJECT_ID`: the existing executables.asopi.tech Vercel project ID.
-- `VERCEL_TEAM_ID`: the owning team ID when the project belongs to a team; leave it
-  unset for a personal project.
-- `TRAFFIC_GITHUB_TOKEN`: a fine-grained token with read access to repository
-  Administration, which GitHub requires for traffic endpoints.
+1. Create a dedicated D1 database on Cloudflare Workers Free and apply
+   `deploy/usage/name-check.sql` using the D1 console or Wrangler. Enable only
+   the free plan. The free quota is 100,000 rows written and 5 million rows read
+   per day. Cloudflare rejects queries above quota.
+2. Set `USAGE_D1_ACCOUNT_ID`, `USAGE_D1_DATABASE_ID`, and `USAGE_D1_TOKEN` in
+   the production Vercel project. Use a Cloudflare API token with D1 Edit access
+   limited to the owning account.
+3. Set the same account and database IDs as GitHub Actions variables and
+   `USAGE_D1_TOKEN` as an Actions secret. The collector needs D1 Edit for pruning.
+4. After deploying the probes branch, perform a normal name check in the
+   browser and confirm that its result-only POST returns 204 and increments the
+   matching D1 row. Set `USAGE_COUNTER_START_DATE` to the first full UTC date
+   with the counter live. Dispatch the daily lane after that day closes.
+5. Confirm the dated report on `usage-data`. Check count, result totals and
+   `source: first_party_name_check_counter`. The collector rejects days before
+   activation, partial days and dates outside the retention window.
 
-The workflow fails instead of publishing zero when credentials or an upstream
-response are unavailable. A zero therefore means an observed zero.
+The weekly lane still uses `TRAFFIC_GITHUB_TOKEN` with repository Administration
+read access. Report retention limits apply to the branch tip. Git history can
+retain earlier aggregate reports.
 
-The repository currently has no Actions secrets for either route. Until the
-credentials above are provisioned, scheduled collection intentionally fails and
-opens or updates the repository's usage-measurement failure issue. The existing
-local GitHub credential can read traffic for an operator's one-time verification,
-but workflows cannot inherit that credential. GitHub's built-in workflow token does
-not expose the required repository Administration read permission.
+### Vercel incident
 
-A first-party counter would require a durable store and authenticated writes. The
-current static Vercel project has neither. Provisioning Vercel Blob or another
-managed store would add a new authenticated service and potentially billable usage,
-so this change does not silently create one. Vercel's existing aggregate API remains
-the no-new-store route once its read credential is supplied.
-
-Local reproduction, with public and debug destinations kept separate:
-
-```console
-VERCEL_TOKEN=... VERCEL_PROJECT_ID=... \
-  python tools/usage_measurement.py daily \
-  --date 2026-12-14 \
-  --output /tmp/ge-usage-public/daily.json \
-  --debug-dir /tmp/ge-usage-debug/daily
-
-TRAFFIC_GITHUB_TOKEN=... \
-  python tools/usage_measurement.py weekly \
-  --output /tmp/ge-usage-public/weekly.json \
-  --debug-dir /tmp/ge-usage-debug/weekly
-```
+Run [50710706091](https://github.com/asopitech-labs/global-executables/actions/runs/50710706091)
+failed with HTTP 402 on the first custom-event aggregation request. The
+[reference](https://vercel.com/docs/rest-api/web-analytics/aggregates-custom-events)
+documents that endpoint, result grouping and OData filtering. It does not
+describe the specific 402 entitlement condition. The production analytics script
+returned HTTP 200, while the owning team's plan and API entitlement remain
+unverified. [Vercel pricing](https://vercel.com/docs/analytics/limits-and-pricing)
+lists custom events on Pro and Enterprise and UTM reporting on Plus and
+Enterprise. Plus costs $10 per Pro team per month, and Pro analytics events
+cost $0.03 per 1,000 subject to usage credit. The first failing query grouped
+by result, before the UTM query.
 
 ## First observation
 
@@ -101,7 +101,7 @@ must not be added or compared as if they were one week.
 
 | Signal | First value | Observation window / status |
 |---|---:|---|
-| Site name checks | — | Unmeasured: Vercel credentials were not present locally; the daily route is the alternative collection path |
+| Site name checks | — | Unmeasured for the original observation |
 | Distinct queried names | — | Intentionally not collected; aggregate name-check events are the alternative |
 | PyPI downloads | 22 | Rolling 7 days, PyPI Stats |
 | GitHub views | 459 (29 unique) | Rolling 14 days, 2026-11-30 through 2026-12-13 |
