@@ -89,11 +89,6 @@ jobs:
             --report reports/registry-artifact-crawl.json \
             --package-budget "$PACKAGE_BUDGET" \
             --byte-budget "$BYTE_BUDGET"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: conan-crawl-report
-          path: reports/registry-artifact-crawl.json
       - name: Publish the walk and its observations
         id: publish
         if: ${{ !cancelled() }}
@@ -184,11 +179,6 @@ jobs:
             --source vcpkg --source xmake \
             --output-dir data/production/intermediate \
             --report reports/cpp-registry-crawl.json
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: cpp-recipe-crawl-report
-          path: reports/cpp-registry-crawl.json
       - name: Publish the recipe observations
         id: publish
         run: |
