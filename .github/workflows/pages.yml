@@ -91,7 +91,7 @@ jobs:
         run: |
           set -eu
           touch _site/.nojekyll
-          export GIT_INDEX_FILE="$(mktemp)"
+          export GIT_INDEX_FILE="$(mktemp -u)"  # git rejects an empty index file
           git --work-tree=_site add -A -f -- .
           tree="$(git write-tree)"
           commit="$(git commit-tree "$tree" -m "Publish Pages site from ${GITHUB_SHA}")"
