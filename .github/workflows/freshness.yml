@@ -55,12 +55,6 @@ jobs:
             --report reports/freshness.json \
             --partition-budget "$PARTITION_BUDGET" \
             --record-budget "$RECORD_BUDGET"
-      - name: Upload freshness report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: freshness-report
-          path: reports/freshness.json
       - name: Publish freshness state and report
         if: always()
         run: |

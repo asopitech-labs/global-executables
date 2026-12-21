@@ -45,11 +45,6 @@ jobs:
             --output-dir data/production/intermediate \
             --report reports/hackage-crawl.json \
             --timeout 300
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: hackage-crawl-report
-          path: reports/hackage-crawl.json
       - name: Publish the Hackage observations
         id: publish
         run: |

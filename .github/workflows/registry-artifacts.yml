@@ -76,11 +76,6 @@ jobs:
             --report reports/registry-artifact-crawl.json \
             --package-budget "$PACKAGE_BUDGET" \
             --byte-budget "$BYTE_BUDGET"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: registry-artifact-crawl-report
-          path: reports/registry-artifact-crawl.json
       - name: Publish resumable state and normalized observations
         id: publish
         if: ${{ !cancelled() }}
@@ -211,11 +206,6 @@ jobs:
             --tag global-executables-go-crawler:ci .
           docker run --rm --init -v "$PWD:/state" global-executables-go-crawler:ci \
             crawl --source npm --passes 0 --package-budget 3000
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: npm-critical-crawl-report
-          path: reports/registry-artifact-crawl.json
       - name: Publish npm high-value state and observations
         id: publish
         run: |

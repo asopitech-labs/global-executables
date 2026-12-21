@@ -51,11 +51,6 @@ jobs:
             --output-dir data/production/intermediate \
             --report reports/jvm-channel-crawl.json \
             --timeout 180
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: jvm-channel-crawl-report
-          path: reports/jvm-channel-crawl.json
       - name: Publish the JVM channel observations
         id: publish
         run: |

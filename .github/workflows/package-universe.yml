@@ -739,11 +739,6 @@ jobs:
           python tools/validate_dictionary.py \
             --root /tmp/package-universe-dictionary \
             --schema-root "$GITHUB_WORKSPACE"
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: package-universe-reports
-          path: reports/package-universe/*.json
       - name: Atomically publish package records to the dictionary
         run: |
           git -C /tmp/package-universe-dictionary config user.name github-actions[bot]

@@ -115,13 +115,6 @@ jobs:
             exit 1
           fi
 
-      - name: Upload debug-only aggregate responses
-        uses: actions/upload-artifact@v4
-        with:
-          name: usage-measurement-debug-${{ github.run_id }}
-          path: ${{ runner.temp }}/usage-debug
-          retention-days: 7
-          if-no-files-found: error
 
       - name: Publish aggregate-only reports
         run: |
