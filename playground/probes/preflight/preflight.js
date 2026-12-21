@@ -1,3 +1,4 @@
+import { countNameCheck } from "../name-check-counter.mjs";
 // This file intentionally duplicates only the check semantics from playground/app.js.
 // Keep these helpers in sync whenever the main Playground changes its check behavior.
 import {renderProviderGroups} from "../provider-groups.mjs";
@@ -114,10 +115,10 @@ async function runCheck(event) {
     const result = await checkExecutable(name);
     const record = result.found ? await getExecutable(name) : null;
     renderResult(result, record);
-    window.va("event", { name: "name_check", data: { result: result.status } });
+    countNameCheck(result.status);
   } catch (error) {
     renderError(error);
-    window.va("event", { name: "name_check", data: { result: "error" } });
+    countNameCheck("error");
   } finally {
     button.disabled = false;
     button.textContent = "Check the index";

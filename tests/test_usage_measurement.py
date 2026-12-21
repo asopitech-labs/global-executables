@@ -20,46 +20,26 @@ def load_collector():
 
 def test_daily_report_keeps_names_out_and_aggregates_results():
     collector = load_collector()
-    events = {"data": [
-        {"eventData": "collision", "count": 3, "queriedName": "private-name"},
-        {"eventData": "unknown", "count": 2},
-        {"eventData": "clear_in_index", "count": 1},
-        {"eventData": "error", "count": 1},
-        {"eventData": "future-result", "count": 1},
-    ]}
-    referrers = {"data": [
-        {"referrerHostname": "example.com", "count": 2},
-        {"referrerHostname": "", "count": 5},
-    ]}
-    campaigns = {"data": [
-        {"utmCampaign": "launch-week", "count": 4},
-        {"utmCampaign": "", "count": 3},
-    ]}
-
     report = collector.build_daily_report(
-        events,
-        referrers,
-        campaigns,
+        [
+            {"result": "collision", "count": 3, "queriedName": "private-name"},
+            {"result": "unknown", "count": 2},
+            {"result": "clear_in_index", "count": 1},
+            {"result": "error", "count": 1},
+        ],
         day=date(2026, 12, 14),
         generated_at=datetime(2026, 12, 15, tzinfo=timezone.utc),
     )
 
-    assert report["name_check_executions"] == 8
-    assert report["queried_names"] == 8
+    assert report["name_check_executions"] == 7
+    assert report["queried_names"] == 7
     assert report["distinct_queried_names"] is None
     assert report["collisions"] == 3
     assert report["unknowns"] == 2
     assert report["clear_in_index"] == 1
     assert report["errors"] == 1
-    assert report["other_results"] == 1
-    assert report["referrers"] == [
-        {"hostname": "direct_or_unavailable", "count": 5},
-        {"hostname": "example.com", "count": 2},
-    ]
-    assert report["utm_campaigns"] == [
-        {"campaign": "launch-week", "count": 4},
-        {"campaign": "none_or_unavailable", "count": 3},
-    ]
+    assert report["other_results"] == 0
+    assert report["attribution_status"] == "not_collected"
     assert "private-name" not in json.dumps(report)
 
 
@@ -67,9 +47,7 @@ def test_daily_report_publishes_observed_zeroes():
     collector = load_collector()
 
     report = collector.build_daily_report(
-        {"data": []},
-        {"data": []},
-        {"data": []},
+        [],
         day=date(2026, 12, 20),
         generated_at=datetime(2026, 12, 21, tzinfo=timezone.utc),
     )
