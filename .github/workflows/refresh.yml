@@ -199,10 +199,6 @@ jobs:
             --report reports/production-refresh.json
       - run: pytest -q
       - run: git diff --check
-      - uses: actions/upload-artifact@v4
-        with:
-          name: refresh-report
-          path: reports/production-refresh.json
       - name: Publish generated dictionary
         id: publish_dictionary
         run: |
