@@ -26,9 +26,10 @@
 @antv/g-lite
 @antv/g-math
 @antv/g-plugin-dragndrop
+@antv/graphlib
 @antv/util
+@aparajita/capacitor-biometric-auth
 @aparajita/capacitor-secure-storage
-@apidevtools/json-schema-ref-parser
 @apollo/client
 @apollo/usage-reporting-protobuf
 @apollo/utils.removealiases
@@ -63,6 +64,7 @@
 @aws-sdk/middleware-sdk-rds
 @aws-sdk/middleware-sdk-route53
 @aws-sdk/middleware-sdk-s3
+@aws-sdk/middleware-sdk-s3-control
 @aws-sdk/middleware-sdk-sqs
 @aws-sdk/middleware-sdk-sts
 @aws-sdk/middleware-sdk-transcribe-streaming
@@ -90,7 +92,6 @@
 @babel/compat-data
 @babel/core
 @babel/generator
-@babel/helper-annotate-as-pure
 @babel/helper-compilation-targets
 @babel/helper-create-class-features-plugin
 @babel/helper-create-regexp-features-plugin
@@ -100,7 +101,6 @@
 @babel/helper-skip-transparent-expression-wrappers
 @babel/helper-string-parser
 @babel/helper-validator-identifier
-@babel/helper-validator-option
 @babel/helper-wrap-function
 @babel/parser
 @babel/plugin-bugfix-safari-class-field-initializer-scope
@@ -118,10 +118,8 @@
 @babel/plugin-transform-react-jsx-self
 @babel/plugin-transform-react-jsx-source
 @babel/plugin-transform-regenerator
-@babel/plugin-transform-typescript
 @babel/plugin-transform-unicode-sets-regex
 @babel/preset-env
-@babel/preset-typescript
 @babel/runtime
 @babel/runtime-corejs2
 @babel/runtime-corejs3
@@ -141,6 +139,7 @@
 @capacitor/core
 @capacitor/ios
 @cfworker/json-schema
+@chakra-ui/button
 @changesets/cli
 @changesets/parse
 @changesets/types
@@ -191,6 +190,7 @@
 @ckeditor/ckeditor5-page-break
 @ckeditor/ckeditor5-paragraph
 @ckeditor/ckeditor5-paste-from-office
+@ckeditor/ckeditor5-react
 @ckeditor/ckeditor5-remove-format
 @ckeditor/ckeditor5-restricted-editing
 @ckeditor/ckeditor5-select-all
@@ -365,6 +365,7 @@
 @headlessui/tailwindcss
 @headlessui/vue
 @heroicons/react
+@heroicons/vue
 @heroui/react-utils
 @heroui/shared-utils
 @heroui/system
@@ -464,6 +465,7 @@
 @mui/types
 @mui/utils
 @mui/x-charts
+@mui/x-charts-pro
 @mui/x-charts-vendor
 @mui/x-data-grid
 @mui/x-data-grid-premium
@@ -525,11 +527,8 @@
 @open-draft/until
 @openai/codex-responses-api-proxy
 @opentelemetry/api
-@opentelemetry/core
-@opentelemetry/exporter-prometheus
 @opentelemetry/id-generator-aws-xray
 @opentelemetry/propagator-aws-xray
-@opentelemetry/semantic-conventions
 @panva/asn1.js
 @parcel/watcher
 @parcel/watcher-android-arm64
@@ -573,7 +572,10 @@
 @portabletext/sanity-bridge
 @preact/signals
 @primer/octicons
+@prisma/orm-family-sql
 @prisma/orm-framework
+@prisma/orm-postgres
+@prisma/orm-target-postgres
 @prisma/orm-toolchain
 @protobufjs/aspromise
 @protobufjs/base64
@@ -649,7 +651,6 @@
 @shopify/polaris-icons
 @shopify/polaris-tokens
 @simple-libs/stream-utils
-@sinclair/typebox
 @sindresorhus/merge-streams
 @sindresorhus/slugify
 @smithy/abort-controller
@@ -809,6 +810,7 @@
 @t3-oss/env-nextjs
 @tailwindcss/aspect-ratio
 @tailwindcss/node
+@tannin/postfix
 @tanstack/react-query
 @tanstack/react-store
 @tanstack/react-table
@@ -821,6 +823,7 @@
 @tiptap/vue-3
 @tiptap/y-tiptap
 @tootallnate/once
+@tracetail/vue
 @ts-rest/core
 @ts-rest/open-api
 @tsconfig/node10
@@ -890,7 +893,6 @@
 @turf/transform-translate
 @turf/triangle-grid
 @turf/voronoi
-@types/buffers
 @types/d3-timer
 @types/earcut
 @types/eslint
@@ -1273,6 +1275,7 @@ duplexify
 dynamic-dedupe
 earcut
 eastasianwidth
+ebec
 ebnf
 ecdsa-sig-formatter
 echarts
@@ -1343,7 +1346,6 @@ extension-port-stream
 extract-zip
 extsprintf
 eyes
-fancy-log
 fast-base64-decode
 fast-copy
 fast-deep-equal
@@ -1527,7 +1529,6 @@ import-meta-resolve
 indefinite
 indent-string
 inherits
-ink-select-input
 inquirer
 interpret
 into-stream
@@ -1657,6 +1658,7 @@ json-diff
 json-pointer
 json-stream-stringify
 json-stringify-nice
+json-stringify-pretty-compact
 json5
 jsonc-parser
 jsonpath-rfc9535
@@ -1736,7 +1738,6 @@ mailparser
 make-asynchronous
 make-dir
 makeerror
-manage-path
 map-age-cleaner
 map-obj
 mapbox-gl
@@ -1761,14 +1762,7 @@ merge-deep
 merge-stream
 meshline
 messageformat
-micromark
-micromark-util-character
-micromark-util-chunked
-micromark-util-classify-character
-micromark-util-combine-extensions
 micromark-util-events-to-acorn
-micromark-util-normalize-identifier
-micromark-util-symbol
 micromark-util-types
 micromatch
 mime
@@ -1950,6 +1944,7 @@ pidtree
 pify
 pino
 pino-std-serializers
+pinpoint
 piscina
 pixi.js
 pkginfo
@@ -2017,6 +2012,7 @@ punycode
 qrcode
 qrcode.vue
 qs
+quansync
 queue
 quick-format-unescaped
 quickjs-wasi
@@ -2048,15 +2044,18 @@ react-native
 react-native-iphone-x-helper
 react-native-quick-base64
 react-native-quick-crypto
+react-native-reanimated
 react-native-svg
 react-native-swipe-gestures
 react-native-web
+react-native-worklets
 react-paginate
 react-refresh
 react-remove-scroll
 react-resizable
 react-router
 react-router-dom
+react-router-dom-v5-compat
 react-rx
 react-spring
 react-style-singleton
@@ -2186,6 +2185,7 @@ split
 split-on-first
 split-string
 split2
+sql-template-strings
 sst
 stable-hash-x
 stackback
@@ -2320,7 +2320,6 @@ ts-tqdm
 tslib
 tsrs
 ttl-set
-turbo-stream
 turndown
 tw-animate-css
 twilio
@@ -2345,6 +2344,7 @@ uint8array-tools
 ulid
 unbox-primitive
 unc-path-regex
+unconfig-core
 undertaker-registry
 undici
 undici-types
@@ -2397,6 +2397,7 @@ validate.io-function
 validate.io-number
 value-or-promise
 vary
+vega-embed
 verkit
 version-range
 vfile
@@ -2409,7 +2410,6 @@ vite-plugin-rnw
 vite-plugin-vue-inspector
 vscode-jsonrpc
 vscode-languageserver-textdocument
-vscode-uri
 vue
 vue-component-meta
 vue-component-type-helpers
