@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.15.1",
-    "published_at": "2026-12-07T20:34:11.435382Z",
+    "version": "0.16.0",
+    "published_at": "2026-12-20T17:15:06.973088Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.15.1",
+  "dependency_version": "0.16.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,12 @@
       "requirement": "^60.1.0",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "arrow",
+      "requirement": "^60.1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "bytes",
@@ -53,55 +59,37 @@
     },
     {
       "name": "dataprof-core",
-      "requirement": "^0.15.1",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dataprof-csv",
-      "requirement": "^0.15.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "dataprof-db",
-      "requirement": "^0.15.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "dataprof-engines",
-      "requirement": "^0.15.1",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dataprof-json",
-      "requirement": "^0.15.1",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dataprof-metrics",
-      "requirement": "^0.15.1",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dataprof-parquet",
-      "requirement": "^0.15.1",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "dataprof-partial",
-      "requirement": "^0.15.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "dataprof-runtime",
-      "requirement": "^0.15.1",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
@@ -113,7 +101,7 @@
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.64.1",
+      "requirement": "^0.65.0",
       "kind": "build",
       "optional": false
     },
@@ -134,12 +122,6 @@
       "requirement": "^1.9",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "reqwest",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "serde",
@@ -166,29 +148,17 @@
       "optional": false
     },
     {
-      "name": "sqlx",
-      "requirement": "^0.9.1",
-      "kind": "build",
-      "optional": false
-    },
-    {
       "name": "tempfile",
       "requirement": "^3.24",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1.49",
-      "kind": "runtime",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

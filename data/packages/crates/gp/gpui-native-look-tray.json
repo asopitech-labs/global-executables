@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "gpui-native-look-tray",
+  "first_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-21T13:58:33.293683Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-21T13:58:33.293683Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gpui",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gpui-native-look-chrome",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "gpui-native-look-core",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gpui-native-look-kit",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tray-icon",
+      "requirement": "^0.25.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"dragonfly\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\"))"
+    },
+    {
+      "name": "tray-icon",
+      "requirement": "^0.25.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", windows))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

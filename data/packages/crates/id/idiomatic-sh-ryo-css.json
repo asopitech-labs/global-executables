@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.4",
-    "published_at": "2026-12-17T03:05:02.184462Z",
+    "version": "0.3.4",
+    "published_at": "2026-12-21T00:29:03.780791Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.4",
+  "dependency_version": "0.3.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,9 +34,21 @@
       "optional": false
     },
     {
-      "name": "idiomatic-sh-ryo-sdk",
-      "requirement": "^0.2.4",
+      "name": "idiomatic-sh-ryo-language",
+      "requirement": "^0.3.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "idiomatic-sh-ryo-language",
+      "requirement": "^0.3.4",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "=0.10.9",
+      "kind": "build",
       "optional": false
     },
     {
@@ -44,13 +56,19 @@
       "requirement": "=0.27.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "=3.27.0",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.9",
-    "published_at": "2026-03-26T12:05:57.707311Z",
+    "version": "2.0.1",
+    "published_at": "2026-12-21T15:47:35.223703Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.9",
+  "dependency_version": "2.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -76,6 +76,13 @@
       "optional": false
     },
     {
+      "name": "nix",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "notify",
       "requirement": "^8",
       "kind": "runtime",
@@ -91,6 +98,12 @@
       "name": "predicates",
       "requirement": "^3",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "process-wrap",
+      "requirement": "^9.1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -113,7 +126,7 @@
     },
     {
       "name": "rmcp",
-      "requirement": "^1.2",
+      "requirement": "^3.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -190,6 +203,12 @@
       "optional": false
     },
     {
+      "name": "toml_edit",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tower",
       "requirement": "^0.5",
       "kind": "runtime",
@@ -206,13 +225,20 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

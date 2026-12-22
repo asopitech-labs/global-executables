@@ -8,30 +8,36 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-18T01:11:04.538787Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-20T21:20:05.799285Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "grapheme-artifact",
-      "requirement": "^0.13.0",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "grapheme-runtime",
-      "requirement": "^0.13.0",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "grapheme-sdk",
-      "requirement": "^0.13.0",
+      "requirement": "^0.13.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "grapheme-stdlib",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "notify",
@@ -48,37 +54,37 @@
     },
     {
       "name": "rndr",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rndr_core",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rndr_render",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rndr_ui",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rndr_view",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rndr_view",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
@@ -111,14 +117,14 @@
       "requirement": "=0.2.130",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_arch = \"wasm32\")"
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
       "name": "web-sys",
       "requirement": "=0.3.107",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_arch = \"wasm32\")"
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
       "name": "web-time",
@@ -131,7 +137,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

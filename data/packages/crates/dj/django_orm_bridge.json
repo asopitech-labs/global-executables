@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.1",
-    "published_at": "2026-12-16T13:18:26.192075Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-21T20:31:46.619823Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.1",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -21,6 +21,12 @@
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "chrono",
@@ -40,6 +46,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.31",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "futures-util",
@@ -71,6 +84,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "regex-lite",
+      "requirement": "^0.1.9",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "rust_decimal",
@@ -118,6 +137,13 @@
     {
       "name": "tokio-tungstenite",
       "requirement": "^0.30",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.30",
       "kind": "runtime",
       "optional": true
     },
@@ -127,6 +153,12 @@
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "uuid",
@@ -161,13 +193,20 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

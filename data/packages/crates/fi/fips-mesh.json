@@ -8,22 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.4",
-    "published_at": "2026-12-16T22:41:24.277230Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-21T23:01:42.716029Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.4",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arc-swap",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "bech32",
-      "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
     },
@@ -59,6 +53,25 @@
       "optional": false
     },
     {
+      "name": "dispatch2",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "fips-core",
+      "requirement": "=0.6.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "fips-core",
+      "requirement": "=0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -67,12 +80,6 @@
     {
       "name": "hex",
       "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "hkdf",
-      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -94,12 +101,6 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
-    },
-    {
-      "name": "libm",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "mdns-sd",
@@ -130,15 +131,42 @@
     },
     {
       "name": "nostr",
-      "requirement": "^0.44",
+      "requirement": "^0.45.10",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nostr-sdk",
-      "requirement": "^0.44",
+      "requirement": "^0.45.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "nostr-sdk",
+      "requirement": "^0.45.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-bluetooth",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "portable-atomic",
@@ -240,7 +268,7 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.53.3",
       "kind": "runtime",
       "optional": false
     },
@@ -301,7 +329,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

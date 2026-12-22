@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-04T05:21:25.093790Z",
+    "version": "0.8.1",
+    "published_at": "2026-12-22T01:32:07.957771Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -85,19 +85,19 @@
     },
     {
       "name": "ikigai-discovery",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ikigai-embedded",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ikigai-engine",
-      "requirement": "^0.8.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
@@ -121,13 +121,13 @@
     },
     {
       "name": "ikigai-intake",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ikigai-ipc",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": true
     },
@@ -138,20 +138,26 @@
       "optional": false
     },
     {
-      "name": "ikigai-mcp",
+      "name": "ikigai-lisp",
       "requirement": "^0.7.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ikigai-mcp",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ikigai-quic",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ikigai-resolve",
-      "requirement": "^0.8.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
@@ -169,13 +175,13 @@
     },
     {
       "name": "ikigai-web",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ikigai-wire",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": true
     },
@@ -210,6 +216,18 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls-pemfile",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "serde_json",
@@ -252,13 +270,19 @@
       "requirement": "^0.8",
       "kind": "development",
       "optional": false
+    },
+    {
+      "name": "x509-parser",
+      "requirement": "^0.18",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

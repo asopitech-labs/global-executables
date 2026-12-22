@@ -8,41 +8,48 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.1.1-ces.10",
-    "published_at": "2026-12-18T13:08:12.064829Z",
+    "version": "1.2.8",
+    "published_at": "2026-12-21T20:40:37.217077Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.2.4",
+  "dependency_version": "1.2.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "acde-dirs",
-      "requirement": "=1.2.4",
+      "requirement": "=1.2.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acde-scene",
-      "requirement": "=0.1.0-git.69e5dd9",
+      "requirement": "=0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acde-wire",
-      "requirement": "=1.2.4",
+      "requirement": "=1.2.8",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "acde-wire",
+      "requirement": "=1.2.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "acdom",
-      "requirement": "=0.1.2",
+      "requirement": "=0.1.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acrender",
-      "requirement": "=0.1.2",
+      "requirement": "=0.1.5",
       "kind": "runtime",
       "optional": false
     },
@@ -99,6 +106,12 @@
     {
       "name": "bytemuck",
       "requirement": "=1.25.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "=1.12.2",
       "kind": "runtime",
       "optional": false
     },
@@ -267,8 +280,26 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "guillotiere",
+      "requirement": "=0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "half",
       "requirement": "=2.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hayro",
+      "requirement": "=0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hayro-cmap",
+      "requirement": "=0.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -309,6 +340,12 @@
       "optional": false
     },
     {
+      "name": "icu_properties",
+      "requirement": "=2.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "image",
       "requirement": "=0.25.10",
       "kind": "runtime",
@@ -322,7 +359,7 @@
     },
     {
       "name": "j8",
-      "requirement": "=0.6.3",
+      "requirement": "=0.6.10",
       "kind": "runtime",
       "optional": false
     },
@@ -338,6 +375,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "krilla",
+      "requirement": "=0.8.2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "kurbo",
@@ -403,6 +446,13 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "objc2-app-kit",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "objc2-audio-toolbox",
       "requirement": "=0.3.2",
       "kind": "runtime",
@@ -425,6 +475,13 @@
     },
     {
       "name": "objc2-core-foundation",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-graphics",
       "requirement": "=0.3.2",
       "kind": "runtime",
       "optional": false,
@@ -467,6 +524,20 @@
     },
     {
       "name": "objc2-io-kit",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-metal",
+      "requirement": "=0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-screen-capture-kit",
       "requirement": "=0.3.2",
       "kind": "runtime",
       "optional": false,
@@ -584,6 +655,12 @@
       "optional": false
     },
     {
+      "name": "polling",
+      "requirement": "=3.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pollster",
       "requirement": "=1.0.3",
       "kind": "runtime",
@@ -633,6 +710,12 @@
       "optional": false
     },
     {
+      "name": "rtc",
+      "requirement": "=0.21.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rusqlite",
       "requirement": "=0.43.0",
       "kind": "runtime",
@@ -653,7 +736,7 @@
     },
     {
       "name": "rustls",
-      "requirement": "=0.23.47",
+      "requirement": "=0.23.49",
       "kind": "runtime",
       "optional": false
     },
@@ -698,6 +781,20 @@
       "requirement": "=0.11.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sherpa-onnx",
+      "requirement": "=2.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "sherpa-onnx",
+      "requirement": "=2.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "signal-hook",
@@ -745,6 +842,12 @@
     {
       "name": "thiserror",
       "requirement": "=2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "=0.1.26",
       "kind": "runtime",
       "optional": false
     },
@@ -830,7 +933,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

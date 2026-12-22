@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.2.0",
-    "published_at": "2026-11-21T09:33:07.521264Z",
+    "version": "2.0.0",
+    "published_at": "2026-12-21T06:18:58.974737Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.2.0",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,26 +22,41 @@
       "optional": false
     },
     {
+      "name": "aws-lc-rs",
+      "requirement": "^1.20.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "bitcode",
       "requirement": "^0.6.9",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4.45",
+      "name": "blake3",
+      "requirement": "^1.8.9",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "chrono-tz",
-      "requirement": "^0.10.4",
-      "kind": "runtime",
+      "name": "cc",
+      "requirement": "^1.15.0",
+      "kind": "development",
       "optional": false
     },
     {
       "name": "clap",
-      "requirement": "^4.6.9",
+      "requirement": "^4.6.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "data-encoding",
+      "requirement": "^2.11.1",
       "kind": "runtime",
       "optional": false
     },
@@ -49,19 +64,68 @@
       "name": "directories",
       "requirement": "^6.0.0",
       "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-executor",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "iana-time-zone",
-      "requirement": "^0.1.65",
+      "name": "interprocess",
+      "requirement": "^2.4.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "interprocess",
+      "requirement": "^2.4.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "nutype",
-      "requirement": "^0.8.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9.119",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_vendor = \"apple\")))"
     },
     {
       "name": "proptest",
@@ -70,28 +134,83 @@
       "optional": false
     },
     {
-      "name": "rusqlite",
-      "requirement": "^0.43.0",
+      "name": "rpassword",
+      "requirement": "^7.5.5",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.44.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "same-file",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "serde",
-      "requirement": "^1.0.229",
+      "requirement": "^1.0.230",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.154",
+      "requirement": "^1.0.157",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sillok-core",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sillok-logging",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sillok-wire",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlcipher-src",
+      "requirement": "^422.0.0",
+      "kind": "development",
       "optional": false
     },
     {
       "name": "tempfile",
       "requirement": "^3.27.0",
-      "kind": "build",
-      "optional": false
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "thiserror",
@@ -100,14 +219,21 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.55.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "tracing",
-      "requirement": "^0.1.44",
+      "requirement": "^0.1.45",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tracing-subscriber",
-      "requirement": "^0.3.23",
+      "name": "unicode-normalization",
+      "requirement": "^0.1.26",
       "kind": "runtime",
       "optional": false
     },
@@ -118,17 +244,45 @@
       "optional": false
     },
     {
-      "name": "zstd",
-      "requirement": "^0.14.4",
+      "name": "uuid",
+      "requirement": "^1.29.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "widestring",
+      "requirement": "^1.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.101.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

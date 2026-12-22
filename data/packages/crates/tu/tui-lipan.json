@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.56.2",
-    "published_at": "2026-12-17T15:03:40.682222Z",
+    "version": "0.57.0",
+    "published_at": "2026-12-20T20:36:41.463482Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.56.2",
+  "dependency_version": "0.57.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,6 +52,12 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "console_error_panic_hook",
@@ -149,6 +155,12 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "lipan-render",
+      "requirement": "=0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "lipan-syntax",
       "requirement": "^0.2.0",
       "kind": "runtime",
@@ -156,7 +168,7 @@
     },
     {
       "name": "lipan-vt",
-      "requirement": "=0.1.1",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": true
     },
@@ -323,7 +335,7 @@
     },
     {
       "name": "tui-lipan-macro",
-      "requirement": "^0.56.2",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": false
     },
@@ -359,12 +371,6 @@
       "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "vte",
-      "requirement": "^0.15.0",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "wasm-bindgen",
@@ -423,7 +429,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

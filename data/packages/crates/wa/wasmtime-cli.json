@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "51.0.2",
-    "published_at": "2026-12-17T20:53:21.059056Z",
+    "version": "52.0.0",
+    "published_at": "2026-12-21T01:39:16.881953Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "51.0.2",
+  "dependency_version": "52.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -31,7 +31,7 @@
       "name": "async-trait",
       "requirement": "^0.1.89",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "backtrace",
@@ -48,8 +48,14 @@
     {
       "name": "bytes",
       "requirement": "^1.11.1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.11.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "bytesize",
@@ -71,37 +77,37 @@
     },
     {
       "name": "clap",
-      "requirement": "^4.5.48",
+      "requirement": "^4.6.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "clap_complete",
-      "requirement": "^4.5.58",
+      "requirement": "^4.6.8",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "cranelift-codegen",
-      "requirement": "^0.138.2",
+      "requirement": "^0.139.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cranelift-codegen",
-      "requirement": "^0.138.2",
+      "requirement": "^0.139.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "cranelift-native",
-      "requirement": "^0.138.2",
+      "requirement": "^0.139.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cranelift-reader",
-      "requirement": "^0.138.2",
+      "requirement": "^0.139.0",
       "kind": "build",
       "optional": false
     },
@@ -227,13 +233,13 @@
     },
     {
       "name": "pulley-interpreter",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "pulley-interpreter",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": true
     },
@@ -251,16 +257,16 @@
     },
     {
       "name": "rustix",
-      "requirement": "^1.1.4",
+      "requirement": "^1.1.6",
       "kind": "build",
       "optional": false,
       "target": "cfg(unix)"
     },
     {
       "name": "rustix",
-      "requirement": "^1.1.4",
+      "requirement": "^1.1.6",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(unix)"
     },
     {
@@ -291,7 +297,7 @@
       "name": "serde_json",
       "requirement": "^1.0.157",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "similar",
@@ -356,8 +362,14 @@
     {
       "name": "tracing",
       "requirement": "^0.1.41",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "walkdir",
@@ -367,157 +379,157 @@
     },
     {
       "name": "wasm-encoder",
-      "requirement": "^0.263.0",
+      "requirement": "^0.264.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "wasmparser",
-      "requirement": "^0.263.0",
+      "requirement": "^0.264.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wasmprinter",
-      "requirement": "^0.263.0",
+      "requirement": "^0.264.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "wasmtime",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wasmtime-cli-flags",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "wasmtime-environ",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wasmtime-internal-cache",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-internal-component-util",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "wasmtime-internal-cranelift",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-internal-debugger",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-internal-explorer",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-internal-gdbstub-component-artifact",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-internal-unwinder",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "wasmtime-wasi",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-wasi-config",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-wasi-http",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-wasi-keyvalue",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-wasi-nn",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-wasi-tls",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-wast",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "wasmtime-wast",
-      "requirement": "=51.0.2",
+      "requirement": "=52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wasmtime-wizer",
-      "requirement": "^51.0.2",
+      "requirement": "^52.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "wast",
-      "requirement": "^263.0.0",
+      "requirement": "^264.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "wat",
-      "requirement": "^1.263.0",
+      "requirement": "^1.264.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "wat",
-      "requirement": "^1.263.0",
+      "requirement": "^1.264.0",
       "kind": "runtime",
       "optional": true
     },
@@ -530,7 +542,7 @@
     },
     {
       "name": "wit-component",
-      "requirement": "^0.263.0",
+      "requirement": "^0.264.0",
       "kind": "build",
       "optional": false
     }
@@ -539,7 +551,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

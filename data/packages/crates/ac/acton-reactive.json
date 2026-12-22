@@ -8,42 +8,72 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "10.0.0",
-    "published_at": "2026-09-30T01:42:32.550354Z",
+    "version": "11.1.0",
+    "published_at": "2026-12-21T18:35:20.490218Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "10.0.0",
+  "dependency_version": "11.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "acton-consensus",
+      "requirement": "^11.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "acton-core",
+      "requirement": "^11.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "acton-ern",
-      "requirement": "^2",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "acton-executor",
+      "requirement": "^11.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acton-macro",
-      "requirement": "^10.0.0",
+      "requirement": "^11.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acton_test",
-      "requirement": "^10.0.0",
+      "requirement": "^11.1.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "ansi_term",
-      "requirement": "^0.12.1",
-      "kind": "build",
-      "optional": false
+      "name": "agent-uri",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "anyhow",
-      "requirement": "^1.0.82",
+      "requirement": "^1.0.105",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "async-io",
+      "requirement": "^2.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "async-lock",
+      "requirement": "^3.5.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "async-trait",
@@ -52,8 +82,14 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4.42",
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.8.2",
       "kind": "build",
       "optional": false
     },
@@ -64,14 +100,14 @@
       "optional": false
     },
     {
-      "name": "dashmap",
-      "requirement": "^6.1.0",
-      "kind": "runtime",
+      "name": "ctrlc",
+      "requirement": "^3.5.4",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "derive-new",
-      "requirement": "^0.7.0",
+      "name": "dashmap",
+      "requirement": "^6.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -88,28 +124,59 @@
       "optional": false
     },
     {
-      "name": "futures",
-      "requirement": "^0.3.30",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "futures",
-      "requirement": "^0.3.30",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "mti",
-      "requirement": "^1.0.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "mti",
-      "requirement": "^1.0.0",
+      "name": "event-listener",
+      "requirement": "^5.4.2",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3.34",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-rustls",
+      "requirement": "^0.26.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mti",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mti",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "nu-ansi-term",
+      "requirement": "^0.50.3",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "parking_lot",
@@ -120,12 +187,18 @@
     {
       "name": "rand",
       "requirement": "^0.9.1",
-      "kind": "runtime",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.12",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "rmp-serde",
-      "requirement": "^1.3.0",
+      "requirement": "^1.3.1",
       "kind": "runtime",
       "optional": true
     },
@@ -143,7 +216,19 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6.7",
       "kind": "runtime",
       "optional": true
     },
@@ -155,20 +240,14 @@
     },
     {
       "name": "tempfile",
-      "requirement": "^3.10.0",
+      "requirement": "^3.27.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "tokio",
-      "requirement": "^1.53.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tokio-util",
-      "requirement": "^0.7.10",
-      "kind": "runtime",
+      "name": "time",
+      "requirement": "^0.3.55",
+      "kind": "build",
       "optional": false
     },
     {
@@ -186,13 +265,39 @@
     {
       "name": "tracing-appender",
       "requirement": "^0.2.3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "tracing-subscriber",
       "requirement": "^0.3.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uds",
+      "requirement": "^0.4.2",
       "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"solaris\", target_os = \"illumos\"))"
+    },
+    {
+      "name": "unix-cred",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"openbsd\", target_os = \"netbsd\", target_os = \"freebsd\"))"
+    },
+    {
+      "name": "wasmi",
+      "requirement": "^2.0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wat",
+      "requirement": "^1.264.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -213,7 +318,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

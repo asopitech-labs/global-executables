@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-08T02:54:45.837121Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-21T02:10:21.834148Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -38,6 +38,13 @@
       "requirement": "^0.2.150",
       "kind": "runtime",
       "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_env = \"gnu\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.150",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
@@ -48,13 +55,13 @@
     },
     {
       "name": "reuben-a11y",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "reuben-core",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
@@ -75,7 +82,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

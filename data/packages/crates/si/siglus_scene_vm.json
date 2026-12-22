@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0",
-    "published_at": "2026-10-08T08:41:32.717337Z",
+    "version": "1.1.0",
+    "published_at": "2026-12-20T15:25:25.253188Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "1.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -61,21 +61,21 @@
     },
     {
       "name": "egui",
-      "requirement": "^0.28.1",
+      "requirement": "=0.36.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(any(target_os = \"horizon\", target_os = \"vita\")))"
     },
     {
       "name": "egui-wgpu",
-      "requirement": "^0.28.1",
+      "requirement": "=0.36.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(any(target_os = \"horizon\", target_os = \"vita\")))"
     },
     {
       "name": "eluna_rs",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -90,6 +90,12 @@
       "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "game-network",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "getrandom",
@@ -111,6 +117,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"horizon\")"
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"windows\", target_os = \"linux\"))"
     },
     {
       "name": "image",
@@ -200,7 +213,7 @@
     },
     {
       "name": "siglus_assets",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -219,6 +232,24 @@
     {
       "name": "ttf-parser",
       "requirement": "^0.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1.13.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.1.14",
       "kind": "runtime",
       "optional": false
     },
@@ -266,17 +297,24 @@
     },
     {
       "name": "wgpu",
-      "requirement": "^0.20",
+      "requirement": "=30.0.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
       "name": "wgpu",
-      "requirement": "^0.20",
+      "requirement": "=30.0.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(any(target_os = \"horizon\", target_os = \"vita\")))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "winit",
@@ -303,7 +341,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

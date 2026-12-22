@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-alpha.25",
-    "published_at": "2026-12-19T19:17:57.299900Z",
+    "version": "0.0.0-alpha.28",
+    "published_at": "2026-12-21T11:50:45.720492Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-alpha.25",
+  "dependency_version": "0.0.0-alpha.28",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,7 +24,19 @@
     {
       "name": "bytes",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "deno_core",
+      "requirement": "^0.414.0",
+      "kind": "development",
       "optional": true
     },
     {
@@ -60,8 +72,20 @@
     {
       "name": "h2",
       "requirement": "^0.4.21",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "h2",
+      "requirement": "^0.4.21",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "http",
@@ -204,87 +228,99 @@
     },
     {
       "name": "vaeljs-builtins",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "vaeljs-builtins",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vaeljs-dbapi",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-dts",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "build",
       "optional": false
     },
     {
       "name": "vaeljs-ffi",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "vaeljs-manifest",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vaeljs-messaging-core",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-module-policy",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vaeljs-napi",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-node-core",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
+      "kind": "development",
+      "optional": true
+    },
+    {
+      "name": "vaeljs-node-core",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-npm",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "build",
       "optional": false
     },
     {
       "name": "vaeljs-npm",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "vaeljs-remote",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vaeljs-sqlite",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "vaeljs-std",
-      "requirement": "=0.0.0-alpha.25",
+      "requirement": "=0.0.0-alpha.28",
       "kind": "runtime",
       "optional": false
     },
@@ -305,7 +341,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

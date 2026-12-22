@@ -8,13 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.10",
-    "published_at": "2026-12-18T23:46:31.121344Z",
+    "version": "0.1.18",
+    "published_at": "2026-12-22T01:34:30.695912Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.10",
+  "dependency_version": "0.1.18",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "dsa",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
     {
       "name": "js-sys",
       "requirement": "^0.3",
@@ -23,9 +44,43 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "leptris",
+      "requirement": "^1.10.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "p384",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "p521",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "quick-xml",
       "requirement": "^0.36",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "build",
       "optional": false
     },
     {
@@ -35,10 +90,24 @@
       "optional": false
     },
     {
+      "name": "rsa",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "sha2",
@@ -47,18 +116,32 @@
       "optional": false
     },
     {
+      "name": "teptris",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "wasm-bindgen",
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "yeptris",
+      "requirement": "^0.6.113",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

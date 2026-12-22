@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.18.1",
-    "published_at": "2026-12-19T01:08:46.044658Z",
+    "version": "0.20.0",
+    "published_at": "2026-12-21T09:18:38.973287Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.18.1",
+  "dependency_version": "0.20.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,13 +29,13 @@
     },
     {
       "name": "bombay-behavior",
-      "requirement": "^0.34.0",
+      "requirement": "^0.35.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bombay-behavior-actors",
-      "requirement": "^0.34.0",
+      "requirement": "^0.35.0",
       "kind": "runtime",
       "optional": false
     },
@@ -53,13 +53,13 @@
     },
     {
       "name": "bombay-engine",
-      "requirement": "^0.5.0",
+      "requirement": "^0.5.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bombay-macros",
-      "requirement": "^0.6.1",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
@@ -71,7 +71,7 @@
     },
     {
       "name": "bombay-zenoh",
-      "requirement": "=1.11.0",
+      "requirement": "=1.12.0",
       "kind": "runtime",
       "optional": true
     },
@@ -82,10 +82,22 @@
       "optional": true
     },
     {
+      "name": "bytes",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cesr-rs",
       "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ciborium",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "dhat",
@@ -96,14 +108,8 @@
     {
       "name": "futures-util",
       "requirement": "^0.3.34",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "futures-util",
-      "requirement": "^0.3.34",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "getrandom",
@@ -130,6 +136,13 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "loom",
       "requirement": "^0.7.2",
       "kind": "build",
@@ -151,13 +164,13 @@
     },
     {
       "name": "mnesis",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mnesis-store",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
@@ -216,6 +229,12 @@
       "optional": false
     },
     {
+      "name": "tokio-util",
+      "requirement": "^0.7.19",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tower",
       "requirement": "^0.5.3",
       "kind": "build",
@@ -244,7 +263,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

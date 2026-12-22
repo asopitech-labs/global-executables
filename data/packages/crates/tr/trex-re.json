@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-10-05T22:19:44.181940Z",
+    "version": "0.4.1",
+    "published_at": "2026-12-21T16:50:14.642517Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "flynnel",
-      "requirement": "^0.6",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": false
     },
@@ -46,10 +46,17 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "memmap2",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "notify",
@@ -71,8 +78,14 @@
     },
     {
       "name": "subetha-cxc",
-      "requirement": "^0.5.1",
-      "kind": "build",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "twox-hash",
+      "requirement": "^2.1.5",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -87,13 +100,19 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "xxhash-rust",
+      "requirement": "^0.8.19",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.0",
-    "published_at": "2026-12-12T14:55:24.165375Z",
+    "version": "0.17.0",
+    "published_at": "2026-12-20T16:22:19.034666Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "0.17.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "astral-tokio-tar",
       "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "astral_async_zip",
+      "requirement": "^0.0.24",
       "kind": "runtime",
       "optional": false
     },
@@ -41,7 +47,7 @@
     },
     {
       "name": "binstalk-types",
-      "requirement": "^0.13.0",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
     },
@@ -132,12 +138,6 @@
       "optional": false
     },
     {
-      "name": "rc-zip-sync",
-      "requirement": "^4.3.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "reqwest",
       "requirement": "^0.13.1",
       "kind": "runtime",
@@ -149,6 +149,24 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.49",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "^1.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -164,7 +182,7 @@
     },
     {
       "name": "tempfile",
-      "requirement": "^3.5.0",
+      "requirement": "^3.20.0",
       "kind": "runtime",
       "optional": false
     },
@@ -172,6 +190,12 @@
       "name": "thiserror",
       "requirement": "^2.0.11",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.55",
+      "kind": "build",
       "optional": false
     },
     {
@@ -205,9 +229,22 @@
       "optional": false
     },
     {
+      "name": "windows-sys",
+      "requirement": "^0.101.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "zeroize",
       "requirement": "^1.9.1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.10.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -221,7 +258,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

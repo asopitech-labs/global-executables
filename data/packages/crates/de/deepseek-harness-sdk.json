@@ -8,19 +8,31 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.5",
-    "published_at": "2026-12-19T12:32:32.912466Z",
+    "version": "0.2.6",
+    "published_at": "2026-12-21T13:21:23.808681Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.5",
+  "dependency_version": "0.2.6",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "nix",
       "requirement": "^0.29",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -47,6 +59,12 @@
       "optional": false
     },
     {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -70,7 +88,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

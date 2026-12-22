@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0-alpha.9",
-    "published_at": "2026-12-10T06:52:37.996862Z",
+    "version": "0.2.0-alpha.10",
+    "published_at": "2026-12-21T03:29:55.517126Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0-alpha.9",
+  "dependency_version": "0.2.0-alpha.10",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,13 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "foldhash",
@@ -32,6 +39,13 @@
       "requirement": "^0.2",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "schemars",
@@ -47,13 +61,13 @@
     },
     {
       "name": "tikv-jemallocator",
-      "requirement": "^0.7",
+      "requirement": "^0.8",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.54",
+      "requirement": "^1.55",
       "kind": "build",
       "optional": false
     }
@@ -62,7 +76,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

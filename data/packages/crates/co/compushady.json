@@ -8,13 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-alpha.3",
-    "published_at": "2026-11-28T08:50:51.314718Z",
+    "version": "1.0.0-alpha.5",
+    "published_at": "2026-12-21T08:27:35.218778Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0-alpha.3",
+  "dependency_version": "1.0.0-alpha.5",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anyrender",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "anyrender_vello_cpu",
+      "requirement": "^0.20.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(windows, target_os = \"macos\", target_os = \"linux\", target_os = \"freebsd\"))"
+    },
     {
       "name": "ash",
       "requirement": "^0.38",
@@ -30,6 +51,34 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "blitz-dom",
+      "requirement": "=0.3.0-beta.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "blitz-html",
+      "requirement": "=0.3.0-beta.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "blitz-paint",
+      "requirement": "=0.3.0-beta.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "blitz-traits",
+      "requirement": "=0.3.0-beta.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "block2",
       "requirement": "^0.6",
       "kind": "runtime",
@@ -37,11 +86,109 @@
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "cursor-icon",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "data-url",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "drm",
       "requirement": "^0.15",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "fontique",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hidapi",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "hidapi",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "hidapi",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "jpeg-encoder",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.104",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "keyboard-types",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "kurbo",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "libc",
@@ -76,7 +223,56 @@
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-core-media",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-core-video",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
       "name": "objc2-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-io-surface",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-io-surface",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
@@ -97,10 +293,38 @@
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
+      "name": "objc2-video-toolbox",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "parley",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "peniko",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "png",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "pollster",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "raw-window-handle",
@@ -109,10 +333,31 @@
       "optional": false
     },
     {
+      "name": "ruzstd",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "development",
       "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "skrifa",
+      "requirement": "^0.50",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "spirv-cross2",
@@ -127,17 +372,53 @@
       "optional": false
     },
     {
-      "name": "wgpu",
-      "requirement": "^30",
+      "name": "url",
+      "requirement": "^2",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "wgpu",
-      "requirement": "^30",
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.127",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4.77",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "=0.3.77",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3.104",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "weezl",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "windows",
@@ -151,13 +432,41 @@
       "requirement": "^0.30",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "zune-jpeg",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

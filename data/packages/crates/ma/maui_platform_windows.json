@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.1",
-    "published_at": "2026-12-18T18:55:24.861649Z",
+    "version": "0.9.5",
+    "published_at": "2026-12-21T21:24:28.552346Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.1",
+  "dependency_version": "0.9.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -79,35 +79,42 @@
     },
     {
       "name": "maui",
-      "requirement": ">=0.9.1",
+      "requirement": ">=0.9.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "maui",
+      "requirement": ">=0.9.5",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "maui_foundation",
-      "requirement": ">=0.9.1",
+      "requirement": ">=0.9.5",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "maui_renderer_d3d11",
-      "requirement": ">=0.9.1",
+      "requirement": ">=0.9.5",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "maui_scheduler",
-      "requirement": ">=0.9.1",
+      "requirement": ">=0.9.5",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12.1",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
@@ -122,6 +129,13 @@
     {
       "name": "raw-window-handle",
       "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.144",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
@@ -151,13 +165,6 @@
       "name": "which",
       "requirement": "^8",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"windows\")"
-    },
-    {
-      "name": "windows",
-      "requirement": "^0.62",
-      "kind": "build",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
     },
@@ -194,7 +201,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-18T09:42:08.108902Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-21T19:05:17.188483Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -98,27 +98,33 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "libc",
-      "requirement": "^0.2.191",
+      "name": "ndk-context",
+      "requirement": "^0.1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ndk-context",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "nsh-core",
-      "requirement": "^0.10.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nsh-engine",
-      "requirement": "^0.10.0",
+      "requirement": "^0.10.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "nsh-testing",
-      "requirement": "^0.10.0",
+      "requirement": "^0.10.1",
       "kind": "build",
       "optional": false
     },
@@ -283,7 +289,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

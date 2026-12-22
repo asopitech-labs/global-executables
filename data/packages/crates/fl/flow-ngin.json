@@ -8,30 +8,30 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.42",
-    "published_at": "2026-11-15T18:52:30.988581Z",
+    "version": "0.1.43",
+    "published_at": "2026-12-21T20:33:02.677165Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.42",
+  "dependency_version": "0.1.43",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
-      "requirement": "^1.0.104",
+      "requirement": "^1.0.105",
       "kind": "development",
       "optional": false
     },
     {
       "name": "anyhow",
-      "requirement": "^1.0.104",
+      "requirement": "^1.0.105",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "base64",
-      "requirement": "^0.22.1",
+      "requirement": "^0.23.1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "bytemuck",
@@ -54,7 +54,7 @@
     },
     {
       "name": "env_logger",
-      "requirement": "^0.11.11",
+      "requirement": "^0.11.13",
       "kind": "runtime",
       "optional": false
     },
@@ -108,8 +108,15 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "js-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "log",
-      "requirement": "^0.4.34",
+      "requirement": "^0.4.35",
       "kind": "runtime",
       "optional": false
     },
@@ -121,6 +128,19 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "rodio",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "scoped-tls",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tobj",
       "requirement": "^4.0.5",
       "kind": "runtime",
@@ -128,41 +148,41 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.53.2",
+      "requirement": "^1.54.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "wasm-bindgen",
-      "requirement": "^0.2.129",
+      "requirement": "^0.2.130",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "wasm-bindgen-futures",
-      "requirement": "^0.4.79",
+      "requirement": "^0.4.80",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "web-sys",
-      "requirement": "^0.3.106",
+      "requirement": "^0.3.107",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "wgpu",
-      "requirement": "^30.0.1",
+      "requirement": "^30.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wgpu",
-      "requirement": "^30.0.1",
+      "requirement": "^30.0.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -178,7 +198,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

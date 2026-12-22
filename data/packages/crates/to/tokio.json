@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.54.2",
-    "published_at": "2026-12-11T23:00:03.520119Z",
+    "version": "1.55.0",
+    "published_at": "2026-12-20T19:49:08.560082Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.54.2",
+  "dependency_version": "1.55.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -103,13 +103,13 @@
     },
     {
       "name": "mio",
-      "requirement": "^1.2.0",
+      "requirement": "^1.2.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mio",
-      "requirement": "^1.2.0",
+      "requirement": "^1.2.5",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(all(tokio_unstable, target_os = \"linux\"))"
@@ -129,14 +129,14 @@
     },
     {
       "name": "nix",
-      "requirement": "^0.31.0",
+      "requirement": "^0.32.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(all(unix, not(target_os = \"emscripten\")))"
     },
     {
       "name": "parking_lot",
-      "requirement": "^0.12.0",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": true
     },
@@ -155,7 +155,7 @@
     },
     {
       "name": "rand",
-      "requirement": "^0.9",
+      "requirement": "^0.10.3",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
@@ -235,17 +235,17 @@
       "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
     },
     {
-      "name": "windows-sys",
-      "requirement": "^0.61",
-      "kind": "build",
-      "optional": false,
+      "name": "windows-link",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
-      "kind": "runtime",
-      "optional": true,
+      "requirement": "^0.101",
+      "kind": "build",
+      "optional": false,
       "target": "cfg(windows)"
     }
   ],
@@ -253,7 +253,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

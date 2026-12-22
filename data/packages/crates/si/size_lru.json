@@ -8,148 +8,60 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.38",
-    "published_at": "2026-05-28T09:53:17.511813Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-21T15:50:54.379817Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.38",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aok",
-      "requirement": "^0.1.18",
+      "requirement": "^0.1",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "clru",
-      "requirement": "^0.6.3",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "criterion",
-      "requirement": "^0.8.2",
+      "name": "ctor",
+      "requirement": "^1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "fastrand",
-      "requirement": "^2.4.1",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "fastrand",
-      "requirement": "^2.4.1",
+      "requirement": "^2.5.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
-      "name": "hashlink",
-      "requirement": "^0.11.0",
-      "kind": "build",
+      "name": "ihash",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "js-sys",
-      "requirement": "^0.3.99",
+      "requirement": "^0.3",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.192",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "log",
-      "requirement": "^0.4.30",
+      "requirement": "^0.4",
       "kind": "build",
       "optional": false
     },
     {
       "name": "log_init",
-      "requirement": "^0.1.34",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "lru",
-      "requirement": "^0.18.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "mini-moka",
-      "requirement": "^0.10.3",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "moka",
-      "requirement": "^0.12.15",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "rand",
-      "requirement": "^0.10.1",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "rapidhash",
-      "requirement": "^4.4.1",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "rapidhash",
-      "requirement": "^4.4.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "schnellru",
-      "requirement": "^0.2.4",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "serde",
-      "requirement": "^1.0.228",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "sonic-rs",
-      "requirement": "^0.5.8",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "static_init",
-      "requirement": "^1.0.4",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tempfile",
-      "requirement": "^3.27.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "thiserror",
-      "requirement": "^2.0.18",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tikv-jemalloc-ctl",
-      "requirement": "^0.7.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tikv-jemallocator",
-      "requirement": "^0.7.0",
+      "requirement": "^0.1",
       "kind": "build",
       "optional": false
     },
@@ -157,20 +69,15 @@
       "name": "wasm-bindgen",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "zipf",
-      "requirement": "^7.0.2",
-      "kind": "build",
-      "optional": false
+      "optional": true,
+      "target": "wasm32-unknown-unknown"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "11.0.0",
-    "published_at": "2026-12-16T22:45:29.816281Z",
+    "version": "12.0.0",
+    "published_at": "2026-12-20T02:59:18.644914Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "11.0.0",
+  "dependency_version": "12.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,13 @@
     },
     {
       "name": "bald-args-common",
-      "requirement": "^2.2.0",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bald-args-diagnostics",
-      "requirement": "^4.0.0",
+      "requirement": "^5.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -41,7 +41,7 @@
     },
     {
       "name": "bald-args-values",
-      "requirement": "^26.0.0",
+      "requirement": "^28.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "bald-cache-path-policy",
-      "requirement": "^15.0.0",
+      "requirement": "^17.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -65,7 +65,7 @@
     },
     {
       "name": "bald-dynamic",
-      "requirement": "^5.0.0",
+      "requirement": "^7.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -83,19 +83,19 @@
     },
     {
       "name": "bald-input-cache-notes",
-      "requirement": "^4.0.0",
+      "requirement": "^5.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bald-input-cache-state",
-      "requirement": "^7.0.0",
+      "requirement": "^9.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bald-input-fingerprint",
-      "requirement": "^13.1.0",
+      "requirement": "^15.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -113,7 +113,7 @@
     },
     {
       "name": "bald-input-name",
-      "requirement": "^2.0.0",
+      "requirement": "^2.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -131,38 +131,38 @@
     },
     {
       "name": "bald-input-page-discard",
-      "requirement": "^1.0.0",
+      "requirement": "^2.0.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "bald-input-snapshots",
-      "requirement": "^6.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "bald-input-splice",
-      "requirement": "^4.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "bald-input-staged-transcode",
-      "requirement": "^3.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "bald-input-storage",
       "requirement": "^7.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "bald-input-splice",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-staged-transcode",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-storage",
+      "requirement": "^8.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "bald-input-types",
-      "requirement": "^13.0.0",
+      "requirement": "^16.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -174,7 +174,7 @@
     },
     {
       "name": "bald-performance-policy",
-      "requirement": "^2.1.0",
+      "requirement": "^2.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -186,7 +186,7 @@
     },
     {
       "name": "bald-resolve-types",
-      "requirement": "^14.0.0",
+      "requirement": "^16.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -198,13 +198,13 @@
     },
     {
       "name": "bald-script-text",
-      "requirement": "^2.0.0",
+      "requirement": "^2.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bald-script-types",
-      "requirement": "^9.0.0",
+      "requirement": "^11.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -216,13 +216,7 @@
     },
     {
       "name": "bald-wrap-rename",
-      "requirement": "^13.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "libc",
-      "requirement": "^0.2.186",
+      "requirement": "^15.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -231,6 +225,13 @@
       "requirement": "^0.9.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "rustc-hash",
@@ -249,7 +250,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

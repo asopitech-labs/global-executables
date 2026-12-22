@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-pre.8",
-    "published_at": "2026-11-23T08:43:55.548182Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-21T07:14:12.046323Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.39.0",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,12 +24,6 @@
     {
       "name": "bytes",
       "requirement": "^1.4.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "chrono",
-      "requirement": "^0.4.30",
       "kind": "runtime",
       "optional": false
     },
@@ -70,22 +64,54 @@
       "optional": true
     },
     {
+      "name": "lz4_flex",
+      "requirement": "^0.14.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rand",
       "requirement": "^0.8.5",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "rings-codec",
-      "requirement": "^0.39.0",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rings-network-policy",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rings-runtime",
-      "requirement": "^0.39.0",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rings-runtime",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -122,6 +148,12 @@
     {
       "name": "tokio",
       "requirement": "^1.32.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
       "kind": "runtime",
       "optional": true
     },
@@ -168,14 +200,14 @@
       "optional": true
     },
     {
-      "name": "webrtc",
-      "requirement": "=0.17.1",
+      "name": "webpki-roots",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "webrtc-sctp",
-      "requirement": "=0.17.1",
+      "name": "webrtc",
+      "requirement": "^0.17.3",
       "kind": "runtime",
       "optional": true
     }
@@ -184,7 +216,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.7",
-    "published_at": "2026-12-19T18:19:55.391355Z",
+    "version": "0.4.8",
+    "published_at": "2026-12-21T11:26:51.494042Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.7",
+  "dependency_version": "0.4.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bytes",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "courierust",
@@ -70,14 +70,14 @@
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(unix)"
+      "target": "cfg(windows)"
     },
     {
       "name": "libc",
-      "requirement": "^0.2",
+      "requirement": "^0.2.192",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(windows)"
+      "target": "cfg(unix)"
     },
     {
       "name": "mach2",
@@ -124,6 +124,12 @@
       "optional": true
     },
     {
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rustbinary",
       "requirement": "^0.1.10",
       "kind": "runtime",
@@ -154,6 +160,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(any(windows, target_os = \"ios\")))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tempfile",
@@ -212,7 +224,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

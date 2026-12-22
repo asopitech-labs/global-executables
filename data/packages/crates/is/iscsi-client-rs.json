@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.9",
-    "published_at": "2026-06-28T08:17:36.360172Z",
+    "version": "0.0.10",
+    "published_at": "2026-12-20T15:05:50.021585Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.9",
+  "dependency_version": "0.0.10",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0.103",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
       "kind": "runtime",
       "optional": false
     },
@@ -34,20 +40,14 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4.45",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "crc",
-      "requirement": "^3.4.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "crc32c",
       "requirement": "^0.6.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ctutils",
+      "requirement": "^0.4.5",
       "kind": "runtime",
       "optional": false
     },
@@ -82,10 +82,11 @@
       "optional": false
     },
     {
-      "name": "hex-literal",
-      "requirement": "^1.1.0",
+      "name": "loom",
+      "requirement": "^0.7.3",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(iscsi_loom)"
     },
     {
       "name": "md-5",
@@ -100,6 +101,12 @@
       "optional": false
     },
     {
+      "name": "profiling",
+      "requirement": "^1.0.18",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rand",
       "requirement": "^0.10.0",
       "kind": "runtime",
@@ -112,26 +119,32 @@
       "optional": false
     },
     {
-      "name": "serde_yaml",
-      "requirement": "^0.9.34",
+      "name": "serde-saphyr",
+      "requirement": "^2.1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serial_test",
-      "requirement": "^3.5.0",
-      "kind": "runtime",
+      "requirement": "^4.0.1",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "simd-json",
-      "requirement": "^0.17.0",
+      "requirement": "^0.19.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "thiserror",
       "requirement": "^2.0.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -176,7 +189,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

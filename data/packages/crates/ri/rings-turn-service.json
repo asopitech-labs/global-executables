@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-pre.8",
-    "published_at": "2026-11-23T08:48:54.419728Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-21T07:20:36.330159Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0-pre.8",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "anyhow",
-      "requirement": "^1.0.45",
-      "kind": "runtime",
-      "optional": true
-    },
     {
       "name": "async-trait",
       "requirement": "^0.1.77",
@@ -47,45 +41,63 @@
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "hex",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "js-sys",
       "requirement": "^0.3.98",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "rings-codec",
-      "requirement": "^1.0.0-pre.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rings-core",
-      "requirement": "^1.0.0-pre.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rings-network-policy",
-      "requirement": "^1.0.0-pre.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rings-node",
-      "requirement": "^1.0.0-pre.8",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rings-transport",
-      "requirement": "^1.0.0-pre.8",
+      "name": "rand",
+      "requirement": "^0.8.5",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "rings-codec",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rings-core",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rings-network-policy",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rings-node",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rings-rpc",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rings-transport",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rings-turn",
-      "requirement": "^1.0.0-pre.8",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -149,6 +161,12 @@
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1.50.0",
       "kind": "build",
@@ -207,13 +225,19 @@
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.8.1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

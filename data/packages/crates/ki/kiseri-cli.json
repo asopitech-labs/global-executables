@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-18T12:10:04.908082Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-20T21:54:07.742192Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,37 +29,55 @@
     },
     {
       "name": "kiseri",
-      "requirement": "^0.2.0",
+      "requirement": "^0.5.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "kiseri",
-      "requirement": "^0.2.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kiseri-libsql",
-      "requirement": "^0.2.0",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "kiseri-mysql",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "kiseri-postgres",
-      "requirement": "^0.2.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "kiseri-sqlite",
-      "requirement": "^0.2.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "kiseri-turso",
-      "requirement": "^0.2.0",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.49",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "^1.16.0",
       "kind": "runtime",
       "optional": true
     },
@@ -82,17 +100,29 @@
       "optional": false
     },
     {
+      "name": "tokio-postgres-rustls",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "toml",
       "requirement": "^1.2.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1.0.12",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

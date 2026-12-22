@@ -8,42 +8,60 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-alpha.11",
-    "published_at": "2026-10-28T08:10:43.375481Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-21T14:33:41.130465Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0-alpha.11",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0.104",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "clap",
       "requirement": "^4.6.7",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "enshwick",
-      "requirement": "=1.0.0-alpha.11",
-      "kind": "runtime",
+      "requirement": "=1.0.0",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "enshwick-gamedata",
-      "requirement": "=1.0.0-alpha.11",
+      "name": "enshwick-abi",
+      "requirement": "=1.0.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "enshwick-base",
+      "requirement": "=1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "enshwick-core",
+      "requirement": "=1.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "enshwick-gamedata",
+      "requirement": "=1.0.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "iced-x86",
       "requirement": "^1.21.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "insta",
@@ -55,25 +73,43 @@
       "name": "memchr",
       "requirement": "^2.8.3",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12.0",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "semver",
       "requirement": "^1.0.28",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde",
       "requirement": "^1.0.229",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde_json",
       "requirement": "^1.0.154",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "thiserror",
@@ -85,33 +121,33 @@
       "name": "toml",
       "requirement": "^1.1.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "toml_edit",
       "requirement": "^0.25.17",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61.2",
+      "requirement": "^0.101.0",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
       "name": "zip",
       "requirement": "^9.1.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

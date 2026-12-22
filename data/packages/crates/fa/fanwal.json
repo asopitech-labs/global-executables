@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "fanwal",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-21T08:11:56.051905Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.4.0",
+    "published_at": "2026-12-22T01:11:41.129846Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.4.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "compio",
+      "requirement": "^0.19.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(compio_sim))"
+    },
+    {
+      "name": "compio",
+      "requirement": "^0.19.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(compio_sim))"
+    },
+    {
+      "name": "compio-dst",
+      "requirement": "=0.19.2-dst.4",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(compio_sim)"
+    },
+    {
+      "name": "compio-dst",
+      "requirement": "=0.19.2-dst.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(compio_sim)"
+    },
+    {
+      "name": "fanwal-cache",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fanwal-codec",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fanwal-segment",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nanometer",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "=0.33.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "=0.33.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry_sdk",
+      "requirement": "=0.33.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

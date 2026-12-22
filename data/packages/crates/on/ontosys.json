@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.19.22",
-    "published_at": "2026-12-20T00:08:45.417117Z",
+    "version": "0.22.6",
+    "published_at": "2026-12-21T14:08:56.506301Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.19.22",
+  "dependency_version": "0.22.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,19 @@
       "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "hdt",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hdt",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "ignore",
@@ -80,6 +93,12 @@
       "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "spareval",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -140,7 +159,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.2.0",
-    "published_at": "2026-11-26T21:31:39.736885Z",
+    "version": "4.0.1",
+    "published_at": "2026-12-21T09:40:27.968540Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.2.0",
+  "dependency_version": "4.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aes-gcm",
       "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -64,6 +70,12 @@
       "requirement": "^0.11",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "ciborium",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "criterion",
@@ -152,31 +164,31 @@
     },
     {
       "name": "multi-base",
-      "requirement": "^1.0",
+      "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "multi-codec",
-      "requirement": "^2",
+      "requirement": "^4.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "multi-hash",
-      "requirement": "^4",
+      "requirement": "^5",
       "kind": "build",
       "optional": false
     },
     {
       "name": "multi-hash",
-      "requirement": "^4",
+      "requirement": "^5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "multi-sig",
-      "requirement": "^3",
+      "requirement": "^4",
       "kind": "runtime",
       "optional": false
     },
@@ -188,7 +200,7 @@
     },
     {
       "name": "multi-util",
-      "requirement": "^2",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -215,6 +227,12 @@
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "postcard",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "pq-mayo",
@@ -277,18 +295,6 @@
       "optional": true
     },
     {
-      "name": "serde_cbor_2",
-      "requirement": "^0.13.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "serde_cbor_2",
-      "requirement": "^0.13.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "serde_json",
       "requirement": "^1.0",
       "kind": "build",
@@ -338,7 +344,7 @@
     },
     {
       "name": "ssh-encoding",
-      "requirement": "^0.3",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -373,6 +379,18 @@
       "optional": false
     },
     {
+      "name": "vbare",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "vbare-compiler",
+      "requirement": "^0.2",
+      "kind": "development",
+      "optional": true
+    },
+    {
       "name": "vsss-rs",
       "requirement": "^6",
       "kind": "runtime",
@@ -395,7 +413,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.1",
-    "published_at": "2026-12-07T19:31:27.258431Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-21T22:28:17.732430Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.1",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "cc",
-      "requirement": "=1.11.3",
+      "requirement": "=1.14.0",
       "kind": "development",
       "optional": false
     },
@@ -89,6 +89,12 @@
       "target": "cfg(not(windows))"
     },
     {
+      "name": "once_cell",
+      "requirement": "^1.21.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "phantom-btls",
       "requirement": "=0.5.6-phantom.19",
       "kind": "runtime",
@@ -134,19 +140,19 @@
     },
     {
       "name": "phantom-profile",
-      "requirement": "=0.7.1",
+      "requirement": "=0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "phantom-quic-btls",
-      "requirement": "=0.7.1",
+      "requirement": "=0.8.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "phantom-quic-btls",
-      "requirement": "=0.7.1",
+      "requirement": "=0.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -170,7 +176,7 @@
     },
     {
       "name": "phantom-testkit",
-      "requirement": "=0.7.1",
+      "requirement": "=0.8.0",
       "kind": "build",
       "optional": false
     },
@@ -196,13 +202,13 @@
     },
     {
       "name": "rcgen",
-      "requirement": "=0.14.10",
+      "requirement": "=0.14.12",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rustls",
-      "requirement": "=0.23.46",
+      "requirement": "=0.23.49",
       "kind": "build",
       "optional": false
     },
@@ -256,7 +262,7 @@
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61.2",
+      "requirement": "^0.101.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -278,7 +284,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-20T11:52:19.736350Z",
+      "collected_at": "2026-12-22T13:26:41.201854Z",
       "method": "crates-io-database-dump"
     }
   ]
