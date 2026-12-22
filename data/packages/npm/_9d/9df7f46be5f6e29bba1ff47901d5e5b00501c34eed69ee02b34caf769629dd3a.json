@@ -1,0 +1,963 @@
+{
+  "schema_version": 1,
+  "ecosystem": "npm",
+  "package": "@deepseek-ai/dsh",
+  "first_version": {
+    "version": "0.0.1-rc.1",
+    "published_at": "2026-08-10T19:41:11.384000Z",
+    "source_url": "https://registry.npmjs.org/@deepseek-ai%2Fdsh"
+  },
+  "last_version": {
+    "version": "0.3.0-rc.4",
+    "published_at": "2026-12-17T12:17:16.542000Z",
+    "source_url": "https://registry.npmjs.org/@deepseek-ai%2Fdsh"
+  },
+  "dependency_version": "0.3.0-rc.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "@agentclientprotocol/sdk",
+      "requirement": "1.4.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis",
+      "requirement": "~4.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-include",
+      "requirement": "~1.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-loader",
+      "requirement": "~1.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-timer",
+      "requirement": "~1.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-acp",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-acp-app",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-instructions",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-loop",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-loop-testkit",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-preset",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-team",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-agent-tool-presentation",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-app-boot",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-atomic-write",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-attachment-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-base",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-bash-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-brand",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-agent-preset",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-connectors",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-cordis",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-client-ui-exec-host",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-cmdline",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-command-compact",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-command-goal",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-compaction-basic",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-compaction-tool-result-pruner",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-cordis-client-runner",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-credentials-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-cua-mcp",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-auth",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-deepseek-llm-api-extensions",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-auto-review",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-badge-skill-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-forge-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-inspector-profile",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-liveshare",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-ralph-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-session-search",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-session-titles-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-terminal-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-tool-worktree",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-experimental-voice-input-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-observation-policy",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-fs-sandbox",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-goal",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-goal-round-driver",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-headless",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-hmr",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-home-paths",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-hooks-claude-code",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-hooks-codex",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-frontend-static",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-host-webserver",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-http-proxy",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-jobs-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-latest-reminder",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-launch-environment",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-deepseek",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-deepseek-account",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-deepseek-api-key",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-mock-server",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-pi-ai",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-llm-replay",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-loader-smoke",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-mcp-client",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-mcp-resources",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-office-frame-forwarding-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-official-bundles",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-persona",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-plan-mode",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-manager",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-plugin-package-inventory-deepseek",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-pwsh-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-pwsh-sandbox",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-read-aloud-bundle",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-sandbox-policy",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-schedule",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-app",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-client",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-minimal",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-sdk-preset",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-auto-resume",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-checkpoint-policy",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-data-persisted",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-log-deepseek",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-persistence-jsonl",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-persistence-sqlite",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-projection",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-query",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-reference",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-session-store",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-settings",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-shell-env",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill-badge",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill-filesystem",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-skill-office",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-subagent",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-subagent-fork-in-process",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-subagent-spawn-in-process",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-subprocess-local",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-system-prompt",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-terminal",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-terminal-bash",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-time-context",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-timeline",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tmux-context",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-token-meter",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-agent-team",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-ask-user",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-bash",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-bash-persistent",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-cordis",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-fs",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-fs-search",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-goal",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-jobs",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-present",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-pwsh",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-pwsh-persistent",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-ralph",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-schedule",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-skill",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-str-replace-editor",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-subagent",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-subagent-control",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-testkit",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-todo",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-web",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-workflow",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tool-workspace-dependencies",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-tools",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-user-approval",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-util-bwrap",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-web-app",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-webhook",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-webhook-github",
+      "requirement": "0.3.0-rc.4",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/dsh-workflow-ptc",
+      "requirement": "0.3.0-rc.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/schemastery",
+      "requirement": "~3.20.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@types/js-yaml",
+      "requirement": "^4.0.9",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@types/ws",
+      "requirement": "8.18.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "ajv",
+      "requirement": "^8.20.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "commander",
+      "requirement": "^15.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "execa",
+      "requirement": "^10.0.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "js-yaml",
+      "requirement": "^4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "node-addon-require-builtin",
+      "requirement": "^0.1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ws",
+      "requirement": "8.21.3",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://registry.npmjs.org/@deepseek-ai%2Fdsh",
+      "collected_at": "2026-12-22T09:22:55.905714Z",
+      "method": "npm-full-packument"
+    }
+  ]
+}
