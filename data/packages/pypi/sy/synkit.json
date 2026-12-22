@@ -4,22 +4,40 @@
   "package": "synkit",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2025-02-21T10:46:47Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-02-21T10:46:47.845731Z",
+    "source_url": "https://pypi.org/pypi/synkit/json"
   },
   "last_version": {
     "version": "1.7.0",
-    "published_at": "2026-11-11T12:11:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-11T12:11:21.019684Z",
+    "source_url": "https://pypi.org/pypi/synkit/json"
   },
-  "dependency_version": "2.0.0b2",
+  "dependency_version": "1.7.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "flake8",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "graphviz",
       "requirement": "; extra == \"docs\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "joblib",
+      "requirement": ">=1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.9",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "myst-parser",
@@ -35,19 +53,55 @@
     },
     {
       "name": "numpy",
-      "requirement": ">=2.2.0; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": ">=1.5.3",
+      "requirement": ">=2.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "pandas",
+      "requirement": ">=2.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=12.3.0; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=13.0.0; python_version >= \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psutil",
+      "requirement": "<8,>=5.9; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pulp",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pulp",
+      "requirement": "; extra == \"milp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydata-sphinx-theme",
       "requirement": "; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": "; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -65,13 +119,13 @@
     },
     {
       "name": "requests",
-      "requirement": ">=2.32.3",
+      "requirement": ">=2.33.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "scikit-learn",
-      "requirement": ">=1.4.0",
+      "requirement": ">=1.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -130,18 +184,36 @@
       "optional": true
     },
     {
+      "name": "tomli",
+      "requirement": ">=2.0; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "torch",
-      "requirement": ">=2.2.0; extra == \"all\"",
+      "requirement": ">=2.13.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "tqdm",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4.4; python_version < \"3.11\"",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/synkit/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

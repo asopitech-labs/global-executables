@@ -4,15 +4,15 @@
   "package": "synth-code",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2026-12-05T15:48:12Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-05T15:48:12.573305Z",
+    "source_url": "https://pypi.org/pypi/synth-code/json"
   },
   "last_version": {
-    "version": "0.0.5",
-    "published_at": "2026-12-15T22:36:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.6",
+    "published_at": "2026-12-21T21:43:37.340313Z",
+    "source_url": "https://pypi.org/pypi/synth-code/json"
   },
-  "dependency_version": "0.0.5",
+  "dependency_version": "0.0.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "==4.16.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "atif",
+      "requirement": "==2.0.0; python_version >= \"3.12\" and extra == \"trajectories\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "certifi",
@@ -58,6 +64,24 @@
       "optional": false
     },
     {
+      "name": "mlx",
+      "requirement": "==0.32.5; (sys_platform == \"darwin\" and platform_machine == \"arm64\" and python_version >= \"3.12\") and extra == \"speech\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-whisper",
+      "requirement": "==0.4.3; (sys_platform == \"darwin\" and platform_machine == \"arm64\" and python_version >= \"3.12\") and extra == \"speech\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "==2.5.5; python_version >= \"3.12\" and extra == \"speech\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pydantic",
       "requirement": "==2.14.4",
       "kind": "runtime",
@@ -70,10 +94,22 @@
       "optional": false
     },
     {
+      "name": "scipy",
+      "requirement": "==1.18.1; python_version >= \"3.12\" and extra == \"speech\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "synth-ai",
       "requirement": "==0.44.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "synth-containers",
+      "requirement": ">=0.4.2.dev20260903; python_version >= \"3.12\" and extra == \"trajectories\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "synth-glyph",
@@ -97,9 +133,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/synth-code/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

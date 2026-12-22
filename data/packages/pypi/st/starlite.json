@@ -4,26 +4,26 @@
   "package": "starlite",
   "first_version": {
     "version": "0.0.1a0",
-    "published_at": "2021-12-06T21:15:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-12-06T21:15:20.395965Z",
+    "source_url": "https://pypi.org/pypi/starlite/json"
   },
   "last_version": {
     "version": "1.51.16",
-    "published_at": "2024-05-06T07:18:14Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-05-06T07:18:14.979329Z",
+    "source_url": "https://pypi.org/pypi/starlite/json"
   },
-  "dependency_version": "2.0.0a2",
+  "dependency_version": "1.51.16",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "alembic",
-      "requirement": "; extra == \"sqlalchemy\"",
+      "name": "aiomcache",
+      "requirement": "; extra == \"memcached\" or extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "anyio",
-      "requirement": "(>=3)",
+      "requirement": "<4,>=3",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "httpx",
-      "requirement": "(>=0.22)",
+      "requirement": ">=0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -65,31 +65,31 @@
     },
     {
       "name": "jinja2",
-      "requirement": "(>=3.1.2) ; extra == \"jinja\" or extra == \"standard\" or extra == \"full\"",
+      "requirement": ">=3.1.2; extra == \"jinja\" or extra == \"standard\" or extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "jsbeautifier",
-      "requirement": "; extra == \"cli\" or extra == \"standard\" or extra == \"full\"",
+      "requirement": "; extra == \"cli\" or extra == \"standard\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mako",
-      "requirement": "(>=1.2.4)",
+      "requirement": ">=1.2.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "msgspec",
-      "requirement": null,
+      "requirement": ">=0.11.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "multidict",
-      "requirement": "(>=6.0.2)",
+      "requirement": ">=6.0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -101,19 +101,25 @@
     },
     {
       "name": "picologging",
-      "requirement": "; extra == \"picologging\" or extra == \"full\"",
+      "requirement": "; extra == \"picologging\" or extra == \"standard\" or extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pydantic",
-      "requirement": null,
+      "requirement": "<2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic-factories",
       "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-openapi-schema",
+      "requirement": ">=1.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -137,13 +143,7 @@
     },
     {
       "name": "rich",
-      "requirement": "(>=13.0.0) ; extra == \"cli\" or extra == \"standard\" or extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sqlalchemy",
-      "requirement": "(>=2.0.4) ; extra == \"sqlalchemy\"",
+      "requirement": ">=13.0.0; extra == \"cli\" or extra == \"standard\" or extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
@@ -163,9 +163,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/starlite/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

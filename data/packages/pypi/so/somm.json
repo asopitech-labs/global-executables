@@ -4,17 +4,23 @@
   "package": "somm",
   "first_version": {
     "version": "0.6.1",
-    "published_at": "2026-07-03T13:42:50Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-07-03T13:42:50.903918Z",
+    "source_url": "https://pypi.org/pypi/somm/json"
   },
   "last_version": {
     "version": "0.35.0",
-    "published_at": "2026-12-17T21:07:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-17T21:07:13.270246Z",
+    "source_url": "https://pypi.org/pypi/somm/json"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "0.35.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "filelock",
+      "requirement": ">=3.16; extra == \"chatgpt\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "httpx",
       "requirement": ">=0.27",
@@ -28,13 +34,13 @@
       "optional": true
     },
     {
-      "name": "litellm",
-      "requirement": ">=1.50; extra == \"litellm\"",
+      "name": "opentelemetry-api",
+      "requirement": ">=1.20; extra == \"otel\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "opentelemetry-api",
+      "name": "opentelemetry-exporter-otlp-proto-http",
       "requirement": ">=1.20; extra == \"otel\"",
       "kind": "optional",
       "optional": true
@@ -58,8 +64,14 @@
       "optional": true
     },
     {
+      "name": "pyjwt",
+      "requirement": ">=2.10; extra == \"chatgpt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "somm-core",
-      "requirement": "==1.0.0",
+      "requirement": "==0.35.0",
       "kind": "runtime",
       "optional": false
     },
@@ -73,9 +85,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/somm/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

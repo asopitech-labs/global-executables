@@ -3,18 +3,24 @@
   "ecosystem": "pypi",
   "package": "statscore",
   "first_version": {
-    "version": "1.0.0",
-    "published_at": "2026-06-08T14:24:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.1",
+    "published_at": "2026-06-08T14:36:20.758077Z",
+    "source_url": "https://pypi.org/pypi/statscore/json"
   },
   "last_version": {
     "version": "0.0.3",
-    "published_at": "2026-06-08T20:36:02Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-06-08T20:36:02.807418Z",
+    "source_url": "https://pypi.org/pypi/statscore/json"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "0.0.3",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "matplotlib",
+      "requirement": ">=3.5",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "mypy",
       "requirement": ">=1.0; extra == \"dev\"",
@@ -24,6 +30,18 @@
     {
       "name": "numpy",
       "requirement": ">=1.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openpyxl",
+      "requirement": ">=3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1.3",
       "kind": "runtime",
       "optional": false
     },
@@ -50,14 +68,20 @@
       "requirement": ">=1.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "streamlit",
+      "requirement": ">=1.30; extra == \"ui\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/statscore/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

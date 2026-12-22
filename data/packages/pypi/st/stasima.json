@@ -4,20 +4,32 @@
   "package": "stasima",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2026-06-12T23:41:25Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-06-12T23:41:25.680017Z",
+    "source_url": "https://pypi.org/pypi/stasima/json"
   },
   "last_version": {
     "version": "0.3.6",
-    "published_at": "2026-12-13T01:10:11Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-13T01:10:11.457464Z",
+    "source_url": "https://pypi.org/pypi/stasima/json"
   },
-  "dependency_version": "1.0.2",
+  "dependency_version": "0.3.6",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "anyio",
+      "requirement": ">=4; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "mcp",
-      "requirement": ">=1.10",
+      "requirement": "<3,>=2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -26,14 +38,26 @@
       "requirement": "; extra == \"qr\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "starlette",
+      "requirement": ">=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.23",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/stasima/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

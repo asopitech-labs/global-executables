@@ -4,15 +4,15 @@
   "package": "streamviz-probe",
   "first_version": {
     "version": "0.2.0",
-    "published_at": "2026-12-18T08:48:42Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-18T08:48:42.084889Z",
+    "source_url": "https://pypi.org/pypi/streamviz-probe/json"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-18T08:48:42Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.4.2",
+    "published_at": "2026-12-21T08:04:16.391576Z",
+    "source_url": "https://pypi.org/pypi/streamviz-probe/json"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.4.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -42,6 +42,12 @@
     {
       "name": "etcd3",
       "requirement": ">=0.12; extra == \"etcd\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": ">=3.8; extra == \"datasets\"",
       "kind": "optional",
       "optional": true
     },
@@ -78,6 +84,12 @@
     {
       "name": "numpy",
       "requirement": ">=1.25; extra == \"report\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "obspy",
+      "requirement": ">=1.4; extra == \"datasets\"",
       "kind": "optional",
       "optional": true
     },
@@ -146,14 +158,20 @@
       "requirement": ">=0.4.4; sys_platform != \"win32\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": ">=1.10; extra == \"datasets\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/streamviz-probe/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

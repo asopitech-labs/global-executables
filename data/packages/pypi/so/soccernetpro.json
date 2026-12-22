@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "soccernetpro",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2025-11-21T08:21:51Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.1.dev1",
+    "published_at": "2025-11-25T19:59:08.480186Z",
+    "source_url": "https://pypi.org/pypi/soccernetpro/json"
   },
   "last_version": {
     "version": "0.0.1.dev14",
-    "published_at": "2026-02-24T14:34:31Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-02-24T14:34:31.162588Z",
+    "source_url": "https://pypi.org/pypi/soccernetpro/json"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.0.1.dev14",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,14 +22,20 @@
       "optional": false
     },
     {
-      "name": "datasets",
+      "name": "av",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "cupy-cuda12x",
+      "requirement": "; extra == \"localization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "decord",
-      "requirement": null,
+      "requirement": "; platform_system != \"Darwin\" and platform_machine != \"arm64\"",
       "kind": "runtime",
       "optional": false
     },
@@ -40,25 +46,19 @@
       "optional": false
     },
     {
-      "name": "fvcore",
+      "name": "nvidia-dali-cuda120",
+      "requirement": "; extra == \"localization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "omegaconf",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "iopath",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "numpy",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "PyYAML",
+      "name": "opencv-python",
       "requirement": null,
       "kind": "runtime",
       "optional": false
@@ -76,22 +76,34 @@
       "optional": false
     },
     {
+      "name": "tabulate",
+      "requirement": "; extra == \"localization\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "timm",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "torch",
-      "requirement": ">=2.0",
+      "name": "tokenizers",
+      "requirement": "==0.22.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "torchaudio",
+      "name": "torch",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "torch-geometric",
+      "requirement": "; extra == \"tracking\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "torchvision",
@@ -100,14 +112,8 @@
       "optional": false
     },
     {
-      "name": "tqdm",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "transformers",
-      "requirement": null,
+      "requirement": "==4.57.3",
       "kind": "runtime",
       "optional": false
     },
@@ -121,9 +127,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/soccernetpro/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

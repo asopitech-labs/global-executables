@@ -3,75 +3,201 @@
   "ecosystem": "pypi",
   "package": "socrates-ai",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2025-11-09T19:52:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.1",
+    "published_at": "2026-03-21T07:15:00.867589Z",
+    "source_url": "https://pypi.org/pypi/socrates-ai/json"
   },
   "last_version": {
     "version": "0.2.5",
-    "published_at": "2026-11-07T17:10:39Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-07T17:10:39.091063Z",
+    "source_url": "https://pypi.org/pypi/socrates-ai/json"
   },
-  "dependency_version": "8.0.0",
+  "dependency_version": "0.2.5",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "anthropic",
-      "requirement": ">=0.7.0",
+      "name": "aiosqlite",
+      "requirement": ">=0.19.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "asyncio",
-      "requirement": ">=3.4.3; extra == \"async\"",
+      "name": "alembic",
+      "requirement": ">=1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "anthropic",
+      "requirement": ">=0.40.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bandit",
+      "requirement": ">=1.7.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "bcrypt",
+      "requirement": ">=4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "black",
-      "requirement": ">=23.0; extra == \"dev\"",
+      "requirement": ">=24.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "chromadb",
-      "requirement": ">=0.3.0",
+      "requirement": ">=0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=41.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastapi",
+      "requirement": ">=0.100.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gitpython",
+      "requirement": ">=3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gunicorn",
+      "requirement": ">=21.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.24.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "isort",
-      "requirement": ">=5.12.0; extra == \"dev\"",
+      "requirement": ">=5.13.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain",
+      "requirement": ">=0.1.0; extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-anthropic",
+      "requirement": ">=0.1.0; extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langchain-community",
+      "requirement": ">=0.1.0; extra == \"langchain\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "langgraph",
+      "requirement": ">=0.1.0; extra == \"langgraph\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": ">=1.0; extra == \"dev\"",
+      "requirement": ">=1.8.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "PyPDF2",
-      "requirement": ">=3.0.0",
+      "name": "openclaw",
+      "requirement": ">=0.1.0; extra == \"openclaw\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "passlib",
+      "requirement": ">=1.7.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psycopg2-binary",
+      "requirement": ">=2.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "PyJWT",
+      "requirement": ">=2.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pypdf",
+      "requirement": ">=4.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pytest",
-      "requirement": ">=7.0; extra == \"dev\"",
+      "requirement": ">=9.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": ">=0.21.0; extra == \"dev\"",
+      "requirement": ">=0.24.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-cov",
-      "requirement": ">=4.0; extra == \"dev\"",
+      "requirement": ">=5.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-mock",
+      "requirement": ">=3.10.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -82,14 +208,158 @@
       "optional": false
     },
     {
+      "name": "python-dotenv",
+      "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-jose",
+      "requirement": ">=3.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "python-multipart",
+      "requirement": ">=0.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "redis",
+      "requirement": ">=5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "requests",
+      "requirement": ">=2.31.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ruff",
-      "requirement": ">=0.1.0; extra == \"dev\"",
+      "requirement": ">=0.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "safety",
+      "requirement": ">=2.3.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sentence-transformers",
-      "requirement": ">=2.2.0",
+      "requirement": ">=3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "slowapi",
+      "requirement": ">=0.1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socrates-ai",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "socratic-agents",
+      "requirement": ">=0.4.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-analyzer",
+      "requirement": ">=0.1.9; extra == \"extensions\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "socratic-analyzer",
+      "requirement": ">=0.1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-conflict",
+      "requirement": ">=0.1.5; extra == \"extensions\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "socratic-conflict",
+      "requirement": ">=0.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-docs",
+      "requirement": ">=0.2.1; extra == \"extensions\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "socratic-knowledge",
+      "requirement": ">=0.1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-learning",
+      "requirement": ">=0.2.0; extra == \"extensions\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "socratic-learning",
+      "requirement": ">=0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-maturity",
+      "requirement": ">=0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-morality",
+      "requirement": ">=0.0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-nexus",
+      "requirement": ">=0.4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-performance",
+      "requirement": ">=0.2.1; extra == \"extensions\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "socratic-performance",
+      "requirement": ">=0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socratic-workflow",
+      "requirement": ">=0.1.4; extra == \"extensions\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "socratic-workflow",
+      "requirement": ">=0.1.5",
       "kind": "runtime",
       "optional": false
     },
@@ -110,14 +380,32 @@
       "requirement": ">=1.0; extra == \"docs\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "types-requests",
+      "requirement": ">=2.31.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.23.0",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/socrates-ai/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

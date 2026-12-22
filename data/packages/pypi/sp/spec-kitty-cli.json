@@ -4,15 +4,15 @@
   "package": "spec-kitty-cli",
   "first_version": {
     "version": "0.2.20",
-    "published_at": "2025-11-02T22:45:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-11-02T22:45:36.679127Z",
+    "source_url": "https://pypi.org/pypi/spec-kitty-cli/json"
   },
   "last_version": {
     "version": "4.0.0rc8",
-    "published_at": "2026-11-09T16:03:22Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-09T16:03:22.589677Z",
+    "source_url": "https://pypi.org/pypi/spec-kitty-cli/json"
   },
-  "dependency_version": "4.2.0a1",
+  "dependency_version": "3.2.7",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,20 @@
       "optional": true
     },
     {
+      "name": "charset-normalizer",
+      "requirement": "<4,>=3.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "click",
+      "requirement": ">=8.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cryptography",
-      "requirement": ">=42.0",
+      "requirement": ">=50.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -64,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "hatchling",
+      "requirement": ">=1.27.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "httpx",
       "requirement": ">=0.28.1",
       "kind": "runtime",
@@ -74,6 +92,12 @@
       "requirement": ">=4.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "msgpack",
+      "requirement": ">=1.2.1; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "mutmut",
@@ -92,6 +116,12 @@
       "requirement": ">=23.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pip",
+      "requirement": ">=26.2; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pip-audit",
@@ -125,7 +155,7 @@
     },
     {
       "name": "pytest",
-      "requirement": ">=9.0.3; extra == \"test\"",
+      "requirement": "<9.1,>=9.0.3; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -136,14 +166,32 @@
       "optional": true
     },
     {
+      "name": "pytest-benchmark",
+      "requirement": ">=5.2.3; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest-cov",
       "requirement": ">=4.1.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "pytest-playwright",
+      "requirement": ">=0.7.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest-timeout",
       "requirement": ">=2.2.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.8.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -203,25 +251,25 @@
     },
     {
       "name": "spec-kitty-events",
-      "requirement": "==3.2.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "spec-kitty-runtime",
-      "requirement": "==0.4.3",
+      "requirement": "<7.0.0,>=6.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "spec-kitty-tracker",
-      "requirement": "==0.4.2",
+      "requirement": "<0.5,>=0.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "toml",
       "requirement": ">=0.10.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tomli-w",
+      "requirement": ">=1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -283,9 +331,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/spec-kitty-cli/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

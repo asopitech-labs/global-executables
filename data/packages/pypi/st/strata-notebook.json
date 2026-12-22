@@ -4,15 +4,15 @@
   "package": "strata-notebook",
   "first_version": {
     "version": "0.1.0a2",
-    "published_at": "2026-05-20T04:23:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-05-20T04:23:01.952291Z",
+    "source_url": "https://pypi.org/pypi/strata-notebook/json"
   },
   "last_version": {
     "version": "0.12.0rc1",
-    "published_at": "2026-11-26T02:03:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-26T02:03:13.244770Z",
+    "source_url": "https://pypi.org/pypi/strata-notebook/json"
   },
-  "dependency_version": "0.12.0rc1",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -70,16 +70,10 @@
       "optional": true
     },
     {
-      "name": "boto3",
+      "name": "botocore",
       "requirement": ">=1.35.0; extra == \"s3\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "cellgraph",
-      "requirement": "<0.5,>=0.4",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "cloudpickle",
@@ -89,13 +83,13 @@
     },
     {
       "name": "duckdb",
-      "requirement": ">=2.0; extra == \"sql-duckdb\"",
+      "requirement": ">=1.5.0; extra == \"sql-duckdb\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "duckdb",
-      "requirement": ">=2.0",
+      "requirement": ">=1.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -137,9 +131,9 @@
     },
     {
       "name": "infisicalsdk",
-      "requirement": ">=1.0.16; extra == \"infisical\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=1.0.16",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "jsonschema",
@@ -304,20 +298,8 @@
       "optional": false
     },
     {
-      "name": "uv",
-      "requirement": "<0.14,>=0.12",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "uvicorn",
       "requirement": ">=0.35.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "vestigo",
-      "requirement": "==0.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -331,9 +313,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/strata-notebook/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -4,17 +4,23 @@
   "package": "snowtools",
   "first_version": {
     "version": "2.0.1",
-    "published_at": "2024-06-26T12:23:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-06-26T12:23:13.815577Z",
+    "source_url": "https://pypi.org/pypi/snowtools/json"
   },
   "last_version": {
     "version": "2.0.5",
-    "published_at": "2026-09-24T13:38:53Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-09-24T13:38:53.688012Z",
+    "source_url": "https://pypi.org/pypi/snowtools/json"
   },
-  "dependency_version": "3.0.0b0",
+  "dependency_version": "2.0.5",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "bottleneck",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "bronx",
       "requirement": null,
@@ -29,51 +35,33 @@
     },
     {
       "name": "cartopy",
-      "requirement": "; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "cartopy",
       "requirement": "; extra == \"plot\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "certifi",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "cftime",
+      "name": "dask",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "epygram",
-      "requirement": ">=2.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "epygram",
+      "requirement": ">=2.0; extra == \"plot\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "footprints",
       "requirement": null,
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "graphviz",
-      "requirement": "; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "graphviz",
-      "requirement": "; extra == \"doc\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "matplotlib",
@@ -83,31 +71,7 @@
     },
     {
       "name": "matplotlib",
-      "requirement": "; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "matplotlib",
       "requirement": "; extra == \"plot\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mkjob",
-      "requirement": "; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mkjob",
-      "requirement": "; extra == \"doc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mkjob",
-      "requirement": "; extra == \"hpc\"",
       "kind": "optional",
       "optional": true
     },
@@ -131,19 +95,13 @@
     },
     {
       "name": "pandas",
-      "requirement": "<=2.3.2",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "psycopg2",
       "requirement": "; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "psycopg2",
-      "requirement": "; extra == \"allmf\"",
       "kind": "optional",
       "optional": true
     },
@@ -179,19 +137,7 @@
     },
     {
       "name": "rioxarray",
-      "requirement": "; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "rioxarray",
       "requirement": "; extra == \"plot\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scikit-learn",
-      "requirement": "; extra == \"hpc\"",
       "kind": "optional",
       "optional": true
     },
@@ -208,68 +154,8 @@
       "optional": false
     },
     {
-      "name": "sphinx",
-      "requirement": ">=4.3; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx",
-      "requirement": ">=4.3; extra == \"doc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-toolbox",
-      "requirement": "; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "sphinx-toolbox",
-      "requirement": "; extra == \"doc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vortex-gco",
-      "requirement": "; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vortex-gco",
-      "requirement": "; extra == \"doc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vortex-gco",
-      "requirement": "; extra == \"hpc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vortex-nwp",
-      "requirement": ">=2.4.2; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vortex-nwp",
-      "requirement": ">=2.4.2; extra == \"allmf\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vortex-nwp",
-      "requirement": ">=2.4.2; extra == \"hpc\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "vortex-olive",
-      "requirement": "; extra == \"hpc\"",
+      "name": "snowtools-crps",
+      "requirement": "; extra == \"scores\"",
       "kind": "optional",
       "optional": true
     },
@@ -283,9 +169,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/snowtools/json",
+      "collected_at": "2026-12-22T01:05:21.807105Z",
+      "method": "pypi-project-json"
     }
   ]
 }
