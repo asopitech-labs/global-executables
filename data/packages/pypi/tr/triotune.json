@@ -4,15 +4,15 @@
   "package": "triotune",
   "first_version": {
     "version": "0.1.1",
-    "published_at": "2026-10-19T07:33:27Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-10-19T07:33:27.128862Z",
+    "source_url": "https://pypi.org/pypi/triotune/json"
   },
   "last_version": {
-    "version": "0.1.7",
-    "published_at": "2026-12-17T09:20:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.8",
+    "published_at": "2026-12-22T13:32:23.280786Z",
+    "source_url": "https://pypi.org/pypi/triotune/json"
   },
-  "dependency_version": "0.1.7",
+  "dependency_version": "0.1.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,6 +36,12 @@
     {
       "name": "fastapi",
       "requirement": ">=0.100; extra == \"openai-proxy\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": "<1,>=0.28.1; extra == \"vision\"",
       "kind": "optional",
       "optional": true
     },
@@ -106,6 +112,12 @@
       "optional": false
     },
     {
+      "name": "Pillow",
+      "requirement": ">=10.0.1; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "prettytable",
       "requirement": "; extra == \"revisql\"",
       "kind": "optional",
@@ -148,6 +160,12 @@
       "optional": true
     },
     {
+      "name": "tiktoken",
+      "requirement": ">=0.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tomli",
       "requirement": "==2.3.0; python_version < \"3.11\"",
       "kind": "runtime",
@@ -166,16 +184,40 @@
       "optional": true
     },
     {
+      "name": "torch",
+      "requirement": ">=2.3; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": ">=0.18; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "tqdm",
       "requirement": "==4.70.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "transformers",
+      "requirement": ">=4.57.3; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ujson",
       "requirement": "; extra == \"revisql\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "xgrammar",
+      "requirement": ">=0.2.9",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "z3-solver",
@@ -187,9 +229,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/triotune/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

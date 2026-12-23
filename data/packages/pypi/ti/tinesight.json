@@ -3,23 +3,35 @@
   "ecosystem": "pypi",
   "package": "tinesight",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-01-11T16:26:45Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.2.dev1",
+    "published_at": "2026-01-12T03:13:10.722024Z",
+    "source_url": "https://pypi.org/pypi/tinesight/json"
   },
   "last_version": {
     "version": "0.0.16.dev4",
-    "published_at": "2026-10-03T02:21:36Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-10-03T02:21:36.740670Z",
+    "source_url": "https://pypi.org/pypi/tinesight/json"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.0.16",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "cryptography",
-      "requirement": ">=46.0.3",
+      "requirement": ">=44",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.28.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "opencv-python",
+      "requirement": ">=4.13.0.90; extra == \"video\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pycognito",
@@ -31,9 +43,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tinesight/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

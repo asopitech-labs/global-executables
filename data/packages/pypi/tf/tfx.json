@@ -4,20 +4,20 @@
   "package": "tfx",
   "first_version": {
     "version": "0.12.0rc0",
-    "published_at": "2019-03-02T01:03:35Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2019-03-02T01:03:35.623192Z",
+    "source_url": "https://pypi.org/pypi/tfx/json"
   },
   "last_version": {
-    "version": "1.21.0",
-    "published_at": "2026-06-18T04:12:46Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.22.0",
+    "published_at": "2026-12-22T01:18:40.680483Z",
+    "source_url": "https://pypi.org/pypi/tfx/json"
   },
-  "dependency_version": "1.21.0",
+  "dependency_version": "1.22.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "absl-py",
-      "requirement": "<2.0.0,>=0.9",
+      "requirement": "<3.0.0,>=0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -76,18 +76,6 @@
       "optional": true
     },
     {
-      "name": "flax",
-      "requirement": "<1; python_version < \"3.13\" and extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "flax",
-      "requirement": "<1; python_version < \"3.13\" and extra == \"flax\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "google-api-core",
       "requirement": "<3",
       "kind": "runtime",
@@ -128,30 +116,6 @@
       "requirement": "<2,>=1.28.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "jax",
-      "requirement": "<0.4.24; python_version < \"3.13\" and extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jax",
-      "requirement": "<0.4.24; python_version < \"3.13\" and extra == \"flax\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jaxlib",
-      "requirement": "<0.4.24; python_version < \"3.13\" and extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "jaxlib",
-      "requirement": "<0.4.24; python_version < \"3.13\" and extra == \"flax\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "jinja2",
@@ -263,13 +227,13 @@
     },
     {
       "name": "ml-metadata",
-      "requirement": "<1.22.0,>=1.21.0",
+      "requirement": "<1.23.0,>=1.22.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ml-pipelines-sdk",
-      "requirement": "==1.21.0",
+      "requirement": "==1.22.0",
       "kind": "runtime",
       "optional": false
     },
@@ -281,21 +245,9 @@
     },
     {
       "name": "numpy",
-      "requirement": "<3,>=1.16",
+      "requirement": "<3,>=2.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "optax",
-      "requirement": "<1; python_version < \"3.13\" and extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "optax",
-      "requirement": "<1; python_version < \"3.13\" and extra == \"flax\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "orjson",
@@ -329,7 +281,7 @@
     },
     {
       "name": "protobuf",
-      "requirement": "<7.0.0,>=6.0.0",
+      "requirement": "<8.0.0,>=6.31.1",
       "kind": "runtime",
       "optional": false
     },
@@ -341,9 +293,21 @@
     },
     {
       "name": "pyarrow",
-      "requirement": "<19,>=18; python_version >= \"3.13\"",
+      "requirement": "<19,>=18; python_version == \"3.13\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=22; python_version >= \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pymdown-extensions",
+      "requirement": "<11.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
@@ -395,7 +359,13 @@
     },
     {
       "name": "scikit-learn",
-      "requirement": "==1.5.2",
+      "requirement": "<2,>=1.6; python_version >= \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "==1.5.2; python_version < \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
@@ -419,19 +389,25 @@
     },
     {
       "name": "struct2tensor",
-      "requirement": "<0.53.0,>=0.52.0; extra == \"all\"",
+      "requirement": "<0.54.0,>=0.53.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "struct2tensor",
-      "requirement": "<0.53.0,>=0.52.0; extra == \"tf-ranking\"",
+      "requirement": "<0.54.0,>=0.53.0; extra == \"tf-ranking\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "tensorboard",
+      "requirement": "<2.23.0,>=2.22.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tensorflow",
-      "requirement": "<2.22,>=2.21.0",
+      "requirement": "<2.23,>=2.22.0",
       "kind": "runtime",
       "optional": false
     },
@@ -455,7 +431,7 @@
     },
     {
       "name": "tensorflow-data-validation",
-      "requirement": "<1.22.0,>=1.21.0",
+      "requirement": "<1.23.0,>=1.22.0",
       "kind": "runtime",
       "optional": false
     },
@@ -473,25 +449,25 @@
     },
     {
       "name": "tensorflow-model-analysis",
-      "requirement": "<0.53.0,>=0.52.0",
+      "requirement": "<0.54.0,>=0.53.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tensorflow-serving-api",
-      "requirement": "<2.22,>=2.19.1",
+      "requirement": "<2.23,>=2.22.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tensorflow-transform",
-      "requirement": "<1.22.0,>=1.21.0",
+      "requirement": "<1.23.0,>=1.22.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tfx-bsl",
-      "requirement": "<1.22.0,>=1.21.0",
+      "requirement": "<1.23.0,>=1.22.0",
       "kind": "runtime",
       "optional": false
     },
@@ -517,9 +493,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tfx/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -4,32 +4,32 @@
   "package": "TinyExp",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2025-12-26T10:10:55Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-12-26T10:10:55.694324Z",
+    "source_url": "https://pypi.org/pypi/TinyExp/json"
   },
   "last_version": {
-    "version": "0.2.3",
-    "published_at": "2026-12-09T02:03:55Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.3.1",
+    "published_at": "2026-12-20T08:25:53.314072Z",
+    "source_url": "https://pypi.org/pypi/TinyExp/json"
   },
-  "dependency_version": "0.2.3",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "accelerate",
-      "requirement": "; extra == \"pytorch\"",
+      "requirement": "; extra == \"accelerate\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "accelerate",
-      "requirement": "; extra == \"video\"",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "accelerate",
-      "requirement": "; extra == \"vit\"",
+      "name": "diffusers",
+      "requirement": ">=0.34; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -41,7 +41,25 @@
     },
     {
       "name": "ftfy",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ftfy",
       "requirement": "; extra == \"video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gymnasium",
+      "requirement": ">=1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gymnasium",
+      "requirement": ">=1.0; extra == \"rl\"",
       "kind": "optional",
       "optional": true
     },
@@ -53,15 +71,15 @@
     },
     {
       "name": "imageio",
-      "requirement": "; extra == \"video\"",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "loguru",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "imageio",
+      "requirement": "; extra == \"video\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "loguru",
@@ -89,13 +107,31 @@
     },
     {
       "name": "peft",
+      "requirement": ">=0.15; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "peft",
       "requirement": ">=0.15; extra == \"video\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pillow",
+      "requirement": ">=11.3; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
       "requirement": ">=11.3; python_version >= \"3.14\" and extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=11.3; python_version >= \"3.14\" and extra == \"rl\"",
       "kind": "optional",
       "optional": true
     },
@@ -119,37 +155,79 @@
     },
     {
       "name": "pysocks",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pysocks",
       "requirement": "; extra == \"swanlab\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "ray",
-      "requirement": "; python_version >= \"3.10\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; python_version >= \"3.10\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "ray",
-      "requirement": "<2.52; python_version < \"3.10\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; python_version >= \"3.10\" and extra == \"ray\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ray",
+      "requirement": "<2.52; python_version < \"3.10\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ray",
+      "requirement": "<2.52; python_version < \"3.10\" and extra == \"ray\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "redis",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rpds-py",
-      "requirement": ">=0.26; python_version >= \"3.14\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.26; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rpds-py",
+      "requirement": ">=0.26; python_version >= \"3.14\" and extra == \"ray\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "sentencepiece",
       "requirement": "; extra == \"video\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "swanlab",
+      "requirement": ">=0.10.6; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -160,10 +238,10 @@
       "optional": true
     },
     {
-      "name": "tabulate",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "timm",
+      "requirement": ">=1.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "timm",
@@ -173,7 +251,19 @@
     },
     {
       "name": "torch",
+      "requirement": "; python_version < \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
       "requirement": "; python_version < \"3.14\" and extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; python_version < \"3.14\" and extra == \"rl\"",
       "kind": "optional",
       "optional": true
     },
@@ -191,7 +281,19 @@
     },
     {
       "name": "torch",
+      "requirement": ">=2.13; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
       "requirement": ">=2.13; python_version >= \"3.14\" and extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.13; python_version >= \"3.14\" and extra == \"rl\"",
       "kind": "optional",
       "optional": true
     },
@@ -209,13 +311,31 @@
     },
     {
       "name": "torch",
+      "requirement": ">=2.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
       "requirement": ">=2.1; extra == \"video\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torchvision",
+      "requirement": "; python_version < \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
       "requirement": "; python_version < \"3.14\" and extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": "; python_version < \"3.14\" and extra == \"rl\"",
       "kind": "optional",
       "optional": true
     },
@@ -233,7 +353,19 @@
     },
     {
       "name": "torchvision",
+      "requirement": ">=0.28; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
       "requirement": ">=0.28; python_version >= \"3.14\" and extra == \"pytorch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": ">=0.28; python_version >= \"3.14\" and extra == \"rl\"",
       "kind": "optional",
       "optional": true
     },
@@ -250,16 +382,22 @@
       "optional": true
     },
     {
-      "name": "tqdm",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "trackio",
+      "requirement": "; python_version >= \"3.10\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "trackio",
-      "requirement": "; python_version >= \"3.10\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; python_version >= \"3.10\" and extra == \"trackio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.44.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "transformers",
@@ -269,17 +407,23 @@
     },
     {
       "name": "wandb",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wandb",
+      "requirement": "; extra == \"wandb\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/TinyExp/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

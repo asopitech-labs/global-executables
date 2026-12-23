@@ -4,22 +4,28 @@
   "package": "taskiq-flow",
   "first_version": {
     "version": "0.2.0",
-    "published_at": "2026-05-04T13:41:22Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-05-04T13:41:22.790610Z",
+    "source_url": "https://pypi.org/pypi/taskiq-flow/json"
   },
   "last_version": {
-    "version": "1.2.2",
-    "published_at": "2026-05-25T16:38:50Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "2.0.0",
+    "published_at": "2026-12-22T22:59:16.768309Z",
+    "source_url": "https://pypi.org/pypi/taskiq-flow/json"
   },
-  "dependency_version": "1.2.2",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiosqlite",
-      "requirement": ">=0.22.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.22.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiosqlite",
+      "requirement": ">=0.22.1; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "anyio",
@@ -40,16 +46,16 @@
       "optional": true
     },
     {
-      "name": "dogpile-cache",
-      "requirement": ">=1.5.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "fastapi",
+      "requirement": ">=0.136.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.136.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.136.1; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "flameprof",
@@ -71,9 +77,15 @@
     },
     {
       "name": "httpx",
-      "requirement": ">=0.28.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.28.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "httpx",
+      "requirement": ">=0.28.1; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "isort",
@@ -88,16 +100,28 @@
       "optional": true
     },
     {
-      "name": "mypy",
-      "requirement": ">=1.20.2",
-      "kind": "runtime",
-      "optional": false
+      "name": "networkx",
+      "requirement": ">=3.4.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "networkx",
-      "requirement": ">=3.4.2",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=3.4.2; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=3.4.2; extra == \"viz\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nicegui",
+      "requirement": "<5,>=4.2; extra == \"nicegui\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
@@ -119,9 +143,33 @@
     },
     {
       "name": "prometheus-client",
-      "requirement": ">=0.25.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.25.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.25.0; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-client",
+      "requirement": ">=0.25.0; extra == \"metrics\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9; extra == \"resources\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "py-spy",
@@ -143,9 +191,33 @@
     },
     {
       "name": "pydantic-settings",
-      "requirement": ">=2.14.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.14.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": ">=2.14.0; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": ">=2.14.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.8; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.8; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
@@ -179,9 +251,15 @@
     },
     {
       "name": "redis",
-      "requirement": ">=5.3.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=5.3.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": ">=5.3.1; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "ruff",
@@ -191,15 +269,27 @@
     },
     {
       "name": "slowapi",
-      "requirement": ">=0.1.9",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.1.9; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "slowapi",
+      "requirement": ">=0.1.9; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "sqlalchemy",
-      "requirement": ">=2.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
+      "requirement": ">=2.0; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "taskiq",
@@ -244,16 +334,16 @@
       "optional": true
     },
     {
-      "name": "typos",
-      "requirement": ">=1.46.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "uvicorn",
+      "requirement": ">=0.46.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvicorn",
-      "requirement": ">=0.46.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.46.0; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "xarray",
@@ -283,9 +373,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/taskiq-flow/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

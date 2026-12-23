@@ -4,38 +4,56 @@
   "package": "titiler-pgstac",
   "first_version": {
     "version": "0.1.0a0",
-    "published_at": "2021-09-07T18:17:23Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2021-09-07T18:17:23.509098Z",
+    "source_url": "https://pypi.org/pypi/titiler-pgstac/json"
   },
   "last_version": {
     "version": "3.2.2",
-    "published_at": "2026-11-19T21:38:21Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-19T21:38:21.533859Z",
+    "source_url": "https://pypi.org/pypi/titiler-pgstac/json"
   },
-  "dependency_version": "4.0.0",
+  "dependency_version": "3.2.2",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "fastapi",
-      "requirement": "<0.95,>=0.87",
+      "name": "cql2",
+      "requirement": ">=0.3.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "geojson-pydantic",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "httpx",
-      "requirement": "; extra == \"test\"",
+      "name": "opentelemetry-api",
+      "requirement": "; extra == \"telemetry\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pre-commit",
-      "requirement": "; extra == \"dev\"",
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": "; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-fastapi",
+      "requirement": "; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-instrumentation-logging",
+      "requirement": "; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "prometheus-fastapi-instrumentator",
+      "requirement": ">=8.0.2; extra == \"metrics\"",
       "kind": "optional",
       "optional": true
     },
@@ -58,62 +76,44 @@
       "optional": true
     },
     {
-      "name": "psycopg2",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
+      "name": "pydantic",
+      "requirement": "<3.0,>=2.4",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "pypgstac",
-      "requirement": "<0.8,>=0.6; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-pgsql",
-      "requirement": "; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
+      "name": "pydantic-settings",
+      "requirement": "~=2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "stac-pydantic",
-      "requirement": "==2.0.*",
+      "requirement": "<4,>=3.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "starlette",
-      "requirement": "<0.25,>=0.21.0",
+      "name": "starlette-cramjam",
+      "requirement": "<1.0,>=0.4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "titiler.core",
-      "requirement": "<0.12,>=0.11.6",
+      "name": "titiler-core",
+      "requirement": "<2.4,>=2.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "titiler.mosaic",
-      "requirement": "<0.12,>=0.11.6",
+      "name": "titiler-extensions",
+      "requirement": "<2.4,>=2.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "titiler-mosaic",
+      "requirement": "<2.4,>=2.2.1",
       "kind": "runtime",
       "optional": false
     }
@@ -121,9 +121,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/titiler-pgstac/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

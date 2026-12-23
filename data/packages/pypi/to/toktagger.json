@@ -4,17 +4,41 @@
   "package": "toktagger",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-03-10T15:13:44Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-03-10T15:13:44.024742Z",
+    "source_url": "https://pypi.org/pypi/toktagger/json"
   },
   "last_version": {
     "version": "0.4.1",
-    "published_at": "2026-12-02T13:18:11Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-02T13:18:11.920307Z",
+    "source_url": "https://pypi.org/pypi/toktagger/json"
   },
-  "dependency_version": "2025.0.0",
+  "dependency_version": "0.4.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "authlib",
+      "requirement": ">=1.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bump-my-version",
+      "requirement": ">=1.2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "canaille",
+      "requirement": ">=0.2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=48.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "fastapi",
       "requirement": null,
@@ -40,6 +64,36 @@
       "optional": false
     },
     {
+      "name": "httpx",
+      "requirement": ">=0.28.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": ">=1.22.0; extra == \"models\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "itsdangerous",
+      "requirement": ">=2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "joserfc",
+      "requirement": "<1.8,>=1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mlflow",
+      "requirement": ">=3.1.4; extra == \"models\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "mongita",
       "requirement": ">=1.2.0",
       "kind": "runtime",
@@ -47,7 +101,13 @@
     },
     {
       "name": "numpy",
-      "requirement": "<2",
+      "requirement": "<3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pandas",
+      "requirement": "<=3.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -59,7 +119,7 @@
     },
     {
       "name": "platformdirs",
-      "requirement": null,
+      "requirement": ">=4.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -71,19 +131,19 @@
     },
     {
       "name": "pyarrow",
-      "requirement": "<21",
+      "requirement": "<26",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pydantic-settings",
+      "requirement": ">=2.11.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pymongo",
       "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pyspark",
-      "requirement": ">=4.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -112,14 +172,20 @@
       "optional": false
     },
     {
-      "name": "sal",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "safetensors",
+      "requirement": ">=0.7.0; extra == \"models\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "sal-xarray",
       "requirement": ">=0.2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-image",
+      "requirement": ">=0.24.0",
       "kind": "runtime",
       "optional": false
     },
@@ -136,14 +202,20 @@
       "optional": false
     },
     {
+      "name": "shapely",
+      "requirement": ">=2.0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "torch",
       "requirement": "; extra == \"models\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "uda",
-      "requirement": null,
+      "name": "uda-mast",
+      "requirement": ">=1.4.1",
       "kind": "runtime",
       "optional": false
     },
@@ -152,6 +224,12 @@
       "requirement": ">=0.2.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ultralytics",
+      "requirement": "==8.4.98; extra == \"models\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvicorn",
@@ -167,7 +245,7 @@
     },
     {
       "name": "zarr",
-      "requirement": null,
+      "requirement": ">=3",
       "kind": "runtime",
       "optional": false
     }
@@ -175,9 +253,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/toktagger/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -4,20 +4,38 @@
   "package": "ttd-databricks",
   "first_version": {
     "version": "1.0.3",
-    "published_at": "2026-01-13T22:18:03Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-01-13T22:18:03.220524Z",
+    "source_url": "https://pypi.org/pypi/ttd-databricks/json"
   },
   "last_version": {
     "version": "0.6.1",
-    "published_at": "2026-09-11T20:35:51Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-09-11T20:35:51.612511Z",
+    "source_url": "https://pypi.org/pypi/ttd-databricks/json"
   },
-  "dependency_version": "1.0.5",
+  "dependency_version": "0.6.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "mypy",
       "requirement": ">=1.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": ">=1.0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=3.5; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -40,8 +58,14 @@
       "optional": true
     },
     {
+      "name": "setuptools",
+      "requirement": ">=63.4.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ttd-data",
-      "requirement": ">=0.0.1",
+      "requirement": "<0.4.0,>=0.3.0",
       "kind": "runtime",
       "optional": false
     }
@@ -49,9 +73,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/ttd-databricks/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

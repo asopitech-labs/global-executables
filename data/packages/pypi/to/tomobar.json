@@ -4,34 +4,34 @@
   "package": "tomobar",
   "first_version": {
     "version": "2024.8",
-    "published_at": "2024-08-28T13:36:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-08-28T13:36:01.801939Z",
+    "source_url": "https://pypi.org/pypi/tomobar/json"
   },
   "last_version": {
     "version": "2026.4.0.1",
-    "published_at": "2026-12-09T12:21:59Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-09T12:21:59.449203Z",
+    "source_url": "https://pypi.org/pypi/tomobar/json"
   },
-  "dependency_version": "1!1.0.1",
+  "dependency_version": "2026.4.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "astra-toolbox",
-      "requirement": ">=2.3.0",
+      "requirement": ">=2.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "black",
+      "requirement": "==26.10.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "cupy",
-      "requirement": null,
+      "requirement": ">=14",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "flake8",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "h5py",
@@ -46,8 +46,14 @@
       "optional": true
     },
     {
+      "name": "matplotlib",
+      "requirement": "; extra == \"visualisation\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
-      "requirement": null,
+      "requirement": ">=2",
       "kind": "runtime",
       "optional": false
     },
@@ -58,14 +64,14 @@
       "optional": false
     },
     {
-      "name": "pydocstyle",
-      "requirement": "; extra == \"dev\"",
+      "name": "pre-commit",
+      "requirement": "==4.6.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pyproject-flake8",
-      "requirement": "; extra == \"dev\"",
+      "name": "pyright",
+      "requirement": "==1.1.414; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -88,6 +94,12 @@
       "optional": true
     },
     {
+      "name": "ruff",
+      "requirement": "==0.16.7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "scikit-image",
       "requirement": null,
       "kind": "runtime",
@@ -98,20 +110,14 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "toml",
-      "requirement": "; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tomobar/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

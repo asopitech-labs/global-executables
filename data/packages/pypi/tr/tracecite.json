@@ -3,27 +3,51 @@
   "ecosystem": "pypi",
   "package": "tracecite",
   "first_version": {
-    "version": "0.1.0",
-    "published_at": "2026-08-27T13:25:51Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.2",
+    "published_at": "2026-11-02T05:29:03.819069Z",
+    "source_url": "https://pypi.org/pypi/tracecite/json"
   },
   "last_version": {
     "version": "0.0.8",
-    "published_at": "2026-12-05T22:21:29Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-05T22:21:29.565325Z",
+    "source_url": "https://pypi.org/pypi/tracecite/json"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.0.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "build",
-      "requirement": ">=1; extra == \"dev\"",
+      "requirement": ">=1.2; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "huggingface-hub",
+      "requirement": "<2,>=1.23; extra == \"evidence\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymupdf",
+      "requirement": "<2,>=1.28; extra == \"evidence\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": ">=7; extra == \"dev\"",
+      "requirement": "<9,>=8.4; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentence-transformers",
+      "requirement": "<6,>=5.6; extra == \"evidence\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlite-vec",
+      "requirement": "<0.2,>=0.1.9; extra == \"evidence\"",
       "kind": "optional",
       "optional": true
     }
@@ -31,9 +55,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tracecite/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

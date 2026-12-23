@@ -4,15 +4,15 @@
   "package": "tenant-rag",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2026-12-07T18:46:41Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-07T18:46:41.081580Z",
+    "source_url": "https://pypi.org/pypi/tenant-rag/json"
   },
   "last_version": {
     "version": "2.0.0b2",
-    "published_at": "2026-12-11T21:15:50Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-11T21:15:50.880422Z",
+    "source_url": "https://pypi.org/pypi/tenant-rag/json"
   },
-  "dependency_version": "2.0.0b2",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -88,6 +88,18 @@
       "optional": false
     },
     {
+      "name": "chromadb",
+      "requirement": ">=0.5.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "chromadb",
+      "requirement": ">=0.5.0; extra == \"vectorstores\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "cryptography",
       "requirement": "==50.0.1",
       "kind": "runtime",
@@ -137,7 +149,7 @@
     },
     {
       "name": "google-cloud-vision",
-      "requirement": "==3.16.0; extra == \"ocr\"",
+      "requirement": "==3.7.2; extra == \"ocr\"",
       "kind": "optional",
       "optional": true
     },
@@ -250,10 +262,10 @@
       "optional": false
     },
     {
-      "name": "opentelemetry-api",
-      "requirement": "<2,>=1.45.2; extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
+      "name": "orjson",
+      "requirement": "==3.12.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pandas",
@@ -286,40 +298,10 @@
       "optional": false
     },
     {
-      "name": "protobuf",
-      "requirement": "<8,>=6.33.5; extra == \"full\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "protobuf",
-      "requirement": "<8,>=6.33.5; extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "protobuf",
-      "requirement": "<8,>=6.33.5; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "protobuf",
-      "requirement": "<8,>=6.33.5; extra == \"vectorstores\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "psutil",
       "requirement": "==5.9.8",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "pyasn1",
-      "requirement": "<0.7,>=0.6.5; extra == \"ocr\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "pydantic",
@@ -365,25 +347,25 @@
     },
     {
       "name": "pytest",
-      "requirement": "==9.0.3; extra == \"dev\"",
+      "requirement": "==8.4.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "==9.0.3; extra == \"test\"",
+      "requirement": "==8.4.2; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": "==1.5.0; extra == \"dev\"",
+      "requirement": "==1.1.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": "==1.5.0; extra == \"test\"",
+      "requirement": "==1.1.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -437,19 +419,19 @@
     },
     {
       "name": "qdrant-client",
-      "requirement": "<2,>=1.19.1; extra == \"full\"",
+      "requirement": ">=1.9.0; extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "qdrant-client",
-      "requirement": "<2,>=1.19.1; extra == \"test\"",
+      "requirement": ">=1.9.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "qdrant-client",
-      "requirement": "<2,>=1.19.1; extra == \"vectorstores\"",
+      "requirement": ">=1.9.0; extra == \"vectorstores\"",
       "kind": "optional",
       "optional": true
     },
@@ -638,20 +620,14 @@
       "requirement": ">=0.21.0; sys_platform != \"win32\"",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "virtualenv",
-      "requirement": "<22,>=21.14.13; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tenant-rag/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

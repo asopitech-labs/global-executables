@@ -4,15 +4,15 @@
   "package": "tensorrt-llm",
   "first_version": {
     "version": "0.5.0",
-    "published_at": "2023-10-20T21:31:32Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-10-20T21:31:32.320120Z",
+    "source_url": "https://pypi.org/pypi/tensorrt-llm/json"
   },
   "last_version": {
-    "version": "1.4.0rc7",
-    "published_at": "2026-12-14T08:53:08Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.4.0rc8",
+    "published_at": "2026-12-21T05:40:12.619038Z",
+    "source_url": "https://pypi.org/pypi/tensorrt-llm/json"
   },
-  "dependency_version": "1.4.0rc7",
+  "dependency_version": "1.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,31 +29,19 @@
     },
     {
       "name": "aiperf",
-      "requirement": "==0.8.0; python_version < \"3.14\" and extra == \"devel\"",
+      "requirement": "==0.8.0; extra == \"devel\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "apache-tvm-ffi",
-      "requirement": "==0.1.13.post2; python_version < \"3.14\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "apache-tvm-ffi",
-      "requirement": "==0.1.13.post3; python_version >= \"3.14\"",
+      "requirement": "==0.1.13.post2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "backoff",
       "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "backports.zstd",
-      "requirement": ">=1.0.0; python_version < \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
@@ -90,12 +78,6 @@
     {
       "name": "cache-dit",
       "requirement": ">=1.3.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "certifi",
-      "requirement": ">=2026.10.18",
       "kind": "runtime",
       "optional": false
     },
@@ -143,7 +125,7 @@
     },
     {
       "name": "cupti-python",
-      "requirement": "<13.5,>=13.0; extra == \"devel\"",
+      "requirement": "<13.2,>=13.0; extra == \"devel\"",
       "kind": "optional",
       "optional": true
     },
@@ -209,25 +191,7 @@
     },
     {
       "name": "fastapi",
-      "requirement": "<0.140.0,>=0.136.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "filelock",
-      "requirement": "==3.20.3; python_version < \"3.11\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "filelock",
-      "requirement": ">=4.2.1; python_version >= \"3.11\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "fla-core",
-      "requirement": "==0.6.0",
+      "requirement": ">=0.136.3",
       "kind": "runtime",
       "optional": false
     },
@@ -238,8 +202,14 @@
       "optional": false
     },
     {
+      "name": "flash-linear-attention",
+      "requirement": "==0.5.2; extra == \"devel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "flashinfer-python",
-      "requirement": "==0.7.3",
+      "requirement": "==0.6.18",
       "kind": "runtime",
       "optional": false
     },
@@ -256,10 +226,10 @@
       "optional": false
     },
     {
-      "name": "gitpython",
-      "requirement": ">=3.1.55",
-      "kind": "runtime",
-      "optional": false
+      "name": "genai-perf",
+      "requirement": "==0.0.13; extra == \"devel\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "graphviz",
@@ -275,27 +245,21 @@
     },
     {
       "name": "grpcio",
-      "requirement": "<2,>=1.73.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "grpcio-health-checking",
-      "requirement": "<1.82,>=1.73.1",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "<2,>=1.67.1; extra == \"openengine\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "h5py",
-      "requirement": "==3.12.1; python_version < \"3.14\"",
+      "requirement": "==3.12.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "h5py",
-      "requirement": "==3.16.0; python_version >= \"3.14\"",
-      "kind": "runtime",
-      "optional": false
+      "name": "hf-transfer",
+      "requirement": "==0.1.9; extra == \"devel\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "jieba",
@@ -322,14 +286,14 @@
       "optional": false
     },
     {
-      "name": "jupyter_server",
-      "requirement": ">=2.21.0",
+      "name": "jupyterlab",
+      "requirement": ">=4.6.4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "jupyterlab",
-      "requirement": ">=4.6.4",
+      "name": "lark",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -353,7 +317,13 @@
     },
     {
       "name": "llguidance",
-      "requirement": "==1.7.6",
+      "requirement": "==0.7.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "llist",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -395,19 +365,7 @@
     },
     {
       "name": "mistral-common",
-      "requirement": ">=1.12.0; python_version < \"3.11\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "mistral-common",
-      "requirement": ">=1.13.0; python_version >= \"3.11\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "mistune",
-      "requirement": ">=3.3.0",
+      "requirement": ">=1.10.0",
       "kind": "runtime",
       "optional": false
     },
@@ -416,12 +374,6 @@
       "requirement": "<0.6.0,>=0.5.1; extra == \"mx\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "mooncake-transfer-engine-cuda13",
-      "requirement": "==0.3.14",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "mpi4py",
@@ -448,6 +400,12 @@
       "optional": false
     },
     {
+      "name": "mypy",
+      "requirement": "==1.19.1; extra == \"devel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "nanobind",
       "requirement": ">=2.9.0; extra == \"devel\"",
       "kind": "optional",
@@ -467,7 +425,7 @@
     },
     {
       "name": "nixl-cu13",
-      "requirement": "==1.5.2; extra == \"devel\"",
+      "requirement": "==1.4.0; extra == \"devel\"",
       "kind": "optional",
       "optional": true
     },
@@ -497,7 +455,7 @@
     },
     {
       "name": "nvidia-cuda-cupti",
-      "requirement": "<13.5,>=13.0; extra == \"devel\"",
+      "requirement": "<13.2,>=13.0; extra == \"devel\"",
       "kind": "optional",
       "optional": true
     },
@@ -515,19 +473,19 @@
     },
     {
       "name": "nvidia-cudnn-frontend",
-      "requirement": "<1.33,>=1.32.0",
+      "requirement": "<1.28,>=1.27.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nvidia-cutlass-dsl",
-      "requirement": "==4.8.0; python_version >= \"3.10\"",
+      "requirement": "==4.8.0.dev0; python_version >= \"3.10\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nvidia-matmul-heuristics",
-      "requirement": "==0.2.0.6; python_version >= \"3.10\"",
+      "requirement": "==0.1.0.27; python_version >= \"3.10\"",
       "kind": "runtime",
       "optional": false
     },
@@ -539,7 +497,7 @@
     },
     {
       "name": "nvidia-nccl-cu13",
-      "requirement": "<=2.32.6,>=2.30.7",
+      "requirement": "<=2.31.2,>=2.30.7",
       "kind": "runtime",
       "optional": false
     },
@@ -550,14 +508,14 @@
       "optional": false
     },
     {
-      "name": "openai",
-      "requirement": ">=3.26.0; extra == \"devel\"",
-      "kind": "optional",
-      "optional": true
+      "name": "omegaconf",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "openai",
-      "requirement": ">=1.108.1",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -566,6 +524,24 @@
       "requirement": "==0.0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "openengine-openengine-grpc-python",
+      "requirement": "==1.67.1.2.20260730172104+768a93c7b44e; extra == \"openengine\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openengine-openengine-protocolbuffers-pyi",
+      "requirement": "==31.1.0.2.20260730172104+768a93c7b44e; extra == \"openengine\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openengine-openengine-protocolbuffers-python",
+      "requirement": "==31.1.0.2.20260730172104+768a93c7b44e; extra == \"openengine\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opentelemetry-api",
@@ -584,6 +560,18 @@
       "requirement": ">=1.26.0; extra == \"devel\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "opentelemetry-semantic-conventions-ai",
+      "requirement": ">=0.4.1; extra == \"devel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "optimum",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "ordered-set",
@@ -671,7 +659,13 @@
     },
     {
       "name": "protobuf",
-      "requirement": "<7,>=6.33.6",
+      "requirement": "<7,>=6.31.1; extra == \"openengine\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "protobuf",
+      "requirement": "<7,>=6.30.2",
       "kind": "runtime",
       "optional": false
     },
@@ -680,6 +674,18 @@
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "pulp",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pybind11",
+      "requirement": "; extra == \"devel\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pybind11-stubgen",
@@ -694,16 +700,16 @@
       "optional": false
     },
     {
-      "name": "PyNvVideoCodec",
-      "requirement": ">=2.2.0",
+      "name": "pydantic-settings",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pyrefly",
-      "requirement": "==1.4.0; extra == \"devel\"",
-      "kind": "optional",
-      "optional": true
+      "name": "PyNvVideoCodec",
+      "requirement": ">=2.2.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pytest",
@@ -713,6 +719,12 @@
     },
     {
       "name": "pytest-asyncio",
+      "requirement": "; extra == \"devel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
       "requirement": "; extra == \"devel\"",
       "kind": "optional",
       "optional": true
@@ -761,7 +773,7 @@
     },
     {
       "name": "pytest-timeout",
-      "requirement": "==2.4.0; extra == \"devel\"",
+      "requirement": "; extra == \"devel\"",
       "kind": "optional",
       "optional": true
     },
@@ -785,21 +797,9 @@
     },
     {
       "name": "pyyaml",
-      "requirement": "<6.0.3,>=6.0.1; python_version < \"3.14\" and extra == \"devel\"",
+      "requirement": "<6.0.3,>=6.0.1; extra == \"devel\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "pyyaml",
-      "requirement": "<6.0.4,>=6.0.3; python_version >= \"3.14\" and extra == \"devel\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pyyaml",
-      "requirement": ">=6.0.1",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "pyzmq",
@@ -851,7 +851,7 @@
     },
     {
       "name": "sentencepiece",
-      "requirement": "<0.2.3,>=0.1.99",
+      "requirement": ">=0.1.99",
       "kind": "runtime",
       "optional": false
     },
@@ -875,25 +875,13 @@
     },
     {
       "name": "soundfile",
-      "requirement": ">=0.11",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "soupsieve",
-      "requirement": ">=2.8.4",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "starlette",
-      "requirement": ">=1.10.0; python_version >= \"3.11\"",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "starlette",
-      "requirement": ">=1.3.1; python_version < \"3.11\"",
+      "requirement": ">=1.3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -910,20 +898,14 @@
       "optional": false
     },
     {
-      "name": "tomli",
-      "requirement": ">=2; python_version < \"3.11\" and extra == \"devel\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "torch",
-      "requirement": "<=2.15.0,>=2.15.0a0",
+      "requirement": "<=2.14.0,>=2.14.0a0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "torch-c-dlpack-ext",
-      "requirement": "==0.1.5",
+      "requirement": "==0.1.3",
       "kind": "runtime",
       "optional": false
     },
@@ -940,12 +922,6 @@
       "optional": false
     },
     {
-      "name": "tornado",
-      "requirement": ">=6.5.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "transformers",
       "requirement": "==5.5.4",
       "kind": "runtime",
@@ -953,7 +929,7 @@
     },
     {
       "name": "triton",
-      "requirement": "==3.9.0",
+      "requirement": "==3.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -964,22 +940,10 @@
       "optional": true
     },
     {
-      "name": "typesafe-sdk",
-      "requirement": ">=0.5.7; extra == \"devel\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "typing-extensions",
       "requirement": "==4.15.0; extra == \"devel\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "urllib3",
-      "requirement": ">=2.8.0",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "uvicorn",
@@ -995,7 +959,7 @@
     },
     {
       "name": "xgrammar",
-      "requirement": "==0.2.8",
+      "requirement": "==0.1.32",
       "kind": "runtime",
       "optional": false
     }
@@ -1003,9 +967,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tensorrt-llm/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

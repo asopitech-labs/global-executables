@@ -4,34 +4,52 @@
   "package": "trtutils",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2023-11-08T23:33:03Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-11-08T23:33:03.244745Z",
+    "source_url": "https://pypi.org/pypi/trtutils/json"
   },
   "last_version": {
-    "version": "0.6.1",
-    "published_at": "2025-06-17T17:31:37Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.0.0",
+    "published_at": "2026-12-19T01:33:48.647949Z",
+    "source_url": "https://pypi.org/pypi/trtutils/json"
   },
-  "dependency_version": "0.6.1",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "bumpver",
-      "requirement": ">=2023.1126; extra == \"dev\"",
+      "name": "cuda-python",
+      "requirement": "==11.*; extra == \"cu11\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "cuda-python",
-      "requirement": ">=8.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==11.*; extra == \"jp5\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "cv2ext",
-      "requirement": ">=0.1.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "cuda-python",
+      "requirement": "==12.*; extra == \"cu12\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cuda-python",
+      "requirement": "==12.*; extra == \"jp6\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cuda-python",
+      "requirement": "==13.*; extra == \"cu13\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cuda-python",
+      "requirement": "==13.*; extra == \"jp7\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "furo",
@@ -41,25 +59,13 @@
     },
     {
       "name": "jetsontools",
-      "requirement": ">=0.1.0",
+      "requirement": "<2.0.0,>=1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "matplotlib",
-      "requirement": ">=3.0.0; extra == \"benchmark\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "matplotlib",
       "requirement": ">=3.0.0; extra == \"docs\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "mypy",
-      "requirement": ">=1.16.0; extra == \"ci\"",
       "kind": "optional",
       "optional": true
     },
@@ -71,33 +77,63 @@
     },
     {
       "name": "numba",
-      "requirement": ">=0.57.0; extra == \"jit\"",
+      "requirement": "<1.0.0,>=0.58.0; extra == \"jit\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "<2.2.0,>=1.19.0",
+      "requirement": "<3.0.0,>=1.19.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvidia-modelopt",
+      "requirement": ">=0.17.0; extra == \"quantize\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvtx",
+      "requirement": "==0.2.14; python_version == \"3.8\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvtx",
+      "requirement": ">=0.2.14; python_version >= \"3.9\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "onnx",
-      "requirement": ">=1.14.0; extra == \"benchmark\"",
+      "requirement": "<2.0.0,>=1.17.0; extra == \"onnx\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "onnxslim",
-      "requirement": ">=0.1.20; extra == \"benchmark\"",
+      "name": "onnx-graphsurgeon",
+      "requirement": "<1.0.0,>=0.5.8; extra == \"onnx\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "opencv-python",
-      "requirement": ">=4.8.0",
+      "requirement": "<6.0.0,>=4.8.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=21.0; extra == \"pytest\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=4.5.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pyclean",
@@ -106,20 +142,38 @@
       "optional": true
     },
     {
-      "name": "pyright",
-      "requirement": ">=1.1.348; extra == \"dev\"",
+      "name": "pytest",
+      "requirement": "<9.3,>=6.2.0; extra == \"pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest",
-      "requirement": ">=6.2.0; extra == \"test\"",
+      "name": "pytest-cov",
+      "requirement": ">=4.0; extra == \"pytest\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-timeout",
+      "requirement": ">=2.0; extra == \"pytest\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.0; extra == \"pytest\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "ruff",
-      "requirement": ">=0.11.13; extra == \"ci\"",
+      "requirement": "==0.17.7; extra == \"ci\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sahi",
+      "requirement": ">=0.11.31; extra == \"sahi\"",
       "kind": "optional",
       "optional": true
     },
@@ -136,26 +190,62 @@
       "optional": true
     },
     {
-      "name": "tensorrt",
-      "requirement": ">=8.0.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "tensorrt_cu11",
+      "requirement": ">=8.0.0; extra == \"cu11\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorrt_cu12",
+      "requirement": "<11,>=10.0.0; extra == \"cu12\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorrt_cu13",
+      "requirement": "<11,>=10.13.0; extra == \"cu13\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomli",
+      "requirement": ">=2.0.0; python_version < \"3.11\" and extra == \"pytest\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "torch",
-      "requirement": ">=2.0.0; extra == \"benchmark\"",
+      "requirement": ">=2.0.0; extra == \"torch\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchvision",
+      "requirement": ">=0.15.0; extra == \"torch\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "tqdm",
-      "requirement": ">=4.67.1",
+      "requirement": "<5.0.0,>=4.67.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "trtutils",
-      "requirement": "; extra == \"all\"",
+      "requirement": "; extra == \"axonn\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trtutils",
+      "requirement": "; extra == \"benchmark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trtutils",
+      "requirement": "; extra == \"compat\"",
       "kind": "optional",
       "optional": true
     },
@@ -166,14 +256,32 @@
       "optional": true
     },
     {
+      "name": "trtutils",
+      "requirement": "; extra == \"quantize\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trtutils",
+      "requirement": "; extra == \"sahi\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "trtutils",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "twine",
       "requirement": ">=4.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "types-tqdm",
-      "requirement": ">=4.67; extra == \"ci\"",
+      "name": "ty",
+      "requirement": "==1.4.0; extra == \"ci\"",
       "kind": "optional",
       "optional": true
     },
@@ -185,7 +293,7 @@
     },
     {
       "name": "ultralytics",
-      "requirement": ">=8.3.100; extra == \"benchmark\"",
+      "requirement": ">=8.3.100; extra == \"sahi\"",
       "kind": "optional",
       "optional": true
     },
@@ -194,14 +302,26 @@
       "requirement": ">=0.37.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "z3-solver",
+      "requirement": "<6.0.0,>=4.12.0; extra == \"axonn\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "z3-solver",
+      "requirement": "<6.0.0,>=4.12.0; extra == \"haxconn\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/trtutils/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

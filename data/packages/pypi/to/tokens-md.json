@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "tokens-md",
   "first_version": {
-    "version": "0.2.0",
-    "published_at": "2026-08-11T06:42:44Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.5",
+    "published_at": "2026-08-11T21:54:26.237798Z",
+    "source_url": "https://pypi.org/pypi/tokens-md/json"
   },
   "last_version": {
     "version": "0.0.18",
-    "published_at": "2026-08-23T00:49:08Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-23T00:49:08.328778Z",
+    "source_url": "https://pypi.org/pypi/tokens-md/json"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.0.18",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -82,8 +82,14 @@
       "optional": false
     },
     {
+      "name": "pymupdf",
+      "requirement": ">=1.28.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "pymupdf4llm",
-      "requirement": null,
+      "requirement": ">=1.28.2; platform_system != \"Windows\" or platform_machine != \"ARM64\"",
       "kind": "runtime",
       "optional": false
     },
@@ -154,6 +160,12 @@
       "optional": true
     },
     {
+      "name": "ruff",
+      "requirement": ">=0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "striprtf",
       "requirement": ">=0.0.26",
       "kind": "runtime",
@@ -205,9 +217,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tokens-md/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

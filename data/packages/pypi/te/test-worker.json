@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "test-worker",
   "first_version": {
-    "version": "1.0.0b1",
-    "published_at": "2024-11-04T15:36:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.0.0a1",
+    "published_at": "2024-11-06T21:16:00.789889Z",
+    "source_url": "https://pypi.org/pypi/test-worker/json"
   },
   "last_version": {
     "version": "1.0.0a41",
-    "published_at": "2025-04-21T18:34:33Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-04-21T18:34:33.872866Z",
+    "source_url": "https://pypi.org/pypi/test-worker/json"
   },
-  "dependency_version": "1.0.0b1",
+  "dependency_version": "1.0.0a41",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,19 @@
     },
     {
       "name": "azure-functions",
-      "requirement": "==1.22.0b4",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "azure-functions-durable",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "azure-monitor-opentelemetry",
+      "requirement": "; python_version >= \"3.8\" and extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -41,13 +47,13 @@
     },
     {
       "name": "azurefunctions-extensions-bindings-blob",
-      "requirement": "; extra == \"test-deferred-bindings\"",
+      "requirement": "==1.0.0b3; extra == \"test-deferred-bindings\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "azurefunctions-extensions-http-fastapi",
-      "requirement": "; extra == \"test-http-v2\"",
+      "requirement": "==1.0.0b2; extra == \"test-http-v2\"",
       "kind": "optional",
       "optional": true
     },
@@ -82,6 +88,18 @@
       "optional": true
     },
     {
+      "name": "grpcio",
+      "requirement": "~=1.70.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "grpcio-tools",
+      "requirement": "~=1.70.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "invoke",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
@@ -102,6 +120,12 @@
     {
       "name": "opencv-python",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": "; python_version >= \"3.8\" and extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -149,7 +173,7 @@
     },
     {
       "name": "pytest",
-      "requirement": "~=7.4.4; extra == \"dev\"",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -217,9 +241,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/test-worker/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

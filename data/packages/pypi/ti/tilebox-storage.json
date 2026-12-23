@@ -4,15 +4,15 @@
   "package": "tilebox-storage",
   "first_version": {
     "version": "0.24.0",
-    "published_at": "2024-08-12T13:50:41Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-08-12T13:50:41.735457Z",
+    "source_url": "https://pypi.org/pypi/tilebox-storage/json"
   },
   "last_version": {
-    "version": "0.71.0",
-    "published_at": "2026-12-17T14:11:41Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.72.0",
+    "published_at": "2026-12-21T15:21:11.870147Z",
+    "source_url": "https://pypi.org/pypi/tilebox-storage/json"
   },
-  "dependency_version": "0.71.0",
+  "dependency_version": "0.72.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "async-geotiff",
-      "requirement": null,
+      "requirement": ">=0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -40,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "odc-geo",
+      "requirement": ">=0.5; extra == \"geospatial\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyproj",
       "requirement": ">=3.4",
       "kind": "runtime",
@@ -50,6 +56,12 @@
       "requirement": ">=0.12.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rasterio",
+      "requirement": ">=1.4.3; extra == \"geospatial\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tenacity",
@@ -73,9 +85,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tilebox-storage/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

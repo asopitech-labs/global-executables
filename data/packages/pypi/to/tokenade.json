@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "tokenade",
   "first_version": {
-    "version": "3.5.0",
-    "published_at": "2026-06-14T19:05:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.0.0",
+    "published_at": "2026-07-09T21:02:35.147347Z",
+    "source_url": "https://pypi.org/pypi/tokenade/json"
   },
   "last_version": {
     "version": "1.3.0",
-    "published_at": "2026-08-19T21:12:49Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-19T21:12:49.208818Z",
+    "source_url": "https://pypi.org/pypi/tokenade/json"
   },
-  "dependency_version": "6.4.0",
+  "dependency_version": "1.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,6 +52,12 @@
       "optional": true
     },
     {
+      "name": "curl-cffi",
+      "requirement": ">=0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "flake8",
       "requirement": ">=6.0.0; extra == \"dev\"",
       "kind": "optional",
@@ -82,14 +88,38 @@
       "optional": true
     },
     {
+      "name": "mutmut",
+      "requirement": "<3,>=2.4.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "mypy",
       "requirement": ">=1.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "packaging",
+      "requirement": ">=21.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "paramiko",
+      "requirement": ">=3.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "playwright",
       "requirement": ">=1.40.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "plyvel",
+      "requirement": ">=1.5.0; sys_platform == \"linux\"",
       "kind": "runtime",
       "optional": false
     },
@@ -137,9 +167,15 @@
     },
     {
       "name": "pywin32",
-      "requirement": ">=306; extra == \"windows\"",
+      "requirement": ">=306; sys_platform == \"win32\" and extra == \"windows\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "pywin32",
+      "requirement": ">=306; sys_platform == \"win32\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "PyYAML",
@@ -155,9 +191,15 @@
     },
     {
       "name": "secretstorage",
-      "requirement": ">=3.3.3; extra == \"linux\"",
+      "requirement": ">=3.3.3; sys_platform == \"linux\" and extra == \"linux\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "secretstorage",
+      "requirement": ">=3.3.3; sys_platform == \"linux\"",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "textual",
@@ -175,9 +217,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tokenade/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }

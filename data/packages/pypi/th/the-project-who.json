@@ -4,17 +4,29 @@
   "package": "the-project-who",
   "first_version": {
     "version": "4.5.0",
-    "published_at": "2026-10-30T13:40:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-10-30T13:40:13.925205Z",
+    "source_url": "https://pypi.org/pypi/the-project-who/json"
   },
   "last_version": {
-    "version": "1.6.4",
-    "published_at": "2026-12-16T21:09:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.9.0",
+    "published_at": "2026-12-22T10:04:59.012530Z",
+    "source_url": "https://pypi.org/pypi/the-project-who/json"
   },
-  "dependency_version": "4.5.0",
+  "dependency_version": "1.9.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anthropic",
+      "requirement": ">=2.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": ">=4.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "bertopic",
       "requirement": ">=0.16.0; extra == \"ml\"",
@@ -22,14 +34,14 @@
       "optional": true
     },
     {
-      "name": "black",
-      "requirement": ">=24.2.0; extra == \"dev\"",
+      "name": "build",
+      "requirement": ">=1.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "chromadb",
-      "requirement": ">=0.4.24; extra == \"ml\"",
+      "requirement": ">=0.4.24; extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
@@ -46,14 +58,14 @@
       "optional": true
     },
     {
-      "name": "dspy-ai",
-      "requirement": ">=2.4.0; extra == \"ml\"",
-      "kind": "optional",
-      "optional": true
+      "name": "feedparser",
+      "requirement": ">=6.0.10",
+      "kind": "runtime",
+      "optional": false
     },
     {
-      "name": "feedparser",
-      "requirement": ">=6.0.10; extra == \"ml\"",
+      "name": "google-genai",
+      "requirement": ">=1.0.0; extra == \"gemini\"",
       "kind": "optional",
       "optional": true
     },
@@ -64,26 +76,38 @@
       "optional": false
     },
     {
-      "name": "litellm",
-      "requirement": ">=1.35.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "neo4j",
-      "requirement": ">=5.18.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "networkx",
-      "requirement": ">=3.2.0; extra == \"ml\"",
+      "name": "mypy",
+      "requirement": ">=1.9.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "neo4j",
+      "requirement": ">=5.18.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": ">=3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "numpy",
+      "requirement": ">=1.26.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "paddleocr",
       "requirement": ">=2.7.0; extra == \"ml\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=3.6.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -95,25 +119,25 @@
     },
     {
       "name": "pytest",
-      "requirement": ">=8.0.0; extra == \"dev\"",
+      "requirement": ">=8.0.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-asyncio",
-      "requirement": ">=0.23.0; extra == \"dev\"",
+      "requirement": ">=0.23.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-xdist",
+      "requirement": ">=3.6.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "python-dotenv",
       "requirement": ">=1.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "requests",
-      "requirement": ">=2.31.0",
       "kind": "runtime",
       "optional": false
     },
@@ -125,25 +149,31 @@
     },
     {
       "name": "ruff",
-      "requirement": ">=0.3.0; extra == \"dev\"",
+      "requirement": "<0.18,>=0.17; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "scholarly",
-      "requirement": ">=1.7.0; extra == \"ml\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "scikit-learn",
-      "requirement": ">=1.4.0; extra == \"ml\"",
+      "requirement": ">=1.7.0; extra == \"full\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "sentence-transformers",
-      "requirement": ">=2.5.0; extra == \"ml\"",
+      "requirement": ">=3.0.0; extra == \"local-embeddings\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "the-project-who",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": ">=5.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -154,14 +184,8 @@
       "optional": false
     },
     {
-      "name": "whisperx",
-      "requirement": ">=3.1.0; extra == \"ml\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "yt-dlp",
-      "requirement": ">=2024.3.10; extra == \"ml\"",
+      "requirement": ">=2024.3.10; extra == \"full\"",
       "kind": "optional",
       "optional": true
     }
@@ -169,9 +193,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/the-project-who/json",
+      "collected_at": "2026-12-22T23:38:18.554974Z",
+      "method": "pypi-project-json"
     }
   ]
 }
