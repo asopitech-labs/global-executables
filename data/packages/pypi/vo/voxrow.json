@@ -3,105 +3,111 @@
   "ecosystem": "pypi",
   "package": "voxrow",
   "first_version": {
-    "version": "0.9.2",
-    "published_at": "2020-09-21T02:45:40Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.9.9",
+    "published_at": "2020-09-21T09:58:13.072658Z",
+    "source_url": "https://pypi.org/pypi/voxrow/json"
   },
   "last_version": {
     "version": "0.10.0b1",
-    "published_at": "2026-12-05T01:21:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-05T01:21:52.362424Z",
+    "source_url": "https://pypi.org/pypi/voxrow/json"
   },
-  "dependency_version": "0.10.0b1",
+  "dependency_version": "0.9.37",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "boto3",
-      "requirement": "; extra == \"storage\"",
+      "name": "apache-airflow",
+      "requirement": "; python_version > \"3.7.13\" and extra == \"airflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "apache-airflow",
+      "requirement": "==2.3.4; python_version == \"3.7.13\" and extra == \"airflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "apache-airflow-providers-docker",
+      "requirement": "==3.1.0; extra == \"airflow\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "beautifulsoup4",
+      "requirement": "; extra == \"scrape\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cloudscraper",
+      "requirement": "; extra == \"scrape\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "cryptography",
-      "requirement": "; extra == \"cryptography\"",
+      "requirement": ">=3.2.1; extra == \"query\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "duckdb",
-      "requirement": "==2.0.0; extra == \"not-supported-by-vercel\"",
+      "name": "flask-jwt-extended",
+      "requirement": "; extra == \"flask\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "esdk-obs-python",
-      "requirement": "==3.26.6; extra == \"storage\"",
+      "name": "Flask-SQLAlchemy",
+      "requirement": "; extra == \"flask\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "google-cloud-bigquery",
-      "requirement": "; extra == \"database\"",
+      "name": "Flask-WTF",
+      "requirement": "; extra == \"flask\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "google-cloud-storage",
-      "requirement": "; extra == \"storage\"",
+      "name": "Jinja2",
+      "requirement": "; extra == \"query\"",
       "kind": "optional",
       "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": "; extra == \"http\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pandas",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "psycopg2-binary",
-      "requirement": "; extra == \"database\"",
+      "requirement": "; extra == \"postgres\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pyarrow",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pydantic",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pydantic-settings",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rich",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sqlmodel",
-      "requirement": "; extra == \"database\"",
+      "name": "requests",
+      "requirement": "; extra == \"geospatial\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "typer",
-      "requirement": "; extra == \"cli\"",
+      "name": "selenium",
+      "requirement": "; extra == \"scrape\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "SQLAlchemy",
+      "requirement": "==1.4.46; extra == \"query\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sshtunnel",
+      "requirement": "; extra == \"query\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "webdriver-manager",
+      "requirement": "; extra == \"scrape\"",
       "kind": "optional",
       "optional": true
     }
@@ -109,9 +115,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/voxrow/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

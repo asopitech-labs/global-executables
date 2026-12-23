@@ -4,22 +4,28 @@
   "package": "wellcomeml",
   "first_version": {
     "version": "2020.5.0",
-    "published_at": "2020-05-18T11:14:34Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2020-05-18T11:14:34.882644Z",
+    "source_url": "https://pypi.org/pypi/wellcomeml/json"
   },
   "last_version": {
     "version": "2.0.3",
-    "published_at": "2022-03-21T15:07:32Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2022-03-21T15:07:32.798302Z",
+    "source_url": "https://pypi.org/pypi/wellcomeml/json"
   },
-  "dependency_version": "2021.2.1",
+  "dependency_version": "2.0.3",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "black",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "bokeh",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "bokeh",
+      "requirement": "; extra == 'core'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "boto3",
@@ -28,68 +34,152 @@
       "optional": false
     },
     {
+      "name": "click",
+      "requirement": "(<8.0,>=7.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "click",
+      "requirement": "(<8.0,>=7.0) ; extra == 'spacy'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "cython",
       "requirement": null,
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "flake8",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "gensim",
+      "requirement": "(<=4.0.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "gensim",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(<=4.0.0) ; extra == 'core'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "nervaluate",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nervaluate",
+      "requirement": "; extra == 'core'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "numpy",
-      "requirement": "(==1.19.2)",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(<1.20,>=1.19.2) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "(<1.20,>=1.19.2) ; extra == 'tensorflow'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pandas",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pandas",
+      "requirement": "; extra == 'core'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scikit-learn",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "; extra == 'core'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scipy",
-      "requirement": "(==1.4.1)",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scipy",
+      "requirement": "; extra == 'core'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "spacy",
-      "requirement": "(==3.0.0)",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "(==3.0.6) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "spacy",
+      "requirement": "(==3.0.6) ; extra == 'spacy'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tensorflow",
-      "requirement": "(==2.4.0) ; extra == 'deep-learning'",
+      "requirement": "(==2.4.0) ; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow",
+      "requirement": "(==2.4.0) ; extra == 'tensorflow'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow-addons",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tensorflow-addons",
+      "requirement": "; extra == 'tensorflow'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tokenizers",
+      "requirement": "; extra == 'transformers'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "torch",
-      "requirement": "; extra == 'deep-learning'",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torch",
+      "requirement": "; extra == 'torch'",
       "kind": "optional",
       "optional": true
     },
@@ -101,7 +191,13 @@
     },
     {
       "name": "transformers",
-      "requirement": "; extra == 'deep-learning'",
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": "; extra == 'transformers'",
       "kind": "optional",
       "optional": true
     },
@@ -113,17 +209,23 @@
     },
     {
       "name": "umap-learn",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == 'all'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "umap-learn",
+      "requirement": "; extra == 'core'",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/wellcomeml/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

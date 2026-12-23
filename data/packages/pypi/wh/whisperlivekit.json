@@ -4,15 +4,15 @@
   "package": "whisperlivekit",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2025-03-19T14:12:55Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-03-19T14:12:55.642722Z",
+    "source_url": "https://pypi.org/pypi/whisperlivekit/json"
   },
   "last_version": {
-    "version": "0.2.28",
-    "published_at": "2026-11-22T01:12:15Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.2.29",
+    "published_at": "2026-12-22T08:32:05.567305Z",
+    "source_url": "https://pypi.org/pypi/whisperlivekit/json"
   },
-  "dependency_version": "0.2.28",
+  "dependency_version": "0.2.29",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "deepgram-sdk",
-      "requirement": "==7.8.1; extra == \"test\"",
+      "requirement": "==7.24.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -94,6 +94,12 @@
       "optional": true
     },
     {
+      "name": "mcp",
+      "requirement": "<3,>=2.3; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "mistral-common",
       "requirement": "; extra == \"voxtral-hf\"",
       "kind": "optional",
@@ -107,7 +113,13 @@
     },
     {
       "name": "mlx",
-      "requirement": "<0.32,>=0.31.2; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx-llm-mt\"",
+      "requirement": "<0.33,>=0.32.4; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx-llm-mt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx",
+      "requirement": ">=0.11.0; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx-qwen3-asr\"",
       "kind": "optional",
       "optional": true
     },
@@ -137,13 +149,25 @@
     },
     {
       "name": "mlx-audio",
-      "requirement": "<0.6,>=0.5.1; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"nemotron-mlx-asr\"",
+      "requirement": "<0.7,>=0.6.10; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"diarization-mlx-sortformer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-audio",
+      "requirement": "<0.7,>=0.6.10; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"nemotron-mlx-asr\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mlx-lm",
-      "requirement": "<0.32,>=0.31.3; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx-llm-mt\"",
+      "requirement": "<0.33,>=0.32.2; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx-llm-mt\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx-qwen3-asr",
+      "requirement": "<0.5,>=0.4.4; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and extra == \"mlx-qwen3-asr\"",
       "kind": "optional",
       "optional": true
     },
@@ -196,6 +220,12 @@
       "optional": true
     },
     {
+      "name": "openai",
+      "requirement": "==3.73.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "psutil",
       "requirement": ">=5.9; extra == \"test\"",
       "kind": "optional",
@@ -234,6 +264,12 @@
     {
       "name": "qwen3-asr-causal",
       "requirement": ">=0.1.0; extra == \"qwen3-vllm-metal\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "rich",
+      "requirement": ">=14.3.3; extra == \"tui\"",
       "kind": "optional",
       "optional": true
     },
@@ -323,6 +359,12 @@
     },
     {
       "name": "transformers",
+      "requirement": "<6,>=5.27; extra == \"cohere\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "transformers",
       "requirement": ">=5.2.0; python_version >= \"3.10\" and extra == \"voxtral-hf\"",
       "kind": "optional",
       "optional": true
@@ -350,14 +392,20 @@
       "requirement": "; extra == \"sentence-tokenizer\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "wyoming",
+      "requirement": ">=1.11; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/whisperlivekit/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

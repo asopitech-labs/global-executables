@@ -3,35 +3,47 @@
   "ecosystem": "pypi",
   "package": "velune-cli",
   "first_version": {
-    "version": "1.0.0",
-    "published_at": "2026-06-07T06:24:25Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.9.0",
+    "published_at": "2026-06-12T19:05:36.503562Z",
+    "source_url": "https://pypi.org/pypi/velune-cli/json"
   },
   "last_version": {
-    "version": "0.9.12",
-    "published_at": "2026-12-17T11:23:20Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.9.13",
+    "published_at": "2026-12-22T17:10:10.136334Z",
+    "source_url": "https://pypi.org/pypi/velune-cli/json"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "0.9.13",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "anthropic",
-      "requirement": ">=0.18.0",
+      "name": "aiosqlite",
+      "requirement": ">=0.19.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "black",
-      "requirement": ">=23.12.0; extra == \"dev\"",
+      "name": "bandit",
+      "requirement": ">=1.7.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "coverage",
-      "requirement": ">=7.0.0; extra == \"dev\"",
+      "name": "build",
+      "requirement": ">=1.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=43.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "docker",
+      "requirement": ">=7.1.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "gguf",
@@ -46,14 +58,8 @@
       "optional": true
     },
     {
-      "name": "gitpython",
-      "requirement": ">=3.1.40",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "httpx",
-      "requirement": ">=0.26.0",
+      "requirement": "<1,>=0.28.0",
       "kind": "runtime",
       "optional": false
     },
@@ -64,28 +70,34 @@
       "optional": false
     },
     {
-      "name": "llama-cpp-python",
-      "requirement": ">=0.2.0; extra == \"all\"",
+      "name": "lancedb",
+      "requirement": ">=0.14.0; python_version < \"3.13\" and extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "llama-cpp-python",
-      "requirement": ">=0.2.0; extra == \"gguf\"",
+      "name": "lancedb",
+      "requirement": ">=0.14.0; python_version < \"3.13\" and extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lancedb",
+      "requirement": ">=0.16.0; python_version >= \"3.13\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "lancedb",
+      "requirement": ">=0.16.0; python_version >= \"3.13\" and extra == \"rag\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mcp",
-      "requirement": ">=1.0.0",
+      "requirement": "<2.0.0,>=1.30.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "mypy",
-      "requirement": ">=1.8.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     },
     {
       "name": "networkx",
@@ -94,32 +106,86 @@
       "optional": false
     },
     {
-      "name": "openai",
-      "requirement": ">=1.10.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "numpy",
+      "requirement": "<3,>=1.26.0; python_version < \"3.13\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=1.26.0; python_version < \"3.13\" and extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=2.1.0; python_version == \"3.13\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=2.1.0; python_version == \"3.13\" and extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=2.3.2; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "numpy",
+      "requirement": "<3,>=2.3.2; python_version >= \"3.14\" and extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "nvidia-ml-py",
+      "requirement": ">=12.0; extra == \"nvml\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opentelemetry-api",
-      "requirement": ">=1.22.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.45.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-api",
+      "requirement": ">=1.45.1; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opentelemetry-exporter-otlp",
-      "requirement": ">=1.22.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.22.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp",
+      "requirement": ">=1.22.0; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opentelemetry-sdk",
-      "requirement": ">=1.22.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.22.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "orjson",
-      "requirement": ">=3.9.0",
+      "name": "opentelemetry-sdk",
+      "requirement": ">=1.22.0; extra == \"telemetry\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "packaging",
+      "requirement": ">=23.0",
       "kind": "runtime",
       "optional": false
     },
@@ -130,6 +196,12 @@
       "optional": false
     },
     {
+      "name": "pip-audit",
+      "requirement": ">=2.6.0; python_version >= \"3.11\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "platformdirs",
       "requirement": ">=4.2.0",
       "kind": "runtime",
@@ -137,37 +209,109 @@
     },
     {
       "name": "pre-commit",
-      "requirement": ">=3.6.0; extra == \"dev\"",
+      "requirement": ">=3.6.0; python_version >= \"3.11\" and extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "prompt-toolkit",
-      "requirement": ">=3.0.0",
+      "requirement": "<4,>=3.0.48",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "psutil",
-      "requirement": ">=5.9.0",
+      "requirement": ">=6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "psycopg",
+      "requirement": ">=3.1; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ptyprocess",
+      "requirement": ">=0.7.0; sys_platform != \"win32\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14.0.0; python_version < \"3.13\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=14.0.0; python_version < \"3.13\" and extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=18.0.0; python_version == \"3.13\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=18.0.0; python_version == \"3.13\" and extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=22.0.0; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyarrow",
+      "requirement": ">=22.0.0; python_version >= \"3.14\" and extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pydantic",
+      "requirement": "<3,>=2.11.0; python_version < \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic",
-      "requirement": ">=2.5.0",
+      "requirement": "<3,>=2.12.0; python_version >= \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pydantic-settings",
-      "requirement": ">=2.1.0",
+      "requirement": ">=2.14.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "pymysql",
+      "requirement": ">=1.1; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyright",
+      "requirement": ">=1.1.350; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyte",
+      "requirement": ">=0.8.2; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest",
-      "requirement": ">=7.4.0; extra == \"dev\"",
+      "requirement": ">=8.0.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -178,44 +322,62 @@
       "optional": true
     },
     {
-      "name": "pytest-benchmark",
-      "requirement": ">=4.0.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-cov",
-      "requirement": ">=4.1.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-mock",
-      "requirement": ">=3.12.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "pytest-timeout",
-      "requirement": ">=2.2.0; extra == \"dev\"",
+      "requirement": ">=2.3.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pywinpty",
+      "requirement": ">=3.0.0; sys_platform == \"win32\" and extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0.1; extra == \"api\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0.1; python_version < \"3.13\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0.2; python_version == \"3.13\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0.3; python_version >= \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qdrant-client",
+      "requirement": ">=1.10.0; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "qdrant-client",
-      "requirement": ">=1.7.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rank-bm25",
-      "requirement": ">=0.2.2",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.10.0; extra == \"rag\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rich",
-      "requirement": ">=13.7.0",
+      "requirement": ">=13.9.0",
       "kind": "runtime",
       "optional": false
     },
@@ -226,8 +388,20 @@
       "optional": true
     },
     {
+      "name": "structlog",
+      "requirement": ">=24.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tiktoken",
-      "requirement": ">=0.5.0",
+      "requirement": ">=0.12.0; python_version >= \"3.14\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tiktoken",
+      "requirement": ">=0.8.0; python_version < \"3.14\"",
       "kind": "runtime",
       "optional": false
     },
@@ -238,54 +412,114 @@
       "optional": false
     },
     {
-      "name": "tree-sitter",
-      "requirement": ">=0.21.0",
+      "name": "tomli",
+      "requirement": ">=2.0.1; python_version < \"3.11\"",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<1,>=0.23.0; python_version < \"3.13\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<1,>=0.23.0; python_version < \"3.13\" and extra == \"parsing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<1,>=0.23.1; python_version == \"3.13\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<1,>=0.23.1; python_version == \"3.13\" and extra == \"parsing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<1,>=0.25.1; python_version >= \"3.14\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter",
+      "requirement": "<1,>=0.25.1; python_version >= \"3.14\" and extra == \"parsing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tree-sitter-go",
-      "requirement": ">=0.21.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.23.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-go",
+      "requirement": ">=0.23.0; extra == \"parsing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tree-sitter-python",
-      "requirement": ">=0.21.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.23.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-python",
+      "requirement": ">=0.23.0; extra == \"parsing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tree-sitter-rust",
-      "requirement": ">=0.21.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.23.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-rust",
+      "requirement": ">=0.23.0; extra == \"parsing\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tree-sitter-typescript",
-      "requirement": ">=0.21.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.23.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-typescript",
+      "requirement": ">=0.23.0; extra == \"parsing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "twine",
+      "requirement": ">=7.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "typer",
-      "requirement": ">=0.9.0",
+      "requirement": ">=0.16.0",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "types-toml",
-      "requirement": ">=0.10.0; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/velune-cli/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

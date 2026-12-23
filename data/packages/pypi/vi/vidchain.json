@@ -4,15 +4,15 @@
   "package": "vidchain",
   "first_version": {
     "version": "0.2.0",
-    "published_at": "2026-04-04T05:16:26Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-04-04T05:16:26.147914Z",
+    "source_url": "https://pypi.org/pypi/vidchain/json"
   },
   "last_version": {
-    "version": "1.0.2",
-    "published_at": "2026-08-30T13:34:45Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.1.1",
+    "published_at": "2026-12-20T13:37:49.769641Z",
+    "source_url": "https://pypi.org/pypi/vidchain/json"
   },
-  "dependency_version": "1.0.2",
+  "dependency_version": "1.1.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,57 +35,87 @@
     },
     {
       "name": "customtkinter",
-      "requirement": ">=5.2.2",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=5.2.2; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "customtkinter",
+      "requirement": ">=5.2.2; extra == \"studio\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "darkdetect",
-      "requirement": ">=0.8.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.8.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "darkdetect",
+      "requirement": ">=0.8.0; extra == \"studio\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "deepface",
-      "requirement": ">=0.0.90",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.0.90; extra == \"emotion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "deepface",
+      "requirement": ">=0.0.90; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "easyocr",
-      "requirement": ">=1.7.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.7.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "faiss-cpu",
-      "requirement": ">=1.7.4",
-      "kind": "runtime",
-      "optional": false
+      "name": "easyocr",
+      "requirement": ">=1.7.0; extra == \"ocr\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fastapi",
-      "requirement": ">=0.100.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.100.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "google-generativeai",
-      "requirement": ">=0.5.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "fastapi",
+      "requirement": ">=0.100.0; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "imageio-ffmpeg",
-      "requirement": ">=0.4.9",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.4.9; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "imageio-ffmpeg",
+      "requirement": ">=0.4.9; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "librosa",
-      "requirement": ">=0.10.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.10.0; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "librosa",
+      "requirement": ">=0.10.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "litellm",
@@ -95,9 +125,15 @@
     },
     {
       "name": "moviepy",
-      "requirement": ">=2.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.0.0; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "moviepy",
+      "requirement": ">=2.0.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "mypy",
@@ -125,15 +161,27 @@
     },
     {
       "name": "ollama",
-      "requirement": ">=0.1.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.1.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ollama",
+      "requirement": ">=0.1.0; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "openai-whisper",
-      "requirement": ">=20231117",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=20231117; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "openai-whisper",
+      "requirement": ">=20231117; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opencv-python",
@@ -143,7 +191,19 @@
     },
     {
       "name": "pillow",
-      "requirement": "<12.0.0,>=9.0.0",
+      "requirement": "<12.0.0,>=9.0.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": "<12.0.0,>=9.0.0; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "psutil",
+      "requirement": ">=5.9.0",
       "kind": "runtime",
       "optional": false
     },
@@ -154,8 +214,20 @@
       "optional": true
     },
     {
+      "name": "pytest",
+      "requirement": ">=7.0.0; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest-cov",
       "requirement": ">=4.0.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": ">=4.0.0; extra == \"test\"",
       "kind": "optional",
       "optional": true
     },
@@ -185,15 +257,27 @@
     },
     {
       "name": "soundfile",
-      "requirement": ">=0.12.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.12.0; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "soundfile",
+      "requirement": ">=0.12.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tf-keras",
-      "requirement": ">=2.16.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.16.0; extra == \"emotion\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tf-keras",
+      "requirement": ">=2.16.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "torch",
@@ -203,21 +287,27 @@
     },
     {
       "name": "torchaudio",
-      "requirement": ">=2.1.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=2.1.0; extra == \"audio\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "torchaudio",
+      "requirement": ">=2.1.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "torchvision",
-      "requirement": ">=0.16.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.16.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "tqdm",
-      "requirement": ">=4.65.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "torchvision",
+      "requirement": ">=0.16.0; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "transformers",
@@ -239,23 +329,35 @@
     },
     {
       "name": "ultralytics",
-      "requirement": ">=8.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=8.0.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ultralytics",
+      "requirement": ">=8.0.0; extra == \"vision\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvicorn",
-      "requirement": ">=0.23.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.23.0; extra == \"full\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": ">=0.23.0; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/vidchain/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

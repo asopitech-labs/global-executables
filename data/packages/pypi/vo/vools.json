@@ -4,78 +4,234 @@
   "package": "vools",
   "first_version": {
     "version": "0.1.1",
-    "published_at": "2026-04-17T06:59:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-04-17T06:59:04.157051Z",
+    "source_url": "https://pypi.org/pypi/vools/json"
   },
   "last_version": {
     "version": "0.9.2",
-    "published_at": "2026-12-15T09:37:55Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-15T09:37:55.703984Z",
+    "source_url": "https://pypi.org/pypi/vools/json"
   },
-  "dependency_version": "1.0.5",
+  "dependency_version": "0.9.2",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "attrs",
+      "requirement": "<23,>=20.3; python_version < \"3.7\"",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "black",
-      "requirement": ">=23.0.0; extra == \"dev\"",
+      "requirement": ">=23.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=41.0; extra == \"security\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fire",
+      "requirement": ">=0.5.0; extra == \"cli\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "flake8",
-      "requirement": ">=6.0.0; extra == \"dev\"",
+      "requirement": ">=6.0; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "isort",
-      "requirement": "==4.2.15; extra == \"dev\"",
+      "requirement": ">=5.12; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs",
+      "requirement": ">=1.6; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": ">=9.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-minify-plugin",
+      "requirement": ">=0.8; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "msgpack",
+      "requirement": ">=1.0; extra == \"serialize\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mypy",
-      "requirement": ">=1.0.0; extra == \"dev\"",
+      "requirement": ">=1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "networkx",
+      "requirement": "<3,>=2.5; extra == \"dag\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "numpy",
-      "requirement": ">=1.14.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=1.16; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "orjson",
+      "requirement": ">=3.9; extra == \"serialize\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pandas",
-      "requirement": ">=0.22.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.24; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pre-commit",
+      "requirement": ">=3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pymdown-extensions",
+      "requirement": ">=10.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pyspark",
+      "requirement": ">=2.4.3; extra == \"spark\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "==3.3.2; extra == \"dev\"",
+      "requirement": ">=7.4; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-cov",
-      "requirement": ">=4.0.0; extra == \"dev\"",
+      "requirement": ">=4.1; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "wrapt",
-      "requirement": "==1.10.11",
-      "kind": "runtime",
-      "optional": false
+      "name": "typer",
+      "requirement": ">=0.12.0; extra == \"cli\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "typing-extensions",
+      "requirement": ">=4.0.0; extra == \"cli\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-actus",
+      "requirement": ">=0.11.2; extra == \"actus\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-actus",
+      "requirement": ">=0.11.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-bridges",
+      "requirement": ">=0.9.2; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-bridges",
+      "requirement": ">=0.9.2; extra == \"bridge-md\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-bridges",
+      "requirement": ">=0.9.2; extra == \"bridges\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-dll32",
+      "requirement": ">=0.9.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-dll32",
+      "requirement": ">=0.9.0; extra == \"dll32\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-pyk",
+      "requirement": ">=0.9.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-pyk",
+      "requirement": ">=0.9.0; extra == \"pyk\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-rx",
+      "requirement": ">=0.9.0; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-rx",
+      "requirement": ">=0.9.0; extra == \"rx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-xl",
+      "requirement": ">=0.9.1; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "vools-xl",
+      "requirement": ">=0.9.1; extra == \"xl\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/vools/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

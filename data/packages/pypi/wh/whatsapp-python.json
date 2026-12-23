@@ -4,15 +4,15 @@
   "package": "whatsapp-python",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2023-04-07T21:04:24Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-04-07T21:04:24.672962Z",
+    "source_url": "https://pypi.org/pypi/whatsapp-python/json"
   },
   "last_version": {
-    "version": "4.5.1",
-    "published_at": "2026-12-12T16:21:39Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "5.2.0",
+    "published_at": "2026-12-21T08:30:18.223852Z",
+    "source_url": "https://pypi.org/pypi/whatsapp-python/json"
   },
-  "dependency_version": "4.5.1",
+  "dependency_version": "5.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,20 +22,32 @@
       "optional": false
     },
     {
-      "name": "beautifulsoup4",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "fastapi",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "fastapi",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "fastapi",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "httpx",
       "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mypy",
+      "requirement": "; extra == \"lint\"",
       "kind": "optional",
       "optional": true
     },
@@ -47,9 +59,21 @@
     },
     {
       "name": "python-dotenv",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "python-dotenv",
+      "requirement": "; extra == \"dotenv\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": "; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "requests",
@@ -58,24 +82,42 @@
       "optional": false
     },
     {
-      "name": "requests-toolbelt",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "name": "ruff",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-requests",
+      "requirement": "; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "uvicorn",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "; extra == \"server\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "uvicorn",
+      "requirement": "; extra == \"test\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/whatsapp-python/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

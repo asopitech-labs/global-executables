@@ -3,16 +3,16 @@
   "ecosystem": "pypi",
   "package": "tuvl",
   "first_version": {
-    "version": "0.0.1",
-    "published_at": "2026-04-20T08:02:46Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.0.0",
+    "published_at": "2026-07-26T21:51:58.483687Z",
+    "source_url": "https://pypi.org/pypi/tuvl/json"
   },
   "last_version": {
-    "version": "2.3.0b1",
-    "published_at": "2026-12-11T09:29:49Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "2.3.0b3",
+    "published_at": "2026-12-21T20:40:28.285279Z",
+    "source_url": "https://pypi.org/pypi/tuvl/json"
   },
-  "dependency_version": "2026.4.0.0",
+  "dependency_version": "2.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,8 +28,14 @@
       "optional": false
     },
     {
-      "name": "biscuit-python",
-      "requirement": ">=0.4.0",
+      "name": "cronsim",
+      "requirement": ">=2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cryptography",
+      "requirement": ">=50.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -46,37 +52,43 @@
       "optional": false
     },
     {
-      "name": "grpcio",
-      "requirement": ">=1.81.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "httpx",
-      "requirement": ">=0.27.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "litellm",
-      "requirement": "<1.87,>=1.86.2",
+      "requirement": "<1,>=0.27.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mcp",
-      "requirement": ">=1.27.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "<2,>=1.30.0; extra == \"mcp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mcp",
+      "requirement": "<2,>=1.30.0; extra == \"standard\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opentelemetry-api",
-      "requirement": ">=1.42.0",
+      "requirement": ">=1.45.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": ">=1.42.0; extra == \"otel-grpc\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": ">=1.42.0; extra == \"standard\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
       "requirement": ">=1.42.0",
       "kind": "runtime",
       "optional": false
@@ -95,9 +107,15 @@
     },
     {
       "name": "pgvector",
-      "requirement": ">=0.3.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.3.0; extra == \"standard\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pgvector",
+      "requirement": ">=0.3.0; extra == \"vector\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pydantic",
@@ -107,7 +125,13 @@
     },
     {
       "name": "pydantic-settings",
-      "requirement": "<3,>=2.14.1",
+      "requirement": "<3,>=2.14.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyjwt",
+      "requirement": ">=2.15.0",
       "kind": "runtime",
       "optional": false
     },
@@ -119,7 +143,7 @@
     },
     {
       "name": "python-multipart",
-      "requirement": ">=0.0.12",
+      "requirement": ">=0.0.31",
       "kind": "runtime",
       "optional": false
     },
@@ -131,19 +155,19 @@
     },
     {
       "name": "redis",
-      "requirement": ">=5.0.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=5.0.0; extra == \"redis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "redis",
+      "requirement": ">=5.0.0; extra == \"standard\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "rich",
       "requirement": ">=15.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "sonora",
-      "requirement": ">=0.2.3",
       "kind": "runtime",
       "optional": false
     },
@@ -161,7 +185,7 @@
     },
     {
       "name": "starlette",
-      "requirement": ">=0.49.0",
+      "requirement": ">=1.3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -173,7 +197,7 @@
     },
     {
       "name": "tuvl-insight",
-      "requirement": ">=2026.4.0.0; extra == \"standard\"",
+      "requirement": "==2.2.0; extra == \"standard\"",
       "kind": "optional",
       "optional": true
     },
@@ -193,9 +217,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/tuvl/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -3,24 +3,18 @@
   "ecosystem": "pypi",
   "package": "wbcore",
   "first_version": {
-    "version": "2.2.1",
-    "published_at": "2024-12-11T15:38:03Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.43.1",
+    "published_at": "2025-01-06T10:20:07.732985Z",
+    "source_url": "https://pypi.org/pypi/wbcore/json"
   },
   "last_version": {
     "version": "1.68.2",
-    "published_at": "2026-12-14T13:56:25Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-14T13:56:25.567858Z",
+    "source_url": "https://pypi.org/pypi/wbcore/json"
   },
-  "dependency_version": "2.2.6",
+  "dependency_version": "1.68.2",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "boto3",
-      "requirement": "==1.*",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "celery",
       "requirement": "==5.*",
@@ -34,14 +28,8 @@
       "optional": false
     },
     {
-      "name": "cryptography",
-      "requirement": "<=42",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "django",
-      "requirement": "==5.0.*",
+      "requirement": "==5.2.*",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +41,7 @@
     },
     {
       "name": "django-anymail",
-      "requirement": "==12.*",
+      "requirement": "==13.*",
       "kind": "runtime",
       "optional": false
     },
@@ -71,7 +59,7 @@
     },
     {
       "name": "django-colorfield",
-      "requirement": "==0.11.*",
+      "requirement": "==0.14.*",
       "kind": "runtime",
       "optional": false
     },
@@ -83,37 +71,43 @@
     },
     {
       "name": "django-cors-headers",
-      "requirement": "==4.6.*",
+      "requirement": "==4.9.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "django-dynamic-preferences",
-      "requirement": "==1.16.*",
+      "requirement": "==1.17.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "django-eventtools",
+      "requirement": "==1.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "django-extensions",
-      "requirement": "==3.2.*",
+      "requirement": "==4.1.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "django-filter",
-      "requirement": "==24.*",
+      "requirement": "==25.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "django-fsm",
-      "requirement": "==3.*",
+      "requirement": "==2.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "django-guardian",
-      "requirement": "==2.4.*",
+      "requirement": "==3.2.*",
       "kind": "runtime",
       "optional": false
     },
@@ -125,7 +119,13 @@
     },
     {
       "name": "django-maintenance-mode",
-      "requirement": "==0.21.*",
+      "requirement": "==0.22.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "django-modeltrans",
+      "requirement": ">=0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -173,13 +173,13 @@
     },
     {
       "name": "djangorestframework",
-      "requirement": "==3.*",
+      "requirement": "==3.15.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "djangorestframework-guardian",
-      "requirement": "==0.3.*",
+      "requirement": "==0.4.*",
       "kind": "runtime",
       "optional": false
     },
@@ -190,8 +190,14 @@
       "optional": false
     },
     {
+      "name": "fabric",
+      "requirement": "==3.2.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "faker",
-      "requirement": "==25.*",
+      "requirement": "==38.*",
       "kind": "runtime",
       "optional": false
     },
@@ -208,6 +214,12 @@
       "optional": false
     },
     {
+      "name": "humanize",
+      "requirement": "==4.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ics",
       "requirement": "==0.*",
       "kind": "runtime",
@@ -215,7 +227,7 @@
     },
     {
       "name": "igraph",
-      "requirement": "==0.*",
+      "requirement": "==1.*",
       "kind": "runtime",
       "optional": false
     },
@@ -227,33 +239,27 @@
     },
     {
       "name": "langchain",
-      "requirement": ">=0.3",
+      "requirement": "==1.0.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "langchain-openai",
-      "requirement": "==0.2.*",
+      "requirement": "==1.0.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "markdown",
-      "requirement": "==3.*",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "markdown-blockdiag",
-      "requirement": "==0.*",
+      "requirement": "==3.10.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "numpy",
-      "requirement": "==1.*",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==1.*; extra == \"pandas\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "openpyxl",
@@ -263,25 +269,25 @@
     },
     {
       "name": "pandas",
-      "requirement": "==2.2.*",
-      "kind": "runtime",
-      "optional": false
+      "requirement": "==2.2.*; extra == \"pandas\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "phonenumbers",
-      "requirement": "==8.*",
+      "requirement": "==9.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "plotly",
-      "requirement": "==5.*",
+      "requirement": "==6.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "prettytable",
-      "requirement": "==0.*",
+      "requirement": "==3.*",
       "kind": "runtime",
       "optional": false
     },
@@ -293,19 +299,13 @@
     },
     {
       "name": "pycountry",
-      "requirement": "==23.*",
+      "requirement": "==24.*",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pyjwt",
       "requirement": "==2.*",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pysftp",
-      "requirement": "==0.*",
       "kind": "runtime",
       "optional": false
     },
@@ -329,6 +329,12 @@
     },
     {
       "name": "redis",
+      "requirement": "==7.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reportlab",
       "requirement": "==4.*",
       "kind": "runtime",
       "optional": false
@@ -347,7 +353,7 @@
     },
     {
       "name": "schwifty",
-      "requirement": "==2024.*",
+      "requirement": "==2025.*",
       "kind": "runtime",
       "optional": false
     },
@@ -362,14 +368,20 @@
       "requirement": "==4.*",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "weasyprint",
+      "requirement": "==66.*",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/wbcore/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

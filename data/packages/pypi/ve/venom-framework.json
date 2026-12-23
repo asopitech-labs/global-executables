@@ -4,15 +4,15 @@
   "package": "venom-framework",
   "first_version": {
     "version": "0.0.1",
-    "published_at": "2026-12-09T14:38:09Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-09T14:38:09.298274Z",
+    "source_url": "https://pypi.org/pypi/venom-framework/json"
   },
   "last_version": {
-    "version": "0.0.20",
-    "published_at": "2026-12-12T20:00:54Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.31",
+    "published_at": "2026-12-22T23:11:19.568115Z",
+    "source_url": "https://pypi.org/pypi/venom-framework/json"
   },
-  "dependency_version": "0.0.20",
+  "dependency_version": "0.0.31",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,18 @@
       "requirement": ">=1.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "aiofiles",
+      "requirement": ">=23; extra == \"async\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aiosmtplib",
+      "requirement": ">=3; extra == \"async\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "boto3",
@@ -38,6 +50,12 @@
       "requirement": ">=42",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "flake8",
+      "requirement": ">=7; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "httpx",
@@ -76,6 +94,12 @@
       "optional": true
     },
     {
+      "name": "redis",
+      "requirement": ">=5; extra == \"async\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.6; extra == \"dev\"",
       "kind": "optional",
@@ -89,7 +113,13 @@
     },
     {
       "name": "starlette",
-      "requirement": ">=0.40",
+      "requirement": "<2,>=0.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tzdata",
+      "requirement": "; sys_platform == \"win32\"",
       "kind": "runtime",
       "optional": false
     },
@@ -101,79 +131,79 @@
     },
     {
       "name": "venom-auth",
-      "requirement": "<0.1,>=0.0.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "venom-console",
-      "requirement": "<0.1,>=0.0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "venom-fang",
-      "requirement": "<0.1,>=0.0.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.7; extra == \"all\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.7; extra == \"dev\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.7; extra == \"mariadb\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.7; extra == \"mysql\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.7; extra == \"pgsql\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.7; extra == \"postgres\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.7; extra == \"venomorm\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
-      "requirement": "<0.1,>=0.0.8; extra == \"sqlsrv\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "venom-orm",
       "requirement": "<0.1,>=0.0.7",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "venom-console",
+      "requirement": "<0.1,>=0.0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "venom-fang",
+      "requirement": "<0.1,>=0.0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"mariadb\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"mysql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"pgsql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"postgres\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"sqlsrv\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13; extra == \"venomorm\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "venom-orm",
+      "requirement": "<0.1,>=0.0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "venom-validator",
-      "requirement": "<0.1,>=0.0.1",
+      "requirement": "<0.1,>=0.0.5",
       "kind": "runtime",
       "optional": false
     }
@@ -181,9 +211,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/venom-framework/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

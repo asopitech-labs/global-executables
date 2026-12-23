@@ -4,17 +4,29 @@
   "package": "ultra-core",
   "first_version": {
     "version": "0.1.1",
-    "published_at": "2026-12-13T16:11:01Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-13T16:11:01.046461Z",
+    "source_url": "https://pypi.org/pypi/ultra-core/json"
   },
   "last_version": {
-    "version": "0.8.2",
-    "published_at": "2026-12-18T01:24:28Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.9.4",
+    "published_at": "2026-12-23T01:43:28.834504Z",
+    "source_url": "https://pypi.org/pypi/ultra-core/json"
   },
-  "dependency_version": "0.8.2",
+  "dependency_version": "0.9.4",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aiolimiter",
+      "requirement": ">=1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "filelock",
+      "requirement": ">=3.13",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "httpx",
       "requirement": ">=0.24",
@@ -42,6 +54,12 @@
     {
       "name": "pytest",
       "requirement": ">=8; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -74,14 +92,20 @@
       "requirement": ">=2.11; extra == \"dev\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "wcwidth",
+      "requirement": ">=0.2.5",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/ultra-core/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

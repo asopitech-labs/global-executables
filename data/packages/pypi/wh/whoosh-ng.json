@@ -4,19 +4,25 @@
   "package": "whoosh-ng",
   "first_version": {
     "version": "1.0.0",
-    "published_at": "2026-07-12T17:19:00Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-07-12T17:19:00.778283Z",
+    "source_url": "https://pypi.org/pypi/whoosh-ng/json"
   },
   "last_version": {
-    "version": "7.0.1",
-    "published_at": "2026-12-14T21:51:37Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "7.2.0",
+    "published_at": "2026-12-22T15:16:15.877647Z",
+    "source_url": "https://pypi.org/pypi/whoosh-ng/json"
   },
-  "dependency_version": "7.0.1",
+  "dependency_version": "7.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aiosqlite",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "asyncpg",
       "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
@@ -84,6 +90,30 @@
     {
       "name": "isort",
       "requirement": ">=8.0.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "janome",
+      "requirement": ">=0.5; extra == \"japanese\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "jieba",
+      "requirement": ">=0.42; extra == \"chinese\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "keyring",
+      "requirement": "; extra == \"keyring\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "kiwipiepy",
+      "requirement": ">=0.18; extra == \"korean\"",
       "kind": "optional",
       "optional": true
     },
@@ -281,7 +311,25 @@
     },
     {
       "name": "sqlalchemy",
+      "requirement": ">=2; extra == \"sql\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlalchemy",
       "requirement": ">=2; extra == \"sqlalchemy-async\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": ">=25; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sqlglot",
+      "requirement": ">=25; extra == \"sql\"",
       "kind": "optional",
       "optional": true
     },
@@ -319,9 +367,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/whoosh-ng/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

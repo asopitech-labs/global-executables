@@ -4,17 +4,23 @@
   "package": "uot-bench",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-01-28T15:08:17Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-01-28T15:08:17.251482Z",
+    "source_url": "https://pypi.org/pypi/uot-bench/json"
   },
   "last_version": {
     "version": "0.1.9",
-    "published_at": "2026-05-21T00:25:46Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-05-21T00:25:46.211826Z",
+    "source_url": "https://pypi.org/pypi/uot-bench/json"
   },
-  "dependency_version": "0.1.15",
+  "dependency_version": "0.1.9",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "black",
+      "requirement": ">=23.3.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "black",
       "requirement": ">=23.3.0; extra == \"lint\"",
@@ -28,8 +34,26 @@
       "optional": false
     },
     {
+      "name": "coverage",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dash",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "dash",
       "requirement": "; extra == \"color-transfer\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "dataframe-image",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -47,9 +71,15 @@
     },
     {
       "name": "gpu-tracker",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "gpu-tracker",
+      "requirement": "; extra == \"profiling\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "gurobipy",
@@ -59,9 +89,21 @@
     },
     {
       "name": "h5py",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "h5py",
+      "requirement": "; extra == \"storage\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ipython",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "ipython",
@@ -95,6 +137,12 @@
     },
     {
       "name": "matplotlib",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "matplotlib",
       "requirement": "; extra == \"color-transfer\"",
       "kind": "optional",
       "optional": true
@@ -112,10 +160,34 @@
       "optional": true
     },
     {
+      "name": "mkdocs",
+      "requirement": ">=1.5; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocs-material",
+      "requirement": ">=9.5; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mkdocstrings",
+      "requirement": ">=0.24; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "opencv-python",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "opencv-python",
@@ -137,6 +209,12 @@
     },
     {
       "name": "Pillow",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "Pillow",
       "requirement": "; extra == \"color-transfer\"",
       "kind": "optional",
       "optional": true
@@ -144,6 +222,12 @@
     {
       "name": "Pillow",
       "requirement": "; extra == \"image-analysis\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "plotly",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -166,8 +250,26 @@
       "optional": false
     },
     {
+      "name": "pyright",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest",
+      "requirement": ">=7.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pytest",
       "requirement": ">=7.0; extra == \"testing\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pytest-cov",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
@@ -179,7 +281,19 @@
     },
     {
       "name": "ruff",
+      "requirement": ">=0.4.1; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ruff",
       "requirement": ">=0.4.1; extra == \"lint\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-image",
+      "requirement": "; extra == \"all\"",
       "kind": "optional",
       "optional": true
     },
@@ -197,15 +311,27 @@
     },
     {
       "name": "scikit-learn",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scikit-learn",
+      "requirement": "; extra == \"mnist\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "scipy",
       "requirement": null,
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "seaborn",
+      "requirement": "; extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "seaborn",
@@ -235,9 +361,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/uot-bench/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

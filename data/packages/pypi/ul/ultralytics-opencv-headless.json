@@ -4,23 +4,17 @@
   "package": "ultralytics-opencv-headless",
   "first_version": {
     "version": "8.3.242",
-    "published_at": "2025-12-29T15:14:56Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-12-29T15:14:56.809484Z",
+    "source_url": "https://pypi.org/pypi/ultralytics-opencv-headless/json"
   },
   "last_version": {
-    "version": "8.4.247",
-    "published_at": "2026-12-18T13:22:13Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "8.4.254",
+    "published_at": "2026-12-22T19:22:29.470007Z",
+    "source_url": "https://pypi.org/pypi/ultralytics-opencv-headless/json"
   },
-  "dependency_version": "8.4.247",
+  "dependency_version": "8.4.254",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "ai-edge-litert",
-      "requirement": ">=1.2.0; python_version >= \"3.10\" and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
     {
       "name": "albumentations",
       "requirement": ">=1.4.6; extra == \"extra\"",
@@ -30,6 +24,12 @@
     {
       "name": "amd-quark",
       "requirement": "<0.14.0,>=0.13.0; (platform_system == \"Linux\" and python_version >= \"3.11\" and python_version < \"3.14\") and extra == \"export-xilinx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "coreai-opt",
+      "requirement": ">=0.5.0; (((platform_system == \"Darwin\" and platform_machine == \"arm64\") or (platform_system == \"Linux\" and platform_machine == \"x86_64\")) and python_version >= \"3.11\" and python_version < \"3.15\") and extra == \"export-coreai\"",
       "kind": "optional",
       "optional": true
     },
@@ -202,18 +202,6 @@
       "optional": true
     },
     {
-      "name": "onnx2tf",
-      "requirement": "<1.29.0,>=1.26.3; python_version >= \"3.10\" and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "onnx_graphsurgeon",
-      "requirement": ">=0.3.26; python_version >= \"3.10\" and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "onnxruntime",
       "requirement": "<1.20.0; (python_version < \"3.11\" and (platform_machine != \"aarch64\" or platform_system != \"Linux\")) and extra == \"export-base\"",
       "kind": "optional",
@@ -310,12 +298,6 @@
       "optional": true
     },
     {
-      "name": "sng4onnx",
-      "requirement": ">=1.0.1; python_version >= \"3.10\" and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "streamlit",
       "requirement": "<1.51.0,>=1.29.0; (python_version < \"3.10\" and (platform_machine != \"aarch64\" or platform_system != \"Linux\")) and extra == \"solutions\"",
       "kind": "optional",
@@ -341,24 +323,6 @@
     },
     {
       "name": "tensorflow",
-      "requirement": ">2.19.0; python_version >= \"3.13\" and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tensorstore",
-      "requirement": ">=0.1.63; (platform_machine == \"aarch64\" and python_version >= \"3.9\") and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tf_keras",
-      "requirement": "<=2.19.0; (python_version >= \"3.10\" and python_version < \"3.13\") and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "tf_keras",
       "requirement": ">2.19.0; python_version >= \"3.13\" and extra == \"export-tensorflow\"",
       "kind": "optional",
       "optional": true
@@ -436,12 +400,6 @@
       "optional": true
     },
     {
-      "name": "ydf",
-      "requirement": "<0.13.0; (platform_machine != \"aarch64\" and python_version <= \"3.12\") and extra == \"export-tensorflow\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "zensical",
       "requirement": ">=0.0.58; python_version >= \"3.10\" and extra == \"dev\"",
       "kind": "optional",
@@ -451,9 +409,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/ultralytics-opencv-headless/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

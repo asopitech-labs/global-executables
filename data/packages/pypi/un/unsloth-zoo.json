@@ -4,15 +4,15 @@
   "package": "unsloth-zoo",
   "first_version": {
     "version": "2024.10.0",
-    "published_at": "2024-10-14T05:19:00Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2024-10-14T05:19:00.010540Z",
+    "source_url": "https://pypi.org/pypi/unsloth-zoo/json"
   },
   "last_version": {
-    "version": "2026.12.9",
-    "published_at": "2026-12-18T11:48:06Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "2026.12.11",
+    "published_at": "2026-12-21T12:49:46.356485Z",
+    "source_url": "https://pypi.org/pypi/unsloth-zoo/json"
   },
-  "dependency_version": "2026.12.9",
+  "dependency_version": "2026.12.11",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -107,13 +107,25 @@
     },
     {
       "name": "mlx",
-      "requirement": "==0.32.5; extra == \"mlx\"",
+      "requirement": "==0.32.5; (python_version < \"3.11\" or sys_platform == \"darwin\" and \"23.\" in platform_release) and extra == \"mlx\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "mlx",
-      "requirement": "==0.32.5; sys_platform == \"darwin\" and platform_machine == \"arm64\"",
+      "requirement": "==0.33.0; (python_version >= \"3.11\" and (sys_platform != \"darwin\" or \"23.\" not in platform_release)) and extra == \"mlx\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "mlx",
+      "requirement": "==0.32.5; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and (python_version < \"3.11\" or \"23.\" in platform_release)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mlx",
+      "requirement": "==0.33.0; (sys_platform == \"darwin\" and platform_machine == \"arm64\") and python_version >= \"3.11\" and \"23.\" not in platform_release",
       "kind": "runtime",
       "optional": false
     },
@@ -379,9 +391,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/unsloth-zoo/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

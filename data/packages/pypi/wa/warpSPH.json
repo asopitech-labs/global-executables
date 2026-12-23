@@ -4,15 +4,15 @@
   "package": "warpSPH",
   "first_version": {
     "version": "0.3.0",
-    "published_at": "2026-07-01T14:49:52Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-07-01T14:49:52.078242Z",
+    "source_url": "https://pypi.org/pypi/warpSPH/json"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-10-09T08:38:50Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.8.0",
+    "published_at": "2026-12-20T19:52:33.664763Z",
+    "source_url": "https://pypi.org/pypi/warpSPH/json"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -76,8 +76,20 @@
       "optional": true
     },
     {
+      "name": "mpmath",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "nbstripout",
       "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ninja",
+      "requirement": "; extra == \"native\"",
       "kind": "optional",
       "optional": true
     },
@@ -124,6 +136,18 @@
       "optional": false
     },
     {
+      "name": "pyyaml",
+      "requirement": ">=6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scikit-build-core",
+      "requirement": "<1,>=0.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "scikit-image",
       "requirement": null,
       "kind": "runtime",
@@ -143,7 +167,7 @@
     },
     {
       "name": "torch",
-      "requirement": null,
+      "requirement": ">=2.10",
       "kind": "runtime",
       "optional": false
     },
@@ -167,41 +191,47 @@
     },
     {
       "name": "warp-lang",
-      "requirement": ">=1.17.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "warpSPHBoundaries",
-      "requirement": ">=0.1; extra == \"boundaries\"",
+      "requirement": ">=1.17.0; extra == \"warp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "warpSPHCore",
-      "requirement": ">=0.5.0",
+      "requirement": ">=0.8.0; extra == \"native\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "warpSPHCore",
+      "requirement": ">=0.8.0; extra == \"warp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "warpSPHCore",
+      "requirement": ">=0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "warpSPHIntegrators",
-      "requirement": ">=0.5.0",
+      "requirement": ">=0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "warpSPHPlotting",
-      "requirement": ">=0.5.0",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=0.8.0; extra == \"warp\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/warpSPH/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

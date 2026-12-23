@@ -4,17 +4,23 @@
   "package": "voxy",
   "first_version": {
     "version": "0.0.2",
-    "published_at": "2025-03-24T12:41:28Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-03-24T12:41:28.939930Z",
+    "source_url": "https://pypi.org/pypi/voxy/json"
   },
   "last_version": {
-    "version": "0.0.85",
-    "published_at": "2026-12-04T14:10:12Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.0.101",
+    "published_at": "2026-12-22T20:07:21.404764Z",
+    "source_url": "https://pypi.org/pypi/voxy/json"
   },
-  "dependency_version": "0.0.85",
+  "dependency_version": "0.0.101",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "acquaint",
+      "requirement": ">=0.0.75; extra == \"who\"",
+      "kind": "optional",
+      "optional": true
+    },
     {
       "name": "aix",
       "requirement": "; extra == \"aix\"",
@@ -71,7 +77,7 @@
     },
     {
       "name": "mixing",
-      "requirement": ">=0.0.123",
+      "requirement": ">=0.0.143",
       "kind": "runtime",
       "optional": false
     },
@@ -89,7 +95,7 @@
     },
     {
       "name": "ps",
-      "requirement": ">=0.1.19",
+      "requirement": ">=0.1.29",
       "kind": "runtime",
       "optional": false
     },
@@ -106,8 +112,26 @@
       "optional": true
     },
     {
+      "name": "recode",
+      "requirement": ">=0.1.43",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ruff",
       "requirement": ">=0.1.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "s3dol",
+      "requirement": ">=1.0.20; extra == \"s3\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "scribed",
+      "requirement": ">=0.0.25; extra == \"who\"",
       "kind": "optional",
       "optional": true
     },
@@ -126,6 +150,12 @@
     {
       "name": "sphinx-rtd-theme",
       "requirement": ">=1.0; extra == \"docs\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tomli",
+      "requirement": "; python_version < \"3.11\" and extra == \"s3\"",
       "kind": "optional",
       "optional": true
     },
@@ -163,9 +193,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/voxy/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }

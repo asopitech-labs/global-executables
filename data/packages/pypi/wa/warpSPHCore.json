@@ -4,15 +4,15 @@
   "package": "warpSPHCore",
   "first_version": {
     "version": "0.5.0",
-    "published_at": "2026-08-07T15:57:37Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-08-07T15:57:37.252012Z",
+    "source_url": "https://pypi.org/pypi/warpSPHCore/json"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-10-09T07:49:04Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.8.1",
+    "published_at": "2026-12-20T22:58:32.468810Z",
+    "source_url": "https://pypi.org/pypi/warpSPHCore/json"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.8.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,6 +36,18 @@
     {
       "name": "matplotlib",
       "requirement": "; extra == \"notebooks\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ninja",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "ninja",
+      "requirement": "; extra == \"native\"",
       "kind": "optional",
       "optional": true
     },
@@ -64,6 +76,12 @@
       "optional": true
     },
     {
+      "name": "scikit-build-core",
+      "requirement": "<1,>=0.10; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "seaborn",
       "requirement": "; extra == \"notebooks\"",
       "kind": "optional",
@@ -71,7 +89,7 @@
     },
     {
       "name": "torch",
-      "requirement": null,
+      "requirement": ">=2.10",
       "kind": "runtime",
       "optional": false
     },
@@ -89,17 +107,29 @@
     },
     {
       "name": "warp-lang",
-      "requirement": null,
-      "kind": "runtime",
-      "optional": false
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "warp-lang",
+      "requirement": "; extra == \"warp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "wheel",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/warpSPHCore/json",
+      "collected_at": "2026-12-23T06:40:11.356692Z",
+      "method": "pypi-project-json"
     }
   ]
 }
