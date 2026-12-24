@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.0",
-    "published_at": "2026-06-21T20:58:06.321391Z",
+    "version": "0.14.0",
+    "published_at": "2026-12-23T20:45:39.599573Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.0",
+  "dependency_version": "0.14.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,14 +22,8 @@
       "optional": false
     },
     {
-      "name": "aml",
-      "requirement": "^0.16.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "base64",
-      "requirement": "^0.22.1",
+      "requirement": "^0.23.0",
       "kind": "runtime",
       "optional": false
     },
@@ -43,23 +37,12 @@
       "name": "bootloader",
       "requirement": "^0.9.34",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "chumsky",
-      "requirement": "^0.13.0",
-      "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
     },
     {
       "name": "geodate",
       "requirement": "^0.5.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "lazy_static",
-      "requirement": "^1.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -70,6 +53,13 @@
       "optional": false
     },
     {
+      "name": "limine",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
       "name": "linked_list_allocator",
       "requirement": "^0.10.6",
       "kind": "runtime",
@@ -77,7 +67,7 @@
     },
     {
       "name": "littlewing",
-      "requirement": "^0.8.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
@@ -88,6 +78,13 @@
       "optional": false
     },
     {
+      "name": "multiboot2",
+      "requirement": "^0.28.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86\")"
+    },
+    {
       "name": "nom",
       "requirement": "^8.0.0",
       "kind": "runtime",
@@ -95,7 +92,7 @@
     },
     {
       "name": "num-bigint",
-      "requirement": "^0.4.6",
+      "requirement": "^0.5.1",
       "kind": "runtime",
       "optional": false
     },
@@ -107,31 +104,25 @@
     },
     {
       "name": "object",
-      "requirement": "^0.39.1",
+      "requirement": "^0.41.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pbkdf2",
-      "requirement": "^0.12.2",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pc-keyboard",
-      "requirement": "^0.8.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pic8259",
-      "requirement": "^0.11.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rand",
-      "requirement": "^0.9.2",
+      "requirement": "^0.9.3",
       "kind": "runtime",
       "optional": false
     },
@@ -149,13 +140,13 @@
     },
     {
       "name": "sha2",
-      "requirement": "^0.10.9",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "smoltcp",
-      "requirement": "^0.13.1",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
     },
@@ -194,7 +185,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

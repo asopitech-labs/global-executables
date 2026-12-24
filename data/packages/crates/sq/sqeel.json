@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.1",
-    "published_at": "2026-09-21T13:01:01.674923Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-23T19:43:54.703074Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.1",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,13 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "apple-native-keyring-store",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "clap",
@@ -46,6 +53,12 @@
       "optional": false
     },
     {
+      "name": "keyring-core",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "portable-pty",
       "requirement": "^0.9",
       "kind": "build",
@@ -59,13 +72,13 @@
     },
     {
       "name": "sqeel-core",
-      "requirement": "^0.6",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sqeel-tui",
-      "requirement": "^0.6",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -88,23 +101,31 @@
       "optional": false
     },
     {
-      "name": "url",
-      "requirement": "^2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "vt100",
       "requirement": "^0.16",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "windows-native-keyring-store",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zbus-secret-service-keyring-store",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "dubu-cubecl-monitoring",
+  "first_version": {
+    "version": "0.12.0-pre.4.dubu.1",
+    "published_at": "2026-12-23T18:31:40.915949Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.12.0-pre.4.dubu.1",
+    "published_at": "2026-12-23T18:31:40.915949Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.12.0-pre.4.dubu.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cfg_aliases",
+      "requirement": "^0.2.2",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "dubu-cubecl-ir",
+      "requirement": "=0.12.0-pre.4.dubu.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nvml-wrapper",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-io-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.20",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

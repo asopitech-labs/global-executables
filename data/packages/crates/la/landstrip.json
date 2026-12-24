@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.25.11",
-    "published_at": "2026-12-21T08:25:05.286886Z",
+    "version": "0.27.0",
+    "published_at": "2026-12-24T00:54:36.046938Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.25.11",
+  "dependency_version": "0.27.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -55,24 +55,36 @@
       "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     },
     {
+      "name": "debus",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
       "name": "dirs",
       "requirement": "^7.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "futures-core",
-      "requirement": "^0.3",
+      "name": "enumflags2",
+      "requirement": "^0.7.12",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     },
     {
+      "name": "fastrand",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "getrandom",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(any(target_os = \"linux\", windows))"
+      "optional": false
     },
     {
       "name": "globset",
@@ -88,17 +100,10 @@
       "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     },
     {
-      "name": "hegeltest",
-      "requirement": "^0.54",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "hex",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(any(target_os = \"linux\", windows))"
+      "optional": false
     },
     {
       "name": "indexmap",
@@ -235,6 +240,12 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "thiserror",
       "requirement": "^2.0",
       "kind": "runtime",
@@ -285,13 +296,6 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "zbus",
-      "requirement": "^6.6",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
-    },
-    {
       "name": "zerocopy",
       "requirement": "^0.8",
       "kind": "runtime",
@@ -304,20 +308,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
-    },
-    {
-      "name": "zruntime",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

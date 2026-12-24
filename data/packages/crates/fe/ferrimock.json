@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-12-18T20:51:31.167926Z",
+    "version": "0.13.0",
+    "published_at": "2026-12-23T04:46:11.227050Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "0.13.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "ab_glyph",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": true
-    },
     {
       "name": "anyhow",
       "requirement": "^1.0",
@@ -101,31 +95,31 @@
     },
     {
       "name": "ferrijs",
-      "requirement": "^0.12.1",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-bundle",
-      "requirement": "^0.12.1",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-fetch",
-      "requirement": "^0.12.1",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-serde",
-      "requirement": "^0.12.1",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ferrijs-std",
-      "requirement": "^0.12.1",
+      "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": true
     },
@@ -136,22 +130,48 @@
       "optional": false
     },
     {
-      "name": "futures",
+      "name": "form_urlencoded",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-executor",
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "futures",
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "globset",
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "har",
@@ -226,22 +246,23 @@
       "optional": true
     },
     {
-      "name": "imageproc",
-      "requirement": "^0.27.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "jiff",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "jiff",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
       "name": "json-patch",
       "requirement": "^6.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "lean_string",
@@ -264,12 +285,6 @@
     {
       "name": "matchit",
       "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "nohash-hasher",
-      "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -346,12 +361,6 @@
       "optional": true
     },
     {
-      "name": "rust-embed",
-      "requirement": "^8.14",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "rustc-hash",
       "requirement": "^2.1",
       "kind": "runtime",
@@ -370,8 +379,21 @@
       "optional": true
     },
     {
+      "name": "send_wrapper",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde-saphyr",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -384,12 +406,6 @@
     {
       "name": "serde_json",
       "requirement": "^1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "serde_yaml_ng",
-      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -416,6 +432,12 @@
       "requirement": "^1.16",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "swash",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -454,6 +476,13 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "tokio-rustls",
       "requirement": "^0.26",
       "kind": "runtime",
@@ -487,7 +516,7 @@
       "name": "url",
       "requirement": "^2.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "urlencoding",
@@ -503,7 +532,27 @@
     },
     {
       "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "uuid",
       "requirement": "^1.29",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     }
@@ -512,7 +561,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

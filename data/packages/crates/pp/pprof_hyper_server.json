@@ -8,22 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.3",
-    "published_at": "2026-06-29T09:22:31.453460Z",
+    "version": "0.2.4",
+    "published_at": "2026-12-22T13:54:46.315915Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.3",
+  "dependency_version": "0.2.4",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0.102",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "async-channel",
-      "requirement": "^2.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -49,12 +43,19 @@
       "name": "flate2",
       "requirement": "^1.1.9",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_env = \"msvc\"))"
     },
     {
       "name": "form_urlencoded",
       "requirement": "^1.2.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-lite",
+      "requirement": "^2.6.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -66,15 +67,27 @@
     {
       "name": "hyper",
       "requirement": "^1.10.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.10.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "jemalloc_pprof",
-      "requirement": "^0.9.0",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_env = \"msvc\"))"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.33",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pprof",
@@ -91,21 +104,21 @@
     },
     {
       "name": "tikv-jemalloc-sys",
-      "requirement": "^0.7.1",
+      "requirement": "^0.8.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_env = \"msvc\"))"
     },
     {
       "name": "tikv-jemallocator",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_env = \"msvc\"))"
     },
     {
       "name": "tikv-jemallocator",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_env = \"msvc\"))"
@@ -121,7 +134,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

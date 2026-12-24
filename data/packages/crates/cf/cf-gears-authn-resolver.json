@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.6",
-    "published_at": "2026-12-09T21:43:01.765906Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-23T18:04:44.630803Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.6",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,14 +28,44 @@
       "optional": false
     },
     {
-      "name": "cf-gears-authn-resolver-sdk",
-      "requirement": "^0.3.47",
+      "name": "axum",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "cf-gears-authn-resolver-sdk",
+      "requirement": "^0.4.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cf-gears-authn-resolver-sdk",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cf-gears-static-authn-plugin",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cf-gears-static-authn-plugin",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "cf-gears-toolkit",
-      "requirement": "^0.16.1",
+      "requirement": "^0.17.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cf-gears-toolkit",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
@@ -46,39 +76,93 @@
       "optional": false
     },
     {
+      "name": "cf-gears-toolkit-contract",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cf-gears-toolkit-gts",
       "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cf-gears-toolkit-http",
+      "requirement": "^0.10.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cf-gears-toolkit-macros",
-      "requirement": "^0.8.0",
+      "requirement": "^0.8.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cf-gears-toolkit-security",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cf-gears-types-registry-sdk",
-      "requirement": "^0.7.1",
+      "requirement": "^0.7.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cf-gears-types-registry-sdk",
-      "requirement": "^0.7.1",
+      "requirement": "^0.7.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "httpmock",
+      "requirement": "^0.8",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "inventory",
       "requirement": "^0.3",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonwebtoken",
+      "requirement": "^10.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "mimalloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry",
+      "requirement": "^0.33",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "secrecy",
+      "requirement": "^0.10",
+      "kind": "build",
       "optional": false
     },
     {
@@ -94,8 +178,20 @@
       "optional": false
     },
     {
+      "name": "serde_urlencoded",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "thiserror",
       "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.47",
       "kind": "runtime",
       "optional": false
     },
@@ -109,6 +205,18 @@
       "name": "tokio",
       "requirement": "^1.54",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
       "optional": false
     },
     {
@@ -116,13 +224,31 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tracing-test",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.23.3",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

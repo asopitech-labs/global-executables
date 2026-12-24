@@ -8,30 +8,67 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0-rc.5",
-    "published_at": "2026-12-04T20:42:26.911650Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-22T08:45:16.266917Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.7",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bytes",
-      "requirement": "^1",
+      "requirement": "^1.9",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "bytes-utils",
       "requirement": "^0.1.3",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "defmt",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "futures",
       "requirement": "^0.3",
       "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_has_atomic = \"ptr\")"
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "heapless",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.21",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -52,6 +89,13 @@
       "optional": true
     },
     {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_has_atomic = \"ptr\")"
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -67,20 +111,27 @@
       "name": "tokio",
       "requirement": "^1.44",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing",
       "requirement": "^0.1.29",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.29",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_has_atomic = \"ptr\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

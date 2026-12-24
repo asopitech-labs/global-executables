@@ -8,18 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.2.0",
-    "published_at": "2026-12-19T17:08:31.435281Z",
+    "version": "1.4.1",
+    "published_at": "2026-12-23T09:54:35.583693Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.2.0",
+  "dependency_version": "1.4.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arboard",
       "requirement": "^3.7.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"macos\"))"
     },
     {
       "name": "image",
@@ -35,7 +36,7 @@
     },
     {
       "name": "ratatui-image",
-      "requirement": "^13.0.0-rc.2",
+      "requirement": "^13.0.0-rc.3",
       "kind": "runtime",
       "optional": false
     },
@@ -59,7 +60,7 @@
     },
     {
       "name": "thiserror",
-      "requirement": "^2.0.21",
+      "requirement": "^2.0.23",
       "kind": "runtime",
       "optional": false
     },
@@ -74,7 +75,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

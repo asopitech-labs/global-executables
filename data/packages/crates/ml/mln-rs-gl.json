@@ -8,24 +8,40 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.27",
-    "published_at": "2026-12-19T20:50:51.101628Z",
+    "version": "0.0.28",
+    "published_at": "2026-12-22T03:11:07.982335Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.27",
+  "dependency_version": "0.0.28",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bytemuck",
       "requirement": "^1.25.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "glow",
       "requirement": "^0.17.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "glow",
+      "requirement": "^0.17.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "js-sys",
@@ -39,14 +55,28 @@
       "requirement": "^6.0.0",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_vendor = \"apple\")))"
+    },
+    {
+      "name": "khronos-egl",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "libc",
       "requirement": "^0.2.191",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(unix, not(all(target_vendor = \"apple\", not(target_os = \"macos\")))))"
+      "target": "cfg(all(unix, not(target_vendor = \"apple\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "libloading",
@@ -57,15 +87,45 @@
     },
     {
       "name": "mln-rs-gfx",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "mln-rs-gfx",
+      "requirement": "=0.0.28",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "ohos-sys-opaque-types",
+      "requirement": "^0.1.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"ohos\")"
+    },
+    {
+      "name": "ohos-window-sys",
+      "requirement": "^0.1.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"ohos\")"
     },
     {
       "name": "parking_lot",
       "requirement": "^0.12.5",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "raw-window-handle",
@@ -85,7 +145,15 @@
       "name": "tracing",
       "requirement": "^0.1.44",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_vendor = \"apple\"))"
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "wasm-bindgen",
@@ -120,7 +188,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

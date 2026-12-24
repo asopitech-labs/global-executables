@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.5",
-    "published_at": "2026-07-10T03:27:50.315221Z",
+    "version": "0.4.8",
+    "published_at": "2026-12-23T22:12:26.624186Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.5",
+  "dependency_version": "0.4.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,61 +24,73 @@
     },
     {
       "name": "cvkg-anim",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-core",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-layout",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-macros",
-      "requirement": ">=0.3.4",
+      "requirement": ">=0.3.1",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "cvkg-materials",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cvkg-physics",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cvkg-reflect",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-render-gpu",
-      "requirement": ">=0.3.4",
+      "requirement": ">=0.3.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cvkg-render-native",
-      "requirement": ">=0.3.4",
+      "requirement": ">=0.3.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cvkg-runic-text",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-themes",
-      "requirement": "^0.3.4",
-      "kind": "runtime",
+      "requirement": ">=0.3.1",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "cvkg-vdom",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
@@ -95,10 +107,24 @@
       "optional": false
     },
     {
+      "name": "png",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "pollster",
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "portable-pty",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "proptest",
@@ -119,10 +145,23 @@
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "vt100",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "winit",
@@ -135,7 +174,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

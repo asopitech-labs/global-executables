@@ -8,17 +8,29 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-18T17:50:15.926168Z",
+    "version": "0.9.1",
+    "published_at": "2026-12-23T18:13:55.204438Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.9.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "assert_cmd",
       "requirement": "^2",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-stream",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8.9",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -47,8 +59,14 @@
     },
     {
       "name": "flate2",
-      "requirement": "^1.0",
-      "kind": "build",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -59,19 +77,19 @@
     },
     {
       "name": "grad-core",
-      "requirement": "=0.7.0",
+      "requirement": "=0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "grad-runtime",
-      "requirement": "=0.7.0",
+      "requirement": "=0.9.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "grad-sdk",
-      "requirement": "=0.7.0",
+      "requirement": "=0.9.1",
       "kind": "runtime",
       "optional": false
     },
@@ -102,6 +120,12 @@
     {
       "name": "rpassword",
       "requirement": "^7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.38",
       "kind": "runtime",
       "optional": false
     },
@@ -143,6 +167,18 @@
       "optional": false
     },
     {
+      "name": "switchyard-translation",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "runtime",
@@ -151,6 +187,18 @@
     {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml_edit",
+      "requirement": "^0.22.27",
       "kind": "runtime",
       "optional": false
     },
@@ -171,7 +219,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

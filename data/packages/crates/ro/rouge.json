@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.0",
-    "published_at": "2026-12-12T14:09:52.428636Z",
+    "version": "0.14.1",
+    "published_at": "2026-12-23T05:17:15.703443Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.0",
+  "dependency_version": "0.14.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -65,6 +65,20 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "icu_datetime",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "icu_locale_core",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "image",
       "requirement": "^0.25",
       "kind": "runtime",
@@ -77,6 +91,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "jni",
@@ -212,6 +232,13 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "postcard",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "raw-window-handle",
       "requirement": "^0.6",
       "kind": "runtime",
@@ -227,69 +254,69 @@
     },
     {
       "name": "rouge-core",
-      "requirement": "^0.21.0",
+      "requirement": "^0.22.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rouge-inspect",
-      "requirement": "^0.2.3",
+      "requirement": "^0.2.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rouge-markdown",
-      "requirement": "^0.11.8",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rouge-reactive",
-      "requirement": "^0.11.1",
+      "requirement": "^0.11.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rouge-render",
-      "requirement": "^0.12.3",
+      "requirement": "^0.12.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rouge-syntax",
-      "requirement": "^0.9.10",
+      "requirement": "^0.9.11",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rouge-update",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "rouge-update",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rouge-update",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "rouge-webview",
-      "requirement": "^0.12.2",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rouge-widgets",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
@@ -393,13 +420,13 @@
     },
     {
       "name": "wgpu",
-      "requirement": "^30",
+      "requirement": "^31",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wgpu",
-      "requirement": "^30",
+      "requirement": "^31",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -430,7 +457,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

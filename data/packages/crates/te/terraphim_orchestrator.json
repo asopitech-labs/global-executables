@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.1.0",
-    "published_at": "2026-12-21T10:20:01.961159Z",
+    "version": "3.1.2",
+    "published_at": "2026-12-22T22:57:59.501740Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.16.34",
+  "dependency_version": "3.1.2",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "async-trait",
       "requirement": "^0.1",
@@ -34,8 +40,26 @@
       "optional": false
     },
     {
+      "name": "clap",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cron",
       "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "git2",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "glob",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -58,8 +82,8 @@
       "optional": false
     },
     {
-      "name": "opendal",
-      "requirement": "^0.54",
+      "name": "jiff",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -71,9 +95,27 @@
     },
     {
       "name": "reqwest",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest-middleware",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "reqwest-retry",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "serde",
@@ -106,38 +148,62 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "terraphim-markdown-parser",
+      "requirement": "=3.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "terraphim_agent_evolution",
+      "requirement": "=3.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "terraphim_automata",
-      "requirement": "^1.4.10",
+      "requirement": "=3.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "terraphim_lockfile",
+      "requirement": "=3.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "terraphim_persistence",
-      "requirement": "^1.4.10",
+      "requirement": "=3.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "terraphim_router",
-      "requirement": "^1.0.0",
+      "requirement": "=3.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "terraphim_spawner",
-      "requirement": "^1.0.0",
+      "requirement": "=3.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "terraphim_tracker",
-      "requirement": "^1.0.0",
+      "requirement": "=3.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "terraphim_types",
-      "requirement": "^1.0.0",
+      "requirement": "=3.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -157,6 +223,12 @@
       "name": "tokio-test",
       "requirement": "^0.4",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -188,13 +260,19 @@
       "requirement": "^1.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "which",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,18 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.1",
-    "published_at": "2026-12-18T22:47:54.879947Z",
+    "version": "0.14.0",
+    "published_at": "2026-12-22T20:48:13.912557Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.1",
+  "dependency_version": "0.14.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "approx",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "criterion",
       "requirement": "^0.5",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "libloading",
@@ -46,6 +53,18 @@
       "optional": false
     },
     {
+      "name": "num-rational",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "num-traits",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rayon",
       "requirement": "^1",
       "kind": "runtime",
@@ -56,13 +75,19 @@
       "requirement": "^1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "simba",
+      "requirement": "=0.9.1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-16T11:30:30.500133Z",
+    "version": "0.1.1",
+    "published_at": "2026-12-23T14:10:38.110857Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.1.1",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "async-std",
-      "requirement": "^1.13.0",
-      "kind": "build",
-      "optional": false
-    },
     {
       "name": "criterion",
       "requirement": "^0.5.1",
@@ -88,6 +82,13 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.16.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_os = \"unknown\"))"
+    },
+    {
       "name": "waker-fn",
       "requirement": "^1.1.0",
       "kind": "build",
@@ -98,7 +99,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

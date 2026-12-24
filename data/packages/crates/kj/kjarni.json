@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.4",
-    "published_at": "2026-12-19T12:55:09.964043Z",
+    "version": "0.9.6",
+    "published_at": "2026-12-23T22:00:40.315184Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.4",
+  "dependency_version": "0.9.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -75,25 +75,25 @@
     },
     {
       "name": "kjarni-models",
-      "requirement": "^0.9.4",
+      "requirement": "^0.9.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kjarni-rag",
-      "requirement": "^0.9.4",
+      "requirement": "^0.9.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kjarni-search",
-      "requirement": "^0.9.4",
+      "requirement": "^0.9.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kjarni-transformers",
-      "requirement": "^0.9.4",
+      "requirement": "^0.9.6",
       "kind": "runtime",
       "optional": false
     },
@@ -148,6 +148,13 @@
       "optional": false
     },
     {
+      "name": "sysinfo",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.23.0",
       "kind": "runtime",
@@ -198,13 +205,20 @@
       "requirement": "^2.5.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.58",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

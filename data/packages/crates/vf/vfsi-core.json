@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.4",
-    "published_at": "2026-12-21T14:30:39.305236Z",
+    "version": "0.8.6",
+    "published_at": "2026-12-23T02:55:34.121892Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.4",
+  "dependency_version": "0.8.6",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "bitfields",
-      "requirement": "^3.2.4",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "bitflags",
       "requirement": "^2.13.2",
@@ -38,21 +32,21 @@
       "requirement": "^1.12.0",
       "kind": "build",
       "optional": false,
-      "target": "cfg(not(target_os = \"wasi\"))"
+      "target": "cfg(any(windows, target_os = \"wasi\"))"
     },
     {
       "name": "proptest",
       "requirement": "^1.12.0",
       "kind": "build",
       "optional": false,
-      "target": "cfg(target_os = \"wasi\")"
+      "target": "cfg(not(any(windows, target_os = \"wasi\")))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

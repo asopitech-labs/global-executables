@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-12-05T13:37:16.370703Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-23T05:15:19.489031Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,12 @@
       "requirement": "^2",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "clap",
@@ -53,14 +59,44 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "mio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "predicates",
       "requirement": "^3",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "regex",
       "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": true
     },
@@ -87,6 +123,12 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "sysinfo",
@@ -124,7 +166,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kessl-fido",
+  "first_version": {
+    "version": "0.1.0-nightly.20261222.65",
+    "published_at": "2026-12-22T02:44:53.342804Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-22T08:01:19.077635Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.20",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "kessl-core",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "soft-fido2-crypto",
+      "requirement": "^0.21",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "soft-fido2-ctap",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "soft-fido2-ctap",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "soft-fido2-transport",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "tiny_http",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

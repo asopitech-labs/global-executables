@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-21T23:44:29.637182Z",
+    "version": "0.3.1",
+    "published_at": "2026-12-22T09:45:46.873881Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -55,6 +55,19 @@
       "optional": false
     },
     {
+      "name": "serialport",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
@@ -77,13 +90,13 @@
       "name": "webbluetooth",
       "requirement": "^0.0.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "webbluetooth-wasm",
       "requirement": "^0.0.6",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
@@ -91,7 +104,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

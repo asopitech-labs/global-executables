@@ -8,28 +8,124 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0-rc.5",
-    "published_at": "2026-12-04T20:44:07.780313Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-22T08:46:42.874535Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.7",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "assert_no_alloc",
+      "requirement": "^1.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "compio",
+      "requirement": "=0.20.0-beta.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "critical-section",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-executor",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-time-driver",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embassy-time-queue-utils",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "inventory",
       "requirement": "^0.3.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ruststream-core",
-      "requirement": "=0.7.7",
+      "requirement": "=0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ruststream-runtime",
-      "requirement": "=0.7.7",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruststream-runtime-compio",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ruststream-runtime-embassy",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ruststream-runtime-tokio",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "schemars",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "send_wrapper",
+      "requirement": "^0.6",
       "kind": "runtime",
       "optional": false
     },
@@ -52,6 +148,12 @@
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1.49",
       "kind": "build",
@@ -61,13 +163,13 @@
       "name": "tokio",
       "requirement": "^1.44",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tokio-util",
       "requirement": "^0.7.10",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing",
@@ -80,7 +182,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

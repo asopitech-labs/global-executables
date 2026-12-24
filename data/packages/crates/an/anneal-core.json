@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-08-17T02:35:39.562514Z",
+    "version": "0.14.0",
+    "published_at": "2026-12-23T15:59:29.219598Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.14.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "capnp",
+      "requirement": "^0.21",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "capnp",
       "requirement": "^0.21",
@@ -22,10 +28,16 @@
       "optional": true
     },
     {
-      "name": "cbindgen",
-      "requirement": "^0.29",
-      "kind": "development",
+      "name": "capnp-rpc",
+      "requirement": "^0.21",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "capnp-rpc",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "cc",
@@ -47,7 +59,7 @@
     },
     {
       "name": "eindir-core",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -58,10 +70,40 @@
       "optional": true
     },
     {
-      "name": "libloading",
-      "requirement": "^0.8",
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libm",
+      "requirement": "^0.2.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "linkcell",
+      "requirement": "=0.3.11",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "metatensor",
@@ -80,6 +122,12 @@
       "requirement": "^0.17",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nng",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "num-traits",
@@ -131,20 +179,80 @@
     },
     {
       "name": "readcon-core",
-      "requirement": "^0.14",
-      "kind": "build",
+      "requirement": "=0.14.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "readcon-db",
+      "requirement": "=0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rgconf",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rgdesc-core",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rgmin",
+      "requirement": "^0.5.2",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "rgpot-core",
-      "requirement": "=3.0.2",
+      "requirement": "=3.5.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rgsaddle",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rgsafemath-core",
+      "requirement": "^0.10.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_yaml_ng",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -154,9 +262,33 @@
       "optional": false
     },
     {
-      "name": "trybuild",
-      "requirement": "^1.0",
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "runtime",
       "optional": false
     }
   ],
@@ -164,7 +296,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

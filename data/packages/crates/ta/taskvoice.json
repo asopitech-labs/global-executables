@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-19T11:24:52.045830Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-23T22:47:09.442658Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,10 +34,22 @@
       "optional": false
     },
     {
-      "name": "cpal",
-      "requirement": "^0.17",
+      "name": "clap_complete",
+      "requirement": "^4.6",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "clap_mangen",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cpal",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "crossterm",
@@ -83,6 +95,12 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -97,12 +115,24 @@
     {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "toml",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml_edit",
+      "requirement": "^0.25",
       "kind": "runtime",
       "optional": false
     },
@@ -135,7 +165,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

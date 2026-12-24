@@ -8,25 +8,74 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.1",
-    "published_at": "2026-11-23T20:26:26.954546Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-22T19:35:22.116012Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.1",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "eulumdat",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "image",
       "requirement": "^0.25",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "lopdf",
+      "requirement": "^0.47",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "lopdf",
+      "requirement": "^0.47",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "quick-xml",
+      "requirement": "^0.37",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rten",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rten-tensor",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ttf-parser",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

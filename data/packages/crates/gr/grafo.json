@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.19.0",
-    "published_at": "2026-09-03T16:26:14.724474Z",
+    "version": "0.20.0",
+    "published_at": "2026-12-23T20:57:19.786180Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.19.0",
+  "dependency_version": "0.20.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "ahash",
-      "requirement": "^0.8",
+      "requirement": "^0.8.12",
       "kind": "runtime",
       "optional": false
     },
@@ -28,6 +28,12 @@
       "optional": false
     },
     {
+      "name": "cosmic-text",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "criterion",
       "requirement": "^0.8",
       "kind": "build",
@@ -35,7 +41,7 @@
     },
     {
       "name": "easy-tree",
-      "requirement": "^0.3",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": false
     },
@@ -56,6 +62,25 @@
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
     },
     {
       "name": "half",
@@ -82,10 +107,34 @@
       "optional": false
     },
     {
-      "name": "regex",
-      "requirement": "^1",
+      "name": "naga",
+      "requirement": "^30.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "png",
+      "requirement": "^0.17.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rstar",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "skrifa",
+      "requirement": "^0.50",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "smallvec",
@@ -96,14 +145,33 @@
     {
       "name": "softbuffer",
       "requirement": "^0.4.8",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "swash",
+      "requirement": "^0.2.10",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "thiserror",
       "requirement": "^2.0.18",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
     },
     {
       "name": "tracing",
@@ -118,8 +186,20 @@
       "optional": false
     },
     {
+      "name": "usvg",
+      "requirement": "^0.49",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "wgpu",
-      "requirement": "^25.0",
+      "requirement": "^30.0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^30.0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -134,7 +214,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

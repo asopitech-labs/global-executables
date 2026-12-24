@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-04T03:23:11.852210Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-23T21:18:22.689866Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0.105",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "argon2",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -52,14 +58,20 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4",
+      "name": "clap",
+      "requirement": "^4.6.10",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "clap",
-      "requirement": "^4.6.10",
+      "name": "clap_complete",
+      "requirement": "^4.6.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap_mangen",
+      "requirement": "^0.3.4",
       "kind": "runtime",
       "optional": false
     },
@@ -82,8 +94,20 @@
       "optional": false
     },
     {
+      "name": "flate2",
+      "requirement": "^1.1.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures-util",
       "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4.22",
       "kind": "runtime",
       "optional": false
     },
@@ -119,7 +143,7 @@
     },
     {
       "name": "if-addrs",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
@@ -136,10 +160,23 @@
       "optional": false
     },
     {
+      "name": "jiff",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "kamadak-exif",
       "requirement": "^0.6.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "lru",
@@ -209,6 +246,18 @@
       "optional": false
     },
     {
+      "name": "roxmltree",
+      "requirement": "^0.21.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rpassword",
+      "requirement": "^7.5.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rust-embed",
       "requirement": "^8.14.0",
       "kind": "runtime",
@@ -216,19 +265,37 @@
     },
     {
       "name": "serde",
-      "requirement": "^1.0.229",
+      "requirement": "^1.0.230",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.154",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "subtle",
       "requirement": "^2.6.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.46",
       "kind": "runtime",
       "optional": false
     },
@@ -241,6 +308,18 @@
     {
       "name": "thiserror",
       "requirement": "^2.0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.55",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.55",
       "kind": "runtime",
       "optional": false
     },
@@ -259,6 +338,12 @@
     {
       "name": "tokio-util",
       "requirement": "^0.7.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.2.3",
       "kind": "runtime",
       "optional": false
     },
@@ -288,7 +373,7 @@
     },
     {
       "name": "walkdir",
-      "requirement": "^2.5.1",
+      "requirement": "^3.1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -307,6 +392,12 @@
     {
       "name": "zip",
       "requirement": "^9.9.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9.9.0",
       "kind": "runtime",
       "optional": false
     }
@@ -315,7 +406,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

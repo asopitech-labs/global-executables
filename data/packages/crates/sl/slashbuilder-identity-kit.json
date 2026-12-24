@@ -8,30 +8,24 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-11-17T13:02:04.731820Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-22T05:39:47.792572Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "chrono",
-      "requirement": "^0.4",
+      "name": "ed25519-dalek",
+      "requirement": "^3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "jsonwebtoken",
       "requirement": "^9",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "oauth2",
-      "requirement": "^4",
-      "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "pretty_assertions",
@@ -43,19 +37,31 @@
       "name": "reqwest",
       "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "serde_json",
       "requirement": "^1.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "slashbuilder-spec-kit",
@@ -65,9 +71,9 @@
     },
     {
       "name": "thiserror",
-      "requirement": "^1.0",
+      "requirement": "^2.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tokio",
@@ -79,19 +85,19 @@
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "url",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "uuid",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "wiremock",
@@ -104,7 +110,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,24 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-02-08T17:12:37.117073Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-22T03:41:19.561815Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "criterion",
       "requirement": "^0.5",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "libloading",
       "requirement": "^0.8",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "proptest",
@@ -36,15 +38,16 @@
     {
       "name": "rug",
       "requirement": "^1.24",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

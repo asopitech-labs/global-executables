@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.1",
-    "published_at": "2026-12-11T01:40:18.065979Z",
+    "version": "0.13.2",
+    "published_at": "2026-12-23T13:18:39.176753Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.1",
+  "dependency_version": "0.13.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,27 +23,41 @@
     },
     {
       "name": "flamingo-verifier-api-types",
-      "requirement": "^0.13.1",
+      "requirement": "^0.13.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "flamingo-verifier-sealed-types",
-      "requirement": "^0.13.1",
+      "requirement": "^0.13.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "flamingo-verifier-sealed-types",
-      "requirement": "^0.13.1",
+      "requirement": "^0.13.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "futures-util",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "hex",
@@ -58,6 +72,13 @@
       "optional": false
     },
     {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "pontifex",
       "requirement": "^3.1.0",
       "kind": "runtime",
@@ -67,7 +88,8 @@
       "name": "rustls",
       "requirement": "^0.23",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "serde",
@@ -96,20 +118,16 @@
     {
       "name": "tokio",
       "requirement": "^1.53.3",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1.53.3",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio-tungstenite",
       "requirement": "^0.29",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "url",
@@ -118,20 +136,48 @@
       "optional": false
     },
     {
-      "name": "webpki-roots",
-      "requirement": "^1.0.10",
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "webpki-roots",
+      "requirement": "^1.0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "world-id-flamingo",
-      "requirement": ">=0.29.0, <0.31.0",
+      "requirement": ">=0.29.0, <0.32.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "world-id-primitives",
-      "requirement": ">=0.29.0, <0.31.0",
+      "requirement": ">=0.29.0, <0.32.0",
       "kind": "runtime",
       "optional": false
     },
@@ -146,7 +192,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

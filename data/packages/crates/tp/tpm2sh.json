@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.8.3",
-    "published_at": "2026-12-21T09:18:33.046020Z",
+    "version": "1.9.4",
+    "published_at": "2026-12-24T01:03:24.956638Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.8.3",
+  "dependency_version": "1.9.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,29 @@
       "optional": false
     },
     {
-      "name": "dirs",
-      "requirement": "^6",
+      "name": "curl",
+      "requirement": "^0.4.51",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "curl",
+      "requirement": "^0.4.51",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "curl",
+      "requirement": "^0.4.51",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "curl-sys",
+      "requirement": "^0.4.91",
       "kind": "runtime",
       "optional": false
     },
@@ -58,6 +79,12 @@
       "optional": false
     },
     {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "indicatif",
       "requirement": "^0.18",
       "kind": "runtime",
@@ -68,14 +95,14 @@
       "requirement": "^6.7",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"linux\")"
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", windows))"
     },
     {
       "name": "libc",
       "requirement": "^0.2.177",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"linux\")"
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "log",
@@ -102,6 +129,12 @@
       "optional": false
     },
     {
+      "name": "pkg-config",
+      "requirement": "^0.3",
+      "kind": "development",
+      "optional": false
+    },
+    {
       "name": "rand",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -113,13 +146,20 @@
       "requirement": "^1.1",
       "kind": "runtime",
       "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
-      "name": "rustls",
-      "requirement": "^0.23.46",
+      "name": "socket2",
+      "requirement": "^0.6",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "strum",
@@ -141,56 +181,64 @@
     },
     {
       "name": "tpm2-crypto",
-      "requirement": "^1.8.3",
+      "requirement": "^1.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-device",
-      "requirement": "^1.8.3",
+      "requirement": "^1.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-policy-language",
-      "requirement": "^1.8.3",
+      "requirement": "^1.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-protocol",
-      "requirement": "^1.8.3",
+      "requirement": "^1.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-service",
-      "requirement": "^1.8.3",
+      "requirement": "^1.9.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "tpm2-service",
+      "requirement": "^1.9.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", windows))"
+    },
+    {
+      "name": "tpm2-service",
+      "requirement": "^1.9.4",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "tpm2-tpmkey",
-      "requirement": "^1.8.3",
+      "requirement": "^1.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-vtpm",
-      "requirement": "^1.8.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ureq",
-      "requirement": "~3.5.2",
+      "requirement": "^1.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -212,7 +260,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

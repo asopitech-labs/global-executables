@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-19T21:03:26.551910Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-22T18:13:08.267925Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -71,6 +71,24 @@
       "optional": false
     },
     {
+      "name": "bitflags",
+      "requirement": "^2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "byteorder",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cap-std",
       "requirement": "^4",
       "kind": "runtime",
@@ -89,14 +107,68 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4",
+      "name": "crc32c",
+      "requirement": "^0.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "crc32c",
-      "requirement": "^0.6",
+      "name": "crypto-bigint",
+      "requirement": "^0.7.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "curve25519-dalek",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "data-encoding",
+      "requirement": "^2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "delegate",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "der",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "digest",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ecdsa",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elliptic-curve",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "enum_dispatch",
+      "requirement": "^0.3.13",
       "kind": "runtime",
       "optional": false
     },
@@ -126,6 +198,12 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "h2",
       "requirement": "^0.4.21",
       "kind": "runtime",
@@ -134,6 +212,12 @@
     {
       "name": "hex",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex-literal",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -210,6 +294,12 @@
       "optional": false
     },
     {
+      "name": "jiff",
+      "requirement": "^1.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "jsonwebtoken",
       "requirement": "^10",
       "kind": "runtime",
@@ -234,8 +324,14 @@
       "optional": false
     },
     {
+      "name": "log",
+      "requirement": "^0.4.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "lru",
-      "requirement": "^0.7.8",
+      "requirement": "^0.19.2",
       "kind": "runtime",
       "optional": false
     },
@@ -258,6 +354,31 @@
       "optional": false
     },
     {
+      "name": "p256",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "p384",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "p521",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pageant",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "pbkdf2",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -270,17 +391,22 @@
       "optional": false
     },
     {
-      "name": "portable-atomic",
-      "requirement": "^1.15",
+      "name": "pkcs1",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "pprof",
-      "requirement": "^0.15",
+      "name": "pkcs8",
+      "requirement": "^0.11",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+      "optional": false
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.15",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "quinn",
@@ -296,7 +422,19 @@
     },
     {
       "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
       "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand_core",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
@@ -313,12 +451,6 @@
       "optional": false
     },
     {
-      "name": "reed-solomon-erasure",
-      "requirement": "^6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "reqwest",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -326,13 +458,38 @@
     },
     {
       "name": "rfrp-client",
-      "requirement": "=0.2.0",
+      "requirement": "=0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "russh",
-      "requirement": "=0.66.1",
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rpprof",
+      "requirement": "^0.18.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "rsa",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "russh-cryptovec",
+      "requirement": "^0.66.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "russh-util",
+      "requirement": "^0.66.0",
       "kind": "runtime",
       "optional": false
     },
@@ -358,6 +515,12 @@
     {
       "name": "ryu",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sec1",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
@@ -398,6 +561,24 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sia_reed_solomon",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "signature",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "snap",
       "requirement": "^1",
       "kind": "runtime",
@@ -416,8 +597,26 @@
       "optional": false
     },
     {
+      "name": "spki",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ssh-encoding",
+      "requirement": "=0.4.0-rc.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ssh-key",
+      "requirement": "=0.7.0-rc.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "subtle",
-      "requirement": "^2",
+      "requirement": "^2.4",
       "kind": "runtime",
       "optional": false
     },
@@ -435,7 +634,7 @@
     },
     {
       "name": "thiserror",
-      "requirement": "^1",
+      "requirement": "^2.0.18",
       "kind": "runtime",
       "optional": false
     },
@@ -453,9 +652,16 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.17.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.17.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio-rustls",
@@ -519,6 +725,12 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
+      "name": "typenum",
+      "requirement": "^1.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "unicode-general-category",
       "requirement": "^1",
       "kind": "runtime",
@@ -564,7 +776,7 @@
     },
     {
       "name": "zeroize",
-      "requirement": "^1",
+      "requirement": "^1.7",
       "kind": "runtime",
       "optional": false
     },
@@ -579,7 +791,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

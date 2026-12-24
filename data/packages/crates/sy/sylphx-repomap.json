@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.9.1",
-    "published_at": "2026-12-14T02:09:48.629500Z",
+    "version": "2.0.0",
+    "published_at": "2026-12-23T22:28:50.334697Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.9.1",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,19 @@
       "requirement": "^6",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "notify",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde_json",
@@ -47,7 +60,7 @@
     },
     {
       "name": "sylphx-repomap-core",
-      "requirement": "=1.9.1",
+      "requirement": "=2.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -68,13 +81,20 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

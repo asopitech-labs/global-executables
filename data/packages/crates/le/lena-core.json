@@ -8,17 +8,35 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.11",
-    "published_at": "2026-11-12T05:05:17.518240Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-22T19:51:17.658598Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.11",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0.102",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow",
+      "requirement": "^58.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-flight",
+      "requirement": "^58.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8.9",
+      "kind": "build",
       "optional": false
     },
     {
@@ -34,15 +52,27 @@
       "optional": false
     },
     {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "lena-protocol",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mesodb-core",
-      "requirement": "^0.2.2",
+      "requirement": "^0.4",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mesodb-server",
+      "requirement": "^0.4",
+      "kind": "build",
       "optional": false
     },
     {
@@ -56,6 +86,12 @@
       "requirement": "^1.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -84,7 +120,19 @@
     {
       "name": "tokio",
       "requirement": "^1.52.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.52.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1.18",
+      "kind": "build",
       "optional": false
     },
     {
@@ -92,6 +140,12 @@
       "requirement": "^1.1.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14.6",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tracing",
@@ -110,7 +164,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

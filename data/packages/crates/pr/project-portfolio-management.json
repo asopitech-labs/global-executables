@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-10-19T11:12:18.939774Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-24T00:38:50.345197Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,14 +29,32 @@
     },
     {
       "name": "authentication-verifier",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "authentication-verifier",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axa",
+      "requirement": "^0.26.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "axa",
+      "requirement": "^0.26.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axa-test",
+      "requirement": "^0.17.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -47,7 +65,7 @@
     },
     {
       "name": "axum-test",
-      "requirement": "^17.3.0",
+      "requirement": "^21",
       "kind": "build",
       "optional": false
     },
@@ -55,18 +73,6 @@
       "name": "base64",
       "requirement": "^0.23",
       "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "chrono",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "chrono-tz",
-      "requirement": "^0.10",
-      "kind": "runtime",
       "optional": false
     },
     {
@@ -88,20 +94,14 @@
       "optional": true
     },
     {
-      "name": "futures-util",
+      "name": "futures-core",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "include_dir",
-      "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "insta",
-      "requirement": "^1.48",
+      "requirement": "^1.49",
       "kind": "build",
       "optional": false
     },
@@ -118,20 +118,14 @@
       "optional": false
     },
     {
-      "name": "loco-rs",
-      "requirement": "^1.2.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "loco-rs",
-      "requirement": "^1.2.0",
+      "name": "jsonwebtoken",
+      "requirement": "^9",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "mimalloc",
-      "requirement": "^0.1.52",
+      "name": "lettre",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -166,14 +160,26 @@
       "optional": false
     },
     {
+      "name": "project-portfolio-management-datetime",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "project-portfolio-management-domain",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "project-portfolio-management-matcher",
-      "requirement": "^0.2.1",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "project-portfolio-management-migration",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -184,8 +190,8 @@
       "optional": false
     },
     {
-      "name": "regex",
-      "requirement": "^1.13",
+      "name": "redis",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -196,15 +202,21 @@
       "optional": false
     },
     {
-      "name": "roxmltree",
-      "requirement": "^0.21",
+      "name": "rstest",
+      "requirement": "^0.29",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rust_decimal",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rstest",
-      "requirement": "^0.27",
-      "kind": "build",
+      "name": "rustls",
+      "requirement": "^0.23.49",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -214,8 +226,8 @@
       "optional": false
     },
     {
-      "name": "sea-orm",
-      "requirement": "^2.0",
+      "name": "schemars",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -240,12 +252,6 @@
     {
       "name": "sha2",
       "requirement": "^0.11",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "sha2",
-      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -256,8 +262,14 @@
       "optional": false
     },
     {
+      "name": "sqlx",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tantivy",
-      "requirement": "^0.26",
+      "requirement": "^0.27",
       "kind": "runtime",
       "optional": false
     },
@@ -274,14 +286,28 @@
       "optional": false
     },
     {
+      "name": "tikv-jemalloc-ctl",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"msvc\"))"
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_env = \"msvc\"))"
+    },
+    {
       "name": "tokio",
-      "requirement": "^1.53",
+      "requirement": "^1.54",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.53",
+      "requirement": "^1.54",
       "kind": "runtime",
       "optional": false
     },
@@ -329,19 +355,7 @@
     },
     {
       "name": "uuid",
-      "requirement": "^1.26",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "validator",
-      "requirement": "^0.21",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "zip",
-      "requirement": "^9",
+      "requirement": "^1.29",
       "kind": "runtime",
       "optional": false
     }
@@ -350,7 +364,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

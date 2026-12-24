@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.55",
-    "published_at": "2026-12-17T10:35:23.355470Z",
+    "version": "0.1.56",
+    "published_at": "2026-12-22T03:46:24.882648Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.55",
+  "dependency_version": "0.1.56",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,37 +29,37 @@
     },
     {
       "name": "d1v-agent",
-      "requirement": "=0.1.55",
+      "requirement": "=0.1.56",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "d1v-core",
-      "requirement": "=0.1.55",
+      "requirement": "=0.1.56",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "d1v-proto",
-      "requirement": "=0.1.55",
+      "requirement": "=0.1.56",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "d1v-store",
-      "requirement": "=0.1.55",
+      "requirement": "=0.1.56",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "d1v-tasks",
-      "requirement": "=0.1.55",
+      "requirement": "=0.1.56",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "d1v-tools",
-      "requirement": "=0.1.55",
+      "requirement": "=0.1.56",
       "kind": "runtime",
       "optional": false
     },
@@ -72,6 +72,31 @@
     {
       "name": "libc",
       "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
@@ -96,7 +121,7 @@
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -116,13 +141,20 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "winresource",
+      "requirement": "^0.1.34",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

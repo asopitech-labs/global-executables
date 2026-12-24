@@ -8,16 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.2",
-    "published_at": "2026-12-09T21:35:49.492404Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-23T17:55:35.033177Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.2",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-trait",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "cf-gears-toolkit",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
@@ -28,26 +46,32 @@
       "optional": false
     },
     {
+      "name": "cf-gears-toolkit-contract",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cf-gears-toolkit-gts",
       "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "cf-gears-toolkit-odata",
-      "requirement": "^0.10.7",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "cf-gears-toolkit-odata-macros",
-      "requirement": "^0.7.1",
+      "name": "cf-gears-toolkit-http",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "cf-gears-toolkit-odata",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cf-gears-toolkit-security",
-      "requirement": "^0.17.0",
+      "requirement": "^0.18.0",
       "kind": "runtime",
       "optional": false
     },
@@ -58,15 +82,39 @@
       "optional": false
     },
     {
+      "name": "http",
+      "requirement": "^1.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "schemars",
       "requirement": "^1.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "secrecy",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "secrecy",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_html_form",
+      "requirement": "^0.4",
+      "kind": "build",
       "optional": false
     },
     {
@@ -82,6 +130,12 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.54",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "uuid",
       "requirement": "^1.23.3",
       "kind": "runtime",
@@ -92,7 +146,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

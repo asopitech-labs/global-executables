@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.0",
-    "published_at": "2026-12-10T00:23:32.758203Z",
+    "version": "0.15.0",
+    "published_at": "2026-12-23T23:42:28.190134Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.0",
+  "dependency_version": "0.15.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -54,6 +54,12 @@
     {
       "name": "async-trait",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
@@ -124,6 +130,12 @@
       "optional": false
     },
     {
+      "name": "encoding_rs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "flate2",
       "requirement": "^1.1",
       "kind": "runtime",
@@ -166,8 +178,14 @@
       "optional": true
     },
     {
-      "name": "html2md",
-      "requirement": "^0.2",
+      "name": "htmd",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "html5ever",
+      "requirement": "^0.40",
       "kind": "runtime",
       "optional": false
     },
@@ -178,9 +196,52 @@
       "optional": false
     },
     {
+      "name": "http-body-util",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "httparse",
+      "requirement": "^1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "idna",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "jsonschema",
-      "requirement": "^0.61.2",
+      "requirement": "^0.65.0",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mime",
+      "requirement": "^0.3",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -213,7 +274,7 @@
     },
     {
       "name": "pdfium-render",
-      "requirement": "^0.9",
+      "requirement": "^0.9.7",
       "kind": "runtime",
       "optional": true
     },
@@ -221,6 +282,12 @@
       "name": "predicates",
       "requirement": "^3",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pulldown-cmark",
+      "requirement": "^0.13",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -273,7 +340,7 @@
     },
     {
       "name": "rquickjs",
-      "requirement": "^0.14",
+      "requirement": "^0.15",
       "kind": "runtime",
       "optional": false
     },
@@ -327,12 +394,6 @@
       "optional": false
     },
     {
-      "name": "scrypt",
-      "requirement": "^0.11",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "security-framework",
       "requirement": "^3.5",
       "kind": "runtime",
@@ -380,6 +441,18 @@
       "requirement": "^2.0.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "shlex",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tempfile",
@@ -533,6 +606,12 @@
       "optional": false
     },
     {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "zip",
       "requirement": "^9.0",
       "kind": "runtime",
@@ -543,7 +622,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

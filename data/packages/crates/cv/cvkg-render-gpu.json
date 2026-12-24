@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.5",
-    "published_at": "2026-07-10T03:28:00.681412Z",
+    "version": "0.4.8",
+    "published_at": "2026-12-23T22:12:30.729438Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.5",
+  "dependency_version": "0.4.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -61,37 +61,43 @@
     },
     {
       "name": "cvkg-compositor",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-core",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "cvkg-gallery",
+      "requirement": ">=0.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "cvkg-materials",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-runic-text",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-svg-filters",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cvkg-svg-serialize",
-      "requirement": "^0.3.4",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
@@ -103,7 +109,7 @@
     },
     {
       "name": "cvkg-vdom",
-      "requirement": ">=0.3.1",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": false
     },
@@ -132,6 +138,13 @@
       "optional": false
     },
     {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -152,13 +165,13 @@
     {
       "name": "naga",
       "requirement": "^29",
-      "kind": "development",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "naga",
-      "requirement": "^29",
-      "kind": "runtime",
+      "name": "png",
+      "requirement": "^0.17",
+      "kind": "build",
       "optional": false
     },
     {
@@ -230,13 +243,6 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
-      "name": "wasm-bindgen-rayon",
-      "requirement": "^1.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_arch = \"wasm32\")"
-    },
-    {
       "name": "web-sys",
       "requirement": "^0.3.66",
       "kind": "runtime",
@@ -260,7 +266,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

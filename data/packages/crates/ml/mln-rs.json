@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.27",
-    "published_at": "2026-12-19T20:51:22.310040Z",
+    "version": "0.0.28",
+    "published_at": "2026-12-22T03:11:39.585719Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.27",
+  "dependency_version": "0.0.28",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,68 +41,70 @@
     },
     {
       "name": "mln-rs-builtins",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-d3d12",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mln-rs-engine",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-gfx",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-gl",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(any(windows, all(unix, not(all(target_vendor = \"apple\", not(target_os = \"macos\")))), target_family = \"wasm\"))"
     },
     {
       "name": "mln-rs-mtl",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "mln-rs-plugin",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-style",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mln-rs-vulkan",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(any(all(target_vendor = \"apple\", not(target_os = \"macos\")), target_family = \"wasm\")))"
     },
     {
       "name": "mln-rs-webgpu",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "mln-rs-wgpu",
-      "requirement": "=0.0.27",
+      "requirement": "=0.0.28",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
@@ -148,7 +150,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

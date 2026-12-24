@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.2",
-    "published_at": "2026-12-19T20:24:22.545916Z",
+    "version": "0.1.0-alpha.8",
+    "published_at": "2026-12-23T16:50:25.880577Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.2",
+  "dependency_version": "0.1.0-alpha.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "cyberhand-config",
-      "requirement": "=0.1.0-alpha.2",
+      "requirement": "=0.1.0-alpha.8",
       "kind": "runtime",
       "optional": false
     },
@@ -65,10 +65,24 @@
       "optional": false
     },
     {
+      "name": "kbvm",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "memmap2",
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "reis",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "rustix",
@@ -134,6 +148,34 @@
       "optional": false
     },
     {
+      "name": "wayland-client",
+      "requirement": "^0.31.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "wayland-protocols",
+      "requirement": "^0.32.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "wayland-protocols-misc",
+      "requirement": "^0.3.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "wayland-protocols-wlr",
+      "requirement": "^0.3.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "windows",
       "requirement": "^0.62",
       "kind": "runtime",
@@ -159,7 +201,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

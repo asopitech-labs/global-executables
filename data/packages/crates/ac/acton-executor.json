@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "11.1.0",
-    "published_at": "2026-12-21T18:35:16.883927Z",
+    "version": "12.0.0",
+    "published_at": "2026-12-23T04:27:28.231842Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "11.1.0",
+  "dependency_version": "12.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,18 @@
       "optional": true
     },
     {
+      "name": "futures-task",
+      "requirement": "^0.3.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "pin-project-lite",
       "requirement": "^0.2.19",
       "kind": "runtime",
@@ -39,13 +51,26 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_has_atomic = \"8\"))"
+    },
+    {
+      "name": "slab",
+      "requirement": "^0.4.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

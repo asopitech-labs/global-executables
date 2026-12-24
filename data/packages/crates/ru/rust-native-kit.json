@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-21T14:33:49.099158Z",
+    "version": "0.4.1",
+    "published_at": "2026-12-23T11:44:23.603526Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,6 +36,12 @@
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
+      "name": "intl_pluralrules",
+      "requirement": "^7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "js-sys",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -51,411 +57,417 @@
     },
     {
       "name": "rnkit-android",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "rnkit-android-image",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-android-libraries",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-android-sdk",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-animation",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-apple",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-apple-sdk",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-asset",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-canvas",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-canvas",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-components",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-core",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rnkit-crash",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rnkit-dispatch",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-dispatch",
-      "requirement": "^0.3.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rnkit-dispatch",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-gesture",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-grpc",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-http",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-image",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-input",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-inspect",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rnkit-inspect",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-inspect-protocol",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rnkit-inspect-protocol",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-ios",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"ios\")"
     },
     {
       "name": "rnkit-jni",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-layout",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-lifecycle",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-list",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-list-bridge",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-live",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-live-protocol",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-live-syntax",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-macos",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "rnkit-macros",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-macros",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(rnkit_vm_guest)"
     },
     {
       "name": "rnkit-navigation",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-network",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-ota",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-ota",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "rnkit-platform",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-query",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-reactive",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-renderer",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-runtime",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-scheduler",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-style",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-swift",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
       "name": "rnkit-swift-bindgen",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-swift-sdk",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-swift-sdk",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
       "name": "rnkit-task",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-test",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rnkit-test",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-thread-bound",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-view",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rnkit-vm-bridge",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(rnkit_vm_guest)"
     },
     {
       "name": "rnkit-vm-embedded",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-vm-embedded",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-vm-engine",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
     },
     {
       "name": "rnkit-web",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\", not(rnkit_vm_guest)))"
     },
     {
       "name": "rnkit-websocket",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rnkit-windows",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "rnkit-windows-sdk",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any())"
@@ -472,7 +484,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

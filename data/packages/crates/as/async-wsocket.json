@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.18.0",
-    "published_at": "2026-11-16T15:02:17.304201Z",
+    "version": "0.18.1",
+    "published_at": "2026-12-23T15:35:48.759167Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.18.0",
+  "dependency_version": "0.18.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,6 +40,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio",
@@ -115,13 +122,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

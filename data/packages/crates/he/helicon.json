@@ -8,22 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2024-12-30T15:05:46.796211Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-23T19:35:31.520236Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-channel",
-      "requirement": "^2.3.1",
+      "requirement": "^2.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "base64",
-      "requirement": "^0.22.1",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.13.2",
       "kind": "runtime",
       "optional": false
     },
@@ -41,13 +47,13 @@
     },
     {
       "name": "config",
-      "requirement": "^0.14.1",
+      "requirement": "^0.15.27",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crossterm",
-      "requirement": "^0.28.1",
+      "requirement": "^0.29.0",
       "kind": "runtime",
       "optional": false
     },
@@ -77,7 +83,7 @@
     },
     {
       "name": "handlebars",
-      "requirement": "^6.2.0",
+      "requirement": "^6.4.4",
       "kind": "runtime",
       "optional": false
     },
@@ -95,13 +101,13 @@
     },
     {
       "name": "inquire",
-      "requirement": "^0.7.5",
+      "requirement": "^0.9.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "itertools",
-      "requirement": "^0.13.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
@@ -124,8 +130,14 @@
       "optional": true
     },
     {
-      "name": "musicbrainz_rs_nova",
-      "requirement": "^0",
+      "name": "mp4ameta",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "musicbrainz_rs",
+      "requirement": "^0.15",
       "kind": "runtime",
       "optional": false
     },
@@ -137,21 +149,28 @@
     },
     {
       "name": "num_cpus",
-      "requirement": "^1.16.0",
+      "requirement": "^1.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "paste",
-      "requirement": "^1",
+      "requirement": "=1.0.15",
       "kind": "build",
       "optional": false
     },
     {
       "name": "regex",
-      "requirement": "^1.11.1",
+      "requirement": "^1.13.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "rusty-chromaprint",
@@ -173,13 +192,13 @@
     },
     {
       "name": "sha2",
-      "requirement": "^0.10.8",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "similar",
-      "requirement": "^2.6.0",
+      "requirement": "^3.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -190,14 +209,20 @@
       "optional": false
     },
     {
+      "name": "soundtouch",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "symphonia",
-      "requirement": "^0.5.4",
+      "requirement": "^0.6.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tempfile",
-      "requirement": "^3.14.0",
+      "requirement": "^3.27.0",
       "kind": "runtime",
       "optional": false
     },
@@ -215,19 +240,19 @@
     },
     {
       "name": "toml",
-      "requirement": "^0.8",
+      "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "unicode-segmentation",
-      "requirement": "^1.12.0",
+      "requirement": "^1.13.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "unicode-width",
-      "requirement": "^0.2.0",
+      "requirement": "^0.2.2",
       "kind": "runtime",
       "optional": false
     },
@@ -238,8 +263,14 @@
       "optional": false
     },
     {
+      "name": "ureq",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "xdg",
-      "requirement": "^2.5.2",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": false
     }
@@ -248,7 +279,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]

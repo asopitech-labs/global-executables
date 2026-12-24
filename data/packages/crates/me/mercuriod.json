@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.2",
-    "published_at": "2026-11-30T23:34:19.703072Z",
+    "version": "0.5.4",
+    "published_at": "2026-12-23T23:37:56.968289Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.2",
+  "dependency_version": "0.5.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,8 +58,20 @@
       "optional": true
     },
     {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "http-body-util",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -77,31 +89,31 @@
     },
     {
       "name": "mercurio-client",
-      "requirement": "^0.6.1",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mercurio-core",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mercurio-scram",
-      "requirement": "^0.2.1",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mercurio-server",
-      "requirement": "^0.7.1",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mercurio-storage",
-      "requirement": "^0.4.1",
+      "requirement": "^0.4.3",
       "kind": "runtime",
       "optional": false
     },
@@ -148,10 +160,22 @@
       "optional": false
     },
     {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1.24",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "toml",
@@ -194,13 +218,25 @@
       "requirement": "^51.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-22T13:26:41.201854Z",
+      "collected_at": "2026-12-24T13:49:25.385091Z",
       "method": "crates-io-database-dump"
     }
   ]
