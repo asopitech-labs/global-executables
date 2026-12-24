@@ -4,15 +4,15 @@
   "package": "zyracrypt",
   "first_version": {
     "version": "2.0.0",
-    "published_at": "2025-10-02T20:49:19Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-10-02T20:49:19.791936Z",
+    "source_url": "https://pypi.org/pypi/zyracrypt/json"
   },
   "last_version": {
-    "version": "2.8.2",
-    "published_at": "2026-12-17T18:07:59Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "2.10.2",
+    "published_at": "2026-12-23T18:14:45.344273Z",
+    "source_url": "https://pypi.org/pypi/zyracrypt/json"
   },
-  "dependency_version": "2.8.2",
+  "dependency_version": "2.10.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -125,15 +125,27 @@
     },
     {
       "name": "pillow",
-      "requirement": ">=12.3.0; python_version < \"3.11\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=12.3.0; python_version < \"3.11\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pillow",
-      "requirement": ">=13.0.0; python_version >= \"3.11\"",
-      "kind": "runtime",
-      "optional": false
+      "requirement": ">=12.3.0; python_version < \"3.11\" and extra == \"stego\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=13.0.0; python_version >= \"3.11\" and extra == \"all\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "pillow",
+      "requirement": ">=13.0.0; python_version >= \"3.11\" and extra == \"stego\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pip-audit",
@@ -205,9 +217,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/zyracrypt/json",
+      "collected_at": "2026-12-23T23:36:56.403379Z",
+      "method": "pypi-project-json"
     }
   ]
 }

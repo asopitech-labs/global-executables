@@ -4,15 +4,15 @@
   "package": "zabbix-mcp-server",
   "first_version": {
     "version": "1.48",
-    "published_at": "2026-12-11T17:18:58Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-11T17:18:58.477877Z",
+    "source_url": "https://pypi.org/pypi/zabbix-mcp-server/json"
   },
   "last_version": {
-    "version": "1.50",
-    "published_at": "2026-12-11T23:51:28Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "1.51",
+    "published_at": "2026-12-19T19:42:38.233277Z",
+    "source_url": "https://pypi.org/pypi/zabbix-mcp-server/json"
   },
-  "dependency_version": "1.50",
+  "dependency_version": "1.51",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -32,6 +32,24 @@
       "requirement": ">=1.45.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-grpc",
+      "requirement": "<2,>=1.46.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-exporter-otlp-proto-http",
+      "requirement": "<2,>=1.46.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "requirement": "<2,>=1.46.0; extra == \"otel\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "tomli",
@@ -67,9 +85,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/zabbix-mcp-server/json",
+      "collected_at": "2026-12-23T23:36:56.403379Z",
+      "method": "pypi-project-json"
     }
   ]
 }

@@ -4,15 +4,15 @@
   "package": "yellowmist",
   "first_version": {
     "version": "0.1.0",
-    "published_at": "2026-12-05T18:17:06Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-05T18:17:06.883926Z",
+    "source_url": "https://pypi.org/pypi/yellowmist/json"
   },
   "last_version": {
-    "version": "0.2.37",
-    "published_at": "2026-12-16T19:10:30Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.3.43",
+    "published_at": "2026-12-21T12:23:20.674333Z",
+    "source_url": "https://pypi.org/pypi/yellowmist/json"
   },
-  "dependency_version": "0.2.37",
+  "dependency_version": "0.3.43",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,10 +28,22 @@
       "optional": false
     },
     {
+      "name": "langcodes",
+      "requirement": ">=3.4; extra == \"export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "numpy",
       "requirement": ">=1.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "onnx",
+      "requirement": ">=1.15; extra == \"export\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "onnx",
@@ -52,8 +64,20 @@
       "optional": true
     },
     {
+      "name": "sacremoses",
+      "requirement": "; extra == \"export\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "safetensors",
       "requirement": "; extra == \"train\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "sentencepiece",
+      "requirement": "; extra == \"export\"",
       "kind": "optional",
       "optional": true
     },
@@ -62,6 +86,12 @@
       "requirement": ">=0.15",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "torch",
+      "requirement": ">=2.4; extra == \"export\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "torch",
@@ -74,14 +104,20 @@
       "requirement": "<4.47,>=4.44; extra == \"train\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "transformers",
+      "requirement": ">=4.40; extra == \"export\"",
+      "kind": "optional",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/yellowmist/json",
+      "collected_at": "2026-12-23T23:36:56.403379Z",
+      "method": "pypi-project-json"
     }
   ]
 }

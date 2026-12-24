@@ -4,122 +4,128 @@
   "package": "zeep-bold",
   "first_version": {
     "version": "3.5.0",
-    "published_at": "2019-10-22T16:25:23Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2019-10-22T16:25:23.113477Z",
+    "source_url": "https://pypi.org/pypi/zeep-bold/json"
   },
   "last_version": {
     "version": "4.2.2a0",
-    "published_at": "2023-12-28T03:43:59Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2023-12-28T03:43:59.573309Z",
+    "source_url": "https://pypi.org/pypi/zeep-bold/json"
   },
-  "dependency_version": "4.2.2a0",
+  "dependency_version": "3.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "aiohttp",
+      "requirement": "(>=1.0) ; extra == 'async'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "aioresponses",
+      "requirement": "(>=0.4.1) ; extra == 'test'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "appdirs",
+      "requirement": "(>=1.4.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "attrs",
-      "requirement": ">=17.2.0",
+      "requirement": "(>=17.2.0)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cached-property",
-      "requirement": ">=1.3.0; python_version < \"3.8\"",
+      "requirement": "(>=1.3.0)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "coverage",
-      "requirement": "==5.2.1; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
+      "name": "defusedxml",
+      "requirement": "(>=0.4.1)",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "flake8",
-      "requirement": "==3.8.3; extra == \"test\"",
+      "requirement": "(==3.3.0) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "flake8-blind-except",
-      "requirement": "==0.1.1; extra == \"test\"",
+      "requirement": "(==0.1.1) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "flake8-debugger",
-      "requirement": "==3.2.1; extra == \"test\"",
+      "requirement": "(==1.4.0) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "flake8-imports",
-      "requirement": "==0.1.1; extra == \"test\"",
+      "requirement": "(==0.1.1) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "freezegun",
-      "requirement": "==0.3.15; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "httpx",
-      "requirement": ">=0.15.0; extra == \"async\"",
+      "requirement": "(==0.3.8) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "isodate",
-      "requirement": ">=0.5.4",
+      "requirement": "(>=0.5.4)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "isort",
-      "requirement": "==5.3.2; extra == \"test\"",
+      "requirement": "(==4.2.15) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "lxml",
-      "requirement": ">=4.6.0",
+      "requirement": "(>=3.1.0)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "platformdirs",
-      "requirement": ">=1.4.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "mock",
+      "requirement": "(==2.0.0) ; extra == 'test'",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pretend",
-      "requirement": "==1.0.9; extra == \"test\"",
+      "requirement": "(==1.0.8) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest",
-      "requirement": "==6.2.5; extra == \"test\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
-      "name": "pytest-asyncio",
-      "requirement": "; extra == \"test\"",
+      "requirement": "(==3.1.3) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pytest-cov",
-      "requirement": "==2.8.1; extra == \"test\"",
+      "requirement": "(==2.5.1) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "pytest-httpx",
-      "requirement": "; extra == \"test\"",
+      "name": "pytest-tornado",
+      "requirement": "(==0.4.5) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
@@ -131,37 +137,43 @@
     },
     {
       "name": "requests",
-      "requirement": ">=2.7.0",
+      "requirement": "(>=2.7.0)",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "requests-file",
-      "requirement": ">=1.5.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "requests-toolbelt",
-      "requirement": ">=0.7.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "requests_mock",
-      "requirement": ">=0.7.0; extra == \"test\"",
+      "name": "requests-mock",
+      "requirement": "(>=0.7.0) ; extra == 'test'",
       "kind": "optional",
       "optional": true
     },
     {
+      "name": "requests-toolbelt",
+      "requirement": "(>=0.7.1)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "six",
+      "requirement": "(>=1.9.0)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sphinx",
-      "requirement": ">=1.4.0; extra == \"docs\"",
+      "requirement": "(>=1.4.0) ; extra == 'docs'",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "tornado",
+      "requirement": "(<5,>=4.0.2) ; extra == 'tornado'",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "xmlsec",
-      "requirement": ">=0.6.1; extra == \"xmlsec\"",
+      "requirement": "(>=0.6.1) ; extra == 'xmlsec'",
       "kind": "optional",
       "optional": true
     }
@@ -169,9 +181,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/zeep-bold/json",
+      "collected_at": "2026-12-23T23:36:56.403379Z",
+      "method": "pypi-project-json"
     }
   ]
 }

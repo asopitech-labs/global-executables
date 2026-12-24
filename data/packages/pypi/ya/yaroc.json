@@ -4,15 +4,15 @@
   "package": "yaroc",
   "first_version": {
     "version": "0.1.15b1",
-    "published_at": "2025-07-18T18:26:29Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2025-07-18T18:26:29.059273Z",
+    "source_url": "https://pypi.org/pypi/yaroc/json"
   },
   "last_version": {
     "version": "0.1.25b3",
-    "published_at": "2026-11-18T20:14:05Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-11-18T20:08:08.420223Z",
+    "source_url": "https://pypi.org/pypi/yaroc/json"
   },
-  "dependency_version": "0.1.25b3",
+  "dependency_version": "0.1.24",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,8 +34,8 @@
       "optional": false
     },
     {
-      "name": "dbus-fast",
-      "requirement": "==5.2.*; platform_system == \"Linux\"",
+      "name": "dbus-next",
+      "requirement": "==0.2.*; platform_system == \"Linux\"",
       "kind": "runtime",
       "optional": false
     },
@@ -47,15 +47,21 @@
     },
     {
       "name": "gpiozero",
-      "requirement": "==2.0.*; extra == \"rpi\"",
+      "requirement": "==2.0.*",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "mypy",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "pillow",
-      "requirement": "<14,>=12.2; extra == \"display\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": "==12.2.*",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "protobuf",
@@ -70,42 +76,72 @@
       "optional": false
     },
     {
+      "name": "pylsp-mypy",
+      "requirement": "; extra == \"lsp\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
       "name": "pyserial-asyncio",
       "requirement": "==0.6",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rpi-gpio",
-      "requirement": "==0.7.1; (platform_machine == \"aarch64\" and platform_system == \"Linux\" and extra == \"rpi\") or (platform_machine == \"armv6l\" and platform_system == \"Linux\" and extra == \"rpi\") or (platform_machine == \"armv7l\" and platform_system == \"Linux\" and extra == \"rpi\")",
+      "name": "pytest",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "tzdata",
-      "requirement": "; sys_platform == \"win32\"",
+      "name": "rpi-gpio",
+      "requirement": "==0.7.1; (platform_machine == \"aarch64\" and platform_system == \"Linux\") or (platform_machine == \"armv6l\" and platform_system == \"Linux\") or (platform_machine == \"armv7l\" and platform_system == \"Linux\")",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "waveshare-epaper",
-      "requirement": "==1.4.0; (platform_machine == \"aarch64\" and extra == \"display\") or (platform_machine == \"armv7l\" and extra == \"display\")",
+      "name": "ruff",
+      "requirement": "; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "yaroc",
-      "requirement": "; extra == \"display\"",
+      "name": "ruff-lsp",
+      "requirement": "; extra == \"lsp\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "types-pillow",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-protobuf",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "types-psutil",
+      "requirement": "; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
+    },
+    {
+      "name": "waveshare-epaper",
+      "requirement": "==1.4.0; platform_machine == \"aarch64\" or platform_machine == \"armv7l\"",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/yaroc/json",
+      "collected_at": "2026-12-23T23:36:56.403379Z",
+      "method": "pypi-project-json"
     }
   ]
 }

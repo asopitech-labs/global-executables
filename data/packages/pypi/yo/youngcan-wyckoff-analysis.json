@@ -3,29 +3,29 @@
   "ecosystem": "pypi",
   "package": "youngcan-wyckoff-analysis",
   "first_version": {
-    "version": "3.0.0",
-    "published_at": "2026-04-14T00:47:08Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "version": "0.1.0",
+    "published_at": "2026-04-14T06:50:48.101356Z",
+    "source_url": "https://pypi.org/pypi/youngcan-wyckoff-analysis/json"
   },
   "last_version": {
     "version": "0.9.506",
-    "published_at": "2026-12-04T04:17:02Z",
-    "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table"
+    "published_at": "2026-12-04T04:17:02.708264Z",
+    "source_url": "https://pypi.org/pypi/youngcan-wyckoff-analysis/json"
   },
-  "dependency_version": "3.0.0",
+  "dependency_version": "0.9.506",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "akshare",
-      "requirement": ">=1.18.9",
+      "requirement": "<2.0,>=1.18.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "anthropic",
-      "requirement": ">=0.30.0; extra == \"claude\"",
-      "kind": "optional",
-      "optional": true
+      "requirement": ">=0.30.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "baostock",
@@ -35,7 +35,7 @@
     },
     {
       "name": "certifi",
-      "requirement": null,
+      "requirement": ">=2026.10.18",
       "kind": "runtime",
       "optional": false
     },
@@ -46,22 +46,34 @@
       "optional": false
     },
     {
-      "name": "google-adk",
-      "requirement": ">=1.0.0; extra == \"streamlit\"",
-      "kind": "optional",
-      "optional": true
-    },
-    {
       "name": "google-genai",
-      "requirement": ">=0.6.0",
+      "requirement": ">=2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "litellm",
-      "requirement": ">=1.40.0; extra == \"streamlit\"",
+      "name": "httpx",
+      "requirement": "<1.0,>=0.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "idna",
+      "requirement": ">=3.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jsonschema",
+      "requirement": ">=4.20; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "litellm",
+      "requirement": ">=1.83.11",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "matplotlib",
@@ -70,10 +82,16 @@
       "optional": false
     },
     {
-      "name": "openai",
-      "requirement": ">=1.30.0; extra == \"openai\"",
+      "name": "mcp",
+      "requirement": "<2.0,>=1.28.0; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
+    },
+    {
+      "name": "openai",
+      "requirement": ">=1.30.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "pandas",
@@ -83,21 +101,21 @@
     },
     {
       "name": "pillow",
-      "requirement": ">=10.0.0",
+      "requirement": ">=13",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "prompt-toolkit",
-      "requirement": ">=3.0.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "playwright",
+      "requirement": ">=1.49; extra == \"browser\"",
+      "kind": "optional",
+      "optional": true
     },
     {
-      "name": "py-mini-racer",
-      "requirement": ">=0.6.0",
-      "kind": "runtime",
-      "optional": false
+      "name": "pre-commit",
+      "requirement": ">=3.7.0; extra == \"dev\"",
+      "kind": "optional",
+      "optional": true
     },
     {
       "name": "pytest",
@@ -108,6 +126,12 @@
     {
       "name": "python-dotenv",
       "requirement": ">=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pyyaml",
+      "requirement": ">=6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -124,50 +148,44 @@
       "optional": false
     },
     {
-      "name": "sqlalchemy",
-      "requirement": ">=2.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "streamlit",
-      "requirement": ">=1.52.2; extra == \"streamlit\"",
+      "name": "ruff",
+      "requirement": "==0.16.2; extra == \"dev\"",
       "kind": "optional",
       "optional": true
     },
     {
-      "name": "streamlit-javascript",
-      "requirement": ">=0.1.5; extra == \"streamlit\"",
+      "name": "starlette",
+      "requirement": ">=1.0.1; extra == \"mcp\"",
       "kind": "optional",
       "optional": true
     },
     {
       "name": "supabase",
-      "requirement": ">=2.0.0",
+      "requirement": "<3.0,>=2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tavily-python",
-      "requirement": ">=0.3.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tenacity",
-      "requirement": ">=8.2.0",
+      "name": "textual",
+      "requirement": ">=0.50.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tushare",
-      "requirement": ">=1.2.89",
+      "requirement": "<2.0,>=1.2.89",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "youngcan-wyckoff-analysis",
-      "requirement": "; extra == \"all\"",
+      "name": "urllib3",
+      "requirement": ">=2.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wbt",
+      "requirement": ">=0.1.6; extra == \"wbt\"",
       "kind": "optional",
       "optional": true
     }
@@ -175,9 +193,9 @@
   "provenance": [
     {
       "role": "versions-and-dependencies",
-      "source_url": "https://console.cloud.google.com/bigquery?p=bigquery-public-data&d=pypi&t=distribution_metadata&page=table",
-      "collected_at": "2026-12-18T18:23:48Z",
-      "method": "pypi-bigquery-distribution-metadata"
+      "source_url": "https://pypi.org/pypi/youngcan-wyckoff-analysis/json",
+      "collected_at": "2026-12-23T23:36:56.403379Z",
+      "method": "pypi-project-json"
     }
   ]
 }
