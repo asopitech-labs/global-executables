@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.8",
-    "published_at": "2026-12-23T16:24:10.676055Z",
+    "version": "0.9.11",
+    "published_at": "2026-12-24T18:46:04.900178Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.8",
+  "dependency_version": "0.9.11",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-channel",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "async-task",
       "requirement": "^4.8.0",
@@ -24,8 +30,14 @@
     {
       "name": "backtrace",
       "requirement": "^0.3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "backtrace",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "blocking",
@@ -35,12 +47,6 @@
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
-      "name": "flume",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "futures",
       "requirement": "^0.3.34",
       "kind": "runtime",
@@ -48,7 +54,7 @@
     },
     {
       "name": "parking",
-      "requirement": "^2.0.0",
+      "requirement": "^2.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
@@ -62,15 +68,14 @@
     {
       "name": "rand",
       "requirement": "^0.9",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "waker-fn",
-      "requirement": "^1.2.0",
+      "name": "rand",
+      "requirement": "^0.9",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_family = \"wasm\"))"
+      "optional": false
     },
     {
       "name": "web-time",
@@ -83,7 +88,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

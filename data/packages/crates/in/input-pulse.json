@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0-preview.3",
-    "published_at": "2026-12-23T06:53:13.617448Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-24T13:50:26.728785Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.2",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "chrono",
       "requirement": "^0.4.45",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "core-graphics",
@@ -29,8 +29,21 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "ctrlc",
+      "requirement": "^3.5.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "libc",
-      "requirement": "^0.2.183",
+      "requirement": "^0.2.191",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.191",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
@@ -44,7 +57,7 @@
     },
     {
       "name": "x11rb",
-      "requirement": "^0.13.2",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -54,7 +67,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

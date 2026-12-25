@@ -8,40 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-11-17T22:51:42.967497Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-24T09:12:10.884640Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arrow-array",
-      "requirement": "^59.3.2",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "arrow-ipc",
-      "requirement": "^59.3.2",
+      "requirement": "^60",
       "kind": "build",
       "optional": false
     },
     {
       "name": "arrow-schema",
-      "requirement": "^59.3.2",
+      "requirement": "^60",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "flate2",
-      "requirement": "^1",
+      "name": "graphar-mapped",
+      "requirement": "^0.8.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "landlock",
-      "requirement": "^0.4",
+      "name": "heimdall-hints",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -52,75 +46,105 @@
       "optional": false
     },
     {
-      "name": "libcontainer",
-      "requirement": "=0.7.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "nix",
-      "requirement": "^0.29",
+      "requirement": "^0.31",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "nordisk-heimdall-broker",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nordisk-heimdall-confine",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nordisk-heimdall-core",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nordisk-heimdall-follower-host",
+      "name": "nordisk-heimdall-cursors",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nordisk-heimdall-filter-launch",
       "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "nordisk-heimdall-graph",
-      "requirement": "^0.2.0",
-      "kind": "build",
-      "optional": false
+      "name": "nordisk-heimdall-filter-mapped",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
-      "name": "nordisk-heimdall-graph",
-      "requirement": "^0.2.0",
+      "name": "nordisk-heimdall-filter-runtime",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nordisk-heimdall-hash",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nordisk-heimdall-plain",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nordisk-heimdall-probe",
-      "requirement": "^0.6.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nordisk-heimdall-profiles",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nordisk-heimdall-seccomp",
-      "requirement": "^0.4.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nordisk-heimdall-youki",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "nordisk-kernel-evidence",
       "requirement": "^0.1.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nordisk-libcontainer",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "oci-image-store",
+      "requirement": "^0.3.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -134,6 +158,30 @@
       "requirement": "^1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "reyra",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reyra-c-scape",
+      "requirement": "^0.22.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reyra-rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-demangle",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -160,12 +208,6 @@
       "optional": false
     },
     {
-      "name": "tar",
-      "requirement": "^0.4",
-      "kind": "build",
-      "optional": false
-    },
-    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -176,7 +218,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

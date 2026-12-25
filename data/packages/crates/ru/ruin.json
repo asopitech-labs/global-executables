@@ -8,24 +8,31 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.191.0",
-    "published_at": "2026-12-21T19:31:38.090060Z",
+    "version": "0.218.0",
+    "published_at": "2026-12-24T23:28:25.821457Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.191.0",
+  "dependency_version": "0.218.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "arboard",
-      "requirement": "^3.7",
+      "name": "accesskit",
+      "requirement": "^0.25",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "brotli-decompressor",
-      "requirement": "^6.4",
+      "name": "accesskit_winit",
+      "requirement": "^0.34",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
     },
     {
       "name": "bytemuck",
@@ -34,16 +41,11 @@
       "optional": false
     },
     {
-      "name": "gif",
-      "requirement": "^0.14",
+      "name": "clipboard-rs",
+      "requirement": "^0.3.6",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "glyphux-gpu",
-      "requirement": "^0.14.1",
-      "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
     },
     {
       "name": "image-webp",
@@ -52,38 +54,84 @@
       "optional": false
     },
     {
+      "name": "jni",
+      "requirement": "^0.22.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "katex-rs",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
+      "name": "objc2-ui-kit",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
       "name": "png",
       "requirement": "^0.18",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rayon",
-      "requirement": "^1.11",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rhai",
-      "requirement": "^1.27",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ruin-macros",
-      "requirement": "^0.191.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "smallvec",
-      "requirement": "^1.13",
+      "name": "profiling",
+      "requirement": "^1.0.18",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "ruin-css",
+      "requirement": "^0.218.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruin-layout",
+      "requirement": "^0.218.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruin-macros",
+      "requirement": "^0.218.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ruin-paint",
+      "requirement": "^0.218.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ruin-precompiled",
+      "requirement": "^0.218.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "softbuffer",
       "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracy-client",
+      "requirement": "^0.18.5",
       "kind": "runtime",
       "optional": true
     },
@@ -118,19 +166,13 @@
       "requirement": "^0.30",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "zune-jpeg",
-      "requirement": "^0.5.15",
-      "kind": "runtime",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

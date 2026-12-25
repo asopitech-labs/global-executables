@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.0",
-    "published_at": "2026-10-14T13:13:55.597118Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-24T16:45:38.536493Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,13 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "prost",
       "requirement": "^0.14",
       "kind": "runtime",
@@ -35,13 +42,25 @@
     },
     {
       "name": "reiny-core",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reiny-engine",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reiny-macros",
-      "requirement": "^0.11.0",
+      "requirement": "^0.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -55,6 +74,24 @@
       "name": "serde_yaml",
       "requirement": "^0.9",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -82,17 +119,18 @@
       "optional": false
     },
     {
-      "name": "zenoh",
-      "requirement": "^1.0",
+      "name": "windows-sys",
+      "requirement": "^0.61",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

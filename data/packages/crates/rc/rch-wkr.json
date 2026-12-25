@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.1.7",
-    "published_at": "2026-09-28T07:28:41.691509Z",
+    "version": "2.1.51",
+    "published_at": "2026-12-24T21:49:22.149454Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.1.7",
+  "dependency_version": "2.1.51",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -46,6 +46,13 @@
       "optional": false
     },
     {
+      "name": "nix",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "rch-common",
       "requirement": "^2.1.0",
       "kind": "runtime",
@@ -56,6 +63,13 @@
       "requirement": "^2.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "schemars",
@@ -76,6 +90,25 @@
       "optional": false
     },
     {
+      "name": "serde_yaml_ng",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.25.0",
       "kind": "runtime",
@@ -94,6 +127,13 @@
       "optional": false
     },
     {
+      "name": "toml",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1.44",
       "kind": "runtime",
@@ -110,7 +150,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

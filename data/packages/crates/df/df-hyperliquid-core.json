@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0",
-    "published_at": "2026-12-06T21:49:24.574874Z",
+    "version": "1.1.0",
+    "published_at": "2026-12-25T00:51:28.398840Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "1.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -55,14 +55,38 @@
       "optional": true
     },
     {
+      "name": "k256",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "keccak",
       "requirement": "^0.2.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "primeorder",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "reqwest",
       "requirement": "^0.12.28",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-webpki",
+      "requirement": "^0.103.16",
       "kind": "runtime",
       "optional": true
     },
@@ -75,13 +99,13 @@
     },
     {
       "name": "serde",
-      "requirement": "^1.0.229",
+      "requirement": "^1.0.230",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.151",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -93,14 +117,14 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.53.1",
+      "requirement": "^1.53.3",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio",
-      "requirement": "^1.53.1",
+      "requirement": "^1.53.3",
       "kind": "runtime",
       "optional": true
     },
@@ -143,7 +167,7 @@
     },
     {
       "name": "webpki-roots",
-      "requirement": "^1.0.9",
+      "requirement": "^1.0.12",
       "kind": "runtime",
       "optional": true
     },
@@ -158,7 +182,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

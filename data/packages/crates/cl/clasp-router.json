@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "4.5.0",
-    "published_at": "2026-03-30T00:05:02.080519Z",
+    "version": "5.0.0",
+    "published_at": "2026-12-24T08:44:48.270603Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "4.5.0",
+  "dependency_version": "5.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,33 +34,51 @@
       "optional": false
     },
     {
-      "name": "clasp-client",
-      "requirement": "^4.5",
-      "kind": "build",
+      "name": "clasp-bus",
+      "requirement": "^5.0",
+      "kind": "runtime",
       "optional": false
     },
     {
       "name": "clasp-core",
-      "requirement": "^4.5",
+      "requirement": "^5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "clasp-journal",
-      "requirement": "^4.5",
+      "requirement": "^5.0",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "clasp-presence",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "clasp-rules",
-      "requirement": "^4.5",
+      "requirement": "^5.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clasp-state-defra",
+      "requirement": "^5.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "clasp-transport",
-      "requirement": "^4.5",
+      "requirement": "^5.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
       "optional": false
     },
     {
@@ -82,6 +100,12 @@
       "optional": true
     },
     {
+      "name": "metrics-util",
+      "requirement": "^0.19",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "mqttbytes",
       "requirement": "^0.6",
       "kind": "runtime",
@@ -90,7 +114,19 @@
     {
       "name": "parking_lot",
       "requirement": "^0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.13",
+      "kind": "build",
       "optional": false
     },
     {
@@ -182,7 +218,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

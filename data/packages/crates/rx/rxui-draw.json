@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0-alpha",
-    "published_at": "2026-12-22T05:36:59.792408Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-24T11:05:12.574402Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,6 +58,12 @@
       "optional": false
     },
     {
+      "name": "rustc-hash",
+      "requirement": "^2.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "swash",
       "requirement": "^0.2.10",
       "kind": "runtime",
@@ -71,9 +77,16 @@
     },
     {
       "name": "wgpu",
-      "requirement": "^30.0.1",
+      "requirement": "^31.0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "winit",
@@ -86,7 +99,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

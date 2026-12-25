@@ -8,23 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.69.0",
-    "published_at": "2026-12-23T15:50:08.234363Z",
+    "version": "0.70.0",
+    "published_at": "2026-12-24T22:05:22.771046Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.69.0",
+  "dependency_version": "0.70.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "geiserx_ts_netmon",
-      "requirement": "^0.69.0",
+      "requirement": "^0.70.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "geiserx_ts_netns",
-      "requirement": "^0.69.0",
+      "requirement": "^0.70.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -55,16 +55,37 @@
       "optional": false
     },
     {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.53.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tun-rs",
+      "requirement": "^2.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "windows-registry",
@@ -85,7 +106,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.3",
-    "published_at": "2026-12-17T16:18:02.592747Z",
+    "version": "0.11.4",
+    "published_at": "2026-12-24T11:04:15.921833Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.3",
+  "dependency_version": "0.11.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,13 +35,13 @@
     },
     {
       "name": "cntryl-midge-core",
-      "requirement": "=0.11.3",
+      "requirement": "=0.11.4",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cntryl-midge-core",
-      "requirement": "=0.11.3",
+      "requirement": "=0.11.4",
       "kind": "runtime",
       "optional": false
     },
@@ -79,7 +79,8 @@
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "md-5",
@@ -149,7 +150,13 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.54",
+      "requirement": "^1.55",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.55",
       "kind": "runtime",
       "optional": true
     },
@@ -179,13 +186,13 @@
     },
     {
       "name": "uuid",
-      "requirement": "^1.29",
+      "requirement": "^1.30",
       "kind": "build",
       "optional": false
     },
     {
       "name": "uuid",
-      "requirement": "^1.29",
+      "requirement": "^1.30",
       "kind": "runtime",
       "optional": true
     },
@@ -201,7 +208,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

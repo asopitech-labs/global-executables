@@ -8,13 +8,31 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.1",
-    "published_at": "2026-12-22T20:10:43.040842Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-24T19:35:42.666040Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.1",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "axum",
+      "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.21",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "ipnet",
       "requirement": "^2.12.2",
@@ -24,6 +42,18 @@
     {
       "name": "log",
       "requirement": "^0.4.34",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-pki-types",
+      "requirement": "^1.15.1",
       "kind": "runtime",
       "optional": true
     },
@@ -40,10 +70,46 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "toml",
       "requirement": "^1.1.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.6.11",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tracing",
@@ -52,17 +118,29 @@
       "optional": false
     },
     {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tracing-core",
       "requirement": "^0.1.36",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.28.0",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.3",
-    "published_at": "2026-12-04T18:59:20.510665Z",
+    "version": "0.2.6",
+    "published_at": "2026-12-24T16:43:54.362023Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.3",
+  "dependency_version": "0.2.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "clap",
       "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "env_logger",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -76,9 +82,9 @@
       "optional": false
     },
     {
-      "name": "stderrlog",
-      "requirement": "^0.6",
-      "kind": "runtime",
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -102,6 +108,12 @@
     {
       "name": "warp",
       "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "warp",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     }
@@ -110,7 +122,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

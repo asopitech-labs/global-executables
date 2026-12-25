@@ -8,34 +8,52 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.59.1",
-    "published_at": "2026-12-19T06:55:48.672111Z",
+    "version": "4.0.1",
+    "published_at": "2026-12-24T22:23:49.885585Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.59.1",
+  "dependency_version": "4.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "colored",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "fallow-config",
-      "requirement": "^3.59.1",
+      "requirement": "^4.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-io",
-      "requirement": "^3.59.1",
+      "requirement": "^4.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-report-protocol",
-      "requirement": "^3.59.1",
+      "requirement": "^4.0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fallow-types",
-      "requirement": "^3.59.1",
+      "requirement": "^4.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -64,6 +82,13 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "schemars",
       "requirement": "^1",
       "kind": "runtime",
@@ -82,6 +107,12 @@
       "optional": false
     },
     {
+      "name": "similar",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -92,7 +123,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

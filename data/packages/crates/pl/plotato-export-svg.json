@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-21T17:26:45.224426Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-24T22:53:38.725448Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,6 +22,13 @@
       "optional": false
     },
     {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "glam",
       "requirement": "^0.34",
       "kind": "runtime",
@@ -29,25 +36,25 @@
     },
     {
       "name": "plotato-core",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "plotato-geo",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "plotato-layout",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "plotato-style",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -68,7 +75,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

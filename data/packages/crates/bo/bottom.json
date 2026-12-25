@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.15.0",
-    "published_at": "2026-11-01T01:55:57.958400Z",
+    "version": "0.16.0",
+    "published_at": "2026-12-24T23:47:10.693122Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.15.0",
+  "dependency_version": "0.16.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -102,7 +102,7 @@
     },
     {
       "name": "humantime",
-      "requirement": "^2.3.0",
+      "requirement": "^2.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -132,7 +132,7 @@
     },
     {
       "name": "libc",
-      "requirement": "^0.2.189",
+      "requirement": "^0.2.191",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
@@ -151,6 +151,13 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "mimalloc",
+      "requirement": "^0.1.52",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_os = \"linux\", target_env = \"musl\"))"
+    },
+    {
       "name": "nvml-wrapper",
       "requirement": "^0.13.0",
       "kind": "runtime",
@@ -162,6 +169,13 @@
       "kind": "build",
       "optional": false,
       "target": "cfg(all(target_arch = \"x86_64\", target_os = \"linux\"))"
+    },
+    {
+      "name": "portable-pty",
+      "requirement": "^0.9.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "predicates",
@@ -201,7 +215,7 @@
     },
     {
       "name": "rustix",
-      "requirement": "^1.1.4",
+      "requirement": "^1.1.6",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -220,7 +234,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.151",
+      "requirement": "=1.0.157",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"freebsd\")"
@@ -246,7 +260,7 @@
     },
     {
       "name": "sysinfo",
-      "requirement": "=0.39.6",
+      "requirement": "=0.40.4",
       "kind": "runtime",
       "optional": false
     },
@@ -257,8 +271,14 @@
       "optional": false
     },
     {
+      "name": "terminal-colorsaurus",
+      "requirement": "=1.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "timeless",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.4",
       "kind": "runtime",
       "optional": false
     },
@@ -270,7 +290,7 @@
     },
     {
       "name": "unicode-ellipsis",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
@@ -282,7 +302,7 @@
     },
     {
       "name": "unicode-width",
-      "requirement": "^0.2.2",
+      "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
     },
@@ -298,7 +318,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

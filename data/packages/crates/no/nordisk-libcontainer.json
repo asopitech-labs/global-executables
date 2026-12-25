@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-11-18T19:09:36.249630Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-24T13:19:24.468957Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,6 +40,13 @@
       "optional": false
     },
     {
+      "name": "heimdall-hints",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\", target_pointer_width = \"64\"))"
+    },
+    {
       "name": "libc",
       "requirement": "^0.2.186",
       "kind": "runtime",
@@ -47,7 +54,7 @@
     },
     {
       "name": "libcgroups",
-      "requirement": "^0.7.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
@@ -58,34 +65,41 @@
       "optional": true
     },
     {
-      "name": "nc",
-      "requirement": "^0.9.8",
-      "kind": "runtime",
-      "optional": false
+      "name": "linux-raw-sys",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\", target_pointer_width = \"64\"))"
     },
     {
       "name": "netlink-packet-core",
-      "requirement": "^0.8.1",
+      "requirement": "^0.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "netlink-packet-route",
-      "requirement": "^0.31.0",
+      "requirement": "^0.34.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "netlink-sys",
-      "requirement": "^0.8.8",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.31.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nix",
-      "requirement": "^0.29.0",
+      "name": "nordisk-heimdall-seccomp",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "oci-spec",
@@ -109,6 +123,12 @@
       "name": "prctl",
       "requirement": "^1.0.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -136,10 +156,22 @@
       "optional": false
     },
     {
+      "name": "reyra",
+      "requirement": "^0.23.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reyra-rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rust-criu",
       "requirement": "^0.6.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "safe-path",
@@ -167,7 +199,7 @@
     },
     {
       "name": "serial_test",
-      "requirement": "^3.5.0",
+      "requirement": "^4.0.1",
       "kind": "build",
       "optional": false
     },
@@ -194,7 +226,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

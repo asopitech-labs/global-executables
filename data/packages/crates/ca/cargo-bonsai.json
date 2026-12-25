@@ -8,17 +8,35 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-22T05:40:30.445791Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-24T06:17:58.443102Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "addr2line",
+      "requirement": "=0.25.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "clap",
       "requirement": "^4.6.10",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gimli",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.41.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -56,13 +74,19 @@
       "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "toml_edit",
+      "requirement": "=0.25.22",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

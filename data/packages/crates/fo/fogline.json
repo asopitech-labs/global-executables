@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-16T21:38:19.636938Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-24T21:38:18.468812Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23",
       "kind": "runtime",
       "optional": false
     },
@@ -29,25 +35,61 @@
     },
     {
       "name": "fogline-core",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fogline-git",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fogline-llm",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fogline-mcp",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fogline-parse",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fogline-platforms",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fogline-store",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
       "kind": "runtime",
       "optional": false
     },
@@ -70,8 +112,20 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     }
@@ -80,7 +134,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

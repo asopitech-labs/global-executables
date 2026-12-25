@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.5",
-    "published_at": "2026-12-23T10:09:02.185178Z",
+    "version": "0.7.1",
+    "published_at": "2026-12-24T20:56:24.012784Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.5",
+  "dependency_version": "0.7.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,8 +24,14 @@
     {
       "name": "aws-lc-rs",
       "requirement": "^1.18.2",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.18.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "aws-sdk-s3",
@@ -34,8 +40,14 @@
       "optional": true
     },
     {
-      "name": "aws-smithy-http-client",
-      "requirement": "^1.5.2",
+      "name": "aws-smithy-runtime-api",
+      "requirement": "^1.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aws-smithy-types",
+      "requirement": "^1.10.0",
       "kind": "runtime",
       "optional": true
     },
@@ -70,6 +82,12 @@
       "optional": false
     },
     {
+      "name": "foreign-types",
+      "requirement": "^0.3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "form_urlencoded",
       "requirement": "^1.2.2",
       "kind": "runtime",
@@ -98,6 +116,12 @@
       "requirement": "^0.2.191",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "openssl",
+      "requirement": "^0.10.83",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "parquet",
@@ -150,12 +174,24 @@
     {
       "name": "rustls",
       "requirement": "^0.23.46",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rustls-native-certs",
       "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-openssl",
+      "requirement": "^0.4.2",
       "kind": "runtime",
       "optional": true
     },
@@ -251,7 +287,7 @@
     },
     {
       "name": "vcon",
-      "requirement": "^0.6.5",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": false
     },
@@ -266,7 +302,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

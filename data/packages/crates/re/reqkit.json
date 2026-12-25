@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.7",
-    "published_at": "2026-12-23T11:35:33.467195Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-24T08:27:57.343719Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.7",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "brotli",
       "requirement": "^9.1.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "bytes",
@@ -31,7 +31,7 @@
       "name": "flate2",
       "requirement": "^1.1.11",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "http-body-util",
@@ -78,8 +78,14 @@
     {
       "name": "serde",
       "requirement": "^1.0.230",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.230",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde_json",
@@ -94,9 +100,9 @@
       "optional": true
     },
     {
-      "name": "thiserror",
-      "requirement": "^2.0.23",
-      "kind": "runtime",
+      "name": "tokio",
+      "requirement": "^1.55.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -110,7 +116,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

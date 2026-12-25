@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.53",
-    "published_at": "2026-12-16T08:22:05.339258Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-24T10:37:56.610997Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.53",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -32,7 +32,7 @@
       "name": "bon",
       "requirement": "^3.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "borsh",
@@ -42,40 +42,40 @@
     },
     {
       "name": "bullet-exchange-interface",
-      "requirement": "=0.17.2",
+      "requirement": "=0.17.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bullet-ws-interface",
-      "requirement": "^0.2",
+      "requirement": "=0.4.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ed25519-dalek",
       "requirement": "^2.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "futures",
       "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "futures-timer",
       "requirement": "^3",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "futures-timer",
       "requirement": "^3",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
@@ -113,37 +113,31 @@
       "name": "progenitor-client",
       "requirement": "^0.14",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rand",
       "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "reqwest",
-      "requirement": "^0.13",
-      "kind": "development",
-      "optional": false
+      "optional": true
     },
     {
       "name": "reqwest",
       "requirement": "^0.13",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "reqwest-websocket",
       "requirement": "^0.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rust_decimal",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "schemars",
@@ -179,7 +173,7 @@
       "name": "strum",
       "requirement": "^0.28",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "syn",
@@ -203,14 +197,14 @@
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tracing",
       "requirement": "^0.1.41",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing-subscriber",
@@ -222,13 +216,13 @@
       "name": "url",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "wasm-bindgen-futures",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
@@ -254,15 +248,21 @@
       "name": "yawc",
       "requirement": "^0.5",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

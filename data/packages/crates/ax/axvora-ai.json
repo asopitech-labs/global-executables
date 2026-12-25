@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-16T23:34:21.142479Z",
+    "version": "0.2.2",
+    "published_at": "2026-12-24T21:53:44.043095Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.2.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -46,14 +46,32 @@
       "optional": false
     },
     {
-      "name": "axvora-jobs",
-      "requirement": "^0.2",
+      "name": "axvora-audit",
+      "requirement": "^0.2.2",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "axvora-core",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axvora-jobs",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axvora-tenancy",
+      "requirement": "^0.2.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "axvora-workflow",
-      "requirement": "^0.2",
+      "requirement": "^0.2.2",
       "kind": "runtime",
       "optional": true
     },
@@ -158,13 +176,25 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "wasmi",
+      "requirement": "^0.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wat",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

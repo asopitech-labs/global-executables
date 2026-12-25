@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-20T04:03:10.336571Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-24T10:26:10.369285Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,46 +23,64 @@
     },
     {
       "name": "rgy-discovery",
-      "requirement": "^0.6.0",
-      "kind": "runtime",
+      "requirement": "^0.9.0",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rgy-discovery",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rgy-discovery-windows",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rgy-engine",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "rgy-name-core",
+      "requirement": "^0.9.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "rgy-name-core",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rgy-pick",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rgy-search-ui",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

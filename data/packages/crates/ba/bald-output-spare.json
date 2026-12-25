@@ -8,23 +8,37 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "9.0.0",
-    "published_at": "2026-12-17T14:16:57.054535Z",
+    "version": "10.0.0",
+    "published_at": "2026-12-24T02:39:06.093447Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "9.0.0",
+  "dependency_version": "10.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "bald-execution",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "bald-input-cache-io",
-      "requirement": "^14.0.0",
+      "requirement": "^24.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "bald-output-stage",
+      "requirement": "^4.1.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "bald-output-stat",
-      "requirement": "^15.0.0",
+      "requirement": "^16.0.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -32,6 +46,13 @@
     {
       "name": "libc",
       "requirement": "^0.2.186",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
@@ -47,7 +68,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

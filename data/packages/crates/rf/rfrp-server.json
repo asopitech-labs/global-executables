@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-22T18:13:08.267925Z",
+    "version": "0.3.1",
+    "published_at": "2026-12-24T15:30:30.657413Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.3.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -354,6 +354,13 @@
       "optional": false
     },
     {
+      "name": "nix",
+      "requirement": "^0.31.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_os = \"macos\", target_os = \"freebsd\", target_os = \"openbsd\"))"
+    },
+    {
       "name": "p256",
       "requirement": "^0.14",
       "kind": "runtime",
@@ -458,7 +465,7 @@
     },
     {
       "name": "rfrp-client",
-      "requirement": "=0.3.0",
+      "requirement": "=0.3.1",
       "kind": "runtime",
       "optional": false
     },
@@ -791,7 +798,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

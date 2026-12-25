@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-11-17T22:50:57.533913Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-24T08:49:56.507315Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "flate2",
-      "requirement": "^1",
-      "kind": "build",
-      "optional": false
-    },
     {
       "name": "libc",
       "requirement": "^0.2",
@@ -28,26 +22,44 @@
       "optional": false
     },
     {
-      "name": "libcontainer",
-      "requirement": "=0.7.0",
-      "kind": "runtime",
-      "optional": true
+      "name": "ltar",
+      "requirement": "^0.4.46",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "nix",
-      "requirement": "^0.29",
+      "requirement": "^0.31",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nordisk-heimdall-core",
-      "requirement": "^0.6.0",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "nordisk-heimdall-youki",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "nordisk-libcontainer",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "oci-image-store",
-      "requirement": "^0.1.1",
+      "requirement": "^0.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "oci-image-store",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -55,6 +67,18 @@
       "name": "proptest",
       "requirement": "^1",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reyra",
+      "requirement": "^0.23.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -76,21 +100,9 @@
       "optional": false
     },
     {
-      "name": "tar",
-      "requirement": "^0.4",
-      "kind": "build",
-      "optional": false
-    },
-    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "zstd",
-      "requirement": "^0.13",
-      "kind": "build",
       "optional": false
     }
   ],
@@ -98,7 +110,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

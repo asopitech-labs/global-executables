@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.5.2",
-    "published_at": "2026-10-31T07:17:01.739732Z",
+    "version": "2.0.0",
+    "published_at": "2026-12-24T09:09:34.032141Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.5.2",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,20 +28,14 @@
       "optional": true
     },
     {
-      "name": "omnipaxos",
-      "requirement": "=0.2.2",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "openraft",
-      "requirement": "^0.10.0-alpha.33",
+      "requirement": "^0.10.2",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "parking_lot",
-      "requirement": "^0.12",
+      "name": "openraft-legacy",
+      "requirement": "^0.10.2",
       "kind": "runtime",
       "optional": true
     },
@@ -68,6 +62,12 @@
       "requirement": "^0.24",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tempfile",
@@ -143,25 +143,13 @@
     },
     {
       "name": "tsoracle-driver-openraft",
-      "requirement": "^2.4.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "tsoracle-driver-paxos",
-      "requirement": "^2.0.6",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "tsoracle-openraft-toolkit",
-      "requirement": "^1.4.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "tsoracle-paxos-toolkit",
-      "requirement": "^1.0.7",
+      "requirement": "^2.0.0",
       "kind": "runtime",
       "optional": true
     },
@@ -176,7 +164,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2026.12.16",
-    "published_at": "2026-12-23T15:27:49.457554Z",
+    "version": "2026.12.17",
+    "published_at": "2026-12-24T19:36:46.038889Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2026.12.16",
+  "dependency_version": "2026.12.17",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,13 @@
     },
     {
       "name": "aqua-registry",
-      "requirement": "^2026.12.0",
+      "requirement": "^2026.12.1",
       "kind": "development",
       "optional": false
     },
     {
       "name": "aqua-registry",
-      "requirement": "^2026.12.0",
+      "requirement": "^2026.12.1",
       "kind": "runtime",
       "optional": false
     },
@@ -361,7 +361,7 @@
     },
     {
       "name": "itertools",
-      "requirement": "^0.15",
+      "requirement": "^0.16",
       "kind": "runtime",
       "optional": false
     },
@@ -373,7 +373,7 @@
     },
     {
       "name": "jdix-core",
-      "requirement": "^1",
+      "requirement": "^1.4",
       "kind": "runtime",
       "optional": false
     },
@@ -398,14 +398,14 @@
     },
     {
       "name": "jdix-nix-build",
-      "requirement": "^1",
+      "requirement": "^1.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-store",
-      "requirement": "^1",
+      "requirement": "^1.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
@@ -454,6 +454,13 @@
       "optional": false
     },
     {
+      "name": "mimalloc",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_env = \"musl\", target_pointer_width = \"64\"))"
+    },
+    {
       "name": "minisign-verify",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -479,19 +486,19 @@
     },
     {
       "name": "mise-cache-core",
-      "requirement": "^2026.12.20",
+      "requirement": "^2026.12.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-config",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-daemons",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
@@ -503,7 +510,7 @@
     },
     {
       "name": "mise-interactive-config",
-      "requirement": "^2026.11.1",
+      "requirement": "^2026.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -515,25 +522,25 @@
     },
     {
       "name": "mise-oci",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-settings",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-system",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-system-packages",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
@@ -545,13 +552,13 @@
     },
     {
       "name": "mise-ui",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-util",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
@@ -986,7 +993,7 @@
     },
     {
       "name": "vfox",
-      "requirement": "^2026.12.19",
+      "requirement": "^2026.12.20",
       "kind": "runtime",
       "optional": false
     },
@@ -1051,7 +1058,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-24T13:49:25.385091Z",
+      "collected_at": "2026-12-25T12:40:26.517848Z",
       "method": "crates-io-database-dump"
     }
   ]
