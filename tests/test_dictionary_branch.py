@@ -3,9 +3,18 @@ from pathlib import Path
 
 import pytest
 
+import subprocess
+
+from global_executables.dictionary_publish import run_publish_gate
 from global_executables.pipeline import rebuild
 from global_executables.package_metadata import npm_package, publish_package_records
-from global_executables.validation import validate_dictionary
+from global_executables.validation import (
+    aggregates_and_metadata_inputs,
+    package_changes_affect_aggregates_or_metadata,
+    revalidation_scopes,
+    validate_dictionary,
+    validate_writer_delta,
+)
 
 
 ROOT = Path(__file__).parents[1]
@@ -39,19 +48,23 @@ def test_refresh_restores_and_publishes_only_the_dictionary_branch():
     assert "gh workflow run pages.yml --ref main" in workflow
     publish_body = workflow[publish:]
     copied = publish_body.index("cp -a data/executables")
+    validated = publish_body.index("python tools/validate_dictionary.py")
     committed = publish_body.index(
         'git -C /tmp/dictionary-publish commit -m "Refresh generated dictionary"'
     )
-    validated = publish_body.index("--root /tmp/dictionary-publish")
     pushed = publish_body.index("push origin HEAD:dictionary")
-    assert copied < committed < validated < pushed
+    assert copied < validated < committed < pushed
+    assert "--writer refresh" in publish_body
+    assert "--baseline HEAD" in publish_body
     assert publish_body.count("python tools/validate_dictionary.py") == 1
     retry_body = publish_body.split("for attempt in 1 2 3; do", 1)[1]
+    assert "tools/validate_dictionary.py" not in retry_body
     fetched = retry_body.index("fetch origin dictionary")
     rebased = retry_body.index("rebase origin/dictionary")
-    revalidated = retry_body.index("python tools/validate_dictionary.py")
+    gated = retry_body.index("python tools/dictionary_publish_gate.py")
     retried_push = retry_body.index("push origin HEAD:dictionary")
-    assert fetched < rebased < revalidated < retried_push
+    assert fetched < rebased < gated < retried_push
+    assert "--writer refresh" in retry_body
     assert "rebase --abort" in retry_body
     assert "Unable to publish generated dictionary after three attempts" in retry_body
     assert "data/aggregates.json" in publish_body
@@ -70,13 +83,14 @@ def test_refresh_appends_change_feed_after_dictionary_publish_without_failing_re
         'previous_dictionary=$(git -C /tmp/dictionary-publish rev-parse HEAD)'
     )
     stage = publish_body.index("git -C /tmp/dictionary-publish add")
+    validated = publish_body.index("python tools/validate_dictionary.py")
     refresh_commit = publish_body.index(
         'git -C /tmp/dictionary-publish commit -m "Refresh generated dictionary"'
     )
     published = publish_body.index(
         'published_dictionary=$(git -C /tmp/dictionary-publish rev-parse HEAD)'
     )
-    assert previous < stage < refresh_commit < published
+    assert previous < stage < validated < refresh_commit < published
     assert "published_dictionary=$previous_dictionary" in publish_body
     assert 'echo "previous_dictionary=$previous_dictionary" >> "$GITHUB_OUTPUT"' in publish_body
     assert 'echo "published_dictionary=$published_dictionary" >> "$GITHUB_OUTPUT"' in publish_body
@@ -286,3 +300,224 @@ def test_published_dictionary_validator_rejects_corruption_and_empty_data(tmp_pa
     (empty / "data/indexes").mkdir()
     with pytest.raises(ValueError, match="at least one executable"):
         validate_dictionary(empty, ROOT)
+
+
+def test_package_universe_validates_once_before_commit_and_gates_the_push():
+    workflow = _read(".github/workflows/package-universe.yml")
+    publish = workflow.index("Atomically publish package records to the dictionary")
+    body = workflow[publish:]
+    added = body.index("git -C /tmp/package-universe-dictionary add -A data/packages")
+    validated = body.index("python tools/validate_dictionary.py")
+    committed = body.index('commit -m "Refresh package universe metadata"')
+    assert added < validated < committed
+    assert "--writer package-universe" in body[:committed]
+    assert workflow.count("python tools/validate_dictionary.py") == 1
+    assert "Validate the complete dictionary before publication" not in workflow
+    retry = body.split("for attempt in 1 2 3; do", 1)[1]
+    assert "tools/validate_dictionary.py" not in retry
+    fetched = retry.index("fetch origin dictionary")
+    rebased = retry.index("rebase origin/dictionary")
+    gated = retry.index("python tools/dictionary_publish_gate.py")
+    pushed = retry.index("push origin HEAD:dictionary")
+    assert fetched < rebased < gated < pushed
+    assert "rebase --abort" in retry
+    assert "--writer package-universe" in retry
+
+
+def test_package_records_are_not_aggregate_or_metadata_inputs(tmp_path):
+    assert aggregates_and_metadata_inputs() == ("data/executables/",)
+    assert package_changes_affect_aggregates_or_metadata() is False
+    package = "data/packages/npm/np/@scope/demo.json"
+    executable = "data/executables/gi/git.json"
+    assert revalidation_scopes("refresh", [package, "reports/production-refresh.json"]) == ()
+    refresh_scopes = revalidation_scopes("refresh", [executable])
+    assert "executables" in refresh_scopes
+    assert "aggregates" in refresh_scopes
+    assert "metadata" in refresh_scopes
+    assert revalidation_scopes("package-universe", [
+        executable, "data/metadata.json", "data/aggregates.json", "data/indexes/gi/git.json",
+        "data/history.json", "reports/production-refresh.json",
+    ]) == ()
+    assert revalidation_scopes("package-universe", [package]) == ("packages",)
+    assert "schema" in revalidation_scopes("refresh", ["schema/executable.schema.json"])
+    assert "packages" in revalidation_scopes(
+        "package-universe", ["schema/package-metadata.schema.json"]
+    )
+
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")), "2026-08-14")
+    before = (tmp_path / "data/aggregates.json").read_text()
+    validated = validate_dictionary(tmp_path, ROOT)
+    record = npm_package({
+        "name": "@scope/demo", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+        "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+    }, "https://registry.npmjs.org/@scope%2Fdemo", "2026-12-11T08:10:00Z")
+    publish_package_records(tmp_path, [record])
+    assert validate_dictionary(tmp_path, ROOT)["executables"] == validated["executables"]
+    assert (tmp_path / "data/aggregates.json").read_text() == before
+
+
+def _executable_relative(root: Path) -> str:
+    return next((root / "data/executables").glob("**/*.json")).relative_to(root).as_posix()
+
+
+def test_writer_delta_checks_changed_records_and_skips_the_other_tree(tmp_path):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")), "2026-08-14")
+    metadata = json.loads((tmp_path / "data/metadata.json").read_text())
+    aggregates = json.loads((tmp_path / "data/aggregates.json").read_text())
+    executable = tmp_path / _executable_relative(tmp_path)
+    executable.write_text("{")
+    validate_writer_delta(
+        tmp_path, ROOT, writer="refresh",
+        changed_paths=["reports/production-refresh.json"],
+        baseline_metadata=metadata, baseline_aggregates=aggregates,
+    )
+
+    record = npm_package({
+        "name": "@scope/demo", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+        "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+    }, "https://registry.npmjs.org/@scope%2Fdemo", "2026-12-11T08:10:00Z")
+    other = npm_package({
+        "name": "other-demo", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+        "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+    }, "https://registry.npmjs.org/other-demo", "2026-12-11T08:10:00Z")
+    publish_package_records(tmp_path, [record, other])
+    packages = sorted((tmp_path / "data/packages").glob("**/*.json"))
+    untouched, changed = packages
+    untouched.write_text("{")
+    changed_relative = changed.relative_to(tmp_path).as_posix()
+    assert validate_writer_delta(
+        tmp_path, ROOT, writer="package-universe", changed_paths=[changed_relative],
+    )["packages"] == 1
+    changed.write_text("{")
+    with pytest.raises(ValueError, match="invalid JSON"):
+        validate_writer_delta(
+            tmp_path, ROOT, writer="package-universe", changed_paths=[changed_relative],
+        )
+
+
+def test_refresh_delta_recomputes_aggregates_for_a_changed_executable(tmp_path):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")), "2026-08-14")
+    relative = _executable_relative(tmp_path)
+    path = tmp_path / relative
+    record = json.loads(path.read_text())
+    record["extra"] = True
+    path.write_text(json.dumps(record))
+    with pytest.raises(ValueError, match="schema mismatch"):
+        validate_writer_delta(
+            tmp_path, ROOT, writer="refresh", changed_paths=[relative], workers=2,
+        )
+
+    record.pop("extra")
+    path.write_text(json.dumps(record))
+    aggregates_path = tmp_path / "data/aggregates.json"
+    aggregates = json.loads(aggregates_path.read_text())
+    aggregates["shard_counts"][next(iter(aggregates["shard_counts"]))] += 1
+    aggregates_path.write_text(json.dumps(aggregates))
+    with pytest.raises(ValueError, match="shard_counts does not match canonical records"):
+        validate_writer_delta(
+            tmp_path, ROOT, writer="refresh", changed_paths=[relative], workers=2,
+        )
+    aggregates["shard_counts"][next(iter(aggregates["shard_counts"]))] -= 1
+    aggregates_path.write_text(json.dumps(aggregates))
+    serial = validate_writer_delta(
+        tmp_path, ROOT, writer="refresh", changed_paths=[relative], workers=1,
+    )
+    parallel = validate_writer_delta(
+        tmp_path, ROOT, writer="refresh", changed_paths=[relative], workers=2,
+    )
+    assert serial == parallel
+    assert serial["executables"] == validate_dictionary(tmp_path, ROOT)["executables"]
+
+
+def test_snapshot_roll_does_not_reread_executable_records(tmp_path):
+    rebuild(tmp_path, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")), "2026-08-14")
+    metadata_path = tmp_path / "data/metadata.json"
+    aggregates_path = tmp_path / "data/aggregates.json"
+    baseline_metadata = json.loads(metadata_path.read_text())
+    baseline_aggregates = json.loads(aggregates_path.read_text())
+    metadata = json.loads(metadata_path.read_text())
+    aggregates = json.loads(aggregates_path.read_text())
+    metadata["snapshot"] = "2026-12-25"
+    aggregates["snapshot"] = "2026-12-25"
+    metadata_path.write_text(json.dumps(metadata))
+    aggregates_path.write_text(json.dumps(aggregates))
+    next((tmp_path / "data/executables").glob("**/*.json")).write_text("{")
+
+    result = validate_writer_delta(
+        tmp_path, ROOT, writer="refresh",
+        changed_paths=["data/metadata.json", "data/aggregates.json"],
+        baseline_metadata=baseline_metadata, baseline_aggregates=baseline_aggregates,
+    )
+    assert result["aggregates"] == 1
+
+    aggregates["shard_counts"][next(iter(aggregates["shard_counts"]))] += 1
+    aggregates_path.write_text(json.dumps(aggregates))
+    with pytest.raises(ValueError, match="shard_counts does not match canonical records"):
+        validate_writer_delta(
+            tmp_path, ROOT, writer="refresh",
+            changed_paths=["data/metadata.json", "data/aggregates.json"],
+            baseline_metadata=baseline_metadata, baseline_aggregates=baseline_aggregates,
+        )
+
+
+def _git(repo: Path, *args: str) -> str:
+    completed = subprocess.run(
+        ["git", "-C", str(repo), *args],
+        check=True, capture_output=True, text=True,
+    )
+    return completed.stdout.strip()
+
+
+def _dictionary_with_rebased_writer(tmp_path: Path, mutate) -> tuple[Path, str, str]:
+    repo = tmp_path / "dictionary"
+    rebuild(repo, sorted((ROOT / "fixtures/intermediate").glob("*.jsonl")), "2026-08-14")
+    _git(repo, "init", "-b", "main")
+    _git(repo, "config", "user.email", "dictionary@example.com")
+    _git(repo, "config", "user.name", "dictionary test")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "base")
+    _git(repo, "checkout", "-b", "writer")
+    note = repo / "reports" / "writer.json"
+    note.parent.mkdir(parents=True, exist_ok=True)
+    note.write_text('{"writer": true}\n')
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "writer")
+    validated_base = _git(repo, "rev-parse", "HEAD^")
+    _git(repo, "checkout", "main")
+    mutate(repo)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "other writer")
+    _git(repo, "checkout", "writer")
+    _git(repo, "rebase", "main")
+    return repo, validated_base, _git(repo, "rev-parse", "HEAD^")
+
+
+def test_package_commit_after_validation_pushes_without_revalidation(tmp_path):
+    def mutate(repo: Path) -> None:
+        publish_package_records(repo, [npm_package({
+            "name": "@scope/demo", "time": {"1.0.0": "2020-01-01T00:00:00Z"},
+            "dist-tags": {"latest": "1.0.0"}, "versions": {"1.0.0": {}},
+        }, "https://registry.npmjs.org/@scope%2Fdemo", "2026-12-11T08:10:00Z")])
+        next((repo / "data/packages").glob("**/*.json")).write_text("{")
+
+    repo, validated_base, upstream = _dictionary_with_rebased_writer(tmp_path, mutate)
+    result = run_publish_gate(repo, ROOT, "refresh", validated_base, upstream)
+    assert result["status"] == "push"
+    assert result["revalidate"] == []
+
+
+def test_changed_validation_target_after_rebase_is_revalidated(tmp_path):
+    def mutate(repo: Path) -> None:
+        path = next((repo / "data/executables").glob("**/*.json"))
+        record = json.loads(path.read_text())
+        record["extra"] = True
+        path.write_text(json.dumps(record))
+
+    repo, validated_base, upstream = _dictionary_with_rebased_writer(tmp_path, mutate)
+    with pytest.raises(ValueError, match="schema mismatch"):
+        run_publish_gate(repo, ROOT, "refresh", validated_base, upstream)
+    package_writer = run_publish_gate(
+        repo, ROOT, "package-universe", validated_base, upstream,
+    )
+    assert package_writer["status"] == "push"
+    assert package_writer["revalidate"] == []
