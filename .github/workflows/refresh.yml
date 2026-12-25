@@ -26,10 +26,13 @@ jobs:
   refresh:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # The 2026-09-14 run needed 6m to restore the dictionary, 12m to restore durable
-    # observations, 8m to rebuild, and was still publishing when the 30-minute limit
-    # cancelled it, which stalled publication from 2026-09-03. The budget leaves room
-    # for the dataset to keep growing.
+    # 90 minutes stays the job budget. Extending it does not fix a validation that
+    # sits inside the push retry: 2026-12-24 measured restore ~5m, rebuild ~12m,
+    # pytest ~2m, publish prep 12-49m, and a serial scan of executables plus
+    # packages at 35-41m, so one rejected push cancelled the run. The writer's
+    # own tree is validated once before commit. The retry loop below only
+    # fetches, rebases, and pushes, and rechecks paths when the other writer
+    # changed this writer's inputs.
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -226,6 +229,15 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             published_dictionary=$previous_dictionary
           else
+            # Parent of the commit we are about to validate. Rebase may move
+            # HEAD^, so the push loop keeps this value when it diffs the other writer.
+            validated_base=$(git -C /tmp/dictionary-publish rev-parse HEAD)
+            python tools/validate_dictionary.py \
+              --root /tmp/dictionary-publish \
+              --schema-root "$GITHUB_WORKSPACE" \
+              --writer refresh \
+              --baseline HEAD \
+              --workers 4
             git -C /tmp/dictionary-publish commit -m "Refresh generated dictionary"
             for attempt in 1 2 3; do
               git -C /tmp/dictionary-publish fetch origin dictionary
@@ -234,11 +246,13 @@ jobs:
                 echo "::error::Unable to rebase generated dictionary onto the latest dictionary branch"
                 exit 1
               fi
-              # Validate the final rebased tree once. A separate pre-commit pass scans
-              # more than one million records again without protecting the pushed tree.
-              python tools/validate_dictionary.py \
+              python tools/dictionary_publish_gate.py \
                 --root /tmp/dictionary-publish \
-                --schema-root "$GITHUB_WORKSPACE"
+                --schema-root "$GITHUB_WORKSPACE" \
+                --writer refresh \
+                --validated-base "$validated_base" \
+                --upstream "$(git -C /tmp/dictionary-publish rev-parse HEAD^)" \
+                --workers 4
               if git -C /tmp/dictionary-publish push origin HEAD:dictionary; then
                 break
               fi

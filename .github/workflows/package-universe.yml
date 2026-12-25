@@ -734,11 +734,6 @@ jobs:
               exit 1
             fi
           done
-      - name: Validate the complete dictionary before publication
-        run: |
-          python tools/validate_dictionary.py \
-            --root /tmp/package-universe-dictionary \
-            --schema-root "$GITHUB_WORKSPACE"
       - name: Atomically publish package records to the dictionary
         run: |
           git -C /tmp/package-universe-dictionary config user.name github-actions[bot]
@@ -748,13 +743,28 @@ jobs:
             echo "Package records are unchanged."
             exit 0
           fi
+          validated_base=$(git -C /tmp/package-universe-dictionary rev-parse HEAD)
+          python tools/validate_dictionary.py \
+            --root /tmp/package-universe-dictionary \
+            --schema-root "$GITHUB_WORKSPACE" \
+            --writer package-universe \
+            --baseline HEAD \
+            --workers 4
           git -C /tmp/package-universe-dictionary commit -m "Refresh package universe metadata"
           for attempt in 1 2 3; do
             git -C /tmp/package-universe-dictionary fetch origin dictionary
-            git -C /tmp/package-universe-dictionary rebase origin/dictionary
-            python tools/validate_dictionary.py \
+            if ! git -C /tmp/package-universe-dictionary rebase origin/dictionary; then
+              git -C /tmp/package-universe-dictionary rebase --abort
+              echo "::error::Unable to rebase package records onto the latest dictionary branch"
+              exit 1
+            fi
+            python tools/dictionary_publish_gate.py \
               --root /tmp/package-universe-dictionary \
-              --schema-root "$GITHUB_WORKSPACE"
+              --schema-root "$GITHUB_WORKSPACE" \
+              --writer package-universe \
+              --validated-base "$validated_base" \
+              --upstream "$(git -C /tmp/package-universe-dictionary rev-parse HEAD^)" \
+              --workers 4
             if git -C /tmp/package-universe-dictionary push origin HEAD:dictionary; then
               break
             fi
