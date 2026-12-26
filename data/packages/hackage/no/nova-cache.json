@@ -8,13 +8,19 @@
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
   "last_version": {
-    "version": "0.14.0.2",
-    "published_at": "2026-12-09T15:45:41Z",
+    "version": "0.15.1.0",
+    "published_at": "2026-12-25T16:56:04Z",
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
-  "dependency_version": "0.14.0.2",
+  "dependency_version": "0.15.1.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "and",
+      "requirement": "3.4.16 counts a connection from its accept",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "base",
       "requirement": ">= 4.22 && < 5",
@@ -142,6 +148,12 @@
       "optional": false
     },
     {
+      "name": "so",
+      "requirement": "a -- connection accepted as the stop begins is served.",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "stm",
       "requirement": ">= 2.5 && < 2.6",
       "kind": "runtime",
@@ -166,6 +178,12 @@
       "optional": false
     },
     {
+      "name": "unix",
+      "requirement": ">= 2.8 && < 2.9 c-sources:     cbits/nova_nar.c include-dirs:  cbits",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "vector",
       "requirement": ">= 0.12 && < 0.14",
       "kind": "runtime",
@@ -184,8 +202,14 @@
       "optional": false
     },
     {
+      "name": "wai-extra",
+      "requirement": ">= 3.1 && < 3.2 -- A stop that finishes the requests in flight needs 3.4.16: from -- 3.4.13 a graceful shutdown does not wait on idle keep-alive -- connections",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "warp",
-      "requirement": ">= 3.3 && < 3.5",
+      "requirement": ">= 3.4.16 && < 3.5",
       "kind": "runtime",
       "optional": false
     },
@@ -212,7 +236,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://hackage.haskell.org/01-index.tar.gz",
-      "collected_at": "2026-12-14T10:50:23.142008Z",
+      "collected_at": "2026-12-26T13:50:48.556695Z",
       "method": "hackage-security-index"
     }
   ]

@@ -8,17 +8,24 @@
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
   "last_version": {
-    "version": "3.16",
-    "published_at": "2026-11-09T23:35:48Z",
+    "version": "3.17",
+    "published_at": "2026-12-20T00:13:53Z",
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
-  "dependency_version": "3.16",
+  "dependency_version": "3.17",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "Class::Accessor::Lite",
       "requirement": "0",
       "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Compress::Raw::Zlib",
+      "requirement": "0",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -37,9 +44,65 @@
       "target": "cpan-module"
     },
     {
+      "name": "HTTP::Body",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "HTTP::CookieJar",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "HTTP::Headers",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "HTTP::Parser::XS",
       "requirement": "0.11",
       "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "HTTP::Proxy",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "HTTP::Request",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "HTTP::Response",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IO::Callback",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IO::Socket::SSL",
+      "requirement": "0",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -65,9 +128,37 @@
       "target": "cpan-module"
     },
     {
+      "name": "Net::DNS::Lite",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Net::IDN::Encode",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "perl",
-      "requirement": "5.008001",
+      "requirement": "5.024",
       "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Plack",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Plack::Middleware::Deflater",
+      "requirement": "0",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -86,7 +177,28 @@
       "target": "cpan-module"
     },
     {
+      "name": "Starlet",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "Test::CPAN::Meta",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Fake::HTTPD",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::LeakTrace",
       "requirement": "0",
       "kind": "development",
       "optional": false,
@@ -147,13 +259,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
+    },
+    {
+      "name": "URI",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://fastapi.metacpan.org/v1/release/_search",
-      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "collected_at": "2026-12-26T13:52:13.916048Z",
       "method": "metacpan-release-scroll"
     }
   ]

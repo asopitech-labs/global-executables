@@ -8,17 +8,17 @@
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
   "last_version": {
-    "version": "1.605",
-    "published_at": "2026-07-05T02:46:39Z",
+    "version": "2.003",
+    "published_at": "2026-12-21T16:06:32Z",
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
-  "dependency_version": "1.605",
+  "dependency_version": "2.003",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "autodie",
-      "requirement": "0",
-      "kind": "runtime",
+      "name": "App::ModuleBuildTiny",
+      "requirement": "0.047",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -31,27 +31,6 @@
     },
     {
       "name": "Data::Section::Simple",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "Event",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "File::Copy",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "File::Copy::Link",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -72,14 +51,7 @@
       "target": "cpan-module"
     },
     {
-      "name": "File::Slurp",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "File::Temp",
+      "name": "File::Spec::Link",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -100,6 +72,13 @@
       "target": "cpan-module"
     },
     {
+      "name": "Image::Size",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "IO::Async::Loop",
       "requirement": "0",
       "kind": "runtime",
@@ -108,6 +87,13 @@
     },
     {
       "name": "IO::Async::Loop::Select",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IO::Async::Signal",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -128,34 +114,6 @@
       "target": "cpan-module"
     },
     {
-      "name": "IO::Select",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "IO::Socket",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "IPC::Open3",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "IPC::System::Simple",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
       "name": "JSON::XS",
       "requirement": "0",
       "kind": "runtime",
@@ -170,29 +128,29 @@
       "target": "cpan-module"
     },
     {
-      "name": "List::Util",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "Log::Log4perl",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "Module::Build",
-      "requirement": "0.4004",
+      "name": "Module::Build::Tiny",
+      "requirement": "0.052",
       "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Module::Load",
+      "requirement": "0",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
     {
       "name": "Module::Load::Conditional",
       "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Object::Pad",
+      "requirement": "0.807",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -214,12 +172,33 @@
     {
       "name": "perl",
       "requirement": "5.036",
+      "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "perl",
+      "requirement": "5.038",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "perl",
+      "requirement": "5.036",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
     {
       "name": "Role::Tiny",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Role::Tiny::With",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -240,13 +219,6 @@
       "target": "cpan-module"
     },
     {
-      "name": "Test2::Bundle::More",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
       "name": "Text::Diff",
       "requirement": "0",
       "kind": "runtime",
@@ -263,6 +235,13 @@
     {
       "name": "Text::Template",
       "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Tickit",
+      "requirement": "0",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -275,22 +254,43 @@
       "target": "cpan-module"
     },
     {
-      "name": "Tickit::Widget::Scroller::Item::Text",
+      "name": "Tickit::Style",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
     {
-      "name": "Tie::Simple",
+      "name": "Tickit::Utils",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
     {
-      "name": "Time::HiRes",
+      "name": "Tickit::Widget",
+      "requirement": "0.55",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Tickit::Widget::Scroller",
       "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Tickit::Widgets",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Tickit::Window",
+      "requirement": "0.39",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -314,7 +314,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://fastapi.metacpan.org/v1/release/_search",
-      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "collected_at": "2026-12-26T13:52:13.916048Z",
       "method": "metacpan-release-scroll"
     }
   ]

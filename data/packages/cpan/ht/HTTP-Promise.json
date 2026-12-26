@@ -8,11 +8,11 @@
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
   "last_version": {
-    "version": "v0.7.6",
-    "published_at": "2026-12-06T00:52:35Z",
+    "version": "v0.8.0",
+    "published_at": "2026-12-16T13:01:04Z",
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
-  "dependency_version": "v0.7.6",
+  "dependency_version": "v0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "name": "Cookie",
-      "requirement": "v0.3.11",
+      "requirement": "v0.5.1",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -93,16 +93,23 @@
       "target": "cpan-module"
     },
     {
-      "name": "HTTP::XSHeaders",
-      "requirement": "1.000100",
+      "name": "IO::File",
+      "requirement": "0",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
     {
-      "name": "IO::File",
-      "requirement": "0",
-      "kind": "runtime",
+      "name": "IO::Select",
+      "requirement": "1.55",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "IO::Socket::INET",
+      "requirement": "1.55",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -129,7 +136,7 @@
     },
     {
       "name": "Module::Generic",
-      "requirement": "v1.8.1",
+      "requirement": "v1.9.2",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -143,8 +150,15 @@
     },
     {
       "name": "perl",
-      "requirement": "5.026001",
+      "requirement": "5.016000",
       "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "POSIX",
+      "requirement": "0",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -273,13 +287,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
+    },
+    {
+      "name": "XSLoader",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://fastapi.metacpan.org/v1/release/_search",
-      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "collected_at": "2026-12-26T13:52:13.916048Z",
       "method": "metacpan-release-scroll"
     }
   ]

@@ -8,16 +8,30 @@
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
   "last_version": {
-    "version": "0.016",
-    "published_at": "2026-01-18T10:38:23Z",
+    "version": "0.017",
+    "published_at": "2026-12-18T17:14:16Z",
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
-  "dependency_version": "0.016",
+  "dependency_version": "0.017",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "Data::Section",
+      "requirement": "0.004",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "Dist::Zilla",
       "requirement": "5.014",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::File::InMemory",
+      "requirement": "0",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -136,13 +150,6 @@
     },
     {
       "name": "Dist::Zilla::Plugin::InstallGuide",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "Dist::Zilla::Plugin::MetaProvides::Class",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -303,6 +310,27 @@
       "target": "cpan-module"
     },
     {
+      "name": "Dist::Zilla::Role::BeforeRelease",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Role::FileGatherer",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Role::InstallTool",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "Dist::Zilla::Role::PluginBundle::Easy",
       "requirement": "0",
       "kind": "runtime",
@@ -317,9 +345,37 @@
       "target": "cpan-module"
     },
     {
+      "name": "Dist::Zilla::Role::TestRunner",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Dist::Zilla::Role::TextTemplate",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "ExtUtils::MakeMaker",
       "requirement": "0",
       "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "File::Find",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "File::Find",
+      "requirement": "0",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
@@ -338,9 +394,9 @@
       "target": "cpan-module"
     },
     {
-      "name": "Getopt::Long",
+      "name": "File::Temp",
       "requirement": "0",
-      "kind": "runtime",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -375,27 +431,55 @@
     {
       "name": "Path::Tiny",
       "requirement": "0",
-      "kind": "development",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
     {
       "name": "perl",
-      "requirement": "5.010",
+      "requirement": "5.014",
       "kind": "build",
       "optional": false,
       "target": "cpan-module"
     },
     {
       "name": "perl",
-      "requirement": "5.010",
+      "requirement": "5.014",
       "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
     {
       "name": "perl",
-      "requirement": "5.010",
+      "requirement": "5.014",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Perl::Critic::Policy::NamingConventions::Capitalization",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Perl::Critic::Policy::Variables::ProhibitUnusedVarsStricter",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Perl::Tidy",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Perl::Tidy",
+      "requirement": "0",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -437,6 +521,13 @@
     },
     {
       "name": "Pod::Weaver::Role::Section",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "POSIX",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -611,6 +702,13 @@
       "target": "cpan-module"
     },
     {
+      "name": "utf8",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "Version::Next",
       "requirement": "0",
       "kind": "runtime",
@@ -629,7 +727,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://fastapi.metacpan.org/v1/release/_search",
-      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "collected_at": "2026-12-26T13:52:13.916048Z",
       "method": "metacpan-release-scroll"
     }
   ]

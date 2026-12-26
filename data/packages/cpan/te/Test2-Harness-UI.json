@@ -8,11 +8,11 @@
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
   "last_version": {
-    "version": "0.000150",
-    "published_at": "2026-10-01T18:03:05Z",
+    "version": "0.001001",
+    "published_at": "2026-12-17T16:53:15Z",
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
-  "dependency_version": "0.000150",
+  "dependency_version": "0.001001",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -51,13 +51,6 @@
       "target": "cpan-module"
     },
     {
-      "name": "Data::GUID",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
       "name": "DateTime",
       "requirement": "0",
       "kind": "runtime",
@@ -65,14 +58,7 @@
       "target": "cpan-module"
     },
     {
-      "name": "DateTime::Format::MySQL",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "DateTime::Format::Pg",
+      "name": "DateTime::TimeZone",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -86,57 +72,15 @@
       "target": "cpan-module"
     },
     {
-      "name": "DBIx::Class::Helper::ResultSet::RemoveColumns",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "DBIx::Class::InflateColumn::DateTime",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "DBIx::Class::InflateColumn::Serializer",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "DBIx::Class::InflateColumn::Serializer::JSON",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "DBIx::Class::Schema::Loader",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "DBIx::Class::Tree::AdjacencyList",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "DBIx::Class::UUIDColumns",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
       "name": "DBIx::QuickDB",
-      "requirement": "0.000020",
+      "requirement": "0.000067",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "DBIx::QuickORM",
+      "requirement": "0.000039",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -261,6 +205,20 @@
       "target": "cpan-module"
     },
     {
+      "name": "Object::HashBase",
+      "requirement": "0.009",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Parallel::Runner",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "parent",
       "requirement": "0",
       "kind": "runtime",
@@ -269,7 +227,7 @@
     },
     {
       "name": "perl",
-      "requirement": "5.008009",
+      "requirement": "5.014",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -303,13 +261,6 @@
       "target": "cpan-module"
     },
     {
-      "name": "Plack::Middleware::DBIx::DisconnectAll",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
       "name": "Plack::Runner",
       "requirement": "0",
       "kind": "runtime",
@@ -331,7 +282,7 @@
       "target": "cpan-module"
     },
     {
-      "name": "Statistics::Basic",
+      "name": "Scope::Guard",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -339,7 +290,7 @@
     },
     {
       "name": "Test2",
-      "requirement": "1.302164",
+      "requirement": "1.302170",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -360,7 +311,7 @@
     },
     {
       "name": "Test2::Harness",
-      "requirement": "1.000151",
+      "requirement": "1.000183",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -374,13 +325,6 @@
     },
     {
       "name": "Test2::Harness::Util::JSON",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
-    },
-    {
-      "name": "Test2::Harness::Util::UUID",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -410,6 +354,13 @@
     {
       "name": "Test2::Util::Facets2Legacy",
       "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test2::Util::UUID",
+      "requirement": "0.003000",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -455,13 +406,27 @@
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
+    },
+    {
+      "name": "Time::Local",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "UUID",
+      "requirement": "0.35",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://fastapi.metacpan.org/v1/release/_search",
-      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "collected_at": "2026-12-26T13:52:13.916048Z",
       "method": "metacpan-release-scroll"
     }
   ]

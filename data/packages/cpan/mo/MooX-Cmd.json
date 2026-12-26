@@ -8,17 +8,17 @@
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
   "last_version": {
-    "version": "1.001",
-    "published_at": "2026-11-24T19:28:01Z",
+    "version": "1.002",
+    "published_at": "2026-12-23T20:10:57Z",
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
-  "dependency_version": "1.001",
+  "dependency_version": "1.002",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "Capture::Tiny",
       "requirement": "0",
-      "kind": "development",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
@@ -30,9 +30,23 @@
       "target": "cpan-module"
     },
     {
+      "name": "Exporter",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "ExtUtils::MakeMaker",
       "requirement": "0",
       "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "FindBin",
+      "requirement": "0",
+      "kind": "development",
       "optional": false,
       "target": "cpan-module"
     },
@@ -86,6 +100,20 @@
       "target": "cpan-module"
     },
     {
+      "name": "parent",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "perl",
+      "requirement": "5.012",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
       "name": "Regexp::Common",
       "requirement": "2011121001",
       "kind": "runtime",
@@ -117,6 +145,13 @@
       "name": "Test::More",
       "requirement": "0.98",
       "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::More",
+      "requirement": "0.98",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
@@ -168,20 +203,13 @@
       "kind": "development",
       "optional": false,
       "target": "cpan-module"
-    },
-    {
-      "name": "Text::ParseWords",
-      "requirement": "0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cpan-module"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://fastapi.metacpan.org/v1/release/_search",
-      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "collected_at": "2026-12-26T13:52:13.916048Z",
       "method": "metacpan-release-scroll"
     }
   ]

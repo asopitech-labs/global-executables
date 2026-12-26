@@ -8,15 +8,22 @@
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
   "last_version": {
-    "version": "0.14",
-    "published_at": "2026-07-20T12:35:29Z",
+    "version": "0.15",
+    "published_at": "2026-12-16T19:33:27Z",
     "source_url": "https://fastapi.metacpan.org/v1/release/_search"
   },
-  "dependency_version": "0.14",
+  "dependency_version": "0.15",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "autodie",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Digest::SHA",
       "requirement": "0",
       "kind": "runtime",
       "optional": false,
@@ -33,6 +40,20 @@
       "name": "ExtUtils::MakeMaker",
       "requirement": "6.64",
       "kind": "build",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "File::Path",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "File::Spec",
+      "requirement": "0",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
@@ -54,6 +75,13 @@
       "name": "IPC::System::Simple",
       "requirement": "0",
       "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "JSON::PP",
+      "requirement": "0",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
@@ -87,7 +115,7 @@
     },
     {
       "name": "Object::Configure",
-      "requirement": "0",
+      "requirement": "0.28",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -101,7 +129,7 @@
     },
     {
       "name": "Params::Validate::Strict",
-      "requirement": "0.34",
+      "requirement": "0.44",
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
@@ -117,6 +145,13 @@
       "name": "POSIX",
       "requirement": "0",
       "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "POSIX",
+      "requirement": "0",
+      "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
     },
@@ -171,7 +206,7 @@
     },
     {
       "name": "Test::Mockingbird",
-      "requirement": "0",
+      "requirement": "0.15",
       "kind": "development",
       "optional": false,
       "target": "cpan-module"
@@ -185,6 +220,13 @@
     },
     {
       "name": "Test::Needs",
+      "requirement": "0",
+      "kind": "development",
+      "optional": false,
+      "target": "cpan-module"
+    },
+    {
+      "name": "Test::Permissions",
       "requirement": "0",
       "kind": "development",
       "optional": false,
@@ -217,13 +259,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cpan-module"
+    },
+    {
+      "name": "XML::PP",
+      "requirement": "0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cpan-module"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://fastapi.metacpan.org/v1/release/_search",
-      "collected_at": "2026-12-14T10:52:04.058456Z",
+      "collected_at": "2026-12-26T13:52:13.916048Z",
       "method": "metacpan-release-scroll"
     }
   ]
