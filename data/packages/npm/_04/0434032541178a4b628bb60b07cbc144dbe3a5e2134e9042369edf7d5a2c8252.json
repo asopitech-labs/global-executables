@@ -1,0 +1,969 @@
+{
+  "schema_version": 1,
+  "ecosystem": "npm",
+  "package": "@x1a0f3n9/dsh",
+  "first_version": {
+    "version": "0.1.5-rc.2",
+    "published_at": "2026-09-14T13:16:09.752000Z",
+    "source_url": "https://registry.npmjs.org/@x1a0f3n9%2Fdsh"
+  },
+  "last_version": {
+    "version": "0.3.0-rc.1",
+    "published_at": "2026-12-13T20:15:36.846000Z",
+    "source_url": "https://registry.npmjs.org/@x1a0f3n9%2Fdsh"
+  },
+  "dependency_version": "0.3.0-rc.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "@agentclientprotocol/sdk",
+      "requirement": "1.4.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis",
+      "requirement": "~4.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-include",
+      "requirement": "~1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-loader",
+      "requirement": "~1.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/cordis-plugin-timer",
+      "requirement": "~1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@deepseek-ai/schemastery",
+      "requirement": "~3.20.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@types/js-yaml",
+      "requirement": "^4.0.9",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@types/ws",
+      "requirement": "8.18.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-acp",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-acp-app",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-agent",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-agent-instructions",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-agent-loop",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-agent-loop-testkit",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-agent-preset",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-agent-team",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-agent-tool-presentation",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-app-boot",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-atomic-write",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-attachment-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-base",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-bash-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-brand",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-client-ui-agent-preset",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-client-ui-connectors",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-client-ui-cordis",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-client-ui-exec-host",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-cmdline",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-command-compact",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-command-goal",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-compaction-basic",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-compaction-tool-result-pruner",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-cordis-client-runner",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-credentials-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-cua-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-cua-mcp",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-deepseek-auth",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-deepseek-llm-api-extensions",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-auto-review",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-badge-skill-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-cot-translation-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-forge-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-inspector-profile",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-liveshare",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-plugin-market-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-ralph-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-session-search",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-session-titles-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-terminal-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-tool-worktree",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-experimental-voice-input-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-fs-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-fs-observation-policy",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-fs-sandbox",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-goal",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-goal-round-driver",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-headless",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-hmr",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-home-paths",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-hooks-claude-code",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-hooks-codex",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-host-frontend-static",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-host-webserver",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-http-proxy",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-jobs-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-latest-reminder",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-launch-environment",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-llm",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-llm-deepseek",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-llm-deepseek-account",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-llm-deepseek-api-key",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-llm-mock-server",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-llm-pi-ai",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-llm-replay",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-loader-smoke",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-mcp-client",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-mcp-resources",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-office-frame-forwarding-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-official-bundles",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-persona",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-plan-mode",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-plugin-manager",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-plugin-package-inventory-deepseek",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-pwsh-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-pwsh-sandbox",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-read-aloud-bundle",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-sandbox-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-sandbox-policy",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-schedule",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-sdk-app",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-sdk-client",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-sdk-minimal",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-sdk-preset",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-auto-resume",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-checkpoint-policy",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-data-persisted",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-log-deepseek",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-persistence-jsonl",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-persistence-sqlite",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-projection",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-query",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-reference",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-session-store",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-settings",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-shell-env",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-skill",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-skill-badge",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-skill-filesystem",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-skill-office",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-subagent",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-subagent-fork-in-process",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-subagent-spawn-in-process",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-subprocess-local",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-system-prompt",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-terminal",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-terminal-bash",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-time-context",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-timeline",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tmux-context",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-token-meter",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-agent-team",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-ask-user",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-bash",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-bash-persistent",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-cordis",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-fs",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-fs-search",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-goal",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-jobs",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-present",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-pwsh",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-pwsh-persistent",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-ralph",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-schedule",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-skill",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-str-replace-editor",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-subagent",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-subagent-control",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-testkit",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-todo",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-web",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-workflow",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tool-workspace-dependencies",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-tools",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-user-approval",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-util-bwrap",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-web-app",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-webhook",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-webhook-github",
+      "requirement": "0.3.0-rc.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "@x1a0f3n9/dsh-workflow-ptc",
+      "requirement": "0.3.0-rc.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ajv",
+      "requirement": "^8.20.0",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "commander",
+      "requirement": "^15.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "execa",
+      "requirement": "^10.0.1",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "js-yaml",
+      "requirement": "^4.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "node-addon-require-builtin",
+      "requirement": "^0.1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ws",
+      "requirement": "8.21.3",
+      "kind": "development",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://registry.npmjs.org/@x1a0f3n9%2Fdsh",
+      "collected_at": "2026-12-26T00:28:14.262355Z",
+      "method": "npm-full-packument"
+    }
+  ]
+}
