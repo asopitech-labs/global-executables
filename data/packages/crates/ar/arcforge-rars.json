@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.3+arcforge",
-    "published_at": "2026-12-19T22:16:25.684224Z",
+    "version": "0.13.6+arcforge",
+    "published_at": "2026-12-25T10:13:17.473755Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.3+arcforge",
+  "dependency_version": "0.13.6+arcforge",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -82,7 +82,7 @@
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(unix, not(any(target_vendor = \"apple\", target_os = \"linux\", target_os = \"android\"))))"
+      "target": "cfg(all(unix, not(any(target_vendor = \"apple\", target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"))))"
     },
     {
       "name": "libc",
@@ -122,7 +122,7 @@
       "requirement": "^1.1.6",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(any(target_vendor = \"apple\", target_os = \"linux\", target_os = \"android\"))"
+      "target": "cfg(any(target_vendor = \"apple\", target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"))"
     },
     {
       "name": "sha1",
@@ -147,7 +147,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

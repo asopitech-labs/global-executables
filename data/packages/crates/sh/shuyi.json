@@ -8,18 +8,88 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0",
-    "published_at": "2026-10-22T17:51:21.840738Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-25T07:14:53.493508Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "shuyi-app",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
+    },
+    {
+      "name": "shuyi-assets",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-core",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-ecs",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shuyi-net",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shuyi-platform",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-procgen",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shuyi-script",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "shuyi-ui",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.30",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

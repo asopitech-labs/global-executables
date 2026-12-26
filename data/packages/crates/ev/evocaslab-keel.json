@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-12-24T22:53:01.353462Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-25T10:40:18.611670Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,10 +40,22 @@
       "optional": false
     },
     {
+      "name": "futures-util",
+      "requirement": "^0.3.34",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "getrandom",
       "requirement": "^0.4.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "jsonwebtoken",
@@ -94,6 +106,18 @@
       "optional": true
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "time",
       "requirement": "^0.3.55",
       "kind": "runtime",
@@ -120,6 +144,18 @@
     {
       "name": "tower",
       "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": true
     },
@@ -152,7 +188,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

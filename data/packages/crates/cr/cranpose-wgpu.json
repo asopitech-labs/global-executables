@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "30.0.38",
-    "published_at": "2026-12-05T17:58:30.930274Z",
+    "version": "31.0.3",
+    "published_at": "2026-12-25T15:04:31.132425Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "30.0.38",
+  "dependency_version": "31.0.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,49 +52,55 @@
       "optional": false
     },
     {
-      "name": "cranpose-wgpu-core",
-      "requirement": "^30.0.34",
+      "name": "concurrent-queue",
+      "requirement": "^2.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranpose-naga",
+      "requirement": "=31.0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "cranpose-wgpu-core",
-      "requirement": "^30.0.34",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "cranpose-wgpu-core",
-      "requirement": "^30.0.34",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "cranpose-wgpu-core",
-      "requirement": "^30.0.34",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"emscripten\")"
     },
     {
       "name": "cranpose-wgpu-hal",
-      "requirement": "^30.0.30",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "cranpose-wgpu-hal",
-      "requirement": "^30.0.30",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "cranpose-wgpu-hal",
-      "requirement": "^30.0.30",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"emscripten\")"
@@ -116,32 +122,13 @@
       "requirement": "^0.3.104",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "log",
       "requirement": "^0.4.29",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "naga",
-      "requirement": "^30.0.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "parking_lot",
-      "requirement": "^0.12.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "portable-atomic",
-      "requirement": "^1.10",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_has_atomic = \"64\"))"
     },
     {
       "name": "profiling",
@@ -160,14 +147,14 @@
       "requirement": "^1.14",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "smallvec",
       "requirement": "^1.14",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "smallvec",
@@ -187,25 +174,31 @@
       "requirement": "^0.2.127",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "wasm-bindgen-futures",
       "requirement": "^0.4.77",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "web-sys",
       "requirement": "^0.3.104",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "wgpu-sync",
+      "requirement": "^31.0.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "wgpu-types",
-      "requirement": "^30.0.0",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     }
@@ -214,7 +207,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

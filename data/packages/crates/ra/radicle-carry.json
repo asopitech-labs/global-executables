@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-23T19:52:00.899307Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-25T14:11:31.381554Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anstyle-query",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
     {
       "name": "clap",
       "requirement": "^4",
@@ -36,6 +43,12 @@
     {
       "name": "ed25519-dalek",
       "requirement": "^2.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2.17",
       "kind": "runtime",
       "optional": false
     },
@@ -86,13 +99,20 @@
       "requirement": "^2.0.18",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uds_windows",
+      "requirement": "^1.2.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

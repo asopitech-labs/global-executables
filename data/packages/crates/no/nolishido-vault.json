@@ -8,20 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-24T13:03:29.976314Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-25T18:57:47.485257Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "apple-native-keyring-store",
-      "requirement": "^1.0",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(target_os = \"macos\")"
-    },
     {
       "name": "aws-lc-rs",
       "requirement": "^1.20",
@@ -39,13 +32,20 @@
       "requirement": "^1.1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(any(target_os = \"macos\", windows))"
+      "target": "cfg(windows)"
     },
     {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^3.7",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "serde",
@@ -83,7 +83,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

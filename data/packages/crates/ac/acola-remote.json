@@ -8,35 +8,41 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "26.12.6",
-    "published_at": "2026-12-21T12:25:24.690168Z",
+    "version": "26.12.8",
+    "published_at": "2026-12-25T21:46:52.382465Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "26.12.6",
+  "dependency_version": "26.12.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "acola-link",
-      "requirement": "=26.12.6",
+      "requirement": "=26.12.8",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\", target_os = \"macos\"))"
     },
     {
       "name": "acola-local",
-      "requirement": "=26.12.6",
+      "requirement": "=26.12.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acola-proto",
-      "requirement": "=26.12.6",
+      "requirement": "=26.12.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "acola-proto",
+      "requirement": "=26.12.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "acola-tools",
-      "requirement": "=26.12.6",
+      "requirement": "=26.12.8",
       "kind": "runtime",
       "optional": false
     },
@@ -77,13 +83,19 @@
       "requirement": "^3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

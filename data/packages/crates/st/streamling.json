@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-11-03T22:54:46.306158Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-25T22:21:29.753210Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arrow-schema",
       "requirement": "^58.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22.1",
       "kind": "runtime",
       "optional": false
     },
@@ -40,8 +52,26 @@
       "optional": false
     },
     {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "futures",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "globset",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -60,6 +90,18 @@
     {
       "name": "libmimalloc-sys",
       "requirement": "^0.1.49",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -94,32 +136,50 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "streamling-common",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "streamling-config",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "streamling-connectors",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "streamling-core",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "streamling-state",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -140,13 +200,19 @@
       "requirement": "^0.3.20",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.51.4",
-    "published_at": "2026-12-23T10:55:59.492297Z",
+    "version": "0.52.0",
+    "published_at": "2026-12-25T10:58:48.734003Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.51.4",
+  "dependency_version": "0.52.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,13 +35,19 @@
     },
     {
       "name": "baukit-core",
-      "requirement": "=0.51.4",
+      "requirement": "=0.52.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "baukit-credential-vault",
+      "requirement": "=0.52.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "baukit-http",
-      "requirement": "=0.51.4",
+      "requirement": "=0.52.0",
       "kind": "runtime",
       "optional": false
     },
@@ -56,6 +62,24 @@
       "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "metrics",
+      "requirement": "^0.24.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "metrics",
+      "requirement": "^0.24.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "metrics-util",
+      "requirement": "^0.20.4",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "proptest",
@@ -100,17 +124,41 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.53.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "uuid",
       "requirement": "^1.27.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9.0",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

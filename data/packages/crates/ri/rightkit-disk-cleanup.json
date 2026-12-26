@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.5",
-    "published_at": "2026-12-02T20:57:56.754176Z",
+    "version": "0.2.8",
+    "published_at": "2026-12-25T10:59:14.384475Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.5",
+  "dependency_version": "0.2.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "libc",
       "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rightkit-app-cli",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -28,20 +34,32 @@
       "optional": false
     },
     {
+      "name": "rightkit-child-process",
+      "requirement": "^0.5.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rightkit-ffmpeg",
-      "requirement": "^0.3.5",
+      "requirement": "^0.3.6",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "rightkit-file-watch",
+      "requirement": "^0.4.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rightkit-fs",
-      "requirement": "^0.5.0",
+      "requirement": "^0.5.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rightkit-fsindex",
-      "requirement": "^0.6.0",
+      "requirement": "^0.6.6",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
@@ -53,8 +71,34 @@
       "optional": false
     },
     {
+      "name": "rightkit-sys",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rightkit-sysmem",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "rightkit-system-monitor",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
       "name": "rightkit-time",
       "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rightkit-wait",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -78,7 +122,7 @@
     },
     {
       "name": "windows",
-      "requirement": "=0.62.2",
+      "requirement": "^0.62.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -88,7 +132,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

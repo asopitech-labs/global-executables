@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-15T19:48:48.774157Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-25T15:51:18.175081Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "cargo-seiva",
-      "requirement": "^0.4.0",
+      "name": "aws-lc-rs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -35,25 +41,37 @@
     },
     {
       "name": "seiva",
-      "requirement": "^0.4.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "seiva-auth",
-      "requirement": "^0.4.0",
+      "name": "seiva-core",
+      "requirement": "^0.6.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
-      "name": "seiva-openapi",
-      "requirement": "^0.4.0",
+      "name": "serde",
+      "requirement": "^1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "serde_json",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     }
@@ -62,7 +80,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

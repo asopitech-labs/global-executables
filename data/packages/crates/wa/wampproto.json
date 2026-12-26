@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0",
-    "published_at": "2026-12-19T20:55:10.159255Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-25T19:51:17.689179Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,19 @@
       "requirement": "^0.23",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_has_atomic = \"ptr\"))"
     },
     {
       "name": "ciborium",
@@ -35,13 +48,26 @@
     },
     {
       "name": "foldhash",
-      "requirement": "^0.1.5",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "getrandom",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "hashbrown",
+      "requirement": "^0.17",
       "kind": "runtime",
       "optional": true
     },
@@ -82,6 +108,13 @@
       "optional": true
     },
     {
+      "name": "portable-atomic-util",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_has_atomic = \"ptr\"))"
+    },
+    {
       "name": "rand",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -92,6 +125,12 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rmp-serde",
+      "requirement": "^1.3.0",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "rmp-serde",
@@ -142,6 +181,19 @@
       "optional": false
     },
     {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "spin",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_has_atomic = \"ptr\"))"
+    },
+    {
       "name": "time",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -152,7 +204,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

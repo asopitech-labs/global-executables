@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.6",
-    "published_at": "2026-12-10T20:34:11.416485Z",
+    "version": "0.8.1",
+    "published_at": "2026-12-25T21:00:49.042832Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.6",
+  "dependency_version": "0.8.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "aes-gcm",
       "requirement": "^0.10",
@@ -39,6 +45,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "ghash",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "postcard",
@@ -67,7 +79,7 @@
     },
     {
       "name": "rusty_zstd",
-      "requirement": "^0.5.1",
+      "requirement": "^0.5.4",
       "kind": "runtime",
       "optional": false
     },
@@ -107,7 +119,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

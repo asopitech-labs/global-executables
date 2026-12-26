@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tensa-ops",
+  "first_version": {
+    "version": "0.8.0",
+    "published_at": "2026-12-25T15:08:43.248455Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.0",
+    "published_at": "2026-12-26T00:19:18.499189Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "half",
+      "requirement": "^2.7.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.12.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.145",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensa-core",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensa-cpu",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tensa-cuda",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tensa-metal",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "tensa-metal-build",
+      "requirement": "^0.10.0",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

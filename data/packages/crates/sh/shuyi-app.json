@@ -8,18 +8,183 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0",
-    "published_at": "2026-10-21T20:53:29.236993Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-25T07:14:51.012887Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "gilrs",
+      "requirement": "^0.11.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "macroquad",
+      "requirement": "=0.4.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "ron",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sapp-jsutils",
+      "requirement": "=0.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "shuyi-alloc-count",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-assets",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-platform",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-sound",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-sound-out",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "shuyi-ui",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "socket2",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "sys-locale",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.30",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tungstenite",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "winapi",
+      "requirement": "^0.3.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

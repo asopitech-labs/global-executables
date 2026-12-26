@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0-alpha.10",
-    "published_at": "2026-12-21T03:29:55.517126Z",
+    "version": "0.2.0-alpha.11",
+    "published_at": "2026-12-25T17:08:56.369595Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0-alpha.10",
+  "dependency_version": "0.2.0-alpha.11",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -37,8 +37,9 @@
     {
       "name": "libc",
       "requirement": "^0.2",
-      "kind": "build",
-      "optional": false
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "rustix",
@@ -76,7 +77,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

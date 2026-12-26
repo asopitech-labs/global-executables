@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.2",
-    "published_at": "2026-12-04T05:04:38.748185Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-25T11:29:13.000572Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.2",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "rightkit-agent-engine-protocol",
-      "requirement": "^0.4.0",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -46,8 +46,26 @@
       "optional": false
     },
     {
+      "name": "rightkit-job-queue",
+      "requirement": "^0.6.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rightkit-sync",
+      "requirement": "^0.4.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rightkit-time",
       "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rightkit-wait",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -62,13 +80,19 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

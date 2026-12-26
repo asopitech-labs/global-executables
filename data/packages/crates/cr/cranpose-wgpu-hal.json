@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "30.0.30",
-    "published_at": "2026-12-05T17:57:44.054032Z",
+    "version": "31.0.2",
+    "published_at": "2026-12-25T03:56:22.674638Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "30.0.30",
+  "dependency_version": "31.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -33,11 +33,11 @@
       "requirement": "^0.38",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "bit-set",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(windows)"
@@ -81,6 +81,24 @@
       "optional": false
     },
     {
+      "name": "cranpose-naga",
+      "requirement": "=31.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "cranpose-naga",
+      "requirement": "=31.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranpose-wgpu-naga-bridge",
+      "requirement": "=31.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "drm",
       "requirement": "^0.15",
       "kind": "runtime",
@@ -95,7 +113,7 @@
     },
     {
       "name": "glam",
-      "requirement": "^0.33.0",
+      "requirement": "^0.34.0",
       "kind": "build",
       "optional": false
     },
@@ -110,14 +128,14 @@
       "requirement": "^0.32",
       "kind": "build",
       "optional": false,
-      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"ios\", target_os = \"visionos\", target_env = \"ohos\")))"
+      "target": "cfg(not(any(target_family = \"wasm\", target_os = \"ios\", target_os = \"visionos\", target_env = \"ohos\")))"
     },
     {
       "name": "glutin-winit",
       "requirement": "^0.5",
       "kind": "build",
       "optional": false,
-      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"ios\", target_os = \"visionos\", target_env = \"ohos\")))"
+      "target": "cfg(not(any(target_family = \"wasm\", target_os = \"ios\", target_os = \"visionos\", target_env = \"ohos\")))"
     },
     {
       "name": "glutin_wgl_sys",
@@ -131,7 +149,7 @@
       "requirement": "^0.28",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "hashbrown",
@@ -144,14 +162,14 @@
       "requirement": "^0.3.104",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "khronos-egl",
       "requirement": "^6",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "khronos-egl",
@@ -172,7 +190,7 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "libloading",
@@ -189,26 +207,14 @@
     },
     {
       "name": "mach-dxcompiler-rs",
-      "requirement": "^0.1.4",
+      "requirement": "^0.1.7",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(all(windows, not(target_arch = \"aarch64\"), target_env = \"msvc\"))"
     },
     {
-      "name": "naga",
-      "requirement": "^30.0.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "naga",
-      "requirement": "^30.0.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "naga-types",
-      "requirement": "^30.0.0",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -269,37 +275,10 @@
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
-      "name": "once_cell",
-      "requirement": "^1.21",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(windows)"
-    },
-    {
       "name": "ordered-float",
       "requirement": ">=3, <6.0",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "parking_lot",
-      "requirement": "^0.12.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "portable-atomic",
-      "requirement": "^1.10",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(any(not(target_has_atomic = \"64\"), not(target_has_atomic = \"ptr\")))"
-    },
-    {
-      "name": "portable-atomic-util",
-      "requirement": "^0.2.4",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_has_atomic = \"ptr\"))"
     },
     {
       "name": "profiling",
@@ -332,14 +311,27 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.140",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "smallvec",
       "requirement": "^1.14",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "static_assertions",
@@ -358,7 +350,7 @@
       "requirement": "^0.2.127",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "wayland-sys",
@@ -372,26 +364,26 @@
       "requirement": "^0.3.104",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
-      "name": "wgpu-naga-bridge",
-      "requirement": "^30.0.0",
+      "name": "wgpu-sync",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wgpu-types",
-      "requirement": "^30.0.0",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wgpu-types",
-      "requirement": "^30.0.0",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
     },
     {
       "name": "windows",
@@ -425,7 +417,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

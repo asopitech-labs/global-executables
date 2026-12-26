@@ -8,25 +8,32 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-13T10:35:56.587412Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-25T23:27:16.343999Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "dlsym",
-      "requirement": "^0.0.2",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "oscall",
+      "requirement": "^0.1.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"fullrust\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

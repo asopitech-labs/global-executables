@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.5",
-    "published_at": "2026-12-02T20:07:08.885645Z",
+    "version": "0.6.8",
+    "published_at": "2026-12-25T10:50:07.000584Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.5",
+  "dependency_version": "0.6.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,14 +41,60 @@
       "optional": false
     },
     {
+      "name": "rightkit-sys",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "rightkit-sysmem",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "rightkit-system-monitor",
+      "requirement": "^0.3.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "rightkit-wait",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "unicode-normalization",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "windows",
-      "requirement": "^0.62",
+      "requirement": "^0.62.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -58,7 +104,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

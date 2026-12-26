@@ -8,16 +8,48 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-11-10T01:22:09.786861Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-25T19:37:03.682181Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1.6.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "piqueld-probe",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -52,14 +84,52 @@
       "optional": false
     },
     {
+      "name": "ssh-key",
+      "requirement": "^0.6.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "thiserror",
       "requirement": "^2.0.12",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.46.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.46.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "toml",
-      "requirement": "^0.8.22",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.4",
       "kind": "runtime",
       "optional": false
     },
@@ -74,7 +144,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

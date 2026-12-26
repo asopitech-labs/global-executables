@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.20.0",
-    "published_at": "2026-11-13T15:06:18.274681Z",
+    "version": "0.21.0",
+    "published_at": "2026-12-25T03:36:54.931333Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.20.0",
+  "dependency_version": "0.21.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -77,6 +77,12 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "brotli",
+      "requirement": "^9.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "bytes",
       "requirement": "^1",
       "kind": "runtime",
@@ -106,6 +112,18 @@
       "requirement": "^1",
       "kind": "development",
       "optional": false
+    },
+    {
+      "name": "color-name",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "color-thief",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "cosmic-text",
@@ -139,7 +157,7 @@
     },
     {
       "name": "dimpl",
-      "requirement": "^0.7",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
@@ -196,6 +214,12 @@
       "optional": true
     },
     {
+      "name": "exr",
+      "requirement": "^1.74.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "ffmpeg-next",
       "requirement": "^9.0",
       "kind": "runtime",
@@ -210,25 +234,25 @@
     },
     {
       "name": "g2g-core",
-      "requirement": "^0.20.0",
+      "requirement": "^0.21.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "g2g-core",
-      "requirement": "^0.20.0",
+      "requirement": "^0.21.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "g2g-mcu",
-      "requirement": "^0.20.0",
+      "requirement": "^0.21.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "g2g-plugin",
-      "requirement": "^0.20.0",
+      "requirement": "^0.21.0",
       "kind": "runtime",
       "optional": true
     },
@@ -246,11 +270,16 @@
       "optional": true
     },
     {
+      "name": "gif",
+      "requirement": "^0.14.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "glow",
       "requirement": "^0.17",
       "kind": "runtime",
-      "optional": true,
-      "target": "cfg(target_os = \"linux\")"
+      "optional": true
     },
     {
       "name": "hmac",
@@ -259,8 +288,32 @@
       "optional": true
     },
     {
+      "name": "hqdn3d",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "image-webp",
       "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "image_hasher",
+      "requirement": "^3.1",
       "kind": "runtime",
       "optional": true
     },
@@ -280,6 +333,13 @@
     {
       "name": "khronos-egl",
       "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "landlock",
+      "requirement": "^0.4.8",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
@@ -350,7 +410,7 @@
     {
       "name": "miniz_oxide",
       "requirement": "^0.8",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -529,6 +589,24 @@
       "optional": true
     },
     {
+      "name": "primejpeg",
+      "requirement": "=0.1.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "qrcode",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "quinn-proto",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "quinn-udp",
       "requirement": "^0.6",
       "kind": "runtime",
@@ -560,8 +638,32 @@
       "target": "cfg(not(target_os = \"android\"))"
     },
     {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "re_rav1d",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "reed-solomon-simd",
+      "requirement": "^3.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex-automata",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
@@ -572,8 +674,14 @@
       "optional": true
     },
     {
+      "name": "resvg",
+      "requirement": "^0.51",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "retina",
-      "requirement": "^0.4",
+      "requirement": "^0.4.22",
       "kind": "runtime",
       "optional": true
     },
@@ -596,6 +704,12 @@
       "optional": true
     },
     {
+      "name": "rsa",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rumqttc",
       "requirement": "^0.25",
       "kind": "runtime",
@@ -603,7 +717,7 @@
     },
     {
       "name": "rusqlite",
-      "requirement": "^0.40",
+      "requirement": "^0.43",
       "kind": "runtime",
       "optional": true
     },
@@ -614,10 +728,29 @@
       "optional": true
     },
     {
+      "name": "rxing",
+      "requirement": "^0.9.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "seccompiler",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "serde_json",
@@ -638,6 +771,12 @@
       "optional": false
     },
     {
+      "name": "sha1",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -651,7 +790,7 @@
     },
     {
       "name": "smithay-client-toolkit",
-      "requirement": "^0.20",
+      "requirement": "^0.21",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
@@ -676,7 +815,13 @@
     },
     {
       "name": "str0m",
-      "requirement": "^0.22",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
       "kind": "runtime",
       "optional": true
     },
@@ -701,6 +846,18 @@
     {
       "name": "symphonia-core",
       "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "textwrap",
+      "requirement": "^0.16.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
     },
@@ -829,6 +986,13 @@
       "target": "cfg(not(target_os = \"android\"))"
     },
     {
+      "name": "x11rb",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "zbus",
       "requirement": "^5.19",
       "kind": "runtime",
@@ -836,10 +1000,22 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "zenoh",
+      "requirement": "^1.10.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "zeroize",
       "requirement": "^1.9",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zlib-rs",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "zune-jpeg",
@@ -852,7 +1028,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

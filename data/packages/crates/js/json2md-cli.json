@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-10-07T09:59:47.028397Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-25T11:25:55.230761Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,24 @@
       "optional": false
     },
     {
+      "name": "file-id",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
       "name": "json2md",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde_json",
@@ -50,7 +64,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

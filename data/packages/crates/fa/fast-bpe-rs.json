@@ -8,34 +8,46 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.1",
-    "published_at": "2026-04-10T12:06:56.169982Z",
+    "version": "0.7.2",
+    "published_at": "2026-12-26T01:29:01.969429Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.1",
+  "dependency_version": "0.7.2",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arrow",
-      "requirement": "^58",
+      "requirement": "^59",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.7",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "fancy-regex",
-      "requirement": "^0.17.0",
+      "requirement": "^0.22.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hashbrown",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "log",
-      "requirement": "^0.4.29",
+      "requirement": "^0.4.32",
       "kind": "runtime",
       "optional": false
     },
@@ -43,23 +55,23 @@
       "name": "mimalloc",
       "requirement": "^0.1.46",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "pyo3",
       "requirement": "^0.28.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "pyo3-log",
       "requirement": "^0.13.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rayon",
-      "requirement": "^1.11.0",
+      "requirement": "^1.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -68,13 +80,25 @@
       "requirement": "^2.1.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.228",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.154",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0",
-    "published_at": "2026-12-19T21:01:52.883354Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-25T20:07:37.241431Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,6 +36,12 @@
     {
       "name": "clap_complete",
       "requirement": "^4.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-io-async",
+      "requirement": "^0.7",
       "kind": "runtime",
       "optional": true
     },
@@ -78,8 +84,8 @@
     {
       "name": "quinn",
       "requirement": "^0.11",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "rcgen",
@@ -107,7 +113,7 @@
     },
     {
       "name": "serde-saphyr",
-      "requirement": "^2.2",
+      "requirement": "^3.1",
       "kind": "runtime",
       "optional": true
     },
@@ -120,6 +126,12 @@
     {
       "name": "sha2",
       "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
@@ -185,25 +197,31 @@
     },
     {
       "name": "wampproto",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.0",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wtransport",
+      "requirement": "^0.7.2",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "xconn-core",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "xconn-iam",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "xconn-webrtc",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.0",
       "kind": "runtime",
       "optional": true
     }
@@ -212,7 +230,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.87.0",
-    "published_at": "2026-12-25T00:17:07.134762Z",
+    "version": "0.88.0",
+    "published_at": "2026-12-25T13:38:04.292205Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.87.0",
+  "dependency_version": "0.88.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,13 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\")))"
+    },
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "ash",
@@ -532,7 +539,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

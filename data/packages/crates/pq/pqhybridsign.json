@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-10-31T02:36:46.582366Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-25T19:30:49.558920Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bip39",
       "requirement": "^2.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "blake2",
+      "requirement": "^0.10.6",
       "kind": "runtime",
       "optional": true
     },
@@ -31,7 +37,7 @@
       "name": "curve25519-dalek",
       "requirement": "^4.1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "ed25519-zebra",
@@ -41,7 +47,7 @@
     },
     {
       "name": "fips204",
-      "requirement": "^0.4.6",
+      "requirement": "^0.5.2",
       "kind": "runtime",
       "optional": false
     },
@@ -72,6 +78,12 @@
     {
       "name": "hmac",
       "requirement": "^0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12",
       "kind": "runtime",
       "optional": true
     },
@@ -82,14 +94,14 @@
       "optional": true
     },
     {
-      "name": "pbkdf2",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "proptest",
       "requirement": "^1.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rand_chacha",
+      "requirement": "^0.3.1",
       "kind": "build",
       "optional": false
     },
@@ -133,7 +145,7 @@
       "name": "sha3",
       "requirement": "^0.10",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "subtle",
@@ -154,6 +166,12 @@
       "optional": false
     },
     {
+      "name": "unicode-normalization",
+      "requirement": "^0.1.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "zeroize",
       "requirement": "^1.8",
       "kind": "runtime",
@@ -164,7 +182,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

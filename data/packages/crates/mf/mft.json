@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.0",
-    "published_at": "2026-12-05T18:31:13.858212Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-25T18:39:14.604332Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -54,8 +54,14 @@
     {
       "name": "csv",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "csv",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "dialoguer",
@@ -79,12 +85,6 @@
       "name": "insta",
       "requirement": "^1.49",
       "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "itertools",
-      "requirement": "^0.15",
-      "kind": "runtime",
       "optional": false
     },
     {
@@ -118,23 +118,18 @@
       "optional": false
     },
     {
-      "name": "predicates",
-      "requirement": "^3.1",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "rand",
-      "requirement": "^0.10",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "rexpect",
       "requirement": "^0.7",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "same-file",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(unix))"
     },
     {
       "name": "serde",
@@ -145,14 +140,8 @@
     {
       "name": "serde_json",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
-    },
-    {
-      "name": "simplelog",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "sonic-rs",
@@ -183,7 +172,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,28 +8,35 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.32.0",
-    "published_at": "2026-12-05T18:10:17.517335Z",
+    "version": "0.33.1",
+    "published_at": "2026-12-25T08:12:23.999199Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.32.0",
+  "dependency_version": "0.33.1",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "aws-lc-rs",
+      "requirement": "^1.19.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(any(target_os = \"ios\", target_os = \"macos\"))))"
+    },
+    {
       "name": "cranpose-core",
-      "requirement": "^0.32.0",
+      "requirement": "^0.33.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cranpose-macros",
-      "requirement": "^0.32.0",
+      "requirement": "^0.33.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cranpose-ui-graphics",
-      "requirement": "^0.32.0",
+      "requirement": "^0.33.1",
       "kind": "runtime",
       "optional": false
     },
@@ -101,6 +108,13 @@
       "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
     },
     {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"watchos\")"
+    },
+    {
       "name": "objc2-core-media",
       "requirement": "^0.3.2",
       "kind": "runtime",
@@ -136,7 +150,7 @@
     },
     {
       "name": "pollster",
-      "requirement": "^1.0.1",
+      "requirement": "^1.0.3",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -190,14 +204,14 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.154",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "sha2",
-      "requirement": "^0.11.1",
+      "requirement": "^0.11.3",
       "kind": "runtime",
       "optional": false
     },
@@ -220,6 +234,13 @@
       "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tower-layer",
+      "requirement": "^0.3.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(not(target_arch = \"wasm32\"), not(any(target_os = \"ios\", target_os = \"macos\"))))"
     },
     {
       "name": "url",
@@ -256,7 +277,7 @@
     },
     {
       "name": "webbrowser",
-      "requirement": "^1.2.7",
+      "requirement": "^1.2.8",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"android\")"
@@ -286,7 +307,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

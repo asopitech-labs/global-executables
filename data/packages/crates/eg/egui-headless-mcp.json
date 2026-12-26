@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.38.7",
-    "published_at": "2026-12-25T00:56:28.447448Z",
+    "version": "0.38.8",
+    "published_at": "2026-12-25T02:18:23.290546Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.38.7",
+  "dependency_version": "0.38.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "egui-headless",
-      "requirement": "=0.38.7",
+      "requirement": "=0.38.8",
       "kind": "runtime",
       "optional": false
     },
@@ -25,7 +25,15 @@
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "process-wrap",
+      "requirement": "^11.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rmcp",
@@ -62,13 +70,27 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "which",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

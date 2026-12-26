@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.2",
-    "published_at": "2026-12-07T07:07:23.152700Z",
+    "version": "0.2.0-alpha.1",
+    "published_at": "2026-12-25T09:39:34.749486Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.2",
+  "dependency_version": "0.2.0-alpha.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,9 +29,16 @@
     },
     {
       "name": "tauri",
-      "requirement": "^2.8",
+      "requirement": "^2.13",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tauri",
+      "requirement": "^2.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"ios\"))"
     },
     {
       "name": "tauri-plugin",
@@ -44,7 +51,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

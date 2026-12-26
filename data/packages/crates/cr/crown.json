@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.31.1",
-    "published_at": "2026-10-11T03:09:25.250336Z",
+    "version": "0.32.0",
+    "published_at": "2026-12-25T15:23:45.492343Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.31.1",
+  "dependency_version": "0.32.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -64,12 +64,6 @@
       "optional": true
     },
     {
-      "name": "bindgen",
-      "requirement": "^0.72.1",
-      "kind": "development",
-      "optional": true
-    },
-    {
       "name": "blake2",
       "requirement": "^0.10.6",
       "kind": "build",
@@ -98,12 +92,6 @@
       "requirement": "^0.1.2",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "cc",
-      "requirement": "^1.2.34",
-      "kind": "development",
-      "optional": true
     },
     {
       "name": "ccm",
@@ -143,14 +131,8 @@
     },
     {
       "name": "crown-derive",
-      "requirement": "^0.31.1",
+      "requirement": "^0.32.0",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "crown-jsasm",
-      "requirement": "^0.31.1",
-      "kind": "development",
       "optional": true
     },
     {
@@ -188,6 +170,12 @@
       "requirement": "^2",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "ghash",
@@ -286,7 +274,7 @@
       "optional": false
     },
     {
-      "name": "rand",
+      "name": "rand_core",
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
@@ -334,12 +322,6 @@
       "optional": false
     },
     {
-      "name": "serde_json",
-      "requirement": "^1",
-      "kind": "development",
-      "optional": true
-    },
-    {
       "name": "sha1",
       "requirement": "^0.10.6",
       "kind": "build",
@@ -367,6 +349,12 @@
       "name": "sm3",
       "requirement": "^0.4.1",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.4",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -410,13 +398,19 @@
       "requirement": "^0.5",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.0-beta.353",
-    "published_at": "2026-12-23T13:03:42.644017Z",
+    "version": "0.15.0-beta.357",
+    "published_at": "2026-12-25T13:39:53.808727Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.10",
+  "dependency_version": "0.15.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aho-corasick",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "chrono",
       "requirement": "^0.4",
@@ -34,20 +40,33 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "=0.2.189",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "outl-config",
+      "requirement": "=0.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "outl-core",
-      "requirement": "=0.13.10",
+      "requirement": "=0.15.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "outl-exec",
-      "requirement": "=0.13.10",
+      "requirement": "=0.15.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "outl-md",
-      "requirement": "=0.13.10",
+      "requirement": "=0.15.0",
       "kind": "runtime",
       "optional": false
     },
@@ -65,7 +84,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -104,13 +123,19 @@
       "requirement": "^0.28",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

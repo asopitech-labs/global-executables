@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.9.7",
-    "published_at": "2026-12-24T15:40:57.573035Z",
+    "version": "1.9.14",
+    "published_at": "2026-12-25T21:22:33.106541Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.9.7",
+  "dependency_version": "1.9.14",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -136,6 +136,12 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "rpassword",
+      "requirement": "^8.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rustix",
       "requirement": "^1.1",
       "kind": "runtime",
@@ -148,6 +154,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "sequoia-openpgp",
+      "requirement": "=2.6.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "socket2",
@@ -175,64 +187,64 @@
     },
     {
       "name": "tpm2-crypto",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-device",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-policy-language",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-protocol",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-service",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "tpm2-service",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", windows))"
     },
     {
       "name": "tpm2-service",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "tpm2-tpmkey",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-vtpm",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2_cli",
-      "requirement": "^1.9.7",
+      "requirement": "^1.9.14",
       "kind": "runtime",
       "optional": false
     },
@@ -260,7 +272,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

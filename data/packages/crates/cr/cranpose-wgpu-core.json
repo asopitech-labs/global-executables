@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "30.0.34",
-    "published_at": "2026-12-05T17:58:03.304728Z",
+    "version": "31.0.2",
+    "published_at": "2026-12-25T03:57:29.717129Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "30.0.34",
+  "dependency_version": "31.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,13 @@
     },
     {
       "name": "bit-set",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bit-vec",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -52,36 +52,55 @@
       "optional": false
     },
     {
+      "name": "cranpose-naga",
+      "requirement": "=31.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cranpose-wgpu-core-deps-apple",
-      "requirement": "^30.0.0",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
       "name": "cranpose-wgpu-core-deps-emscripten",
-      "requirement": "^30.0.0",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"emscripten\")"
     },
     {
-      "name": "cranpose-wgpu-core-deps-wasm",
-      "requirement": "^30.0.0",
+      "name": "cranpose-wgpu-core-deps-linux-android-bsd",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"emscripten\")))"
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\"))"
     },
     {
-      "name": "cranpose-wgpu-core-deps-windows-linux-android",
-      "requirement": "^30.0.0",
+      "name": "cranpose-wgpu-core-deps-wasm",
+      "requirement": "=31.0.2",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(any(windows, target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\"))"
+      "target": "cfg(all(target_family = \"wasm\", not(target_os = \"emscripten\")))"
+    },
+    {
+      "name": "cranpose-wgpu-core-deps-windows",
+      "requirement": "=31.0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
     },
     {
       "name": "cranpose-wgpu-hal",
-      "requirement": "^30.0.30",
+      "requirement": "=31.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranpose-wgpu-naga-bridge",
+      "requirement": "=31.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -113,44 +132,32 @@
       "name": "macro_rules_attribute",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "naga",
-      "requirement": "^30.0.0",
-      "kind": "runtime",
       "optional": false
     },
     {
       "name": "naga-types",
-      "requirement": "^30.0.0",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "once_cell",
-      "requirement": "^1.21",
+      "name": "num-traits",
+      "requirement": "^0.2.16",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "parking_lot",
-      "requirement": "^0.12.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "portable-atomic",
-      "requirement": "^1.10",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_has_atomic = \"64\"))"
     },
     {
       "name": "profiling",
       "requirement": "^1.0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": ">=1, <1.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "raw-window-handle",
@@ -167,6 +174,12 @@
     {
       "name": "rustc-hash",
       "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -189,14 +202,14 @@
       "optional": false
     },
     {
-      "name": "wgpu-naga-bridge",
-      "requirement": "^30.0.0",
+      "name": "wgpu-sync",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "wgpu-types",
-      "requirement": "^30.0.0",
+      "requirement": "^31.0.0",
       "kind": "runtime",
       "optional": false
     }
@@ -205,7 +218,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

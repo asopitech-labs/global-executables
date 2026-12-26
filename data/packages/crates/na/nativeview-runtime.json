@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-10T01:30:01.464849Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-25T16:25:32.865590Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,63 +30,77 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "crossbeam-channel",
+      "requirement": "^0.5.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "nativeview-abi",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nativeview-engine",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nativeview-host-services",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nativeview-interop",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nativeview-layout",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "nativeview-macos-dmg-installer",
+      "requirement": "=0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "nativeview-resources",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nativeview-store",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nativeview-tables",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nativeview-wire",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "nativeview-wire",
-      "requirement": "^0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -103,7 +117,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

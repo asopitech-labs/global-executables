@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.0.2",
-    "published_at": "2026-10-30T08:55:39.915021Z",
+    "version": "3.1.0",
+    "published_at": "2026-12-25T13:44:22.779265Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.0.2",
+  "dependency_version": "3.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -116,11 +116,12 @@
       "name": "libloading",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "numerica",
-      "requirement": "^3.0.2",
+      "requirement": "^3.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -180,7 +181,7 @@
     },
     {
       "name": "rustfs-mimalloc",
-      "requirement": "^0.5.4",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
@@ -216,7 +217,14 @@
     },
     {
       "name": "symjit",
-      "requirement": "^2.27.3",
+      "requirement": "^2.31.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "symjit-wasm",
+      "requirement": "=0.4.0",
       "kind": "runtime",
       "optional": true
     },
@@ -239,8 +247,15 @@
       "optional": false
     },
     {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
       "name": "wide",
-      "requirement": "^1.4",
+      "requirement": "^1.8",
       "kind": "runtime",
       "optional": false
     },
@@ -261,7 +276,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

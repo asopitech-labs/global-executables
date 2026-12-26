@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.2.3",
-    "published_at": "2026-12-21T03:25:29.797459Z",
+    "version": "2.0.0",
+    "published_at": "2026-12-25T09:44:49.690690Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.2.3",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -112,7 +112,7 @@
     },
     {
       "name": "immich-models",
-      "requirement": "^1.2.3",
+      "requirement": "^2.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -121,6 +121,13 @@
       "requirement": "^2.0.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "native-tls",
+      "requirement": "^0.2.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "opentelemetry",
@@ -220,26 +227,26 @@
     },
     {
       "name": "thiserror",
-      "requirement": "^2.0.21",
+      "requirement": "^2.0.24",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.54.2",
+      "requirement": "^1.55.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tokio",
-      "requirement": "^1.54.2",
+      "requirement": "^1.55.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.54.2",
+      "requirement": "^1.55.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -247,6 +254,13 @@
     {
       "name": "tokio-rustls",
       "requirement": "^0.26.6",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.21.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -296,13 +310,13 @@
     },
     {
       "name": "uuid",
-      "requirement": "^1.29.3",
+      "requirement": "^1.30.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "uuid",
-      "requirement": "^1.29.3",
+      "requirement": "^1.30.0",
       "kind": "runtime",
       "optional": false
     },
@@ -339,7 +353,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

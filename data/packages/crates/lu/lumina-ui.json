@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-23T23:24:54.009632Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-26T01:52:43.642310Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -42,6 +42,90 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "fixed_decimal",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fluent-bundle",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "fluent-syntax",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_calendar",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_collator",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_datetime",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_decimal",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_experimental",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_list",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_locale",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_locale_core",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_plurals",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_provider",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "icu_time",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "lumina-devtools",
       "requirement": "^0.3.0",
       "kind": "runtime",
@@ -49,7 +133,7 @@
     },
     {
       "name": "lumina-engine",
-      "requirement": "^0.3.2",
+      "requirement": "^0.3.3",
       "kind": "runtime",
       "optional": false
     },
@@ -111,6 +195,19 @@
       "optional": true
     },
     {
+      "name": "sys-locale",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sys-locale",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "toml",
       "requirement": "^0.9.8",
       "kind": "runtime",
@@ -134,6 +231,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "name": "unic-langid",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "unicode-segmentation",
@@ -191,13 +294,19 @@
       "requirement": "^0.30.13",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "writeable",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,32 +8,59 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0",
-    "published_at": "2026-12-06T02:40:10.830405Z",
+    "version": "1.1.0",
+    "published_at": "2026-12-25T23:39:08.168497Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "1.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bald-alloc-pages",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-bumpalloc-classes",
       "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bald-memory-advice",
+      "requirement": "^2.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "bald-par",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(windows, target_os = \"linux\"))"
+    },
+    {
+      "name": "bald-vm-objects",
       "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"linux\")"
+      "target": "cfg(target_vendor = \"apple\")"
     },
     {
       "name": "libc",
       "requirement": "^0.2.186",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(unix)"
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "windows-sys",
@@ -47,7 +74,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

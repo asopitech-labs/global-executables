@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.3.1",
-    "published_at": "2026-12-23T22:03:05.574038Z",
+    "version": "3.4.0",
+    "published_at": "2026-12-25T21:37:10.803294Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.3.1",
+  "dependency_version": "3.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "axum",
       "requirement": "^0.8",
@@ -40,6 +46,12 @@
       "optional": false
     },
     {
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "fancy-regex",
       "requirement": "^0.20.1",
       "kind": "runtime",
@@ -48,6 +60,24 @@
     {
       "name": "futures-util",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hkdf",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hpke",
+      "requirement": "^0.15.3",
       "kind": "runtime",
       "optional": false
     },
@@ -112,6 +142,12 @@
       "optional": false
     },
     {
+      "name": "tungstenite",
+      "requirement": "^0.30.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ureq",
       "requirement": "^3.4",
       "kind": "runtime",
@@ -135,13 +171,19 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "x25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

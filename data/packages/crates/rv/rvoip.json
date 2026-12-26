@@ -8,16 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.11",
-    "published_at": "2026-12-16T02:10:49.838815Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-25T22:39:49.217445Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.11",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
       "kind": "build",
       "optional": false
     },
@@ -40,106 +58,124 @@
       "optional": true
     },
     {
+      "name": "dashmap",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rvoip-amazon-a2a",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-auth-core",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-client",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-core",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rvoip-core-traits",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rvoip-harness",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-identity",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-quic",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-sip",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-stir-shaken",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-uctp",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-vapi",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-vcon",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-webex-byova",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-webrtc",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-websocket",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rvoip-webtransport",
-      "requirement": "^0.5.11",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "serial_test",
@@ -188,13 +224,25 @@
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]

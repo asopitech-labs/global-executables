@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-12-21T09:58:24.994543Z",
+    "version": "0.14.0",
+    "published_at": "2026-12-25T16:34:00.696534Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.14.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,21 +23,34 @@
     },
     {
       "name": "fcg-core",
-      "requirement": "^0.9.0",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fcg-lsp",
-      "requirement": "^0.9.0",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fcg-mcp",
-      "requirement": "^0.9.0",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "jsonc-parser",
+      "requirement": "^0.34.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "serde_json",
@@ -50,13 +63,26 @@
       "requirement": "^3.27",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-25T12:40:26.517848Z",
+      "collected_at": "2026-12-26T12:18:33.263180Z",
       "method": "crates-io-database-dump"
     }
   ]
