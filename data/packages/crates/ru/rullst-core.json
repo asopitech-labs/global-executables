@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "13.1.0-rc.2",
-    "published_at": "2026-12-25T03:08:16.575843Z",
+    "version": "13.1.0",
+    "published_at": "2026-12-26T10:28:57.061236Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "13.0.0",
+  "dependency_version": "13.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -110,6 +110,20 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "hyper",
+      "requirement": "^1.11.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.20",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "jiff",
       "requirement": "^1.0.0",
       "kind": "runtime",
@@ -117,10 +131,24 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "libc",
+      "requirement": "^0.2.189",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "libloading",
       "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "libsqlite3-sys",
+      "requirement": ">=0.30.1",
+      "kind": "runtime",
+      "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
@@ -157,6 +185,12 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.11.0",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "prost",
@@ -207,13 +241,13 @@
     },
     {
       "name": "rullst-macros",
-      "requirement": "=13.0.0",
+      "requirement": "=13.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rullst-orm",
-      "requirement": "=13.0.0",
+      "requirement": "=13.1.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -233,7 +267,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.150",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -253,13 +287,13 @@
     },
     {
       "name": "sqlx",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "sqlx",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -377,6 +411,12 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "typeid",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "uuid",
       "requirement": "^1.26.1",
       "kind": "runtime",
@@ -406,7 +446,7 @@
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61.2",
+      "requirement": "^0.101.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -423,7 +463,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

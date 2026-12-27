@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.0",
-    "published_at": "2025-07-19T22:04:33.901329Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-26T13:16:54.989684Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
-      "requirement": "^1.0.98",
+      "requirement": "^1.0.104",
       "kind": "runtime",
       "optional": false
     },
@@ -29,8 +29,14 @@
     },
     {
       "name": "built",
-      "requirement": "^0.7.7",
+      "requirement": "^0.8.0",
       "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "camino-tempfile",
+      "requirement": "^1.4.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -41,73 +47,85 @@
     },
     {
       "name": "cfg-if",
-      "requirement": "^1.0.1",
+      "requirement": "^1.0.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-asm",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cpclib-asmfmt",
+      "requirement": "^0.12.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "cpclib-basic",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "cpclib-basm",
+      "requirement": "^0.12.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "cpclib-common",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-crunchers",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-disc",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-image",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-macros",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-sna",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-sprite-compiler",
-      "requirement": "^0.1.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cpclib-xfer",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "cpclib-z80emu",
-      "requirement": "^0.10.0",
+      "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -118,32 +136,32 @@
       "optional": false
     },
     {
-      "name": "dbg",
-      "requirement": "^1.0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "delegate",
-      "requirement": "^0.13.4",
+      "requirement": "^0.13.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "either",
-      "requirement": "^1.15.0",
+      "requirement": "^1.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "fs-err",
+      "requirement": "^3.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "getset",
-      "requirement": "^0.1.6",
+      "requirement": "^0.1.7",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "log",
-      "requirement": "^0.4.27",
+      "requirement": "^0.4.34",
       "kind": "runtime",
       "optional": true
     },
@@ -161,13 +179,19 @@
     },
     {
       "name": "serde",
-      "requirement": "^1.0.219",
+      "requirement": "^1.0.229",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "test-generator",
+      "requirement": "^0.3.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "time",
-      "requirement": "^0.3.41",
+      "requirement": "^0.3.47",
       "kind": "runtime",
       "optional": true
     }
@@ -176,7 +200,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.1",
-    "published_at": "2026-12-16T20:08:28.966658Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-27T00:23:13.709492Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.1",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,17 +35,36 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "thiserror",
       "requirement": "^2.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

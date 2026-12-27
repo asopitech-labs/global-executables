@@ -8,76 +8,112 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.74.0",
-    "published_at": "2026-12-15T11:10:46.251139Z",
+    "version": "0.75.0",
+    "published_at": "2026-12-26T15:04:47.321505Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.74.0",
+  "dependency_version": "0.75.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aft-base",
-      "requirement": "^0.74.0",
+      "requirement": "^0.75.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "aft-base",
-      "requirement": "^0.74.0",
+      "requirement": "^0.75.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aft-compress",
+      "requirement": "^0.75.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aft-db",
-      "requirement": "^0.74.0",
+      "requirement": "^0.75.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "aft-db",
-      "requirement": "^0.74.0",
+      "requirement": "^0.75.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aft-engine",
-      "requirement": "=0.74.0",
+      "requirement": "=0.75.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "aft-engine",
-      "requirement": "=0.74.0",
+      "requirement": "=0.75.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aft-github",
+      "requirement": "^0.75.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aft-github",
+      "requirement": "^0.75.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aft-inspect",
+      "requirement": "^0.75.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aft-net",
+      "requirement": "^0.75.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aft-net",
+      "requirement": "^0.75.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aft-secret-rules",
-      "requirement": "^0.74.0",
+      "requirement": "^0.75.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aft-store",
-      "requirement": "^0.74.0",
+      "requirement": "^0.75.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aft-tokenizer",
-      "requirement": "^0.74.0",
+      "requirement": "^0.75.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aft-tools",
-      "requirement": "=0.74.0",
+      "requirement": "=0.75.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "aft-tools",
-      "requirement": "=0.74.0",
+      "requirement": "=0.75.0",
       "kind": "runtime",
       "optional": false
     },
@@ -125,13 +161,13 @@
     },
     {
       "name": "cortexkit-occipital-lang",
-      "requirement": "=0.1.18",
+      "requirement": "=0.1.19",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cortexkit-occipital-registry",
-      "requirement": "=0.1.10",
+      "requirement": "=0.1.11",
       "kind": "build",
       "optional": false
     },
@@ -173,25 +209,25 @@
     },
     {
       "name": "cortexkit-role-llm-runner",
-      "requirement": "=0.10.9",
+      "requirement": "=0.10.72",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cortexkit-role-tool-display",
-      "requirement": "=0.1.17",
+      "requirement": "=0.1.18",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cortexkit-role-tool-provider",
-      "requirement": "=0.15.33",
+      "requirement": "=0.15.42",
       "kind": "build",
       "optional": false
     },
     {
       "name": "cortexkit-role-tool-provider",
-      "requirement": "=0.15.33",
+      "requirement": "=0.15.42",
       "kind": "runtime",
       "optional": false
     },
@@ -223,6 +259,24 @@
       "name": "getrandom",
       "requirement": "^0.3",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hpke",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -262,6 +316,12 @@
       "optional": false
     },
     {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "rcgen",
       "requirement": "^0.13",
       "kind": "runtime",
@@ -271,6 +331,12 @@
       "name": "regex",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "build",
       "optional": false
     },
     {
@@ -317,9 +383,21 @@
       "optional": false
     },
     {
+      "name": "signature",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "similar",
       "requirement": "^2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ssh-key",
+      "requirement": "^0.6.7",
+      "kind": "build",
       "optional": false
     },
     {
@@ -448,7 +526,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

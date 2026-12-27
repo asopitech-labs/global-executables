@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2026-12-26T00:16:29.223620Z",
+    "version": "0.4.2",
+    "published_at": "2026-12-26T15:58:51.218806Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.4.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,6 +34,18 @@
       "optional": false
     },
     {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
@@ -41,8 +53,20 @@
     },
     {
       "name": "silicon-apps-client",
-      "requirement": "^0.4.1",
+      "requirement": "^0.4.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "silicon-apps-package",
+      "requirement": "^0.2.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.9.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -56,13 +80,25 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,24 +8,44 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-09T22:48:47.304080Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-26T22:08:07.732676Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "nsh-core",
-      "requirement": "^0.9.0",
+      "name": "futures-util",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nsh-firebase-core",
-      "requirement": "^0.2.0",
+      "name": "nsh-core",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nsh-engine",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "nsh-firebase-core",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nsh-testing",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "serde_json",
@@ -37,14 +57,22 @@
       "name": "tokio",
       "requirement": "^1",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "=0.3.79",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.56.0",
-    "published_at": "2026-12-24T12:42:39.260656Z",
+    "version": "0.57.0",
+    "published_at": "2026-12-26T14:24:45.553949Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.56.0",
+  "dependency_version": "0.57.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,37 +24,37 @@
     },
     {
       "name": "hawdb-analytics",
-      "requirement": "^0.56.0",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hawdb-core",
-      "requirement": "^0.56.0",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hawdb-ddl",
-      "requirement": "^0.56.0",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hawdb-plan-cypher",
-      "requirement": "^0.56.0",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hawdb-qos",
-      "requirement": "^0.56.0",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hawdb-storage-contracts",
-      "requirement": "^0.56.0",
+      "requirement": "^0.57.0",
       "kind": "runtime",
       "optional": false
     },
@@ -69,13 +69,20 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "stacksafe",
+      "requirement": "^1.0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

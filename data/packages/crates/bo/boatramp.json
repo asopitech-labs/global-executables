@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.78.1",
-    "published_at": "2026-12-23T22:14:21.947182Z",
+    "version": "0.79.0",
+    "published_at": "2026-12-26T13:42:16.076849Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.78.1",
+  "dependency_version": "0.79.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -53,105 +53,112 @@
     },
     {
       "name": "boatramp-acme",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "boatramp-cloudflare",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-cluster",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "boatramp-container",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-core",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-docker",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-firecracker",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-handlers",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "boatramp-mcp",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "boatramp-node",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-overlay",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "boatramp-overlay-client",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "boatramp-overlay-tunnel",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "boatramp-rpktls",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "boatramp-sdk",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-server",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-storage",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "boatramp-vz",
-      "requirement": "^0.78.1",
+      "requirement": "^0.79.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "brotli",
@@ -194,6 +201,13 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "hex",
@@ -244,6 +258,13 @@
       "optional": true
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "lightningcss",
       "requirement": "^1.0.0-alpha.71",
       "kind": "runtime",
@@ -278,6 +299,13 @@
       "requirement": "^7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "rustls",
@@ -358,6 +386,12 @@
       "optional": false
     },
     {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -391,26 +425,32 @@
       "name": "wit-component",
       "requirement": "^0.252",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "wit-parser",
       "requirement": "^0.252",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "x509-parser",
       "requirement": "^0.18",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "x509-parser",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

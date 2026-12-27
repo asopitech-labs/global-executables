@@ -8,22 +8,42 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.106",
-    "published_at": "2026-12-25T02:35:15.323446Z",
+    "version": "0.1.108",
+    "published_at": "2026-12-27T00:32:17.543386Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.106",
+  "dependency_version": "0.1.108",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "bytes",
-      "requirement": "^1.12",
+      "name": "anthropic",
+      "requirement": "^0.5.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "anthropic",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "anthropic",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
       "name": "chassis-code-editor",
-      "requirement": "^0.1.10",
+      "requirement": "^0.1.11",
       "kind": "runtime",
       "optional": false
     },
@@ -49,25 +69,42 @@
       "name": "git2",
       "requirement": "^0.22.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
     },
     {
       "name": "http-body-util",
       "requirement": "^0.1.5",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
     },
     {
       "name": "hyper",
       "requirement": "^1.13",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
     },
     {
       "name": "hyper-util",
       "requirement": "^0.1.22",
       "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "keyring",
+      "requirement": "^4.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
     },
     {
       "name": "lsp-types",
@@ -89,13 +126,13 @@
     },
     {
       "name": "pushrod",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pushrod-extra-widgets",
-      "requirement": "^0.6.12",
+      "requirement": "^0.6.14",
       "kind": "runtime",
       "optional": false
     },
@@ -107,13 +144,13 @@
     },
     {
       "name": "pushrod-sdl2",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pushrod-widgets",
-      "requirement": "^1.1.0",
+      "requirement": "^1.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -128,6 +165,13 @@
       "requirement": "^3.17",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rmcp",
+      "requirement": "^3.17",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
     },
     {
       "name": "schemars",
@@ -166,6 +210,13 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.55",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"emscripten\"))"
+    },
+    {
       "name": "toml_edit",
       "requirement": "^0.25",
       "kind": "runtime",
@@ -182,13 +233,19 @@
       "requirement": "^0.24",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

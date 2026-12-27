@@ -8,17 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-09-18T16:46:37.561386Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-26T20:04:42.305819Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "criterion",
       "requirement": "^0.5",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "fancy-regex",
+      "requirement": "^0.22",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -64,6 +70,12 @@
       "optional": false
     },
     {
+      "name": "regex-syntax",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rhai",
       "requirement": "^1",
       "kind": "runtime",
@@ -82,6 +94,12 @@
       "optional": true
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "similar",
       "requirement": "^2",
       "kind": "runtime",
@@ -91,12 +109,6 @@
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tempfile",
-      "requirement": "^3",
-      "kind": "runtime",
       "optional": false
     },
     {
@@ -164,13 +176,19 @@
       "requirement": "^0.23",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "xattr",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

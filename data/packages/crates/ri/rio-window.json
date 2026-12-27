@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.32",
-    "published_at": "2026-11-15T00:24:41.727763Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-26T12:12:34.473588Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.32",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,6 +41,13 @@
       "requirement": "^2.9.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.5.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "bytemuck",
@@ -117,17 +124,23 @@
     },
     {
       "name": "libc",
-      "requirement": "^0.2.189",
+      "requirement": "^0.2.191",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"macos\"))))"
     },
     {
       "name": "libc",
-      "requirement": "^0.2.189",
+      "requirement": "^0.2.191",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.35",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "memmap2",
@@ -159,6 +172,13 @@
     },
     {
       "name": "objc2-foundation",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-user-notifications",
       "requirement": "^0.2.2",
       "kind": "runtime",
       "optional": false,
@@ -221,7 +241,7 @@
     },
     {
       "name": "smol_str",
-      "requirement": "^0.3.2",
+      "requirement": "^0.3.7",
       "kind": "runtime",
       "optional": false
     },
@@ -230,31 +250,6 @@
       "requirement": "^0.4.0",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "tracing",
-      "requirement": "^0.1.40",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tracing",
-      "requirement": "^0.1.40",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tracing-subscriber",
-      "requirement": "^0.3.18",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tracing-web",
-      "requirement": "^0.1",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(target_family = \"wasm\")"
     },
     {
       "name": "unicode-segmentation",
@@ -320,6 +315,13 @@
       "target": "cfg(target_family = \"wasm\")"
     },
     {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "windows-sys",
       "requirement": "^0.59.0",
       "kind": "runtime",
@@ -359,7 +361,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

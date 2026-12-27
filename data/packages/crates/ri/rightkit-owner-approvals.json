@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.5",
-    "published_at": "2026-12-04T09:48:03.338486Z",
+    "version": "0.1.6",
+    "published_at": "2026-12-27T00:38:51.359622Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.5",
+  "dependency_version": "0.1.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,10 +35,24 @@
       "optional": false
     },
     {
+      "name": "rightkit-child-process",
+      "requirement": "^0.5.20",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "rightkit-credentials",
       "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rightkit-credentials",
+      "requirement": "^0.5.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "rightkit-crypto",
@@ -65,6 +79,18 @@
       "optional": false
     },
     {
+      "name": "rightkit-time",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rightkit-wait",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ring",
       "requirement": "^0.17",
       "kind": "runtime",
@@ -84,7 +110,7 @@
     },
     {
       "name": "windows",
-      "requirement": "=0.62.2",
+      "requirement": "^0.62.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -94,7 +120,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

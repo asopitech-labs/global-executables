@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.0.0",
-    "published_at": "2026-12-20T17:25:31.468021Z",
+    "version": "3.1.0",
+    "published_at": "2026-12-26T07:01:14.876037Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.0.0",
+  "dependency_version": "3.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,13 +29,25 @@
     },
     {
       "name": "bragd-boards",
-      "requirement": "=0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "bragd-gamefiles",
-      "requirement": "=0.2.2",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "brotli",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1.9",
       "kind": "runtime",
       "optional": true
     },
@@ -145,6 +157,12 @@
       "optional": true
     },
     {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "icu_collator",
       "requirement": "^2.3.1",
       "kind": "runtime",
@@ -207,14 +225,27 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "libduckdb-sys",
+      "requirement": "=1.20001.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(any(target_os = \"illumos\", target_os = \"solaris\")))"
+    },
+    {
       "name": "lofty",
       "requirement": "^0.25.4",
       "kind": "runtime",
       "optional": true
     },
     {
+      "name": "lz4_flex",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "lzma-rust2",
-      "requirement": "^0.25",
+      "requirement": "^0.27",
       "kind": "runtime",
       "optional": false
     },
@@ -256,13 +287,13 @@
     },
     {
       "name": "notify",
-      "requirement": "^8",
+      "requirement": "^9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "parquet",
-      "requirement": "^60",
+      "requirement": "^60.2",
       "kind": "runtime",
       "optional": true
     },
@@ -303,6 +334,12 @@
       "optional": false
     },
     {
+      "name": "resvg",
+      "requirement": "^0.50",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rules-chess",
       "requirement": "=0.1.1",
       "kind": "runtime",
@@ -311,6 +348,12 @@
     {
       "name": "rusqlite",
       "requirement": "^0.43.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
       "kind": "runtime",
       "optional": false
     },
@@ -334,7 +377,7 @@
     },
     {
       "name": "sevenz-rust2",
-      "requirement": "^0.25",
+      "requirement": "^0.30",
       "kind": "runtime",
       "optional": false
     },
@@ -349,6 +392,12 @@
       "requirement": "^3.2.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "snap",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "sys-locale",
@@ -388,13 +437,6 @@
       "optional": false
     },
     {
-      "name": "trash",
-      "requirement": "^5.4",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(any(target_os = \"android\", target_os = \"illumos\", target_os = \"solaris\")))"
-    },
-    {
       "name": "unicode-normalization",
       "requirement": "^0.1.25",
       "kind": "runtime",
@@ -402,7 +444,7 @@
     },
     {
       "name": "ureq",
-      "requirement": "^3",
+      "requirement": "^3.6",
       "kind": "runtime",
       "optional": false
     },
@@ -413,11 +455,16 @@
       "optional": false
     },
     {
-      "name": "wasmparser",
-      "requirement": "^0.263",
+      "name": "wasmi",
+      "requirement": "^2",
       "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(any(target_os = \"openbsd\", target_os = \"netbsd\")))"
+      "optional": true
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.264",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "wasmtime",
@@ -428,14 +475,14 @@
     },
     {
       "name": "windows",
-      "requirement": "^0.62.2",
+      "requirement": "^0.101.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "windows-sys",
-      "requirement": "^0.61.2",
+      "requirement": "^0.101.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -476,7 +523,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

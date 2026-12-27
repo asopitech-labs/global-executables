@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-11T22:53:23.805910Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-26T11:32:12.935618Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -94,6 +94,13 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "log",
       "requirement": "^0.4.22",
       "kind": "runtime",
@@ -104,12 +111,6 @@
       "requirement": "^2.7",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "num-format",
-      "requirement": "^0.4.4",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "parking_lot",
@@ -200,7 +201,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

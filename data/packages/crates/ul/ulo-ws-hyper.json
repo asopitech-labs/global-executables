@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.3",
-    "published_at": "2026-11-17T02:15:05.069985Z",
+    "version": "0.1.0-alpha.5",
+    "published_at": "2026-12-27T01:38:05.180943Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.3",
+  "dependency_version": "0.1.0-alpha.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,14 +22,14 @@
       "optional": false
     },
     {
-      "name": "bytes",
-      "requirement": "^1",
-      "kind": "runtime",
+      "name": "futures-io",
+      "requirement": "^0.3",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "futures-io",
-      "requirement": "^0.3",
+      "name": "futures-rustls",
+      "requirement": "^0.26",
       "kind": "build",
       "optional": false
     },
@@ -48,12 +48,6 @@
     {
       "name": "http",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "http-body-util",
-      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -88,8 +82,20 @@
       "optional": false
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tokio-tungstenite",
       "requirement": "^0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
       "kind": "build",
       "optional": false
     },
@@ -101,43 +107,43 @@
     },
     {
       "name": "ulo",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ulo-http",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ulo-listener-tokio",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ulo-net",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ulo-server-hyper",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ulo-transport",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ulo-ws",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     }
@@ -146,7 +152,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

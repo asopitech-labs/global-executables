@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-11-23T16:02:05.050355Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-26T20:02:19.807205Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "bzip2",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "cap-std",
       "requirement": "^3.4.6",
@@ -28,10 +34,22 @@
       "optional": false
     },
     {
+      "name": "fatfs",
+      "requirement": "^0.3.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "flate2",
       "requirement": "^1.0",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "libc",
@@ -41,16 +59,47 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "memmap2",
-      "requirement": "^0.9",
+      "name": "lzma-rust2",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tar",
       "requirement": "^0.4",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.24",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.24",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "thiserror",
@@ -60,7 +109,7 @@
     },
     {
       "name": "xattr",
-      "requirement": "^1",
+      "requirement": "^1.7",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(unix)"
@@ -76,7 +125,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

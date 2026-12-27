@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "13.1.0-rc.2",
-    "published_at": "2026-12-25T03:08:31.678809Z",
+    "version": "13.1.0",
+    "published_at": "2026-12-26T10:29:12.269130Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "13.0.0",
+  "dependency_version": "13.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -46,11 +46,35 @@
       "optional": false
     },
     {
+      "name": "html5ever",
+      "requirement": "^0.40.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "libc",
       "requirement": "^0.2.189",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.11.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "pulldown-cmark",
+      "requirement": "^0.13.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1.12.4",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "reqwest",
@@ -60,9 +84,15 @@
     },
     {
       "name": "rullst-core",
-      "requirement": "=13.0.0",
+      "requirement": "=13.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rullst-orm",
+      "requirement": "=13.1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -72,7 +102,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.150",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -84,7 +114,7 @@
     },
     {
       "name": "sqlx",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": true
     },
@@ -119,6 +149,18 @@
       "optional": false
     },
     {
+      "name": "tracing",
+      "requirement": "^0.1.44",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "zeroize",
       "requirement": "^1.8.2",
       "kind": "runtime",
@@ -129,7 +171,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

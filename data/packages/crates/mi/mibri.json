@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-25T22:10:18.771593Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-26T14:40:49.564340Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,14 +20,14 @@
       "requirement": "^0.38",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_vendor = \"apple\"))"
+      "target": "cfg(any(windows, all(unix, not(target_vendor = \"apple\"))))"
     },
     {
       "name": "block2",
       "requirement": "^0.6",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
     },
     {
       "name": "bytemuck",
@@ -39,38 +39,43 @@
       "name": "cranelift-codegen",
       "requirement": "^0.139",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
     },
     {
       "name": "cranelift-frontend",
       "requirement": "^0.139",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
     },
     {
       "name": "cranelift-jit",
       "requirement": "^0.139",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
     },
     {
       "name": "cranelift-module",
       "requirement": "^0.139",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
     },
     {
       "name": "cranelift-native",
       "requirement": "^0.139",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
     },
     {
       "name": "gpu-allocator",
       "requirement": "^0.28",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_vendor = \"apple\"))"
+      "target": "cfg(any(windows, all(unix, not(target_vendor = \"apple\"))))"
     },
     {
       "name": "half",
@@ -82,11 +87,12 @@
       "name": "libloading",
       "requirement": "^0.9",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(all(any(target_os = \"linux\", windows), target_pointer_width = \"64\"))"
     },
     {
       "name": "mibri-macros",
-      "requirement": "^0.3.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -95,45 +101,39 @@
       "requirement": "^0.6",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
     },
     {
       "name": "objc2-core-foundation",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
     },
     {
       "name": "objc2-foundation",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
     },
     {
       "name": "objc2-metal",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
     },
     {
       "name": "objc2-quartz-core",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
     },
     {
       "name": "raw-window-handle",
       "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rayon",
-      "requirement": "^1.11",
       "kind": "runtime",
       "optional": true
     },
@@ -147,14 +147,15 @@
       "name": "winit",
       "requirement": "^0.30",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(any(windows, target_os = \"macos\", all(unix, not(target_vendor = \"apple\"), not(target_os = \"android\"))))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

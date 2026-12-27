@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "6.0.0-rc.1",
-    "published_at": "2026-12-16T07:17:16.005863Z",
+    "version": "6.0.0",
+    "published_at": "2026-12-27T00:08:41.568256Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "5.0.0",
+  "dependency_version": "6.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -59,13 +59,19 @@
     },
     {
       "name": "git2",
-      "requirement": "^0.21",
+      "requirement": "^0.22",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "ipnet",
+      "requirement": "^2.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "jsonschema",
-      "requirement": "^0.66",
+      "requirement": "^0.67",
       "kind": "build",
       "optional": false
     },
@@ -118,6 +124,12 @@
       "optional": false
     },
     {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -125,13 +137,13 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.54",
+      "requirement": "^1.55",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.54",
+      "requirement": "^1.55",
       "kind": "runtime",
       "optional": false
     },
@@ -142,110 +154,86 @@
       "optional": false
     },
     {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "turbomcp",
-      "requirement": "^3.7.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "turbomcp-client",
-      "requirement": "^3.7.3",
+      "requirement": "^4.0.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "turbomcp-core",
-      "requirement": "^3.7.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "turbomcp-protocol",
-      "requirement": "^3.7.3",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "turbomcp-protocol",
-      "requirement": "^3.7.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "turbomcp-server",
-      "requirement": "^3.7.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "turbomcp-transport",
-      "requirement": "^3.7.3",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "turbomcp-types",
-      "requirement": "^3.7.3",
+      "name": "turbomcp",
+      "requirement": "^4.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "turbovault-audit",
-      "requirement": "^5.0.0",
+      "requirement": "^6.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "turbovault-core",
-      "requirement": "^5.0.0",
+      "requirement": "^6.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "turbovault-parser",
-      "requirement": "^5.0.0",
+      "requirement": "^6.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "turbovault-plugin-api",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "turbovault-plugin-vector",
-      "requirement": "^0.2.1",
+      "requirement": "^0.3.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "turbovault-plugin-vector",
-      "requirement": "^0.2.1",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "turbovault-tools",
-      "requirement": "^5.0.0",
+      "requirement": "^6.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "turbovault-vault",
-      "requirement": "^5.0.0",
+      "requirement": "^6.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "turbovault-vector",
-      "requirement": "^0.2.1",
+      "requirement": "^0.3.0",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "url",
+      "requirement": "^2.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "uuid",
-      "requirement": "^1.29",
+      "requirement": "^1.30",
       "kind": "runtime",
       "optional": false
     },
@@ -260,7 +248,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-16T02:00:05.702697Z",
+    "version": "0.9.1",
+    "published_at": "2026-12-26T05:12:04.065843Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.9.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,6 +20,13 @@
       "requirement": "^3.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "md5",
@@ -64,12 +71,6 @@
       "optional": false
     },
     {
-      "name": "sha1",
-      "requirement": "^0.11",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "tiny_http",
       "requirement": "^0.12",
       "kind": "runtime",
@@ -80,7 +81,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

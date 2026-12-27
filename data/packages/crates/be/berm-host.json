@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-10-20T06:34:16.848391Z",
+    "version": "0.2.5",
+    "published_at": "2026-12-26T16:36:14.190269Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,15 +29,27 @@
     },
     {
       "name": "berm",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "berm-abi",
+      "requirement": "^0.2.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "berm-api",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "berm-build",
+      "requirement": "^0.2.5",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "berm-rusqlite",
@@ -52,14 +64,26 @@
       "optional": false
     },
     {
-      "name": "croner",
-      "requirement": "^4",
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "humantime-serde",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "parking_lot",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "semver",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -76,9 +100,21 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3.27",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -92,13 +128,31 @@
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.255",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wat",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

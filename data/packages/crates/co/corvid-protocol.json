@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.23.2",
-    "published_at": "2026-12-25T02:14:47.125595Z",
+    "version": "0.24.0",
+    "published_at": "2026-12-26T21:15:13.614203Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.23.2",
+  "dependency_version": "0.24.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -51,25 +51,31 @@
       "name": "compio",
       "requirement": "=0.19.2",
       "kind": "runtime",
-      "optional": true,
+      "optional": false
+    },
+    {
+      "name": "compio",
+      "requirement": "=0.19.2",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "compio",
       "requirement": "=0.19.2",
       "kind": "runtime",
-      "optional": true,
+      "optional": false,
       "target": "cfg(windows)"
     },
     {
       "name": "corvid-async",
-      "requirement": "=0.23.2",
+      "requirement": "=0.24.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "corvid-async",
-      "requirement": "=0.23.2",
+      "requirement": "=0.24.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -131,6 +137,12 @@
       "optional": false
     },
     {
+      "name": "serde_json",
+      "requirement": "=1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "smol_str",
       "requirement": "=0.3.7",
       "kind": "runtime",
@@ -184,7 +196,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

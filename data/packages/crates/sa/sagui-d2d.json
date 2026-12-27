@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.2",
-    "published_at": "2026-12-15T07:49:57.036033Z",
+    "version": "0.5.2",
+    "published_at": "2026-12-26T20:21:14.711991Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.2",
+  "dependency_version": "0.5.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,14 +23,56 @@
     },
     {
       "name": "sagui-core",
-      "requirement": "^0.3.2",
+      "requirement": "^0.5.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sagui-gdi",
+      "requirement": "^0.5.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "sagui-sw",
+      "requirement": "^0.5.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "sagui-wgpu",
+      "requirement": "^0.5.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "sagui-widgets",
+      "requirement": "^0.5.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.101",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "windows",
       "requirement": "^0.101",
       "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "build",
       "optional": false,
       "target": "cfg(windows)"
     }
@@ -39,7 +81,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

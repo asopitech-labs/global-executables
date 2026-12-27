@@ -8,18 +8,37 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.1.0",
-    "published_at": "2026-12-24T00:43:56.577593Z",
+    "version": "2.2.0",
+    "published_at": "2026-12-26T22:24:05.885227Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.1.0",
+  "dependency_version": "2.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "bald-input-cache-io",
-      "requirement": "^23.0.0",
+      "name": "bald-input-cache-check",
+      "requirement": "^2.1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bald-input-cache-io",
+      "requirement": "^33.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "tempfile",
@@ -32,7 +51,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

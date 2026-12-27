@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.3",
-    "published_at": "2026-12-22T18:44:58.773106Z",
+    "version": "0.3.4",
+    "published_at": "2026-12-26T09:30:47.393652Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.3",
+  "dependency_version": "0.3.4",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "half",
       "requirement": "^2",
@@ -85,18 +91,36 @@
       "optional": false
     },
     {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "windows-sys",
       "requirement": "^0.61.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "fastspice-exprjit",
+  "first_version": {
+    "version": "1.0.4",
+    "published_at": "2026-12-26T20:45:04.086160Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.4",
+    "published_at": "2026-12-26T20:45:04.086160Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.4",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cranelift-codegen",
+      "requirement": "^0.132",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranelift-frontend",
+      "requirement": "^0.132",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranelift-jit",
+      "requirement": "^0.132",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "cranelift-module",
+      "requirement": "^0.132",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cranelift-native",
+      "requirement": "^0.132",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastspice-expr",
+      "requirement": "=1.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastspice-ir",
+      "requirement": "=1.0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fastspice-spec",
+      "requirement": "=1.0.4",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.0",
-    "published_at": "2026-12-21T07:10:29.415988Z",
+    "version": "0.15.0",
+    "published_at": "2026-12-26T20:29:58.480198Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.0",
+  "dependency_version": "0.15.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,27 +24,27 @@
     },
     {
       "name": "aria-kit",
-      "requirement": "^0.14.0",
+      "requirement": "^0.15.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "aria-kit",
-      "requirement": "^0.14.0",
+      "requirement": "^0.15.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "aria-parakeet",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "aria-testkit",
-      "requirement": "^0.14.0",
+      "requirement": "^0.15.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
@@ -75,11 +75,39 @@
       "optional": true
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "ort",
       "requirement": "=2.0.0-rc.15",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "serde",
@@ -139,7 +167,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

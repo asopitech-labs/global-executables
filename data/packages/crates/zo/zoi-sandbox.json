@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.39.0",
-    "published_at": "2026-12-23T01:03:55.365330Z",
+    "version": "1.40.0",
+    "published_at": "2026-12-26T21:08:48.880838Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.39.0",
+  "dependency_version": "1.40.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,22 @@
       "optional": false
     },
     {
+      "name": "nix",
+      "requirement": "^0.32.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "seccompiler",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\", target_arch = \"riscv64\")))"
+    },
+    {
       "name": "zoi-core",
-      "requirement": "^1.39.0",
+      "requirement": "^1.40.0",
       "kind": "runtime",
       "optional": false
     }
@@ -32,7 +46,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

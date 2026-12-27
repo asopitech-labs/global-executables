@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.3",
-    "published_at": "2026-12-20T15:41:13.206872Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-26T09:36:53.719545Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.3",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -112,6 +112,12 @@
       "optional": false
     },
     {
+      "name": "icu_locale_core",
+      "requirement": "^2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "icu_segmenter",
       "requirement": "^2.4",
       "kind": "runtime",
@@ -124,6 +130,13 @@
       "optional": false
     },
     {
+      "name": "instant",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
       "name": "kurbo",
       "requirement": "^0.13.1",
       "kind": "runtime",
@@ -131,13 +144,13 @@
     },
     {
       "name": "lemon_pdf",
-      "requirement": "^0.1",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "lemon_pdf_derive",
-      "requirement": "^0.1",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
     },
@@ -153,6 +166,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_env = \"musl\")"
+    },
+    {
+      "name": "moxcms",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "parking_lot",
@@ -264,13 +283,13 @@
     },
     {
       "name": "umbruch_paginate",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "umbruch_usvg",
-      "requirement": "^0.50.0",
+      "requirement": "^0.51.0",
       "kind": "runtime",
       "optional": false
     },
@@ -328,7 +347,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

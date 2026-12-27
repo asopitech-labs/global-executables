@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0-beta.6",
-    "published_at": "2026-12-22T08:24:10.276145Z",
+    "version": "0.4.0-beta.9",
+    "published_at": "2026-12-27T01:55:57.194988Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0-beta.6",
+  "dependency_version": "0.4.0-beta.9",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "axum",
       "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dunce",
+      "requirement": "^1.0.5",
       "kind": "runtime",
       "optional": false
     },
@@ -41,14 +47,21 @@
       "optional": false
     },
     {
+      "name": "nix",
+      "requirement": "^0.31.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "ripht-php-protocol",
-      "requirement": "=0.4.0-beta.6",
+      "requirement": "=0.4.0-beta.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ripht-php-sapi",
-      "requirement": "=0.4.0-beta.6",
+      "requirement": "=0.4.0-beta.9",
       "kind": "runtime",
       "optional": false
     },
@@ -81,13 +94,20 @@
       "requirement": "^1.53.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

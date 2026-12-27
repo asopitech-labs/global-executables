@@ -8,17 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.3",
-    "published_at": "2026-11-17T01:55:36.658701Z",
+    "version": "0.1.0-alpha.5",
+    "published_at": "2026-12-27T01:08:47.110291Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.3",
+  "dependency_version": "0.1.0-alpha.5",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "axum",
       "requirement": "^0.8",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -40,9 +46,33 @@
       "optional": false
     },
     {
+      "name": "serde_json",
+      "requirement": "^1.0.137",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1.47",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -53,13 +83,13 @@
     },
     {
       "name": "ulo",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ulo-http",
-      "requirement": "=0.1.0-alpha.3",
+      "requirement": "=0.1.0-alpha.5",
       "kind": "runtime",
       "optional": false
     }
@@ -68,7 +98,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

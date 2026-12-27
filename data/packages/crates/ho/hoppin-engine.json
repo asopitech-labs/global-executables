@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.17",
-    "published_at": "2026-12-26T01:12:45.688251Z",
+    "version": "0.8.21",
+    "published_at": "2026-12-27T01:28:30.717010Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.17",
+  "dependency_version": "0.8.21",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "apache-avro",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "arrow-array",
       "requirement": "^60",
@@ -40,14 +46,14 @@
       "optional": false
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4",
+      "name": "bson",
+      "requirement": "^3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "chrono-tz",
-      "requirement": "^0.10",
+      "name": "chrono",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -60,6 +66,12 @@
     {
       "name": "csv",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "encoding_rs",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
@@ -89,51 +101,81 @@
     },
     {
       "name": "hoppin-core",
-      "requirement": "^0.8.17",
+      "requirement": "^0.8.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-csv",
-      "requirement": "^0.8.17",
+      "requirement": "^0.8.21",
       "kind": "build",
       "optional": false
     },
     {
       "name": "hoppin-csv",
-      "requirement": "^0.8.17",
+      "requirement": "^0.8.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-db",
-      "requirement": "^0.8.17",
+      "requirement": "^0.8.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-encoding",
-      "requirement": "^0.8.17",
+      "requirement": "^0.8.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-excel",
-      "requirement": "^0.8.17",
+      "requirement": "^0.8.21",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-snowflake",
-      "requirement": "^0.8.17",
+      "requirement": "^0.8.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "jetdb",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff-tzdb",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ldap3",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "md-5",
       "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "mongodb",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "nix",
@@ -286,7 +328,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

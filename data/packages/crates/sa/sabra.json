@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-25T01:29:21.120623Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-26T19:43:32.693472Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -64,6 +64,12 @@
       "requirement": "^0.4.45",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "chrono-tz",
+      "requirement": "^0.10.4",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "daachorse",
@@ -226,14 +232,14 @@
       "requirement": "=2.0.0-rc.12",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_os = \"windows\"))"
+      "target": "cfg(all(target_os = \"macos\", target_arch = \"x86_64\"))"
     },
     {
       "name": "ort",
       "requirement": "=2.0.0-rc.12",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_os = \"windows\")"
+      "target": "cfg(not(all(target_os = \"macos\", target_arch = \"x86_64\")))"
     },
     {
       "name": "parking_lot",
@@ -299,6 +305,12 @@
       "name": "rusqlite",
       "requirement": "^0.40",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rust-stemmers",
+      "requirement": "^1.2",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -440,7 +452,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]

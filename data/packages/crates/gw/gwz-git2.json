@@ -8,18 +8,87 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-bootstrap.1",
-    "published_at": "2026-09-23T07:36:24.019492Z",
+    "version": "0.21.0",
+    "published_at": "2026-12-26T03:11:13.413365Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-bootstrap.1",
+  "dependency_version": "0.21.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "bitflags",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.4.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "gwz-libgit2-sys",
+      "requirement": "=0.18.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "openssl-probe",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_os = \"macos\")))"
+    },
+    {
+      "name": "openssl-sys",
+      "requirement": "^0.9.45",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_os = \"macos\")))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.47",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.4",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-26T12:18:33.263180Z",
+      "collected_at": "2026-12-27T12:20:06.418738Z",
       "method": "crates-io-database-dump"
     }
   ]
