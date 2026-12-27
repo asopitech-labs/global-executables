@@ -5,6 +5,8 @@ import os
 import subprocess
 from pathlib import Path
 
+import yaml
+
 
 ROOT = Path(__file__).parents[1]
 CONFIG = ROOT / "deploy/data-branch/vercel.json"
@@ -123,6 +125,41 @@ def test_publisher_seeds_all_branches_and_second_run_is_a_no_op(tmp_path: Path):
         for branch in ("dictionary", "artifact-data", "freshness-data")
     }
     assert second_heads == first_heads
+
+
+def test_pages_publish_includes_vercel_config_in_the_orphan_commit(tmp_path: Path):
+    workflow = yaml.safe_load(_read(".github/workflows/pages.yml"))
+    steps = workflow["jobs"]["deploy"]["steps"]
+    publish = next(step for step in steps if step.get("name") == "Publish to gh-pages branch")
+
+    remote = tmp_path / "origin.git"
+    checkout = tmp_path / "checkout"
+    _git(tmp_path, "init", "--bare", "-q", str(remote))
+    _git(tmp_path, "init", "-q", str(checkout))
+    _git(checkout, "remote", "add", "origin", str(remote))
+    config = checkout / CONFIG.relative_to(ROOT)
+    config.parent.mkdir(parents=True)
+    config.write_bytes(CONFIG.read_bytes())
+    site = checkout / "_site"
+    site.mkdir()
+    (site / "index.html").write_text("<h1>Playground</h1>\n", encoding="utf-8")
+
+    subprocess.run(
+        ["bash", "-c", publish["run"]],
+        cwd=checkout,
+        env={**os.environ, **publish["env"], "GITHUB_SHA": "test-sha"},
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    branch = "refs/heads/gh-pages"
+    assert _git(remote, "show", f"{branch}:vercel.json").stdout.encode() == CONFIG.read_bytes()
+    assert _git(remote, "ls-tree", "--name-only", branch).stdout.splitlines() == [
+        ".nojekyll", "index.html", "vercel.json"
+    ]
+    assert _git(remote, "show", f"{branch}:index.html").stdout == "<h1>Playground</h1>\n"
+    assert _git(remote, "show", "-s", "--format=%P", branch).stdout.strip() == ""
 
 
 def test_probe_deploy_branch_keeps_its_deployable_config():

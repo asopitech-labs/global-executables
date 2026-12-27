@@ -90,6 +90,7 @@ jobs:
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
           set -eu
+          cp deploy/data-branch/vercel.json _site/vercel.json
           touch _site/.nojekyll
           export GIT_INDEX_FILE="$(mktemp -u)"  # git rejects an empty index file
           git --work-tree=_site add -A -f -- .
