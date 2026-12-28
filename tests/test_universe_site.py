@@ -24,6 +24,19 @@ def test_bootstrap_snapshot_has_bounded_real_package_graph():
             assert date.fromisoformat(first) <= as_of
             assert latest is None or date.fromisoformat(first) <= date.fromisoformat(latest)
             assert cluster >= 0
+        dependency_details = galaxy.get("dependencies")
+        if galaxy.get("source") == "go-index":
+            assert dependency_details is None
+            assert not galaxy["edges"]
+        else:
+            assert len(dependency_details) == len(galaxy["stars"])
+            for details in dependency_details:
+                if details is not None:
+                    version, kinds = details
+                    assert version is None or isinstance(version, str)
+                    assert set(kinds) <= {"runtime", "development", "build", "peer",
+                                          "optional", "accepted", "unknown"}
+                    assert all(isinstance(count, int) and count > 0 for count in kinds.values())
         assert len({tuple(edge) for edge in galaxy["edges"]}) == len(galaxy["edges"])
         assert all(0 <= a < b < len(stars) for a, b in galaxy["edges"])
 
