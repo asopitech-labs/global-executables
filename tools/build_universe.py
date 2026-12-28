@@ -11,7 +11,7 @@ import re
 from datetime import date
 from pathlib import Path
 import subprocess
-from threading import Lock
+from threading import Condition
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
@@ -49,6 +49,7 @@ GALAXIES = {
 }
 MAX_BYTES = 1024 * 1024
 MAX_RECORD_BYTES = 2 * 1024 * 1024
+MAX_DOWNLOAD_BYTES = 64 * 1024 * 1024
 SAMPLE_PER_REGISTRY = 320
 SEED_PER_REGISTRY = SAMPLE_PER_REGISTRY // 2
 MAX_EDGES = 20000
@@ -64,17 +65,29 @@ class Dictionary:
         self.revision = revision
         self.raw_url = raw_url
         self.downloaded = 0
-        self.lock = Lock()
+        self.in_flight = 0
+        self.budget = Condition()
 
     def download(self, path, max_size):
         if not self.raw_url:
             raise ValueError(f"Missing local dictionary object: {path}")
-        with urlopen(f"{self.raw_url}/{self.revision}/{quote(path)}", timeout=12) as response:
-            payload = response.read(max_size + 1)
-        with self.lock:
-            self.downloaded += len(payload)
-            if self.downloaded > 64 * 1024 * 1024:
-                raise ValueError("Dictionary transfer exceeds 64 MiB")
+        reserved = max_size + 1
+        with self.budget:
+            while self.downloaded + self.in_flight + reserved > MAX_DOWNLOAD_BYTES:
+                if self.downloaded + reserved > MAX_DOWNLOAD_BYTES:
+                    raise ValueError("Dictionary transfer exceeds 64 MiB")
+                self.budget.wait()
+            self.in_flight += reserved
+        payload = b""
+        try:
+            with urlopen(f"{self.raw_url}/{self.revision}/{quote(path)}", timeout=12) as response:
+                payload = response.read(reserved)
+        finally:
+            with self.budget:
+                # Charge the reservation if the download failed after a partial read.
+                self.downloaded += len(payload) if payload else reserved
+                self.in_flight -= reserved
+                self.budget.notify_all()
         if len(payload) > max_size:
             raise ValueError(f"Dictionary record exceeds limit: {path}")
         return json.loads(payload)
