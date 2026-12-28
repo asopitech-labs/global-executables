@@ -14,7 +14,11 @@ input { accent-color: #91dff9; }
 canvas { display: block; width: 100%; height: clamp(18rem, 55vw, 38rem); cursor: crosshair; }
 .hud { position: absolute; top: .5rem; left: .8rem; margin: 0; padding: .25rem .5rem; background: #080f20e8; border-radius: .3rem; pointer-events: none; }
 .details { margin: 1.2rem 0; }
-h2 { font-size: 1.15rem; }
+.selection { top: 2.65rem; right: .8rem; overflow-wrap: anywhere; }
+.selection:empty { padding: 0; }
 summary { cursor: pointer; }
 table { border-collapse: collapse; margin-top: .5rem; }
 td, th { padding: .4rem 1rem; border-bottom: 1px solid #354967; text-align: left; }
+@media (max-width: 620px) {
+  td, th { padding-inline: .4rem; }
+}

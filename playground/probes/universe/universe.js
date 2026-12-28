@@ -29,35 +29,40 @@ function layout() {
   labels = [];
   overview = galaxyMenu.value === "all";
   const galaxies = overview ? data.galaxies : [data.galaxies[Number(galaxyMenu.value)]];
-  const columns = overview ? (width < 620 ? 5 : 7) : 1;
+  const columns = overview ? (width < 620 ? 3 : 5) : 1;
   const rows = Math.ceil(galaxies.length / columns);
   const cellWidth = width / columns;
-  const cellHeight = (height - 30) / rows;
+  const top = 48;
+  const cellHeight = (height - top) / rows;
   galaxies.forEach((galaxy, g) => {
     const offset = nodes.length;
     const x = (g % columns + .5) * cellWidth;
-    const y = (Math.floor(g / columns) + .5) * cellHeight + 30;
-    labels.push({text: galaxy.name, x, y: y + cellHeight * .42, width: cellWidth - 8});
+    const y = (Math.floor(g / columns) + .5) * cellHeight + top;
+    labels.push({text: galaxy.name, x, y: y + cellHeight / 2 - 9, width: cellWidth - 8});
     galaxy.stars.forEach(([name, registry, first, latest, version, cluster], i) => {
-      const spread = Math.min(cellWidth, cellHeight) * (overview ? .37 : .44);
+      const spread = overview ? Math.min(cellWidth, cellHeight - 25) * .36 : .46;
+      const spreadX = overview ? spread : cellWidth * spread;
+      const spreadY = overview ? spread : cellHeight * spread;
       const angle = cluster * 2.39996;
       const jitter = i * 2.39996;
-      const ax = x + Math.cos(angle) * spread * ((cluster % 11) / 12);
-      const ay = y + Math.sin(angle) * spread * ((cluster % 11) / 12);
+      const ax = x + Math.cos(angle) * spreadX * ((cluster % 11) / 12);
+      const ay = y + Math.sin(angle) * spreadY * ((cluster % 11) / 12);
       nodes.push({name, registry, first, latest, version, cluster, born: asDay(first),
-        updated: latest ? asDay(latest) : null, ax, ay, x: ax + Math.cos(jitter) * spread * .17,
-        y: ay + Math.sin(jitter) * spread * .17, light: 0, vx: 0, vy: 0});
+        updated: latest ? asDay(latest) : null, ax, ay, x: ax + Math.cos(jitter) * spreadX * .17,
+        y: ay + Math.sin(jitter) * spreadY * .17, top: top + Math.floor(g / columns) * cellHeight + 4,
+        bottom: top + (Math.floor(g / columns) + 1) * cellHeight - (overview ? 25 : 4),
+        light: 0, vx: 0, vy: 0});
     });
     for (const [a, b] of galaxy.edges) edges.push([nodes[offset + a], nodes[offset + b]]);
   });
   selected = null;
   packageMenu.replaceChildren(new Option("Choose a package", ""));
-  packageMenu.disabled = overview || !nodes.length;
+  packageMenu.disabled = !nodes.length;
   if (!packageMenu.disabled) {
     const options = nodes.map((node, i) => new Option(`${node.name} · ${node.registry}`, i));
     packageMenu.append(...options.sort((a, b) => a.text.localeCompare(b.text)));
   }
-  byId("details").textContent = nodes.length ? "" : "This galaxy has no dated packages in the sample.";
+  showPackage(null);
   updateTime();
 }
 
@@ -116,7 +121,7 @@ function simulate(active) {
     node.vx *= .76;
     node.vy *= .76;
     node.x = Math.max(4, Math.min(width - 4, node.x + node.vx));
-    node.y = Math.max(30, Math.min(height - 4, node.y + node.vy));
+    node.y = Math.max(node.top, Math.min(node.bottom, node.y + node.vy));
   }
 }
 
@@ -156,12 +161,13 @@ function animate(now) {
   }
 }
 
-function showPackage(node) {
+function showPackage(node, timeMoved = false) {
   selected = node;
   packageMenu.value = node ? nodes.indexOf(node) : "";
   byId("details").textContent = node
-    ? `${node.name} · ${node.registry} · First release ${node.first} · Latest recorded release ${node.latest ?? "unavailable"}${node.version ? ` (${node.version})` : ""}`
+    ? `${node.name} · ${node.registry} · First recorded date ${node.first} · Latest recorded date ${node.latest ?? "unavailable"}${node.version ? ` (${node.version})` : ""}`
     : "";
+  if (timeMoved) byId("details").textContent += " · Time moved to the first recorded date.";
 }
 
 function setPlaying(value) {
@@ -184,11 +190,13 @@ canvas.addEventListener("click", (event) => {
 galaxyMenu.addEventListener("change", layout);
 packageMenu.addEventListener("change", () => {
   const node = packageMenu.value === "" ? null : nodes[Number(packageMenu.value)];
-  if (node && !node.visible) {
+  const timeMoved = Boolean(node && !node.visible);
+  if (timeMoved) {
+    setPlaying(false);
     time.value = node.born;
     updateTime();
   }
-  showPackage(node);
+  showPackage(node, timeMoved);
 });
 time.addEventListener("input", () => { setPlaying(false); updateTime(); });
 halfLife.addEventListener("input", updateTime);
@@ -200,15 +208,16 @@ play.addEventListener("click", () => {
 try {
   const response = await fetch("./snapshot.json");
   if (!response.ok) throw new Error("Snapshot unavailable");
-  data = await response.json();
+  const snapshot = await response.json();
+  data = {...snapshot, galaxies: snapshot.galaxies.filter((galaxy) => galaxy.stars.length > 0)};
   const stars = data.galaxies.flatMap((galaxy) => galaxy.stars);
   const edgeCount = data.galaxies.reduce((sum, galaxy) => sum + galaxy.edges.length, 0);
-  byId("snapshot").textContent = `Dictionary snapshot ${data.snapshot} · ${data.galaxies.length} galaxies · ${stars.length.toLocaleString()} sampled packages · ${edgeCount.toLocaleString()} dependency edges`;
+  byId("snapshot").textContent = `Dictionary snapshot ${data.snapshot} · ${data.galaxies.length} sampled galaxies · ${stars.length.toLocaleString()} sampled packages · ${edgeCount.toLocaleString()} dependency edges`;
   galaxyMenu.add(new Option("All galaxies", "all"));
   data.galaxies.forEach((galaxy, index) => {
     galaxyMenu.add(new Option(`${galaxy.name} (${galaxy.stars.length})`, index));
     const row = byId("coverage").insertRow();
-    for (const value of [galaxy.name, galaxy.stars.length, galaxy.edges.length]) {
+    for (const value of [galaxy.name, galaxy.stars.length, galaxy.edges.length, galaxy.source === "go-index" ? "Partial Go Index history" : "Sampled"]) {
       row.insertCell().textContent = value;
     }
   });

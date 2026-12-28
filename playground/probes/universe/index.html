@@ -23,7 +23,7 @@
     <a href="../#mcp-setup">MCP setup</a>
   </nav>
   <h1>Package Universe</h1>
-  <p>Follow a sample of real packages from their first registry releases. Dependency links use the snapshot; Leiden communities group packages into constellations.</p>
+  <p>Follow a sample of real packages from their earliest recorded dates. Go Index dates reflect module observations when registry histories are unavailable. Dependency links connect packages within the sample; Leiden communities group packages into constellations.</p>
   <p id="snapshot" role="status">Loading the dictionary snapshot…</p>
   <section aria-label="Universe controls" class="controls">
     <label>Galaxy <select id="galaxy" disabled></select></label>
@@ -31,20 +31,17 @@
     <label>Time <input id="time" type="range" disabled> <output id="date" for="time"></output></label>
     <label>Half-life <input id="half-life" type="range" min="30" max="3650" step="5" value="730"> <output id="duration" for="half-life"></output></label>
   </section>
-  <p class="hint">Half-life dims light and weakens forces as time passes after the latest recorded release. Select a star or choose a package to see its release details.</p>
+  <p class="hint">Half-life dims light and weakens forces as time passes after the latest recorded release. Select a star or choose a package to see its recorded dates. Choosing a package that appears later moves Time to its first recorded date.</p>
+  <label class="details">Package <select id="package" disabled></select></label>
   <div class="sky">
     <canvas id="sky" aria-label="Package dependency constellations"></canvas>
     <p class="hud"><output id="births">0</output> births · <output id="light">0</output> total light</p>
+    <p id="details" class="hud selection" aria-live="polite"></p>
   </div>
-  <section class="details" aria-labelledby="package-heading">
-    <h2 id="package-heading">Package details</h2>
-    <label>Package <select id="package" disabled></select></label>
-    <p id="details" aria-live="polite"></p>
-  </section>
   <details>
     <summary>Sample coverage by galaxy</summary>
     <table>
-      <thead><tr><th scope="col">Galaxy</th><th scope="col">Stars</th><th scope="col">Edges</th></tr></thead>
+      <thead><tr><th scope="col">Galaxy</th><th scope="col">Stars</th><th scope="col">Edges</th><th scope="col">Status</th></tr></thead>
       <tbody id="coverage"></tbody>
     </table>
   </details>
