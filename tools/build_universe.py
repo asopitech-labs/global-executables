@@ -12,6 +12,8 @@ from datetime import date
 from pathlib import Path
 import subprocess
 from threading import Condition
+from time import sleep
+from urllib.error import HTTPError, URLError
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote
 from urllib.request import urlopen
@@ -71,6 +73,18 @@ class Dictionary:
     def download(self, path, max_size):
         if not self.raw_url:
             raise ValueError(f"Missing local dictionary object: {path}")
+        for delay in (0.2, 0.8, None):
+            try:
+                return self.download_once(path, max_size)
+            except HTTPError as error:
+                if delay is None or (error.code != 429 and not 500 <= error.code < 600):
+                    raise
+            except (URLError, OSError):
+                if delay is None:
+                    raise
+            sleep(delay)
+
+    def download_once(self, path, max_size):
         reserved = max_size + 1
         with self.budget:
             while self.downloaded + self.in_flight + reserved > MAX_DOWNLOAD_BYTES:
