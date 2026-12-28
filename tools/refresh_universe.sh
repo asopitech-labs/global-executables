@@ -33,7 +33,7 @@ fallback = json.loads(staged.read_bytes())
 if (snapshot["version"] != 1 or len(snapshot["galaxies"]) != 26
         or not any(galaxy["stars"] for galaxy in snapshot["galaxies"])):
     raise ValueError("Invalid deployed universe snapshot")
-if snapshot["snapshot"] >= fallback["snapshot"]:
+if snapshot["snapshot"] > fallback["snapshot"]:
     staged.write_bytes(payload)
 PYCODE
       ;;

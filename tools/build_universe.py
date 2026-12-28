@@ -221,6 +221,14 @@ def assemble(records, snapshot, revision, limit):
         for star, cluster in zip(stars, membership, strict=True):
             star.append(cluster)
         galaxies.append({"name": label, "stars": stars, "edges": edges})
+    go = next(galaxy for galaxy in galaxies if galaxy["name"] == "Go")
+    if not go["stars"]:
+        # The checkpoint records index observations. It does not include dependency manifests.
+        seed = json.loads(Path(__file__).with_name("universe_go_seed.json").read_text())
+        if seed["through"][:10] <= snapshot:
+            go["source"] = "go-index"
+            go["stars"] = [[name, "go", first, last, version, cluster]
+                           for cluster, (name, first, last, version) in enumerate(seed["modules"][:limit])]
     return {"version": 1, "snapshot": snapshot, "revision": revision, "galaxies": galaxies}
 
 
