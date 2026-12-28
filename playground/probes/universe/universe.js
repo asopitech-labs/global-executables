@@ -28,7 +28,7 @@ function layout() {
   edges = [];
   labels = [];
   overview = galaxyMenu.value === "all";
-  const galaxies = overview ? data.galaxies.filter((galaxy) => galaxy.stars.length) : [data.galaxies[Number(galaxyMenu.value)]];
+  const galaxies = overview ? data.galaxies : [data.galaxies[Number(galaxyMenu.value)]];
   const columns = overview ? (width < 620 ? 3 : 5) : 1;
   const rows = Math.ceil(galaxies.length / columns);
   const cellWidth = width / columns;
@@ -208,15 +208,16 @@ play.addEventListener("click", () => {
 try {
   const response = await fetch("./snapshot.json");
   if (!response.ok) throw new Error("Snapshot unavailable");
-  data = await response.json();
+  const snapshot = await response.json();
+  data = {...snapshot, galaxies: snapshot.galaxies.filter((galaxy) => galaxy.stars.length > 0)};
   const stars = data.galaxies.flatMap((galaxy) => galaxy.stars);
   const edgeCount = data.galaxies.reduce((sum, galaxy) => sum + galaxy.edges.length, 0);
-  byId("snapshot").textContent = `Dictionary snapshot ${data.snapshot} · ${data.galaxies.filter((galaxy) => galaxy.stars.length).length} sampled galaxies · ${stars.length.toLocaleString()} sampled packages · ${edgeCount.toLocaleString()} dependency edges`;
+  byId("snapshot").textContent = `Dictionary snapshot ${data.snapshot} · ${data.galaxies.length} sampled galaxies · ${stars.length.toLocaleString()} sampled packages · ${edgeCount.toLocaleString()} dependency edges`;
   galaxyMenu.add(new Option("All galaxies", "all"));
   data.galaxies.forEach((galaxy, index) => {
-    if (galaxy.stars.length) galaxyMenu.add(new Option(`${galaxy.name} (${galaxy.stars.length})`, index));
+    galaxyMenu.add(new Option(`${galaxy.name} (${galaxy.stars.length})`, index));
     const row = byId("coverage").insertRow();
-    for (const value of [galaxy.name, galaxy.stars.length, galaxy.edges.length, galaxy.stars.length ? (galaxy.source === "go-index" ? "Partial Go Index history" : "Sampled") : "Awaiting dated records"]) {
+    for (const value of [galaxy.name, galaxy.stars.length, galaxy.edges.length, galaxy.source === "go-index" ? "Partial Go Index history" : "Sampled"]) {
       row.insertCell().textContent = value;
     }
   });
