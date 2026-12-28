@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-20T22:42:01.667502Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-27T02:14:54.808703Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "base64",
-      "requirement": "^0.22",
+      "requirement": "^0.23",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "getrandom",
-      "requirement": "^0.3",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
@@ -95,38 +95,57 @@
       "target": "cfg(target_os = \"android\")"
     },
     {
+      "name": "jni",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
       "name": "laranative",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "laranative",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "laranative-catalog",
+      "requirement": "^0.3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "laranative-catalog",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "laranative-dev-protocol",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "laranative-dev-protocol",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "laravel-rust",
-      "requirement": "^0.4.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "laravel-rust-core",
-      "requirement": "^0.4.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": true
     },
@@ -148,6 +167,19 @@
       "requirement": "^0.15",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-platform-verifier",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "serde",
@@ -182,7 +214,7 @@
     },
     {
       "name": "tauri-plugin-laranative",
-      "requirement": "^0.2.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": true
     },
@@ -246,13 +278,19 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "webpki-root-certs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,22 +8,53 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1",
-    "published_at": "2026-04-21T16:16:54.423275Z",
+    "version": "0.9.1",
+    "published_at": "2026-12-27T18:40:27.377144Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "0.9.1",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "criterion",
+      "name": "approx",
       "requirement": "^0.5",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "base64",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "crs-definitions",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dbase",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "glam",
-      "requirement": "^0.30",
+      "requirement": "^0.33",
       "kind": "runtime",
       "optional": false
     },
@@ -40,10 +71,34 @@
       "optional": false
     },
     {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "nom",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proj4rs-geodesic",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.41",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rustybuzz",
@@ -65,9 +120,16 @@
     },
     {
       "name": "shapefile",
-      "requirement": "^0.6",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "sqlite-wasm-rs",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
     },
     {
       "name": "thiserror",
@@ -92,13 +154,38 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yore",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

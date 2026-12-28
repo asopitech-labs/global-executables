@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.45",
-    "published_at": "2026-12-24T22:43:45.049629Z",
+    "version": "0.1.46",
+    "published_at": "2026-12-27T11:11:53.034552Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.45",
+  "dependency_version": "0.1.46",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -42,19 +42,25 @@
     },
     {
       "name": "harmos-protocol",
-      "requirement": "=0.1.45",
+      "requirement": "=0.1.46",
       "kind": "build",
       "optional": false
     },
     {
       "name": "harmos-protocol",
-      "requirement": "=0.1.45",
+      "requirement": "=0.1.46",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "harmos-runtime",
+      "requirement": "=0.1.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "harmos-sdk-derive",
-      "requirement": "=0.1.45",
+      "requirement": "=0.1.46",
       "kind": "runtime",
       "optional": false
     },
@@ -160,7 +166,8 @@
       "name": "wit-bindgen",
       "requirement": "=0.64.1",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "wit-component",
@@ -173,7 +180,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

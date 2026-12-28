@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0",
-    "published_at": "2026-12-17T21:01:55.518166Z",
+    "version": "0.11.1",
+    "published_at": "2026-12-27T16:47:43.142712Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.11.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-nats",
+      "requirement": "^0.53",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "async-trait",
       "requirement": "^0.1",
@@ -40,6 +46,12 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "http",
       "requirement": "^1.4",
       "kind": "build",
@@ -54,30 +66,48 @@
     {
       "name": "hyper-util",
       "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "k8s-device-plugin-core",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "k8s-device-plugin-dra-controller",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "k8s-device-plugin-dra-core",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "k8s-device-plugin-dra-fabric",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "k8s-device-plugin-proto",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "k8s-device-plugin-test",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.1",
       "kind": "build",
       "optional": false
     },
@@ -88,15 +118,15 @@
       "optional": false
     },
     {
-      "name": "k8s-quantity",
-      "requirement": "^0.10.0",
+      "name": "kube",
+      "requirement": "^5.2",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "kube",
-      "requirement": "^5.2",
-      "kind": "runtime",
+      "name": "nkeys",
+      "requirement": "^0.4",
+      "kind": "build",
       "optional": false
     },
     {
@@ -188,7 +218,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

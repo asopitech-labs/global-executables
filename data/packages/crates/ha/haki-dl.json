@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-06-11T16:27:50.047935Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-27T21:58:42.226430Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "brotli",
-      "requirement": "^8",
+      "requirement": "^9",
       "kind": "runtime",
       "optional": false
     },
@@ -82,23 +82,28 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hyper",
-      "requirement": "^1.10.1",
+      "requirement": "^1.13.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "hyper-util",
-      "requirement": "^0.1.20",
+      "requirement": "^0.1.22",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "interprocess",
-      "requirement": "^2.4",
+      "name": "if-addrs",
+      "requirement": "^0.14",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(windows)"
+      "optional": false
     },
     {
       "name": "md-5",
@@ -108,13 +113,13 @@
     },
     {
       "name": "mp4forge",
-      "requirement": "^0.8.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "nix",
-      "requirement": "^0.30.1",
+      "requirement": "^0.32",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
@@ -127,13 +132,19 @@
     },
     {
       "name": "reqwest",
-      "requirement": "^0.13.4",
+      "requirement": "^0.13.5",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "roxmltree",
-      "requirement": "^0.21.1",
+      "requirement": "^0.21.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "same-file",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -151,8 +162,8 @@
     },
     {
       "name": "tempfile",
-      "requirement": "^3",
-      "kind": "build",
+      "requirement": "^3.27",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -163,13 +174,13 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.52.1",
+      "requirement": "^1.55.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio-rustls",
-      "requirement": "^0.26.4",
+      "requirement": "^0.26.6",
       "kind": "runtime",
       "optional": true
     },
@@ -178,19 +189,13 @@
       "requirement": "^0.3.3",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "zstd",
-      "requirement": "^0.13",
-      "kind": "build",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

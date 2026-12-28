@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.2",
-    "published_at": "2026-12-18T23:33:29.581151Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-27T17:21:14.482343Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,6 +41,55 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "embassy-futures",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"none\")"
+    },
+    {
+      "name": "embassy-sync",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"none\")"
+    },
+    {
+      "name": "embassy-time",
+      "requirement": "^0.5.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"none\")"
+    },
+    {
+      "name": "embassy-time-driver",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"none\")"
+    },
+    {
+      "name": "embassy-time-queue-utils",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"none\")"
+    },
+    {
+      "name": "embassy-usb",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"none\")"
+    },
+    {
+      "name": "embassy-usb-synopsys-otg",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"none\")"
     },
     {
       "name": "embedded-alloc",
@@ -138,6 +187,12 @@
       "target": "cfg(not(target_os = \"none\"))"
     },
     {
+      "name": "mseq_tracks",
+      "requirement": "^4.0.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "objshelf",
       "requirement": "^0.1.0",
       "kind": "runtime",
@@ -149,6 +204,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_os = \"none\"))"
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10.5",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "rand_core",
@@ -210,13 +271,19 @@
       "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "^1.2.3",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

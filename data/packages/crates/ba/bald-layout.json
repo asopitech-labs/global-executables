@@ -8,18 +8,391 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1",
-    "published_at": "2026-12-17T05:09:58.213012Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-27T08:54:26.892699Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.103",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-args-diagnostics",
+      "requirement": "^8.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-args-elf",
+      "requirement": "^36.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-arm-exidx",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-arm-mapping",
+      "requirement": "^14.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-arm-purecode",
+      "requirement": "^36.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-bb-jumps",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-branch-chain",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-dynamic",
+      "requirement": "^12.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-elf-arm",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-elf-types",
+      "requirement": "^3.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-error",
+      "requirement": "^1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-error-core",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-got-key",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-got-reach",
+      "requirement": "^19.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-cache-state",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-storage",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-types",
+      "requirement": "^30.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-join",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-assign",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-bin",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-bin-core",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-bin-types",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-build-options",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-dyn-scan",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-dyn-version-nodes",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-dyn-weak",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-errata",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-merge-types",
+      "requirement": "^17.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-options",
+      "requirement": "^35.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-placement",
+      "requirement": "^29.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-records",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-relax",
+      "requirement": "^19.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-relax-drift",
+      "requirement": "^24.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-relax-loongarch64",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-relr-plan",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-retain",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-script-merge",
+      "requirement": "^15.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-script-regions",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-script-types",
+      "requirement": "^26.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-settle",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-shape",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-types",
+      "requirement": "^29.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-unwind",
+      "requirement": "^24.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-veneer",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-layout-veneer-view",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-output-io",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-par",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-plt-unwind",
+      "requirement": "^20.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-plt-unwind-types",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-ppc64-toc-plan",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-ppc64-tocs",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-rayon",
+      "requirement": "^1.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-reloc-recovery",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-relr-collect",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-resolve-types",
+      "requirement": "^27.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-script-class-spill",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-script-class-spill-types",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-script-type-choices",
+      "requirement": "^24.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-veneer-calls",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-veneer-islands",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

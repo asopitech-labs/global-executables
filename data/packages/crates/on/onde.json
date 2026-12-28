@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.5.1",
-    "published_at": "2026-12-25T13:39:53.274080Z",
+    "version": "1.8.0",
+    "published_at": "2026-12-27T11:52:10.875855Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.7.0",
+  "dependency_version": "1.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -146,35 +146,35 @@
     },
     {
       "name": "onde-mistralrs-core",
-      "requirement": "^0.9.6",
+      "requirement": "^0.9.7",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"android\")"
     },
     {
       "name": "onde-mistralrs-core",
-      "requirement": "^0.9.6",
+      "requirement": "^0.9.7",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"ios\")"
     },
     {
       "name": "onde-mistralrs-core",
-      "requirement": "^0.9.6",
+      "requirement": "^0.9.7",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"tvos\")"
     },
     {
       "name": "onde-mistralrs-core",
-      "requirement": "^0.9.6",
+      "requirement": "^0.9.7",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"visionos\")"
     },
     {
       "name": "onde-mistralrs-core",
-      "requirement": "^0.9.6",
+      "requirement": "^0.9.7",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"watchos\")"
@@ -184,6 +184,13 @@
       "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -202,6 +209,13 @@
       "requirement": "^0.4.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sys-locale",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "thiserror",
@@ -237,6 +251,13 @@
     {
       "name": "uniffi",
       "requirement": "=0.31.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.30.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -281,7 +302,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

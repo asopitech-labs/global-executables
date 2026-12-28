@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.1.0",
-    "published_at": "2026-08-08T07:52:02.873749Z",
+    "version": "2.0.0",
+    "published_at": "2026-12-27T22:29:33.993503Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.1.0",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "crossbeam-channel",
       "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": false
     },
@@ -58,23 +64,35 @@
       "optional": false
     },
     {
+      "name": "un-link-session",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "un-motion-frame",
-      "requirement": "^1.1.0",
+      "requirement": "=1.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "un-motion-frame",
+      "requirement": "=2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "zenoh",
-      "requirement": "^1.9",
-      "kind": "runtime",
-      "optional": true
+      "name": "un-motion-frame-zenoh",
+      "requirement": "=1.1.0",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

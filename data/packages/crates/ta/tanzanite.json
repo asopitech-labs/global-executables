@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-24T12:14:43.878921Z",
+    "version": "0.5.1",
+    "published_at": "2026-12-27T09:16:26.345144Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,65 @@
       "optional": false
     },
     {
+      "name": "axum",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "opentelemetry-proto",
+      "requirement": "^0.33.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "percent-encoding",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "reqwest",
@@ -53,6 +108,12 @@
       "optional": true
     },
     {
+      "name": "serde_yaml",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -65,6 +126,18 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "build",
@@ -77,17 +150,53 @@
       "optional": true
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tonic",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "url",
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

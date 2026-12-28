@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-26T14:40:49.564340Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-27T21:23:40.724985Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,42 +40,42 @@
       "requirement": "^0.139",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), target_endian = \"little\", target_pointer_width = \"64\", any(windows, target_os = \"macos\", target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\", target_os = \"illumos\")))"
     },
     {
       "name": "cranelift-frontend",
       "requirement": "^0.139",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), target_endian = \"little\", target_pointer_width = \"64\", any(windows, target_os = \"macos\", target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\", target_os = \"illumos\")))"
     },
     {
       "name": "cranelift-jit",
       "requirement": "^0.139",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), target_endian = \"little\", target_pointer_width = \"64\", any(windows, target_os = \"macos\", target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\", target_os = \"illumos\")))"
     },
     {
       "name": "cranelift-module",
       "requirement": "^0.139",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), target_endian = \"little\", target_pointer_width = \"64\", any(windows, target_os = \"macos\", target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\", target_os = \"illumos\")))"
     },
     {
       "name": "cranelift-native",
       "requirement": "^0.139",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), any(windows, all(unix, not(target_vendor = \"apple\")), target_os = \"macos\")))"
+      "target": "cfg(all(any(target_arch = \"x86_64\", target_arch = \"aarch64\"), target_endian = \"little\", target_pointer_width = \"64\", any(windows, target_os = \"macos\", target_os = \"linux\", target_os = \"android\", target_os = \"freebsd\", target_os = \"netbsd\", target_os = \"openbsd\", target_os = \"illumos\")))"
     },
     {
-      "name": "gpu-allocator",
-      "requirement": "^0.28",
+      "name": "dispatch2",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(any(windows, all(unix, not(target_vendor = \"apple\"))))"
+      "target": "cfg(all(target_vendor = \"apple\", not(target_os = \"watchos\")))"
     },
     {
       "name": "half",
@@ -84,15 +84,8 @@
       "optional": false
     },
     {
-      "name": "libloading",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(all(any(target_os = \"linux\", windows), target_pointer_width = \"64\"))"
-    },
-    {
       "name": "mibri-macros",
-      "requirement": "^0.6.0",
+      "requirement": "=1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -136,26 +129,13 @@
       "requirement": "^0.6",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "spirv",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "winit",
-      "requirement": "^0.30",
-      "kind": "build",
-      "optional": false,
-      "target": "cfg(any(windows, target_os = \"macos\", all(unix, not(target_vendor = \"apple\"), not(target_os = \"android\"))))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

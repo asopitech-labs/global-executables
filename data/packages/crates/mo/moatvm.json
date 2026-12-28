@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "moatvm",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-27T09:58:59.165232Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.2.0",
+    "published_at": "2026-12-27T13:46:15.319641Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.2.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "moatvm-log",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moatvm-policy",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moatvm-rootfs",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moatvm-session",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moatvm-vmd",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"macos\"))"
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.49",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.230",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

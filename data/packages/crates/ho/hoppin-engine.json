@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.21",
-    "published_at": "2026-12-27T01:28:30.717010Z",
+    "version": "0.8.25",
+    "published_at": "2026-12-27T15:48:02.107222Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.21",
+  "dependency_version": "0.8.25",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,6 +29,12 @@
     },
     {
       "name": "arrow-cast",
+      "requirement": "^60",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arrow-ipc",
       "requirement": "^60",
       "kind": "runtime",
       "optional": false
@@ -52,6 +58,12 @@
       "optional": true
     },
     {
+      "name": "bzip2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "chrono",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -66,6 +78,18 @@
     {
       "name": "csv",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "delharc",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dta",
+      "requirement": "^0.6",
       "kind": "runtime",
       "optional": false
     },
@@ -100,44 +124,56 @@
       "optional": false
     },
     {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hoppin-core",
-      "requirement": "^0.8.21",
+      "requirement": "^0.8.25",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-csv",
-      "requirement": "^0.8.21",
+      "requirement": "^0.8.25",
       "kind": "build",
       "optional": false
     },
     {
       "name": "hoppin-csv",
-      "requirement": "^0.8.21",
+      "requirement": "^0.8.25",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-db",
-      "requirement": "^0.8.21",
+      "requirement": "^0.8.25",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-encoding",
-      "requirement": "^0.8.21",
+      "requirement": "^0.8.25",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-excel",
-      "requirement": "^0.8.21",
+      "requirement": "^0.8.25",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hoppin-snowflake",
-      "requirement": "^0.8.21",
+      "requirement": "^0.8.25",
       "kind": "runtime",
       "optional": false
     },
@@ -166,6 +202,12 @@
       "optional": true
     },
     {
+      "name": "lzma-rust2",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "md-5",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -183,6 +225,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "object_store",
@@ -212,6 +260,12 @@
     {
       "name": "regex",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rsfbclient",
+      "requirement": "^0.31",
       "kind": "runtime",
       "optional": false
     },
@@ -252,6 +306,18 @@
       "optional": false
     },
     {
+      "name": "sas7bdat",
+      "requirement": "^0.10.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scylla",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
@@ -266,6 +332,12 @@
     {
       "name": "serde_json",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sevenz-rust2",
+      "requirement": "^0.21.6",
       "kind": "runtime",
       "optional": false
     },
@@ -288,8 +360,20 @@
       "optional": false
     },
     {
+      "name": "suppaftp",
+      "requirement": "^13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sysinfo",
       "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -318,8 +402,26 @@
       "optional": false
     },
     {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "webpki-roots",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": false
     }
@@ -328,7 +430,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.2",
-    "published_at": "2026-07-30T22:13:13.137497Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-27T06:40:38.270449Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.2",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aes",
       "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "allocation-counter",
@@ -31,7 +31,7 @@
       "name": "cbc",
       "requirement": "^0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "criterion",
@@ -49,7 +49,7 @@
       "name": "des",
       "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "hex",
@@ -61,24 +61,31 @@
       "name": "hmac",
       "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "md-5",
       "requirement": "^0.10",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "pbkdf2",
       "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "pkcs8",
       "requirement": "^0.10",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -91,11 +98,11 @@
       "name": "rand",
       "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "rustls-pemfile",
-      "requirement": "^2.2",
+      "name": "rustls-pki-types",
+      "requirement": "^1.14.1",
       "kind": "runtime",
       "optional": false
     },
@@ -115,19 +122,25 @@
       "name": "sha1",
       "requirement": "^0.10",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "simdutf8",
       "requirement": "^0.1.5",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "thiserror",
@@ -146,7 +159,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

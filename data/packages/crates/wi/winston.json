@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.2",
-    "published_at": "2026-04-11T01:20:41.896455Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-27T10:55:27.819824Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.2",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "arc-swap",
+      "requirement": "^1.7",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "chrono",
       "requirement": "^0.4.38",
@@ -34,6 +40,18 @@
       "optional": false
     },
     {
+      "name": "event-listener",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "log",
       "requirement": "^0.4.28",
       "kind": "runtime",
@@ -41,7 +59,7 @@
     },
     {
       "name": "logform",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
@@ -50,6 +68,12 @@
       "requirement": "^0.12.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "paste",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -70,14 +94,32 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "whatwg_streams",
+      "requirement": "=0.1.0-alpha.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "winston_file",
-      "requirement": "^0.3.1",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "winston_streams",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "winston_transport",
-      "requirement": "^0.7.1",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     }
@@ -86,7 +128,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

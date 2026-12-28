@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.18.16",
-    "published_at": "2026-12-26T15:27:29.068093Z",
+    "version": "0.18.17",
+    "published_at": "2026-12-27T14:02:54.019501Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.18.16",
+  "dependency_version": "0.18.17",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -32,12 +32,6 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "axum-server",
-      "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "bsv-rs",
@@ -82,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "hyper",
+      "requirement": "^1.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hyper-util",
       "requirement": "^0.1.20",
       "kind": "runtime",
@@ -92,6 +92,13 @@
       "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -130,6 +137,12 @@
       "optional": false
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tower",
       "requirement": "^0.5",
       "kind": "build",
@@ -164,7 +177,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "pcre2-oxide-jit",
+  "first_version": {
+    "version": "0.1.6",
+    "published_at": "2026-12-27T23:45:25.859742Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.6",
+    "published_at": "2026-12-27T23:45:25.859742Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.6",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "cranelift-codegen",
+      "requirement": "^0.135.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_arch = \"x86_64\", any(windows, target_os = \"linux\", target_os = \"macos\")), all(target_arch = \"aarch64\", any(target_os = \"linux\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "cranelift-frontend",
+      "requirement": "^0.135.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_arch = \"x86_64\", any(windows, target_os = \"linux\", target_os = \"macos\")), all(target_arch = \"aarch64\", any(target_os = \"linux\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "cranelift-native",
+      "requirement": "^0.135.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(all(target_arch = \"x86_64\", any(windows, target_os = \"linux\", target_os = \"macos\")), all(target_arch = \"aarch64\", any(target_os = \"linux\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, any(all(target_arch = \"x86_64\", any(target_os = \"linux\", target_os = \"macos\")), all(target_arch = \"aarch64\", any(target_os = \"linux\", target_os = \"macos\")))))"
+    },
+    {
+      "name": "pcre2-oxide",
+      "requirement": "=0.1.6",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

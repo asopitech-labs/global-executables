@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.4.0",
-    "published_at": "2026-12-26T21:48:58.586151Z",
+    "version": "1.8.1",
+    "published_at": "2026-12-28T01:23:28.140320Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.4.0",
+  "dependency_version": "1.8.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,8 +40,32 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "=0.2.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hex",
       "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http",
+      "requirement": "=1.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httparse",
+      "requirement": "=1.10.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "=0.44.0",
       "kind": "runtime",
       "optional": false
     },
@@ -51,6 +75,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "rustls",
+      "requirement": "=0.23.49",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "secp256k1",
@@ -87,13 +117,37 @@
       "requirement": "^2.0.18",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "=1.54.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "=0.26.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "=2.5.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "=1.0.12",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

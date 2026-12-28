@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2025-04-23T17:07:08.673235Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-27T10:49:37.099552Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,19 +23,25 @@
     },
     {
       "name": "capnp",
-      "requirement": "^0.21.0",
+      "requirement": "^0.28.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "capnpc",
-      "requirement": "^0.21.0",
+      "requirement": "^0.28.0",
       "kind": "development",
       "optional": false
     },
     {
       "name": "caracat",
-      "requirement": "^1.4.2",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.41",
       "kind": "runtime",
       "optional": false
     },
@@ -64,14 +70,20 @@
       "optional": false
     },
     {
-      "name": "hyperloglog",
-      "requirement": "^1.0.2",
+      "name": "ipnet",
+      "requirement": "^2.10.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "nanoid",
-      "requirement": "^0.4.0",
+      "name": "metrics",
+      "requirement": "^0.25.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "metrics-exporter-prometheus",
+      "requirement": "^0.19.0",
       "kind": "runtime",
       "optional": false
     },
@@ -83,8 +95,32 @@
     },
     {
       "name": "rdkafka",
-      "requirement": "^0.37.0",
+      "requirement": "^0.40.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.140",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.10",
+      "kind": "build",
       "optional": false
     },
     {
@@ -104,13 +140,19 @@
       "requirement": "^0.3.19",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

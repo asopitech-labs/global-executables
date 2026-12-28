@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.50",
-    "published_at": "2026-12-19T07:46:44.630581Z",
+    "version": "0.3.52",
+    "published_at": "2026-12-27T07:48:36.660198Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.50",
+  "dependency_version": "0.3.52",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,14 @@
       "optional": false
     },
     {
+      "name": "coshamo",
+      "requirement": "^0.3.52",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "dctap",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
@@ -34,8 +40,15 @@
       "optional": false
     },
     {
+      "name": "libtest-mimic",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "mie",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
@@ -47,31 +60,31 @@
     },
     {
       "name": "prefixmap",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rudof_config",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rudof_iri",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rudof_rdf",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rudof_viz",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
@@ -82,20 +95,27 @@
       "optional": false
     },
     {
+      "name": "serde_json",
+      "requirement": "^1.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "shacl",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "shex_ast",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "shex_validation",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
@@ -107,7 +127,7 @@
     },
     {
       "name": "sparql_service",
-      "requirement": "^0.3.50",
+      "requirement": "^0.3.52",
       "kind": "runtime",
       "optional": false
     },
@@ -128,25 +148,13 @@
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "tracing",
-      "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tracing-test",
-      "requirement": "^0.2.5",
-      "kind": "build",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

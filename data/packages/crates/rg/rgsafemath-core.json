@@ -8,18 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.13.0",
-    "published_at": "2026-12-25T02:27:07.492313Z",
+    "version": "0.14.1",
+    "published_at": "2026-12-27T22:57:01.102508Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.13.0",
+  "dependency_version": "0.14.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "criterion",
       "requirement": "^0.8",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
     },
     {
       "name": "ndarray",
@@ -37,13 +38,15 @@
       "name": "proptest",
       "requirement": "^1.6",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_os = \"wasi\"))"
     },
     {
       "name": "rayon",
       "requirement": "^1.12",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "serde",
@@ -56,7 +59,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

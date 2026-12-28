@@ -8,16 +8,35 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-25T20:44:49.957264Z",
+    "version": "0.5.1",
+    "published_at": "2026-12-27T06:24:50.926753Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "fs2",
       "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "miniz_oxide",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
@@ -28,17 +47,30 @@
       "optional": false
     },
     {
+      "name": "sha1-checked",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "winresource",
+      "requirement": "^0.1",
+      "kind": "development",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

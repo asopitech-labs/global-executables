@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.32.2",
-    "published_at": "2026-12-13T07:44:30.311698Z",
+    "version": "0.34.0",
+    "published_at": "2026-12-27T22:00:07.299001Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.32.2",
+  "dependency_version": "0.34.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -24,6 +24,12 @@
     {
       "name": "flate2",
       "requirement": "=1.1.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "=0.4.4",
       "kind": "runtime",
       "optional": false
     },
@@ -94,6 +100,12 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "=3.27.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "time",
       "requirement": "=0.3.51",
       "kind": "runtime",
@@ -101,20 +113,26 @@
     },
     {
       "name": "tinytop-collectors",
-      "requirement": "=0.32.2",
+      "requirement": "=0.34.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tinytop-link",
+      "requirement": "=0.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tinytop-store",
-      "requirement": "=0.32.2",
+      "requirement": "=0.34.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tinytop-types",
-      "requirement": "=0.32.2",
-      "kind": "build",
+      "requirement": "=0.34.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -134,7 +152,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

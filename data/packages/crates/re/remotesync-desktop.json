@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-26T00:38:44.155869Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-27T10:31:59.686555Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -25,7 +25,7 @@
       "name": "ashpd",
       "requirement": "^0.14",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
@@ -88,7 +88,7 @@
       "name": "gtk",
       "requirement": "^0.19",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
@@ -115,13 +115,13 @@
       "name": "muda",
       "requirement": "^0.22",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "muda",
       "requirement": "^0.22",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
@@ -129,6 +129,13 @@
       "requirement": "^0.48.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "notify-rust",
+      "requirement": "^4.11.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "objc2",
@@ -139,6 +146,13 @@
     },
     {
       "name": "objc2-app-kit",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-audio-toolbox",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false,
@@ -229,6 +243,20 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "png",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "png",
+      "requirement": "^0.18",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "postcard",
       "requirement": "^1.2.0",
       "kind": "runtime",
@@ -238,31 +266,31 @@
       "name": "raw-window-handle",
       "requirement": "^0.6",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "raw-window-handle",
       "requirement": "^0.6",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
       "name": "remotesync-coord",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "remotesync-core",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "remotesync-input",
-      "requirement": "^0.3.0",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -276,14 +304,14 @@
       "name": "rfd",
       "requirement": "^0.18",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "rfd",
       "requirement": "^0.18",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
@@ -309,14 +337,14 @@
       "name": "softbuffer",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "softbuffer",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(windows)"
     },
     {
@@ -347,7 +375,7 @@
       "name": "unsafe-libopus",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "windows",
@@ -360,7 +388,7 @@
       "name": "winit",
       "requirement": "^0.30",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "x11rb",
@@ -374,7 +402,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

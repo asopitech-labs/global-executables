@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.21.1",
-    "published_at": "2026-12-26T01:53:52.949208Z",
+    "version": "0.22.1",
+    "published_at": "2026-12-28T01:51:09.990168Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.21.1",
+  "dependency_version": "0.22.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-executor",
       "requirement": "^1.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
       "kind": "runtime",
       "optional": true
     },
@@ -54,21 +60,33 @@
     },
     {
       "name": "rexc-buffer",
-      "requirement": "^0.21.1",
+      "requirement": "^0.22.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rexc-decl",
-      "requirement": "^0.21.1",
+      "requirement": "^0.22.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rexc-macros",
-      "requirement": "^0.21.1",
+      "requirement": "^0.22.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "wasm-bindgen",
@@ -89,7 +107,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,24 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-25T17:29:06.963173Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-27T21:24:09.473428Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arboard",
       "requirement": "^3.7.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_a11y",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_app",
@@ -37,19 +39,22 @@
       "name": "bevy_asset",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_camera",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_clipboard",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_color",
@@ -61,7 +66,8 @@
       "name": "bevy_core_pipeline",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_derive",
@@ -73,7 +79,8 @@
       "name": "bevy_diagnostic",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_ecs",
@@ -85,7 +92,8 @@
       "name": "bevy_image",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_input",
@@ -103,43 +111,50 @@
       "name": "bevy_math",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_mesh",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_render",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_sprite_render",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_text",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_time",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_transform",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_ui",
@@ -151,7 +166,8 @@
       "name": "bevy_ui_render",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bevy_window",
@@ -163,13 +179,21 @@
       "name": "bevy_winit",
       "requirement": "^0.20.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "burn",
       "requirement": "^0.22.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "burn",
+      "requirement": "^0.22.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "bzip2",
@@ -181,19 +205,22 @@
       "name": "clap",
       "requirement": "^4.6.10",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "clap_complete",
       "requirement": "^4.6.12",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "clap_mangen",
       "requirement": "^0.3.4",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "dom_query",
@@ -256,10 +283,18 @@
       "optional": false
     },
     {
+      "name": "jiff",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "linebender_resource_handle",
       "requirement": "^0.1.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "nucleo-matcher",
@@ -284,6 +319,20 @@
       "requirement": "^1.2.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "plurimus",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "plurimus",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "pytorch-reader",
@@ -313,7 +362,8 @@
       "name": "rodio",
       "requirement": "^0.23.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "rust-i18n",
@@ -337,7 +387,8 @@
       "name": "rustls",
       "requirement": "^0.23.48",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "safetensors",
@@ -374,7 +425,8 @@
       "name": "skrifa",
       "requirement": "^0.44.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "symphonia",
@@ -386,7 +438,8 @@
       "name": "sys-locale",
       "requirement": "^0.3.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tar",
@@ -416,13 +469,15 @@
       "name": "tracing-log",
       "requirement": "^0.2.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "tracing-subscriber",
       "requirement": "^0.3.23",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "unicode-width",
@@ -434,7 +489,8 @@
       "name": "ureq",
       "requirement": "^3.6.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "url",
@@ -443,10 +499,24 @@
       "optional": false
     },
     {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2.130",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "winit",
       "requirement": "^0.30.13",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "winresource",
@@ -472,7 +542,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

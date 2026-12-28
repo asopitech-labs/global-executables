@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.3",
-    "published_at": "2026-12-04T21:49:50.678070Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-27T02:37:50.588752Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.3",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -21,6 +21,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "rightkit-app-cli",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "rightkit-app-host",
@@ -36,8 +42,20 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
+      "name": "rightkit-credentials",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rightkit-crypto",
       "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rightkit-device-link-core",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -49,7 +67,7 @@
     },
     {
       "name": "rightkit-remote-gateway",
-      "requirement": "^0.1.4",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -67,17 +85,23 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.53.3",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-12-12T09:54:06.793903Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-27T12:24:13.455434Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bytes",
       "requirement": "^1.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-timer",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": false
     },
@@ -44,13 +50,31 @@
       "requirement": "^1.6.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "quinn",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

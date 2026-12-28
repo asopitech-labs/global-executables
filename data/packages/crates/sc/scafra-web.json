@@ -8,16 +8,88 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-snapshot.1",
-    "published_at": "2026-10-07T20:51:09.986936Z",
+    "version": "2.0.0",
+    "published_at": "2026-12-27T16:14:16.213096Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-snapshot.1",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "axum",
       "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "form_urlencoded",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "h3",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "h3-quinn",
+      "requirement": "^0.0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "httpdate",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1.21",
       "kind": "runtime",
       "optional": false
     },
@@ -34,28 +106,64 @@
       "optional": false
     },
     {
-      "name": "scafra-actuator",
-      "requirement": "^0.1.0-snapshot.1",
+      "name": "pin-project-lite",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "quinn",
+      "requirement": "^0.11.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls-webpki",
+      "requirement": "^0.103.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "scafra-actuator",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "scafra-core",
-      "requirement": "^0.1.0-snapshot.1",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "scafra-dev",
+      "requirement": "^2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "scafra-foundation",
-      "requirement": "^0.1.0-snapshot.1",
+      "requirement": "^2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "scafra-security",
-      "requirement": "^0.1.0-snapshot.1",
+      "name": "scafra-openapi",
+      "requirement": "^2.0.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "scafra-security",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -70,6 +178,30 @@
       "optional": false
     },
     {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_path_to_error",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_urlencoded",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -78,8 +210,20 @@
     {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tower",
@@ -110,7 +254,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

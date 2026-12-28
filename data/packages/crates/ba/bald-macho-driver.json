@@ -8,18 +8,374 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1",
-    "published_at": "2026-12-17T05:19:58.298981Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-27T08:30:34.804949Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1.0.103",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-args-common",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-args-diagnostics",
+      "requirement": "^8.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-args-macho",
+      "requirement": "^15.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-elf-replace-spaced",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-env",
+      "requirement": "^2.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-error",
+      "requirement": "^1.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-error-core",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-execution",
+      "requirement": "^3.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-fast-relink-commit",
+      "requirement": "^4.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-fast-relink-plan",
+      "requirement": "^14.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-fast-relink-probe",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-cache-state",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-file-name",
+      "requirement": "^2.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-fingerprint",
+      "requirement": "^26.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-input-load",
+      "requirement": "^20.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-atoms",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-coalesce",
+      "requirement": "^9.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-core",
+      "requirement": "^14.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-dependency-info",
+      "requirement": "^22.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-driver-dylibs",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-driver-ld64",
+      "requirement": "^10.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-driver-load",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-driver-lto",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-incr",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "bald-macho-incr-churn",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "bald-macho-incr-imports",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "bald-macho-incr-linkedit",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "bald-macho-incr-place",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "bald-macho-incr-read-ahead",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "bald-macho-incremental-fits",
+      "requirement": "^11.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-input",
+      "requirement": "^13.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-link",
+      "requirement": "^3.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-load-types",
+      "requirement": "^11.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-lto-settings",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-map",
+      "requirement": "^7.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-names-ahead",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-order-file",
+      "requirement": "^11.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-output-early",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-parent-umbrella",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-patch",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-patch-proof",
+      "requirement": "^3.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "bald-macho-read",
+      "requirement": "^5.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-rel",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-relink-probe",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-types",
+      "requirement": "^4.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-macho-write-signed",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-output-claim",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-output-io",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-output-retain",
+      "requirement": "^11.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-par",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-patch-ledger",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-rayon",
+      "requirement": "^1.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-relink-artifact",
+      "requirement": "^17.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-relink-reason",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-relink-reuse",
+      "requirement": "^16.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bald-timing",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1.3",
+      "kind": "runtime",
+      "optional": false
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "hashavatar-gpu",
+  "first_version": {
+    "version": "2.0.0",
+    "published_at": "2026-12-27T18:11:01.670310Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "2.0.0",
+    "published_at": "2026-12-27T18:11:01.670310Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "2.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "hashavatar-core",
+      "requirement": "^2.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "=1.0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"windows\", target_os = \"macos\"))"
+    },
+    {
+      "name": "sanitization",
+      "requirement": "^2.2.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"windows\", target_os = \"macos\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "=31.0.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"windows\", target_os = \"macos\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

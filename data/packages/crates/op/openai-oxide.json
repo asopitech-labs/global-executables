@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.17.0",
-    "published_at": "2026-08-22T15:34:33.036975Z",
+    "version": "0.18.0",
+    "published_at": "2026-12-27T18:03:35.156062Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.17.0",
+  "dependency_version": "0.18.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -66,6 +66,13 @@
       "optional": true
     },
     {
+      "name": "llm-resilience",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "mockito",
       "requirement": "^1",
       "kind": "build",
@@ -79,7 +86,7 @@
     },
     {
       "name": "openai-types",
-      "requirement": "^0.2.1",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -216,7 +223,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

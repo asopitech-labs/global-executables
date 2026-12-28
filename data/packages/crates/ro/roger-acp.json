@@ -8,34 +8,46 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.11",
-    "published_at": "2026-12-19T21:10:49.067132Z",
+    "version": "0.1.12",
+    "published_at": "2026-12-27T10:49:06.595993Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.11",
+  "dependency_version": "0.1.12",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "agent-client-protocol",
-      "requirement": "^5.9.0",
+      "requirement": "=5.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "agent-client-protocol-conductor",
-      "requirement": "^5.9.0",
+      "requirement": "=5.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "agent-client-protocol-polyfill",
-      "requirement": "^5.9.0",
+      "requirement": "=5.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "axum",
       "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blocking",
+      "requirement": "^1.7",
       "kind": "runtime",
       "optional": false
     },
@@ -52,6 +64,12 @@
       "optional": false
     },
     {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hyper",
       "requirement": "^1",
       "kind": "runtime",
@@ -64,10 +82,36 @@
       "optional": false
     },
     {
-      "name": "roger-client",
-      "requirement": "=0.1.11",
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "redb",
+      "requirement": "^5.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "roger-client",
+      "requirement": "=0.1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "roger-crypto",
+      "requirement": "=0.1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -88,9 +132,21 @@
       "optional": false
     },
     {
+      "name": "similar",
+      "requirement": "^3.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.22",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -104,13 +160,26 @@
       "requirement": "^0.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

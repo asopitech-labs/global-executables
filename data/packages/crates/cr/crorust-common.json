@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.3",
-    "published_at": "2026-12-22T12:59:49.328284Z",
+    "version": "0.0.4",
+    "published_at": "2026-12-27T04:13:45.400326Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.3",
+  "dependency_version": "0.0.4",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crorust-path-policy",
+      "requirement": "^0.0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -34,6 +40,12 @@
       "optional": true
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hex",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -46,16 +58,29 @@
       "optional": true
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "p384",
-      "requirement": "^0.13",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "pem",
-      "requirement": "^3.0",
+      "name": "pem-rfc7468",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "rasn",
@@ -88,8 +113,14 @@
       "optional": true
     },
     {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -102,7 +133,7 @@
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -134,7 +165,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]

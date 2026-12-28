@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-26T18:45:31.085830Z",
+    "version": "0.4.1",
+    "published_at": "2026-12-27T22:31:01.187013Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -42,18 +42,24 @@
     {
       "name": "crc32fast",
       "requirement": "^1",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
-      "name": "futures",
+      "name": "futures-util",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "lzma-rs",
-      "requirement": "^0.3",
+      "name": "lzma-rust2",
+      "requirement": "^0.27",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "lzma-rust2",
+      "requirement": "^0.27",
       "kind": "runtime",
       "optional": false
     },
@@ -130,6 +136,12 @@
       "optional": false
     },
     {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "webpki-root-certs",
       "requirement": "^1",
       "kind": "runtime",
@@ -140,6 +152,12 @@
       "name": "wiremock",
       "requirement": "^0.6",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -159,7 +177,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-27T12:20:06.418738Z",
+      "collected_at": "2026-12-28T14:44:14.283883Z",
       "method": "crates-io-database-dump"
     }
   ]
