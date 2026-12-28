@@ -52,7 +52,7 @@ GALAXIES = {
 MAX_BYTES = 1024 * 1024
 MAX_RECORD_BYTES = 2 * 1024 * 1024
 MAX_DOWNLOAD_BYTES = 64 * 1024 * 1024
-SAMPLE_PER_REGISTRY = 320
+SAMPLE_PER_REGISTRY = 480
 SEED_PER_REGISTRY = SAMPLE_PER_REGISTRY // 2
 MAX_EDGES = 20000
 
@@ -189,7 +189,7 @@ def add_dependency_targets(dictionary, records):
 def assemble(records, snapshot, revision, limit):
     galaxies = []
     for label, registries in GALAXIES.items():
-        stars, edges = [], []
+        stars, edges, dependencies = [], [], []
         for registry in registries:
             index = {}
             selected = records.get(registry, [])[:limit]
@@ -202,6 +202,11 @@ def assemble(records, snapshot, revision, limit):
                     continue
                 index[key] = len(stars)
                 stars.append([name, registry, first, last, (record.get("last_version") or {}).get("version")])
+                dependencies.append(
+                    [record["dependency_version"], dict(sorted(Counter(
+                        dep["kind"] for dep in record["dependencies"]
+                    ).items()))] if record["dependency_status"] == "known" else None
+                )
             pairs = set()
             for record in selected:
                 source = index.get(normalize(registry, record["package"]))
@@ -220,12 +225,13 @@ def assemble(records, snapshot, revision, limit):
             membership = list(range(len(stars)))
         for star, cluster in zip(stars, membership, strict=True):
             star.append(cluster)
-        galaxies.append({"name": label, "stars": stars, "edges": edges})
+        galaxies.append({"name": label, "stars": stars, "edges": edges, "dependencies": dependencies})
     go = next(galaxy for galaxy in galaxies if galaxy["name"] == "Go")
     if not go["stars"]:
         # The checkpoint records index observations. It does not include dependency manifests.
         seed = json.loads(Path(__file__).with_name("universe_go_seed.json").read_text())
         if seed["through"][:10] <= snapshot:
+            go.pop("dependencies")
             go["source"] = "go-index"
             go["stars"] = [[name, "go", first, last, version, cluster]
                            for cluster, (name, first, last, version) in enumerate(seed["modules"][:limit])]
