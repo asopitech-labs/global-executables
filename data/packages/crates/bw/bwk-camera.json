@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "bwk-camera",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-28T08:37:13.878736Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-28T08:37:13.878736Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bwk-error",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bwk-qr",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flume",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.20",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nokhwa",
+      "requirement": "=0.10.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "nokhwa-bindings-macos",
+      "requirement": "=0.2.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "v4l",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.32.1",
-    "published_at": "2026-12-24T04:23:44.370364Z",
+    "version": "0.33.0",
+    "published_at": "2026-12-28T15:41:58.303691Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.32.1",
+  "dependency_version": "0.33.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,6 +22,13 @@
       "optional": false
     },
     {
+      "name": "mimalloc",
+      "requirement": "^3.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"musl\")"
+    },
+    {
       "name": "toml",
       "requirement": "^1.2",
       "kind": "runtime",
@@ -29,7 +36,7 @@
     },
     {
       "name": "tree-sitter",
-      "requirement": "^0.26",
+      "requirement": "^0.27",
       "kind": "runtime",
       "optional": false
     },
@@ -44,7 +51,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

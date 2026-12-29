@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-23T19:27:47.288502Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-29T00:12:45.440861Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"macos\"))"
+    },
     {
       "name": "clap",
       "requirement": "^4.6",
@@ -25,25 +32,29 @@
       "name": "gimli",
       "requirement": "^0.34",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "mtl-rs",
       "requirement": "^0.5",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "object",
       "requirement": "^0.40",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "regex",
       "requirement": "^1.13",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "serde",
@@ -68,7 +79,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

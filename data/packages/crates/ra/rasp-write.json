@@ -8,23 +8,48 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.6",
-    "published_at": "2026-12-22T20:04:51.764683Z",
+    "version": "0.1.7",
+    "published_at": "2026-12-28T20:58:44.068505Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.6",
+  "dependency_version": "0.1.7",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "ignore",
+      "requirement": "^0.4.30",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "nix",
       "requirement": "^0.32",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rayon",
+      "requirement": "^1.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "similar",
+      "requirement": "^3.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tempfile",
-      "requirement": "^3.20",
+      "requirement": "^3.23",
       "kind": "runtime",
       "optional": false
     },
@@ -54,7 +79,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

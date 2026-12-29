@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-10-26T06:27:19.389297Z",
+    "version": "0.6.2",
+    "published_at": "2026-12-28T14:45:59.031788Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.6.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -101,6 +101,20 @@
       "optional": false
     },
     {
+      "name": "tree-sitter",
+      "requirement": "^0.27.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
+      "name": "tree-sitter-c",
+      "requirement": "^0.24.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(unix, windows))"
+    },
+    {
       "name": "tungstenite",
       "requirement": "^0.29",
       "kind": "build",
@@ -136,7 +150,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

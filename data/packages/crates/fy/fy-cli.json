@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-24T20:34:17.664711Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-29T00:06:49.364689Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,26 +34,51 @@
       "optional": false
     },
     {
+      "name": "ctrlc",
+      "requirement": "^3.5.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "executable-path",
       "requirement": "^1.0.1",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "fy-lint",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fy-live",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "fy-lsp",
-      "requirement": "^0.1.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fy-runtime",
-      "requirement": "^0.1.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "fy-runtime",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_arch = \"aarch64\", target_arch = \"x86_64\"))"
+    },
+    {
       "name": "fy-syntax",
-      "requirement": "^0.1.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -84,7 +109,7 @@
     {
       "name": "tempfile",
       "requirement": "^3.27.0",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     }
   ],
@@ -92,7 +117,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

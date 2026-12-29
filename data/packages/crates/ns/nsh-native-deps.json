@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-11-26T06:10:54.976253Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-28T05:34:44.623906Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,26 @@
       "optional": false
     },
     {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "clap",
       "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "md-5",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": true
     },
@@ -64,6 +82,12 @@
       "optional": true
     },
     {
+      "name": "tar",
+      "requirement": "^0.4.47",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "toml",
       "requirement": "^0.8",
       "kind": "runtime",
@@ -80,13 +104,19 @@
       "requirement": "^3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

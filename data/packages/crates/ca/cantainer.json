@@ -8,58 +8,64 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.58",
-    "published_at": "2026-12-27T06:58:32.491467Z",
+    "version": "0.0.61",
+    "published_at": "2026-12-28T20:35:49.259779Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.58",
+  "dependency_version": "0.0.61",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "bzip2",
-      "requirement": "^0.6.1",
+      "name": "cant-build",
+      "requirement": "=0.0.61",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cant-import",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cant-launch",
-      "requirement": "=0.0.58",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cant-manifest",
-      "requirement": "=0.0.58",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cant-pack",
-      "requirement": "=0.0.58",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cant-policy",
-      "requirement": "=0.0.58",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cant-proxy",
-      "requirement": "=0.0.58",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cant-registry",
-      "requirement": "=0.0.58",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cant-store",
-      "requirement": "=0.0.58",
+      "requirement": "=0.0.61",
       "kind": "runtime",
       "optional": false
     },
@@ -82,15 +88,9 @@
       "optional": false
     },
     {
-      "name": "crc32fast",
-      "requirement": "^1.5.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "flate2",
       "requirement": "^1.1.11",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -112,12 +112,6 @@
       "optional": false
     },
     {
-      "name": "lzma-rust2",
-      "requirement": "^0.26.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "nix",
       "requirement": "^0.32.0",
       "kind": "runtime",
@@ -127,12 +121,6 @@
     {
       "name": "rustix",
       "requirement": "^1.1.6",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ruzstd",
-      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
@@ -149,6 +137,18 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "signal-hook",
       "requirement": "^0.4.6",
       "kind": "runtime",
@@ -157,13 +157,19 @@
     {
       "name": "tar",
       "requirement": "^0.4.46",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "tempfile",
       "requirement": "^3.27.0",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -175,7 +181,7 @@
     {
       "name": "zip",
       "requirement": "~9.7.3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     }
   ],
@@ -183,7 +189,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

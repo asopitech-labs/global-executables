@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.1",
-    "published_at": "2026-12-13T15:23:15.036140Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-28T18:33:54.110137Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.1",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -25,6 +25,12 @@
       "name": "async-trait",
       "requirement": "^0.1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -52,12 +58,6 @@
       "optional": false
     },
     {
-      "name": "chrono-tz",
-      "requirement": "^0.10",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "connectrpc",
       "requirement": "^0.9.1",
       "kind": "runtime",
@@ -66,6 +66,12 @@
     {
       "name": "dashmap",
       "requirement": "^6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1.1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -130,6 +136,18 @@
       "optional": false
     },
     {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -139,6 +157,12 @@
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "simple_asn1",
+      "requirement": "^0.6",
+      "kind": "build",
       "optional": false
     },
     {
@@ -161,49 +185,49 @@
     },
     {
       "name": "tokeira-chasm",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-clock",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-kernel",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-observability",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-projection",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-proto",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-storage",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-types",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
@@ -217,6 +241,12 @@
       "name": "tokio",
       "requirement": "^1.41",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
       "optional": false
     },
     {
@@ -278,13 +308,19 @@
       "requirement": "^1.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

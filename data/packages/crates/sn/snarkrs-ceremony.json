@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-25T11:06:13.929531Z",
+    "version": "0.3.2",
+    "published_at": "2026-12-28T22:47:40.543342Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.3.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -44,6 +44,13 @@
       "requirement": "^0.4.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
       "name": "libc",
@@ -78,31 +85,37 @@
     },
     {
       "name": "snarkrs-field",
-      "requirement": "^0.3.1",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "snarkrs-formats",
-      "requirement": "^0.3.1",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "snarkrs-msm",
-      "requirement": "^0.3.1",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "snarkrs-ntt",
-      "requirement": "^0.3.1",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "thiserror",
       "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -117,7 +130,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

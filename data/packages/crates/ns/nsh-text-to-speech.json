@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-26T22:05:19.040617Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-28T08:05:50.014710Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
     },
     {
       "name": "ndk-context",
@@ -64,20 +71,6 @@
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
-      "name": "ssip",
-      "requirement": "=0.5.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"linux\")"
-    },
-    {
-      "name": "ssip-client-async",
-      "requirement": "^0.19",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"linux\")"
-    },
-    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -103,11 +96,32 @@
       "target": "wasm32-unknown-unknown"
     },
     {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "=0.3.79",
+      "kind": "build",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
       "name": "web-sys",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false,
       "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "windows",
@@ -121,7 +135,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

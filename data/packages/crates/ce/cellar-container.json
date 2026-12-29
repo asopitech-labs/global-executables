@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-23T05:18:21.045501Z",
+    "version": "0.4.1",
+    "published_at": "2026-12-28T05:02:31.172480Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.4.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "anyhow",
       "requirement": "^1",
@@ -41,19 +47,19 @@
     },
     {
       "name": "cellar-egress",
-      "requirement": "=0.4.0",
+      "requirement": "=0.4.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cellar-ltx",
-      "requirement": "=0.4.0",
+      "requirement": "=0.4.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "cellar-main",
-      "requirement": "=0.4.0",
+      "requirement": "=0.4.1",
       "kind": "runtime",
       "optional": false
     },
@@ -62,6 +68,12 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "futures-util",
@@ -74,6 +86,12 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "hickory-proto",
+      "requirement": "=0.26.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "http-body-util",
@@ -130,6 +148,12 @@
       "optional": false
     },
     {
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rustls",
       "requirement": "^0.23",
       "kind": "runtime",
@@ -160,6 +184,12 @@
       "optional": false
     },
     {
+      "name": "smoltcp",
+      "requirement": "=0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "subtle",
       "requirement": "^2",
       "kind": "runtime",
@@ -176,6 +206,12 @@
       "requirement": "^3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tokio",
@@ -218,13 +254,37 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "wasm-encoder",
+      "requirement": "^0.264",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmkernel-lane",
+      "requirement": "=0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmparser",
+      "requirement": "^0.264",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "^52.0.1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

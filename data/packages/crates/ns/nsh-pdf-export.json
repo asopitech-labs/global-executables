@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-26T22:07:00.097762Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-28T03:09:42.463644Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,18 +36,57 @@
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
-      "name": "jni",
-      "requirement": "^0.22.4",
+      "name": "fontique",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"android\")"
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "libc",
-      "requirement": "^0.2.191",
+      "name": "fontique",
+      "requirement": "^0.14.0",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_os = \"android\")"
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "gtk4",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "harfrust",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "=0.3.106",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "krilla",
+      "requirement": "^0.8.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "lopdf",
+      "requirement": "^0.48.0",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "ndk-context",
@@ -63,8 +102,36 @@
       "optional": false
     },
     {
+      "name": "nsh-platform-android",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "nsh-platform-ios",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"ios\")"
+    },
+    {
       "name": "objc2",
       "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_vendor = \"apple\")"
+    },
+    {
+      "name": "objc2-app-kit",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_vendor = \"apple\")"
@@ -81,14 +148,13 @@
       "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(target_vendor = \"apple\")"
+      "target": "cfg(target_os = \"ios\")"
     },
     {
-      "name": "printpdf",
-      "requirement": "^0.12.8",
+      "name": "read-fonts",
+      "requirement": "^0.47.0",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_arch = \"wasm32\"))"
+      "optional": false
     },
     {
       "name": "serde_json",
@@ -115,11 +181,63 @@
       "optional": false
     },
     {
-      "name": "tokio",
-      "requirement": "^1.54.1",
+      "name": "unicode-bidi",
+      "requirement": "^0.3.18",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-linebreak",
+      "requirement": "^0.1.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-script",
+      "requirement": "^0.5.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-segmentation",
+      "requirement": "^1.14.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.129",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(any(target_vendor = \"apple\", target_os = \"android\", target_os = \"windows\", target_os = \"linux\"))"
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "=0.4.79",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "=0.3.106",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "webview2-com",
+      "requirement": "^0.39.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "windows",
@@ -133,7 +251,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-26T22:00:34.608072Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-28T04:37:27.432016Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
     {
       "name": "hex",
       "requirement": "^0.4",
@@ -34,6 +47,13 @@
       "optional": false
     },
     {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "serde_json",
       "requirement": "^1",
       "kind": "runtime",
@@ -50,13 +70,40 @@
       "requirement": "^1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.28",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,33 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-26T22:07:33.028563Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-28T02:54:02.600600Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "dispatch2",
-      "requirement": "^0.3.1",
+      "name": "js-sys",
+      "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_vendor = \"apple\")"
-    },
-    {
-      "name": "jni",
-      "requirement": "^0.22.4",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"android\")"
-    },
-    {
-      "name": "ndk-context",
-      "requirement": "^0.1.1",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"android\")"
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "nsh-core",
@@ -53,20 +39,6 @@
       "requirement": "^0.11.1",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "objc2",
-      "requirement": "^0.6.5",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_vendor = \"apple\")"
-    },
-    {
-      "name": "objc2-foundation",
-      "requirement": "^0.3.2",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_vendor = \"apple\")"
     },
     {
       "name": "regex",
@@ -97,13 +69,20 @@
       "requirement": "^2.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.6",
-    "published_at": "2026-11-03T21:36:29.171306Z",
+    "version": "0.2.7",
+    "published_at": "2026-12-28T23:11:35.838635Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.6",
+  "dependency_version": "0.2.7",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -104,15 +104,29 @@
     },
     {
       "name": "vello",
-      "requirement": "^0.11",
+      "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "vivido",
-      "requirement": "^0.5.6",
+      "requirement": "^0.5.7",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "vivido",
+      "requirement": "^0.5.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "windows-sys",
@@ -132,7 +146,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,18 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2026-08-06T20:38:13.930818Z",
+    "version": "0.4.2",
+    "published_at": "2026-12-28T10:28:11.121333Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.4.2",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "oxisqlite-core",
-      "requirement": "^0.4.1",
+      "name": "js-sys",
+      "requirement": "^0.3",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "tempfile",
@@ -38,13 +46,38 @@
       "requirement": "^1.52.3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "turso_core",
+      "requirement": "=0.9.0-pre.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "turso_macros",
+      "requirement": "=0.9.0-pre.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "turso_sqlite",
+      "requirement": "=0.9.0-pre.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_family = \"wasm\", target_os = \"unknown\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

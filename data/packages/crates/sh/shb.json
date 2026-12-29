@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0",
-    "published_at": "2026-12-20T06:43:45.369072Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-28T09:31:55.071939Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -38,6 +38,13 @@
       "requirement": "^4.6.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ctrlc",
+      "requirement": "^3.5.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"linux\"))"
     },
     {
       "name": "h2",
@@ -73,7 +80,8 @@
       "name": "io-uring",
       "requirement": "^0.7.17",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "libc",
@@ -108,6 +116,12 @@
     {
       "name": "parquet",
       "requirement": "^60.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "polling",
+      "requirement": "^3.11.0",
       "kind": "runtime",
       "optional": false
     },
@@ -170,7 +184,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.1",
-    "published_at": "2026-12-13T15:22:50.072143Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-28T18:32:36.206045Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.1",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "aurora-dsql-sqlx-connector",
-      "requirement": "=0.2.2",
+      "requirement": "=0.2.3",
       "kind": "runtime",
       "optional": true
     },
@@ -46,7 +46,19 @@
       "optional": true
     },
     {
+      "name": "aws-lc-rs",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "aws-sdk-dynamodb",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aws-sdk-servicequotas",
       "requirement": "^1",
       "kind": "runtime",
       "optional": true
@@ -70,6 +82,12 @@
       "optional": false
     },
     {
+      "name": "pem",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "postcard",
       "requirement": "^1.0",
       "kind": "runtime",
@@ -84,6 +102,12 @@
     {
       "name": "rand",
       "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
@@ -106,10 +130,22 @@
       "optional": false
     },
     {
+      "name": "simple_asn1",
+      "requirement": "^0.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "sqlx",
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "sqlx-core",
+      "requirement": "^0.9",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "thiserror",
@@ -125,31 +161,31 @@
     },
     {
       "name": "tokeira-chasm",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-clock",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-kernel",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-observability",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokeira-types",
-      "requirement": "^0.9.1",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
@@ -163,6 +199,12 @@
       "name": "tokio",
       "requirement": "^1.41",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
       "optional": false
     },
     {
@@ -200,13 +242,19 @@
       "requirement": "^1.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

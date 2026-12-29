@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "tailjump-sandbox",
+  "first_version": {
+    "version": "0.7.0",
+    "published_at": "2026-12-28T16:44:20.181229Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.0",
+    "published_at": "2026-12-28T23:40:55.116154Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "landlock",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    },
+    {
+      "name": "seccompiler",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

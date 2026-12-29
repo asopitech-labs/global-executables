@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.9.3",
-    "published_at": "2026-12-26T16:21:02.234950Z",
+    "version": "1.10.0",
+    "published_at": "2026-12-28T02:36:18.800958Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.9.3",
+  "dependency_version": "1.10.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "ab_glyph",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "apple-native-keyring-store",
       "requirement": "^1.0.2",
@@ -89,6 +95,12 @@
       "optional": false
     },
     {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "getrandom",
       "requirement": "^0.3",
       "kind": "runtime",
@@ -157,7 +169,7 @@
     },
     {
       "name": "notify-rust",
-      "requirement": "^4.11",
+      "requirement": "^4.19",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"windows\"))"
@@ -378,14 +390,14 @@
     },
     {
       "name": "zbus",
-      "requirement": "^5",
+      "requirement": "^6.9",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "zbus-secret-service-keyring-store",
-      "requirement": "^1.0.1",
+      "requirement": "^2.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\"))))"
@@ -395,7 +407,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

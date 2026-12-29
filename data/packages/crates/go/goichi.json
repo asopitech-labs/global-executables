@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.18",
-    "published_at": "2026-12-27T08:45:27.746229Z",
+    "version": "0.0.19",
+    "published_at": "2026-12-28T13:54:34.891541Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.18",
+  "dependency_version": "0.0.19",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,13 @@
       "requirement": "^7.2.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.19.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "base64",
@@ -61,7 +68,8 @@
       "name": "flate2",
       "requirement": "^1.1.11",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "futures-util",
@@ -78,6 +86,12 @@
     {
       "name": "getrandom",
       "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "goichi-macros",
+      "requirement": "^0.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -151,7 +165,8 @@
       "name": "hyper-util",
       "requirement": "^0.1.21",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "instant-acme",
@@ -250,6 +265,13 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "tokio-rustls",
       "requirement": "^0.26.6",
       "kind": "runtime",
@@ -265,7 +287,8 @@
       "name": "tokio-tungstenite",
       "requirement": "^0.30.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "tonic",
@@ -302,13 +325,27 @@
       "requirement": "^2.5.9",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
+    },
+    {
+      "name": "worker",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_family = \"wasm\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,18 +8,717 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-12-20T11:32:12.066277Z",
+    "version": "0.1.0-alpha.4",
+    "published_at": "2026-12-28T03:42:34.418310Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.1",
+  "dependency_version": "0.1.0-alpha.4",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "aarch64-cpu",
+      "requirement": "^11.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "arm-pl011-uart",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"aarch64\")"
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1.89",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "atomic_enum",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bitflags",
+      "requirement": "^2.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "blake2",
+      "requirement": "^0.10.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chacha20",
+      "requirement": "^0.10.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elymalloc",
+      "requirement": "^3.8.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-asym-sched",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-bpf",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-bpf-jit",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-caps",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-clone",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-copy-range",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-cpu-hotplug",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-cpufreq-amd",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-cpufreq-intel",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-dm-crypt",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-dmabuf-nvme",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-drm",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-drm-amd",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-drm-intel",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-drm-msm",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-epoll",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-exit-state",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fd-table",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-flock",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-anon",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-bcachefs",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-ceph",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-cgroup",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-dev",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-exfat",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-f2fs",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-nfs",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-ntfs",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-overlay",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-sys",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fs-xfs",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-futex",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-fw-tables",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-hotplug-bus",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-inotify",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-input",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-iommu",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-iov",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-irq-core",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-itimer",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-lib",
+      "requirement": "^0.2.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-linuxkpi",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-macros",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-media",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-mount",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-nested-svm",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-net-fw",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-net-msg",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-net-sockopt",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-net-unix",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-net-wg",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-ntsync",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-nv-shim",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-nvme",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-nvme-core",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-open-flags",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-ostd",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-partition",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-perf",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-pipe",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-platform",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-prctl",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-proc-dir",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-proc-fmt",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-ptrace",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-pvclock",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-rdma",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-rt",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-rtl8126",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-sched-partition",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-sched-policy",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-sched-state",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-security",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-security-wire",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-seek",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-socket-desc",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-stat",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-stat-abi",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-statfs-abi",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-timerfd",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-ttd-core",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-tty",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-usb",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-userfaultfd",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-uts",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-vmm",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    },
+    {
+      "name": "elysia-wait",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-wireless",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-xattr",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-zfs",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-zfs-ioctl",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "elysia-zswap",
+      "requirement": "^0.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fdt-parser",
+      "requirement": "^0.4.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "getargs",
+      "requirement": "^0.5.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "object",
+      "requirement": "^0.39.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "paste",
+      "requirement": "^1.0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ringbuf",
+      "requirement": "^0.4.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustc-hash",
+      "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smoltcp",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "time",
+      "requirement": "^0.3.47",
+      "kind": "development",
+      "optional": false
+    },
+    {
+      "name": "tock-registers",
+      "requirement": "^0.10.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "virtio-drivers",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zerocopy",
+      "requirement": "^0.8.48",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"x86_64\")"
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

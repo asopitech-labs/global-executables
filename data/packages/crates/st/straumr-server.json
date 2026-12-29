@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1",
-    "published_at": "2026-12-23T20:30:04.057747Z",
+    "version": "0.0.2",
+    "published_at": "2026-12-28T08:00:01.474050Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "0.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,8 +22,8 @@
       "optional": true
     },
     {
-      "name": "base64",
-      "requirement": "^0.23.1",
+      "name": "crc32fast",
+      "requirement": "^1.5.6",
       "kind": "runtime",
       "optional": true
     },
@@ -35,9 +35,15 @@
     },
     {
       "name": "mzstd",
-      "requirement": "^0.2.19",
+      "requirement": "^0.2.20",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12.0",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "rustix",
@@ -51,6 +57,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0.230",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "serde",
@@ -83,56 +95,74 @@
       "optional": false
     },
     {
+      "name": "straumr-base",
+      "requirement": "=0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "straumr-crypto",
+      "requirement": "=0.0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "straumr-crypto",
+      "requirement": "=0.0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "straumr-diagnostics",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "straumr-diagnostics",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "straumr-http-core",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "straumr-time",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "straumr-tls",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "straumr-tls",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "straumr-ws",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.55.0",
+      "requirement": "^1.55.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.55.0",
+      "requirement": "^1.55.1",
       "kind": "runtime",
       "optional": true
     },
@@ -148,13 +178,19 @@
       "kind": "build",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "zlib-rs",
+      "requirement": "^0.6.10",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

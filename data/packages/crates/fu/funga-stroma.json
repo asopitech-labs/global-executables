@@ -8,18 +8,70 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-12-28T00:37:20.917737Z",
+    "version": "0.1.1",
+    "published_at": "2026-12-29T00:14:45.059341Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "0.1.1",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "funga-stroma-core",
+      "requirement": "=0.1.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "funga-stroma-core",
+      "requirement": "=0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "funga-stroma-macros",
+      "requirement": "=0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "funga-stroma-wire",
+      "requirement": "=0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "trybuild",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

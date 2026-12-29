@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.3",
-    "published_at": "2026-12-24T02:34:44.911044Z",
+    "version": "0.1.4",
+    "published_at": "2026-12-29T01:08:46.520830Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.3",
+  "dependency_version": "0.1.4",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "leptris",
       "requirement": "^1.10.8",
@@ -23,11 +29,25 @@
       "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"windows\")))"
     },
     {
+      "name": "leptris",
+      "requirement": "^1.10.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", not(target_os = \"windows\")))"
+    },
+    {
       "name": "moxml",
       "requirement": "^0.1.14",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(not(target_arch = \"wasm32\"), not(target_os = \"windows\")))"
+      "target": "cfg(not(target_os = \"windows\"))"
+    },
+    {
+      "name": "moxml",
+      "requirement": "^0.1.14",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "parsanol",
@@ -71,7 +91,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

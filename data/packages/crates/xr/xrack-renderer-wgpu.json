@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.15.0",
-    "published_at": "2026-12-22T23:02:46.013708Z",
+    "version": "0.16.0",
+    "published_at": "2026-12-28T06:05:40.917589Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.15.0",
+  "dependency_version": "0.16.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", any(target_os = \"linux\", target_os = \"windows\")))"
+    },
     {
       "name": "base64",
       "requirement": "^0.22.1",
@@ -37,13 +44,29 @@
       "name": "icns",
       "requirement": "=0.5.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "icns",
+      "requirement": "=0.5.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "image",
       "requirement": "=0.25.9",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "image",
+      "requirement": "=0.25.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "imgref",
@@ -57,6 +80,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"x86_64\", any(target_os = \"linux\", target_os = \"windows\")))"
     },
     {
       "name": "moxcms",
@@ -96,7 +126,15 @@
       "name": "openjp2",
       "requirement": "=0.7.2",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "openjp2",
+      "requirement": "=0.7.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "parley",
@@ -145,7 +183,7 @@
       "name": "ron",
       "requirement": "^0.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rustybuzz",
@@ -240,48 +278,57 @@
       "name": "wgpu",
       "requirement": "=30.0.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
       "name": "wgpu",
       "requirement": "=30.0.0",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "wgpu-core",
       "requirement": "=30.0.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "xrack-assets",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "xrack-layout",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "xrack-painter",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "xrack-pdf",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "xrack-pdf",
+      "requirement": "^0.16.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
     },
     {
       "name": "xrack-runtime",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false
     }
@@ -290,7 +337,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

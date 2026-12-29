@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.2",
-    "published_at": "2026-03-29T08:23:21.231440Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-28T07:51:03.623190Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -76,6 +76,13 @@
       "optional": false
     },
     {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "mp3lame-encoder",
       "requirement": "^0.2",
       "kind": "runtime",
@@ -88,8 +95,20 @@
       "optional": false
     },
     {
+      "name": "rayon",
+      "requirement": "^1.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rubato",
       "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "same-file",
+      "requirement": "^1.0.6",
       "kind": "runtime",
       "optional": false
     },
@@ -142,6 +161,12 @@
       "optional": false
     },
     {
+      "name": "torch-sys",
+      "requirement": "^0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tower-http",
       "requirement": "^0.6",
       "kind": "runtime",
@@ -160,6 +185,12 @@
       "optional": false
     },
     {
+      "name": "unicode-segmentation",
+      "requirement": "^1.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "url",
       "requirement": "^2.5",
       "kind": "runtime",
@@ -170,7 +201,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

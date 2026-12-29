@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.66",
-    "published_at": "2026-12-27T16:20:02.055414Z",
+    "version": "0.3.68",
+    "published_at": "2026-12-28T12:16:38.288532Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.66",
+  "dependency_version": "0.3.68",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -26,6 +26,13 @@
       "requirement": "^0.17",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "serde",
@@ -62,19 +69,13 @@
       "requirement": "^0.9",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "unicode-normalization",
-      "requirement": "^0.1",
-      "kind": "runtime",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

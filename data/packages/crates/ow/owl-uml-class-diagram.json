@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.8",
-    "published_at": "2026-12-28T01:26:48.079249Z",
+    "version": "0.0.10",
+    "published_at": "2026-12-29T01:30:38.348940Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.8",
+  "dependency_version": "0.0.10",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -59,6 +59,13 @@
       "optional": false
     },
     {
+      "name": "oxigraph",
+      "requirement": "^0.5.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
       "name": "oxrdf",
       "requirement": "^0.3.2",
       "kind": "build",
@@ -72,7 +79,7 @@
     },
     {
       "name": "rdf-line-codec",
-      "requirement": "^0.0.23",
+      "requirement": "^0.0.38",
       "kind": "runtime",
       "optional": false
     },
@@ -84,7 +91,7 @@
     },
     {
       "name": "rdf-turtle-codec",
-      "requirement": "^0.0.15",
+      "requirement": "^0.0.59",
       "kind": "runtime",
       "optional": false
     },
@@ -129,7 +136,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

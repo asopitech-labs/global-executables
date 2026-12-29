@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "reyra-memmap2",
+  "first_version": {
+    "version": "0.9.12",
+    "published_at": "2026-12-28T11:39:49.467876Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.9.12",
+    "published_at": "2026-12-28T11:39:49.467876Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.9.12",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "heimdall-hints",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\", target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2.151",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(target_os = \"linux\")))"
+    },
+    {
+      "name": "linux-raw-sys",
+      "requirement": "^0.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\", target_pointer_width = \"64\"))"
+    },
+    {
+      "name": "owning_ref",
+      "requirement": "^0.4.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reyra-rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "stable_deref_trait",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2026.12.20",
-    "published_at": "2026-12-27T11:23:36.752587Z",
+    "version": "2026.12.21",
+    "published_at": "2026-12-28T09:29:22.245450Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2026.12.20",
+  "dependency_version": "2026.12.21",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -373,7 +373,7 @@
     },
     {
       "name": "jdix-core",
-      "requirement": "^1.5",
+      "requirement": "^1.8.1",
       "kind": "runtime",
       "optional": false
     },
@@ -399,6 +399,13 @@
     {
       "name": "jdix-nix-build",
       "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "jdix-relocate",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
@@ -486,19 +493,19 @@
     },
     {
       "name": "mise-cache-core",
-      "requirement": "^2026.12.24",
+      "requirement": "^2026.12.25",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-config",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-daemons",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
@@ -522,25 +529,25 @@
     },
     {
       "name": "mise-oci",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-settings",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-system",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-system-packages",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
@@ -552,13 +559,13 @@
     },
     {
       "name": "mise-ui",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mise-util",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
@@ -672,6 +679,12 @@
       "optional": false
     },
     {
+      "name": "pulldown-cmark",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rand",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -712,6 +725,13 @@
       "requirement": "^8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "reflink-copy",
@@ -765,6 +785,13 @@
       "name": "rustix",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "build",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
@@ -993,7 +1020,7 @@
     },
     {
       "name": "vfox",
-      "requirement": "^2026.12.23",
+      "requirement": "^2026.12.24",
       "kind": "runtime",
       "optional": false
     },
@@ -1058,7 +1085,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

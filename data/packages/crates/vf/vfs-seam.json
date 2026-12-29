@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.2",
-    "published_at": "2026-12-25T04:58:26.407236Z",
+    "version": "0.3.3",
+    "published_at": "2026-12-28T22:53:51.093012Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.2",
+  "dependency_version": "0.3.3",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_vendor = \"apple\"))"
+    },
     {
       "name": "sha2",
       "requirement": "^0.10",
@@ -32,13 +39,20 @@
       "requirement": "^2.0.17",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "winsafe",
+      "requirement": "^0.0.29",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2026-12-27T23:35:32.248463Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-28T19:19:12.444993Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,11 +23,18 @@
       "target": "cfg(target_os = \"ios\")"
     },
     {
+      "name": "gtk4",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(uxide_desktop, target_os = \"linux\"))"
+    },
+    {
       "name": "hyper",
       "requirement": "^1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\", target_family = \"wasm\")))"
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\", target_family = \"wasm\", uxide_desktop)))"
     },
     {
       "name": "jni",
@@ -104,15 +111,22 @@
       "optional": false
     },
     {
+      "name": "soup3",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(uxide_desktop, target_os = \"linux\"))"
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\", target_family = \"wasm\")))"
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"android\", target_family = \"wasm\", uxide_desktop)))"
     },
     {
       "name": "uxide-macros",
-      "requirement": "=0.4.1",
+      "requirement": "=0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -142,7 +156,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

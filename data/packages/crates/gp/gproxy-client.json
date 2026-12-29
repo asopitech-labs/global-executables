@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "4.4.0",
-    "published_at": "2026-12-22T07:35:46.477224Z",
+    "version": "4.4.1",
+    "published_at": "2026-12-28T08:23:46.128953Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "4.4.0",
+  "dependency_version": "4.4.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "btls",
+      "requirement": "^0.5.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
     {
       "name": "futures-util",
       "requirement": "^0.3",
@@ -38,13 +45,13 @@
     },
     {
       "name": "gproxy-protocol",
-      "requirement": "=4.4.0",
+      "requirement": "=4.4.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "gproxy-seaorm",
-      "requirement": "=4.4.0",
+      "requirement": "=4.4.1",
       "kind": "runtime",
       "optional": true
     },
@@ -209,7 +216,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

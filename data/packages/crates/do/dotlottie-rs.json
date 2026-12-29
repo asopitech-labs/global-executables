@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.63",
-    "published_at": "2026-12-23T09:06:59.554879Z",
+    "version": "0.1.64",
+    "published_at": "2026-12-28T18:17:03.254241Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.63",
+  "dependency_version": "0.1.64",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -84,6 +84,13 @@
       "target": "wasm32-unknown-unknown"
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\"))"
+    },
+    {
       "name": "miniz_oxide",
       "requirement": "^0.9",
       "kind": "runtime",
@@ -149,6 +156,19 @@
       "target": "wasm32-unknown-unknown"
     },
     {
+      "name": "wasmtime",
+      "requirement": "^50.0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"linux\", target_os = \"windows\"))"
+    },
+    {
+      "name": "wat",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "web-sys",
       "requirement": "=0.3.107",
       "kind": "runtime",
@@ -158,6 +178,12 @@
     {
       "name": "winit",
       "requirement": "^0.30",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "wit-parser",
+      "requirement": "^0.264",
       "kind": "build",
       "optional": false
     },
@@ -172,7 +198,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

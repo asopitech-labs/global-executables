@@ -8,27 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.15.0",
-    "published_at": "2026-12-23T19:59:37.885071Z",
+    "version": "0.16.0",
+    "published_at": "2026-12-28T12:40:00.931877Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.15.0",
+  "dependency_version": "0.16.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "accesskit",
-      "requirement": "^0.24.0",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
-    {
-      "name": "accesskit_unix",
-      "requirement": "^0.22",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
     {
       "name": "anyhow",
       "requirement": "^1.0.86",
@@ -38,15 +24,15 @@
     },
     {
       "name": "ashpd",
-      "requirement": "^0.13",
+      "requirement": "^0.14.3",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
-      "name": "bytemuck",
-      "requirement": "^1",
-      "kind": "runtime",
+      "name": "async-io",
+      "requirement": "^2",
+      "kind": "build",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
@@ -60,13 +46,6 @@
     {
       "name": "calloop-wayland-source",
       "requirement": "^0.4.1",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
-    {
-      "name": "filedescriptor",
-      "requirement": "^0.8.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -93,20 +72,6 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
-      "name": "notify-rust",
-      "requirement": "^4",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
-    {
-      "name": "oo7",
-      "requirement": "^0.6",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
-    {
       "name": "open",
       "requirement": "^5.2.0",
       "kind": "runtime",
@@ -128,22 +93,29 @@
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
+    },
+    {
       "name": "skathi-gpui",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
       "name": "skathi-gpui",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
       "name": "skathi-gpui-wgpu",
-      "requirement": "^0.15.0",
+      "requirement": "^0.16.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -151,13 +123,6 @@
     {
       "name": "smallvec",
       "requirement": "^1.6",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
-    },
-    {
-      "name": "smol",
-      "requirement": "^2.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -234,14 +199,14 @@
     },
     {
       "name": "zbus",
-      "requirement": "^5.13",
-      "kind": "runtime",
-      "optional": true,
+      "requirement": "^6.9",
+      "kind": "build",
+      "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
-      "name": "zed-scap",
-      "requirement": "^0.0.8-zed",
+      "name": "zbus",
+      "requirement": "^6.9",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
@@ -251,7 +216,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

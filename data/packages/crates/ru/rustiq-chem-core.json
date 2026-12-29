@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-beta.2",
-    "published_at": "2026-12-01T20:57:07.498200Z",
+    "version": "0.1.0-beta.3",
+    "published_at": "2026-12-28T13:02:36.702640Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-beta.2",
+  "dependency_version": "0.1.0-beta.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -50,6 +50,19 @@
       "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "build",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
+      "name": "integral",
+      "requirement": "=0.4.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "itertools",
@@ -115,7 +128,15 @@
       "name": "proptest",
       "requirement": "^1",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
     },
     {
       "name": "rand",
@@ -160,6 +181,12 @@
       "optional": false
     },
     {
+      "name": "rustiq-chem-input",
+      "requirement": "^0.1.0-beta.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
@@ -167,7 +194,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "1.0.*",
+      "requirement": "~1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -193,7 +220,8 @@
       "name": "sysinfo",
       "requirement": "^0.40.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "tempfile",
@@ -214,6 +242,19 @@
       "optional": true
     },
     {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.80",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
       "name": "zip",
       "requirement": "^9",
       "kind": "runtime",
@@ -224,7 +265,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

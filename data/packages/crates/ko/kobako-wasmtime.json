@@ -8,28 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.26.0",
-    "published_at": "2026-12-17T15:07:51.204674Z",
+    "version": "0.27.0",
+    "published_at": "2026-12-28T15:15:48.520055Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.26.0",
+  "dependency_version": "0.27.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "anyhow",
-      "requirement": "^1.0.102",
-      "kind": "development",
-      "optional": false
-    },
-    {
       "name": "kobako-runtime",
-      "requirement": "^0.26.0",
+      "requirement": "^0.27.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "kobako-transport",
-      "requirement": "^0.26.0",
+      "requirement": "^0.27.0",
       "kind": "runtime",
       "optional": false
     },
@@ -60,9 +54,15 @@
       "optional": false
     },
     {
+      "name": "wasi-preview1-component-adapter-provider",
+      "requirement": "^51.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "wasmparser",
       "requirement": "^0.264.0",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -78,8 +78,8 @@
       "optional": false
     },
     {
-      "name": "wiggle",
-      "requirement": "^51.0.0",
+      "name": "wat",
+      "requirement": "^1.264.0",
       "kind": "runtime",
       "optional": false
     },
@@ -91,9 +91,15 @@
       "target": "cfg(windows)"
     },
     {
-      "name": "wit-bindgen-core",
-      "requirement": "^0.64.0",
-      "kind": "development",
+      "name": "wit-component",
+      "requirement": "^0.264.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wit-parser",
+      "requirement": "^0.264.0",
+      "kind": "runtime",
       "optional": false
     }
   ],
@@ -101,7 +107,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

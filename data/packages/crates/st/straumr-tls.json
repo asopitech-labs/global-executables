@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1",
-    "published_at": "2026-12-23T19:57:37.629865Z",
+    "version": "0.0.2",
+    "published_at": "2026-12-28T07:59:49.838050Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "0.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,50 +40,75 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "serde_json",
       "requirement": "^1.0.157",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "straumr-base",
+      "requirement": "=0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "straumr-crypto",
+      "requirement": "=0.0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "straumr-diagnostics",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "straumr-diagnostics",
+      "requirement": "=0.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "straumr-time",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "straumr-time",
-      "requirement": "^0.0.1",
+      "requirement": "=0.0.2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.55.0",
+      "requirement": "^1.55.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.55.0",
+      "requirement": "^1.55.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ureq",
-      "requirement": "^3.6.0",
+      "requirement": "^3.6.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ureq",
-      "requirement": "^3.6.0",
+      "requirement": "^3.6.1",
       "kind": "runtime",
       "optional": true
     },
@@ -94,10 +119,16 @@
       "optional": true
     },
     {
+      "name": "webpki-roots",
+      "requirement": "^1.0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "windows-sys",
       "requirement": "^0.101.0",
       "kind": "runtime",
-      "optional": true,
+      "optional": false,
       "target": "cfg(windows)"
     }
   ],
@@ -105,7 +136,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

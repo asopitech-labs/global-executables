@@ -8,22 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.25.0",
-    "published_at": "2026-11-24T12:26:21.479012Z",
+    "version": "0.26.0",
+    "published_at": "2026-12-28T15:18:17.737135Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.25.0",
+  "dependency_version": "0.26.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "age",
+      "requirement": "^0.13.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "agent-client-protocol",
-      "requirement": "~5.5.1",
+      "requirement": "~5.10.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "anyhow",
-      "requirement": "^1.0.104",
+      "requirement": "^1.0.105",
       "kind": "runtime",
       "optional": false
     },
@@ -47,7 +53,7 @@
     },
     {
       "name": "bytes",
-      "requirement": "^1.12.1",
+      "requirement": "^1.12.2",
       "kind": "build",
       "optional": false
     },
@@ -59,7 +65,7 @@
     },
     {
       "name": "clap",
-      "requirement": "^4.6.7",
+      "requirement": "^4.6.10",
       "kind": "runtime",
       "optional": false
     },
@@ -161,7 +167,20 @@
     },
     {
       "name": "rmcp",
-      "requirement": "^3.10.0",
+      "requirement": "^3.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.49",
       "kind": "runtime",
       "optional": false
     },
@@ -204,7 +223,7 @@
     },
     {
       "name": "sqlx",
-      "requirement": "^0.9.0",
+      "requirement": "^0.9.1",
       "kind": "build",
       "optional": false
     },
@@ -218,6 +237,12 @@
       "name": "tempfile",
       "requirement": "^3.27",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.54.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -240,13 +265,13 @@
     },
     {
       "name": "toml",
-      "requirement": "^1.2.1",
+      "requirement": "^1.2.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "toml_edit",
-      "requirement": "^0.25.19",
+      "requirement": "^0.25.21",
       "kind": "runtime",
       "optional": false
     },
@@ -294,13 +319,13 @@
     },
     {
       "name": "url",
-      "requirement": "^2.5.8",
+      "requirement": "^2.5.9",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "uuid",
-      "requirement": "^1.29.2",
+      "requirement": "^1.29.3",
       "kind": "runtime",
       "optional": false
     },
@@ -312,217 +337,217 @@
     },
     {
       "name": "zeph-a2a",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zeph-acp",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zeph-agent-context",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-agent-persistence",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-bench",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zeph-channels",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-commands",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-common",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-config",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-context",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-core",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeph-core",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-db",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-durable",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-experiments",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-gateway",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zeph-index",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-llm",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeph-llm",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-mcp",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeph-mcp",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-memory",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeph-memory",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-orchestration",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-plugins",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeph-plugins",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-sanitizer",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-scheduler",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zeph-session",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-skills",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zeph-skills",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-subagent",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-tools",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeph-tui",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zeph-worktree",
-      "requirement": "^0.25.0",
+      "requirement": "^0.26.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zeroize",
-      "requirement": "^1.9.1",
+      "requirement": "^1.9.2",
       "kind": "runtime",
       "optional": false
     }
@@ -531,7 +556,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.2",
-    "published_at": "2026-12-26T20:21:32.563764Z",
+    "version": "0.6.4",
+    "published_at": "2026-12-28T17:10:19.555141Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.2",
+  "dependency_version": "0.6.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,18 @@
       "optional": true
     },
     {
+      "name": "accesskit_windows",
+      "requirement": "^0.35",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "accesskit_winit",
       "requirement": "^0.34",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(any(windows, target_arch = \"wasm32\")))"
     },
     {
       "name": "arboard",
@@ -33,6 +41,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "dpi",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "dpi",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "gtk",
@@ -77,6 +99,13 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "rfd",
       "requirement": "^0.18",
       "kind": "runtime",
@@ -85,64 +114,64 @@
     },
     {
       "name": "sagui-canvas",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "sagui-core",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "sagui-d2d",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "sagui-gdi",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "sagui-inspect",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "sagui-inspect",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "sagui-native",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "sagui-sw",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "sagui-wgpu",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "sagui-widgets",
-      "requirement": "^0.5.2",
+      "requirement": "^0.6.4",
       "kind": "runtime",
       "optional": true
     },
@@ -183,6 +212,13 @@
     {
       "name": "windows",
       "requirement": "^0.101",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.101",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
@@ -191,6 +227,13 @@
       "name": "windows-collections",
       "requirement": "^0.101",
       "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.101",
+      "kind": "build",
       "optional": false,
       "target": "cfg(windows)"
     },
@@ -205,7 +248,8 @@
       "name": "winit",
       "requirement": "^0.30",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(any(windows, target_arch = \"wasm32\")))"
     },
     {
       "name": "x11-dl",
@@ -226,7 +270,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

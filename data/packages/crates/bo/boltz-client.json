@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2026-06-19T10:21:49.984591Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-28T11:16:09.487651Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -60,16 +60,30 @@
     },
     {
       "name": "electrum-client",
-      "requirement": "^0.25.0",
+      "requirement": "^0.25.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
     },
     {
       "name": "elements",
-      "requirement": "^0.26.2",
+      "requirement": "^0.27.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "elementsd",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", target_arch = \"x86_64\"))"
+    },
+    {
+      "name": "elementsd",
+      "requirement": "^0.11.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", any(target_arch = \"x86_64\", target_arch = \"aarch64\")))"
     },
     {
       "name": "elementsd",
@@ -81,8 +95,9 @@
     {
       "name": "env_logger",
       "requirement": "^0.11.8",
-      "kind": "runtime",
-      "optional": false
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
     },
     {
       "name": "futures",
@@ -138,7 +153,7 @@
     },
     {
       "name": "lnurl-rs",
-      "requirement": "^0.9.0",
+      "requirement": "^0.11.0",
       "kind": "runtime",
       "optional": true
     },
@@ -155,8 +170,15 @@
       "optional": false
     },
     {
+      "name": "rustls",
+      "requirement": "^0.23.32",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
       "name": "secp256k1",
-      "requirement": "^0.32.0-beta.0",
+      "requirement": "^0.33.1",
       "kind": "runtime",
       "optional": false
     },
@@ -187,8 +209,22 @@
     {
       "name": "tokio",
       "requirement": "^1.43.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.43.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.26.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_family = \"wasm\", target_os = \"unknown\")))"
     },
     {
       "name": "tokio-tungstenite-wasm",
@@ -235,7 +271,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]

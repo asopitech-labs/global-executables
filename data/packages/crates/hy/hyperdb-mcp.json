@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-rc.7",
-    "published_at": "2026-12-05T20:35:26.879792Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-28T11:25:01.712582Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.3",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "arrow",
-      "requirement": "^58",
+      "requirement": "^60",
       "kind": "runtime",
       "optional": false
     },
@@ -53,13 +53,19 @@
     },
     {
       "name": "dirs",
-      "requirement": "^6",
+      "requirement": "^7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hyperdb-api",
-      "requirement": "=0.7.3",
+      "requirement": "=1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -78,7 +84,13 @@
     },
     {
       "name": "parquet",
-      "requirement": "^58",
+      "requirement": "^60",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pbkdf2",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -89,14 +101,20 @@
       "optional": false
     },
     {
+      "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rmcp",
-      "requirement": "^1.7",
+      "requirement": "^3.4",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rmcp",
-      "requirement": "^1.7",
+      "requirement": "^3.4",
       "kind": "runtime",
       "optional": false
     },
@@ -121,6 +139,12 @@
     {
       "name": "serde_json",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -177,13 +201,26 @@
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-28T14:44:14.283883Z",
+      "collected_at": "2026-12-29T13:54:37.008418Z",
       "method": "crates-io-database-dump"
     }
   ]
