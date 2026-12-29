@@ -8,7 +8,6 @@
 @ai-sdk/cerebras
 @ai-sdk/provider
 @ai-sdk/provider-utils
-@ai-sdk/react
 @aklinker1/rollup-plugin-visualizer
 @allurereport/core-api
 @allurereport/plugin-allure2
@@ -34,16 +33,18 @@
 @apollo/client
 @apollo/utils.removealiases
 @appium/logger
+@arethetypeswrong/cli
 @asamuzakjp/dom-selector
-@astrojs/sitemap
 @asyncapi/avro-schema-parser
 @asyncapi/openapi-schema-parser
 @asyncapi/parser
 @aws-crypto/crc32c
 @aws-crypto/sha256-js
 @aws-crypto/util
+@aws-sdk/checksums
 @aws-sdk/client-s3
 @aws-sdk/core
+@aws-sdk/crc64-nvme
 @aws-sdk/credential-provider-cognito-identity
 @aws-sdk/credential-provider-node
 @aws-sdk/ec2-metadata-service
@@ -211,7 +212,6 @@
 @codemirror/lang-html
 @codemirror/language
 @codemirror/lint
-@codemirror/merge
 @codemirror/search
 @codemirror/state
 @codemirror/streamparser
@@ -224,10 +224,12 @@
 @cspell/dict-monkeyc
 @cspell/dict-r
 @cspell/url
+@csstools/css-parser-algorithms
 @csstools/css-tokenizer
 @csstools/normalize.css
 @csstools/postcss-is-pseudo-class
 @csstools/postcss-property-rule-prelude-list
+@csstools/postcss-sign-functions
 @cto.af/wtf8
 @cucumber/cucumber-expressions
 @cucumber/gherkin
@@ -270,7 +272,6 @@
 @duckdb/node-bindings-linux-arm64
 @duckdb/node-bindings-linux-x64
 @duckdb/node-bindings-linux-x64-musl
-@earendil-works/pi-durable
 @earendil-works/pi-schema
 @edsdk/flmngr-ckeditor5
 @edsdk/n1ed-react
@@ -285,6 +286,8 @@
 @embedpdf/fonts-latin
 @embedpdf/fonts-sc
 @embedpdf/fonts-tc
+@emnapi/core
+@emnapi/runtime
 @emotion/babel-plugin
 @emotion/hash
 @emotion/is-prop-valid
@@ -309,7 +312,6 @@
 @expo/config-types
 @expo/dom-webview
 @expo/fingerprint
-@expo/image-utils
 @expo/json-file
 @expo/multipart-body-parser
 @expo/package-manager
@@ -363,6 +365,7 @@
 @headlessui/vue
 @heroicons/react
 @heroicons/vue
+@heroui/aria-utils
 @heroui/react-utils
 @heroui/shared-utils
 @heroui/system
@@ -373,6 +376,7 @@
 @img/sharp-libvips-linux-riscv64
 @img/sharp-linux-riscv64
 @inertiajs/vue3
+@inlang/sdk
 @inquirer/prompts
 @inquirer/select
 @internationalized/date
@@ -433,6 +437,7 @@
 @mapbox/mapbox-gl-supported
 @mapbox/point-geometry
 @maplibre/maplibre-gl-style-spec
+@mastra/core
 @material/material-color-utilities
 @math.gl/core
 @mcp-b/webmcp-polyfill
@@ -448,7 +453,6 @@
 @microsoft/teams.graph-endpoints
 @microsoft/tsdoc
 @microsoft/tsdoc-config
-@modelcontextprotocol/client
 @modelcontextprotocol/core
 @modelcontextprotocol/sdk
 @modelcontextprotocol/server
@@ -465,7 +469,6 @@
 @mui/types
 @mui/utils
 @mui/x-charts
-@mui/x-charts-pro
 @mui/x-charts-vendor
 @mui/x-data-grid
 @mui/x-data-grid-premium
@@ -565,6 +568,7 @@
 @peculiar/utils
 @peculiar/webcrypto
 @peculiar/x509
+@php-wasm/universal
 @playwright/test
 @pnpm/crypto.base32-hash
 @pnpm/deps.graph-sequencer
@@ -605,6 +609,9 @@
 @radix-ui/react-use-effect-event
 @radix-ui/utils
 @react-aria/focus
+@react-aria/i18n
+@react-aria/overlays
+@react-aria/utils
 @react-hook/resize-observer
 @react-native-community/slider
 @react-pdf-viewer/core
@@ -613,15 +620,14 @@
 @react-spring/core
 @react-spring/three
 @react-three/fiber
+@react-types/overlays
 @reactflow/node-toolbar
 @readme/openapi-parser
 @remotion/studio-server
 @renovatebot/osv-offline
 @renovatebot/osv-offline-db
-@rjsf/core
 @rjsf/utils
 @rjsf/validator-ajv8
-@rolldown/plugin-babel
 @rolldown/pluginutils
 @rollup/pluginutils
 @rrweb/types
@@ -642,6 +648,7 @@
 @sec-ant/readable-stream
 @secretlint/formatter
 @secretlint/types
+@semantic-release/error
 @sentry/conventions
 @serialport/bindings-cpp
 @serverless/platform-client
@@ -908,6 +915,7 @@
 @types/eslint
 @types/estree
 @types/express
+@types/extend
 @types/geojson
 @types/hast
 @types/iso-3166-2
@@ -994,7 +1002,6 @@ adm-zip
 age-encryption
 agent-base
 agent-cli-detector
-agents
 ai
 ajv
 ajv-draft-04
@@ -1005,7 +1012,6 @@ angular-oauth2-oidc
 angularx-qrcode
 another-json
 anser
-ansi-fragments
 ansi-regex
 ansi-styles
 antd
@@ -1044,7 +1050,6 @@ aws-xray-sdk-postgres
 aws4
 aws4fetch
 axios
-babel-helper-evaluate-path
 babel-helper-is-void-0
 babel-loader
 babel-plugin-istanbul
@@ -1081,6 +1086,7 @@ bmp-js
 bmp-ts
 bole
 bonjour-service
+bootstrap
 botid
 bplist-creator
 brcast
@@ -1089,6 +1095,7 @@ browserslist
 browserslist-load-config
 browserslist-to-es-version
 bson
+btoa
 buffer
 buffer-alloc
 buffer-alloc-unsafe
@@ -1097,13 +1104,13 @@ buffer-fill
 buffer-from
 buffer-indexof
 buffer-writer
-buffer-xor
 buffers
 buildcheck
 bun-ffi-structs
 bundle-n-require
 bundle-name
 bundle-require
+bunyan
 busboy
 byte-counter
 bytes
@@ -1124,7 +1131,6 @@ cbor-extract
 cbor-x
 ccount
 ce-la-react
-chain-function
 chalk
 changelog-filename-regex
 character-entities-html4
@@ -1145,7 +1151,6 @@ cli-sprintf-format
 cli-truncate
 clickable-path
 client-only
-clone-regexp
 clone-response
 cloneable-readable
 clsx
@@ -1155,14 +1160,11 @@ codem-isoboxer
 codemirror
 codemirror-formatting
 collapse-white-space
-color
 color-name
 color-parse
 colord
-colorette
 colorjs.io
 colors
-colorspace
 combined-stream
 commander
 common-ancestor-path
@@ -1180,7 +1182,7 @@ constructs
 content-type
 contentful-resolve-response
 continuable-cache
-conventional-changelog
+convert-source-map
 convert-to-spaces
 cookie-parser
 copy-descriptor
@@ -1209,7 +1211,6 @@ css-mediaquery
 css-select
 css-tree
 css-what
-cssfilter
 cssnano-util-get-arguments
 cssnano-util-get-match
 cssnano-utils
@@ -1253,6 +1254,7 @@ decamelize
 decode-uri-component
 decomment
 decompress-response
+dedent
 deep-extend
 deepmerge
 deepmerge-ts
@@ -1311,6 +1313,7 @@ entities
 env-paths
 err-code
 es-abstract
+es-cookie
 es-define-property
 es-errors
 es-module-lexer
@@ -1370,6 +1373,7 @@ fast-deep-equal
 fast-equals
 fast-fifo
 fast-glob
+fast-json-stable-stringify
 fast-memoize
 fast-querystring
 fast-string-truncated-width
@@ -1384,8 +1388,8 @@ fastestsmallesttextencoderdecoder
 fastify
 fastify-type-provider-zod
 fastparse
+fastq
 faye-websocket
-fbemitter
 fdir
 ffi-rs
 fflate
@@ -1396,7 +1400,6 @@ file-type
 file-uri-to-path
 filenamify
 fill-range
-find
 find-package-json
 find-up
 fined
@@ -1432,6 +1435,7 @@ fuse.js
 gaxios
 gcp-metadata
 generator-function
+get-assigned-identifiers
 get-east-asian-width
 get-intrinsic
 get-package-type
@@ -1493,7 +1497,6 @@ hast-util-has-property
 hast-util-is-element
 hast-util-raw
 hast-util-to-parse5
-hast-util-whitespace
 hastscript
 he
 headers-polyfill
@@ -1569,6 +1572,7 @@ is-expression
 is-extendable
 is-extglob
 is-fullwidth-code-point
+is-generator
 is-generator-fn
 is-generator-function
 is-gif
@@ -1583,7 +1587,6 @@ is-identifier
 is-inside-container
 is-jpg
 is-json
-is-module
 is-natural-number
 is-network-error
 is-number
@@ -1663,7 +1666,7 @@ jsdom
 jsep
 json-2-csv
 json-diff
-json-pointer
+json-schema
 json-stream-stringify
 json-stringify-nice
 json-stringify-pretty-compact
@@ -1676,6 +1679,7 @@ jssha
 jstat
 jsx-ast-utils-x
 jszip
+just-curry-it
 jwt-decode
 karma-coverage-istanbul-reporter
 kbar
@@ -1689,6 +1693,7 @@ lib0
 libqp
 lie
 lightningcss
+lightningcss-linux-arm64-gnu
 lightningcss-linux-x64-gnu
 lightningcss-linux-x64-musl
 lil-http-terminator
@@ -1747,6 +1752,7 @@ makeerror
 map-age-cleaner
 map-obj
 mapbox-gl
+mapcap
 markdown-it
 markdown-table
 markdownlint-cli
@@ -1789,13 +1795,14 @@ mississippi
 mj-context-menu
 mjml-migrate
 mkdirp
+ml-matrix
 mnemonist
 mocha
 module-definition
 module-details-from-path
 moment
+moment-timezone
 monaco-editor
-moti
 motion-dom
 motion-utils
 motion-v
@@ -1819,8 +1826,6 @@ napi-macros
 native-duplexpair
 natural-compare
 neo-async
-nerf-dart
-netmask
 new-date
 next
 ng-mocks
@@ -1834,7 +1839,6 @@ node-fetch-h2
 node-forge
 node-gyp
 node-gyp-build
-node-hex
 node-html-better-parser
 node-html-parser
 node-ipc
@@ -1892,6 +1896,7 @@ p-each-series
 p-event
 p-filter
 p-is-promise
+p-iteration
 p-limit
 p-locate
 p-map
@@ -1913,7 +1918,6 @@ p-try
 p-wait-for
 p-waterfall
 pac-proxy-agent
-pac-resolver
 package-manager-detector
 pad-left
 pad-right
@@ -1950,9 +1954,9 @@ pidtree
 pify
 pino
 pino-std-serializers
+pinpoint
 piscina
 pixi.js
-pkce-challenge
 pkginfo
 pkijs
 plaid
@@ -1965,6 +1969,7 @@ pngjs
 point-in-polygon
 points-on-curve
 points-on-path
+polished
 polylabel
 portal-vue
 possible-typed-array-names
@@ -1986,7 +1991,6 @@ preact
 prefix-style
 prepin
 prettier
-prettier-plugin-tailwindcss
 pretty-format
 prismjs
 proc-log
@@ -2010,16 +2014,13 @@ proxy-agent-negotiate
 proxy-from-env
 proxy-middleware
 prr
-ps-tree
 pug-walk
 punycode
 qrcode
 qrcode.vue
 qs
-quansync
 queue
 quick-format-unescaped
-quickjs-wasi
 quickselect
 quill
 quotation
@@ -2041,7 +2042,6 @@ react-currency-input-field
 react-dom
 react-focus-lock
 react-ga4
-react-helmet
 react-hook-form
 react-i18next
 react-is
@@ -2057,7 +2057,6 @@ react-native-worklets
 react-paginate
 react-refresh
 react-remove-scroll
-react-resizable
 react-router
 react-router-dom
 react-rx
@@ -2189,6 +2188,7 @@ split
 split-on-first
 split-string
 split2
+sponge-case
 sst
 stable-hash-x
 stackback
@@ -2203,12 +2203,14 @@ stdin-discarder
 storybook
 stream-combiner
 stream-replace-string
+stream-shift
 stream-to-array
 streamifier
 streamx
 strict-uri-encode
 string-byte-length
 string-natural-compare
+string-range
 string-replace-loader
 string-to-stream
 string-width
@@ -2311,13 +2313,13 @@ tree-sitter-cpp
 treeify
 trigram-utils
 trim-canvas
-trim-trailing-lines
 triple-beam
 truncate-json
 ts-api-utils
 ts-deepmerge
 ts-fsrs
 ts-mixer
+ts-morph
 ts-proto
 ts-toolbelt
 ts-tqdm
@@ -2347,7 +2349,6 @@ uint8array-extras
 ulid
 unbox-primitive
 unc-path-regex
-unconfig-core
 undertaker-registry
 undici
 undici-types
@@ -2374,11 +2375,11 @@ untun
 unused-filename
 unzip-crx-3
 url
-url-join
 url-parse
 url-template
 url-to-options
 use-isomorphic-layout-effect
+use-resize-observer
 use-sync-external-store
 utf-8-validate
 utf7
@@ -2405,7 +2406,6 @@ vfile-message
 vfile-reporter
 video.js
 vite
-vite-plugin-commonjs
 vite-plugin-rnw
 vite-plugin-vue-inspector
 vscode-jsonrpc
