@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0-beta",
-    "published_at": "2026-12-19T19:56:13.031256Z",
+    "version": "0.5.0-beta",
+    "published_at": "2026-12-29T10:31:41.682581Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0-beta",
+  "dependency_version": "0.5.0-beta",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,7 +35,7 @@
     },
     {
       "name": "bells",
-      "requirement": "^0.1.0-beta",
+      "requirement": "^0.2.0-beta",
       "kind": "runtime",
       "optional": true
     },
@@ -64,14 +64,20 @@
       "optional": false
     },
     {
+      "name": "chacha20",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "dash-num",
-      "requirement": "^0.3.1-beta",
+      "requirement": "^0.3.2-beta",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "dash-types",
-      "requirement": "^0.3.0-beta",
+      "requirement": "^0.3.1-beta",
       "kind": "runtime",
       "optional": false
     },
@@ -98,6 +104,13 @@
       "requirement": "^0.4",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(unix, windows, target_os = \"wasi\", getrandom_backend = \"custom\"))"
     },
     {
       "name": "group",
@@ -202,8 +215,14 @@
       "optional": false
     },
     {
+      "name": "vsss-rs",
+      "requirement": "^6.0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "zeroize",
-      "requirement": "^1.9.0",
+      "requirement": "^1.9.2",
       "kind": "runtime",
       "optional": false
     }
@@ -212,7 +231,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "4.2.0",
-    "published_at": "2026-09-20T08:22:40.632616Z",
+    "version": "5.0.0",
+    "published_at": "2026-12-29T07:26:37.480713Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "4.2.0",
+  "dependency_version": "5.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -20,12 +20,6 @@
       "requirement": "^0.10",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "age",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "anyhow",
@@ -82,6 +76,12 @@
       "optional": false
     },
     {
+      "name": "csv",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "directories",
       "requirement": "^5",
       "kind": "runtime",
@@ -89,7 +89,7 @@
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2.2",
+      "requirement": "^3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -180,6 +180,12 @@
     },
     {
       "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
@@ -198,7 +204,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -228,19 +234,13 @@
     },
     {
       "name": "signature",
-      "requirement": "^2.2",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ssh-agent-lib",
-      "requirement": "^0.6",
+      "requirement": "^3.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "ssh-key",
-      "requirement": "^0.6",
+      "requirement": "=0.7.0-rc.12",
       "kind": "runtime",
       "optional": true
     },
@@ -299,14 +299,20 @@
       "optional": false
     },
     {
+      "name": "tsafe-app-discovery",
+      "requirement": "^4.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tsafe-attest",
-      "requirement": "^4.2.0",
+      "requirement": "^5.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsafe-azure",
-      "requirement": "^1.2.3",
+      "requirement": "^1.2.4",
       "kind": "runtime",
       "optional": true
     },
@@ -324,19 +330,37 @@
     },
     {
       "name": "tsafe-core",
-      "requirement": "^4.2.0",
+      "requirement": "^5.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tsafe-mobile-core",
-      "requirement": "^4.2.0",
+      "requirement": "^5.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "tsafe-provider-runtime",
+      "requirement": "^4.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tsafe-rage-age",
+      "requirement": "=0.13.0-tsafe.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tsafe-ssh-agent-protocol",
+      "requirement": "=0.6.0-tsafe.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tsafe-tui",
-      "requirement": "^4.2.0",
+      "requirement": "^5.0.0",
       "kind": "runtime",
       "optional": true
     },
@@ -367,6 +391,13 @@
       "target": "cfg(windows)"
     },
     {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "winreg",
       "requirement": "^0.56",
       "kind": "runtime",
@@ -390,7 +421,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

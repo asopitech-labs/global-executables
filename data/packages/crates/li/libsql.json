@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.0",
-    "published_at": "2026-10-13T18:16:27.283664Z",
+    "version": "0.10.1",
+    "published_at": "2026-12-29T17:55:33.578234Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.0",
+  "dependency_version": "0.10.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -94,20 +94,38 @@
       "optional": true
     },
     {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "hyper",
       "requirement": "^0.14",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "hyper-rustls",
-      "requirement": "^0.25",
+      "name": "hyper",
+      "requirement": "^1.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "libsql-hrana",
-      "requirement": "^0.10.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": true
     },
@@ -119,13 +137,13 @@
     },
     {
       "name": "libsql-sys",
-      "requirement": "^0.10.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "libsql_replication",
-      "requirement": "^0.10.0",
+      "requirement": "^0.10.1",
       "kind": "runtime",
       "optional": true
     },
@@ -146,6 +164,24 @@
       "requirement": "^0.8.5",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.13.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.48",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8.5",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -180,6 +216,12 @@
     {
       "name": "tokio",
       "requirement": "^1.29.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26.6",
       "kind": "runtime",
       "optional": true
     },
@@ -244,6 +286,12 @@
       "optional": true
     },
     {
+      "name": "webpki-roots",
+      "requirement": "^1.0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "worker",
       "requirement": "^0.6.7",
       "kind": "runtime",
@@ -260,7 +308,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

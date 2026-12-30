@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-11-18T10:13:52.562749Z",
+    "version": "0.4.1",
+    "published_at": "2026-12-29T04:35:16.091328Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -21,6 +21,20 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
+    },
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "cbc",
@@ -68,6 +82,20 @@
       "optional": false
     },
     {
+      "name": "secret-service",
+      "requirement": "^6.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "security-framework",
+      "requirement": "^3.7.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "serde",
       "requirement": "^1.0.229",
       "kind": "runtime",
@@ -94,6 +122,13 @@
       "target": "cfg(any(target_os = \"macos\", target_os = \"linux\"))"
     },
     {
+      "name": "sha2",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.27.0",
       "kind": "runtime",
@@ -104,13 +139,20 @@
       "requirement": "^2.0.21",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

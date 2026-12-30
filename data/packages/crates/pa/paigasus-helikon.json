@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.11",
-    "published_at": "2026-12-28T10:34:27.327777Z",
+    "version": "0.15.0",
+    "published_at": "2026-12-29T19:06:02.503058Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.11",
+  "dependency_version": "0.15.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "actix-web",
+      "requirement": "^4",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "anyhow",
       "requirement": "^1",
@@ -24,6 +30,12 @@
     {
       "name": "async-trait",
       "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8",
       "kind": "build",
       "optional": false
     },
@@ -58,6 +70,12 @@
       "optional": false
     },
     {
+      "name": "opentelemetry",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "opentelemetry-otlp",
       "requirement": "^0.33",
       "kind": "build",
@@ -71,13 +89,13 @@
     },
     {
       "name": "paigasus-helikon-core",
-      "requirement": "^0.9.13",
+      "requirement": "^0.9.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "paigasus-helikon-evals",
-      "requirement": "^0.4.14",
+      "requirement": "^0.4.15",
       "kind": "runtime",
       "optional": true
     },
@@ -89,93 +107,99 @@
     },
     {
       "name": "paigasus-helikon-mcp",
-      "requirement": "^0.4.13",
+      "requirement": "^0.4.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-providers-anthropic",
-      "requirement": "^0.5.16",
+      "requirement": "^0.5.17",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-providers-bedrock",
-      "requirement": "^0.5.16",
+      "requirement": "^0.5.17",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-providers-gemini",
-      "requirement": "^0.4.15",
+      "requirement": "^0.4.16",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-providers-litellm",
-      "requirement": "^0.4.15",
+      "requirement": "^0.4.16",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-providers-openai",
-      "requirement": "^0.6.18",
+      "requirement": "^0.6.19",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-runtime-actix",
-      "requirement": "^0.5.13",
+      "requirement": "^0.5.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-runtime-agentcore",
-      "requirement": "^0.6.16",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-runtime-axum",
-      "requirement": "^0.5.13",
+      "requirement": "^0.5.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-runtime-temporal",
-      "requirement": "^0.8.13",
+      "requirement": "^0.8.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-runtime-tokio",
-      "requirement": "^0.4.13",
+      "requirement": "^0.4.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-sessions-postgres",
-      "requirement": "^0.4.13",
+      "requirement": "^0.4.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-sessions-redis",
-      "requirement": "^0.4.13",
+      "requirement": "^0.4.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-sessions-sqlite",
-      "requirement": "^0.4.13",
+      "requirement": "^0.4.14",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "paigasus-helikon-tools",
-      "requirement": "^0.6.8",
+      "requirement": "^0.6.9",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "schemars",
@@ -198,6 +222,12 @@
     {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5",
       "kind": "build",
       "optional": false
     },
@@ -236,7 +266,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

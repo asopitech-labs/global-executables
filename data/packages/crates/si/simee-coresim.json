@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-28T18:16:56.317983Z",
+    "version": "0.7.0",
+    "published_at": "2026-12-29T12:58:47.835726Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_os = \"macos\", not(simee_no_apple_sdk)))"
     },
     {
       "name": "objc2",
@@ -52,33 +59,33 @@
     },
     {
       "name": "simee-apple-tooling",
-      "requirement": "=0.6.0",
+      "requirement": "=0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "simee-bundle",
-      "requirement": "=0.6.0",
+      "requirement": "=0.7.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "simee-core",
-      "requirement": "=0.6.0",
+      "requirement": "=0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "simee-hostclock",
-      "requirement": "=0.6.0",
+      "requirement": "=0.7.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "simee-netshape",
-      "requirement": "=0.6.0",
+      "requirement": "=0.7.0",
       "kind": "build",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
@@ -95,7 +102,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

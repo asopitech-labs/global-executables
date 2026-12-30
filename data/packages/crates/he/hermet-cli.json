@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.14.3",
-    "published_at": "2026-12-28T19:45:51.593919Z",
+    "version": "0.14.4",
+    "published_at": "2026-12-29T17:43:51.547596Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.14.3",
+  "dependency_version": "0.14.4",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "blake3",
       "requirement": "^1",
@@ -41,19 +47,25 @@
     },
     {
       "name": "hermet-build",
-      "requirement": "=0.14.3",
+      "requirement": "=0.14.4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hermet-config",
-      "requirement": "=0.14.3",
+      "requirement": "=0.14.4",
       "kind": "build",
       "optional": false
     },
     {
       "name": "hermet-syntax",
-      "requirement": "=0.14.3",
+      "requirement": "=0.14.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": false
     },
@@ -64,17 +76,36 @@
       "optional": false
     },
     {
+      "name": "rpassword",
+      "requirement": "^8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "url",
       "requirement": "^2.5",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

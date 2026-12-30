@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.4",
-    "published_at": "2026-12-26T09:38:16.252533Z",
+    "version": "0.4.5",
+    "published_at": "2026-12-29T09:37:54.341853Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.4",
+  "dependency_version": "0.4.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -42,6 +42,12 @@
     {
       "name": "clipboard-master",
       "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
       "kind": "runtime",
       "optional": true
     },
@@ -83,7 +89,7 @@
     },
     {
       "name": "ksni",
-      "requirement": "^0.3",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
@@ -133,7 +139,7 @@
     },
     {
       "name": "rfd",
-      "requirement": "^0.15",
+      "requirement": "^0.17",
       "kind": "runtime",
       "optional": true
     },
@@ -145,7 +151,7 @@
     },
     {
       "name": "rusqlite",
-      "requirement": "^0.32",
+      "requirement": "^0.44",
       "kind": "runtime",
       "optional": false
     },
@@ -163,7 +169,7 @@
     },
     {
       "name": "ruzstd",
-      "requirement": "^0.8",
+      "requirement": "^0.9",
       "kind": "runtime",
       "optional": true
     },
@@ -187,7 +193,13 @@
     },
     {
       "name": "sherpa-onnx",
-      "requirement": "=1.13.8",
+      "requirement": "=1.13.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sherpa-onnx-sys",
+      "requirement": "=1.13.6",
       "kind": "runtime",
       "optional": true
     },
@@ -205,7 +217,7 @@
     },
     {
       "name": "tray-icon",
-      "requirement": "^0.21",
+      "requirement": "^0.24",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_os = \"linux\"))"
@@ -251,7 +263,7 @@
     },
     {
       "name": "zip",
-      "requirement": "^2",
+      "requirement": "^9",
       "kind": "runtime",
       "optional": false
     }
@@ -260,7 +272,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

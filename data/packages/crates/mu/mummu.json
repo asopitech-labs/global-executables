@@ -8,13 +8,26 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-09-25T10:59:54.578570Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-30T01:23:13.309329Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "ash",
+      "requirement": "^0.38",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "burn",
       "requirement": "^0.22.0-pre.3",
@@ -58,16 +71,46 @@
       "optional": false
     },
     {
+      "name": "cubecl-environment",
+      "requirement": "=0.11.0-pre.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "cubecl-runtime",
       "requirement": "^0.11.0-pre.3",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "cubek",
+      "requirement": "=0.3.0-pre.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cudarc",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "derive-new",
       "requirement": "^0.7",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "gemm",
+      "requirement": "^0.19",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "half",
@@ -100,20 +143,33 @@
       "optional": true
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_vendor = \"apple\"))"
+    },
+    {
+      "name": "memmap2",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "mummu-mix",
-      "requirement": "^0.5.0",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mummu-num",
-      "requirement": "^0.5.0",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "mummu-schedule",
-      "requirement": "^0.5.0",
+      "requirement": "^0.10.0",
       "kind": "runtime",
       "optional": false
     },
@@ -150,6 +206,18 @@
     {
       "name": "sha2",
       "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -195,7 +263,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

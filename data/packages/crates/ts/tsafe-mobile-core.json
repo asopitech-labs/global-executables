@@ -8,23 +8,29 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "4.2.0",
-    "published_at": "2026-09-20T08:19:22.644541Z",
+    "version": "5.0.0",
+    "published_at": "2026-12-29T07:21:02.439886Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "4.2.0",
+  "dependency_version": "5.0.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "age",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "chrono",
       "requirement": "^0.4",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ml-dsa",
+      "requirement": "=0.1.2",
+      "kind": "build",
       "optional": false
     },
     {
@@ -35,8 +41,14 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "build",
       "optional": false
     },
     {
@@ -47,7 +59,13 @@
     },
     {
       "name": "tsafe-core",
-      "requirement": "^4.2.0",
+      "requirement": "^5.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tsafe-rage-age",
+      "requirement": "=0.13.0-tsafe.1",
       "kind": "runtime",
       "optional": false
     },
@@ -62,7 +80,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

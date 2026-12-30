@@ -8,16 +8,22 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-18T12:25:17.131691Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-29T07:57:46.217920Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "capnp",
-      "requirement": "^0.20",
+      "requirement": "^0.20.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "capnp-rpc",
+      "requirement": "^0.20.3",
       "kind": "runtime",
       "optional": true
     },
@@ -29,9 +35,15 @@
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2",
-      "kind": "runtime",
+      "requirement": "^3",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "proptest",
@@ -41,19 +53,19 @@
     },
     {
       "name": "rfc9162",
-      "requirement": "^0.11.0",
+      "requirement": "^0.15.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rfc9162-log",
-      "requirement": "^0.11.0",
+      "requirement": "^0.15.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rfc9162-tiles",
-      "requirement": "^0.11.0",
+      "requirement": "^0.15.0",
       "kind": "runtime",
       "optional": false
     },
@@ -62,6 +74,24 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-util",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "toml",
@@ -74,7 +104,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

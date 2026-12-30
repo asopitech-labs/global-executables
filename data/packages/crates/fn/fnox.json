@@ -8,21 +8,15 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.56.0",
-    "published_at": "2026-12-28T23:28:25.065087Z",
+    "version": "1.58.0",
+    "published_at": "2026-12-29T17:42:29.593756Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.56.0",
+  "dependency_version": "1.58.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aho-corasick",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "anyhow",
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
@@ -118,6 +112,27 @@
       "optional": false
     },
     {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "hyper-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "ignore",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -136,6 +151,12 @@
       "optional": false
     },
     {
+      "name": "jdx-err",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "landlock",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -145,12 +166,6 @@
     {
       "name": "libc",
       "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "miette",
-      "requirement": "^7",
       "kind": "runtime",
       "optional": false
     },
@@ -359,7 +374,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

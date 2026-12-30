@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-23T15:31:33.644303Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-29T16:40:36.131229Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
     {
       "name": "base64",
       "requirement": "^0.23",
@@ -52,20 +59,26 @@
       "optional": false
     },
     {
-      "name": "lamelle-j2k",
-      "requirement": "^0.1.1",
+      "name": "image-webp",
+      "requirement": "^0.2.5",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "lamelle-jpeg",
+      "name": "lamelle-j2k",
       "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "lamelle-jpeg",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "lamelle-jxr",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -134,6 +147,12 @@
       "optional": false
     },
     {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "smallvec",
       "requirement": "^1",
       "kind": "runtime",
@@ -169,7 +188,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

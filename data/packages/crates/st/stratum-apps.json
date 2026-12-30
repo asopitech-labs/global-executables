@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-11-04T13:51:56.544964Z",
+    "version": "0.10.0",
+    "published_at": "2026-12-29T15:49:09.648000Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "asic-rs",
-      "requirement": "^0.6.2",
+      "requirement": "^0.8.11",
       "kind": "runtime",
       "optional": true
     },
@@ -35,7 +35,7 @@
     },
     {
       "name": "bitcoin_core_sv2",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
@@ -44,6 +44,18 @@
       "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.5",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "config",
@@ -76,12 +88,6 @@
       "optional": false
     },
     {
-      "name": "hyper",
-      "requirement": "^1.1.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
       "name": "miniscript",
       "requirement": "^13.0.0",
       "kind": "runtime",
@@ -96,12 +102,6 @@
     {
       "name": "rand",
       "requirement": "^0.8.5",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rustversion",
-      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -131,9 +131,15 @@
     },
     {
       "name": "stratum-core",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.44.1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tokio",
@@ -146,6 +152,12 @@
       "requirement": "^0.7.10",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tower",
@@ -167,13 +179,13 @@
     },
     {
       "name": "utoipa",
-      "requirement": "^5.4.0",
+      "requirement": "^6.0.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "utoipa-swagger-ui",
-      "requirement": "^9.0.2",
+      "requirement": "^10.0.2",
       "kind": "runtime",
       "optional": true
     }
@@ -182,7 +194,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

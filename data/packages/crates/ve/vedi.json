@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.20.0",
-    "published_at": "2026-12-27T08:51:19.867206Z",
+    "version": "2.20.1",
+    "published_at": "2026-12-29T06:19:08.845856Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.20.0",
+  "dependency_version": "2.20.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -37,7 +37,8 @@
       "name": "libc",
       "requirement": "^0.2.190",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "memchr",
@@ -49,7 +50,8 @@
       "name": "notify",
       "requirement": "^8.2.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "regex",
@@ -67,7 +69,8 @@
       "name": "signal-hook",
       "requirement": "^0.4.6",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "unicode-segmentation",
@@ -86,7 +89,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

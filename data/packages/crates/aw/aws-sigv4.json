@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.7.2",
-    "published_at": "2026-12-23T20:05:57.916474Z",
+    "version": "1.8.0",
+    "published_at": "2026-12-29T20:10:43.854098Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.7.2",
+  "dependency_version": "1.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -91,7 +91,8 @@
       "name": "ecdsa",
       "requirement": "^0.17.0",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(aws_sdk_fips_only))"
     },
     {
       "name": "form_urlencoded",
@@ -137,10 +138,23 @@
       "optional": false
     },
     {
+      "name": "openssl",
+      "requirement": "^0.10.82",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.14.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "p256",
       "requirement": "^0.14.0",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(aws_sdk_fips_only))"
     },
     {
       "name": "percent-encoding",
@@ -226,7 +240,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

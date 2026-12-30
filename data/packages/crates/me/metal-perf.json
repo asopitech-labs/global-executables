@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-29T00:12:45.440861Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-29T20:01:55.443048Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,6 +36,13 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"macos\"))"
+    },
+    {
       "name": "mtl-rs",
       "requirement": "^0.5",
       "kind": "runtime",
@@ -55,6 +62,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"macos\"))"
     },
     {
       "name": "serde",
@@ -79,7 +93,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

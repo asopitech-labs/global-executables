@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.10.0",
-    "published_at": "2026-12-29T00:58:07.958655Z",
+    "version": "1.11.0",
+    "published_at": "2026-12-29T15:22:06.173758Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.10.0",
+  "dependency_version": "1.11.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "agent-bridle-fdguard",
+      "requirement": "=0.8.0-rc.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
     {
       "name": "base64",
       "requirement": "^0.23",
@@ -58,63 +65,63 @@
     },
     {
       "name": "jdix-core",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-env",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-flake",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-nix-build",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-nix-eval",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-relocate",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-store",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-trust",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "jdix-ui",
-      "requirement": "=1.10.0",
+      "requirement": "=1.11.0",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
@@ -132,6 +139,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "rcgen",
@@ -172,6 +186,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.4.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "tar",
@@ -225,7 +246,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

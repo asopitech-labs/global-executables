@@ -8,17 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.47.0",
-    "published_at": "2026-12-19T16:35:35.464822Z",
+    "version": "0.49.0",
+    "published_at": "2026-12-29T21:54:31.910770Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.47.0",
+  "dependency_version": "0.49.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "ahi-agent",
-      "requirement": "=0.6.0",
+      "requirement": "=0.7.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ahi-cli-pdf",
+      "requirement": "=0.1.0",
+      "kind": "build",
       "optional": false
     },
     {
@@ -30,32 +36,26 @@
     {
       "name": "ahi-ip",
       "requirement": "=0.1.1",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "ahi-policy",
-      "requirement": "=0.3.0",
+      "requirement": "=0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ahi-tools-hdl",
       "requirement": "=0.1.1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ahi-tools-ip",
-      "requirement": "=0.1.1",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "ahi-tools-signal",
       "requirement": "=0.1.1",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "ahi-unix",
@@ -102,7 +102,7 @@
     },
     {
       "name": "git2",
-      "requirement": "=0.21.0",
+      "requirement": "=0.22.0",
       "kind": "runtime",
       "optional": false
     },
@@ -121,7 +121,7 @@
     {
       "name": "proc-macro2",
       "requirement": "=1.0.107",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -194,7 +194,7 @@
     {
       "name": "syn",
       "requirement": "=3.0.10",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -244,7 +244,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

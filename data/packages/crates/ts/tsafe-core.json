@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "4.2.0",
-    "published_at": "2026-09-20T08:16:59.335150Z",
+    "version": "5.0.0",
+    "published_at": "2026-12-29T07:18:02.311291Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "4.2.0",
+  "dependency_version": "5.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,15 +23,34 @@
     },
     {
       "name": "age",
-      "requirement": "^0.12",
+      "requirement": "=0.13.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "age-core",
+      "requirement": "=0.13.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "argon2",
       "requirement": "^0.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "async-nats",
+      "requirement": "^0.53",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "aws-lc-rs",
+      "requirement": "=1.19.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(windows, target_arch = \"x86_64\"))"
     },
     {
       "name": "axiom-audit",
@@ -89,6 +108,13 @@
       "optional": false
     },
     {
+      "name": "dbus-secret-service-keyring-store",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\", target_os = \"android\"))))"
+    },
+    {
       "name": "directories",
       "requirement": "^5",
       "kind": "runtime",
@@ -96,13 +122,13 @@
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2.2",
+      "requirement": "^3.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2.2",
+      "requirement": "^3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -125,8 +151,8 @@
       "optional": false
     },
     {
-      "name": "keyring",
-      "requirement": "^3",
+      "name": "keyring-core",
+      "requirement": "^1.0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -138,10 +164,10 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "nats",
-      "requirement": "^0.26",
+      "name": "ml-dsa",
+      "requirement": "=0.1.2",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "proptest",
@@ -151,8 +177,20 @@
     },
     {
       "name": "rand",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
       "requirement": "^0.8",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "=0.14.12",
+      "kind": "build",
       "optional": false
     },
     {
@@ -160,6 +198,24 @@
       "requirement": "^8.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "=0.23.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-webpki",
+      "requirement": "=0.103.17",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "security-framework",
@@ -183,7 +239,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -236,6 +292,12 @@
       "optional": false
     },
     {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -245,6 +307,12 @@
       "name": "tracing-subscriber",
       "requirement": "^0.3",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tsafe-rage-age",
+      "requirement": "=0.13.0-tsafe.1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -260,11 +328,30 @@
       "optional": false
     },
     {
+      "name": "webpki-roots",
+      "requirement": "=1.0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "windows-native-keyring-store",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "windows-sys",
       "requirement": "^0.61",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "x509-parser",
+      "requirement": "=0.18.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "zeroize",
@@ -277,7 +364,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

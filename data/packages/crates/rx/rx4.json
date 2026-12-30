@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-11-15T14:37:49.860455Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-29T19:03:09.004591Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -59,7 +59,7 @@
     },
     {
       "name": "ed25519-dalek",
-      "requirement": "^2.1",
+      "requirement": "^3",
       "kind": "runtime",
       "optional": true
     },
@@ -71,13 +71,19 @@
     },
     {
       "name": "fff-search",
-      "requirement": "^0.10.2-nightly.686a849",
+      "requirement": "=0.10.2-nightly.1eb913e",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "futures",
       "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "getrandom",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
     },
@@ -107,13 +113,7 @@
     },
     {
       "name": "praefectus",
-      "requirement": "^0.8.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rand_core",
-      "requirement": "^0.6",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": true
     },
@@ -140,7 +140,7 @@
       "requirement": "^1.1.6",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(target_os = \"linux\")"
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
     },
     {
       "name": "serde",
@@ -209,6 +209,18 @@
       "optional": true
     },
     {
+      "name": "tree-sitter",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tree-sitter-rust",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "uuid",
       "requirement": "^1",
       "kind": "runtime",
@@ -225,7 +237,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

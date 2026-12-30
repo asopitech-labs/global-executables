@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-12-26T18:43:25.384705Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-29T22:24:24.220719Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.1",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,34 @@
       "optional": true
     },
     {
-      "name": "deadpool-postgres",
-      "requirement": "^0.15.0",
+      "name": "base64",
+      "requirement": "^0.22.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "=0.4.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono-tz",
+      "requirement": "=0.10.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "eax",
+      "requirement": "^0.6.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "indexmap",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "insta",
@@ -34,6 +58,30 @@
       "optional": false
     },
     {
+      "name": "langgraph-rs-llm",
+      "requirement": "=0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rcgen",
+      "requirement": "=0.14.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "redis",
       "requirement": "^1.8.5",
       "kind": "build",
@@ -44,6 +92,18 @@
       "requirement": "^1.8.5",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rmp",
+      "requirement": "^0.8.15",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "rstest",
@@ -64,6 +124,12 @@
       "optional": true
     },
     {
+      "name": "rustls-webpki",
+      "requirement": "=0.103.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "build",
@@ -85,6 +151,18 @@
       "name": "serde_json",
       "requirement": "^1.0.157",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stats_alloc",
+      "requirement": "^0.1.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -112,6 +190,12 @@
       "optional": true
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "=0.26.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "unicode-properties",
       "requirement": "=0.1.5",
       "kind": "runtime",
@@ -130,17 +214,35 @@
       "optional": false
     },
     {
+      "name": "webpki-roots",
+      "requirement": "^1.0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "x509-parser",
+      "requirement": "^0.18.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "xxhash-rust",
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

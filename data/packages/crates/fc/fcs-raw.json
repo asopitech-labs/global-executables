@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-25T13:26:00.852234Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-29T20:57:50.817236Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,22 @@
       "optional": false
     },
     {
+      "name": "jpeg-encoder",
+      "requirement": "^0.7.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jxl-oxide",
+      "requirement": "^0.12.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "jxl-oxide",
       "requirement": "^0.12.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "miniz_oxide",
@@ -34,9 +46,27 @@
       "optional": false
     },
     {
+      "name": "miniz_oxide",
+      "requirement": "^0.9.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "moxcms",
+      "requirement": "^0.9.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "proptest",
       "requirement": "^1.12.0",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quick-xml",
+      "requirement": "^0.43.0",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -58,6 +88,18 @@
       "optional": false
     },
     {
+      "name": "serde",
+      "requirement": "^1.0.230",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "vstd",
       "requirement": "=0.0.0-2026-12-13-1030",
       "kind": "runtime",
@@ -74,13 +116,19 @@
       "requirement": "^0.5.15",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zune-jpegxl",
+      "requirement": "^0.5.5",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

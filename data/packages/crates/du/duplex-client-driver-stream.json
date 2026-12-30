@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "duplex-client-driver-stream",
+  "first_version": {
+    "version": "1.0.0",
+    "published_at": "2026-12-29T18:21:01.101048Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "1.0.0",
+    "published_at": "2026-12-29T18:21:01.101048Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "1.0.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "duplex-channel",
+      "requirement": "=1.0.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "duplex-client",
+      "requirement": "^1.0.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "duplex-core",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "duplex-transport",
+      "requirement": "=1.0.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "duplex-transport-stream",
+      "requirement": "^1.0.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

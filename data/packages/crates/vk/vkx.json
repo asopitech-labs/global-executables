@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "vkx",
+  "first_version": {
+    "version": "0.1.0+1.4.372",
+    "published_at": "2026-12-29T20:38:55.089944Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0+1.4.372",
+    "published_at": "2026-12-29T20:38:55.089944Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0+1.4.372",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bitfield-struct",
+      "requirement": "^0.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "raw-window-handle",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "raw-window-metal",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"macos\", target_os = \"ios\"))"
+    },
+    {
+      "name": "shaderc",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2.0.20",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "x11-dl",
+      "requirement": "^2.21.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"macos\", target_os = \"ios\"))))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-08T10:55:50.012587Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-29T03:12:53.153960Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -59,7 +59,7 @@
     },
     {
       "name": "jsonwebtoken",
-      "requirement": "^10",
+      "requirement": "^12",
       "kind": "runtime",
       "optional": true
     },
@@ -71,13 +71,25 @@
     },
     {
       "name": "pyratite-engine",
-      "requirement": "=0.1.0",
+      "requirement": "=0.2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reqwest",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.46",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls-webpki",
+      "requirement": "^0.103.16",
       "kind": "runtime",
       "optional": false
     },
@@ -95,7 +107,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -149,7 +161,7 @@
     },
     {
       "name": "url",
-      "requirement": "^2",
+      "requirement": "^2.5.9",
       "kind": "runtime",
       "optional": false
     },
@@ -158,13 +170,19 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1.0.10",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,28 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.11",
-    "published_at": "2025-01-26T09:40:09.334370Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-29T09:38:29.748754Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.11",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "base64",
-      "requirement": "^0.22",
+      "requirement": "^0.23",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bytes",
-      "requirement": "^1.6.0",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -41,37 +47,43 @@
     },
     {
       "name": "dotenvy",
-      "requirement": "^0.15.7",
+      "requirement": "^0.15",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "futures",
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-core",
       "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "infer",
-      "requirement": "^0.16.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "md5",
-      "requirement": "^0.7",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "percent-encoding",
-      "requirement": "^2.3.1",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "reqwest",
-      "requirement": "^0.12",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     },
@@ -83,14 +95,32 @@
     },
     {
       "name": "roxmltree",
-      "requirement": "^0.20",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.38",
+      "requirement": "^1",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
       "optional": false
     }
   ],
@@ -98,7 +128,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

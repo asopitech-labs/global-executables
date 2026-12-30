@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-23T21:40:42.148560Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-29T02:05:43.962760Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "audioland-core",
-      "requirement": "^0.1.0",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -34,6 +34,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"ios\"))"
     },
     {
       "name": "rtrb",
@@ -80,6 +87,12 @@
     {
       "name": "tauri",
       "requirement": "^2.12.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tauri",
+      "requirement": "^2.12.0",
       "kind": "runtime",
       "optional": false
     },
@@ -96,6 +109,19 @@
       "optional": false
     },
     {
+      "name": "uniffi",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "uniffi",
+      "requirement": "^0.33",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"android\", target_os = \"ios\"))"
+    },
+    {
       "name": "ureq",
       "requirement": "^3.4.2",
       "kind": "runtime",
@@ -106,7 +132,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.36.1",
-    "published_at": "2026-12-27T16:16:18.996684Z",
+    "version": "0.37.0",
+    "published_at": "2026-12-29T14:57:55.697470Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.36.1",
+  "dependency_version": "0.37.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -72,6 +72,18 @@
       "optional": false
     },
     {
+      "name": "litrs",
+      "requirement": "^1.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "litrs",
+      "requirement": "^1.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "object",
       "requirement": "^0.41.0",
       "kind": "runtime",
@@ -79,10 +91,29 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "pdb2",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "petgraph",
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1.0.113",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "proc-macro2",
+      "requirement": "^1.0.113",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "semver",
@@ -113,6 +144,18 @@
       "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "syn",
+      "requirement": "^3.0.12",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "syn",
+      "requirement": "^3.0.12",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tar",
@@ -180,7 +223,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

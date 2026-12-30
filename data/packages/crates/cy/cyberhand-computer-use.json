@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.15",
-    "published_at": "2026-12-28T12:38:25.977871Z",
+    "version": "0.1.0-alpha.17",
+    "published_at": "2026-12-29T19:02:05.162609Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.15",
+  "dependency_version": "0.1.0-alpha.17",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,6 +34,18 @@
       "optional": false
     },
     {
+      "name": "brotli-decompressor",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cc",
+      "requirement": "^1",
+      "kind": "development",
+      "optional": false
+    },
+    {
       "name": "clap",
       "requirement": "^4",
       "kind": "runtime",
@@ -47,7 +59,7 @@
     },
     {
       "name": "cyberhand-config",
-      "requirement": "=0.1.0-alpha.15",
+      "requirement": "=0.1.0-alpha.17",
       "kind": "runtime",
       "optional": false
     },
@@ -126,14 +138,33 @@
       "optional": false
     },
     {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "memmap2",
       "requirement": "^0.9",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "p12-keystore",
+      "requirement": "^0.4.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "p256",
       "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pkcs8",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -168,6 +199,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "rustls",
@@ -327,7 +365,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

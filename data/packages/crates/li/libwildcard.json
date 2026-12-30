@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.3",
-    "published_at": "2026-11-25T01:47:53.011894Z",
+    "version": "0.2.4",
+    "published_at": "2026-12-29T19:32:03.008922Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.3",
+  "dependency_version": "0.2.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,10 +28,28 @@
       "optional": true
     },
     {
-      "name": "idna",
-      "requirement": "^1.1",
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libwildcard-antalya",
+      "requirement": "=0.2.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libwildcard-core",
+      "requirement": "=0.2.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libwildcard-quickwit",
+      "requirement": "=0.2.4",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "lz4_flex",
@@ -48,19 +66,7 @@
     {
       "name": "regex",
       "requirement": "^1.11",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "regex-automata",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "regex-syntax",
-      "requirement": "^0.8",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -84,6 +90,12 @@
     {
       "name": "sha2",
       "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": true
     },
@@ -91,7 +103,7 @@
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "zstd",
@@ -104,7 +116,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

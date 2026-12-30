@@ -8,16 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0-rc.11",
-    "published_at": "2026-12-28T19:43:32.347268Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-29T16:02:17.317847Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.17",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "agent-bridle-fdguard",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "agent-mesh-protocol",
-      "requirement": "^0.6",
+      "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": false
     },
@@ -29,7 +36,13 @@
     },
     {
       "name": "async-trait",
-      "requirement": "^0.1",
+      "requirement": "^0.1.92",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "content-addressable",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
     },
@@ -50,14 +63,21 @@
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true,
+      "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "p256",
-      "requirement": "^0.13",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "seccompiler",
@@ -87,12 +107,19 @@
     {
       "name": "tokio",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(unix)"
     },
     {
       "name": "toml",
-      "requirement": "^0.8",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     }
@@ -101,7 +128,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

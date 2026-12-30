@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-10-22T19:49:38.538598Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-29T20:38:13.727429Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,56 +36,26 @@
     {
       "name": "axum",
       "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "base64",
-      "requirement": "^0.22",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "clap",
-      "requirement": "^4",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "crossterm",
-      "requirement": "^0.29",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "diffy",
-      "requirement": "^0.5",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "dirs",
-      "requirement": "^5",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "entanglement-core",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "entanglement-provider",
-      "requirement": "^0.7.0",
-      "kind": "runtime",
-      "optional": true
+      "requirement": "^0.8.0",
+      "kind": "build",
+      "optional": false
     },
     {
-      "name": "fd-lock",
-      "requirement": "^4",
+      "name": "entanglement-provider",
+      "requirement": "^0.8.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "futures",
@@ -94,46 +64,10 @@
       "optional": false
     },
     {
-      "name": "futures",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "glob",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "htmd",
-      "requirement": "^0.5",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "html5ever",
-      "requirement": "^0.38",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ignore",
-      "requirement": "^0.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "markup5ever_rcdom",
-      "requirement": "^0.38",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "notify",
@@ -148,18 +82,6 @@
       "optional": false
     },
     {
-      "name": "pulldown-cmark",
-      "requirement": "^0.12",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "ratatui",
-      "requirement": "^0.30",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "regex",
       "requirement": "^1",
       "kind": "runtime",
@@ -167,15 +89,9 @@
     },
     {
       "name": "rhai",
-      "requirement": "=1.25.1",
+      "requirement": "^1",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rpassword",
-      "requirement": "^7",
-      "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "serde",
@@ -202,12 +118,6 @@
       "optional": false
     },
     {
-      "name": "syntect",
-      "requirement": "^5",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -226,35 +136,17 @@
       "optional": false
     },
     {
-      "name": "tokio-tungstenite",
-      "requirement": "^0.29",
-      "kind": "build",
-      "optional": false
-    },
-    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "tracing-subscriber",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "unicode-width",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

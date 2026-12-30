@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-06T23:36:08.115103Z",
+    "version": "0.5.1",
+    "published_at": "2026-12-30T01:34:31.979430Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "getrandom",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -53,8 +59,14 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "ledgeline-core",
-      "requirement": "^0.5.0",
+      "requirement": "^0.5.1",
       "kind": "runtime",
       "optional": false
     },
@@ -133,6 +145,12 @@
       "optional": false
     },
     {
+      "name": "shlex",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tao",
       "requirement": "^0.38",
       "kind": "runtime",
@@ -165,6 +183,18 @@
     {
       "name": "tower-http",
       "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -219,7 +249,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

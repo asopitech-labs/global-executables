@@ -8,22 +8,34 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0-alpha.26",
-    "published_at": "2026-12-25T09:52:19.300264Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-29T16:23:45.185529Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0-alpha.26",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "abx-core",
-      "requirement": "^0.2.0-alpha.24",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "aes",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "anyhow",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "cbc",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -52,10 +64,30 @@
       "optional": false
     },
     {
+      "name": "pbkdf2",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rpassword",
+      "requirement": "^7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "rusqlite",
       "requirement": "^0.44",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "secret-service",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "serde",
@@ -66,6 +98,12 @@
     {
       "name": "serde_json",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -88,6 +126,12 @@
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
@@ -104,13 +148,20 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zbus",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,33 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0-rc.2",
-    "published_at": "2026-12-27T06:52:12.389874Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-30T01:51:50.894419Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "hw-signer",
+      "requirement": "=0.1.0-pre.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "hw-signer",
+      "requirement": "=0.1.0-pre.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "p256",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "quinn",
       "requirement": "^0.11.12",
@@ -53,7 +73,7 @@
     },
     {
       "name": "rustls",
-      "requirement": "^0.23",
+      "requirement": "^0.23.49",
       "kind": "runtime",
       "optional": false
     },
@@ -76,6 +96,12 @@
       "optional": false
     },
     {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "zeroize",
       "requirement": "^1",
       "kind": "runtime",
@@ -86,7 +112,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]

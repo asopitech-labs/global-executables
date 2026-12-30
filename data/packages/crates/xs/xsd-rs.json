@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-12-24T15:52:23.758765Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-29T21:23:58.742188Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "allocation-counter",
+      "requirement": "^0.8.1",
+      "kind": "build",
+      "optional": false
+    },
     {
       "name": "base64-simd",
       "requirement": "^0.8.0",
@@ -22,20 +28,26 @@
       "optional": false
     },
     {
-      "name": "criterion",
-      "requirement": "^0.8.2",
+      "name": "bigdecimal",
+      "requirement": "^0.4.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4.46",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "csv",
+      "requirement": "^1.4.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "faster-hex",
-      "requirement": "^2.1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "iri-rs",
-      "requirement": "^4.1.1",
+      "requirement": "^5.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -43,53 +55,54 @@
       "name": "jiff",
       "requirement": "^1.1.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "lazy_static",
-      "requirement": "^1.5.1",
-      "kind": "runtime",
-      "optional": false
+      "name": "libc",
+      "requirement": "^0.2.192",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "num-bigint",
       "requirement": "^0.4.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "num-rational",
-      "requirement": "^0.4.2",
+      "name": "num-bigint",
+      "requirement": "^0.5.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "num-traits",
-      "requirement": "^0.2.19",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "once_cell",
-      "requirement": "^1.21.4",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "ordered-float",
-      "requirement": "^5.5.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "pretty_dtoa",
-      "requirement": "^0.3.0",
-      "kind": "runtime",
+      "name": "postcard",
+      "requirement": "^1.2.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "regex",
       "requirement": "^1.13.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex-automata",
+      "requirement": "^0.4.19",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "regex-syntax",
+      "requirement": "^0.8.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "roxmltree",
+      "requirement": "^0.21.3",
       "kind": "build",
       "optional": false
     },
@@ -100,20 +113,26 @@
       "optional": true
     },
     {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tempora",
-      "requirement": "^0.1.0",
+      "requirement": "^0.2.1",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "thiserror",
-      "requirement": "^2.0.24",
-      "kind": "runtime",
+      "name": "toml",
+      "requirement": "^1.2.3",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "time",
-      "requirement": "^0.3.55",
+      "name": "unicode-normalization",
+      "requirement": "^0.1.26",
       "kind": "runtime",
       "optional": true
     }
@@ -122,7 +141,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-29T13:54:37.008418Z",
+      "collected_at": "2026-12-30T13:07:18.200632Z",
       "method": "crates-io-database-dump"
     }
   ]
