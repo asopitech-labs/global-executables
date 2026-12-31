@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "dolang-ext-core",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-30T11:54:13.829732Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-30T11:54:13.829732Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "annotate-snippets",
+      "requirement": "^0.12.17",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "console",
+      "requirement": "^0.16.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dolang",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dolang-private-util",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "dolang-winterop",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3.31",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "gloo-timers",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jiff",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.48.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": true
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

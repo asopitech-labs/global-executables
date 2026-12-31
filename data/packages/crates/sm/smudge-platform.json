@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0-alpha.1",
-    "published_at": "2026-12-25T11:58:33.021228Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-30T13:52:55.095750Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,22 +23,85 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "accesskit_winit",
-      "requirement": "^0.34.2",
+      "name": "accesskit_atspi_common",
+      "requirement": "^0.21.1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\")))"
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "accesskit_macos",
+      "requirement": "^0.27.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "accesskit_unix",
+      "requirement": "^0.24.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "accesskit_unix",
+      "requirement": "^0.24.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(any(target_os = \"linux\", target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "accesskit_windows",
+      "requirement": "^0.35.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "arboard",
       "requirement": "^3.7.0",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\", target_os = \"ios\")))"
+      "target": "cfg(not(any(target_arch = \"wasm32\", target_os = \"android\", target_os = \"ios\", target_os = \"linux\")))"
     },
     {
       "name": "bytemuck",
       "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "bytemuck",
+      "requirement": "^1.25.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "clipboard-win",
+      "requirement": "^5.5.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "dpi",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
+    },
+    {
+      "name": "drm",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "evdev",
+      "requirement": "^0.13.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
@@ -50,6 +113,20 @@
       "optional": true
     },
     {
+      "name": "insta",
+      "requirement": "^1.49.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.106",
+      "kind": "runtime",
+      "optional": true,
+      "target": "wasm32-unknown-unknown"
+    },
+    {
       "name": "kbvm",
       "requirement": "^0.2.0",
       "kind": "runtime",
@@ -57,7 +134,42 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "objc2",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
       "name": "objc2-app-kit",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-core-graphics",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-quartz-core",
       "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": true,
@@ -93,32 +205,32 @@
     },
     {
       "name": "smudge-a11y",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "smudge-core",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "smudge-cpu",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "smudge-devtools",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "smudge-gpu",
-      "requirement": "^0.7.0",
+      "requirement": "^0.8.0",
       "kind": "runtime",
       "optional": true
     },
@@ -127,7 +239,7 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_os = \"android\"))"
+      "target": "cfg(not(any(target_os = \"android\", target_os = \"linux\")))"
     },
     {
       "name": "subsecond",
@@ -151,11 +263,32 @@
       "target": "wasm32-unknown-unknown"
     },
     {
+      "name": "wayland-backend",
+      "requirement": "^0.3.17",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.15",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "wayland-client",
       "requirement": "^0.31.15",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+      "target": "cfg(all(unix, not(any(target_os = \"linux\", target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+    },
+    {
+      "name": "wayland-client",
+      "requirement": "^0.31.15",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "wayland-protocols",
@@ -221,24 +354,66 @@
     },
     {
       "name": "winit",
-      "requirement": "^0.30",
+      "requirement": "=0.31.0-beta.5",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(target_os = \"linux\", not(target_env = \"musl\")))"
+    },
+    {
+      "name": "winit",
+      "requirement": "=0.31.0-beta.5",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(target_os = \"android\"))"
+      "target": "cfg(not(any(target_os = \"android\", target_os = \"linux\")))"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "x11rb",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "xcursor",
       "requirement": "^0.3.11",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(all(unix, not(any(target_os = \"redox\", target_family = \"wasm\", target_os = \"android\", target_os = \"ios\", target_os = \"macos\"))))"
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "xim-ctext",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "xim-parser",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5.19.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

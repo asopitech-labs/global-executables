@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-27T18:52:22.305315Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-30T08:02:53.719901Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
     {
       "name": "libloading",
       "requirement": "^0.8.9",
@@ -37,20 +44,22 @@
       "name": "windows-sys",
       "requirement": "^0.61.2",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "windows-sys",
       "requirement": "^0.61.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-07-05T09:25:14.392535Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-30T10:34:59.702926Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "blake3",
       "requirement": "^1",
@@ -24,6 +30,30 @@
     {
       "name": "chrono",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rand",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rusqlite",
+      "requirement": "^0.41",
       "kind": "runtime",
       "optional": false
     },
@@ -40,6 +70,12 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -52,8 +88,20 @@
       "optional": false
     },
     {
+      "name": "tiktoken-rs",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "uuid",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": false
     }
@@ -62,7 +110,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

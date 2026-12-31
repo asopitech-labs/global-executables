@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-rc.2",
-    "published_at": "2026-11-19T17:56:43.828942Z",
+    "version": "1.0.0-rc.3",
+    "published_at": "2026-12-30T17:18:10.033921Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0-rc.2",
+  "dependency_version": "1.0.0-rc.3",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aes-gcm",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -41,7 +41,7 @@
     },
     {
       "name": "bytes",
-      "requirement": "^1",
+      "requirement": "^1.9",
       "kind": "runtime",
       "optional": false
     },
@@ -94,6 +94,12 @@
       "optional": false
     },
     {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "num-bigint",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -109,7 +115,7 @@
       "name": "quinn",
       "requirement": "^0.11",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "rand",
@@ -136,10 +142,17 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "rustls",
       "requirement": "^0.23",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "rustls-pemfile",
@@ -155,7 +168,7 @@
     },
     {
       "name": "sha2",
-      "requirement": "^0.10",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -181,7 +194,13 @@
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": true
+      "optional": false
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "tracing",
@@ -197,19 +216,25 @@
     },
     {
       "name": "zero-sfs-core",
-      "requirement": "^1.0.0-rc.2",
+      "requirement": "=1.0.0-rc.3",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zero-sfs-core",
-      "requirement": "^1.0.0-rc.2",
+      "requirement": "=1.0.0-rc.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zero-sfs-sync",
-      "requirement": "^1.0.0-rc.1",
+      "requirement": "=1.0.0-rc.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     }
@@ -218,7 +243,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

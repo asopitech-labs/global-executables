@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.7.0",
-    "published_at": "2026-12-28T16:38:44.864591Z",
+    "version": "0.8.0",
+    "published_at": "2026-12-30T10:19:55.396345Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.7.0",
+  "dependency_version": "0.8.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -83,17 +83,31 @@
       "optional": true
     },
     {
+      "name": "toml_edit",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "two-face",
       "requirement": "^0.5.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "two-face",
+      "requirement": "^0.5.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_family = \"wasm\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

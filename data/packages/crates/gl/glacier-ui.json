@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.200.0",
-    "published_at": "2026-12-30T01:32:37.268306Z",
+    "version": "0.201.0",
+    "published_at": "2026-12-31T00:05:05.022136Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.200.0",
+  "dependency_version": "0.201.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -83,9 +83,16 @@
     },
     {
       "name": "glacier-markup",
-      "requirement": "^0.1.1",
+      "requirement": "^0.1.2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "glacier-media",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "gtk",
@@ -352,6 +359,13 @@
       "target": "cfg(target_os = \"android\")"
     },
     {
+      "name": "zbus",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "zip",
       "requirement": "^8",
       "kind": "runtime",
@@ -363,7 +377,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.2",
-    "published_at": "2026-12-09T13:29:01.611931Z",
+    "version": "0.1.5",
+    "published_at": "2026-12-30T02:35:33.214009Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.2",
+  "dependency_version": "0.1.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,13 +23,19 @@
     },
     {
       "name": "minisign",
-      "requirement": "^0.10.0",
+      "requirement": "^0.11.0",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "minisign",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "minisign-verify",
-      "requirement": "^0.3.0",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false
     },
@@ -38,13 +44,19 @@
       "requirement": "^3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

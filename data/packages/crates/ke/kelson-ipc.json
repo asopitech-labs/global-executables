@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "kelson-ipc",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-30T11:01:08.596445Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2026-12-30T11:01:08.596445Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "kelson-auth",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "process-wrap",
+      "requirement": "^11.1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3.27.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.55.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.55.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\"))"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.55.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(all(target_arch = \"wasm32\", target_os = \"unknown\")))"
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

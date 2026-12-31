@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-29T13:18:29.928280Z",
+    "version": "0.5.4",
+    "published_at": "2026-12-31T01:56:53.076617Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.5.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,6 +30,12 @@
     {
       "name": "ed25519-compact",
       "requirement": "^2.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fs4",
+      "requirement": "^1.1",
       "kind": "runtime",
       "optional": false
     },
@@ -110,13 +116,20 @@
       "requirement": "^3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

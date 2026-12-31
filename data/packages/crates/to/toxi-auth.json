@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.2.1",
-    "published_at": "2026-12-17T08:10:14.252186Z",
+    "version": "4.0.0",
+    "published_at": "2026-12-30T09:35:56.962709Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.2.1",
+  "dependency_version": "4.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,6 +28,12 @@
       "optional": false
     },
     {
+      "name": "base32",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "base64",
       "requirement": "^0.22.1",
       "kind": "runtime",
@@ -37,7 +43,7 @@
       "name": "chrono",
       "requirement": "^0.4.42",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "cookie",
@@ -52,8 +58,20 @@
       "optional": false
     },
     {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "jsonwebtoken",
       "requirement": "^9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -67,13 +85,13 @@
       "name": "redis",
       "requirement": "^0.27.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "reqwest",
       "requirement": "^0.12.12",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ring",
@@ -102,6 +120,18 @@
     {
       "name": "sqlx",
       "requirement": "^0.8.6",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sqlx",
+      "requirement": "^0.8.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "subtle",
+      "requirement": "^2.6",
       "kind": "runtime",
       "optional": false
     },
@@ -130,22 +160,28 @@
       "optional": false
     },
     {
+      "name": "toxi-config",
+      "requirement": "^4",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "toxi-core",
-      "requirement": "^3",
+      "requirement": "^4",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "toxi-db",
-      "requirement": "^3",
+      "requirement": "^4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "url",
       "requirement": "^2.5.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "urlencoding",
@@ -164,7 +200,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

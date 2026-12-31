@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-09-28T16:33:38.191357Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-30T06:08:21.248821Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "anyhow",
       "requirement": "^1.0",
@@ -22,10 +28,22 @@
       "optional": false
     },
     {
+      "name": "blake2s_simd",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "blake3",
       "requirement": "^1.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bzip2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "clap",
@@ -52,7 +70,19 @@
       "optional": false
     },
     {
+      "name": "deflate64",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "eframe",
+      "requirement": "^0.27.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "egui_extras",
       "requirement": "^0.27.2",
       "kind": "runtime",
       "optional": true
@@ -64,16 +94,53 @@
       "optional": false
     },
     {
+      "name": "globset",
+      "requirement": "^0.4.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "lzma-rust2",
+      "requirement": "^0.27",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1.6",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rars",
+      "requirement": "=0.13.6",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "rfd",
       "requirement": "^0.15.4",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "rpassword",
+      "requirement": "^8.0.0",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "serde",
@@ -86,6 +153,24 @@
       "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sevenz-rust2",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4.47",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -106,6 +191,19 @@
       "optional": false
     },
     {
+      "name": "windows-sys",
+      "requirement": "^0.59",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "zip",
       "requirement": "^2.1",
       "kind": "build",
@@ -116,13 +214,19 @@
       "requirement": "^2.1",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

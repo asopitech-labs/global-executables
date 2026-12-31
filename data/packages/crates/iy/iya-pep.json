@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-06T18:55:34.882492Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-30T16:35:15.481122Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "base64",
-      "requirement": "^0.22",
+      "requirement": "^0.23",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +53,7 @@
     },
     {
       "name": "roxmltree",
-      "requirement": "^0.20",
+      "requirement": "^0.21",
       "kind": "runtime",
       "optional": true
     },
@@ -65,13 +65,19 @@
     },
     {
       "name": "rustls",
-      "requirement": "^0.23",
+      "requirement": "^0.23.49",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "rustls-pki-types",
-      "requirement": "^1.9",
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-webpki",
+      "requirement": "^0.103",
       "kind": "runtime",
       "optional": true
     },
@@ -107,7 +113,7 @@
     },
     {
       "name": "ureq",
-      "requirement": "^2.12",
+      "requirement": "^3.6",
       "kind": "runtime",
       "optional": false
     },
@@ -116,6 +122,12 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "webpki-root-certs",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "webpki-roots",
@@ -128,7 +140,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

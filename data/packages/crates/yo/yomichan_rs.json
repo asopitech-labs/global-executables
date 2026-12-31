@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.14",
-    "published_at": "2026-10-30T12:36:05.603616Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-30T14:10:08.513130Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.14",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anki_direct",
-      "requirement": "^0.1.1",
+      "requirement": "^0.2.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "better_default",
@@ -40,8 +40,14 @@
       "optional": false
     },
     {
+      "name": "criterion",
+      "requirement": "^0.5",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "deinflector",
-      "requirement": "^0.0.12",
+      "requirement": "^0.0.14",
       "kind": "runtime",
       "optional": false
     },
@@ -107,6 +113,12 @@
       "optional": false
     },
     {
+      "name": "rapidhash",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rayon",
       "requirement": "^1.10.0",
       "kind": "runtime",
@@ -139,6 +151,12 @@
     {
       "name": "serde_with",
       "requirement": "^3.13.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -180,9 +198,15 @@
     },
     {
       "name": "yomichan_importer",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "yomichanrs_audio",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "zip",
@@ -195,7 +219,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

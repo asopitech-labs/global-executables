@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.40",
-    "published_at": "2026-12-25T09:45:47.634986Z",
+    "version": "0.4.41",
+    "published_at": "2026-12-30T17:02:53.966045Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.40",
+  "dependency_version": "0.4.41",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,6 +30,12 @@
     {
       "name": "bytes",
       "requirement": "^1.12.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -110,8 +116,7 @@
       "name": "rustix",
       "requirement": "^1.1.6",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"macos\")"
+      "optional": false
     },
     {
       "name": "security-framework",
@@ -141,6 +146,12 @@
     {
       "name": "sha2",
       "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "swarmed-protocol",
+      "requirement": "=0.4.41",
       "kind": "runtime",
       "optional": false
     },
@@ -185,7 +196,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

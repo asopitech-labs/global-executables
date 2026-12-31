@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "flieder-web",
+  "first_version": {
+    "version": "0.10.0",
+    "published_at": "2026-12-30T21:04:18.221014Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.10.0",
+    "published_at": "2026-12-30T21:04:18.221014Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.10.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "flieder-design",
+      "requirement": "=0.10.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "flieder-design",
+      "requirement": "=0.10.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.131",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "=0.3.108",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

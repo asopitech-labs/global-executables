@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.7",
-    "published_at": "2026-12-13T05:34:55.666429Z",
+    "version": "0.4.8",
+    "published_at": "2026-12-30T13:13:23.099745Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.7",
+  "dependency_version": "0.4.8",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "anyhow",
       "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "arcvanti-license-sdk",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -28,8 +40,20 @@
       "optional": false
     },
     {
+      "name": "ed25519",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "git2",
-      "requirement": "^0.20",
+      "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -53,7 +77,7 @@
     },
     {
       "name": "rusqlite",
-      "requirement": "^0.34",
+      "requirement": "^0.44",
       "kind": "runtime",
       "optional": false
     },
@@ -76,9 +100,21 @@
       "optional": false
     },
     {
+      "name": "signature",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.15",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -188,7 +224,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

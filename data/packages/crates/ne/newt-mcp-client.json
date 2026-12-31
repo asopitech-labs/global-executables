@@ -8,18 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.6",
-    "published_at": "2026-11-16T18:50:45.787568Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-30T17:27:09.972605Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.6",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "agent-bridle",
-      "requirement": "^0.8.0-rc.7",
+      "requirement": "=0.8.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
+    },
+    {
+      "name": "agent-bridle-fdguard",
+      "requirement": "=0.8.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "anyhow",
@@ -30,13 +37,37 @@
     {
       "name": "async-trait",
       "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "newt-core",
+      "requirement": "=0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "newt-core",
-      "requirement": "=0.8.6",
+      "name": "newt-mcp-config",
+      "requirement": "=0.9.0",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "newt-policy",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -44,6 +75,13 @@
       "requirement": "^0.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -92,7 +130,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

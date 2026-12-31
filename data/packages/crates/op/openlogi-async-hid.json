@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.3-openlogi.1",
-    "published_at": "2026-08-24T11:57:54.760483Z",
+    "version": "0.5.3-openlogi.2",
+    "published_at": "2026-12-31T01:40:28.787986Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.3-openlogi.1",
+  "dependency_version": "0.5.3-openlogi.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -27,6 +27,13 @@
       "requirement": "^2.4.0",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "async-io",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"freebsd\")"
     },
     {
       "name": "async-io",
@@ -72,7 +79,7 @@
     },
     {
       "name": "dispatch2",
-      "requirement": "^0.3.0",
+      "requirement": "^0.3.1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
@@ -100,7 +107,21 @@
       "requirement": "^0.29.0",
       "kind": "runtime",
       "optional": false,
+      "target": "cfg(target_os = \"freebsd\")"
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.29.0",
+      "kind": "runtime",
+      "optional": false,
       "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "objc2-core-foundation",
@@ -146,6 +167,13 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": true,
+      "target": "cfg(target_os = \"freebsd\")"
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
       "target": "cfg(target_os = \"linux\")"
     },
     {
@@ -167,7 +195,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

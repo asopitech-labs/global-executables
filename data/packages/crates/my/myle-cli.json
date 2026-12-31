@@ -8,17 +8,23 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-18T14:05:36.827048Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-30T15:04:14.236565Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "assert_cmd",
       "requirement": "^2.2.2",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": "^0.23.1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -34,8 +40,26 @@
       "optional": false
     },
     {
+      "name": "getrandom",
+      "requirement": "^0.4.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "hostname",
+      "requirement": "^0.4.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "keyring",
+      "requirement": "^4.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "myle",
-      "requirement": "=0.3.0",
+      "requirement": "=0.4.0",
       "kind": "runtime",
       "optional": false
     },
@@ -43,6 +67,12 @@
       "name": "predicates",
       "requirement": "^3.1.4",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.5",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -54,6 +84,12 @@
     {
       "name": "serde_json",
       "requirement": "^1.0.154",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11.3",
       "kind": "runtime",
       "optional": false
     },
@@ -74,13 +110,19 @@
       "requirement": "^1.2.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "url",
+      "requirement": "^2.5.8",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

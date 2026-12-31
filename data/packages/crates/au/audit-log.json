@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-29T22:04:57.437984Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-30T23:02:31.132956Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.19",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "flate2",
       "requirement": "^1.1",
@@ -24,7 +30,19 @@
     {
       "name": "hmac",
       "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hmac",
+      "requirement": "^0.13",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "httpdate",
+      "requirement": "^1.0.3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -53,6 +71,12 @@
       "optional": false
     },
     {
+      "name": "openssl",
+      "requirement": "^0.10.83",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rcgen",
       "requirement": "^0.14.12",
       "kind": "build",
@@ -79,8 +103,14 @@
     {
       "name": "sha2",
       "requirement": "^0.11",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "socket2",
@@ -93,13 +123,19 @@
       "requirement": "~3.6",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zeroize",
+      "requirement": "^1.9",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

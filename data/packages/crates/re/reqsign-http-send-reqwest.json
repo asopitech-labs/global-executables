@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "5.0.0",
-    "published_at": "2026-11-30T05:34:43.706011Z",
+    "version": "5.1.0",
+    "published_at": "2026-12-30T17:58:45.121535Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "5.0.0",
+  "dependency_version": "5.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,6 +35,13 @@
       "optional": false
     },
     {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "http",
       "requirement": "^1",
       "kind": "runtime",
@@ -44,11 +51,19 @@
       "name": "http-body-util",
       "requirement": "^0.1.3",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "reqsign-core",
-      "requirement": "^4.0.0",
+      "requirement": "^4.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -63,6 +78,13 @@
       "requirement": "^0.13.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "tokio",
@@ -89,7 +111,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.2",
-    "published_at": "2026-12-29T05:44:36.588107Z",
+    "version": "0.2.3",
+    "published_at": "2026-12-30T23:59:32.483098Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.2",
+  "dependency_version": "0.2.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -21,12 +21,6 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
-    },
-    {
-      "name": "rightkit-agent-task-contract",
-      "requirement": "^0.1.6",
-      "kind": "runtime",
-      "optional": false
     },
     {
       "name": "rightkit-app-cli",
@@ -49,12 +43,6 @@
       "target": "cfg(windows)"
     },
     {
-      "name": "rightkit-credentials",
-      "requirement": "^0.5.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "rightkit-crypto",
       "requirement": "^0.1.0",
       "kind": "runtime",
@@ -68,8 +56,14 @@
       "target": "cfg(windows)"
     },
     {
-      "name": "rightkit-device-link-types",
-      "requirement": "^0.1.5",
+      "name": "rightkit-device-link-protocol",
+      "requirement": "^0.1.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rightkit-device-link-protocol",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -96,18 +90,6 @@
     {
       "name": "rightkit-owner-approvals",
       "requirement": "^0.1.7",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rightkit-roots",
-      "requirement": "^0.3.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rightkit-sidecar",
-      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -142,19 +124,13 @@
       "requirement": "^1.0.154",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "thiserror",
-      "requirement": "^2.0.17",
-      "kind": "runtime",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

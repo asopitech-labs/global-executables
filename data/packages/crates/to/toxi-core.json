@@ -8,19 +8,13 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.2.2",
-    "published_at": "2026-12-17T11:16:43.003374Z",
+    "version": "4.0.0",
+    "published_at": "2026-12-30T09:29:40.533019Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.2.2",
+  "dependency_version": "4.0.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "async-trait",
-      "requirement": "^0.1.89",
-      "kind": "runtime",
-      "optional": false
-    },
     {
       "name": "base64",
       "requirement": "^0.22",
@@ -40,12 +34,6 @@
       "optional": false
     },
     {
-      "name": "cookie",
-      "requirement": "^0.18",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "env_logger",
       "requirement": "^0.11",
       "kind": "build",
@@ -59,13 +47,25 @@
     },
     {
       "name": "h3",
-      "requirement": "^0.0.8",
+      "requirement": "^0.0.9",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "h3-datagram",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "h3-quinn",
-      "requirement": "^0.0.10",
+      "requirement": "^0.0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "h3-webtransport",
+      "requirement": "^0.1.3",
       "kind": "runtime",
       "optional": true
     },
@@ -100,16 +100,23 @@
       "optional": false
     },
     {
-      "name": "hyper-tungstenite",
-      "requirement": "^0.13",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "hyper-util",
       "requirement": "^0.1.19",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "instant-acme",
+      "requirement": "^0.8.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "log",
@@ -118,8 +125,32 @@
       "optional": false
     },
     {
+      "name": "multer",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "prost",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "quinn",
       "requirement": "^0.11.6",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rcgen",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": true
     },
@@ -180,6 +211,12 @@
     {
       "name": "tokio",
       "requirement": "^1.48.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.48.0",
       "kind": "runtime",
       "optional": false
     },
@@ -196,9 +233,27 @@
       "optional": false
     },
     {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tower",
+      "requirement": "^0.5.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tower",
       "requirement": "^0.5.2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tower-http",
+      "requirement": "^0.6.7",
+      "kind": "build",
       "optional": false
     },
     {
@@ -209,14 +264,26 @@
     },
     {
       "name": "toxi-config",
-      "requirement": "^3",
+      "requirement": "^4",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "tungstenite",
-      "requirement": "^0.20",
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wtransport",
+      "requirement": "^0.7",
+      "kind": "build",
       "optional": false
     }
   ],
@@ -224,7 +291,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

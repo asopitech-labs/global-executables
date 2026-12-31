@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2.0.0",
-    "published_at": "2026-12-27T20:53:55.882863Z",
+    "version": "3.0.0",
+    "published_at": "2026-12-30T08:38:14.305349Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2.0.0",
+  "dependency_version": "3.0.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes-gcm",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "base64",
       "requirement": "^0.22",
@@ -32,6 +38,12 @@
       "requirement": "^1.10",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "chacha20poly1305",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "fastrand",
@@ -76,6 +88,30 @@
       "optional": false
     },
     {
+      "name": "kodecs-opus",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "openmls",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "openmls_basic_credential",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "openmls_rust_crypto",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "percent-encoding",
       "requirement": "^2.3",
       "kind": "runtime",
@@ -110,6 +146,12 @@
       "requirement": "^2.0.12",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "thread-priority",
+      "requirement": "^3.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tokio",
@@ -164,7 +206,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

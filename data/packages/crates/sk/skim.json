@@ -8,28 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "5.9.0",
-    "published_at": "2026-10-27T20:42:47.518139Z",
+    "version": "6.0.1",
+    "published_at": "2026-12-30T23:31:56.214437Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "5.9.0",
+  "dependency_version": "6.0.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "ansi-to-tui",
-      "requirement": "^8.0.1",
+      "requirement": "^9.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "assert_enum_variants",
       "requirement": "^0.1.2",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "avt",
-      "requirement": "^0.18",
+      "requirement": "^0.21",
       "kind": "runtime",
       "optional": false
     },
@@ -100,7 +100,7 @@
       "optional": true
     },
     {
-      "name": "futures",
+      "name": "futures-core",
       "requirement": "^0.3.32",
       "kind": "runtime",
       "optional": false
@@ -114,8 +114,8 @@
     {
       "name": "gungraun",
       "requirement": "^0.20.0",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "image",
@@ -134,12 +134,6 @@
       "requirement": "^1.47",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "interprocess",
-      "requirement": "^2.4.2",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "kanal",
@@ -167,9 +161,10 @@
     },
     {
       "name": "nix",
-      "requirement": "^0.31.3",
+      "requirement": "^0.32.0",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "portable-pty",
@@ -191,7 +186,7 @@
     },
     {
       "name": "ratatui-image",
-      "requirement": "^11.0.4",
+      "requirement": "^12.0.0",
       "kind": "runtime",
       "optional": true
     },
@@ -205,7 +200,7 @@
       "name": "roff",
       "requirement": "^1.1.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ron",
@@ -221,7 +216,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "=1.0.154",
+      "requirement": "=1.0.157",
       "kind": "build",
       "optional": false
     },
@@ -234,7 +229,13 @@
     {
       "name": "shell-quote",
       "requirement": "^0.8.0",
-      "kind": "runtime",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "shlex",
+      "requirement": "^2.0.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -246,7 +247,7 @@
     {
       "name": "tempfile",
       "requirement": "^3.27.0",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -288,15 +289,22 @@
     {
       "name": "which",
       "requirement": "^8.0.2",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,28 +8,53 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.45.0",
-    "published_at": "2026-12-21T15:27:14.590721Z",
+    "version": "0.47.0",
+    "published_at": "2026-12-30T23:26:10.229230Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.45.0",
+  "dependency_version": "0.47.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "flpdf",
-      "requirement": "^0.10",
+      "name": "bytemuck",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "data-url",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "flpdf",
+      "requirement": "^0.11",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "fontique",
+      "requirement": "^0.11.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"freebsd\"))"
     },
     {
       "name": "fulgur-core",
-      "requirement": "^0.45.0",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "krilla",
-      "requirement": "^0.7.0",
+      "name": "fulgur-pdf",
+      "requirement": "^0.47.0",
       "kind": "runtime",
       "optional": false
     },
@@ -40,6 +65,12 @@
       "optional": false
     },
     {
+      "name": "pdf-writer",
+      "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "percent-encoding",
       "requirement": "^2",
       "kind": "runtime",
@@ -47,31 +78,31 @@
     },
     {
       "name": "raikiri-dom",
-      "requirement": "^0.0.17",
+      "requirement": "^0.0.23",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "raikiri-html",
-      "requirement": "^0.0.17",
+      "requirement": "^0.0.23",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "raikiri-net",
-      "requirement": "^0.0.17",
+      "requirement": "^0.0.23",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "raikiri-style",
-      "requirement": "^0.0.17",
+      "requirement": "^0.0.23",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "raikiri-traits",
-      "requirement": "^0.0.17",
+      "requirement": "^0.0.23",
       "kind": "runtime",
       "optional": false
     },
@@ -84,6 +115,12 @@
     {
       "name": "skrifa",
       "requirement": "^0.50",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "smallvec",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -104,13 +141,19 @@
       "requirement": "^2.5",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "yuba",
+      "requirement": "^0.1.4",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

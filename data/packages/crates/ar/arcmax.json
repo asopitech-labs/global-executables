@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-16T09:03:16.243242Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-30T07:59:18.283499Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "adler2",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "aes",
       "requirement": "^0.8",
@@ -32,6 +38,18 @@
       "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "arrow-format",
+      "requirement": "^0.8.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "base64ct",
+      "requirement": "^1.8",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "blake3",
@@ -84,6 +102,18 @@
     {
       "name": "flate2",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "jpxl",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
     },
@@ -95,7 +125,7 @@
     },
     {
       "name": "lzma-rust2",
-      "requirement": "^0.1",
+      "requirement": "^0.27",
       "kind": "runtime",
       "optional": false
     },
@@ -124,6 +154,12 @@
       "optional": false
     },
     {
+      "name": "preflate-rs",
+      "requirement": "^0.7",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rand",
       "requirement": "^0.9",
       "kind": "runtime",
@@ -134,6 +170,12 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serpent",
@@ -178,6 +220,12 @@
       "optional": false
     },
     {
+      "name": "twox-hash",
+      "requirement": "^2.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "walkdir",
       "requirement": "^2",
       "kind": "runtime",
@@ -188,13 +236,19 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "zlib-rs",
+      "requirement": "=0.5.5",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

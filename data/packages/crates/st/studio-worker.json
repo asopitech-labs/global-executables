@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.80",
-    "published_at": "2026-12-30T01:00:26.447897Z",
+    "version": "0.4.87",
+    "published_at": "2026-12-30T23:54:04.178271Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.80",
+  "dependency_version": "0.4.87",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -218,6 +218,13 @@
       "optional": false
     },
     {
+      "name": "raw-window-handle",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "rcgen",
       "requirement": "^0.14.10",
       "kind": "runtime",
@@ -234,6 +241,12 @@
       "requirement": "^0.18",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "rustix",
@@ -476,7 +489,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,23 +8,42 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-10-26T17:10:14.886167Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-30T14:31:31.512389Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "cc",
-      "requirement": "^1",
-      "kind": "development",
+      "name": "cdshealpix",
+      "requirement": "^0.10.2",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3.107",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
     },
     {
       "name": "levenberg-marquardt",
       "requirement": "^0.15",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libyaml-safer",
+      "requirement": "=0.3.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "moc",
+      "requirement": "^0.19",
+      "kind": "build",
       "optional": false
     },
     {
@@ -35,7 +54,25 @@
     },
     {
       "name": "ndarray",
-      "requirement": "^0.16",
+      "requirement": "^0.17",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nom",
+      "requirement": "^7",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "quick-xml",
+      "requirement": "^0.41",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "saphyr-parser",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -43,6 +80,12 @@
       "name": "smallvec",
       "requirement": "^1",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "stc-s",
+      "requirement": "^0.1",
+      "kind": "build",
       "optional": false
     },
     {
@@ -56,19 +99,13 @@
       "requirement": "^0.3",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "wide",
-      "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

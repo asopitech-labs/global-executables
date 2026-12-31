@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-pre.2",
-    "published_at": "2026-12-27T18:13:50.986787Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-30T15:17:29.149916Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0-pre.2",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -62,14 +62,15 @@
       "name": "wit-bindgen",
       "requirement": "^0.59.0",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

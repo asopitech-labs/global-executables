@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.5",
-    "published_at": "2026-12-29T07:16:53.050983Z",
+    "version": "0.3.6",
+    "published_at": "2026-12-30T11:08:09.437249Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.5",
+  "dependency_version": "0.3.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,33 +28,40 @@
       "optional": false
     },
     {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "bezel-gpui",
-      "requirement": "^0.4.5",
+      "requirement": "^0.4.6",
       "kind": "build",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "bezel-gpui",
-      "requirement": "^0.4.5",
+      "requirement": "^0.4.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bezel-gpui-platform",
-      "requirement": "^0.4.5",
+      "requirement": "^0.4.6",
       "kind": "build",
       "optional": false
     },
     {
       "name": "bezel-theme",
-      "requirement": "^0.3.5",
+      "requirement": "^0.3.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "bezel-ui",
-      "requirement": "^0.3.5",
+      "requirement": "^0.3.6",
       "kind": "runtime",
       "optional": false
     },
@@ -77,6 +84,13 @@
       "requirement": "^0.25",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "objc2",
@@ -206,7 +220,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

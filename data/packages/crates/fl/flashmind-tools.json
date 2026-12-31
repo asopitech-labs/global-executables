@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.8.0",
-    "published_at": "2026-12-29T22:45:28.332994Z",
+    "version": "0.9.2",
+    "published_at": "2026-12-30T19:20:39.225216Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.8.0",
+  "dependency_version": "0.9.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,7 +34,19 @@
       "optional": false
     },
     {
-      "name": "boa_engine",
+      "name": "boa_ast",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "boa_interner",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "boa_parser",
       "requirement": "^0.22",
       "kind": "runtime",
       "optional": true
@@ -58,12 +70,6 @@
       "optional": false
     },
     {
-      "name": "dashmap",
-      "requirement": "^6",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "dirs",
       "requirement": "^7",
       "kind": "runtime",
@@ -71,25 +77,19 @@
     },
     {
       "name": "flashmind-core",
-      "requirement": "^0.8.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "flashmind-llm",
-      "requirement": "^0.8.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "flashmind-skills",
-      "requirement": "^0.7.0",
+      "requirement": "^0.9.2",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "flashmind-types",
-      "requirement": "^0.8.0",
+      "requirement": "^0.9.2",
       "kind": "runtime",
       "optional": false
     },
@@ -127,6 +127,12 @@
       "name": "ignore",
       "requirement": "^0.4",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "build",
       "optional": false
     },
     {
@@ -184,12 +190,6 @@
       "optional": true
     },
     {
-      "name": "ratelimit",
-      "requirement": "^2",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "redis",
       "requirement": "^1.8",
       "kind": "runtime",
@@ -210,6 +210,12 @@
     {
       "name": "rmcp",
       "requirement": "^3.16",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rquickjs",
+      "requirement": "^0.15",
       "kind": "runtime",
       "optional": true
     },
@@ -362,7 +368,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

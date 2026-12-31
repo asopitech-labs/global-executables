@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.8",
-    "published_at": "2026-12-23T00:31:16.768853Z",
+    "version": "0.0.9",
+    "published_at": "2026-12-30T07:47:38.899210Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.8",
+  "dependency_version": "0.0.9",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "async-compression",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "async-trait",
       "requirement": "^0.1.85",
@@ -149,37 +155,43 @@
     },
     {
       "name": "product-os-http",
-      "requirement": "^0.0.13",
+      "requirement": "^0.0.14",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-http-body",
-      "requirement": "^0.0.28",
+      "requirement": "^0.0.29",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "product-os-io-uring",
-      "requirement": "^0.0.11",
+      "requirement": "^0.0.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "product-os-log-trace",
-      "requirement": "^0.0.10",
+      "requirement": "^0.0.11",
       "kind": "build",
       "optional": false
     },
     {
       "name": "product-os-log-trace",
-      "requirement": "^0.0.10",
+      "requirement": "^0.0.11",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "product-os-pathway",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "product-os-request",
-      "requirement": "^0.0.68",
+      "requirement": "^0.0.69",
       "kind": "runtime",
       "optional": false
     },
@@ -262,10 +274,16 @@
       "optional": true
     },
     {
+      "name": "tokio-util",
+      "requirement": "^0.7.15",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tower",
       "requirement": "^0.5.2",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tower-http",
@@ -277,13 +295,13 @@
       "name": "tower-layer",
       "requirement": "^0.3.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tower-service",
       "requirement": "^0.3.3",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tracing",
@@ -314,7 +332,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

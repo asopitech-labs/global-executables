@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0-rc.1",
-    "published_at": "2026-12-29T18:47:43.778245Z",
+    "version": "0.3.0-rc.2",
+    "published_at": "2026-12-30T09:17:29.232429Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0-rc.1",
+  "dependency_version": "0.3.0-rc.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -81,6 +81,20 @@
       "kind": "runtime",
       "optional": true,
       "target": "cfg(windows)"
+    },
+    {
+      "name": "futures-timer",
+      "requirement": "^3.0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-timer",
+      "requirement": "^3.0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "image",
@@ -238,7 +252,7 @@
     },
     {
       "name": "rxui-text",
-      "requirement": "=0.3.0-rc.1",
+      "requirement": "=0.3.0-rc.2",
       "kind": "runtime",
       "optional": false
     },
@@ -377,7 +391,7 @@
     },
     {
       "name": "zbus",
-      "requirement": "^5.19.1",
+      "requirement": "^5.19.2",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_os = \"linux\")"
@@ -387,7 +401,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

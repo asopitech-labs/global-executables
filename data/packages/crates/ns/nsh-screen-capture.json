@@ -8,40 +8,46 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-29T09:34:19.727788Z",
+    "version": "0.1.3",
+    "published_at": "2026-12-30T21:39:30.977881Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "0.1.3",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "image",
       "requirement": "^0.25",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "libscreencap",
+      "requirement": "=0.1.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "nsh-core",
-      "requirement": "=0.11.1",
+      "requirement": "=0.12.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "nsh-core",
-      "requirement": "=0.11.1",
+      "requirement": "=0.12.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "nsh-engine",
-      "requirement": "=0.11.1",
+      "requirement": "=0.12.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "nsh-testing",
-      "requirement": "=0.11.1",
+      "requirement": "=0.12.0",
       "kind": "build",
       "optional": false
     },
@@ -53,12 +59,6 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "serde",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -67,22 +67,15 @@
     {
       "name": "tokio",
       "requirement": "^1",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
-    },
-    {
-      "name": "zbus",
-      "requirement": "^5",
-      "kind": "runtime",
-      "optional": false,
-      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

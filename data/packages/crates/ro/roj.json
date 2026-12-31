@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-29T22:05:03.340927Z",
+    "version": "0.2.1",
+    "published_at": "2026-12-30T16:36:38.394635Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.2.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "roj-core",
-      "requirement": "=0.2.0",
+      "requirement": "=0.2.1",
       "kind": "runtime",
       "optional": false
     },
@@ -65,6 +65,12 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
@@ -75,13 +81,20 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

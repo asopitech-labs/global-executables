@@ -8,18 +8,58 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0-alpha.1",
-    "published_at": "2026-11-03T05:36:33.929235Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-30T04:56:52.538535Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0-alpha.1",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "rscodec",
+      "requirement": "^0.4.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rscrypto",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rscrypto",
+      "requirement": "^0.16.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"android\", target_os = \"macos\", windows))"
+    },
+    {
+      "name": "rscrypto-rustls",
+      "requirement": "=0.4.1",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", windows))"
+    },
+    {
+      "name": "rstypes",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "=0.24.0-dev.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(any(target_os = \"linux\", target_os = \"macos\", windows))"
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

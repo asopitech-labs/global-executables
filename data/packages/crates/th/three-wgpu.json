@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2026-12-30T00:34:43.643442Z",
+    "version": "0.9.0",
+    "published_at": "2026-12-30T14:02:14.086352Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.9.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -49,7 +49,15 @@
       "name": "image",
       "requirement": "^0.25",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "image",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "log",
@@ -113,37 +121,37 @@
     },
     {
       "name": "three-core",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "three-geometries",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "three-lights",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "three-materials",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "three-math",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "three-tsl",
-      "requirement": "^0.6.0",
+      "requirement": "^0.9.0",
       "kind": "runtime",
       "optional": false
     },
@@ -166,6 +174,13 @@
       "optional": false
     },
     {
+      "name": "wgpu",
+      "requirement": "^31",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "winit",
       "requirement": "^0.31.0-beta.5",
       "kind": "runtime",
@@ -176,7 +191,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

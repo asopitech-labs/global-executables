@@ -8,22 +8,88 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.2.2",
-    "published_at": "2026-12-17T11:20:27.412555Z",
+    "version": "4.0.0",
+    "published_at": "2026-12-30T09:51:32.432803Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.2.2",
+  "dependency_version": "4.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "async-trait",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "chrono",
       "requirement": "^0.4",
-      "kind": "runtime",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "diesel",
+      "requirement": "^2.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "diesel-async",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "diesel_migrations",
+      "requirement": "^2.4",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "http",
       "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http-body",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "http-body-util",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "hyper",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sea-orm",
+      "requirement": "^1.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sea-orm-migration",
+      "requirement": "^1.1",
       "kind": "build",
       "optional": false
     },
@@ -40,122 +106,140 @@
       "optional": false
     },
     {
-      "name": "tokio",
-      "requirement": "^1.48",
-      "kind": "runtime",
+      "name": "sqlx",
+      "requirement": "^0.8.2",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "tower-http",
-      "requirement": "^0.6.11",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "toxi-auth",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-cache",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-config",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "toxi-core",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "toxi-db",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-graphql",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-macros",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-mail",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-middleware",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "toxi-openapi",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-plugin",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-queue",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-realtime",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-security",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-storage",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-template",
-      "requirement": "^3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "toxi-testing",
+      "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
       "optional": false
     },
     {
+      "name": "thiserror",
+      "requirement": "^2.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1.48",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "tokio-stream",
+      "requirement": "^0.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "toxi-auth",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-cache",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-config",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toxi-core",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toxi-db",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-graphql",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-macros",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-mail",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-middleware",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toxi-openapi",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-plugin",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-queue",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-realtime",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-security",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-storage",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-template",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "toxi-testing",
+      "requirement": "^4",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "toxi-utils",
-      "requirement": "^3",
+      "requirement": "^4",
       "kind": "runtime",
       "optional": true
     }
@@ -164,7 +248,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

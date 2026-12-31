@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-11-20T16:42:17.632345Z",
+    "version": "0.3.0",
+    "published_at": "2026-12-30T18:17:30.169532Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.3.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "bp256",
       "requirement": "^0.14",
@@ -24,6 +30,12 @@
     {
       "name": "bp384",
       "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "clap",
+      "requirement": "^4.6",
       "kind": "runtime",
       "optional": true
     },
@@ -77,7 +89,7 @@
     },
     {
       "name": "quick-xml",
-      "requirement": "^0.42",
+      "requirement": "^0.43",
       "kind": "runtime",
       "optional": true
     },
@@ -101,9 +113,15 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1.0.157",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "sha2",
@@ -122,7 +140,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]

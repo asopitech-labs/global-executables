@@ -8,108 +8,92 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.10.2",
-    "published_at": "2026-12-26T12:52:01.136991Z",
+    "version": "0.11.0",
+    "published_at": "2026-12-30T21:58:56.013616Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.10.2",
+  "dependency_version": "0.11.0",
   "dependency_status": "known",
   "dependencies": [
-    {
-      "name": "arrow",
-      "requirement": "^60.2",
-      "kind": "runtime",
-      "optional": true
-    },
     {
       "name": "arrow-array",
       "requirement": "^60.2",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
-      "name": "arrow-csv",
+      "name": "arrow-buffer",
       "requirement": "^60.2",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "arrow-schema",
       "requirement": "^60.2",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "async-trait",
-      "requirement": "^0.1",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "bytes",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "futures-util",
-      "requirement": "^0.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "object_store",
-      "requirement": "^0.14",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "orc-rust",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "parquet",
       "requirement": "^60.2",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "parquetrotaryengine",
-      "requirement": "^0.1.4",
+      "requirement": "^0.2.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
-      "name": "regex",
-      "requirement": "^1",
+      "name": "parquetrotaryengine-engine",
+      "requirement": "^0.2.0",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "parquetrotaryengine-lines",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "rotaryengine",
-      "requirement": "^0.2.4",
+      "requirement": "^0.2.6",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
-      "name": "serde",
-      "requirement": "^1",
+      "name": "rustls",
+      "requirement": "^0.23.49",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rustls-rustcrypto",
+      "requirement": "^0.1.0-pre.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "saphyr-parser",
+      "requirement": "^0.5",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "serde_json",
       "requirement": "^1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "serde_yaml",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tempfile",
@@ -121,32 +105,15 @@
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "url",
-      "requirement": "^2",
-      "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-30T13:07:18.200632Z",
+      "collected_at": "2026-12-31T13:26:48.095234Z",
       "method": "crates-io-database-dump"
     }
   ]
