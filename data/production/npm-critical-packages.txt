@@ -8,6 +8,7 @@
 @ai-sdk/cerebras
 @ai-sdk/provider
 @ai-sdk/provider-utils
+@ai-sdk/react
 @aklinker1/rollup-plugin-visualizer
 @allurereport/core-api
 @allurereport/plugin-allure2
@@ -33,7 +34,6 @@
 @apollo/client
 @apollo/utils.removealiases
 @appium/logger
-@arethetypeswrong/cli
 @asamuzakjp/dom-selector
 @astrojs/sitemap
 @asyncapi/avro-schema-parser
@@ -42,10 +42,8 @@
 @aws-crypto/crc32c
 @aws-crypto/sha256-js
 @aws-crypto/util
-@aws-sdk/checksums
 @aws-sdk/client-s3
 @aws-sdk/core
-@aws-sdk/crc64-nvme
 @aws-sdk/credential-provider-cognito-identity
 @aws-sdk/credential-provider-node
 @aws-sdk/ec2-metadata-service
@@ -131,6 +129,7 @@
 @base-ui/utils
 @better-auth/utils
 @better-fetch/fetch
+@braintree/event-emitter
 @braintree/sanitize-url
 @bramus/specificity
 @bufbuild/protobuf
@@ -263,6 +262,8 @@
 @duckdb/node-bindings-linux-arm64
 @duckdb/node-bindings-linux-x64
 @duckdb/node-bindings-linux-x64-musl
+@duckdb/node-bindings-win32-x64
+@earendil-works/pi-durable
 @earendil-works/pi-schema
 @edsdk/flmngr-ckeditor5
 @edsdk/n1ed-react
@@ -289,7 +290,6 @@
 @emotion/use-insertion-effect-with-fallbacks
 @emotion/utils
 @emotion/weak-memoize
-@envelop/core
 @esbuild/linux-riscv64
 @esbuild/linux-s390x
 @esbuild/linux-x64
@@ -303,6 +303,7 @@
 @expo/config-types
 @expo/dom-webview
 @expo/fingerprint
+@expo/image-utils
 @expo/json-file
 @expo/multipart-body-parser
 @expo/package-manager
@@ -316,7 +317,6 @@
 @fastify/error
 @fastify/formbody
 @fastify/forwarded
-@fastify/merge-json-schemas
 @fastify/proxy-addr
 @fastify/swagger
 @fidm/asn1
@@ -341,6 +341,7 @@
 @gar/promise-retry
 @gerrit0/mini-shiki
 @google-cloud/paginator
+@google-cloud/projectify
 @google-cloud/promisify
 @google/genai
 @graphql-codegen/cli
@@ -353,13 +354,11 @@
 @graphql-tools/utils
 @graphql-typed-document-node/core
 @hapi/shot
-@hcaptcha/react-hcaptcha
 @headlessui/tailwindcss
 @headlessui/vue
 @heroicons/react
 @heroicons/vue
 @heroui/aria-utils
-@heroui/popover
 @heroui/react-utils
 @heroui/shared-utils
 @heroui/system
@@ -407,6 +406,7 @@
 @jridgewell/resolve-uri
 @jridgewell/sourcemap-codec
 @jridgewell/trace-mapping
+@js-joda/core
 @js-sdsl/ordered-map
 @js-temporal/polyfill
 @jsamr/counter-style
@@ -430,10 +430,8 @@
 @mapbox/mapbox-gl-supported
 @mapbox/point-geometry
 @maplibre/maplibre-gl-style-spec
-@mastra/core
 @material/material-color-utilities
 @math.gl/core
-@mcp-b/webmcp-polyfill
 @medusajs/icons
 @medusajs/ui
 @metamask/providers
@@ -445,6 +443,7 @@
 @microsoft/teams.graph-endpoints
 @microsoft/tsdoc
 @microsoft/tsdoc-config
+@modelcontextprotocol/client
 @modelcontextprotocol/core
 @modelcontextprotocol/sdk
 @modelcontextprotocol/server
@@ -523,8 +522,11 @@
 @open-draft/until
 @openai/codex-responses-api-proxy
 @opentelemetry/api
+@opentelemetry/core
+@opentelemetry/exporter-prometheus
 @opentelemetry/id-generator-aws-xray
 @opentelemetry/propagator-aws-xray
+@opentelemetry/semantic-conventions
 @panva/asn1.js
 @parcel/watcher
 @parcel/watcher-android-arm64
@@ -620,6 +622,7 @@
 @rjsf/core
 @rjsf/utils
 @rjsf/validator-ajv8
+@rolldown/plugin-babel
 @rolldown/pluginutils
 @rollup/pluginutils
 @rrweb/types
@@ -640,7 +643,6 @@
 @sec-ant/readable-stream
 @secretlint/formatter
 @secretlint/types
-@semantic-release/error
 @sentry/conventions
 @serialport/bindings-cpp
 @serverless/platform-client
@@ -701,6 +703,7 @@
 @standard-schema/spec
 @standard-server/node
 @statsig/client-core
+@statsig/expo-bindings
 @statsig/js-client
 @statsig/js-local-overrides
 @statsig/on-device-eval-core
@@ -847,7 +850,6 @@
 @tsparticles/shape-polygon
 @tsparticles/shape-square
 @tsparticles/shape-star
-@tsparticles/slim
 @tsparticles/updater-life
 @tsparticles/updater-rotate
 @turbo/gen
@@ -952,6 +954,7 @@
 @vitejs/plugin-react
 @vitejs/plugin-vue-jsx
 @vitest/expect
+@vitest/spy
 @volar/typescript
 @vscode/ripgrep
 @vue/babel-plugin-jsx
@@ -996,6 +999,7 @@ adm-zip
 age-encryption
 agent-base
 agent-cli-detector
+agents
 ai
 ajv
 ajv-draft-04
@@ -1074,7 +1078,6 @@ bip174
 bl
 blamer
 blob-to-buffer
-block-stream
 bloom-filters
 bluebird
 bmp-js
@@ -1093,18 +1096,17 @@ bson
 buffer
 buffer-alloc
 buffer-alloc-unsafe
-buffer-crc32
 buffer-fill
 buffer-from
 buffer-indexof
 buffer-writer
+buffer-xor
 buffers
 buildcheck
 bun-ffi-structs
 bundle-n-require
 bundle-name
 bundle-require
-bunyan
 busboy
 byte-counter
 bytes
@@ -1155,12 +1157,14 @@ code-red
 codem-isoboxer
 codemirror
 codemirror-formatting
+color
 color-name
 color-parse
 colord
 colorette
 colorjs.io
 colors
+colorspace
 combined-stream
 commander
 common-ancestor-path
@@ -1207,11 +1211,13 @@ css-mediaquery
 css-select
 css-tree
 css-what
+cssfilter
 cssnano-util-get-arguments
 cssnano-util-get-match
 cssnano-utils
 csstype
 csv-parse
+csv-writer
 culori
 cypress
 d
@@ -1250,7 +1256,6 @@ decamelize
 decode-uri-component
 decomment
 decompress-response
-dedent
 deep-extend
 deepmerge
 deepmerge-ts
@@ -1361,14 +1366,12 @@ extension-port-stream
 extract-zip
 extsprintf
 eyes
-fancy-log
 fast-base64-decode
 fast-copy
 fast-deep-equal
 fast-equals
 fast-fifo
 fast-glob
-fast-json-stable-stringify
 fast-memoize
 fast-querystring
 fast-string-truncated-width
@@ -1383,7 +1386,6 @@ fastestsmallesttextencoderdecoder
 fastify
 fastify-type-provider-zod
 fastparse
-fastq
 faye-websocket
 fbemitter
 fdir
@@ -1396,6 +1398,7 @@ file-type
 file-uri-to-path
 filenamify
 fill-range
+filter-obj
 find
 find-package-json
 find-up
@@ -1421,7 +1424,6 @@ forwarded
 fp-ts
 fragment-cache
 framer-motion
-from
 fromentries
 fs-exists-sync
 fs-extra
@@ -1433,6 +1435,7 @@ fuse.js
 gaxios
 gcp-metadata
 generator-function
+get-assigned-identifiers
 get-east-asian-width
 get-intrinsic
 get-package-type
@@ -1453,6 +1456,7 @@ glsl-token-string
 glsl-tokenizer
 glslify-bundle
 goober
+google-auth-library
 google-logging-utils
 gopd
 got
@@ -1465,6 +1469,7 @@ graphology-types
 graphology-utils
 graphql
 graphql-sse
+graphql-tag
 groq-js
 growly
 grunt-legacy-log
@@ -1493,6 +1498,7 @@ hast-util-has-property
 hast-util-is-element
 hast-util-raw
 hast-util-to-parse5
+hast-util-whitespace
 hastscript
 he
 headers-polyfill
@@ -1537,6 +1543,7 @@ import-from-esm
 import-lazy
 import-local
 import-meta-resolve
+indefinite
 indent-string
 inherits
 inquirer
@@ -1555,10 +1562,8 @@ is-array-buffer
 is-async-function
 is-binary-path
 is-blob
-is-browser
 is-buffer
 is-builtin-module
-is-ci
 is-core-module
 is-data-descriptor
 is-data-view
@@ -1570,7 +1575,6 @@ is-expression
 is-extendable
 is-extglob
 is-fullwidth-code-point
-is-generator
 is-generator-fn
 is-generator-function
 is-gif
@@ -1585,6 +1589,7 @@ is-identifier
 is-inside-container
 is-jpg
 is-json
+is-module
 is-natural-number
 is-network-error
 is-number
@@ -1606,6 +1611,7 @@ is-stream
 is-stream-ended
 is-subdir
 is-symbol
+is-tar
 is-text-path
 is-typed-array
 is-unc-path
@@ -1663,13 +1669,11 @@ jsdom
 jsep
 json-2-csv
 json-diff
-json-schema
 json-stream-stringify
 json-stringify-nice
 json-stringify-pretty-compact
 json5
 jsonc-parser
-jsonp
 jsonpath-rfc9535
 jsonschema
 jsonwebtoken
@@ -1677,7 +1681,6 @@ jssha
 jstat
 jsx-ast-utils-x
 jszip
-just-curry-it
 jwt-decode
 karma-coverage-istanbul-reporter
 kbar
@@ -1690,7 +1693,6 @@ levenary
 lib0
 libqp
 lie
-lighthouse-logger
 lightningcss
 lightningcss-linux-x64-gnu
 lightningcss-linux-x64-musl
@@ -1747,6 +1749,7 @@ mailparser
 make-asynchronous
 make-dir
 makeerror
+map-age-cleaner
 map-obj
 mapbox-gl
 markdown-it
@@ -1756,6 +1759,7 @@ marked
 math-expression-evaluator
 math-intrinsics
 maxmin
+md5
 md5-o-matic
 mdast-util-find-and-replace
 mdast-util-phrasing
@@ -1788,9 +1792,9 @@ mississippi
 mj-context-menu
 mjml-migrate
 mkdirp
-ml-matrix
 mnemonist
 mocha
+mocha-junit-reporter
 module-definition
 module-details-from-path
 moment
@@ -1870,7 +1874,6 @@ object-is
 object-keys
 oblivious-set
 obug
-octal
 omggif
 on-finished
 on-headers
@@ -1893,7 +1896,6 @@ p-each-series
 p-event
 p-filter
 p-is-promise
-p-iteration
 p-limit
 p-locate
 p-map
@@ -1953,6 +1955,7 @@ pino
 pino-std-serializers
 piscina
 pixi.js
+pkce-challenge
 pkginfo
 pkijs
 plaid
@@ -1965,7 +1968,6 @@ pngjs
 point-in-polygon
 points-on-curve
 points-on-path
-polished
 polylabel
 portal-vue
 possible-typed-array-names
@@ -1988,6 +1990,7 @@ prefix-style
 prepin
 prettier
 prettier-plugin-tailwindcss
+pretty-bytes
 pretty-format
 prismjs
 proc-log
@@ -2024,6 +2027,7 @@ quickjs-wasi
 quickselect
 quill
 quotation
+quote-js-string
 quote-stream
 r-json
 radix-ui
@@ -2061,7 +2065,6 @@ react-resizable
 react-router
 react-router-dom
 react-rx
-react-select
 react-spring
 react-style-singleton
 react-transition-group
@@ -2092,6 +2095,7 @@ repeat-element
 repeat-string
 repeating
 replace-ext
+replace-homedir
 request-filtering-agent
 requires-port
 reselect
@@ -2187,7 +2191,6 @@ split
 split-on-first
 split-string
 split2
-sponge-case
 sst
 stable-hash-x
 stackback
@@ -2202,14 +2205,12 @@ stdin-discarder
 storybook
 stream-combiner
 stream-replace-string
-stream-shift
 stream-to-array
 streamifier
 streamx
 strict-uri-encode
 string-byte-length
 string-natural-compare
-string-range
 string-replace-loader
 string-to-stream
 string-width
@@ -2242,8 +2243,10 @@ suspend-react
 svelte
 svelte-hmr
 svelte-toolbelt
+svg-parser
 svg-pathdata
 svg-url-loader
+svgicons2svgfont
 swc-loader
 sweepline-intersections
 swrv
@@ -2316,7 +2319,6 @@ truncate-json
 ts-api-utils
 ts-deepmerge
 ts-fsrs
-ts-is-present
 ts-mixer
 ts-morph
 ts-proto
@@ -2363,6 +2365,7 @@ unist-util-remove-position
 unist-util-stringify-position
 unist-util-visit
 unist-util-visit-parents
+universal-user-agent
 universalify
 unix-crypt-td-js
 unpipe
@@ -2372,12 +2375,10 @@ until-async
 untun
 unused-filename
 unzip-crx-3
-url
 url-parse
 url-template
 url-to-options
 use-isomorphic-layout-effect
-use-resize-observer
 use-sync-external-store
 utf-8-validate
 utf7
@@ -2406,7 +2407,7 @@ video.js
 vite
 vite-plugin-commonjs
 vite-plugin-rnw
-vite-plugin-vue-inspector
+vitest
 vscode-jsonrpc
 vscode-languageserver-textdocument
 vue
@@ -2464,12 +2465,12 @@ x-default-browser
 x-is-array
 x-is-string
 x-xss-protection
+xml
 xml-name-validator
 xml-naming
 xml-parser-xo
 xml2js
 xmlbuilder
-xmldoc
 xmldom
 xpath
 xss
@@ -2496,5 +2497,4 @@ zod-to-json-schema
 zustand
 zustand-x
 zwitch
-zx
 zxing-wasm
