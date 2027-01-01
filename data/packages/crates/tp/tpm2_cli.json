@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.10.0",
-    "published_at": "2026-12-30T07:08:54.621981Z",
+    "version": "1.10.3",
+    "published_at": "2026-12-31T16:33:12.684978Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.10.0",
+  "dependency_version": "1.10.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -52,10 +58,35 @@
       "optional": false
     },
     {
+      "name": "rpassword",
+      "requirement": "^8.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "scopeguard",
+      "requirement": "^1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sequoia-openpgp",
       "requirement": "=2.6.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "shlex",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "thiserror",
@@ -65,25 +96,25 @@
     },
     {
       "name": "tpm2-crypto",
-      "requirement": "^1.10.0",
+      "requirement": "^1.10.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-device",
-      "requirement": "^1.10.0",
+      "requirement": "^1.10.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-policy-language",
-      "requirement": "^1.10.0",
+      "requirement": "^1.10.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tpm2-protocol",
-      "requirement": "^1.10.0",
+      "requirement": "^1.10.3",
       "kind": "runtime",
       "optional": false
     },
@@ -105,7 +136,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

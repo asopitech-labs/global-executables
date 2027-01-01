@@ -8,25 +8,69 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-12-29T14:02:26.787274Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-31T17:11:32.100096Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "defmt",
+      "requirement": "^1.0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "embedded-io-async",
+      "requirement": "^0.7.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "log",
+      "requirement": "^0.4.29",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "loom",
+      "requirement": "^0.7.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
+    },
+    {
+      "name": "portable-atomic",
+      "requirement": "^1.15.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "portable-atomic-util",
+      "requirement": "^0.2.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_has_atomic = \"ptr\"))"
+    },
     {
       "name": "pretty_assertions",
       "requirement": "^1.4.1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1.41",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

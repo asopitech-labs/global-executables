@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.11.0",
-    "published_at": "2026-12-13T03:14:40.261717Z",
+    "version": "0.12.0",
+    "published_at": "2026-12-31T05:41:32.991361Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.11.0",
+  "dependency_version": "0.12.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,6 +52,12 @@
       "optional": false
     },
     {
+      "name": "brotli",
+      "requirement": "^8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "bytes",
       "requirement": "^1",
       "kind": "runtime",
@@ -74,6 +80,13 @@
       "requirement": "^0.4.45",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "crossterm",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "csv",
@@ -164,6 +177,12 @@
     {
       "name": "object",
       "requirement": "^0.39.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "parley",
+      "requirement": "^0.14",
       "kind": "runtime",
       "optional": false
     },
@@ -271,6 +290,12 @@
       "optional": false
     },
     {
+      "name": "sha1",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "sha2",
       "requirement": "^0.11",
       "kind": "runtime",
@@ -279,6 +304,12 @@
     {
       "name": "similar",
       "requirement": "^3.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "simplecss",
+      "requirement": "^0.2",
       "kind": "runtime",
       "optional": false
     },
@@ -331,6 +362,18 @@
       "optional": false
     },
     {
+      "name": "unicode-width",
+      "requirement": "^0.2.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "vello_cpu",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "vt100",
       "requirement": "^0.16.2",
       "kind": "runtime",
@@ -363,6 +406,13 @@
       "optional": false
     },
     {
+      "name": "xattr",
+      "requirement": "^1.6",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
       "name": "zip",
       "requirement": "^9.0.2",
       "kind": "runtime",
@@ -373,7 +423,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

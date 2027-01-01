@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.7",
-    "published_at": "2026-12-30T16:16:45.800116Z",
+    "version": "0.0.8",
+    "published_at": "2026-12-31T11:35:04.240980Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.7",
+  "dependency_version": "0.0.8",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
     {
       "name": "macaddr",
       "requirement": "^1.0.1",
@@ -43,6 +50,12 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
+      "name": "strum",
+      "requirement": "^0.28",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "thiserror",
       "requirement": "^2",
       "kind": "runtime",
@@ -53,7 +66,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

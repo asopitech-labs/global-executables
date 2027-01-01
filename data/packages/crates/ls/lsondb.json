@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.2",
-    "published_at": "2026-12-30T23:06:41.390791Z",
+    "version": "0.1.4",
+    "published_at": "2026-12-31T09:15:41.356600Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.2",
+  "dependency_version": "0.1.4",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,10 +58,18 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
-      "name": "chrono",
-      "requirement": "^0.4.45",
-      "kind": "build",
-      "optional": false
+      "name": "flume",
+      "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "getrandom",
@@ -120,11 +128,24 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "gix-transport",
+      "requirement": "^0.63",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "gix-zlib",
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "jiff",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "js-sys",
@@ -194,6 +215,13 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "url",
       "requirement": "^2.5",
       "kind": "runtime",
@@ -233,7 +261,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

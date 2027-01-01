@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.119.1",
-    "published_at": "2026-12-28T08:58:41.837843Z",
+    "version": "0.121.0",
+    "published_at": "2027-01-01T00:39:28.627841Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.119.1",
+  "dependency_version": "0.121.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aho-corasick",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "anyhow",
       "requirement": "^1",
@@ -58,6 +64,12 @@
       "optional": false
     },
     {
+      "name": "dekobon-tree-sitter-groovy",
+      "requirement": "=0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "directories",
       "requirement": "^6",
       "kind": "runtime",
@@ -65,7 +77,7 @@
     },
     {
       "name": "git2",
-      "requirement": "^0.21",
+      "requirement": "^0.22",
       "kind": "runtime",
       "optional": false
     },
@@ -88,6 +100,12 @@
       "optional": false
     },
     {
+      "name": "html5ever",
+      "requirement": "^0.40",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ignore",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -106,14 +124,14 @@
       "optional": false
     },
     {
-      "name": "jsonc-parser",
-      "requirement": "^0.34",
+      "name": "java-properties",
+      "requirement": "^2.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "konomanoasa-tree-sitter-gowork",
-      "requirement": "=0.2.0",
+      "name": "jsonc-parser",
+      "requirement": "^0.34",
       "kind": "runtime",
       "optional": false
     },
@@ -125,16 +143,16 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "memchr",
-      "requirement": "^2",
+      "name": "markdown",
+      "requirement": "^1.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "merman-analysis",
-      "requirement": "=0.12.5",
+      "name": "memchr",
+      "requirement": "^2",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "nix",
@@ -145,109 +163,91 @@
     },
     {
       "name": "no-mistakes-actions-engine",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "no-mistakes-dynamodb-engine",
-      "requirement": "=0.119.1",
+      "name": "no-mistakes-config",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-impacted-checks",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-invocation",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-lockfile",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-metrics",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-playwright",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-postgres-engine",
-      "requirement": "=0.119.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "no-mistakes-postgres-rules",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-postgres-sql",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-queue-engine",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-rule-kernel",
-      "requirement": "=0.119.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "no-mistakes-rules-quality",
-      "requirement": "=0.119.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "no-mistakes-rules-testing",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-testing-engine",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-ts-analysis",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-ts-facts",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "no-mistakes-workflow-topology",
-      "requirement": "=0.119.1",
+      "requirement": "=0.121.0",
       "kind": "runtime",
       "optional": false
     },
@@ -265,43 +265,49 @@
     },
     {
       "name": "oxc_allocator",
-      "requirement": "^0.163.0",
+      "requirement": "^0.164.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "oxc_ast",
-      "requirement": "^0.163.0",
+      "requirement": "^0.164.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "oxc_ast_visit",
-      "requirement": "^0.163.0",
+      "requirement": "^0.164.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "oxc_jsdoc",
+      "requirement": "^0.164.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "oxc_parser",
-      "requirement": "^0.163.0",
-      "kind": "runtime",
+      "requirement": "^0.164.0",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "oxc_semantic",
-      "requirement": "^0.163.0",
+      "requirement": "^0.164.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "oxc_span",
-      "requirement": "^0.163.0",
+      "requirement": "^0.164.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "oxc_syntax",
-      "requirement": "^0.163.0",
+      "requirement": "^0.164.0",
       "kind": "runtime",
       "optional": false
     },
@@ -331,13 +337,19 @@
     },
     {
       "name": "quick-xml",
-      "requirement": "^0.41.0",
+      "requirement": "^0.43.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ra-ap-rustc_lexer",
       "requirement": "=0.186.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "raffia",
+      "requirement": "=0.15.0",
       "kind": "runtime",
       "optional": false
     },
@@ -350,6 +362,12 @@
     {
       "name": "regex",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex-automata",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -385,7 +403,7 @@
     },
     {
       "name": "ruff_python_stdlib",
-      "requirement": "^0.0.24",
+      "requirement": "^0.0.25",
       "kind": "runtime",
       "optional": false
     },
@@ -426,12 +444,6 @@
       "optional": false
     },
     {
-      "name": "serde_yaml",
-      "requirement": "^0.9",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "shlex",
       "requirement": "^2.0.1",
       "kind": "runtime",
@@ -445,14 +457,14 @@
       "target": "cfg(unix)"
     },
     {
-      "name": "spdx",
-      "requirement": "^0.13.8",
+      "name": "sqlparser",
+      "requirement": "^0.64",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "sqlparser",
-      "requirement": "^0.64",
+      "name": "swc_next_markup_parser",
+      "requirement": "^0.13.0",
       "kind": "runtime",
       "optional": false
     },
@@ -530,7 +542,7 @@
     },
     {
       "name": "tree-sitter-php",
-      "requirement": "=0.25.2",
+      "requirement": "=0.26.0",
       "kind": "runtime",
       "optional": false
     },
@@ -553,8 +565,8 @@
       "optional": false
     },
     {
-      "name": "unicode-id-start",
-      "requirement": "^1.4.0",
+      "name": "unicode-ident",
+      "requirement": "^1.0.27",
       "kind": "runtime",
       "optional": false
     },
@@ -567,12 +579,12 @@
     {
       "name": "wait-timeout",
       "requirement": "^0.2",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
-      "name": "wax",
-      "requirement": "^0.6",
+      "name": "yaml_serde",
+      "requirement": "^0.10.7",
       "kind": "runtime",
       "optional": false
     }
@@ -581,7 +593,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

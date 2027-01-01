@@ -8,18 +8,40 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0-bootstrap.0",
-    "published_at": "2026-12-28T11:14:11.127820Z",
+    "version": "0.0.1",
+    "published_at": "2026-12-31T17:57:29.892906Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0-bootstrap.0",
+  "dependency_version": "0.0.1",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-collections",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows-core",
+      "requirement": "^0.62",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(windows)"
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

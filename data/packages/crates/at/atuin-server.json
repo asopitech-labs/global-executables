@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "18.30.0",
-    "published_at": "2026-12-30T10:39:08.229133Z",
+    "version": "18.30.1",
+    "published_at": "2026-12-31T06:23:09.789281Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "18.30.0",
+  "dependency_version": "18.30.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,19 +29,25 @@
     },
     {
       "name": "atuin-client",
-      "requirement": "^18.30.0",
+      "requirement": "^18.30.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "atuin-common",
-      "requirement": "^18.30.0",
+      "requirement": "^18.30.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "atuin-common",
+      "requirement": "^18.30.1",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "atuin-domain",
-      "requirement": "^18.30.0",
+      "requirement": "^18.30.1",
       "kind": "runtime",
       "optional": false
     },
@@ -55,6 +61,12 @@
       "name": "clap",
       "requirement": "^4",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "codspeed-criterion-compat",
+      "requirement": "^6.2",
+      "kind": "build",
       "optional": false
     },
     {
@@ -202,6 +214,13 @@
       "optional": false
     },
     {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_env = \"musl\")"
+    },
+    {
       "name": "tokio",
       "requirement": "^1",
       "kind": "runtime",
@@ -260,7 +279,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

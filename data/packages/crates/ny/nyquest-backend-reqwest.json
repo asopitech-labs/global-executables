@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.0",
-    "published_at": "2026-10-18T11:32:54.675260Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-31T07:53:37.780947Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.0",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -35,6 +35,13 @@
       "optional": false
     },
     {
+      "name": "cookie_store",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
       "name": "encoding_rs",
       "requirement": "^0.8",
       "kind": "runtime",
@@ -43,7 +50,7 @@
     },
     {
       "name": "futures",
-      "requirement": "^0.3",
+      "requirement": "^0.3.31",
       "kind": "build",
       "optional": false
     },
@@ -52,6 +59,13 @@
       "requirement": "^0.3.31",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "gloo-net",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "http",
@@ -68,9 +82,16 @@
     },
     {
       "name": "iconv-native",
-      "requirement": "^0.1",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
@@ -82,9 +103,21 @@
     },
     {
       "name": "nyquest-interface",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "percent-encoding",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "pin-project-lite",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "reqwest",
@@ -107,22 +140,37 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.0",
+      "requirement": "^1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1.0",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
-      "name": "url",
-      "requirement": "^2.4",
+      "name": "tokio-tungstenite",
+      "requirement": "^0.30",
       "kind": "runtime",
-      "optional": false
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-futures",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "wasm-bindgen-test",
@@ -130,13 +178,20 @@
       "kind": "build",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,18 +8,93 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.0",
-    "published_at": "2026-12-24T18:33:33.390322Z",
+    "version": "0.1.0",
+    "published_at": "2026-12-31T14:30:35.628815Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.0",
+  "dependency_version": "0.1.0",
   "dependency_status": "known",
-  "dependencies": [],
+  "dependencies": [
+    {
+      "name": "diotypst",
+      "requirement": "^0.11.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "dioxus",
+      "requirement": "^0.7.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "typst-assets",
+      "requirement": "=0.15.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "typst-editor-engine",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typst-editor-fonts",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "typst-editor-model",
+      "requirement": "=0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "typst-syntax",
+      "requirement": "=0.15.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "=0.2.126",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    }
+  ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

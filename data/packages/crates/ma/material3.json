@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "material3",
+  "first_version": {
+    "version": "0.0.1",
+    "published_at": "2026-12-31T15:06:31.837792Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.1",
+    "published_at": "2026-12-31T15:52:51.469905Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.1",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "accesskit",
+      "requirement": "^0.25",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "accesskit_android",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "accesskit_winit",
+      "requirement": "^0.34",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"android\"))"
+    },
+    {
+      "name": "arboard",
+      "requirement": "^3.7",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_os = \"android\"))"
+    },
+    {
+      "name": "jni",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "material3-components",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "material3-render",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "material3-ui",
+      "requirement": "^0.1.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_vendor = \"apple\")))"
+    },
+    {
+      "name": "pollster",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(unix), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_vendor = \"apple\")))"
+    },
+    {
+      "name": "wgpu",
+      "requirement": "^31.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(any(not(unix), target_vendor = \"apple\"))"
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "winit",
+      "requirement": "^0.30.13",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"android\")"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^5.19",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(all(unix, not(target_vendor = \"apple\"), not(target_os = \"android\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

@@ -8,18 +8,18 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.21.0",
-    "published_at": "2026-12-13T10:52:31.954909Z",
+    "version": "0.22.0",
+    "published_at": "2026-12-31T19:36:31.382033Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.21.0",
+  "dependency_version": "0.22.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aes-gcm",
       "requirement": "^0.11",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "argon2",
@@ -31,19 +31,25 @@
       "name": "bzip2",
       "requirement": "^0.6.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "chacha20poly1305",
       "requirement": "^0.11",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "clap",
       "requirement": "^4",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "crc32fast",
+      "requirement": "^1.5",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "crossbeam-channel",
@@ -54,7 +60,7 @@
     },
     {
       "name": "fancy-regex",
-      "requirement": "^0.21.0",
+      "requirement": "^0.22.0",
       "kind": "runtime",
       "optional": false
     },
@@ -62,7 +68,7 @@
       "name": "flate2",
       "requirement": "^1.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "getrandom",
@@ -75,6 +81,13 @@
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "gzp",
+      "requirement": "^2.0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_os = \"wasi\"))"
     },
     {
       "name": "indicatif",
@@ -99,13 +112,13 @@
       "name": "libmkiso",
       "requirement": "^0.1.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "lzma-rust2",
-      "requirement": "^0.26",
+      "name": "lzma-turbo",
+      "requirement": "^0.12.6",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "memmap2",
@@ -115,10 +128,22 @@
       "target": "cfg(not(target_os = \"wasi\"))"
     },
     {
+      "name": "omnizip-codecs",
+      "requirement": "^0.21.126",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "omnizip-deflate64",
+      "requirement": "^0.21.126",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rapidgzip-core",
       "requirement": "^0.3.2",
       "kind": "runtime",
-      "optional": false,
+      "optional": true,
       "target": "cfg(not(target_os = \"wasi\"))"
     },
     {
@@ -131,7 +156,7 @@
       "name": "rars",
       "requirement": "^0.13.0",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "rayon",
@@ -174,16 +199,16 @@
       "target": "cfg(not(target_os = \"wasi\"))"
     },
     {
-      "name": "sevenz-rust2",
-      "requirement": "^0.27",
+      "name": "sevenz-turbo",
+      "requirement": "^0.31.5",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "sevenz-rust2",
-      "requirement": "^0.27",
+      "name": "sevenz-turbo",
+      "requirement": "^0.31.5",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "sysinfo",
@@ -195,7 +220,7 @@
       "name": "tar",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -230,9 +255,9 @@
     },
     {
       "name": "zip",
-      "requirement": "^9",
+      "requirement": "^9.10.1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "zstd",
@@ -245,7 +270,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

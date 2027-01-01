@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.89.0",
-    "published_at": "2026-12-29T16:39:13.940192Z",
+    "version": "0.90.0",
+    "published_at": "2026-12-31T16:32:12.085034Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.89.0",
+  "dependency_version": "0.90.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aws-lc-rs",
+      "requirement": "^1.20",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "base64",
       "requirement": "^0.23",
@@ -136,8 +142,15 @@
       "optional": false
     },
     {
+      "name": "image",
+      "requirement": "^0.25.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"tvos\", target_os = \"android\")))"
+    },
+    {
       "name": "koan-auth",
-      "requirement": "^0.89.0",
+      "requirement": "^0.90.0",
       "kind": "runtime",
       "optional": false
     },
@@ -153,6 +166,13 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(unix)"
+    },
+    {
+      "name": "libwebp-sys",
+      "requirement": "^0.14.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(any(target_os = \"ios\", target_os = \"tvos\", target_os = \"android\")))"
     },
     {
       "name": "lofty",
@@ -406,7 +426,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

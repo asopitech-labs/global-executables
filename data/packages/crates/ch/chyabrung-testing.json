@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.1",
-    "published_at": "2026-12-30T15:46:24.158354Z",
+    "version": "0.4.0",
+    "published_at": "2026-12-31T11:29:10.456141Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.1",
+  "dependency_version": "0.4.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "base64",
+      "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "bytes",
       "requirement": "^1",
@@ -23,21 +29,27 @@
     },
     {
       "name": "chyabrung-auth",
-      "requirement": "^0.3.1",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "chyabrung-core",
-      "requirement": "^0.3.1",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "chyabrung-db",
-      "requirement": "^0.3.1",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "http",
@@ -68,13 +80,19 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.24",
+      "kind": "runtime",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

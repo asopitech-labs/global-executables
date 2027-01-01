@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "lucash-wasm",
+  "first_version": {
+    "version": "0.11.0",
+    "published_at": "2026-12-31T23:16:15.038900Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.11.0",
+    "published_at": "2026-12-31T23:16:15.038900Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.11.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "wasmi",
+      "requirement": "=2.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "=48.0.12",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(any(target_arch = \"aarch64\", target_arch = \"x86_64\"), target_pointer_width = \"64\", any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\")))"
+    },
+    {
+      "name": "wasmtime",
+      "requirement": "=48.0.12",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(any(target_arch = \"aarch64\", target_arch = \"x86_64\"), target_pointer_width = \"64\", any(target_os = \"linux\", target_os = \"macos\", target_os = \"windows\")))"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

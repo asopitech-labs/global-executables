@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "2026.12.17",
-    "published_at": "2026-12-17T17:38:46.717765Z",
+    "version": "2026.12.31",
+    "published_at": "2026-12-31T19:15:54.395260Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "2026.12.17",
+  "dependency_version": "2026.12.31",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -81,6 +81,13 @@
       "requirement": "^0.12.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "block2",
+      "requirement": "^0.6.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "clap",
@@ -177,9 +184,30 @@
     },
     {
       "name": "notify-rust",
-      "requirement": "^4.17.0",
+      "requirement": "^4.19.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "objc2",
+      "requirement": "^0.6.5",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-foundation",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "objc2-local-authentication",
+      "requirement": "^0.3.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"macos\")"
     },
     {
       "name": "otp-std",
@@ -195,38 +223,38 @@
     },
     {
       "name": "pasejo-admin",
-      "requirement": "=2026.12.17",
+      "requirement": "=2026.12.31",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pasejo-client",
-      "requirement": "=2026.12.17",
+      "requirement": "=2026.12.31",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pasejo-match",
-      "requirement": "=2026.12.17",
+      "requirement": "=2026.12.31",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pasejo-protocol",
-      "requirement": "=2026.12.17",
+      "requirement": "=2026.12.31",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "pasejo-secret-service",
-      "requirement": "=2026.12.17",
+      "requirement": "=2026.12.31",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
     {
       "name": "pasejo-store",
-      "requirement": "=2026.12.17",
+      "requirement": "=2026.12.31",
       "kind": "runtime",
       "optional": false
     },
@@ -328,6 +356,12 @@
       "optional": false
     },
     {
+      "name": "sha2",
+      "requirement": "^0.10.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "shlex",
       "requirement": "^2.0.1",
       "kind": "runtime",
@@ -394,6 +428,13 @@
       "optional": false
     },
     {
+      "name": "windows",
+      "requirement": "^0.62.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "winreg",
       "requirement": "^0.55.0",
       "kind": "runtime",
@@ -420,8 +461,15 @@
     },
     {
       "name": "zbus",
-      "requirement": "^5.19.0",
+      "requirement": "^6.9.0",
       "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "zbus",
+      "requirement": "^6.9.0",
+      "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"linux\")"
     },
@@ -436,7 +484,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

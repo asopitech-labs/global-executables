@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.248.2",
-    "published_at": "2026-12-26T16:55:55.748569Z",
+    "version": "0.249.0",
+    "published_at": "2026-12-31T09:23:42.173471Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.248.2",
+  "dependency_version": "0.249.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,13 +29,13 @@
     },
     {
       "name": "clap_mangen",
-      "requirement": "^0.2",
+      "requirement": "^0.3",
       "kind": "build",
       "optional": false
     },
     {
       "name": "expectrl",
-      "requirement": "^0.8",
+      "requirement": "^0.9",
       "kind": "build",
       "optional": false
     },
@@ -50,6 +50,13 @@
       "requirement": "^1.10.0",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "serde",
@@ -77,7 +84,7 @@
     },
     {
       "name": "syn",
-      "requirement": "^2",
+      "requirement": "^3",
       "kind": "build",
       "optional": false
     },
@@ -92,6 +99,12 @@
       "requirement": "^3",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "toml",
+      "requirement": "^0.8",
+      "kind": "development",
+      "optional": false
     },
     {
       "name": "toml",
@@ -122,7 +135,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

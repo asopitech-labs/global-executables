@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-28T13:08:38.104829Z",
+    "version": "0.6.0",
+    "published_at": "2026-12-31T09:58:53.359289Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.6.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,6 +30,12 @@
     {
       "name": "base64",
       "requirement": "^0.22",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "chrono",
+      "requirement": "^0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -60,6 +66,12 @@
     {
       "name": "dirs",
       "requirement": "^7.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "emojis",
+      "requirement": "^0.9.1",
       "kind": "runtime",
       "optional": false
     },
@@ -149,31 +161,37 @@
     },
     {
       "name": "ratatui-smithay",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ratspace-client",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ratspace-component",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ratspace-protocol",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratspace-spacebar",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ratspace-tui",
-      "requirement": "^0.5.0",
+      "requirement": "^0.6.0",
       "kind": "runtime",
       "optional": false
     },
@@ -244,6 +262,12 @@
       "optional": false
     },
     {
+      "name": "spacelock",
+      "requirement": "^0.6.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "runtime",
@@ -280,6 +304,24 @@
       "optional": false
     },
     {
+      "name": "unicode-segmentation",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode-width",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unicode_names2",
+      "requirement": "^4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "wayland-client",
       "requirement": "^0.31",
       "kind": "runtime",
@@ -292,14 +334,20 @@
       "optional": false
     },
     {
+      "name": "x11rb",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "xcursor",
       "requirement": "^0.3.11",
       "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "zbus",
-      "requirement": "^5.19",
+      "requirement": "^5.19.2",
       "kind": "runtime",
       "optional": false
     }
@@ -308,7 +356,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.1",
-    "published_at": "2026-12-21T20:15:34.097886Z",
+    "version": "0.4.2",
+    "published_at": "2026-12-31T02:12:45.806867Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.4.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -40,6 +40,12 @@
       "optional": false
     },
     {
+      "name": "http",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "httpdate",
       "requirement": "^1",
       "kind": "runtime",
@@ -49,6 +55,12 @@
       "name": "percent-encoding",
       "requirement": "^2",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.12.28",
+      "kind": "build",
       "optional": false
     },
     {
@@ -76,16 +88,28 @@
       "optional": false
     },
     {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.39",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.39",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tokio-util",
@@ -98,13 +122,19 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "zstd",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

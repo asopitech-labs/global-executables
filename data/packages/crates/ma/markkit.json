@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.5",
-    "published_at": "2026-12-27T20:38:57.103934Z",
+    "version": "0.5.0",
+    "published_at": "2026-12-31T23:47:07.970407Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.5",
+  "dependency_version": "0.5.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "aes",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "anyhow",
       "requirement": "^1",
@@ -22,28 +28,10 @@
       "optional": false
     },
     {
-      "name": "base64",
-      "requirement": "^0.23",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "calamine",
-      "requirement": "^0.41",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "cfb",
       "requirement": "^0.17",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "cfb",
-      "requirement": "^0.17",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "criterion",
@@ -52,8 +40,8 @@
       "optional": false
     },
     {
-      "name": "ego-tree",
-      "requirement": "^0.11",
+      "name": "encoding_rs",
+      "requirement": "^0.8",
       "kind": "runtime",
       "optional": true
     },
@@ -71,6 +59,12 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "hayro-cmap",
+      "requirement": "^0.1.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "hayro-syntax",
       "requirement": "^0.10",
       "kind": "runtime",
@@ -83,10 +77,16 @@
       "optional": true
     },
     {
-      "name": "mail-parser",
-      "requirement": "^1.1",
+      "name": "md-5",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "memchr",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "miniz_oxide",
@@ -153,8 +153,8 @@
     {
       "name": "scraper",
       "requirement": "^0.29",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "serde",
@@ -167,6 +167,12 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -219,27 +225,21 @@
     {
       "name": "url",
       "requirement": "^2.5.9",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "zip",
-      "requirement": "^9",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zip",
       "requirement": "^9",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

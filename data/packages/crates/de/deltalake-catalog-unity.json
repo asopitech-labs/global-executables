@@ -8,16 +8,28 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0",
-    "published_at": "2026-09-21T16:36:43.792306Z",
+    "version": "2.0.0",
+    "published_at": "2026-12-31T13:40:36.492943Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "2.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "async-trait",
       "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "buoyant_kernel",
+      "requirement": "^0.32.0, <0.32.100",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "bytes",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     },
@@ -35,31 +47,31 @@
     },
     {
       "name": "datafusion",
-      "requirement": "^55",
+      "requirement": "^56.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "deltalake-aws",
-      "requirement": "^1.0",
+      "requirement": "^2.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "deltalake-azure",
-      "requirement": "^1.0",
+      "requirement": "^2.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "deltalake-core",
-      "requirement": "^1.0",
+      "requirement": "^2.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "deltalake-gcp",
-      "requirement": "^1.0",
+      "requirement": "^2.0",
       "kind": "runtime",
       "optional": true
     },
@@ -155,7 +167,25 @@
     },
     {
       "name": "typed-builder",
-      "requirement": "^0.23.0",
+      "requirement": "^0.24.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unity-catalog-delta-client-api",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unity-catalog-delta-rest-client",
+      "requirement": "^0.1.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "uuid",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": false
     }
@@ -164,7 +194,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

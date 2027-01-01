@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.2",
-    "published_at": "2026-12-17T18:00:21.653129Z",
+    "version": "0.0.3",
+    "published_at": "2026-12-31T22:46:09.166502Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.2",
+  "dependency_version": "0.0.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,6 +34,12 @@
       "optional": false
     },
     {
+      "name": "half",
+      "requirement": "^2.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
@@ -46,64 +52,78 @@
       "optional": false
     },
     {
+      "name": "orr_anr",
+      "requirement": "^0.0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_vendor = \"apple\"))"
+    },
+    {
       "name": "orr_color",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "development",
       "optional": false
     },
     {
       "name": "orr_color",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "orr_dlss",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_vendor = \"apple\"))"
     },
     {
       "name": "orr_gpu",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "orr_math",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "orr_metalfx",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(target_vendor = \"apple\")"
     },
     {
+      "name": "orr_oidn",
+      "requirement": "^0.0.3",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_vendor = \"apple\"))"
+    },
+    {
       "name": "orr_scene",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "orr_shaders",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "development",
       "optional": false
     },
     {
       "name": "orr_shaders",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "orr_window",
-      "requirement": "^0.0.2",
+      "requirement": "^0.0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -130,7 +150,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

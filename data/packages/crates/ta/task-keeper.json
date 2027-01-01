@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.35.7",
-    "published_at": "2026-11-16T02:01:11.369563Z",
+    "version": "0.35.8",
+    "published_at": "2026-12-31T04:31:14.558027Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.35.7",
+  "dependency_version": "0.35.8",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,7 +23,7 @@
     },
     {
       "name": "async-nats",
-      "requirement": "^0.52",
+      "requirement": "^0.53",
       "kind": "runtime",
       "optional": false
     },
@@ -77,7 +77,7 @@
     },
     {
       "name": "dotenvx-rs",
-      "requirement": "^0.4.34",
+      "requirement": "^0.4.35",
       "kind": "runtime",
       "optional": false
     },
@@ -107,9 +107,16 @@
     },
     {
       "name": "just",
-      "requirement": "^1.59",
+      "requirement": "^1.60",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "logos",
@@ -119,7 +126,7 @@
     },
     {
       "name": "makefile-lossless",
-      "requirement": "^0.4.8",
+      "requirement": "^0.4.9",
       "kind": "runtime",
       "optional": false
     },
@@ -178,6 +185,19 @@
       "optional": false
     },
     {
+      "name": "signal-hook-registry",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "strsim",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.27",
       "kind": "runtime",
@@ -191,13 +211,13 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1.54",
+      "requirement": "^1.55",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "toml",
-      "requirement": "^1.2.0",
+      "requirement": "^1.2.3",
       "kind": "runtime",
       "optional": false
     },
@@ -218,7 +238,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

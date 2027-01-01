@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "3.0.7",
-    "published_at": "2026-12-17T16:13:18.248716Z",
+    "version": "4.0.0",
+    "published_at": "2026-12-31T22:19:35.058277Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "3.0.7",
+  "dependency_version": "4.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -22,10 +22,28 @@
       "optional": false
     },
     {
+      "name": "ctrlc",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "is_ci",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "log",
       "requirement": "^0.4",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "mise-agent-env",
+      "requirement": "^2026.12.1",
+      "kind": "runtime",
+      "optional": false
     },
     {
       "name": "nix",
@@ -52,6 +70,13 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "signal-hook",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "strum",
@@ -93,15 +118,14 @@
       "name": "vt100",
       "requirement": "^0.18.0",
       "kind": "build",
-      "optional": false,
-      "target": "cfg(unix)"
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

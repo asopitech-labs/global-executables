@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.1",
-    "published_at": "2026-12-19T13:37:08.966384Z",
+    "version": "0.0.2",
+    "published_at": "2026-12-31T16:42:07.497501Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.1",
+  "dependency_version": "0.0.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -58,6 +58,13 @@
       "optional": false
     },
     {
+      "name": "file-guard",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(all(windows, target_pointer_width = \"64\"))"
+    },
+    {
       "name": "fnv",
       "requirement": "^1.0.7",
       "kind": "runtime",
@@ -77,7 +84,7 @@
     },
     {
       "name": "memmap2",
-      "requirement": "^0.9.5",
+      "requirement": "^0.9.12",
       "kind": "runtime",
       "optional": false
     },
@@ -100,6 +107,12 @@
       "optional": false
     },
     {
+      "name": "same-file",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde_json",
       "requirement": "^1.0",
       "kind": "build",
@@ -114,7 +127,7 @@
     {
       "name": "tempfile",
       "requirement": "^3.10.1",
-      "kind": "build",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -134,7 +147,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

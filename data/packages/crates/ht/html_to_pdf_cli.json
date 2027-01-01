@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-28T16:19:06.191438Z",
+    "version": "0.2.0",
+    "published_at": "2026-12-31T11:16:00.360733Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.2.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -34,10 +34,22 @@
       "optional": false
     },
     {
+      "name": "encoding_rs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "flate2",
       "requirement": "^1",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "fulgur",
+      "requirement": "^0.48",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "headless_chrome",
@@ -68,13 +80,20 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "yeslogic-fontconfig-sys",
+      "requirement": "^6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]

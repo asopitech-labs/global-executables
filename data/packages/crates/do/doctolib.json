@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.1",
-    "published_at": "2026-12-30T09:10:45.502006Z",
+    "version": "1.0.0",
+    "published_at": "2026-12-31T20:10:34.183062Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.1",
+  "dependency_version": "1.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "name": "doctolib-core",
-      "requirement": "^0.1.1",
+      "requirement": "^1.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -71,14 +71,21 @@
       "target": "cfg(target_os = \"macos\")"
     },
     {
+      "name": "portable-pty",
+      "requirement": "=0.9.0",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
       "name": "rmcp",
-      "requirement": "=3.17.0",
+      "requirement": "=3.17.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rmcp",
-      "requirement": "=3.17.0",
+      "requirement": "=3.17.1",
       "kind": "runtime",
       "optional": false
     },
@@ -110,8 +117,22 @@
       "name": "tao",
       "requirement": "=0.38.0",
       "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "tao",
+      "requirement": "=0.38.0",
+      "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "tao",
+      "requirement": "=0.38.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     },
     {
       "name": "tempfile",
@@ -121,13 +142,25 @@
     },
     {
       "name": "tokio",
-      "requirement": "=1.55.0",
+      "requirement": "=1.55.1",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "=1.55.0",
+      "requirement": "=1.55.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "toml",
+      "requirement": "=1.2.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "=0.1.45",
       "kind": "runtime",
       "optional": false
     },
@@ -138,18 +171,53 @@
       "optional": false
     },
     {
+      "name": "uds_windows",
+      "requirement": "=1.2.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "webkit2gtk",
+      "requirement": "=3.1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
+      "name": "winapi-util",
+      "requirement": "=0.1.11",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
+    },
+    {
+      "name": "wry",
+      "requirement": "=0.58.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "wry",
       "requirement": "=0.58.2",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_os = \"macos\")"
+    },
+    {
+      "name": "wry",
+      "requirement": "=0.58.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"windows\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2026-12-31T13:26:48.095234Z",
+      "collected_at": "2027-01-01T13:56:34.278223Z",
       "method": "crates-io-database-dump"
     }
   ]
