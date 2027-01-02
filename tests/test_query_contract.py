@@ -64,12 +64,11 @@ def browser_check(dataset, name, scope, *, client, batch=False):
                for path in (dataset.data / "executables").glob("**/*.json")}
     # Execute the actual client functions with only boot/network replaced.
     script = client.read_text().rsplit("boot();", 1)[0]
-    script = script.replace(
-        'import { countNameCheck } from "../name-check-counter.mjs";',
-        'function countNameCheck() {}',
-    )
+    counter_url = (client.parent.parent / "name-check-counter.mjs").as_uri()
+    script = script.replace('"../name-check-counter.mjs"', json.dumps(counter_url))
     script += '''
-const fixture = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+import { readFileSync } from "node:fs";
+const fixture = JSON.parse(readFileSync(0, "utf8"));
 state.metadata = fixture.metadata;
 globalThis.window = {va() {}};
 globalThis.fetch = async (url) => {
@@ -91,7 +90,7 @@ async function query() {
 query().then((result) => console.log(JSON.stringify({result})))
   .catch((error) => console.log(JSON.stringify({error: error.message})));
 '''
-    output = subprocess.check_output([node, "-e", script], input=json.dumps({
+    output = subprocess.check_output([node, "--input-type=module", "-e", script], input=json.dumps({
         "metadata": dataset.metadata, "records": records, "name": name, "scope": scope, "batch": batch,
     }), text=True)
     return json.loads(output)

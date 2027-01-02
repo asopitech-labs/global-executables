@@ -556,12 +556,12 @@ or a point could not be confirmed.
 
 ### Usage measurement aggregates
 
-- `tools/usage_measurement.py` reads the existing project's aggregate Web
-  Analytics API at `api.vercel.com` once per day. It requests only the
-  `name_check` result classes, referrer hostnames, and `utm_campaign` values.
-  The browser event and API query omit queried executable-name values. Vercel's
-  Web Analytics API guide is
-  https://vercel.com/docs/analytics/web-analytics-api. No raw-event drain is enabled.
+- The first-party name-check function writes UTC day, result class and a fixed
+  campaign bucket to Cloudflare D1 at `api.cloudflare.com`.
+  `tools/usage_measurement.py` reads the daily aggregates and prunes expired
+  rows. The counter does not send executable names or referrer URLs.
+  See https://developers.cloudflare.com/d1/platform/limits/ and
+  [Usage measurement](USAGE_MEASUREMENT.md) for retention and publication.
 - The same tool reads
   `https://pypistats.org/api/packages/global-executables/recent` once per week
   and retains only `last_week`. PyPI Stats documents that these aggregates come
