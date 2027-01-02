@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.0",
-    "published_at": "2026-11-13T13:17:59.797473Z",
+    "version": "0.17.0",
+    "published_at": "2027-01-01T10:49:44.885878Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "0.17.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,43 +29,49 @@
     },
     {
       "name": "fission-core",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-i18n",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-icons",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-ir",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-layout",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fission-shell",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-theme",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-widgets",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
@@ -86,13 +92,27 @@
       "requirement": "^0.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,22 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.25.0-beta.1",
-    "published_at": "2026-12-31T18:15:18.982506Z",
+    "version": "0.25.0",
+    "published_at": "2027-01-01T13:41:36.193652Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.24.0",
+  "dependency_version": "0.25.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "base64",
       "requirement": "^0.22",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "dirs",
-      "requirement": "^5",
       "kind": "runtime",
       "optional": false
     },
@@ -37,19 +31,19 @@
       "name": "flate2",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
-      "name": "glob",
-      "requirement": "^0.3",
-      "kind": "runtime",
+      "name": "hex",
+      "requirement": "^0.4",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "hex",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "ignore",
@@ -59,19 +53,31 @@
     },
     {
       "name": "light-fw-html",
-      "requirement": "^0.24.0",
+      "requirement": "^0.25.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "notify",
       "requirement": "^6.0",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
+    },
+    {
+      "name": "notify",
+      "requirement": "^6.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "reqwest",
       "requirement": "^0.12",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "ring",
+      "requirement": "^0.17",
       "kind": "runtime",
       "optional": true
     },
@@ -96,19 +102,31 @@
     {
       "name": "sha2",
       "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "build",
       "optional": false
     },
     {
       "name": "tar",
       "requirement": "^0.4",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tempfile",
       "requirement": "^3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -146,7 +164,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

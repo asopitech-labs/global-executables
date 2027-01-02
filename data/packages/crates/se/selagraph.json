@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.0.19",
-    "published_at": "2026-12-31T11:12:28.251293Z",
+    "version": "0.0.22",
+    "published_at": "2027-01-01T11:10:46.813995Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.0.19",
+  "dependency_version": "0.0.22",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -81,6 +81,12 @@
       "target": "cfg(target_arch = \"wasm32\")"
     },
     {
+      "name": "crc32fast",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "criterion",
       "requirement": "^0.8",
       "kind": "build",
@@ -117,6 +123,12 @@
       "name": "flate2",
       "requirement": "^1",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -270,13 +282,20 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "ureq",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

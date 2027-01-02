@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.0",
-    "published_at": "2026-11-13T12:20:10.275554Z",
+    "version": "0.17.0",
+    "published_at": "2027-01-01T10:47:09.288997Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "0.17.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,33 +23,73 @@
     },
     {
       "name": "fission-core",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "fission-diagnostics",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-ir",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-render",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "fission-store",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "fission-store-sqlite",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": true
+    },
+    {
+      "name": "futures-channel",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "futures-core",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "futures-util",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "js-sys",
+      "requirement": "^0.3",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     },
     {
       "name": "raw-window-handle",
@@ -77,8 +117,29 @@
       "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
+      "name": "wasm-bindgen",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "wasm-bindgen-futures",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-sys",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
@@ -88,7 +149,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

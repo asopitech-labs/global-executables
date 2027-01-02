@@ -12,42 +12,25 @@
     "published_at": "2026-12-31T07:43:13.726500Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.2",
+  "dependency_version": "0.1.7",
   "dependency_status": "known",
   "dependencies": [
     {
-      "name": "rightkit-agent-engine-attention",
-      "requirement": "^0.2.7",
+      "name": "libc",
+      "requirement": "^0.2",
       "kind": "runtime",
-      "optional": true
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
-      "name": "rightkit-agent-gateway",
-      "requirement": "^0.5.0",
+      "name": "portable-pty",
+      "requirement": "=0.9.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rightkit-agent-task-contract",
-      "requirement": "^0.1.6",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rightkit-agent-task-journal",
-      "requirement": "^0.2.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rightkit-agent-tools",
-      "requirement": "^0.5.0",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rightkit-app-cli",
-      "requirement": "^0.1.0",
+      "name": "rightkit-agent-gateway",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -58,14 +41,20 @@
       "optional": false
     },
     {
+      "name": "rightkit-approvals",
+      "requirement": "^0.2.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "rightkit-automation",
-      "requirement": "^0.7.15",
+      "requirement": "^0.7.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rightkit-chat-bridge",
-      "requirement": "^0.3.0",
+      "requirement": "^0.2.0",
       "kind": "runtime",
       "optional": false
     },
@@ -88,8 +77,14 @@
       "optional": false
     },
     {
-      "name": "rightkit-device-link-core",
-      "requirement": "^0.2.2",
+      "name": "rightkit-daemon",
+      "requirement": "^0.9.0",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "rightkit-device-link-types",
+      "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
@@ -100,68 +95,44 @@
       "optional": false
     },
     {
-      "name": "rightkit-engine-host",
-      "requirement": "^0.2.3",
-      "kind": "runtime",
-      "optional": true
-    },
-    {
       "name": "rightkit-fs",
-      "requirement": "^0.5.9",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rightkit-google-apis",
-      "requirement": "^0.3.0",
+      "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rightkit-google-identity",
-      "requirement": "^0.4.0",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rightkit-http",
-      "requirement": "^0.4.4",
+      "requirement": "^0.4.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rightkit-job-queue",
-      "requirement": "^0.6.8",
+      "name": "rightkit-logs",
+      "requirement": "^0.4.0",
       "kind": "runtime",
-      "optional": true
-    },
-    {
-      "name": "rightkit-mcp",
-      "requirement": "^0.11.0",
-      "kind": "runtime",
-      "optional": true
+      "optional": false
     },
     {
       "name": "rightkit-owner-approvals",
-      "requirement": "^0.1.7",
+      "requirement": "^0.1.4",
       "kind": "runtime",
       "optional": false
-    },
-    {
-      "name": "rightkit-remote-gateway-tools",
-      "requirement": "^0.1.1",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rightkit-sys",
-      "requirement": "^0.1.1",
-      "kind": "runtime",
-      "optional": true
     },
     {
       "name": "rightkit-system-monitor",
-      "requirement": "^0.3.7",
+      "requirement": "^0.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -188,13 +159,27 @@
       "requirement": "^0.40",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "trash",
+      "requirement": "=5.2.9",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "windows",
+      "requirement": "^0.62",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

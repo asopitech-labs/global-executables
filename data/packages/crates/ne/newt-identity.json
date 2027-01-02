@@ -8,18 +8,36 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-12-30T17:26:23.253719Z",
+    "version": "0.9.1",
+    "published_at": "2027-01-01T20:34:58.240271Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.9.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "agent-mesh-bus",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "agent-mesh-protocol",
       "requirement": "^0.7",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "agent-mesh-protocol",
+      "requirement": "^0.8.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "anyhow",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "base64",
@@ -41,9 +59,21 @@
     },
     {
       "name": "newt-core",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "newt-policy",
+      "requirement": "=0.9.1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde_json",
@@ -62,13 +92,25 @@
       "requirement": "^2.0",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

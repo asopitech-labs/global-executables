@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.48.0-rc.5",
-    "published_at": "2026-12-30T11:59:44.656759Z",
+    "version": "0.48.0",
+    "published_at": "2027-01-01T05:01:12.956336Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.47.2",
+  "dependency_version": "0.48.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -62,7 +62,7 @@
       "requirement": "^0.29",
       "kind": "runtime",
       "optional": false,
-      "target": "cfg(not(unix))"
+      "target": "cfg(all(not(unix), not(target_family = \"wasm\")))"
     },
     {
       "name": "http",
@@ -85,61 +85,61 @@
     },
     {
       "name": "rig-cassette",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-core",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rig-core",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-ecs",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-harness",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-markdown",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-memory",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-reqwest",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-tools",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-tui",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": true
     },
@@ -157,7 +157,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.54",
+      "requirement": "^1.0.129",
       "kind": "runtime",
       "optional": false
     },
@@ -178,7 +178,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

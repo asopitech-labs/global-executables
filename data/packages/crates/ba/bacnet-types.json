@@ -8,16 +8,16 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.0",
-    "published_at": "2026-12-06T03:40:09.352231Z",
+    "version": "0.17.0",
+    "published_at": "2027-01-01T07:45:15.666924Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "0.17.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "bacnet-npdu",
-      "requirement": "^0.16.0",
+      "requirement": "^0.17.0",
       "kind": "runtime",
       "optional": false
     },
@@ -26,6 +26,26 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "proptest",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "same-file",
+      "requirement": "^1.0.6",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
     },
     {
       "name": "serde",
@@ -50,13 +70,20 @@
       "requirement": "^2",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

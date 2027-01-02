@@ -8,13 +8,20 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.16.0",
-    "published_at": "2026-10-09T08:44:00.216291Z",
+    "version": "0.19.0",
+    "published_at": "2027-01-01T12:21:41.570637Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.16.0",
+  "dependency_version": "0.19.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
     {
       "name": "magika",
       "requirement": "^1.1",
@@ -23,43 +30,55 @@
     },
     {
       "name": "ort",
-      "requirement": "=2.0.0-rc.12",
+      "requirement": ">=2.0.0-rc.12, <2.1",
       "kind": "runtime",
       "optional": true
     },
     {
-      "name": "qubit-config",
-      "requirement": "^0.14",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "qubit-fs",
-      "requirement": "^0.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "qubit-fs-local",
-      "requirement": "^0.10",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "qubit-io",
-      "requirement": "^0.17",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "qubit-mime",
+      "name": "qubit-atomic",
       "requirement": "^0.19",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "qubit-spi",
+      "name": "qubit-config",
+      "requirement": "^0.18",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "qubit-fs",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qubit-fs-local",
       "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "qubit-io",
+      "requirement": "^0.21",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qubit-mime",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qubit-operation",
+      "requirement": "^0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "qubit-spi",
+      "requirement": "^0.16",
       "kind": "runtime",
       "optional": false
     },
@@ -74,7 +93,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

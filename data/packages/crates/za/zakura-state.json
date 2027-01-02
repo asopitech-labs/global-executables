@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "22.0.0",
-    "published_at": "2026-12-23T05:46:56.627161Z",
+    "version": "23.0.0",
+    "published_at": "2027-01-01T14:20:40.444302Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "22.0.0",
+  "dependency_version": "23.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -61,6 +61,12 @@
       "name": "hex",
       "requirement": "^0.4.3",
       "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "incrementalmerkletree",
+      "requirement": "^0.8.2",
+      "kind": "build",
       "optional": false
     },
     {
@@ -137,6 +143,13 @@
       "optional": false
     },
     {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_os = \"linux\")"
+    },
+    {
       "name": "semver",
       "requirement": "^1.0.26",
       "kind": "runtime",
@@ -204,43 +217,43 @@
     },
     {
       "name": "zakura-assets",
-      "requirement": "=0.3701387.0",
+      "requirement": "=0.3732587.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zakura-chain",
-      "requirement": "^18.0.0",
+      "requirement": "^19.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zakura-chain",
-      "requirement": "^18.0.0",
+      "requirement": "^19.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zakura-halo2-proofs",
-      "requirement": "=8.0.0-alpha.3",
+      "requirement": "=8.0.0-alpha.12",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zakura-halo2-proofs",
-      "requirement": "=8.0.0-alpha.3",
+      "requirement": "=8.0.0-alpha.12",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "zakura-header-chain",
-      "requirement": "^7.0.0",
+      "requirement": "^8.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zakura-header-chain",
-      "requirement": "^7.0.0",
+      "requirement": "^8.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -252,20 +265,26 @@
     },
     {
       "name": "zakura-node-services",
-      "requirement": "^8.0.0",
+      "requirement": "^9.0.0",
       "kind": "build",
       "optional": false
     },
     {
       "name": "zakura-node-services",
-      "requirement": "^8.0.0",
+      "requirement": "^9.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "zakura-orchard",
-      "requirement": "=8.0.0-alpha.3",
+      "requirement": "=8.0.0-alpha.12",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zakura-recovery-primitives",
+      "requirement": "=8.0.0-alpha.12",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -276,7 +295,7 @@
     },
     {
       "name": "zakura-sapling-crypto",
-      "requirement": "=8.0.0-alpha.3",
+      "requirement": "=8.0.0-alpha.12",
       "kind": "runtime",
       "optional": false
     },
@@ -291,7 +310,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

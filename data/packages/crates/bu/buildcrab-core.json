@@ -8,17 +8,29 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0",
-    "published_at": "2026-12-29T09:54:11.540287Z",
+    "version": "0.1.1",
+    "published_at": "2027-01-01T21:55:35.782661Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.0",
+  "dependency_version": "0.1.1",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "bzip2",
+      "requirement": "^0.6",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "criterion",
       "requirement": "^0.8.2",
       "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -35,6 +47,32 @@
       "target": "cfg(unix)"
     },
     {
+      "name": "md-5",
+      "requirement": "^0.11",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nix",
+      "requirement": "^0.32",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "rustix",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "ruzstd",
+      "requirement": "^0.9",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "serde",
       "requirement": "^1",
       "kind": "runtime",
@@ -43,6 +81,12 @@
     {
       "name": "serde_json",
       "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sha1",
+      "requirement": "^0.11",
       "kind": "runtime",
       "optional": false
     },
@@ -65,14 +109,21 @@
       "optional": false
     },
     {
-      "name": "time",
-      "requirement": "^0.3",
+      "name": "url",
+      "requirement": "^2.5",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "url",
-      "requirement": "^2.5",
+      "name": "winapi-util",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
+      "name": "zip",
+      "requirement": "^9",
       "kind": "runtime",
       "optional": false
     }
@@ -81,7 +132,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

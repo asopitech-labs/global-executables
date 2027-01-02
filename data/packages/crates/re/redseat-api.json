@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.104.0",
-    "published_at": "2026-12-31T12:04:07.526483Z",
+    "version": "0.106.0",
+    "published_at": "2027-01-01T15:39:07.311774Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.104.0",
+  "dependency_version": "0.106.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -165,7 +165,7 @@
     },
     {
       "name": "redseat-crypto",
-      "requirement": "^0.2.2",
+      "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
     },
@@ -197,6 +197,13 @@
     {
       "name": "rusqlite",
       "requirement": "^0.41",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23.49",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -295,7 +302,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

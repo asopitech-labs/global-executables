@@ -8,17 +8,35 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.6.0",
-    "published_at": "2025-02-23T05:17:06.326041Z",
+    "version": "0.7.0",
+    "published_at": "2027-01-01T13:31:06.956830Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.6.0",
+  "dependency_version": "0.7.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "allocator-api2",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "allocator-api2",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "bitflags",
       "requirement": "^2",
       "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "bumpalo",
+      "requirement": "^3",
+      "kind": "build",
       "optional": false
     },
     {
@@ -34,6 +52,12 @@
       "optional": false
     },
     {
+      "name": "criterion",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "crossbeam-queue",
       "requirement": "^0.3",
       "kind": "build",
@@ -42,32 +66,34 @@
     {
       "name": "crossbeam-utils",
       "requirement": "^0.8",
-      "kind": "runtime",
-      "optional": false
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
     },
     {
-      "name": "dbutils",
-      "requirement": "^0.14",
+      "name": "crossbeam-utils",
+      "requirement": "^0.8",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "either",
       "requirement": "^1",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "fs4",
-      "requirement": "^0.13",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "loom",
       "requirement": "^0.7",
-      "kind": "runtime",
-      "optional": true
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(loom)"
     },
     {
       "name": "memmap2",
@@ -76,29 +102,61 @@
       "optional": true
     },
     {
-      "name": "paste",
-      "requirement": "^1",
-      "kind": "runtime",
+      "name": "mimalloc",
+      "requirement": "^3.7.3",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(miri), not(target_family = \"wasm\"), any(unix, windows)))"
+    },
+    {
+      "name": "parking_lot",
+      "requirement": "^0.13",
+      "kind": "build",
       "optional": false
     },
     {
+      "name": "paste",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rand",
-      "requirement": "^0.9",
+      "requirement": "^0.10",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "rlsf",
+      "requirement": "^0.2",
       "kind": "build",
       "optional": false
     },
     {
       "name": "rustix",
-      "requirement": "^0.38",
+      "requirement": "^1",
       "kind": "runtime",
       "optional": true,
-      "target": "cfg(not(any(target_family = \"wasm\", windows)))"
+      "target": "cfg(all(unix, not(target_family = \"wasm\")))"
+    },
+    {
+      "name": "serde",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "tempfile",
       "requirement": "^3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tikv-jemallocator",
+      "requirement": "^0.8",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(all(not(miri), unix, not(target_family = \"wasm\"), not(target_os = \"android\")))"
     },
     {
       "name": "tracing",
@@ -113,16 +171,34 @@
       "optional": false
     },
     {
-      "name": "wg",
-      "requirement": "^0.9",
+      "name": "trybuild",
+      "requirement": "^1",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "winapi",
-      "requirement": "^0.3",
+      "name": "varing",
+      "requirement": "^0.14",
       "kind": "runtime",
-      "optional": false,
+      "optional": true
+    },
+    {
+      "name": "vitrina",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "wg",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": true,
       "target": "cfg(windows)"
     }
   ],
@@ -130,7 +206,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

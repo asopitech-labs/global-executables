@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0-beta.20",
-    "published_at": "2026-10-20T14:24:49.853401Z",
+    "version": "1.0.0-beta.21",
+    "published_at": "2027-01-01T22:45:54.809059Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0-beta.20",
+  "dependency_version": "1.0.0-beta.21",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -59,13 +59,19 @@
     },
     {
       "name": "froodi-macros",
-      "requirement": "^1",
+      "requirement": "^2",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "h2",
       "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "maud",
+      "requirement": "^0.28",
       "kind": "runtime",
       "optional": true
     },
@@ -83,13 +89,13 @@
     },
     {
       "name": "ruststream",
-      "requirement": "^0.7",
+      "requirement": "^0.8",
       "kind": "build",
       "optional": false
     },
     {
       "name": "ruststream",
-      "requirement": "^0.7",
+      "requirement": ">=0.7, <=0.8",
       "kind": "runtime",
       "optional": true
     },
@@ -164,19 +170,13 @@
       "requirement": "^1",
       "kind": "build",
       "optional": false
-    },
-    {
-      "name": "version_check",
-      "requirement": "^0.9",
-      "kind": "development",
-      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

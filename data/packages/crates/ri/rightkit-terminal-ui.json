@@ -12,7 +12,7 @@
     "published_at": "2026-12-30T19:16:10.231006Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.1",
+  "dependency_version": "0.1.5",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -28,8 +28,39 @@
       "optional": false
     },
     {
+      "name": "itertools",
+      "requirement": "^0.15",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(unix)"
+    },
+    {
+      "name": "pulldown-cmark",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "ratatui",
       "requirement": "^0.30",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "regex-lite",
+      "requirement": "^0.1",
       "kind": "runtime",
       "optional": false
     },
@@ -40,20 +71,14 @@
       "optional": false
     },
     {
-      "name": "rightkit-tui-composer",
+      "name": "rightkit-crypto",
       "requirement": "^0.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "rightkit-tui-markdown",
-      "requirement": "^0.1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "rightkit-tui-terminal",
-      "requirement": "^0.1.0",
+      "name": "rightkit-fs",
+      "requirement": "^0.5.0",
       "kind": "runtime",
       "optional": false
     },
@@ -64,9 +89,39 @@
       "optional": false
     },
     {
-      "name": "tempfile",
+      "name": "supports-color",
       "requirement": "^3",
-      "kind": "build",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "syntect",
+      "requirement": "^5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "textwrap",
+      "requirement": "^0.16",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tokio",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tracing",
+      "requirement": "^0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "two-face",
+      "requirement": "^0.5",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -82,17 +137,36 @@
       "optional": false
     },
     {
+      "name": "url",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "urlencoding",
+      "requirement": "^2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "vt100",
       "requirement": "^0.18",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "windows-sys",
+      "requirement": "^0.61",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

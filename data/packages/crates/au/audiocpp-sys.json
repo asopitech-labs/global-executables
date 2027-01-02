@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "ecosystem": "crates",
+  "package": "audiocpp-sys",
+  "first_version": {
+    "version": "0.1.0",
+    "published_at": "2027-01-01T16:57:37.167043Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "last_version": {
+    "version": "0.1.0",
+    "published_at": "2027-01-01T16:57:37.167043Z",
+    "source_url": "https://static.crates.io/db-dump.tar.gz"
+  },
+  "dependency_version": "0.1.0",
+  "dependency_status": "known",
+  "dependencies": [
+    {
+      "name": "bindgen",
+      "requirement": "^0.71",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "flate2",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "libloading",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tar",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(windows))"
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "zip",
+      "requirement": "^2.2",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    }
+  ],
+  "provenance": [
+    {
+      "role": "versions-and-dependencies",
+      "source_url": "https://static.crates.io/db-dump.tar.gz",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
+      "method": "crates-io-database-dump"
+    }
+  ]
+}

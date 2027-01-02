@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-20T14:30:46.048131Z",
+    "version": "0.2.3",
+    "published_at": "2027-01-01T22:24:58.627015Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.2.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -23,15 +23,27 @@
     },
     {
       "name": "ish-data-plane",
-      "requirement": "^0.2.0",
+      "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "ish-eval",
-      "requirement": "^0.2.0",
+      "requirement": "^0.2.3",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "libc",
+      "requirement": "^0.2",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "native-tls",
+      "requirement": "^0.2.18",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "parking_lot",
@@ -40,10 +52,34 @@
       "optional": false
     },
     {
+      "name": "postgres",
+      "requirement": "^0.19.15",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "postgres-native-tls",
+      "requirement": "^0.5.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "rusqlite",
       "requirement": "^0.41",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "rustls",
+      "requirement": "^0.23",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "rustls-native-certs",
+      "requirement": "^0.8",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "serde",
@@ -61,7 +97,7 @@
       "name": "sha2",
       "requirement": "^0.10",
       "kind": "runtime",
-      "optional": false
+      "optional": true
     },
     {
       "name": "tempfile",
@@ -82,17 +118,35 @@
       "optional": false
     },
     {
+      "name": "tokio-postgres",
+      "requirement": "^0.7.19",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "tokio-postgres-rustls",
+      "requirement": "^0.14.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "uuid",
       "requirement": "^1.8",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "webpki-roots",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

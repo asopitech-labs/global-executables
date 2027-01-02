@@ -8,25 +8,33 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.4.0",
-    "published_at": "2026-12-31T21:06:12.815588Z",
+    "version": "0.4.1",
+    "published_at": "2027-01-01T22:21:00.189744Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.4.0",
+  "dependency_version": "0.4.1",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "qld",
       "requirement": "^0.1.1",
       "kind": "runtime",
-      "optional": true
+      "optional": true,
+      "target": "cfg(not(any(windows, target_os = \"macos\", target_family = \"wasm\", target_os = \"fullrust\", all(target_os = \"linux\", target_endian = \"little\", any(target_arch = \"x86\", target_arch = \"x86_64\", target_arch = \"arm\", target_arch = \"aarch64\", target_arch = \"riscv32\", target_arch = \"riscv64\")))))"
+    },
+    {
+      "name": "qld",
+      "requirement": "^0.2.1",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(any(windows, target_os = \"macos\", target_family = \"wasm\", target_os = \"fullrust\", all(target_os = \"linux\", target_endian = \"little\", any(target_arch = \"x86\", target_arch = \"x86_64\", target_arch = \"arm\", target_arch = \"aarch64\", target_arch = \"riscv32\", target_arch = \"riscv64\"))))"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

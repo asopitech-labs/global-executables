@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.1.5",
-    "published_at": "2026-12-19T14:04:16.143443Z",
+    "version": "0.1.6",
+    "published_at": "2027-01-01T15:45:33.314868Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.1.5",
+  "dependency_version": "0.1.6",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "openscp-extension",
+      "requirement": "=0.1.2",
+      "kind": "runtime",
+      "optional": true
+    },
     {
       "name": "serde",
       "requirement": "^1.0.230",
@@ -26,6 +32,13 @@
       "requirement": "^1",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "sha2",
+      "requirement": "^0.10",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "thiserror",
@@ -45,7 +58,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

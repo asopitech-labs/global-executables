@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.21.0",
-    "published_at": "2026-12-29T10:12:07.786396Z",
+    "version": "0.22.0",
+    "published_at": "2027-01-01T14:50:40.825242Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.21.0",
+  "dependency_version": "0.22.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -83,6 +83,13 @@
       "optional": false
     },
     {
+      "name": "gloo-timers",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
       "name": "h2",
       "requirement": "^0.4",
       "kind": "build",
@@ -97,7 +104,7 @@
     },
     {
       "name": "hyper-util",
-      "requirement": "^0.1",
+      "requirement": "^0.1.18",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -144,7 +151,7 @@
     },
     {
       "name": "reqwest",
-      "requirement": "^0.13.3",
+      "requirement": "^0.13.5",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_arch = \"wasm32\"))"
@@ -304,13 +311,27 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "wasm-bindgen-test",
+      "requirement": "^0.3.72",
+      "kind": "build",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
+    },
+    {
+      "name": "web-time",
+      "requirement": "^1.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(target_arch = \"wasm32\")"
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

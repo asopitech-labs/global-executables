@@ -8,13 +8,25 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.2.0",
-    "published_at": "2026-12-20T14:30:33.767056Z",
+    "version": "0.2.3",
+    "published_at": "2027-01-01T22:24:47.393322Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.2.0",
+  "dependency_version": "0.2.3",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "agent-client-protocol",
+      "requirement": "=5.9.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "aho-corasick",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "async-trait",
       "requirement": "^0.1",
@@ -34,6 +46,12 @@
       "optional": false
     },
     {
+      "name": "chrono",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "dashmap",
       "requirement": "^6.0",
       "kind": "runtime",
@@ -46,10 +64,17 @@
       "optional": false
     },
     {
+      "name": "jsonschema",
+      "requirement": "^0.55",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "libc",
       "requirement": "^0.2",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "parking_lot",
@@ -58,9 +83,9 @@
       "optional": false
     },
     {
-      "name": "proptest",
-      "requirement": "^1.6",
-      "kind": "build",
+      "name": "pbkdf2",
+      "requirement": "^0.12",
+      "kind": "runtime",
       "optional": false
     },
     {
@@ -94,6 +119,12 @@
       "optional": false
     },
     {
+      "name": "subtle",
+      "requirement": "^2.6",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "tempfile",
       "requirement": "^3.10",
       "kind": "build",
@@ -102,12 +133,6 @@
     {
       "name": "thiserror",
       "requirement": "^1.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "tokio",
-      "requirement": "^1.38",
       "kind": "runtime",
       "optional": false
     },
@@ -134,7 +159,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.3.2",
-    "published_at": "2026-12-30T21:57:08.280711Z",
+    "version": "0.3.3",
+    "published_at": "2027-01-02T01:01:49.556522Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.3.2",
+  "dependency_version": "0.3.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -21,6 +21,12 @@
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "aes-gcm-siv",
+      "requirement": "^0.12.1",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "bao-tree",
@@ -93,6 +99,12 @@
       "optional": false
     },
     {
+      "name": "hpke",
+      "requirement": "^0.15.3",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "http",
       "requirement": "^1",
       "kind": "runtime",
@@ -115,7 +127,7 @@
     },
     {
       "name": "hyper-util",
-      "requirement": "^0.1.22",
+      "requirement": "^0.1.23",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
@@ -209,11 +221,16 @@
       "optional": false
     },
     {
+      "name": "proptest",
+      "requirement": "^1.12.0",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "rand",
       "requirement": "^0.10",
       "kind": "runtime",
-      "optional": false,
-      "target": "cfg(not(target_family = \"wasm\"))"
+      "optional": false
     },
     {
       "name": "rcgen",
@@ -224,6 +241,13 @@
     {
       "name": "rcgen",
       "requirement": "^0.14",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "reqwest",
+      "requirement": "^0.13",
       "kind": "runtime",
       "optional": true,
       "target": "cfg(not(target_family = \"wasm\"))"
@@ -300,22 +324,28 @@
     },
     {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.47",
       "kind": "build",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.47",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "tokio",
-      "requirement": "^1",
+      "requirement": "^1.47",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
+      "name": "tokio-rustls",
+      "requirement": "^0.26",
+      "kind": "build",
+      "optional": false
     },
     {
       "name": "tokio-rustls",
@@ -377,7 +407,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

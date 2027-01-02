@@ -8,34 +8,58 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "1.0.0",
-    "published_at": "2026-12-30T15:58:24.975116Z",
+    "version": "1.1.0",
+    "published_at": "2027-01-01T11:55:29.341220Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "1.0.0",
+  "dependency_version": "1.1.0",
   "dependency_status": "known",
   "dependencies": [
     {
+      "name": "anyhow",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "axum",
+      "requirement": "^0.8.9",
+      "kind": "build",
+      "optional": false
+    },
+    {
       "name": "concord-core",
-      "requirement": "=1.0.0",
+      "requirement": "=1.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "concord-extras",
-      "requirement": "=1.0.0",
+      "requirement": "=1.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "concord-macros",
-      "requirement": "=1.0.0",
+      "requirement": "=1.1.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "serde",
       "requirement": "^1.0.63",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "serde_json",
+      "requirement": "^1",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "thiserror",
+      "requirement": "^2",
       "kind": "build",
       "optional": false
     },
@@ -50,13 +74,19 @@
       "requirement": "^0.7",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tracing-subscriber",
+      "requirement": "^0.3",
+      "kind": "build",
+      "optional": false
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

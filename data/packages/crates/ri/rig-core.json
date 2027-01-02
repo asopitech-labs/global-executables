@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.48.0-rc.5",
-    "published_at": "2026-12-30T11:41:41.410417Z",
+    "version": "0.48.0",
+    "published_at": "2027-01-01T04:34:45.866451Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.47.2",
+  "dependency_version": "0.48.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -30,7 +30,7 @@
     {
       "name": "async-stream",
       "requirement": "^0.3",
-      "kind": "runtime",
+      "kind": "build",
       "optional": false
     },
     {
@@ -174,28 +174,21 @@
     },
     {
       "name": "rig-derive",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": true
     },
     {
       "name": "rig-http",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "rig-reqwest",
-      "requirement": "^0.47.2",
+      "requirement": "^0.48.0",
       "kind": "runtime",
       "optional": true
-    },
-    {
-      "name": "rig-tungstenite",
-      "requirement": "^0.47.2",
-      "kind": "runtime",
-      "optional": true,
-      "target": "cfg(not(target_family = \"wasm\"))"
     },
     {
       "name": "schemars",
@@ -211,7 +204,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.54",
+      "requirement": "^1.0.129",
       "kind": "runtime",
       "optional": false
     },
@@ -246,6 +239,13 @@
       "optional": false
     },
     {
+      "name": "tokio-tungstenite",
+      "requirement": "^0.29",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(not(target_family = \"wasm\"))"
+    },
+    {
       "name": "tracing",
       "requirement": "^0.1",
       "kind": "runtime",
@@ -277,13 +277,13 @@
     },
     {
       "name": "uuid",
-      "requirement": "^1",
+      "requirement": "^1.6",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "uuid",
-      "requirement": "^1",
+      "requirement": "^1.6",
       "kind": "runtime",
       "optional": false,
       "target": "cfg(all(target_arch = \"wasm32\", target_os = \"unknown\"))"
@@ -299,7 +299,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

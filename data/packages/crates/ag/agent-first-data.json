@@ -8,13 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.46.0",
-    "published_at": "2026-12-26T09:48:12.689579Z",
+    "version": "1.1.0",
+    "published_at": "2027-01-01T23:35:30.388255Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.46.0",
+  "dependency_version": "1.1.0",
   "dependency_status": "known",
   "dependencies": [
+    {
+      "name": "csv",
+      "requirement": "^1.4",
+      "kind": "runtime",
+      "optional": false
+    },
     {
       "name": "jiff",
       "requirement": "^1",
@@ -23,7 +29,7 @@
     },
     {
       "name": "jsonschema",
-      "requirement": "^0.67",
+      "requirement": "^0.68",
       "kind": "runtime",
       "optional": true
     },
@@ -37,6 +43,12 @@
     {
       "name": "noyalib",
       "requirement": "^0.0.65",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "num-bigint",
+      "requirement": "^0.5",
       "kind": "runtime",
       "optional": true
     },
@@ -59,6 +71,18 @@
       "optional": true
     },
     {
+      "name": "regex",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "regex-automata",
+      "requirement": "^0.4",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "schemars",
       "requirement": "^1.2",
       "kind": "runtime",
@@ -72,7 +96,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1.0.157",
+      "requirement": "^1.0.158",
       "kind": "runtime",
       "optional": false
     },
@@ -87,6 +111,12 @@
       "requirement": "^3",
       "kind": "build",
       "optional": false
+    },
+    {
+      "name": "tempfile",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": true
     },
     {
       "name": "toml",
@@ -125,6 +155,13 @@
       "optional": false
     },
     {
+      "name": "windows-sys",
+      "requirement": "^0.101",
+      "kind": "runtime",
+      "optional": true,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "zeroize",
       "requirement": "^1",
       "kind": "runtime",
@@ -135,7 +172,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

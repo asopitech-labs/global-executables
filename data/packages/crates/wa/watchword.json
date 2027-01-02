@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.12.0",
-    "published_at": "2026-12-25T13:41:57.223301Z",
+    "version": "0.13.2",
+    "published_at": "2027-01-01T22:33:40.499583Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.12.0",
+  "dependency_version": "0.13.2",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -83,18 +83,24 @@
     },
     {
       "name": "musli",
-      "requirement": "^0.2.1",
+      "requirement": "^0.3.0",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "musli-web",
+      "name": "musli",
+      "requirement": "^0.3.0",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
+      "name": "musli-net",
       "requirement": "^0.7.1",
       "kind": "build",
       "optional": false
     },
     {
-      "name": "musli-web",
+      "name": "musli-net",
       "requirement": "^0.7.1",
       "kind": "runtime",
       "optional": true
@@ -179,13 +185,19 @@
     },
     {
       "name": "watchword-core",
-      "requirement": "^0.12.0",
+      "requirement": "^0.13.2",
       "kind": "runtime",
       "optional": false
     },
     {
+      "name": "watchword-leptos08",
+      "requirement": "=0.13.2",
+      "kind": "runtime",
+      "optional": true
+    },
+    {
       "name": "watchword-yew023",
-      "requirement": "=0.12.0",
+      "requirement": "=0.13.2",
       "kind": "runtime",
       "optional": true
     }
@@ -194,7 +206,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

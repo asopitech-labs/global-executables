@@ -8,18 +8,19 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-12-31T13:20:34.336955Z",
+    "version": "0.10.0",
+    "published_at": "2027-01-01T10:26:46.138513Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.10.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "criterion",
       "requirement": "^0.8",
       "kind": "build",
-      "optional": false
+      "optional": false,
+      "target": "cfg(not(target_arch = \"wasm32\"))"
     },
     {
       "name": "geometry-predicates",
@@ -56,13 +57,19 @@
       "requirement": "^2.15",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "springrep",
+      "requirement": "^2.7.0",
+      "kind": "runtime",
+      "optional": true
     }
   ],
   "provenance": [
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

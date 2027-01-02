@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.9.0",
-    "published_at": "2026-12-02T08:59:28.622474Z",
+    "version": "0.9.3",
+    "published_at": "2027-01-01T15:53:37.847881Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.9.0",
+  "dependency_version": "0.9.3",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -52,98 +52,105 @@
       "optional": false
     },
     {
+      "name": "crossterm_winapi",
+      "requirement": "=0.9.1",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
+    },
+    {
       "name": "crtx-broker",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-context",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-core",
-      "requirement": "=0.9.0",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "crtx-ed25519-dalek-compat",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-ledger",
-      "requirement": "=0.9.0",
-      "kind": "build",
-      "optional": false
-    },
-    {
-      "name": "crtx-ledger",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-llm",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-mcp",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-memory",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-object",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crtx-pages",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-reflect",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-retrieval",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-runtime",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-store",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "crtx-verifier",
-      "requirement": "=0.9.0",
+      "requirement": "=0.9.3",
       "kind": "runtime",
       "optional": false
     },
     {
-      "name": "futures-lite",
-      "requirement": "=2.6.1",
+      "name": "ed25519-dalek",
+      "requirement": "^3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "futures",
+      "requirement": "^0.3",
       "kind": "runtime",
       "optional": false
     },
@@ -167,8 +174,26 @@
       "target": "cfg(target_os = \"linux\")"
     },
     {
-      "name": "ratatui",
-      "requirement": "^0.30",
+      "name": "p256",
+      "requirement": "^0.14",
+      "kind": "build",
+      "optional": false
+    },
+    {
+      "name": "ratatui-core",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratatui-crossterm",
+      "requirement": "^0.1.2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "ratatui-widgets",
+      "requirement": "^0.3.2",
       "kind": "runtime",
       "optional": false
     },
@@ -192,7 +217,7 @@
     },
     {
       "name": "serde_json",
-      "requirement": "^1",
+      "requirement": "^1.0.157",
       "kind": "runtime",
       "optional": false
     },
@@ -245,6 +270,12 @@
       "optional": false
     },
     {
+      "name": "zeroize",
+      "requirement": "^1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "zip",
       "requirement": "=9.0.5",
       "kind": "build",
@@ -255,7 +286,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]

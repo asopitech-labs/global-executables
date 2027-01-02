@@ -8,11 +8,11 @@
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
   "last_version": {
-    "version": "0.5.0",
-    "published_at": "2026-12-20T00:10:31.522405Z",
+    "version": "0.5.1",
+    "published_at": "2027-01-01T15:35:00.226192Z",
     "source_url": "https://static.crates.io/db-dump.tar.gz"
   },
-  "dependency_version": "0.5.0",
+  "dependency_version": "0.5.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -32,6 +32,13 @@
       "requirement": "^0.6",
       "kind": "runtime",
       "optional": false
+    },
+    {
+      "name": "dunce",
+      "requirement": "^1.0",
+      "kind": "runtime",
+      "optional": false,
+      "target": "cfg(windows)"
     },
     {
       "name": "encoding_rs",
@@ -82,6 +89,12 @@
       "optional": false
     },
     {
+      "name": "omnicoach-arch",
+      "requirement": "^0.0.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "percent-encoding",
       "requirement": "^2.3",
       "kind": "runtime",
@@ -127,7 +140,8 @@
       "name": "rustix",
       "requirement": "^1.1",
       "kind": "runtime",
-      "optional": false
+      "optional": false,
+      "target": "cfg(unix)"
     },
     {
       "name": "rustls",
@@ -200,7 +214,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://static.crates.io/db-dump.tar.gz",
-      "collected_at": "2027-01-01T13:56:34.278223Z",
+      "collected_at": "2027-01-02T12:36:28.187584Z",
       "method": "crates-io-database-dump"
     }
   ]
