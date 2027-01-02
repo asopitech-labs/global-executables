@@ -24,6 +24,20 @@ installs the expected executable on a particular target:
 - `docs.npmjs.com`: npm install command manual.
 - `pip.pypa.io`: pip install command manual.
 
+## Package Universe reference links
+
+Package details link to package or catalog pages. These links open when a
+visitor follows them. The visualization reads its dictionary snapshot to
+display package metadata and dependencies.
+
+- `vcpkg.io`, `xrepo.xmake.io` and `conan.io` link to C/C++ package or recipe pages.
+- `www.nuget.org`, `pub.dev`, `hex.pm`, `pkg.go.dev` and `hackage.haskell.org`
+  link to package or module pages.
+- `www.npmjs.com`, `juliahub.com`, `metacpan.org`, `packagist.org`,
+  `pypi.org`, `rubygems.org` and `crates.io` link to package pages.
+- `scoop.sh` opens a Scoop catalog search, and `winget.run` links to a WinGet
+  package entry in a third-party catalog.
+
 ## What the dataset contains
 
 The published dataset (the `dictionary` branch, the GitHub Pages playground and

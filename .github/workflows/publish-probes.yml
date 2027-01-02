@@ -7,7 +7,12 @@ on:
       - "playground/probes/**"
       - "deploy/probes/vercel.json"
       - "tools/stage_probes_deploy.sh"
+      - "tools/build_universe.py"
+      - "tools/universe_go_seed.json"
+      - "tools/refresh_universe.sh"
       - ".github/workflows/publish-probes.yml"
+  schedule:
+    - cron: "13 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -20,6 +25,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out main
         uses: actions/checkout@v4
@@ -27,10 +33,18 @@ jobs:
           ref: main
           fetch-depth: 1
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the constellation builder dependency
+        run: pip install --no-cache-dir igraph==0.11.9
+
       - name: Stage the deploy tree
         id: stage
         run: |
           stage_dir="$(mktemp -d)"
+          echo "directory=$stage_dir" >> "$GITHUB_OUTPUT"
           source_sha="$(git rev-parse HEAD)"
 
           bash tools/stage_probes_deploy.sh "$stage_dir"
@@ -43,21 +57,51 @@ jobs:
             printf 'Source main commit: %s\n' "$source_sha"
           } > "$stage_dir/README.md"
 
-          echo "directory=$stage_dir" >> "$GITHUB_OUTPUT"
           echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+          status=0
+          bash tools/refresh_universe.sh "$stage_dir" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "::error::Cannot recover the previous universe snapshot."
+            exit 1
+          elif [ "$status" -ne 0 ]; then
+            echo "::warning::Universe refresh failed; staging the last available snapshot."
+          fi
+
+      - name: Check whether the deployment tree changed
+        id: compare
+        env:
+          STAGE_DIR: ${{ steps.stage.outputs.directory }}
+        run: |
+          # A fixed-size shallow fetch of the existing deploy tree avoids daily redeploys.
+          previous_tree=""
+          if git fetch --no-tags --depth=1 origin refs/heads/probes-deploy; then
+            previous_tree=$(git rev-parse FETCH_HEAD^{tree})
+          fi
+          git -C "$STAGE_DIR" init --initial-branch=probes-deploy
+          git -C "$STAGE_DIR" add --all
+          if [ "$(git -C "$STAGE_DIR" write-tree)" = "$previous_tree" ]; then
+            echo "unchanged=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Replace the deploy branch
+        if: steps.compare.outputs.unchanged != 'true'
         env:
           SOURCE_SHA: ${{ steps.stage.outputs.source_sha }}
           STAGE_DIR: ${{ steps.stage.outputs.directory }}
         run: |
           auth_header="$(git config --local --get http.https://github.com/.extraheader)"
           cd "$STAGE_DIR"
-          git init --initial-branch=probes-deploy
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --all
           git commit -m "Publish probes from main $SOURCE_SHA"
           git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
           git -c http.https://github.com/.extraheader="$auth_header" \
             push --force origin HEAD:refs/heads/probes-deploy
+
+      - name: Delete the staged tree
+        if: always() && steps.stage.outputs.directory != ''
+        env:
+          STAGE_DIR: ${{ steps.stage.outputs.directory }}
+        run: |
+          test "${STAGE_DIR#/}" != "$STAGE_DIR"
+          rm -rf -- "$STAGE_DIR"

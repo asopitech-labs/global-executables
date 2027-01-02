@@ -37,13 +37,57 @@ jobs:
           report = json.loads(pathlib.Path("reports/base-commands-${{ matrix.runner }}.json").read_text())
           print(json.dumps(report["sources"]["macos"], indent=1)[:600])
           PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: base-commands-${{ matrix.runner }}
-          path: |
-            data/production/intermediate/macos.jsonl
-            data/production/intermediate/shell.jsonl
-            reports/base-commands-${{ matrix.runner }}.json
+      # Artifact uploads are banned (owner order 2026-12-21), so there is no
+      # publish job collecting uploads: each sampling job merges its own
+      # observations into artifact-data, retrying when another job pushes
+      # first. The merge is a union, so retries and repeats are harmless.
+      - name: Merge this runner's observations into artifact-data
+        env:
+          OBSERVED: "macos shell"
+        run: |
+          set -eu
+          git config --global --add safe.directory '*'
+          mkdir -p /tmp/observations
+          for name in $OBSERVED; do
+            cp "data/production/intermediate/$name.jsonl" "/tmp/observations/$name.jsonl"
+          done
+          attempt=1
+          while [ "$attempt" -le 10 ]; do
+            git fetch --depth=1 origin artifact-data || true
+            rm -rf /tmp/artifact-publish
+            git worktree prune
+            if git show-ref --verify --quiet refs/remotes/origin/artifact-data; then
+              git worktree add -f /tmp/artifact-publish origin/artifact-data
+            else
+              git worktree add -f -b artifact-data /tmp/artifact-publish HEAD
+            fi
+            mkdir -p /tmp/artifact-publish/data/production/intermediate
+            paths=""
+            for name in $OBSERVED; do
+              target="/tmp/artifact-publish/data/production/intermediate/$name.jsonl"
+              touch "$target"
+              cat "$target" "/tmp/observations/$name.jsonl" | grep -v '^$' | sort -u > /tmp/merged.jsonl
+              mv /tmp/merged.jsonl "$target"
+              paths="$paths data/production/intermediate/$name.jsonl"
+            done
+            git -C /tmp/artifact-publish config user.name github-actions[bot]
+            git -C /tmp/artifact-publish config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git -C /tmp/artifact-publish add -f $paths
+            if git -C /tmp/artifact-publish diff --cached --quiet; then
+              echo "observations already recorded"
+              exit 0
+            fi
+            git -C /tmp/artifact-publish commit -q -m "Observe base command sets and shell built-ins"
+            if git -C /tmp/artifact-publish push origin HEAD:artifact-data; then
+              exit 0
+            fi
+            echo "push raced another writer; retrying (attempt $attempt)"
+            git worktree remove --force /tmp/artifact-publish || true
+            attempt=$((attempt + 1))
+            sleep $((attempt * 3))
+          done
+          echo "::error::could not merge observations into artifact-data"
+          exit 1
 
   # Shells absent from a maintainer's machine are present in a container.  Each
   # distribution image is one more sample, and the samples accumulate.
@@ -91,55 +135,55 @@ jobs:
               print(f"{index.get('shell', index.get('source')):8} {index.get('status'):8} "
                     f"{index.get('records', 0):4} {index.get('shell_version', '')}")
           PYEOF
-      - uses: actions/upload-artifact@v4
-        with:
-          name: base-commands-shells-${{ strategy.job-index }}
-          path: data/production/intermediate/shell.jsonl
-
-  publish:
-    needs: [macos, shells]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-      - uses: actions/download-artifact@v4
-        with:
-          path: /tmp/observations
-      - name: Merge every runner's observations into artifact-data
+      # Artifact uploads are banned (owner order 2026-12-21), so there is no
+      # publish job collecting uploads: each sampling job merges its own
+      # observations into artifact-data, retrying when another job pushes
+      # first. The merge is a union, so retries and repeats are harmless.
+      - name: Merge this runner's observations into artifact-data
+        env:
+          OBSERVED: "shell"
         run: |
-          git fetch --depth=1 origin artifact-data || true
-          rm -rf /tmp/artifact-publish
-          if git show-ref --verify --quiet refs/remotes/origin/artifact-data; then
-            git worktree add /tmp/artifact-publish origin/artifact-data
-          else
-            git worktree add -b artifact-data /tmp/artifact-publish HEAD
-          fi
-          mkdir -p /tmp/artifact-publish/data/production/intermediate
-          target=/tmp/artifact-publish/data/production/intermediate/macos.jsonl
-          touch "$target"
-          # Each observation cites its own build, so the union is the coverage.
-          cat "$target" /tmp/observations/*/data/production/intermediate/macos.jsonl \
-                        /tmp/observations/*/macos.jsonl 2>/dev/null \
-            | grep -v '^$' | sort -u > /tmp/macos-merged.jsonl
-          mv /tmp/macos-merged.jsonl "$target"
-          shells=/tmp/artifact-publish/data/production/intermediate/shell.jsonl
-          touch "$shells"
-          cat "$shells" /tmp/observations/*/shell.jsonl \
-                        /tmp/observations/*/data/production/intermediate/shell.jsonl 2>/dev/null \
-            | grep -v '^$' | sort -u > /tmp/shell-merged.jsonl
-          mv /tmp/shell-merged.jsonl "$shells"
-          python - <<'PY'
-          import json, pathlib
-          rows = [json.loads(l) for l in pathlib.Path("/tmp/artifact-publish/data/production/intermediate/macos.jsonl").read_text().splitlines() if l.strip()]
-          builds = sorted({r.get("source") for r in rows})
-          print(f"{len(rows)} observations, {len({r['command'] for r in rows})} distinct commands, builds: {builds}")
-          PY
-          git -C /tmp/artifact-publish config user.name github-actions[bot]
-          git -C /tmp/artifact-publish config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git -C /tmp/artifact-publish add -f data/production/intermediate/macos.jsonl \
-            data/production/intermediate/shell.jsonl
-          git -C /tmp/artifact-publish diff --cached --quiet || \
-            git -C /tmp/artifact-publish commit -m "Observe base command sets and shell built-ins"
-          git -C /tmp/artifact-publish push origin HEAD:artifact-data
+          set -eu
+          git config --global --add safe.directory '*'
+          mkdir -p /tmp/observations
+          for name in $OBSERVED; do
+            cp "data/production/intermediate/$name.jsonl" "/tmp/observations/$name.jsonl"
+          done
+          attempt=1
+          while [ "$attempt" -le 10 ]; do
+            git fetch --depth=1 origin artifact-data || true
+            rm -rf /tmp/artifact-publish
+            git worktree prune
+            if git show-ref --verify --quiet refs/remotes/origin/artifact-data; then
+              git worktree add -f /tmp/artifact-publish origin/artifact-data
+            else
+              git worktree add -f -b artifact-data /tmp/artifact-publish HEAD
+            fi
+            mkdir -p /tmp/artifact-publish/data/production/intermediate
+            paths=""
+            for name in $OBSERVED; do
+              target="/tmp/artifact-publish/data/production/intermediate/$name.jsonl"
+              touch "$target"
+              cat "$target" "/tmp/observations/$name.jsonl" | grep -v '^$' | sort -u > /tmp/merged.jsonl
+              mv /tmp/merged.jsonl "$target"
+              paths="$paths data/production/intermediate/$name.jsonl"
+            done
+            git -C /tmp/artifact-publish config user.name github-actions[bot]
+            git -C /tmp/artifact-publish config user.email 41898282+github-actions[bot]@users.noreply.github.com
+            git -C /tmp/artifact-publish add -f $paths
+            if git -C /tmp/artifact-publish diff --cached --quiet; then
+              echo "observations already recorded"
+              exit 0
+            fi
+            git -C /tmp/artifact-publish commit -q -m "Observe base command sets and shell built-ins"
+            if git -C /tmp/artifact-publish push origin HEAD:artifact-data; then
+              exit 0
+            fi
+            echo "push raced another writer; retrying (attempt $attempt)"
+            git worktree remove --force /tmp/artifact-publish || true
+            attempt=$((attempt + 1))
+            sleep $((attempt * 3))
+          done
+          echo "::error::could not merge observations into artifact-data"
+          exit 1
+

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Package Universe | Global Executables</title>
+  <meta name="description" content="Explore when real packages appeared and how their dependencies connect.">
+  <link rel="canonical" href="https://executables.asopi.tech/universe/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Package Universe | Global Executables">
+  <meta property="og:description" content="Replay the growth of a sample of real packages across language ecosystems.">
+  <meta property="og:url" content="https://executables.asopi.tech/universe/">
+  <meta property="og:image" content="https://executables.asopi.tech/universe/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="./universe.css">
+  <script type="module" src="./universe.js"></script>
+</head>
+<body>
+<main>
+  <nav aria-label="Explore Global Executables">
+    <a href="../">Check a name</a>
+    <a href="../map/">Namespace map</a>
+    <a href="../#mcp-setup">MCP setup</a>
+  </nav>
+  <h1>Package Universe</h1>
+  <div class="sky">
+    <canvas id="sky" aria-label="Map of sampled packages and their dependency links"></canvas>
+    <p class="hud"><output id="births">0</output> visible packages · <output id="light">0</output> total light</p>
+  </div>
+  <p id="snapshot" role="status">Loading the dictionary snapshot…</p>
+  <section aria-label="Universe controls" class="controls">
+    <label>Galaxy <select id="galaxy" disabled></select></label>
+    <button id="play" disabled>Play growth</button>
+    <label>Time <input id="time" type="range" disabled> <output id="date" for="time"></output></label>
+    <label>Half-life <input id="half-life" type="range" min="30" max="3650" step="5" value="730" aria-describedby="half-life-help"> <output id="duration" for="half-life"></output></label>
+  </section>
+  <p class="hint" id="half-life-help">A star loses half its light for each half-life after its latest recorded release. Shorter settings dim older releases faster. Stars with no recorded release date keep their light.</p>
+  <label>Search packages <input id="package-search" type="search" placeholder="Name or registry" disabled></label>
+  <label>Matches <select id="package" aria-describedby="package-count" disabled></select></label>
+  <p class="hint" id="package-count" role="status"></p>
+  <section id="details" class="selection" aria-label="Package details" hidden>
+    <button id="close-details" type="button">Close details</button>
+    <h2 id="package-name" aria-live="polite"></h2>
+    <p id="package-dates"></p>
+    <p id="package-dependencies"></p>
+    <a id="package-link" target="_blank" rel="noopener noreferrer">Open registry package</a>
+    <p id="package-time" role="status"></p>
+  </section>
+  <details>
+    <summary>Sample coverage by galaxy</summary>
+    <p>Each package is a star. The background and central CLI quasar illustrate the map. Edges connect two dated packages from the same registry in this sample. Dependency records describe selected versions, so replay shows package growth using those recorded links. Missing metadata and targets outside the dated sample reduce edge counts.</p>
+    <p>Go Index fallback dates are observations, and its checkpoint has no dependency manifests. NuGet can have dated packages with empty recorded dependency lists. Shell and system tools combine several catalogs with different dependency coverage.</p>
+    <table>
+      <thead><tr><th scope="col">Galaxy</th><th scope="col">Stars</th><th scope="col">Edges</th><th scope="col">Recorded dependency data</th></tr></thead>
+      <tbody id="coverage"></tbody>
+    </table>
+  </details>
+</main>
+</body>
+</html>

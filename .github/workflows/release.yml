@@ -1,8 +1,10 @@
 name: Release
 
 # Pushing a tag vX.Y.Z publishes the MCP server in three steps, each only after the
-# previous one succeeded: PyPI (Trusted Publishing, environment "pypi"), the GHCR
-# image built from Dockerfile.mcp, then server.json to the official MCP Registry
+# previous one succeeded: the build job tests, builds, and publishes to PyPI
+# (Trusted Publishing, environment "pypi") in one job, because artifact uploads
+# are banned and dist/ must not travel between jobs; then the GHCR image built
+# from Dockerfile.mcp, then server.json to the official MCP Registry
 # (GitHub OIDC; namespace io.github.asopitech-labs). No long-lived secret is used.
 on:
   push:
@@ -26,6 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.version }}
+    environment:
+      name: pypi
+      url: https://pypi.org/project/global-executables/${{ steps.version.outputs.version }}/
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -72,24 +80,11 @@ jobs:
           echo "${MCP_PUBLISHER_SHA256}  mcp-publisher.tar.gz" | sha256sum -c -
           tar -xzf mcp-publisher.tar.gz mcp-publisher
           ./mcp-publisher validate server.json
-      - uses: actions/upload-artifact@v4
-        with: {name: dist, path: dist/, if-no-files-found: error}
-
-  pypi:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: pypi
-      url: https://pypi.org/project/global-executables/${{ needs.build.outputs.version }}/
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v4
-        with: {name: dist, path: dist/}
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Publish the tested dist/ to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
 
   ghcr:
-    needs: [build, pypi]
+    needs: [build]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -123,7 +118,7 @@ jobs:
           grep -q '"version":"${{ needs.build.outputs.version }}"' /tmp/init.json
 
   mcp-registry:
-    needs: [build, pypi, ghcr]
+    needs: [build, ghcr]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -149,7 +144,7 @@ jobs:
       - run: ./mcp-publisher publish
 
   github-release:
-    needs: [build, pypi, ghcr, mcp-registry]
+    needs: [build, ghcr, mcp-registry]
     runs-on: ubuntu-latest
     permissions:
       contents: write
