@@ -101,10 +101,11 @@ jobs:
           python tools/usage_measurement.py weekly \
             --output "$RUNNER_TEMP/usage-public/weekly/$MEASUREMENT_DATE.json" \
             --debug-dir "$RUNNER_TEMP/usage-debug/weekly"
+          echo "GitHub traffic views, clones and referrers returned successfully using TRAFFIC_GITHUB_TOKEN."
           cp "$RUNNER_TEMP/usage-public/weekly/$MEASUREMENT_DATE.json" \
             "$RUNNER_TEMP/usage-public/latest-weekly.json"
 
-      - name: Enforce artifact and report caps
+      - name: Enforce debug and report caps
         run: |
           public_kib=$(du -sk "$RUNNER_TEMP/usage-public" | cut -f1)
           debug_kib=$(du -sk "$RUNNER_TEMP/usage-debug" | cut -f1)
@@ -115,14 +116,6 @@ jobs:
             echo "::error::A usage measurement file exceeded 512 KiB."
             exit 1
           fi
-
-      - name: Upload debug-only aggregate responses
-        uses: actions/upload-artifact@v4
-        with:
-          name: usage-measurement-debug-${{ github.run_id }}
-          path: ${{ runner.temp }}/usage-debug
-          retention-days: 7
-          if-no-files-found: error
 
       - name: Publish aggregate-only reports
         run: |

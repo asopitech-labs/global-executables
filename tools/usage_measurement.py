@@ -18,6 +18,7 @@ D1_API = "https://api.cloudflare.com/client/v4/accounts"
 PYPISTATS_API = "https://pypistats.org/api/packages/global-executables/recent"
 GITHUB_API = "https://api.github.com/repos/asopitech-labs/global-executables"
 NAME_CHECK_RESULTS = {"collision", "clear_in_index", "unknown", "error"}
+CAMPAIGN_BUCKETS = ("launch", "weekly", "other", "untagged")
 PUBLIC_RETENTION = {
     "daily": {"days": 90, "files": 90},
     "weekly": {"days": 182, "files": 26},
@@ -72,11 +73,17 @@ def build_daily_report(
     generated_at: datetime,
 ) -> dict[str, Any]:
     result_counts = dict.fromkeys(NAME_CHECK_RESULTS, 0)
+    campaign_counts = dict.fromkeys(CAMPAIGN_BUCKETS, 0)
     for item in counts:
         result = item["result"]
         if result not in result_counts:
             raise ValueError("unexpected result in daily counters")
-        result_counts[result] += integer(item["count"], field="event count")
+        campaign = item["campaign"]
+        if campaign not in campaign_counts:
+            raise ValueError("unexpected campaign in daily counters")
+        count = integer(item["count"], field="event count")
+        result_counts[result] += count
+        campaign_counts[campaign] += count
 
     executions = sum(result_counts.values())
     return {
@@ -95,8 +102,8 @@ def build_daily_report(
         "errors": result_counts["error"],
         "other_results": 0,
         "referrers": [],
-        "utm_campaigns": [],
-        "attribution_status": "not_collected",
+        "utm_campaigns": campaign_counts,
+        "attribution_status": "allow_list_buckets",
         "privacy": {
             "queried_name_values_collected": False,
             "public_output_contains_aggregates_only": True,
@@ -253,7 +260,7 @@ def collect_daily(args: argparse.Namespace) -> None:
         return results[0]["results"]
 
     query("DELETE FROM name_check_daily WHERE day < date('now', '-90 days')", [])
-    counts = query("SELECT result, count FROM name_check_daily WHERE day = ?", [day.isoformat()])
+    counts = query("SELECT result, campaign, count FROM name_check_daily WHERE day = ?", [day.isoformat()])
     write_json(args.debug_dir / "name-check-counts.json", counts)
     write_json(args.output, build_daily_report(counts, day=day, generated_at=now))
 

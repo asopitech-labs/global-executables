@@ -22,10 +22,10 @@ def test_daily_report_keeps_names_out_and_aggregates_results():
     collector = load_collector()
     report = collector.build_daily_report(
         [
-            {"result": "collision", "count": 3, "queriedName": "private-name"},
-            {"result": "unknown", "count": 2},
-            {"result": "clear_in_index", "count": 1},
-            {"result": "error", "count": 1},
+            {"result": "collision", "campaign": "launch", "count": 3, "queriedName": "private-name"},
+            {"result": "unknown", "campaign": "untagged", "count": 2},
+            {"result": "clear_in_index", "campaign": "untagged", "count": 1},
+            {"result": "error", "campaign": "untagged", "count": 1},
         ],
         day=date(2026, 12, 14),
         generated_at=datetime(2026, 12, 15, tzinfo=timezone.utc),
@@ -39,7 +39,8 @@ def test_daily_report_keeps_names_out_and_aggregates_results():
     assert report["clear_in_index"] == 1
     assert report["errors"] == 1
     assert report["other_results"] == 0
-    assert report["attribution_status"] == "not_collected"
+    assert report["attribution_status"] == "allow_list_buckets"
+    assert report["utm_campaigns"] == {"launch": 3, "weekly": 0, "other": 0, "untagged": 4}
     assert "private-name" not in json.dumps(report)
 
 
@@ -56,7 +57,7 @@ def test_daily_report_publishes_observed_zeroes():
     assert report["collisions"] == 0
     assert report["unknowns"] == 0
     assert report["referrers"] == []
-    assert report["utm_campaigns"] == []
+    assert report["utm_campaigns"] == dict.fromkeys(collector.CAMPAIGN_BUCKETS, 0)
 
 
 def test_weekly_report_preserves_each_source_window():

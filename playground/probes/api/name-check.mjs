@@ -1,3 +1,5 @@
+import { campaignBuckets } from "../name-check-counter.mjs";
+
 const results = new Set(["collision", "clear_in_index", "unknown", "error"]);
 
 export default async function handler(request, response) {
@@ -13,8 +15,10 @@ export default async function handler(request, response) {
   if (request.headers["content-type"]?.split(";")[0] !== "text/plain") {
     return response.status(415).end();
   }
-  const result = request.body;
-  if (!results.has(result) || request.url.includes("?")) {
+  const [result, bucket, extra] = typeof request.body === "string" && request.body.length <= 32
+    ? request.body.split(":") : [];
+  if (!results.has(result) || !campaignBuckets.includes(bucket) || extra !== undefined ||
+      request.url.includes("?")) {
     return response.status(400).end();
   }
 
@@ -33,9 +37,9 @@ export default async function handler(request, response) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        sql: "INSERT INTO name_check_daily(day, result, count) VALUES(date('now'), ?, 1) " +
-          "ON CONFLICT(day, result) DO UPDATE SET count = count + 1",
-        params: [result],
+        sql: "INSERT INTO name_check_daily(day, result, campaign, count) VALUES(date('now'), ?, ?, 1) " +
+          "ON CONFLICT(day, result, campaign) DO UPDATE SET count = count + 1",
+        params: [result, bucket],
       }),
       signal: AbortSignal.timeout(5000),
     });

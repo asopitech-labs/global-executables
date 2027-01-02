@@ -11,18 +11,18 @@ or change the check itself.
 | Name-check executions | Count of accepted first-party submissions, one per name checked | First-party counter, one UTC day |
 | Queried names | Aggregate number of names checked; currently equal to name-check executions | First-party counter, one UTC day |
 | Collisions / unknowns / clear / errors | Counters grouped by the allow-listed result value | First-party counter, one UTC day |
-| Inflow sources | Daily attribution is disabled | — |
+| Inflow sources | Counts by allow-listed campaign bucket | First-party counter, one UTC day |
 | PyPI downloads | `last_week`, which excludes known mirrors | PyPI Stats, rolling 7 days |
 | GitHub views / clones / referrers | Repository traffic totals and daily rows | GitHub traffic API, rolling 14 days |
 
 The queried name value is never sent to Vercel. The browser sends only the result
-class. Batch Playground checks emit one aggregate event per name, without the name.
+class and campaign bucket. Batch Playground checks emit one aggregate event per name, without the name.
 Consequently, the number of distinct queried names is deliberately unmeasurable.
 The aggregate queried-name event count is the alternative indicator.
 
-The production browser posts only a fixed result category to a same-origin
+The production browser posts a fixed result category and campaign bucket to a same-origin
 function, with cookies and referrer omitted. The function increments one D1 row
-atomically. D1 stores the UTC day, the category, and the count. Writes and the
+atomically. D1 stores the UTC day, the category, the campaign bucket, and the count. Writes and the
 scheduled collector prune dates older than the 90 completed UTC days. Browser
 delivery is best effort, so counts measure accepted submissions.
 
@@ -40,10 +40,14 @@ branch:
 - `reports/usage/latest-weekly.json`
 
 Raw API responses have a different purpose: troubleshooting the collector. The
-workflow writes them under the runner temporary directory, caps the combined debug
-artifact at 1 MiB, retains the artifact for seven days, and deletes the local copy
-after upload. Debug files are never copied to `usage-data`. The API queries are
-aggregate queries and do not request queried names.
+workflow writes them under the runner temporary directory, caps the combined
+debug files at 1 MiB and deletes them at the end of the job. Debug files are
+neither uploaded nor copied to the public branch.
+
+The browser maps `utm_campaign` to `launch`, `weekly`, `other` (unrecognized)
+or `untagged` (absent). Only the bucket is sent. Attribution uses the current
+page URL. Weekly GitHub referrers measure repository traffic separately.
+Site referrer URLs are not collected. At most 16 rows per day are stored.
 
 The public branch retains at most 90 daily files from the most recent 90 days and
 26 weekly files from the most recent 182 days, plus the two `latest` aliases. The

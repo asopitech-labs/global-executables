@@ -64,6 +64,10 @@ def browser_check(dataset, name, scope, *, client, batch=False):
                for path in (dataset.data / "executables").glob("**/*.json")}
     # Execute the actual client functions with only boot/network replaced.
     script = client.read_text().rsplit("boot();", 1)[0]
+    script = script.replace(
+        'import { countNameCheck } from "../name-check-counter.mjs";',
+        'function countNameCheck() {}',
+    )
     script += '''
 const fixture = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 state.metadata = fixture.metadata;
