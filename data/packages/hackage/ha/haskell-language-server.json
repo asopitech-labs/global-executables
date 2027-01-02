@@ -8,11 +8,11 @@
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
   "last_version": {
-    "version": "2.15.0.0",
-    "published_at": "2026-09-04T10:38:07Z",
+    "version": "2.16.0.0",
+    "published_at": "2027-01-01T11:15:28Z",
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
-  "dependency_version": "2.15.0.0",
+  "dependency_version": "2.16.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -96,6 +96,12 @@
     {
       "name": "Cabal-syntax",
       "requirement": ">= 3.7",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "choice",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -190,6 +196,12 @@
       "optional": false
     },
     {
+      "name": "extra",
+      "requirement": "^>=1.8.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "filepath",
       "requirement": null,
       "kind": "runtime",
@@ -203,7 +215,7 @@
     },
     {
       "name": "fourmolu",
-      "requirement": "^>= 0.14 || ^>= 0.15 || ^>= 0.16 || ^>=0.17 || ^>=0.18 || ^>=0.19 || ^>=0.20",
+      "requirement": "^>= 0.14 || ^>= 0.15 || ^>= 0.16 || ^>=0.17 || ^>=0.18 || ^>=0.19 || ^>=0.20 || ^>=0.21",
       "kind": "runtime",
       "optional": false
     },
@@ -251,7 +263,7 @@
     },
     {
       "name": "ghc-exactprint",
-      "requirement": ">= 1.14.1.0",
+      "requirement": ">= 1.14.3.0",
       "kind": "runtime",
       "optional": false
     },
@@ -299,7 +311,7 @@
     },
     {
       "name": "ghcide",
-      "requirement": "== 2.15.0.0",
+      "requirement": "== 2.16.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -623,6 +635,18 @@
     },
     {
       "name": "haskell-language-server",
+      "requirement": ":hls-retrie-plugin",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "haskell-language-server",
+      "requirement": ":hls-retrie-plugin cpp-options: -Dhls_retrie",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "haskell-language-server",
       "requirement": ":hls-semantic-tokens-plugin",
       "kind": "runtime",
       "optional": false
@@ -682,6 +706,18 @@
       "optional": false
     },
     {
+      "name": "haskell-language-server",
+      "requirement": ":hls-tilia-plugin",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "haskell-language-server",
+      "requirement": ":hls-tilia-plugin cpp-options: -Dhls_tilia",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "hie-bios",
       "requirement": null,
       "kind": "runtime",
@@ -695,7 +731,7 @@
     },
     {
       "name": "hlint",
-      "requirement": ">= 3.5 && < 3.11",
+      "requirement": ">= 3.5 && < 3.12",
       "kind": "runtime",
       "optional": false
     },
@@ -707,7 +743,7 @@
     },
     {
       "name": "hls-graph",
-      "requirement": "== 2.15.0.0",
+      "requirement": "== 2.16.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -719,7 +755,7 @@
     },
     {
       "name": "hls-plugin-api",
-      "requirement": "== 2.15.0.0",
+      "requirement": "== 2.16.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -731,13 +767,13 @@
     },
     {
       "name": "hls-test-utils",
-      "requirement": "== 2.15.0.0",
+      "requirement": "== 2.16.0.0",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "hls-test-utils",
-      "requirement": "== 2.15.0.0 default-extensions: OverloadedStrings",
+      "requirement": "== 2.16.0.0 default-extensions: OverloadedStrings",
       "kind": "runtime",
       "optional": false
     },
@@ -881,7 +917,7 @@
     },
     {
       "name": "ormolu",
-      "requirement": "^>=0.5.3 || ^>= 0.6 || ^>= 0.7 || ^>=0.8",
+      "requirement": "^>=0.5.3 || ^>= 0.6 || ^>= 0.7 || ^>=0.8 || ^>=0.9",
       "kind": "runtime",
       "optional": false
     },
@@ -966,6 +1002,12 @@
     {
       "name": "regex-tdfa",
       "requirement": "^>=1.3.1",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "retrie",
+      "requirement": ">=2.0.0",
       "kind": "runtime",
       "optional": false
     },
@@ -1133,6 +1175,12 @@
     },
     {
       "name": "text-rope",
+      "requirement": "^>=0.3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "text-rope",
       "requirement": "default-extensions:",
       "kind": "runtime",
       "optional": false
@@ -1140,6 +1188,12 @@
     {
       "name": "text-rope",
       "requirement": "default-extensions: CPP",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "tilia",
+      "requirement": ">=0.3.2 && <0.4",
       "kind": "runtime",
       "optional": false
     },
@@ -1226,7 +1280,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://hackage.haskell.org/01-index.tar.gz",
-      "collected_at": "2026-12-26T13:50:48.556695Z",
+      "collected_at": "2027-01-02T14:13:29.237341Z",
       "method": "hackage-security-index"
     }
   ]

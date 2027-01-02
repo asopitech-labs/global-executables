@@ -8,11 +8,11 @@
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
   "last_version": {
-    "version": "0.1.0.0",
-    "published_at": "2026-12-23T16:31:37Z",
+    "version": "0.1.1.1",
+    "published_at": "2026-12-30T00:38:31Z",
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
-  "dependency_version": "0.1.0.0",
+  "dependency_version": "0.1.1.1",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -29,7 +29,7 @@
     },
     {
       "name": "autodocodec",
-      "requirement": ">=0.5.0.0 && <0.6",
+      "requirement": "(>=0.5.0.0 && <0.6) || (>=0.7 && <0.8)",
       "kind": "runtime",
       "optional": false
     },
@@ -130,8 +130,20 @@
       "optional": false
     },
     {
+      "name": "text",
+      "requirement": "==2.1.* default-language: Haskell2010 if !os(windows)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "transformers",
       "requirement": "==0.6.* default-language: Haskell2010 visibility: private",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "unix",
+      "requirement": "==2.8.*",
       "kind": "runtime",
       "optional": false
     }
@@ -140,7 +152,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://hackage.haskell.org/01-index.tar.gz",
-      "collected_at": "2026-12-26T13:50:48.556695Z",
+      "collected_at": "2027-01-02T14:13:29.237341Z",
       "method": "hackage-security-index"
     }
   ]

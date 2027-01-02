@@ -8,11 +8,11 @@
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
   "last_version": {
-    "version": "0.27.1",
-    "published_at": "2026-12-25T01:43:50Z",
+    "version": "0.27.6",
+    "published_at": "2026-12-31T04:02:47Z",
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
-  "dependency_version": "0.27.1",
+  "dependency_version": "0.27.6",
   "dependency_status": "known",
   "dependencies": [
     {
@@ -36,6 +36,12 @@
     {
       "name": "base16",
       "requirement": ">= 1.0 && < 3",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "base64",
+      "requirement": ">= 1.0 && < 2.2",
       "kind": "runtime",
       "optional": false
     },
@@ -112,6 +118,12 @@
       "optional": false
     },
     {
+      "name": "filepath",
+      "requirement": null,
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "graphviz",
       "requirement": null,
       "kind": "runtime",
@@ -125,7 +137,7 @@
     },
     {
       "name": "hOpenPGP",
-      "requirement": ">= 3.7.22     && < 3.8",
+      "requirement": ">= 3.7.34     && < 3.8",
       "kind": "runtime",
       "optional": false
     },
@@ -184,12 +196,6 @@
       "optional": false
     },
     {
-      "name": "openpgp-asciiarmor",
-      "requirement": ">= 1.1 build-tool-depends:  alex:alex",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
       "name": "optparse-applicative",
       "requirement": ">= 0.18.1",
       "kind": "runtime",
@@ -232,6 +238,12 @@
       "optional": false
     },
     {
+      "name": "resourcet",
+      "requirement": "build-tool-depends:  alex:alex",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "text",
       "requirement": null,
       "kind": "runtime",
@@ -245,7 +257,7 @@
     },
     {
       "name": "time-locale-compat",
-      "requirement": "if flag(use-memory)",
+      "requirement": null,
       "kind": "runtime",
       "optional": false
     },
@@ -268,8 +280,20 @@
       "optional": false
     },
     {
-      "name": "yaml",
-      "requirement": "ghc-options:         -Wall other-modules:       HOpenPGP.Tools.Common.Common",
+      "name": "xdg-basedir",
+      "requirement": "if flag(use-memory)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yamlet",
+      "requirement": ">= 1.0        && < 2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "yamlet-aeson",
+      "requirement": ">= 1.0        && < 2 ghc-options:         -Wall other-modules:       HOpenPGP.Tools.Common.Common",
       "kind": "runtime",
       "optional": false
     }
@@ -278,7 +302,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://hackage.haskell.org/01-index.tar.gz",
-      "collected_at": "2026-12-26T13:50:48.556695Z",
+      "collected_at": "2027-01-02T14:13:29.237341Z",
       "method": "hackage-security-index"
     }
   ]

@@ -8,16 +8,16 @@
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
   "last_version": {
-    "version": "0.6.3.4",
-    "published_at": "2025-04-05T19:21:33Z",
+    "version": "0.7.0.0",
+    "published_at": "2026-12-26T21:18:59Z",
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
-  "dependency_version": "0.6.3.4",
+  "dependency_version": "0.7.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "aeson",
-      "requirement": ">= 1.4 && < 2.3",
+      "requirement": ">= 1.4 && < 2.4",
       "kind": "runtime",
       "optional": false
     },
@@ -35,7 +35,7 @@
     },
     {
       "name": "base",
-      "requirement": ">= 4.7 && < 4.22",
+      "requirement": ">= 4.7 && < 4.23",
       "kind": "runtime",
       "optional": false
     },
@@ -95,13 +95,13 @@
     },
     {
       "name": "jsaddle-warp",
-      "requirement": ">= 0.9.6 && < 0.10 else if os(osx) || os(ios)",
+      "requirement": ">= 0.9.9.7 && < 0.10 else if os(osx) || os(ios)",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "jsaddle-wasm",
-      "requirement": ">= 0.1 && < 0.2 else if flag(webkit2gtk) && !os(android)",
+      "requirement": ">= 0.1 && < 0.3 else if flag(webkit2gtk) && !os(android)",
       "kind": "runtime",
       "optional": false
     },
@@ -167,7 +167,7 @@
     },
     {
       "name": "reflex-dom-core",
-      "requirement": ">= 0.8.1.0 && <0.9",
+      "requirement": ">= 0.9.0.0 && <0.10",
       "kind": "runtime",
       "optional": false
     },
@@ -179,7 +179,7 @@
     },
     {
       "name": "text",
-      "requirement": ">= 1.2 && < 2.2 if !impl(ghcjs) if flag(use-warp)",
+      "requirement": ">= 1.2 && < 2.2 if !(impl(ghcjs) || arch(javascript)) if flag(use-warp)",
       "kind": "runtime",
       "optional": false
     },
@@ -218,7 +218,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://hackage.haskell.org/01-index.tar.gz",
-      "collected_at": "2026-12-26T13:50:48.556695Z",
+      "collected_at": "2027-01-02T14:13:29.237341Z",
       "method": "hackage-security-index"
     }
   ]

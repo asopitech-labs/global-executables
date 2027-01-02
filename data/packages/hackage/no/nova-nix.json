@@ -8,16 +8,22 @@
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
   "last_version": {
-    "version": "0.23.0.0",
-    "published_at": "2026-12-26T05:17:01Z",
+    "version": "0.27.0.0",
+    "published_at": "2026-12-30T11:22:23Z",
     "source_url": "https://hackage.haskell.org/01-index.tar.gz"
   },
-  "dependency_version": "0.23.0.0",
+  "dependency_version": "0.27.0.0",
   "dependency_status": "known",
   "dependencies": [
     {
       "name": "and",
       "requirement": "-- its TLS settings",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "and",
+      "requirement": "cbits/nn_darwinhost.c reads and clears -- ACLs and reads the mounts on macOS (Nix.Cli.Daemon.Posix.Darwin). exposed-modules: Nix.Cli.Daemon.Posix Nix.Cli.Daemon.Posix.Darwin Nix.Cli.Daemon.Posix.Host Nix.Cli.Daemon.Posix.Linux Nix.Cli.Self.Posix Nix.Cli.Self.Posix.Daemon Nix.Cli.Self.Posix.DaemonInstall Nix.Cli.Self.Posix.Files Nix.Cli.Self.Posix.Install Nix.Cli.Self.Posix.Volume c-sources:      cbits/nn_handback.c cbits/nn_darwinhost.c include-dirs:   cbits cc-options:     -std=c99 -Wall -Wextra -pedantic",
       "kind": "runtime",
       "optional": false
     },
@@ -95,7 +101,7 @@
     },
     {
       "name": "base",
-      "requirement": ">= 4.22 && < 5 if os(linux) c-sources:      sandbox/linux.c sandbox/mountinfo.c sandbox/posix.c cbits/nn_protect.c include-dirs:   cbits elif os(darwin) c-sources:      sandbox/darwin.c sandbox/posix.c elif os(windows) c-sources:      sandbox/windows.c cbits/nn_sweep.c cbits/nn_container_token.c include-dirs:   cbits extra-libraries: advapi32 user32 else buildable: False",
+      "requirement": ">= 4.22 && < 5 if os(linux) c-sources:      sandbox/linux.c sandbox/mountinfo.c sandbox/posix.c cbits/nn_protect.c include-dirs:   cbits elif os(darwin) c-sources:      sandbox/darwin.c sandbox/posix.c elif os(windows) c-sources:      sandbox/windows.c cbits/nn_sweep.c cbits/nn_container_token.c include-dirs:   cbits extra-libraries: advapi32 user32 if flag(windows-resources) ghc-options:  -fno-gen-manifest -optl-l:nova-nix-sandbox.res.o else buildable: False",
       "kind": "runtime",
       "optional": false
     },
@@ -161,6 +167,12 @@
     },
     {
       "name": "crypton",
+      "requirement": ">= 1.1 && < 2",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "crypton",
       "requirement": ">= 1.1 && < 2 -- The connection package's failures to resolve and to connect",
       "kind": "runtime",
       "optional": false
@@ -191,7 +203,7 @@
     },
     {
       "name": "crypton-x509-validation",
-      "requirement": ">= 1.6 && < 1.10 else",
+      "requirement": ">= 1.6 && < 1.10",
       "kind": "runtime",
       "optional": false
     },
@@ -250,6 +262,12 @@
       "optional": false
     },
     {
+      "name": "for",
+      "requirement": "the store that daemon install takes and daemon uninstall -- hands back -- (Nix.Cli.Daemon.Posix)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "http-client",
       "requirement": ">= 0.7 && < 0.8",
       "kind": "runtime",
@@ -293,7 +311,7 @@
     },
     {
       "name": "mtl",
-      "requirement": ">= 2.2 && < 2.4 -- 3.2.12 is the first with connectWith and sendBufWith",
+      "requirement": ">= 2.2 && < 2.4 -- 3.2.18 is the first whose connectWith",
       "kind": "runtime",
       "optional": false
     },
@@ -311,7 +329,7 @@
     },
     {
       "name": "network",
-      "requirement": ">= 3.2.12 && < 3.3 -- 0.15 is the first whose ExecBitResolver is a data type -- (ExecBitFromMode or ExecBitFromPath)",
+      "requirement": ">= 3.2.18 && < 3.3 -- 0.15 is the first whose ExecBitResolver is a data type -- (ExecBitFromMode or ExecBitFromPath)",
       "kind": "runtime",
       "optional": false
     },
@@ -336,6 +354,18 @@
     {
       "name": "nova-nix",
       "requirement": ":cli",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "nova-nix",
+      "requirement": ":cli -- SQLError",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "one",
+      "requirement": "that came as a call began -- left the call going (Nix.Http.Manager.Internal).",
       "kind": "runtime",
       "optional": false
     },
@@ -394,8 +424,14 @@
       "optional": false
     },
     {
+      "name": "sendBufWith",
+      "requirement": "and recvBufWith -- an interrupt always ends on Windows too",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
       "name": "so",
-      "requirement": "a new bound checks that each is still there with its -- type.",
+      "requirement": "a -- new bound checks that each is still there with its type.",
       "kind": "runtime",
       "optional": false
     },
@@ -408,6 +444,12 @@
     {
       "name": "sqlite-simple",
       "requirement": ">= 0.4 && < 0.5",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "sqlite-simple",
+      "requirement": ">= 0.4.19 && < 0.4.20",
       "kind": "runtime",
       "optional": false
     },
@@ -432,12 +474,6 @@
     {
       "name": "text",
       "requirement": ">= 2.0 && < 2.2",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "the",
-      "requirement": "connect -- and send a caller can give up on",
       "kind": "runtime",
       "optional": false
     },
@@ -503,19 +539,13 @@
     },
     {
       "name": "where",
-      "requirement": "its socket calls block in foreign calls -- (Nix.Http.Manager.Internal).",
+      "requirement": "the socket calls -- block in foreign calls: before it",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "which",
       "requirement": "-- a TLS connection fails with as one of http-client-tls's does",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "which",
-      "requirement": "-- keeps no promise for them (Connection, managerTlsProxyConnection and -- throwHttp)",
       "kind": "runtime",
       "optional": false
     },
@@ -539,19 +569,13 @@
     },
     {
       "name": "which",
-      "requirement": "an interrupt ends on Windows -- too",
-      "kind": "runtime",
-      "optional": false
-    },
-    {
-      "name": "which",
       "requirement": "builtin:unpack catches.",
       "kind": "runtime",
       "optional": false
     },
     {
       "name": "which",
-      "requirement": "hides a -- proxy's credentials when a request is shown.  Nix.Http.Manager.Internal -- uses three names only Network.HTTP.Client.Internal exports",
+      "requirement": "hides a -- proxy's credentials and a forge's when a request is shown. -- Nix.Http.Manager.Internal and Nix.Http.Credential use four names only -- Network.HTTP.Client.Internal exports",
       "kind": "runtime",
       "optional": false
     },
@@ -569,7 +593,19 @@
     },
     {
       "name": "which",
+      "requirement": "keeps no promise for them -- (Connection, managerTlsProxyConnection and throwHttp; and -- mModifyRequest, which must see each request a redirect makes too)",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "which",
       "requirement": "the instances of the connection and -- tls packages are of.",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "which",
+      "requirement": "the library's store raises.",
       "kind": "runtime",
       "optional": false
     },
@@ -594,6 +630,12 @@
     {
       "name": "Win32",
       "requirement": ">= 2.12 && < 2.15 else",
+      "kind": "runtime",
+      "optional": false
+    },
+    {
+      "name": "Win32",
+      "requirement": ">= 2.12 && < 2.15 else -- cbits/nn_handback.c reads and gives away an entry of a folder held -- open",
       "kind": "runtime",
       "optional": false
     },
@@ -650,7 +692,7 @@
     {
       "role": "versions-and-dependencies",
       "source_url": "https://hackage.haskell.org/01-index.tar.gz",
-      "collected_at": "2026-12-26T13:50:48.556695Z",
+      "collected_at": "2027-01-02T14:13:29.237341Z",
       "method": "hackage-security-index"
     }
   ]
