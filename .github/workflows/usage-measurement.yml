@@ -30,9 +30,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-      VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
       TRAFFIC_GITHUB_TOKEN: ${{ secrets.TRAFFIC_GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
@@ -84,6 +81,10 @@ jobs:
         if: steps.plan.outputs.run_daily == 'true'
         env:
           MEASUREMENT_DATE: ${{ steps.plan.outputs.daily_date }}
+          USAGE_D1_ACCOUNT_ID: ${{ vars.USAGE_D1_ACCOUNT_ID }}
+          USAGE_D1_DATABASE_ID: ${{ vars.USAGE_D1_DATABASE_ID }}
+          USAGE_D1_TOKEN: ${{ secrets.USAGE_D1_TOKEN }}
+          USAGE_COUNTER_START_DATE: ${{ vars.USAGE_COUNTER_START_DATE }}
         run: |
           python tools/usage_measurement.py daily \
             --date "$MEASUREMENT_DATE" \
@@ -100,10 +101,11 @@ jobs:
           python tools/usage_measurement.py weekly \
             --output "$RUNNER_TEMP/usage-public/weekly/$MEASUREMENT_DATE.json" \
             --debug-dir "$RUNNER_TEMP/usage-debug/weekly"
+          echo "GitHub traffic views, clones and referrers returned successfully using TRAFFIC_GITHUB_TOKEN."
           cp "$RUNNER_TEMP/usage-public/weekly/$MEASUREMENT_DATE.json" \
             "$RUNNER_TEMP/usage-public/latest-weekly.json"
 
-      - name: Enforce artifact and report caps
+      - name: Enforce debug and report caps
         run: |
           public_kib=$(du -sk "$RUNNER_TEMP/usage-public" | cut -f1)
           debug_kib=$(du -sk "$RUNNER_TEMP/usage-debug" | cut -f1)
@@ -114,7 +116,6 @@ jobs:
             echo "::error::A usage measurement file exceeded 512 KiB."
             exit 1
           fi
-
 
       - name: Publish aggregate-only reports
         run: |

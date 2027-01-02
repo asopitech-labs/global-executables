@@ -1,3 +1,4 @@
+import { countNameCheck } from "../name-check-counter.mjs";
 const RAW_BASE = "https://raw.githubusercontent.com/asopitech-labs/global-executables/dictionary";
 const DATA_BASE = `${RAW_BASE}/data`;
 const STATUS_URL = "https://asopitech-labs.github.io/global-executables/status.json";
@@ -554,7 +555,7 @@ function renderForm() {
 }
 function trackNameCheck(result) {
   if (!NAME_CHECK_RESULTS.has(result)) return;
-  window.va("event", { name: "name_check", data: { result } });
+  countNameCheck(result);
 }
 async function runQuery(event) {
   event.preventDefault(); const form = new FormData(event.target); const op = state.operation; const scope = ["get_coverage", "resolve_installation", "resolve_installations"].includes(op) ? null : await scopeFromInput(String(form.get("scope") || ""));

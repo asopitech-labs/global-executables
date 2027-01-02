@@ -340,7 +340,6 @@ def test_probe_custom_events_use_only_the_privacy_bounded_dictionary():
         "feedback_click",
         "map_cell_select",
         "mcp_copy",
-        "name_check",
         "playground_op",
     }
     index_script = sources[Path("playground/probes/index.js")]
@@ -363,8 +362,6 @@ def test_probe_custom_events_use_only_the_privacy_bounded_dictionary():
     for _, name, payload in parsed_calls:
         if name == "map_cell_select":
             assert "data:" not in payload
-        elif name == "name_check":
-            assert "data: { result" in payload
         elif name == "playground_op":
             assert "data: { op }" in payload
         elif name == "mcp_copy":

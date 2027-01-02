@@ -95,12 +95,15 @@ def browser_coverage_groups(metadata: dict, status: dict, app: Path = ROOT / "pl
         import pytest
         pytest.skip("Node.js is required for Playground checks")
     script = app.read_text().rsplit("boot();", 1)[0]
+    counter_url = (app.parent.parent / "name-check-counter.mjs").as_uri()
+    script = script.replace('"../name-check-counter.mjs"', json.dumps(counter_url))
     script += """
-const fixture = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
+import { readFileSync } from "node:fs";
+const fixture = JSON.parse(readFileSync(0, "utf8"));
 console.log(JSON.stringify(coverageGroups(fixture.metadata, fixture.status)));
 """
     return json.loads(subprocess.check_output(
-        [node, "-e", script], input=json.dumps({"metadata": metadata, "status": status}), text=True,
+        [node, "--input-type=module", "-e", script], input=json.dumps({"metadata": metadata, "status": status}), text=True,
     ))
 
 

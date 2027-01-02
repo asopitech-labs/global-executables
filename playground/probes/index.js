@@ -1,3 +1,4 @@
+import { countNameCheck } from "./name-check-counter.mjs";
 import {renderProviderGroups} from "./provider-groups.mjs";
 
 const RAW_BASE = "https://raw.githubusercontent.com/asopitech-labs/global-executables/dictionary";
@@ -129,7 +130,7 @@ function renderError(error) {
 
 function trackNameCheck(result) {
   if (!NAME_CHECK_RESULTS.has(result)) return;
-  window.va("event", { name: "name_check", data: { result } });
+  countNameCheck(result);
 }
 
 async function runCheck(event) {
